@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Fixed
+- **Hands stay outside the body when the guides clap.** Zaid's hands and forearms went into his vest and kameez when he
+  clapped (the clap was tuned on Barfi's small body, so on the kids the arms crossed through the chest). Now the palms
+  meet in front of the chest, a few centimetres clear of the clothes, in every clap, cheer and celebrate clip of Zaid,
+  Saad, Gulnaz, Aida and Barfi, and in Zaid's other arms-across clips (hug, chin hand, crossed arms, hand on chest).
+  Only the arm animation changed; faces, clothes and textures are the same.
 - **Guides stay in 3D on a slow phone network.** On an iPhone over 3G/LTE a guide (Zaid, the first units' guide)
   could turn into the flat portrait for the rest of the visit: one dropped download of his model was remembered as
   "no model" for the whole page, and a lost WebGL context or a busy moment (too many 3D stages at once) also switched
