@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.15.4] - 2026-12-19
+
+### Changed
+- **شخصیت‌ها:** برچسب‌های قومیت از شخصیت‌ها برداشته شد؛ نام، شهر، نقش و خوی هر شخصیت همان است. تصویر زید تازه شد
+  (همان سبک، لباس، رنگ‌ها، اندازه و نام فایل).
+- **Characters:** removed ethnicity labels from characters; each guide keeps their name, home town, role and
+  personality. Refreshed Zaid's portrait (`public/img/char-zaid.webp`: same style, outfit, colours, size and file name).
+
 ### Fixed
 - **Hands stay outside the body when the guides clap.** Zaid's hands and forearms went into his vest and kameez when he
   clapped (the clap was tuned on Barfi's small body, so on the kids the arms crossed through the chest). Now the palms
