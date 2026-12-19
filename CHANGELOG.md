@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.15.5] - 2026-12-19
+
+### Changed
+- **زید سه‌بعدی:** مدل سه‌بعدی زید با تصویر تازه‌اش هماهنگ شد: موی سیاه، چشم‌های کمی بادامی (مردمک‌ها گرد می‌مانند و
+  پلک بالا کمی رویشان می‌آید) و گونه‌های کمی پُرتر. انیمیشن‌ها، اسکلت، ده حالت چهره و نام فایل‌ها همان است.
+- **Refreshed Zaid's 3D model** to match his new portrait: black hair, gently almond-shaped eyes (the irises stay
+  round, the upper lids rest a little over them) and slightly fuller cheeks (`public/3d/zaid.glb` and its 10 face
+  textures in `public/3d/faces/`). The clips, skeleton, skin weights, UVs, all 10 expressions and the file names are
+  unchanged.
+
 ## [0.15.4] - 2026-12-19
 
 ### Changed
