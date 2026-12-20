@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-20
+
+Android versionCode 1600. First APK since 0.15.3: it carries everything from 0.15.4 to 0.15.6 (real 3D characters
+everywhere, refreshed Zaid, Gulnaz and Aida art, ethnicity removed from bios) plus the changes below.
+
 ### Fixed
 - **لباس‌های برفی:** لباسی که با جم خریده می‌شد خریده و پوشیده می‌شد، ولی پیش‌نمایش فروشگاه و برگه‌های روزهای پیاپی برفیِ
   سه‌بعدی را نشان می‌دادند که هنوز لباس نمی‌پوشد، پس چیزی دیده نمی‌شد. حالا آن‌جا برفیِ کشیده‌شده نشان داده می‌شود که لباس‌ها را می‌پوشد.
