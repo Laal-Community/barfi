@@ -363,12 +363,13 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
                       const status = done(it.id) ? "done" : it.id === current ? "current" : "locked";
                       const ic: IconName = status === "locked" ? (it.kind === "exam" ? "trophy" : "lock") : status === "done" && it.kind === "lesson" ? "check" : it.kind === "exam" ? "trophy" : it.kind === "review" ? "dumbbell" : "star";
                       const kindClass = it.kind === "review" ? "special" : it.kind === "exam" ? `legendary${it.scope === "final" ? " final" : ""}` : "";
-                      // The chapter's guide stands beside the node furthest out, on the opposite side, so it never covers a node.
+                      // The chapter's guide stands full body beside the node furthest out, on the opposite side, so it never covers a node.
+                      // It plays its idle loop (breathing, blinking): arms stay by its sides, inside the tight full-body framing.
                       const showMascot = !mascotPlaced && Math.abs(x) === MAX_OFFSET;
                       if (showMascot) mascotPlaced = true;
                       return (
                         <Fragment key={it.id}>
-                          {showMascot && <div className="mascot-slot" aria-hidden="true"><span className={`path-mascot ${x > 0 ? "left" : "right"}`}>{u === 0 ? <Live3D who="barfi" moment="home" confetti={false} still={<StillArt src={mascotImg("wave")} />} /> : <Character src={guide.image} state="wave" />}</span></div>}
+                          {showMascot && <div className="mascot-slot" aria-hidden="true"><span className={`path-mascot ${x > 0 ? "left" : "right"}`}>{u === 0 ? <Live3D who="barfi" mood="idle" confetti={false} still={<StillArt src={mascotImg("wave")} />} /> : <Character src={guide.image} state="idle" />}</span></div>}
                           <div className="node-row" style={{ "--x": `${x}px` } as React.CSSProperties}>
                             {status === "current" && <span className="start-bubble">{t.start}</span>}
                             <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}

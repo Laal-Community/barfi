@@ -25,6 +25,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   and the learners list shows only the 10 newest sign-ups as cards until "Show all" opens the full list (cards with a
   sort menu on phones, the sortable table on wider screens) in its own scroll box. Totals and charts still use every
   learner from `admin_users()`; no database change.
+- **راهنمای کنار مسیر یادگیری حالا بزرگ و تمام‌قد است:** شخصیتِ سه‌بعدیِ هر فصل در صفحهٔ «یادگیری» دیگر یک آدمکِ ریز در
+  گوشهٔ صفحه نیست؛ در فضای خالیِ کنار گره‌ها، از سر تا پا و با پاهای روی زمین، حدود ۲۶۰ تا ۳۰۰ پیکسل بلند می‌ایستد (روی
+  آیفون)، با اندازهٔ صفحه بزرگ و کوچک می‌شود، روی هیچ گره یا «شروع» نمی‌افتد و جلوی لمس را نمی‌گیرد.
+- **Path guide was tiny on phones** (~16 x 62 px on a 390 px iPhone): the guide's box was capped at 84 px wide by a
+  phone media query and its canvas was square (`.live3d .char-stage { aspect-ratio: 1 }`), so the tightly framed
+  full body filled only the middle third of an 84 px square, and a bust-style bottom fade cut its feet. The box is now
+  the free half of the path minus the node's half and a margin (`min(50% - 46px, 176px)`, about 133 x 296 px at
+  390 px), 9:20 tall, centred on the furthest-out node row, with the canvas filling it (no horizontal overflow,
+  `pointer-events: none`). The guide plays its idle loop instead of the once-only wave, whose outstretched arms do not
+  fit a tight full-body frame. In `characterScene.ts` a whole body that is wider than its box (Barfi with his tail)
+  now stands on the box's bottom edge instead of floating in the middle. Reduced motion / no WebGL still shows the
+  still artwork (faded at the bottom).
 
 ## [0.17.0] - 2026-12-20
 
