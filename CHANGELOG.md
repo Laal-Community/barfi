@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **لباس‌های برفی:** لباسی که با جم خریده می‌شد خریده و پوشیده می‌شد، ولی پیش‌نمایش فروشگاه و برگه‌های روزهای پیاپی برفیِ
+  سه‌بعدی را نشان می‌دادند که هنوز لباس نمی‌پوشد، پس چیزی دیده نمی‌شد. حالا آن‌جا برفیِ کشیده‌شده نشان داده می‌شود که لباس‌ها را می‌پوشد.
+- **Barfi's outfits** bought with gems were owned and worn, but the shop's try-on preview and the streak sheets showed
+  the 3D Barfi, which does not wear outfits yet, so nothing changed on screen. `BarfiPreview` now uses the drawn Barfi
+  (`SvgBarfi`), which wears every slot.
+
 ### Added
 - **جدول کاربران در صفحهٔ مدیریت:** همهٔ کاربران با نامی که در اپ گذاشته‌اند، نام کاربری، ایمیل و پلن (فعلاً همه رایگان)،
   سطح، XP، روزهای پیاپی، درس‌های ۳۰ روز گذشته، تاریخ ثبت‌نام و آخرین ورود. جستجو در نام، نام کاربری و ایمیل؛ فیلتر پلن،
