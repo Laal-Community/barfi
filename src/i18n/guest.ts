@@ -1,0 +1,38 @@
+// Text for offline guest mode (lib/guest, components/GuestPrompt), in Dari, Pashto and English like i18n/extra.ts.
+import { useStore } from "../store";
+import type { ExtraLang } from "./extra";
+
+export interface GuestText {
+  /** Title of the sign-in sheet offered when a guest is back online. */
+  onlineTitle: string;
+  /** Why to sign in now. */
+  onlineBody: string;
+  /** Close the sheet for now. */
+  later: string;
+  /** On the profile's account card while using Barfi as a guest. */
+  guestNote: string;
+}
+
+const GUEST: Record<ExtraLang, GuestText> = {
+  fa: {
+    onlineTitle: "حالا به انترنت وصل هستی",
+    onlineBody: "وارد حسابت شو یا یک حساب بساز تا پیشرفتت ذخیره شود. هر چه بدون انترنت یاد گرفتی به حسابت اضافه می‌شود.",
+    later: "بعداً",
+    guestNote: "بدون حساب (مهمان): پیشرفتت فعلاً فقط روی همین دستگاه است.",
+  },
+  ps: {
+    onlineTitle: "اوس انټرنېټ ته وصل یې",
+    onlineBody: "خپل حساب ته ننوځه یا یو حساب جوړ کړه چې پرمختګ دې خوندي شي. څه چې دې بې انټرنېټه زده کړي، ستا حساب ته به ورزیات شي.",
+    later: "وروسته",
+    guestNote: "له حساب پرته (مېلمه): پرمختګ دې اوس یوازې په همدې وسیله دی.",
+  },
+  en: {
+    onlineTitle: "You're online now",
+    onlineBody: "Sign in or create an account to keep your progress. Everything you learned offline will be added to your account.",
+    later: "Later",
+    guestNote: "Guest (no account): your progress is only on this device for now.",
+  },
+};
+
+export const guestTextFor = (lang: string | null | undefined): GuestText => GUEST[(lang as ExtraLang) in GUEST ? (lang as ExtraLang) : "fa"];
+export function useGuestT(): GuestText { return guestTextFor(useStore((s) => s.language)); }
