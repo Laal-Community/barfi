@@ -19,6 +19,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 - **برفی سه‌بعدی:** سه ژست برفی (دست تکان دادن، فکر کردن، جشن) به همان سبک سه‌بعدی تصویر بچه‌ها دوباره کشیده شد. لوگو و
   آیکون اپ تغییری نکرد.
+- **مُهر گواهی‌نامه:** وسط مُهر گرد حالا فقط سر برفی است، روی همان قرمز لوگوی لعل. لوگوی لعل و نوشته‌ها از مُهر برداشته شد.
+- **Certificate seal:** the round seal now holds only Barfi's head on the Laal logo's red (`#8f000e`); the Laal logo,
+  the app icon and the words were taken out of it.
 - **Redrew Barfi's wave, think and celebrate poses** (`public/img/barfi-*.webp`) in the 3D portrait style. Same file
   names and sizes; the logo and app icon are unchanged.
 
