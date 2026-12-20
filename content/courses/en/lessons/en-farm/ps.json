@@ -1,7 +1,7 @@
 {
   "title": "د فارم څاروي",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "پسه، غوا، چرګه او وزه.",
+  "lead": "پسه، وزه، خر او چرګه؛ په فارم کې څه کوي؟",
   "concept": [
     {
       "emoji": "🐑",
@@ -9,9 +9,14 @@
       "meaning": "پسه"
     },
     {
-      "emoji": "🐄",
-      "term": "Cow",
-      "meaning": "غوا"
+      "emoji": "🐐",
+      "term": "Goat",
+      "meaning": "وزه"
+    },
+    {
+      "emoji": "🐴",
+      "term": "Donkey",
+      "meaning": "خر"
     },
     {
       "emoji": "🐔",
@@ -19,9 +24,14 @@
       "meaning": "چرګه"
     },
     {
-      "emoji": "🐐",
-      "term": "Goat",
-      "meaning": "وزه"
+      "emoji": "🐓",
+      "term": "Rooster",
+      "meaning": "چرګ"
+    },
+    {
+      "emoji": "🌾",
+      "term": "Farm",
+      "meaning": "فارم"
     }
   ],
   "sections": [
@@ -31,12 +41,16 @@
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "The cow gives milk.",
-          "meaning": "غوا شیدې ورکوي."
+          "text": "The goat gives milk.",
+          "meaning": "وزه شیدې ورکوي."
         },
         {
           "text": "We have ten sheep.",
           "meaning": "موږ لس پسونه لرو."
+        },
+        {
+          "text": "The donkey carries wood.",
+          "meaning": "خر لرګي وړي."
         },
         {
           "text": "The chicken is in the garden.",
@@ -51,61 +65,61 @@
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "غوا",
+      "خر",
       "پسه",
-      "چرګه"
+      "وزه"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«غوا» په انګلیسي کوم دی؟",
+      "prompt": "«وزه» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Cow",
         "Chicken",
-        "Goat"
+        "Goat",
+        "Donkey"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Goat",
+      "speak": "Chicken",
       "options": [
-        "وزه",
+        "چرګه",
         "پسه",
-        "غوا"
+        "وزه"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«The cow gives milk.» یعنې «موږ لس پسونه لرو.».",
+      "prompt": "«The goat gives milk.» یعنې «موږ لس پسونه لرو.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "The cow gives milk.",
+      "speak": "The goat gives milk.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«The chicken is in the garden.» یعنې «چرګه په باغچه کې ده.».",
+      "prompt": "«The donkey carries wood.» یعنې «خر لرګي وړي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "The chicken is in the garden.",
+      "speak": "The donkey carries wood.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «چرګه»",
+      "prompt": "په انګلیسي یې ولیکه: «خر»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "chicken"
+        "donkey"
       ]
     }
   ]

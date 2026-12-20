@@ -1,0 +1,127 @@
+{
+  "title": "چوکی و میز",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🪑 🗄️ — chair, desk",
+  "concept": [
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "چوکی"
+    },
+    {
+      "emoji": "🗄️",
+      "term": "Desk",
+      "meaning": "میز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a chair.",
+          "meaning": "این یک چوکی است."
+        },
+        {
+          "text": "It's a desk.",
+          "meaning": "این یک میز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Chair» یعنی چه؟ 👂",
+    "speak": "Chair",
+    "options": [
+      "قلم",
+      "پنسل",
+      "چوکی"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Desk",
+      "options": [
+        "🎒",
+        "🗄️",
+        "📏"
+      ],
+      "answer": 1,
+      "success": "🗄️ Desk",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چوکی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Chair",
+        "Ruler",
+        "Bag"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🗄️",
+      "options": [
+        "Pencil",
+        "Desk",
+        "Book"
+      ],
+      "answer": 1,
+      "success": "🗄️ Desk",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Chair",
+      "options": [
+        "📕",
+        "🪑",
+        "🧽"
+      ],
+      "answer": 1,
+      "success": "🪑 Chair",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Desk» یعنی «چوکی».",
+      "speak": "Desk",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Desk» یعنی «میز».",
+      "speak": "Desk",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «میز» 🗄️",
+      "answer": [
+        "desk"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

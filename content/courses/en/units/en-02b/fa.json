@@ -8,8 +8,8 @@
         "چند ساله"
       ],
       [
-        "Red",
-        "سرخ"
+        "What colour?",
+        "چه رنگ؟"
       ],
       [
         "An apple",
@@ -20,95 +20,95 @@
         "ساله"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من یک تخم می‌خورم.»",
+    "orderTitle": "این جمله را بساز: «چند ساله هستی؟»",
     "order": [
-      "I",
-      "eat",
-      "an",
-      "egg."
+      "How",
+      "old",
+      "are",
+      "you?"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Years old» یعنی چه؟",
-      "speak": "Years old",
+      "prompt": "«How old» یعنی چه؟",
+      "speak": "How old",
       "options": [
+        "ساله",
         "جوان",
-        "پیر",
-        "ساله"
+        "چند ساله"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«پیر» به انگلیسی کدام است؟",
+      "prompt": "«ساله» به انگلیسی کدام است؟",
       "options": [
+        "Young",
         "How old",
-        "Old",
-        "Young"
+        "Years old"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«What colour?» یعنی چه؟",
+      "speak": "What colour?",
+      "options": [
+        "تیره",
+        "چه رنگ؟",
+        "روشن"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Blue» یعنی چه؟",
-      "speak": "Blue",
+      "prompt": "«روشن» به انگلیسی کدام است؟",
       "options": [
-        "سبز",
-        "آبی",
-        "سفید"
+        "Dark",
+        "What colour?",
+        "Light"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«سفید» به انگلیسی کدام است؟",
+      "prompt": "«An apple» یعنی چه؟",
+      "speak": "An apple",
       "options": [
-        "Red",
-        "White",
-        "Green"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«A cat» یعنی چه؟",
-      "speak": "A cat",
-      "options": [
-        "یک پشک",
         "همان (معین)",
-        "یک تخم"
+        "یک سیب",
+        "یک پشک"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«یک تخم» به انگلیسی کدام است؟",
+      "prompt": "«یک پشک» به انگلیسی کدام است؟",
       "options": [
+        "The",
         "An apple",
-        "An egg",
-        "The"
+        "A cat"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«This is a cat.» یعنی «این یک پشک است.».",
-      "speak": "This is a cat.",
+      "prompt": "«I have a red car.» یعنی «من یک موتر سرخ دارم.».",
+      "speak": "I have a red car.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«How old are you?» یعنی «پدرکلانم پیر است.».",
+      "prompt": "«How old are you?» یعنی «من یازده ساله هستم.».",
       "speak": "How old are you?",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «سرخ»",
+      "prompt": "به انگلیسی بنویس: «همان (معین)»",
       "answer": [
-        "red"
+        "the"
       ]
     }
   ]

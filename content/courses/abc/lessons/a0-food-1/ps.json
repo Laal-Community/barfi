@@ -1,0 +1,136 @@
+{
+  "title": "مڼه، کېله، مالټه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🍎 🍌 🍊 — apple, banana, orange",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "Apple",
+      "meaning": "مڼه"
+    },
+    {
+      "emoji": "🍌",
+      "term": "Banana",
+      "meaning": "کېله"
+    },
+    {
+      "emoji": "🍊",
+      "term": "Orange",
+      "meaning": "مالټه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "I like apples.",
+          "meaning": "زه مڼې خوښوم."
+        },
+        {
+          "text": "I like bananas.",
+          "meaning": "زه کېلې خوښوم."
+        },
+        {
+          "text": "I like oranges.",
+          "meaning": "زه مالټې خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Apple» څه مانا لري؟ 👂",
+    "speak": "Apple",
+    "options": [
+      "مڼه",
+      "اوبه",
+      "شیدې"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Banana",
+      "options": [
+        "🍌",
+        "💧",
+        "🍊"
+      ],
+      "answer": 0,
+      "success": "🍌 Banana",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالټه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Orange",
+        "Bread",
+        "Banana"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🍊",
+      "options": [
+        "Apple",
+        "Banana",
+        "Orange"
+      ],
+      "answer": 2,
+      "success": "🍊 Orange",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Apple",
+      "options": [
+        "🍌",
+        "🥛",
+        "🍎"
+      ],
+      "answer": 2,
+      "success": "🍎 Apple",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banana» یعنې «مڼه».",
+      "speak": "Banana",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Orange» یعنې «مالټه».",
+      "speak": "Orange",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مڼه» 🍎",
+      "answer": [
+        "apple"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

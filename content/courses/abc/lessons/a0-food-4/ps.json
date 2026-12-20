@@ -1,0 +1,147 @@
+{
+  "title": "I like apples.",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🍎 I like apples. — ووایه چې څه دې خوښېږي.",
+  "concept": [
+    {
+      "emoji": "🍌",
+      "term": "Banana",
+      "meaning": "کېله"
+    },
+    {
+      "emoji": "🥛",
+      "term": "Milk",
+      "meaning": "شیدې"
+    },
+    {
+      "emoji": "🍊",
+      "term": "Orange",
+      "meaning": "مالټه"
+    },
+    {
+      "emoji": "🍎",
+      "term": "Apple",
+      "meaning": "مڼه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "I like bananas.",
+          "meaning": "زه کېلې خوښوم."
+        },
+        {
+          "text": "I like milk.",
+          "meaning": "زه شیدې خوښوم."
+        },
+        {
+          "text": "I like oranges.",
+          "meaning": "زه مالټې خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Banana» څه مانا لري؟ 👂",
+    "speak": "Banana",
+    "options": [
+      "شیدې",
+      "کېله",
+      "ډوډۍ"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🍌",
+      "options": [
+        "I like milk.",
+        "I like eggs.",
+        "I like bananas."
+      ],
+      "answer": 2,
+      "success": "I like bananas.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "I like milk.",
+      "options": [
+        "🍊",
+        "🍎",
+        "🥛"
+      ],
+      "answer": 2,
+      "success": "I like milk.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🍊  I like oranges.",
+      "speak": "I like oranges.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🥛",
+      "options": [
+        "I like oranges.",
+        "I like eggs.",
+        "I like milk."
+      ],
+      "answer": 2,
+      "success": "I like milk.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🍌  I like oranges.",
+      "speak": "I like oranges.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "I like oranges.",
+      "options": [
+        "🍎",
+        "🍊",
+        "🥚"
+      ],
+      "answer": 1,
+      "success": "I like oranges.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کېله» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Egg",
+        "Banana",
+        "Bread"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

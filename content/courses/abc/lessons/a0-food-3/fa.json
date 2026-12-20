@@ -1,0 +1,127 @@
+{
+  "title": "شیر و آب",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🥛 💧 — milk, water",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "Milk",
+      "meaning": "شیر"
+    },
+    {
+      "emoji": "💧",
+      "term": "Water",
+      "meaning": "آب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I like milk.",
+          "meaning": "من شیر دوست دارم."
+        },
+        {
+          "text": "I like water.",
+          "meaning": "من آب دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Milk» یعنی چه؟ 👂",
+    "speak": "Milk",
+    "options": [
+      "تخم مرغ",
+      "شیر",
+      "کیله"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Water",
+      "options": [
+        "🥚",
+        "💧",
+        "🥛"
+      ],
+      "answer": 1,
+      "success": "💧 Water",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شیر» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Banana",
+        "Egg",
+        "Milk"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "💧",
+      "options": [
+        "Egg",
+        "Bread",
+        "Water"
+      ],
+      "answer": 2,
+      "success": "💧 Water",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Milk",
+      "options": [
+        "🥚",
+        "💧",
+        "🥛"
+      ],
+      "answer": 2,
+      "success": "🥛 Milk",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Water» یعنی «شیر».",
+      "speak": "Water",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Water» یعنی «آب».",
+      "speak": "Water",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شیر» 🥛",
+      "answer": [
+        "milk"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

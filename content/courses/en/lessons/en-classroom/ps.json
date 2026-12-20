@@ -1,112 +1,129 @@
 {
-  "title": "په ټولګي کې",
+  "title": "د ټولګي لارښوونې",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "په ټولګي کې څه وینې؟",
+  "lead": "ښوونکی په ټولګي کې څه وايي؟ دا لارښوونې واوره، پرې پوه شه او عمل یې کړه.",
   "concept": [
     {
-      "emoji": "📕",
-      "term": "Book",
-      "meaning": "کتاب"
+      "emoji": "📖",
+      "term": "Open your book",
+      "meaning": "خپل کتاب پرانیزه"
     },
     {
-      "emoji": "🖊️",
-      "term": "Pen",
-      "meaning": "قلم"
+      "emoji": "🚪",
+      "term": "Close the door",
+      "meaning": "دروازه وتړه"
     },
     {
-      "emoji": "👨‍🏫",
-      "term": "Teacher",
-      "meaning": "ښوونکی"
+      "emoji": "🪑",
+      "term": "Sit down",
+      "meaning": "کښېنه"
     },
     {
-      "emoji": "🧑‍🎓",
-      "term": "Student",
-      "meaning": "زده کوونکی"
+      "emoji": "🧍",
+      "term": "Stand up",
+      "meaning": "ودرېږه"
+    },
+    {
+      "emoji": "👂",
+      "term": "Listen",
+      "meaning": "غوږ ونیسه"
+    },
+    {
+      "emoji": "✋",
+      "term": "Raise your hand",
+      "meaning": "لاس دې پورته کړه"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "لارښوونه په فعل پیلېږي: Open…، Sit…، Listen. له please سره نوره په ادب کېږي: Please sit down."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "Open your book.",
-          "meaning": "خپل کتاب پرانیزه."
+          "text": "Please open your book.",
+          "meaning": "مهرباني وکړه خپل کتاب پرانیزه."
         },
         {
-          "text": "I need a pen.",
-          "meaning": "یو قلم ته اړتیا لرم."
+          "text": "Listen and repeat.",
+          "meaning": "غوږ ونیسه او تکرار یې کړه."
         },
         {
-          "text": "She is a good student.",
-          "meaning": "هغه ښه زده کوونکې ده."
+          "text": "Close the door, please.",
+          "meaning": "مهرباني وکړه دروازه وتړه."
+        },
+        {
+          "text": "Stand up and come here.",
+          "meaning": "ودرېږه او دلته راشه."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Book» څه مانا لري؟",
+    "prompt": "«Open your book» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "قلم",
-      "کتاب",
-      "ښوونکی"
+      "دروازه وتړه",
+      "کښېنه",
+      "خپل کتاب پرانیزه"
     ],
-    "answer": 1
+    "answer": 2
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«قلم» په انګلیسي کوم دی؟",
+      "prompt": "«دروازه وتړه» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Pen",
-        "Teacher",
-        "Student"
+        "Stand up",
+        "Close the door",
+        "Sit down"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Student",
+      "speak": "Stand up",
       "options": [
-        "کتاب",
-        "قلم",
-        "زده کوونکی"
+        "ودرېږه",
+        "خپل کتاب پرانیزه",
+        "دروازه وتړه"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Open your book.» یعنې «یو قلم ته اړتیا لرم.».",
+      "prompt": "«Please open your book.» یعنې «غوږ ونیسه او تکرار یې کړه.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Open your book.",
+      "speak": "Please open your book.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I need a pen.» یعنې «یو قلم ته اړتیا لرم.».",
+      "prompt": "«Close the door, please.» یعنې «مهرباني وکړه دروازه وتړه.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I need a pen.",
+      "speak": "Close the door, please.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «ښوونکی»",
+      "prompt": "په انګلیسي یې ولیکه: «کښېنه»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "teacher",
-        "teacher"
+        "sit down"
       ]
     }
   ]

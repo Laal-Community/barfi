@@ -4,8 +4,8 @@
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
-        "Head",
-        "سر"
+        "Shoulder",
+        "شانه"
       ],
       [
         "Happy",
@@ -16,98 +16,98 @@
         "داکتر"
       ],
       [
-        "Hand",
-        "دست"
+        "Knee",
+        "زانو"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من مریض هستم.»",
+    "orderTitle": "این جمله را بساز: «سرم درد می‌کند.»",
     "order": [
-      "I",
-      "am",
-      "sick."
+      "My",
+      "head",
+      "hurts."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Hand» یعنی چه؟",
-      "speak": "Hand",
+      "prompt": "«Shoulder» یعنی چه؟",
+      "speak": "Shoulder",
       "options": [
-        "دست",
-        "چشم",
-        "پا"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«پا» به انگلیسی کدام است؟",
-      "options": [
-        "Foot",
-        "Head",
-        "Eye"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Sad» یعنی چه؟",
-      "speak": "Sad",
-      "options": [
-        "گرسنه",
-        "تشنه",
-        "غمگین"
+        "زانو",
+        "انگشت",
+        "شانه"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«تشنه» به انگلیسی کدام است؟",
+      "prompt": "«زانو» به انگلیسی کدام است؟",
       "options": [
-        "Thirsty",
+        "Finger",
+        "Shoulder",
+        "Knee"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Happy» یعنی چه؟",
+      "speak": "Happy",
+      "options": [
+        "غمگین",
+        "گرسنه",
+        "خوشحال"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غمگین» به انگلیسی کدام است؟",
+      "options": [
         "Happy",
+        "Sad",
         "Hungry"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Sick» یعنی چه؟",
-      "speak": "Sick",
+      "prompt": "«Doctor» یعنی چه؟",
+      "speak": "Doctor",
       "options": [
-        "مریض",
         "دوا",
-        "شفاخانه"
+        "داکتر",
+        "مریض"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«شفاخانه» به انگلیسی کدام است؟",
+      "prompt": "«مریض» به انگلیسی کدام است؟",
       "options": [
         "Doctor",
-        "Medicine",
-        "Hospital"
+        "Sick",
+        "Medicine"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Take this medicine.» یعنی «این دوا را بخور.».",
-      "speak": "Take this medicine.",
+      "prompt": "«Are you hungry?» یعنی «گرسنه هستی؟».",
+      "speak": "Are you hungry?",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«Wash your hands.» یعنی «برفی چشم‌های آبی دارد.».",
-      "speak": "Wash your hands.",
+      "prompt": "«My head hurts.» یعنی «زانویم درد می‌کند.».",
+      "speak": "My head hurts.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «خوشحال»",
+      "prompt": "به انگلیسی بنویس: «دوا»",
       "answer": [
-        "happy"
+        "medicine"
       ]
     }
   ]

@@ -1,0 +1,127 @@
+{
+  "title": "نان و تخم مرغ",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🍞 🥚 — bread, egg",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "Bread",
+      "meaning": "نان"
+    },
+    {
+      "emoji": "🥚",
+      "term": "Egg",
+      "meaning": "تخم مرغ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I like bread.",
+          "meaning": "من نان دوست دارم."
+        },
+        {
+          "text": "I like eggs.",
+          "meaning": "من تخم مرغ دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bread» یعنی چه؟ 👂",
+    "speak": "Bread",
+    "options": [
+      "سیب",
+      "شیر",
+      "نان"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Egg",
+      "options": [
+        "🍌",
+        "🥚",
+        "🍊"
+      ],
+      "answer": 1,
+      "success": "🥚 Egg",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نان» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Bread",
+        "Orange",
+        "Egg"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🥚",
+      "options": [
+        "Egg",
+        "Apple",
+        "Banana"
+      ],
+      "answer": 0,
+      "success": "🥚 Egg",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Bread",
+      "options": [
+        "🍌",
+        "🍞",
+        "🥛"
+      ],
+      "answer": 1,
+      "success": "🍞 Bread",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Egg» یعنی «نان».",
+      "speak": "Egg",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Egg» یعنی «تخم مرغ».",
+      "speak": "Egg",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تخم مرغ» 🥚",
+      "answer": [
+        "egg"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

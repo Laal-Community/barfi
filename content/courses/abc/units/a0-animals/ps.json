@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "بیاکتنه: ژوي",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Cat",
+        "🐱"
+      ],
+      [
+        "Fish",
+        "🐟"
+      ],
+      [
+        "Horse",
+        "🐴"
+      ],
+      [
+        "Duck",
+        "🦆"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا یوه پیشو ده.»",
+    "order": [
+      "It's",
+      "a",
+      "cat."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Cat",
+      "options": [
+        "🐟",
+        "🐶",
+        "🐱"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🐟",
+      "options": [
+        "Fish",
+        "Bird",
+        "Cat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آس» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Horse",
+        "Cow",
+        "Cat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Duck» څه مانا لري؟ 👂",
+      "speak": "Duck",
+      "options": [
+        "هیلۍ",
+        "غوا",
+        "سوی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🐶",
+      "options": [
+        "It's a dog.",
+        "It's a duck.",
+        "It's a cat."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🐰  It's a rabbit.",
+      "speak": "It's a rabbit.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a fish.",
+      "options": [
+        "🐟",
+        "🦆",
+        "🐰"
+      ],
+      "answer": 0
+    }
+  ]
+}

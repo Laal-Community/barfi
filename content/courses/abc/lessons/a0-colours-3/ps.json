@@ -1,0 +1,136 @@
+{
+  "title": "نارنجي، ګلابي، نصواري",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🟠 💗 🟤 — orange, pink, brown",
+  "concept": [
+    {
+      "emoji": "🟠",
+      "term": "Orange",
+      "meaning": "نارنجي"
+    },
+    {
+      "emoji": "💗",
+      "term": "Pink",
+      "meaning": "ګلابي"
+    },
+    {
+      "emoji": "🟤",
+      "term": "Brown",
+      "meaning": "نصواري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's orange.",
+          "meaning": "نارنجي دی."
+        },
+        {
+          "text": "It's pink.",
+          "meaning": "ګلابي دی."
+        },
+        {
+          "text": "It's brown.",
+          "meaning": "نصواري دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Orange» څه مانا لري؟ 👂",
+    "speak": "Orange",
+    "options": [
+      "نارنجي",
+      "سور",
+      "تور"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Pink",
+      "options": [
+        "🟤",
+        "🟠",
+        "💗"
+      ],
+      "answer": 2,
+      "success": "💗 Pink",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نصواري» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Brown",
+        "Green",
+        "Pink"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🟤",
+      "options": [
+        "Yellow",
+        "Orange",
+        "Brown"
+      ],
+      "answer": 2,
+      "success": "🟤 Brown",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Orange",
+      "options": [
+        "🟠",
+        "🔵",
+        "🟤"
+      ],
+      "answer": 0,
+      "success": "🟠 Orange",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pink» یعنې «نارنجي».",
+      "speak": "Pink",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Brown» یعنې «نصواري».",
+      "speak": "Brown",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ګلابي» 💗",
+      "answer": [
+        "pink"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

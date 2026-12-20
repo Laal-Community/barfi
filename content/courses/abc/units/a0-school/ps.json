@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ښوونځي توکي",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Book",
+        "📕"
+      ],
+      [
+        "Bag",
+        "🎒"
+      ],
+      [
+        "Chair",
+        "🪑"
+      ],
+      [
+        "Pencil",
+        "✏️"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا یو قلم دی.»",
+    "order": [
+      "It's",
+      "a",
+      "pen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Book",
+      "options": [
+        "📕",
+        "🧽",
+        "🖊️"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🎒",
+      "options": [
+        "Desk",
+        "Bag",
+        "Ruler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څوکۍ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Chair",
+        "Book",
+        "Bag"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Pencil» څه مانا لري؟ 👂",
+      "speak": "Pencil",
+      "options": [
+        "قلم",
+        "بکس",
+        "پنسل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🖊️",
+      "options": [
+        "It's a bag.",
+        "It's a chair.",
+        "It's a pen."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "📏  It's a ruler.",
+      "speak": "It's a ruler.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a bag.",
+      "options": [
+        "🎒",
+        "✏️",
+        "🖊️"
+      ],
+      "answer": 0
+    }
+  ]
+}

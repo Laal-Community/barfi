@@ -1,112 +1,129 @@
 {
-  "title": "اعضای بدن",
+  "title": "اعضای بدن و درد",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "سر، دست، چشم و پا؛ بیا بدنت را به انگلیسی بشناسیم.",
+  "lead": "سر و دست را بلدی؛ حالا شانه، زانو، انگشت، پشت و گردن، و بگو کجایت درد می‌کند.",
   "concept": [
     {
-      "emoji": "🙂",
-      "term": "Head",
-      "meaning": "سر"
+      "emoji": "🤷",
+      "term": "Shoulder",
+      "meaning": "شانه"
     },
     {
-      "emoji": "✋",
-      "term": "Hand",
-      "meaning": "دست"
+      "emoji": "🦵",
+      "term": "Knee",
+      "meaning": "زانو"
     },
     {
-      "emoji": "👁️",
-      "term": "Eye",
-      "meaning": "چشم"
+      "emoji": "☝️",
+      "term": "Finger",
+      "meaning": "انگشت"
     },
     {
-      "emoji": "🦶",
-      "term": "Foot",
-      "meaning": "پا"
+      "emoji": "🧍",
+      "term": "Back",
+      "meaning": "پشت"
+    },
+    {
+      "emoji": "🦒",
+      "term": "Neck",
+      "meaning": "گردن"
+    },
+    {
+      "emoji": "🤕",
+      "term": "Hurt",
+      "meaning": "درد کردن"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "برای درد بگو: My + عضو بدن + hurts، مثلاً My head hurts. برای جمع: My feet hurt."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "Wash your hands.",
-          "meaning": "دست‌هایت را بشوی."
-        },
-        {
           "text": "My head hurts.",
           "meaning": "سرم درد می‌کند."
         },
         {
-          "text": "Barfi has blue eyes.",
-          "meaning": "برفی چشم‌های آبی دارد."
+          "text": "My knee hurts.",
+          "meaning": "زانویم درد می‌کند."
+        },
+        {
+          "text": "I have five fingers on each hand.",
+          "meaning": "هر دستم پنج انگشت دارد."
+        },
+        {
+          "text": "My back and neck hurt.",
+          "meaning": "پشت و گردنم درد می‌کند."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Head» یعنی چه؟",
+    "prompt": "«Shoulder» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "دست",
-      "سر",
-      "چشم"
+      "شانه",
+      "زانو",
+      "انگشت"
     ],
-    "answer": 1
+    "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«دست» به انگلیسی کدام است؟",
+      "prompt": "«زانو» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Hand",
-        "Eye",
-        "Foot"
+        "Back",
+        "Knee",
+        "Finger"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Foot",
+      "speak": "Back",
       "options": [
-        "سر",
-        "دست",
-        "پا"
+        "زانو",
+        "پشت",
+        "شانه"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Wash your hands.» یعنی «سرم درد می‌کند.».",
+      "prompt": "«My head hurts.» یعنی «زانویم درد می‌کند.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Wash your hands.",
+      "speak": "My head hurts.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«My head hurts.» یعنی «سرم درد می‌کند.».",
+      "prompt": "«I have five fingers on each hand.» یعنی «هر دستم پنج انگشت دارد.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "My head hurts.",
+      "speak": "I have five fingers on each hand.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «چشم»",
+      "prompt": "به انگلیسی بنویس: «انگشت»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "eye",
-        "eye"
+        "finger"
       ]
     }
   ]

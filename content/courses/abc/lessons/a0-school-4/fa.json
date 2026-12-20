@@ -1,0 +1,147 @@
+{
+  "title": "It's a pen.",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🖊️ It's a pen. — وسایل مکتب را با یک جملهٔ کوتاه بگو.",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "Book",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "📏",
+      "term": "Ruler",
+      "meaning": "خط‌کش"
+    },
+    {
+      "emoji": "✏️",
+      "term": "Pencil",
+      "meaning": "پنسل"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a book.",
+          "meaning": "این یک کتاب است."
+        },
+        {
+          "text": "It's a ruler.",
+          "meaning": "این یک خط‌کش است."
+        },
+        {
+          "text": "It's a pencil.",
+          "meaning": "این یک پنسل است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Book» یعنی چه؟ 👂",
+    "speak": "Book",
+    "options": [
+      "کتاب",
+      "چوکی",
+      "قلم"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "📕",
+      "options": [
+        "It's a chair.",
+        "It's a book.",
+        "It's a desk."
+      ],
+      "answer": 1,
+      "success": "It's a book.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a ruler.",
+      "options": [
+        "🗄️",
+        "📏",
+        "🎒"
+      ],
+      "answer": 1,
+      "success": "It's a ruler.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "✏️  It's a pencil.",
+      "speak": "It's a pencil.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "📏",
+      "options": [
+        "It's a ruler.",
+        "It's a pen.",
+        "It's an eraser."
+      ],
+      "answer": 0,
+      "success": "It's a ruler.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "📕  It's a pencil.",
+      "speak": "It's a pencil.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a pencil.",
+      "options": [
+        "✏️",
+        "🎒",
+        "🗄️"
+      ],
+      "answer": 0,
+      "success": "It's a pencil.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کتاب» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Pen",
+        "Book",
+        "Eraser"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

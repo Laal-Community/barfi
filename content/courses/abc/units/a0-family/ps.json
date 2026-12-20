@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "بیاکتنه: کورنۍ",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Mother",
+        "👩"
+      ],
+      [
+        "Brother",
+        "👦"
+      ],
+      [
+        "Grandma",
+        "👵"
+      ],
+      [
+        "Father",
+        "👨"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا زما مور ده.»",
+    "order": [
+      "This",
+      "is",
+      "my",
+      "mother."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Mother",
+      "options": [
+        "👩",
+        "👧",
+        "👦"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👦",
+      "options": [
+        "Brother",
+        "Sister",
+        "Grandma"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انا» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Baby",
+        "Sister",
+        "Grandma"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Father» څه مانا لري؟ 👂",
+      "speak": "Father",
+      "options": [
+        "نیکه",
+        "مور",
+        "پلار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👧",
+      "options": [
+        "This is my grandma.",
+        "This is my sister.",
+        "This is my brother."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👴  This is my grandpa.",
+      "speak": "This is my grandpa.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is my brother.",
+      "options": [
+        "👦",
+        "👨",
+        "👵"
+      ],
+      "answer": 0
+    }
+  ]
+}

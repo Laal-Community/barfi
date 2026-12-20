@@ -1,0 +1,105 @@
+{
+  "review": {
+    "title": "بیاکتنه: رنګونه",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Red",
+        "🔴"
+      ],
+      [
+        "Green",
+        "🟢"
+      ],
+      [
+        "Pink",
+        "💗"
+      ],
+      [
+        "Yellow",
+        "🟡"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «سپین دی.»",
+    "order": [
+      "It's",
+      "white."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Red",
+      "options": [
+        "⚪",
+        "🔴",
+        "⚫"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🟢",
+      "options": [
+        "Pink",
+        "Yellow",
+        "Green"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګلابي» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Black",
+        "Pink",
+        "Brown"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Yellow» څه مانا لري؟ 👂",
+      "speak": "Yellow",
+      "options": [
+        "ژېړ",
+        "شین",
+        "ګلابي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🔵",
+      "options": [
+        "It's blue.",
+        "It's red.",
+        "It's pink."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "⚫  It's black.",
+      "speak": "It's black.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's green.",
+      "options": [
+        "⚫",
+        "🟢",
+        "🟡"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "title": "This is my mother.",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "👩 This is my mother. — خپله کورنۍ وروپېژنه.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "👧",
+      "term": "Sister",
+      "meaning": "خور"
+    },
+    {
+      "emoji": "👴",
+      "term": "Grandpa",
+      "meaning": "نیکه"
+    },
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my father.",
+          "meaning": "دا زما پلار دی."
+        },
+        {
+          "text": "This is my sister.",
+          "meaning": "دا زما خور ده."
+        },
+        {
+          "text": "This is my grandpa.",
+          "meaning": "دا زما نیکه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Father» څه مانا لري؟ 👂",
+    "speak": "Father",
+    "options": [
+      "پلار",
+      "انا",
+      "مور"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👨",
+      "options": [
+        "This is my grandma.",
+        "This is my mother.",
+        "This is my father."
+      ],
+      "answer": 2,
+      "success": "This is my father.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is my sister.",
+      "options": [
+        "👩",
+        "👶",
+        "👧"
+      ],
+      "answer": 2,
+      "success": "This is my sister.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👴  This is my grandpa.",
+      "speak": "This is my grandpa.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👧",
+      "options": [
+        "This is my sister.",
+        "This is my brother.",
+        "This is my father."
+      ],
+      "answer": 0,
+      "success": "This is my sister.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👨  This is my grandpa.",
+      "speak": "This is my grandpa.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is my grandpa.",
+      "options": [
+        "👧",
+        "👴",
+        "👶"
+      ],
+      "answer": 1,
+      "success": "This is my grandpa.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پلار» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Grandma",
+        "Baby",
+        "Father"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

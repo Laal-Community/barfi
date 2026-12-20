@@ -1,7 +1,7 @@
 {
   "title": "حیوانات مزرعه",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "گوسفند، گاو، مرغ و بز.",
+  "lead": "گوسفند، بز، خر و مرغ؛ در مزرعه چه کار می‌کنند؟",
   "concept": [
     {
       "emoji": "🐑",
@@ -9,9 +9,14 @@
       "meaning": "گوسفند"
     },
     {
-      "emoji": "🐄",
-      "term": "Cow",
-      "meaning": "گاو"
+      "emoji": "🐐",
+      "term": "Goat",
+      "meaning": "بز"
+    },
+    {
+      "emoji": "🐴",
+      "term": "Donkey",
+      "meaning": "خر"
     },
     {
       "emoji": "🐔",
@@ -19,9 +24,14 @@
       "meaning": "مرغ"
     },
     {
-      "emoji": "🐐",
-      "term": "Goat",
-      "meaning": "بز"
+      "emoji": "🐓",
+      "term": "Rooster",
+      "meaning": "خروس"
+    },
+    {
+      "emoji": "🌾",
+      "term": "Farm",
+      "meaning": "مزرعه"
     }
   ],
   "sections": [
@@ -31,12 +41,16 @@
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "The cow gives milk.",
-          "meaning": "گاو شیر می‌دهد."
+          "text": "The goat gives milk.",
+          "meaning": "بز شیر می‌دهد."
         },
         {
           "text": "We have ten sheep.",
           "meaning": "ما ده گوسفند داریم."
+        },
+        {
+          "text": "The donkey carries wood.",
+          "meaning": "خر هیزم می‌برد."
         },
         {
           "text": "The chicken is in the garden.",
@@ -51,61 +65,61 @@
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "گاو",
+      "خر",
       "گوسفند",
-      "مرغ"
+      "بز"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«گاو» به انگلیسی کدام است؟",
+      "prompt": "«بز» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Cow",
         "Chicken",
-        "Goat"
+        "Goat",
+        "Donkey"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Goat",
+      "speak": "Chicken",
       "options": [
-        "بز",
+        "مرغ",
         "گوسفند",
-        "گاو"
+        "بز"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«The cow gives milk.» یعنی «ما ده گوسفند داریم.».",
+      "prompt": "«The goat gives milk.» یعنی «ما ده گوسفند داریم.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "The cow gives milk.",
+      "speak": "The goat gives milk.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«The chicken is in the garden.» یعنی «مرغ در باغچه است.».",
+      "prompt": "«The donkey carries wood.» یعنی «خر هیزم می‌برد.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "The chicken is in the garden.",
+      "speak": "The donkey carries wood.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «مرغ»",
+      "prompt": "به انگلیسی بنویس: «خر»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "chicken"
+        "donkey"
       ]
     }
   ]

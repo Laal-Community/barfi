@@ -1,12 +1,12 @@
 {
   "title": "څښاک",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "شیدې، د مېوو اوبه، قهوه او بوره.",
+  "lead": "شنه چای، د مېوو اوبه، قهوه او بوره.",
   "concept": [
     {
-      "emoji": "🥛",
-      "term": "Milk",
-      "meaning": "شیدې"
+      "emoji": "🍵",
+      "term": "Green tea",
+      "meaning": "شنه چای"
     },
     {
       "emoji": "🧃",
@@ -31,8 +31,8 @@
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "I drink milk.",
-          "meaning": "زه شیدې څښم."
+          "text": "I drink green tea.",
+          "meaning": "زه شنه چای څښم."
         },
         {
           "text": "Tea with sugar, please.",
@@ -47,13 +47,13 @@
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Milk» څه مانا لري؟",
+    "prompt": "«Green tea» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "د مېوو اوبه",
-      "شیدې",
-      "قهوه"
+      "قهوه",
+      "شنه چای",
+      "د مېوو اوبه"
     ],
     "answer": 1
   },
@@ -77,18 +77,18 @@
       "retry": "یو ځل بیا کلمې وګوره.",
       "speak": "Sugar",
       "options": [
-        "بوره",
-        "شیدې",
-        "د مېوو اوبه"
+        "شنه چای",
+        "د مېوو اوبه",
+        "بوره"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«I drink milk.» یعنې «چای له بورې سره، مهرباني.».",
+      "prompt": "«I drink green tea.» یعنې «چای له بورې سره، مهرباني.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I drink milk.",
+      "speak": "I drink green tea.",
       "answer": false
     },
     {

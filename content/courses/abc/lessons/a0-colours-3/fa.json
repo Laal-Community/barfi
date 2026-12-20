@@ -1,0 +1,136 @@
+{
+  "title": "نارنجی، گلابی، نصواری",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🟠 💗 🟤 — orange, pink, brown",
+  "concept": [
+    {
+      "emoji": "🟠",
+      "term": "Orange",
+      "meaning": "نارنجی"
+    },
+    {
+      "emoji": "💗",
+      "term": "Pink",
+      "meaning": "گلابی"
+    },
+    {
+      "emoji": "🟤",
+      "term": "Brown",
+      "meaning": "نصواری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's orange.",
+          "meaning": "نارنجی است."
+        },
+        {
+          "text": "It's pink.",
+          "meaning": "گلابی است."
+        },
+        {
+          "text": "It's brown.",
+          "meaning": "نصواری است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Orange» یعنی چه؟ 👂",
+    "speak": "Orange",
+    "options": [
+      "نارنجی",
+      "سرخ",
+      "سیاه"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Pink",
+      "options": [
+        "🟤",
+        "🟠",
+        "💗"
+      ],
+      "answer": 2,
+      "success": "💗 Pink",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نصواری» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Brown",
+        "Green",
+        "Pink"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🟤",
+      "options": [
+        "Yellow",
+        "Orange",
+        "Brown"
+      ],
+      "answer": 2,
+      "success": "🟤 Brown",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Orange",
+      "options": [
+        "🟠",
+        "🔵",
+        "🟤"
+      ],
+      "answer": 0,
+      "success": "🟠 Orange",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pink» یعنی «نارنجی».",
+      "speak": "Pink",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Brown» یعنی «نصواری».",
+      "speak": "Brown",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گلابی» 💗",
+      "answer": [
+        "pink"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

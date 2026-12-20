@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "بیاکتنه: بدن",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Head",
+        "🧑"
+      ],
+      [
+        "Nose",
+        "👃"
+      ],
+      [
+        "Hands",
+        "🙌"
+      ],
+      [
+        "Eyes",
+        "👀"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا زما سترګې دي.»",
+    "order": [
+      "These",
+      "are",
+      "my",
+      "eyes."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Head",
+      "options": [
+        "🦶",
+        "👂",
+        "🧑"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👃",
+      "options": [
+        "Ears",
+        "Eyes",
+        "Nose"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لاسونه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Head",
+        "Nose",
+        "Hands"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Eyes» څه مانا لري؟ 👂",
+      "speak": "Eyes",
+      "options": [
+        "پوزه",
+        "سترګې",
+        "غوږونه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👄",
+      "options": [
+        "This is my mouth.",
+        "These are my eyes.",
+        "This is my head."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🦶  These are my feet.",
+      "speak": "These are my feet.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is my nose.",
+      "options": [
+        "👃",
+        "👂",
+        "👀"
+      ],
+      "answer": 0
+    }
+  ]
+}

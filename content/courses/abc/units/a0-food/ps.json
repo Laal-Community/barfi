@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "بیاکتنه: خواړه",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Apple",
+        "🍎"
+      ],
+      [
+        "Bread",
+        "🍞"
+      ],
+      [
+        "Milk",
+        "🥛"
+      ],
+      [
+        "Banana",
+        "🍌"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه مڼې خوښوم.»",
+    "order": [
+      "I",
+      "like",
+      "apples."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Apple",
+      "options": [
+        "🥚",
+        "🥛",
+        "🍎"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🍞",
+      "options": [
+        "Banana",
+        "Bread",
+        "Egg"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شیدې» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Water",
+        "Milk",
+        "Egg"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Banana» څه مانا لري؟ 👂",
+      "speak": "Banana",
+      "options": [
+        "کېله",
+        "هګۍ",
+        "اوبه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🥚",
+      "options": [
+        "I like eggs.",
+        "I like water.",
+        "I like bananas."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "💧  I like water.",
+      "speak": "I like water.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "I like bread.",
+      "options": [
+        "🍞",
+        "🥛",
+        "💧"
+      ],
+      "answer": 0
+    }
+  ]
+}

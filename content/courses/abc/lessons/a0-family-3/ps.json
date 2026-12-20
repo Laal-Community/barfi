@@ -1,0 +1,127 @@
+{
+  "title": "انا او نیکه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "👵 👴 — grandma, grandpa",
+  "concept": [
+    {
+      "emoji": "👵",
+      "term": "Grandma",
+      "meaning": "انا"
+    },
+    {
+      "emoji": "👴",
+      "term": "Grandpa",
+      "meaning": "نیکه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my grandma.",
+          "meaning": "دا زما انا ده."
+        },
+        {
+          "text": "This is my grandpa.",
+          "meaning": "دا زما نیکه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Grandma» څه مانا لري؟ 👂",
+    "speak": "Grandma",
+    "options": [
+      "انا",
+      "مور",
+      "ورور"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Grandpa",
+      "options": [
+        "👵",
+        "👩",
+        "👴"
+      ],
+      "answer": 2,
+      "success": "👴 Grandpa",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انا» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Baby",
+        "Grandma",
+        "Brother"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👴",
+      "options": [
+        "Grandpa",
+        "Brother",
+        "Baby"
+      ],
+      "answer": 0,
+      "success": "👴 Grandpa",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Grandma",
+      "options": [
+        "👨",
+        "👵",
+        "👦"
+      ],
+      "answer": 1,
+      "success": "👵 Grandma",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grandpa» یعنې «انا».",
+      "speak": "Grandpa",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grandpa» یعنې «نیکه».",
+      "speak": "Grandpa",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «انا» 👵",
+      "answer": [
+        "grandma"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

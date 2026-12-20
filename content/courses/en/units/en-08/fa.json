@@ -4,8 +4,8 @@
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
-        "Book",
-        "کتاب"
+        "Open your book",
+        "کتابت را باز کن"
       ],
       [
         "Boy",
@@ -16,98 +16,98 @@
         "ریاضی"
       ],
       [
-        "Pen",
-        "قلم"
+        "Close the door",
+        "دروازه را ببند"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «ریاضی را دوست دارم.»",
+    "orderTitle": "این جمله را بساز: «گوش کن و تکرار کن.»",
     "order": [
-      "I",
-      "like",
-      "math."
+      "Listen",
+      "and",
+      "repeat."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Pen» یعنی چه؟",
-      "speak": "Pen",
+      "prompt": "«Open your book» یعنی چه؟",
+      "speak": "Open your book",
       "options": [
-        "معلم",
-        "قلم",
-        "شاگرد"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«شاگرد» به انگلیسی کدام است؟",
-      "options": [
-        "Book",
-        "Teacher",
-        "Student"
+        "دروازه را ببند",
+        "بنشین",
+        "کتابت را باز کن"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«Girl» یعنی چه؟",
-      "speak": "Girl",
+      "prompt": "«دروازه را ببند» به انگلیسی کدام است؟",
       "options": [
+        "Sit down",
+        "Open your book",
+        "Close the door"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Boy» یعنی چه؟",
+      "speak": "Boy",
+      "options": [
+        "دختر",
         "کودکان",
-        "مردم",
-        "دختر"
+        "پسر"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«مردم» به انگلیسی کدام است؟",
+      "prompt": "«دختر» به انگلیسی کدام است؟",
       "options": [
-        "People",
-        "Boy",
-        "Children"
+        "Girl",
+        "Children",
+        "Boy"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«Computer» یعنی چه؟",
-      "speak": "Computer",
+      "prompt": "«Math» یعنی چه؟",
+      "speak": "Math",
       "options": [
-        "کارخانگی",
-        "درس",
-        "کمپیوتر"
+        "ریاضی",
+        "کمپیوتر",
+        "کارخانگی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کمپیوتر» به انگلیسی کدام است؟",
+      "options": [
+        "Homework",
+        "Math",
+        "Computer"
       ],
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«درس» به انگلیسی کدام است؟",
-      "options": [
-        "Math",
-        "Lesson",
-        "Homework"
-      ],
-      "answer": 1
-    },
-    {
       "type": "tf",
-      "prompt": "«Do your homework.» یعنی «کارخانگی‌ات را انجام بده.».",
-      "speak": "Do your homework.",
+      "prompt": "«The children are happy.» یعنی «کودکان خوشحال هستند.».",
+      "speak": "The children are happy.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«Open your book.» یعنی «او شاگرد خوبی است.».",
-      "speak": "Open your book.",
+      "prompt": "«Please open your book.» یعنی «گوش کن و تکرار کن.».",
+      "speak": "Please open your book.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «پسر»",
+      "prompt": "به انگلیسی بنویس: «کارخانگی»",
       "answer": [
-        "boy"
+        "homework"
       ]
     }
   ]

@@ -1,0 +1,136 @@
+{
+  "title": "سر، چشم‌ها، گوش‌ها",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🧑 👀 👂 — head, eyes, ears",
+  "concept": [
+    {
+      "emoji": "🧑",
+      "term": "Head",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👀",
+      "term": "Eyes",
+      "meaning": "چشم‌ها"
+    },
+    {
+      "emoji": "👂",
+      "term": "Ears",
+      "meaning": "گوش‌ها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my head.",
+          "meaning": "این سرِ من است."
+        },
+        {
+          "text": "These are my eyes.",
+          "meaning": "این‌ها چشم‌های من است."
+        },
+        {
+          "text": "These are my ears.",
+          "meaning": "این‌ها گوش‌های من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Head» یعنی چه؟ 👂",
+    "speak": "Head",
+    "options": [
+      "بینی",
+      "سر",
+      "چشم‌ها"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Eyes",
+      "options": [
+        "👃",
+        "🦶",
+        "👀"
+      ],
+      "answer": 2,
+      "success": "👀 Eyes",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گوش‌ها» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Mouth",
+        "Ears",
+        "Head"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👂",
+      "options": [
+        "Eyes",
+        "Nose",
+        "Ears"
+      ],
+      "answer": 2,
+      "success": "👂 Ears",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Head",
+      "options": [
+        "🧑",
+        "👀",
+        "🙌"
+      ],
+      "answer": 0,
+      "success": "🧑 Head",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eyes» یعنی «سر».",
+      "speak": "Eyes",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ears» یعنی «گوش‌ها».",
+      "speak": "Ears",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سر» 🧑",
+      "answer": [
+        "head"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

@@ -1,13 +1,8 @@
 {
-  "title": "میوه‌ها",
+  "title": "میوه: چندتا و چقدر؟",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "افغانستان میوه‌های خوشمزه دارد. نامشان را به انگلیسی یاد بگیر.",
+  "lead": "در بازار میوه بخر: یک کیلو انگور، چند زردآلو، و بپرس «How many?»",
   "concept": [
-    {
-      "emoji": "🍎",
-      "term": "Apple",
-      "meaning": "سیب"
-    },
     {
       "emoji": "🍇",
       "term": "Grapes",
@@ -19,94 +14,116 @@
       "meaning": "تربوز"
     },
     {
-      "emoji": "🍌",
-      "term": "Banana",
-      "meaning": "کیله"
+      "emoji": "🔴",
+      "term": "Pomegranate",
+      "meaning": "انار"
+    },
+    {
+      "emoji": "🍑",
+      "term": "Apricot",
+      "meaning": "زردآلو"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "A kilo of",
+      "meaning": "یک کیلو"
+    },
+    {
+      "emoji": "🔢",
+      "term": "How many",
+      "meaning": "چندتا"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "برای چیزهای شمردنی: How many apricots? (چند زردآلو؟). برای وزن: a kilo of grapes (یک کیلو انگور)."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "Grapes are sweet.",
-          "meaning": "انگور شیرین است."
+          "text": "A kilo of grapes, please.",
+          "meaning": "یک کیلو انگور، لطفاً."
         },
         {
-          "text": "I eat an apple.",
-          "meaning": "من یک سیب می‌خورم."
+          "text": "How many apricots do you want?",
+          "meaning": "چند زردآلو می‌خواهی؟"
         },
         {
-          "text": "Two bananas, please.",
-          "meaning": "دو کیله، لطفاً."
+          "text": "Kandahar pomegranates are sweet.",
+          "meaning": "انارهای قندهار شیرین هستند."
+        },
+        {
+          "text": "Two watermelons, please.",
+          "meaning": "دو تربوز، لطفاً."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Apple» یعنی چه؟",
+    "prompt": "«Grapes» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
       "انگور",
       "تربوز",
-      "سیب"
+      "انار"
     ],
-    "answer": 2
+    "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«انگور» به انگلیسی کدام است؟",
+      "prompt": "«تربوز» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Watermelon",
-        "Grapes",
-        "Banana"
+        "Pomegranate",
+        "Apricot",
+        "Watermelon"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Banana",
+      "speak": "Apricot",
       "options": [
-        "کیله",
-        "سیب",
-        "انگور"
+        "زردآلو",
+        "انگور",
+        "تربوز"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Grapes are sweet.» یعنی «من یک سیب می‌خورم.».",
+      "prompt": "«A kilo of grapes, please.» یعنی «چند زردآلو می‌خواهی؟».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Grapes are sweet.",
+      "speak": "A kilo of grapes, please.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I eat an apple.» یعنی «من یک سیب می‌خورم.».",
+      "prompt": "«Kandahar pomegranates are sweet.» یعنی «انارهای قندهار شیرین هستند.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I eat an apple.",
+      "speak": "Kandahar pomegranates are sweet.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «تربوز»",
+      "prompt": "به انگلیسی بنویس: «انار»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "watermelon",
-        "watermelon"
+        "pomegranate"
       ]
     }
   ]

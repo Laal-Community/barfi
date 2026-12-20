@@ -1,0 +1,127 @@
+{
+  "title": "پوزه او خوله",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "👃 👄 — nose, mouth",
+  "concept": [
+    {
+      "emoji": "👃",
+      "term": "Nose",
+      "meaning": "پوزه"
+    },
+    {
+      "emoji": "👄",
+      "term": "Mouth",
+      "meaning": "خوله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my nose.",
+          "meaning": "دا زما پوزه ده."
+        },
+        {
+          "text": "This is my mouth.",
+          "meaning": "دا زما خوله ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nose» څه مانا لري؟ 👂",
+    "speak": "Nose",
+    "options": [
+      "پوزه",
+      "غوږونه",
+      "خوله"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Mouth",
+      "options": [
+        "👄",
+        "👂",
+        "👀"
+      ],
+      "answer": 0,
+      "success": "👄 Mouth",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پوزه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Eyes",
+        "Ears",
+        "Nose"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👄",
+      "options": [
+        "Head",
+        "Hands",
+        "Mouth"
+      ],
+      "answer": 2,
+      "success": "👄 Mouth",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Nose",
+      "options": [
+        "👂",
+        "👃",
+        "👄"
+      ],
+      "answer": 1,
+      "success": "👃 Nose",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mouth» یعنې «پوزه».",
+      "speak": "Mouth",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mouth» یعنې «خوله».",
+      "speak": "Mouth",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پوزه» 👃",
+      "answer": [
+        "nose"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

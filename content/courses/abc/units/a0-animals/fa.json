@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "مرور: حیوانات",
+    "intro": "هر کلمه را به تصویرش وصل کن 🔗",
+    "pairs": [
+      [
+        "Cat",
+        "🐱"
+      ],
+      [
+        "Fish",
+        "🐟"
+      ],
+      [
+        "Horse",
+        "🐴"
+      ],
+      [
+        "Duck",
+        "🦆"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این یک پشک است.»",
+    "order": [
+      "It's",
+      "a",
+      "cat."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Cat",
+      "options": [
+        "🐟",
+        "🐶",
+        "🐱"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🐟",
+      "options": [
+        "Fish",
+        "Bird",
+        "Cat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسپ» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Horse",
+        "Cow",
+        "Cat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Duck» یعنی چه؟ 👂",
+      "speak": "Duck",
+      "options": [
+        "مرغابی",
+        "گاو",
+        "خرگوش"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🐶",
+      "options": [
+        "It's a dog.",
+        "It's a duck.",
+        "It's a cat."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🐰  It's a rabbit.",
+      "speak": "It's a rabbit.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a fish.",
+      "options": [
+        "🐟",
+        "🦆",
+        "🐰"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,6 +1,9 @@
-// The children's alphabet course (under 6): one letter per lesson, met big and small with one picture word, then only
-// taps (2 choices, 3 at most) and finger tracing whose help goes down from full help to none. Nothing to read, type
-// or translate, letters that look or sound alike kept apart until the end, and every step stays at letter level.
+// The A0 starter course, in two parts.
+// 1. The alphabet: one letter per lesson, met big and small with one picture word, then only taps (2 choices, 3 at
+//    most) and finger tracing whose help goes down from full help to none. Nothing to read, type or translate,
+//    letters that look or sound alike kept apart until the end, and every step stays at letter level.
+// 2. First words: small picture-word units (numbers, colours, family, animals, school things, body, food) with one
+//    tiny fixed sentence pattern each, listening on every word, and a final A0 review. Still tier 0: nothing generated.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,17 +19,22 @@ const meta = CourseSchema.parse(read(join(root, "course.json")));
 const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const lesson = (id: string, lang: string) => LessonSchema.parse(read(join(root, "lessons", id, `${lang}.json`)));
 const unitFile = (id: string, lang: string) => UnitFileSchema.parse(read(join(root, "units", id, `${lang}.json`)));
-const letterUnits = meta.units.filter((u) => u.id !== "abc-final");
+const ALPHABET_UNITS = ["abc-1", "abc-2", "abc-3", "abc-4", "abc-5", "abc-6", "abc-final"];
+const WORD_UNITS = ["a0-numbers", "a0-colours", "a0-family", "a0-animals", "a0-school", "a0-body", "a0-food", "a0-final"];
+const alphabetUnits = meta.units.filter((u) => ALPHABET_UNITS.includes(u.id));
+const wordUnits = meta.units.filter((u) => WORD_UNITS.includes(u.id));
+const letterUnits = alphabetUnits.filter((u) => u.id !== "abc-final");
 const letterLessons = letterUnits.flatMap((u) => u.lessons.filter((l) => !l.endsWith("-play")));
 const LOOK_ALIKE = ["bdpq", "BDPR", "mnhu", "MNW", "ijl", "EF"];
 const words = (s: string) => s.trim().split(/\s+/).length;
 const isTrace = (q: Question): q is Extract<Question, { type: "trace" }> => q.type === "trace";
 
-describe("children's alphabet course", () => {
-  it("is read aloud in English: six units of four or five letters and a final unit over the whole alphabet", () => {
+describe("A0 starter: the alphabet", () => {
+  it("is read aloud in English: six units of four or five letters and a final unit over the whole alphabet, then the first words", () => {
     expect(meta.speech).toBe("en-US");
-    expect(meta.units.map((u) => u.id)).toEqual(["abc-1", "abc-2", "abc-3", "abc-4", "abc-5", "abc-6", "abc-final"]);
-    expect(meta.sections?.map((s) => s.level.fa)).toEqual(["A0"]);
+    expect(meta.units.map((u) => u.id)).toEqual([...ALPHABET_UNITS, ...WORD_UNITS]);
+    expect(meta.sections?.map((s) => s.level.fa)).toEqual(["A0", "A0"]);
+    expect(meta.sections?.map((s) => s.units)).toEqual([ALPHABET_UNITS, WORD_UNITS]);
     for (const u of letterUnits) {
       const letters = u.lessons.filter((l) => !l.endsWith("-play"));
       expect(letters.length, u.id).toBeGreaterThanOrEqual(4);
@@ -73,7 +81,7 @@ describe("children's alphabet course", () => {
 
     it(`asks nothing to read, type or translate: only taps on letters and pictures, and tracing (${lang})`, () => {
       const all: [string, Question][] = [];
-      for (const u of meta.units) {
+      for (const u of alphabetUnits) {
         for (const id of u.lessons) lesson(id, lang).practice.forEach((q) => all.push([id, q]));
         unitFile(u.id, lang).exam.forEach((q) => all.push([`exam-${u.id}`, q]));
       }
@@ -92,7 +100,7 @@ describe("children's alphabet course", () => {
     });
 
     it(`starts with two choices and never offers look-alike letters together before the final unit (${lang})`, () => {
-      meta.units.forEach((u, ui) => {
+      alphabetUnits.forEach((u, ui) => {
         for (const id of u.lessons) for (const q of lesson(id, lang).practice) {
           if (q.type !== "mcq") continue;
           if (ui < 3) expect(q.options.length, id).toBe(2);
@@ -103,7 +111,7 @@ describe("children's alphabet course", () => {
     });
 
     it(`traces every letter, big and small, at least three times with less help each time (${lang})`, () => {
-      const order = meta.units.flatMap((u) => u.lessons); // the order of the path
+      const order = alphabetUnits.flatMap((u) => u.lessons); // the order of the path
       const levels = new Map<string, number[]>();
       for (const id of order) for (const q of lesson(id, lang).practice) if (isTrace(q)) levels.set(q.letter, [...(levels.get(q.letter) ?? []), q.level]);
       for (const x of [...ABC, ...ABC.map((y) => y.toLowerCase())]) {
@@ -135,7 +143,7 @@ describe("children's alphabet course", () => {
     });
 
     it(`keeps reviews and exams short and gentle (${lang})`, () => {
-      for (const u of meta.units) {
+      for (const u of alphabetUnits) {
         const f = unitFile(u.id, lang);
         expect(f.exam.length, u.id).toBeLessThanOrEqual(8);
         expect(f.review.order.length, u.id).toBeLessThanOrEqual(4);
@@ -150,6 +158,7 @@ describe("children's alphabet course", () => {
       const c = await loadCourse("abc", lang);
       c.units.forEach((u, i) => {
         expect(tierOf(c, i), u.id).toBe(0);
+        if (!ALPHABET_UNITS.includes(u.id)) return;
         u.lessons.forEach((id, k) => {
           for (const o of [{ speech: true, speaking: true }, { speech: false, speaking: false }]) {
             const steps = lessonExercises(c, id, i, k, o);
@@ -159,6 +168,79 @@ describe("children's alphabet course", () => {
               expect(sizeOfStep(s), id).toBe("word");
             }
           }
+        });
+      });
+    }
+  });
+});
+
+describe("A0 starter: first words", () => {
+  it("has seven picture-word units of four lessons and a play lesson, and a final A0 review of five lessons", () => {
+    for (const u of wordUnits) {
+      if (u.id === "a0-final") expect(u.lessons, u.id).toEqual([1, 2, 3, 4, 5].map((n) => `a0-final-${n}`));
+      else expect(u.lessons, u.id).toEqual([1, 2, 3, 4].map((n) => `${u.id}-${n}`).concat(`${u.id}-play`));
+    }
+  });
+
+  for (const lang of LANGS) {
+    it(`meets each word with a picture and its meaning, in tiny fixed sentences with no grammar (${lang})`, () => {
+      for (const u of wordUnits) for (const id of u.lessons) {
+        const l = lesson(id, lang);
+        expect(l.concept.length, id).toBeGreaterThanOrEqual(2);
+        expect(l.concept.length, id).toBeLessThanOrEqual(5);
+        for (const c of l.concept) {
+          expect(c.emoji, `${id}: ${c.term}`).toMatch(/\p{Extended_Pictographic}|\u20E3/u); // a picture or a number key
+          expect(words(c.term), `${id}: ${c.term}`).toBeLessThanOrEqual(2);
+        }
+        expect(l.sections.length, id).toBe(1);
+        expect(l.sections[0].steps, id).toBeUndefined();
+        const phrases = l.sections[0].phrases ?? [];
+        expect(phrases.length, id).toBeGreaterThanOrEqual(2);
+        for (const p of phrases) expect(words(p.text), `${id}: ${p.text}`).toBeLessThanOrEqual(5);
+      }
+    });
+
+    it(`keeps every word lesson to taps, true/false and one short word to type, with listening throughout (${lang})`, () => {
+      for (const u of wordUnits) for (const id of u.lessons) {
+        const l = lesson(id, lang);
+        expect(l.challenge?.speak, `${id}: the challenge is heard`).toBeTruthy();
+        expect(l.practice.length, id).toBeGreaterThanOrEqual(5);
+        expect(l.practice.length, id).toBeLessThanOrEqual(8);
+        expect(l.practice.filter((q) => !!q.speak).length, `${id}: listening`).toBeGreaterThanOrEqual(3);
+        expect(l.practice.filter((q) => q.type === "fill").length, id).toBeLessThanOrEqual(1);
+        for (const q of l.practice) {
+          expect(["mcq", "tf", "fill"], id).toContain(q.type);
+          expect(q.passage, id).toBeUndefined();
+          expect(q.sentence, id).toBeUndefined();
+          if (q.type === "mcq") expect(q.options.length, id).toBeLessThanOrEqual(3);
+          if (q.type === "fill") for (const a of q.answer) expect(words(a), `${id}: ${a}`).toBe(1);
+        }
+      }
+    });
+
+    it(`ends each word unit with a short review: words to their pictures and a short exam (${lang})`, () => {
+      for (const u of wordUnits) {
+        const f = unitFile(u.id, lang);
+        expect(f.exam.length, u.id).toBeLessThanOrEqual(8);
+        expect(f.review.order.length, u.id).toBeLessThanOrEqual(5);
+        for (const [word, pic] of f.review.pairs) { expect(word).toMatch(/^[A-Z][a-z]+$/); expect(pic).toMatch(/\p{Extended_Pictographic}|^\d+$/u); }
+        for (const q of f.exam) expect(["mcq", "tf", "fill"], u.id).toContain(q.type);
+      }
+    });
+  }
+
+  it("stays at word level on the difficulty curve: tier 0, the lesson's own questions and nothing generated", async () => {
+    for (const lang of LANGS) {
+      const c = await loadCourse("abc", lang);
+      c.units.forEach((u, i) => {
+        if (!WORD_UNITS.includes(u.id)) return;
+        expect(tierOf(c, i), u.id).toBe(0);
+        u.lessons.forEach((id, k) => {
+          const steps = lessonExercises(c, id, i, k, { speech: true, speaking: true });
+          const own = steps.filter((s) => s.kind === "question");
+          expect(own.length, id).toBe(c.lessons[id].practice.length + 1); // the challenge and every practice question
+          for (const s of steps) expect(["question", "pairs", "arrange", "listen", "speak"], id).toContain(s.kind);
+          for (const s of steps) if ("id" in s && typeof s.id === "string") expect(s.id.includes("~"), id).toBe(false);
         });
       });
     }

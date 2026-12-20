@@ -1,0 +1,136 @@
+{
+  "title": "اعداد ۱ تا ۳",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "1️⃣ 2️⃣ 3️⃣ — one, two, three",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "One",
+      "meaning": "یک"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Two",
+      "meaning": "دو"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "سه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "One, two, three.",
+          "meaning": "یک، دو، سه."
+        },
+        {
+          "text": "How many? Two.",
+          "meaning": "چندتا؟ دوتا."
+        },
+        {
+          "text": "Three books.",
+          "meaning": "سه کتاب."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«One» یعنی چه؟ 👂",
+    "speak": "One",
+    "options": [
+      "شش",
+      "نُه",
+      "یک"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Two",
+      "options": [
+        "5",
+        "2",
+        "9"
+      ],
+      "answer": 1,
+      "success": "2 Two",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سه» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Three",
+        "Seven",
+        "Two"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "3",
+      "options": [
+        "Three",
+        "Eight",
+        "One"
+      ],
+      "answer": 0,
+      "success": "3 Three",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "One",
+      "options": [
+        "3",
+        "1",
+        "9"
+      ],
+      "answer": 1,
+      "success": "1 One",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Two» یعنی «یک».",
+      "speak": "Two",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Three» یعنی «سه».",
+      "speak": "Three",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «یک» 1",
+      "answer": [
+        "one"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

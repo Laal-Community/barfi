@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "بیاکتنه: شمېرې له ۱ تر ۱۰",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "One",
+        "1"
+      ],
+      [
+        "Four",
+        "4"
+      ],
+      [
+        "Seven",
+        "7"
+      ],
+      [
+        "Ten",
+        "10"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «څو دانې؟ اته.»",
+    "order": [
+      "How",
+      "many?",
+      "Eight."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "One",
+      "options": [
+        "7",
+        "10",
+        "1"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "4",
+      "options": [
+        "Four",
+        "Three",
+        "Five"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اووه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Two",
+        "Three",
+        "Seven"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ten» څه مانا لري؟ 👂",
+      "speak": "Ten",
+      "options": [
+        "لس",
+        "اووه",
+        "دوه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څو دانې دي؟ وې شمېره او ټک کړه 👆",
+      "quote": "🍎🍎🍎",
+      "speak": "How many?",
+      "options": [
+        "Ten",
+        "Three",
+        "One"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "⭐⭐⭐⭐⭐⭐  How many? Six.",
+      "speak": "How many? Six.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "How many? Four.",
+      "options": [
+        "5",
+        "4",
+        "2"
+      ],
+      "answer": 1
+    }
+  ]
+}

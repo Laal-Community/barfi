@@ -1,0 +1,161 @@
+{
+  "title": "لوبه: کورنۍ",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "د کورنۍ ټول غړي یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "Brother",
+      "meaning": "ورور"
+    },
+    {
+      "emoji": "👵",
+      "term": "Grandma",
+      "meaning": "انا"
+    },
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مور"
+    },
+    {
+      "emoji": "👶",
+      "term": "Baby",
+      "meaning": "ماشوم"
+    },
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پلار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my brother.",
+          "meaning": "دا زما ورور دی."
+        },
+        {
+          "text": "This is my grandma.",
+          "meaning": "دا زما انا ده."
+        },
+        {
+          "text": "This is the baby.",
+          "meaning": "دا ماشوم دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Brother» څه مانا لري؟ 👂",
+    "speak": "Brother",
+    "options": [
+      "خور",
+      "ورور",
+      "مور"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Brother",
+      "options": [
+        "👦",
+        "👵",
+        "👩"
+      ],
+      "answer": 0,
+      "success": "👦 Brother",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👵",
+      "options": [
+        "Grandma",
+        "Grandpa",
+        "Sister"
+      ],
+      "answer": 0,
+      "success": "👵 Grandma",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مور» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Brother",
+        "Father",
+        "Mother"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👶",
+      "options": [
+        "This is my mother.",
+        "This is the baby.",
+        "This is my brother."
+      ],
+      "answer": 1,
+      "success": "This is the baby.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is my father.",
+      "options": [
+        "👨",
+        "👶",
+        "👩"
+      ],
+      "answer": 0,
+      "success": "This is my father.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👵  This is my father.",
+      "speak": "This is my father.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👩  This is my mother.",
+      "speak": "This is my mother.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ماشوم» 👶",
+      "answer": [
+        "baby"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

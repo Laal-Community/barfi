@@ -1,0 +1,136 @@
+{
+  "title": "پیشو، سپی، مرغه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🐱 🐶 🐦 — cat, dog, bird",
+  "concept": [
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پیشو"
+    },
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سپی"
+    },
+    {
+      "emoji": "🐦",
+      "term": "Bird",
+      "meaning": "مرغه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a cat.",
+          "meaning": "دا یوه پیشو ده."
+        },
+        {
+          "text": "It's a dog.",
+          "meaning": "دا یو سپی دی."
+        },
+        {
+          "text": "It's a bird.",
+          "meaning": "دا یوه مرغه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Cat» څه مانا لري؟ 👂",
+    "speak": "Cat",
+    "options": [
+      "آس",
+      "پیشو",
+      "هیلۍ"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Dog",
+      "options": [
+        "🐱",
+        "🐦",
+        "🐶"
+      ],
+      "answer": 2,
+      "success": "🐶 Dog",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مرغه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Bird",
+        "Duck",
+        "Rabbit"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🐦",
+      "options": [
+        "Cat",
+        "Fish",
+        "Bird"
+      ],
+      "answer": 2,
+      "success": "🐦 Bird",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Cat",
+      "options": [
+        "🐱",
+        "🐶",
+        "🦆"
+      ],
+      "answer": 0,
+      "success": "🐱 Cat",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dog» یعنې «پیشو».",
+      "speak": "Dog",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bird» یعنې «مرغه».",
+      "speak": "Bird",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پیشو» 🐱",
+      "answer": [
+        "cat"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

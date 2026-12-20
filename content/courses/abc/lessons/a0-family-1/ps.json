@@ -1,0 +1,136 @@
+{
+  "title": "مور، پلار، ماشوم",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "👩 👨 👶 — mother, father, baby",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مور"
+    },
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "👶",
+      "term": "Baby",
+      "meaning": "ماشوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my mother.",
+          "meaning": "دا زما مور ده."
+        },
+        {
+          "text": "This is my father.",
+          "meaning": "دا زما پلار دی."
+        },
+        {
+          "text": "This is the baby.",
+          "meaning": "دا ماشوم دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mother» څه مانا لري؟ 👂",
+    "speak": "Mother",
+    "options": [
+      "مور",
+      "ورور",
+      "پلار"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Father",
+      "options": [
+        "👨",
+        "👦",
+        "👩"
+      ],
+      "answer": 0,
+      "success": "👨 Father",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماشوم» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Sister",
+        "Mother",
+        "Baby"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👶",
+      "options": [
+        "Grandma",
+        "Grandpa",
+        "Baby"
+      ],
+      "answer": 2,
+      "success": "👶 Baby",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Mother",
+      "options": [
+        "👶",
+        "👩",
+        "👵"
+      ],
+      "answer": 1,
+      "success": "👩 Mother",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Father» یعنې «مور».",
+      "speak": "Father",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Baby» یعنې «ماشوم».",
+      "speak": "Baby",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ماشوم» 👶",
+      "answer": [
+        "baby"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

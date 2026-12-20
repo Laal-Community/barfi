@@ -1,0 +1,105 @@
+{
+  "review": {
+    "title": "مرور: رنگ‌ها",
+    "intro": "هر کلمه را به تصویرش وصل کن 🔗",
+    "pairs": [
+      [
+        "Red",
+        "🔴"
+      ],
+      [
+        "Green",
+        "🟢"
+      ],
+      [
+        "Pink",
+        "💗"
+      ],
+      [
+        "Yellow",
+        "🟡"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سفید است.»",
+    "order": [
+      "It's",
+      "white."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Red",
+      "options": [
+        "⚪",
+        "🔴",
+        "⚫"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🟢",
+      "options": [
+        "Pink",
+        "Yellow",
+        "Green"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گلابی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Black",
+        "Pink",
+        "Brown"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Yellow» یعنی چه؟ 👂",
+      "speak": "Yellow",
+      "options": [
+        "زرد",
+        "آبی",
+        "گلابی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🔵",
+      "options": [
+        "It's blue.",
+        "It's red.",
+        "It's pink."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "⚫  It's black.",
+      "speak": "It's black.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's green.",
+      "options": [
+        "⚫",
+        "🟢",
+        "🟡"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "title": "ورور او خور",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "👦 👧 — brother, sister",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "Brother",
+      "meaning": "ورور"
+    },
+    {
+      "emoji": "👧",
+      "term": "Sister",
+      "meaning": "خور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my brother.",
+          "meaning": "دا زما ورور دی."
+        },
+        {
+          "text": "This is my sister.",
+          "meaning": "دا زما خور ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Brother» څه مانا لري؟ 👂",
+    "speak": "Brother",
+    "options": [
+      "مور",
+      "ورور",
+      "انا"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Sister",
+      "options": [
+        "👧",
+        "👦",
+        "👶"
+      ],
+      "answer": 0,
+      "success": "👧 Sister",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ورور» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Mother",
+        "Grandma",
+        "Brother"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👧",
+      "options": [
+        "Baby",
+        "Sister",
+        "Mother"
+      ],
+      "answer": 1,
+      "success": "👧 Sister",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Brother",
+      "options": [
+        "👶",
+        "👦",
+        "👵"
+      ],
+      "answer": 1,
+      "success": "👦 Brother",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sister» یعنې «ورور».",
+      "speak": "Sister",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sister» یعنې «خور».",
+      "speak": "Sister",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «خور» 👧",
+      "answer": [
+        "sister"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

@@ -12,103 +12,102 @@
         "کوه"
       ],
       [
-        "Cat",
-        "پشک"
+        "Lion",
+        "شیر"
       ],
       [
         "Summer",
         "تابستان"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «پشک خواب است.»",
+    "orderTitle": "این جمله را بساز: «تابستان گرم است.»",
     "order": [
-      "The",
-      "cat",
+      "Summer",
       "is",
-      "sleeping."
+      "hot."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Summer» یعنی چه؟",
-      "speak": "Summer",
+      "prompt": "«Spring» یعنی چه؟",
+      "speak": "Spring",
       "options": [
+        "تابستان",
         "خزان",
-        "زمستان",
-        "تابستان"
+        "بهار"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«زمستان» به انگلیسی کدام است؟",
+      "prompt": "«تابستان» به انگلیسی کدام است؟",
       "options": [
+        "Autumn",
         "Spring",
-        "Winter",
-        "Autumn"
+        "Summer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Mountain» یعنی چه؟",
+      "speak": "Mountain",
+      "options": [
+        "کوه",
+        "دریا",
+        "درخت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دریا» به انگلیسی کدام است؟",
+      "options": [
+        "Mountain",
+        "River",
+        "Tree"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«River» یعنی چه؟",
-      "speak": "River",
+      "prompt": "«Lion» یعنی چه؟",
+      "speak": "Lion",
       "options": [
-        "درخت",
-        "گل",
-        "دریا"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«گل» به انگلیسی کدام است؟",
-      "options": [
-        "Mountain",
-        "Tree",
-        "Flower"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Dog» یعنی چه؟",
-      "speak": "Dog",
-      "options": [
-        "سگ",
-        "اسپ",
-        "پرنده"
+        "شیر",
+        "فیل",
+        "شادی"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«پرنده» به انگلیسی کدام است؟",
+      "prompt": "«فیل» به انگلیسی کدام است؟",
       "options": [
-        "Bird",
-        "Cat",
-        "Horse"
+        "Lion",
+        "Elephant",
+        "Monkey"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I see a bird.» یعنی «یک پرنده می‌بینم.».",
-      "speak": "I see a bird.",
+      "prompt": "«The river is long.» یعنی «دریا دراز است.».",
+      "speak": "The river is long.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«Nowruz is in spring.» یعنی «زمستان را دوست دارم.».",
+      "prompt": "«Nowruz is in spring.» یعنی «تابستان گرم است.».",
       "speak": "Nowruz is in spring.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «کوه»",
+      "prompt": "به انگلیسی بنویس: «شادی»",
       "answer": [
-        "mountain"
+        "monkey"
       ]
     }
   ]

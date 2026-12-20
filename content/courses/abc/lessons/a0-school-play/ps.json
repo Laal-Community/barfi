@@ -1,0 +1,161 @@
+{
+  "title": "لوبه: د ښوونځي توکي",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "د ښوونځي ټول توکي یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "Bag",
+      "meaning": "بکس"
+    },
+    {
+      "emoji": "🗄️",
+      "term": "Desk",
+      "meaning": "مېز"
+    },
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "څوکۍ"
+    },
+    {
+      "emoji": "🧽",
+      "term": "Eraser",
+      "meaning": "رابړ"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a bag.",
+          "meaning": "دا یو بکس دی."
+        },
+        {
+          "text": "It's a chair.",
+          "meaning": "دا یوه څوکۍ ده."
+        },
+        {
+          "text": "It's a pen.",
+          "meaning": "دا یو قلم دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bag» څه مانا لري؟ 👂",
+    "speak": "Bag",
+    "options": [
+      "مېز",
+      "قلم",
+      "بکس"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Bag",
+      "options": [
+        "📏",
+        "🎒",
+        "🪑"
+      ],
+      "answer": 1,
+      "success": "🎒 Bag",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🗄️",
+      "options": [
+        "Desk",
+        "Pencil",
+        "Eraser"
+      ],
+      "answer": 0,
+      "success": "🗄️ Desk",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څوکۍ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Eraser",
+        "Chair",
+        "Ruler"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🧽",
+      "options": [
+        "It's an eraser.",
+        "It's a pencil.",
+        "It's a ruler."
+      ],
+      "answer": 0,
+      "success": "It's an eraser.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a pen.",
+      "options": [
+        "🪑",
+        "🗄️",
+        "🖊️"
+      ],
+      "answer": 2,
+      "success": "It's a pen.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🗄️  It's a pen.",
+      "speak": "It's a pen.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🪑  It's a chair.",
+      "speak": "It's a chair.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بکس» 🎒",
+      "answer": [
+        "bag"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

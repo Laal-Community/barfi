@@ -1,114 +1,115 @@
 {
   "review": {
-    "title": "مرور: اعداد",
+    "title": "مرور: اعداد ۱۱ تا ۱۰۰",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
-      [
-        "One",
-        "یک"
-      ],
-      [
-        "Six",
-        "شش"
-      ],
       [
         "Eleven",
         "یازده"
       ],
       [
-        "Two",
-        "دو"
+        "Twenty",
+        "بیست"
+      ],
+      [
+        "Seventy",
+        "هفتاد"
+      ],
+      [
+        "Twelve",
+        "دوازده"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من دوازده قلم دارم.»",
+    "orderTitle": "این جمله را بساز: «یازده جمع چهار می‌شود پانزده.»",
     "order": [
-      "I",
-      "have",
-      "twelve",
-      "pens."
+      "Eleven",
+      "plus",
+      "four",
+      "is",
+      "fifteen."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Two» یعنی چه؟",
-      "speak": "Two",
+      "prompt": "«Eleven» یعنی چه؟",
+      "speak": "Eleven",
       "options": [
-        "سه",
-        "دو",
-        "پنج"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«پنج» به انگلیسی کدام است؟",
-      "options": [
-        "One",
-        "Five",
-        "Three"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Seven» یعنی چه؟",
-      "speak": "Seven",
-      "options": [
-        "هفت",
-        "ده",
-        "عدد"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«عدد» به انگلیسی کدام است؟",
-      "options": [
-        "Six",
-        "Number",
-        "Ten"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Twelve» یعنی چه؟",
-      "speak": "Twelve",
-      "options": [
+        "یازده",
         "دوازده",
-        "پانزده",
-        "بیست"
+        "سیزده"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«بیست» به انگلیسی کدام است؟",
+      "prompt": "«دوازده» به انگلیسی کدام است؟",
       "options": [
         "Eleven",
-        "Twenty",
-        "Fifteen"
+        "Twelve",
+        "Thirteen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Twenty» یعنی چه؟",
+      "speak": "Twenty",
+      "options": [
+        "بیست",
+        "سی",
+        "چهل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سی» به انگلیسی کدام است؟",
+      "options": [
+        "Thirty",
+        "Forty",
+        "Twenty"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Seventy» یعنی چه؟",
+      "speak": "Seventy",
+      "options": [
+        "هشتاد",
+        "هفتاد",
+        "شصت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شصت» به انگلیسی کدام است؟",
+      "options": [
+        "Seventy",
+        "Sixty",
+        "Eighty"
       ],
       "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«There are twenty students.» یعنی «بیست شاگرد هست.».",
-      "speak": "There are twenty students.",
+      "prompt": "«There are thirty days in June.» یعنی «ماه جون سی روز دارد.».",
+      "speak": "There are thirty days in June.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«I have two books.» یعنی «یک، دو، سه، برو!».",
-      "speak": "I have two books.",
+      "prompt": "«My brother is thirteen years old.» یعنی «در صنف ما هجده شاگرد هست.».",
+      "speak": "My brother is thirteen years old.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «شش»",
+      "prompt": "به انگلیسی بنویس: «هشتاد»",
       "answer": [
-        "six"
+        "eighty"
       ]
     }
   ]

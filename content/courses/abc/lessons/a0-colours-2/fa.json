@@ -1,0 +1,136 @@
+{
+  "title": "سبز، سیاه، سفید",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🟢 ⚫ ⚪ — green, black, white",
+  "concept": [
+    {
+      "emoji": "🟢",
+      "term": "Green",
+      "meaning": "سبز"
+    },
+    {
+      "emoji": "⚫",
+      "term": "Black",
+      "meaning": "سیاه"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سفید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's green.",
+          "meaning": "سبز است."
+        },
+        {
+          "text": "It's black.",
+          "meaning": "سیاه است."
+        },
+        {
+          "text": "It's white.",
+          "meaning": "سفید است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Green» یعنی چه؟ 👂",
+    "speak": "Green",
+    "options": [
+      "سبز",
+      "آبی",
+      "نصواری"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Black",
+      "options": [
+        "🔵",
+        "🟡",
+        "⚫"
+      ],
+      "answer": 2,
+      "success": "⚫ Black",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سفید» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Green",
+        "Blue",
+        "White"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "⚪",
+      "options": [
+        "White",
+        "Blue",
+        "Pink"
+      ],
+      "answer": 0,
+      "success": "⚪ White",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Green",
+      "options": [
+        "⚪",
+        "🟢",
+        "🟤"
+      ],
+      "answer": 1,
+      "success": "🟢 Green",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Black» یعنی «سبز».",
+      "speak": "Black",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«White» یعنی «سفید».",
+      "speak": "White",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سبز» 🟢",
+      "answer": [
+        "green"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

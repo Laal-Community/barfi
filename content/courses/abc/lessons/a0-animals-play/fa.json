@@ -1,0 +1,161 @@
+{
+  "title": "بازی: حیوانات",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ حیوانات را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "🐰",
+      "term": "Rabbit",
+      "meaning": "خرگوش"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Duck",
+      "meaning": "مرغابی"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "گاو"
+    },
+    {
+      "emoji": "🐦",
+      "term": "Bird",
+      "meaning": "پرنده"
+    },
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پشک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a rabbit.",
+          "meaning": "این یک خرگوش است."
+        },
+        {
+          "text": "It's a cow.",
+          "meaning": "این یک گاو است."
+        },
+        {
+          "text": "It's a cat.",
+          "meaning": "این یک پشک است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Rabbit» یعنی چه؟ 👂",
+    "speak": "Rabbit",
+    "options": [
+      "سگ",
+      "پرنده",
+      "خرگوش"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Rabbit",
+      "options": [
+        "🐰",
+        "🦆",
+        "🐶"
+      ],
+      "answer": 0,
+      "success": "🐰 Rabbit",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🦆",
+      "options": [
+        "Duck",
+        "Horse",
+        "Dog"
+      ],
+      "answer": 0,
+      "success": "🦆 Duck",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گاو» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Cow",
+        "Horse",
+        "Rabbit"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🐦",
+      "options": [
+        "It's a bird.",
+        "It's a rabbit.",
+        "It's a fish."
+      ],
+      "answer": 0,
+      "success": "It's a bird.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a cat.",
+      "options": [
+        "🐱",
+        "🐰",
+        "🐄"
+      ],
+      "answer": 0,
+      "success": "It's a cat.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🦆  It's a cat.",
+      "speak": "It's a cat.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🐄  It's a cow.",
+      "speak": "It's a cow.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گاو» 🐄",
+      "answer": [
+        "cow"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

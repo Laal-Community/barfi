@@ -1,0 +1,127 @@
+{
+  "title": "څوکۍ او مېز",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🪑 🗄️ — chair, desk",
+  "concept": [
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "څوکۍ"
+    },
+    {
+      "emoji": "🗄️",
+      "term": "Desk",
+      "meaning": "مېز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a chair.",
+          "meaning": "دا یوه څوکۍ ده."
+        },
+        {
+          "text": "It's a desk.",
+          "meaning": "دا یو مېز دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Chair» څه مانا لري؟ 👂",
+    "speak": "Chair",
+    "options": [
+      "قلم",
+      "پنسل",
+      "څوکۍ"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Desk",
+      "options": [
+        "🎒",
+        "🗄️",
+        "📏"
+      ],
+      "answer": 1,
+      "success": "🗄️ Desk",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څوکۍ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Chair",
+        "Ruler",
+        "Bag"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🗄️",
+      "options": [
+        "Pencil",
+        "Desk",
+        "Book"
+      ],
+      "answer": 1,
+      "success": "🗄️ Desk",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Chair",
+      "options": [
+        "📕",
+        "🪑",
+        "🧽"
+      ],
+      "answer": 1,
+      "success": "🪑 Chair",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Desk» یعنې «څوکۍ».",
+      "speak": "Desk",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Desk» یعنې «مېز».",
+      "speak": "Desk",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مېز» 🗄️",
+      "answer": [
+        "desk"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

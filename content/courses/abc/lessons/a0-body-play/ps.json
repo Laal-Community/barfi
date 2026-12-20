@@ -1,0 +1,161 @@
+{
+  "title": "لوبه: بدن",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "د بدن ټول غړي یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "👄",
+      "term": "Mouth",
+      "meaning": "خوله"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Feet",
+      "meaning": "پښې"
+    },
+    {
+      "emoji": "👂",
+      "term": "Ears",
+      "meaning": "غوږونه"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Head",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👃",
+      "term": "Nose",
+      "meaning": "پوزه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my mouth.",
+          "meaning": "دا زما خوله ده."
+        },
+        {
+          "text": "These are my ears.",
+          "meaning": "دا زما غوږونه دي."
+        },
+        {
+          "text": "This is my head.",
+          "meaning": "دا زما سر دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mouth» څه مانا لري؟ 👂",
+    "speak": "Mouth",
+    "options": [
+      "پښې",
+      "پوزه",
+      "خوله"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Mouth",
+      "options": [
+        "👄",
+        "👀",
+        "🦶"
+      ],
+      "answer": 0,
+      "success": "👄 Mouth",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🦶",
+      "options": [
+        "Head",
+        "Feet",
+        "Hands"
+      ],
+      "answer": 1,
+      "success": "🦶 Feet",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غوږونه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Head",
+        "Ears",
+        "Hands"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🧑",
+      "options": [
+        "This is my head.",
+        "This is my mouth.",
+        "These are my hands."
+      ],
+      "answer": 0,
+      "success": "This is my head.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is my nose.",
+      "options": [
+        "👄",
+        "🧑",
+        "👃"
+      ],
+      "answer": 2,
+      "success": "This is my nose.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🦶  This is my nose.",
+      "speak": "This is my nose.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👂  These are my ears.",
+      "speak": "These are my ears.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پښې» 🦶",
+      "answer": [
+        "feet"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

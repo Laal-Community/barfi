@@ -4,8 +4,8 @@
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
-        "Head",
-        "سر"
+        "Shoulder",
+        "اوږه"
       ],
       [
         "Happy",
@@ -16,98 +16,98 @@
         "ډاکټر"
       ],
       [
-        "Hand",
-        "لاس"
+        "Knee",
+        "ځنګون"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه ناروغ یم.»",
+    "orderTitle": "دا جمله جوړه کړه: «سر مې خوږېږي.»",
     "order": [
-      "I",
-      "am",
-      "sick."
+      "My",
+      "head",
+      "hurts."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Hand» څه مانا لري؟",
-      "speak": "Hand",
+      "prompt": "«Shoulder» څه مانا لري؟",
+      "speak": "Shoulder",
       "options": [
-        "لاس",
-        "سترګه",
-        "پښه"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«پښه» په انګلیسي کوم دی؟",
-      "options": [
-        "Foot",
-        "Head",
-        "Eye"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Sad» څه مانا لري؟",
-      "speak": "Sad",
-      "options": [
-        "وږی",
-        "تږی",
-        "خفه"
+        "ځنګون",
+        "ګوته",
+        "اوږه"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«تږی» په انګلیسي کوم دی؟",
+      "prompt": "«ځنګون» په انګلیسي کوم دی؟",
       "options": [
-        "Thirsty",
+        "Finger",
+        "Shoulder",
+        "Knee"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Happy» څه مانا لري؟",
+      "speak": "Happy",
+      "options": [
+        "خفه",
+        "وږی",
+        "خوشحاله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خفه» په انګلیسي کوم دی؟",
+      "options": [
         "Happy",
+        "Sad",
         "Hungry"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Sick» څه مانا لري؟",
-      "speak": "Sick",
+      "prompt": "«Doctor» څه مانا لري؟",
+      "speak": "Doctor",
       "options": [
-        "ناروغ",
         "درمل",
-        "روغتون"
+        "ډاکټر",
+        "ناروغ"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«روغتون» په انګلیسي کوم دی؟",
+      "prompt": "«ناروغ» په انګلیسي کوم دی؟",
       "options": [
         "Doctor",
-        "Medicine",
-        "Hospital"
+        "Sick",
+        "Medicine"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Take this medicine.» یعنې «دا درمل وخوره.».",
-      "speak": "Take this medicine.",
+      "prompt": "«Are you hungry?» یعنې «وږی یې؟».",
+      "speak": "Are you hungry?",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«Wash your hands.» یعنې «برفي شنې سترګې لري.».",
-      "speak": "Wash your hands.",
+      "prompt": "«My head hurts.» یعنې «ځنګون مې خوږېږي.».",
+      "speak": "My head hurts.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «خوشحاله»",
+      "prompt": "په انګلیسي یې ولیکه: «درمل»",
       "answer": [
-        "happy"
+        "medicine"
       ]
     }
   ]

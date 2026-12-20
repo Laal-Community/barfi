@@ -1,0 +1,136 @@
+{
+  "title": "کب، سوی، هیلۍ",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🐟 🐰 🦆 — fish, rabbit, duck",
+  "concept": [
+    {
+      "emoji": "🐟",
+      "term": "Fish",
+      "meaning": "کب"
+    },
+    {
+      "emoji": "🐰",
+      "term": "Rabbit",
+      "meaning": "سوی"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Duck",
+      "meaning": "هیلۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a fish.",
+          "meaning": "دا یو کب دی."
+        },
+        {
+          "text": "It's a rabbit.",
+          "meaning": "دا یو سوی دی."
+        },
+        {
+          "text": "It's a duck.",
+          "meaning": "دا یوه هیلۍ ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Fish» څه مانا لري؟ 👂",
+    "speak": "Fish",
+    "options": [
+      "هیلۍ",
+      "کب",
+      "مرغه"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Rabbit",
+      "options": [
+        "🐟",
+        "🐰",
+        "🐴"
+      ],
+      "answer": 1,
+      "success": "🐰 Rabbit",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هیلۍ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Horse",
+        "Rabbit",
+        "Duck"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🦆",
+      "options": [
+        "Duck",
+        "Rabbit",
+        "Cat"
+      ],
+      "answer": 0,
+      "success": "🦆 Duck",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Fish",
+      "options": [
+        "🦆",
+        "🐟",
+        "🐴"
+      ],
+      "answer": 1,
+      "success": "🐟 Fish",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rabbit» یعنې «کب».",
+      "speak": "Rabbit",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Duck» یعنې «هیلۍ».",
+      "speak": "Duck",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «کب» 🐟",
+      "answer": [
+        "fish"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "title": "بینی و دهن",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "👃 👄 — nose, mouth",
+  "concept": [
+    {
+      "emoji": "👃",
+      "term": "Nose",
+      "meaning": "بینی"
+    },
+    {
+      "emoji": "👄",
+      "term": "Mouth",
+      "meaning": "دهن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my nose.",
+          "meaning": "این بینیِ من است."
+        },
+        {
+          "text": "This is my mouth.",
+          "meaning": "این دهنِ من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nose» یعنی چه؟ 👂",
+    "speak": "Nose",
+    "options": [
+      "بینی",
+      "گوش‌ها",
+      "دهن"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Mouth",
+      "options": [
+        "👄",
+        "👂",
+        "👀"
+      ],
+      "answer": 0,
+      "success": "👄 Mouth",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بینی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Eyes",
+        "Ears",
+        "Nose"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👄",
+      "options": [
+        "Head",
+        "Hands",
+        "Mouth"
+      ],
+      "answer": 2,
+      "success": "👄 Mouth",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Nose",
+      "options": [
+        "👂",
+        "👃",
+        "👄"
+      ],
+      "answer": 1,
+      "success": "👃 Nose",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mouth» یعنی «بینی».",
+      "speak": "Mouth",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mouth» یعنی «دهن».",
+      "speak": "Mouth",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بینی» 👃",
+      "answer": [
+        "nose"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

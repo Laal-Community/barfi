@@ -1,0 +1,131 @@
+{
+  "title": "دست‌ها و پاها",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🙌 🦶 — hands, feet",
+  "concept": [
+    {
+      "emoji": "🙌",
+      "term": "Hands",
+      "meaning": "دست‌ها"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Feet",
+      "meaning": "پاها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "These are my hands.",
+          "meaning": "این‌ها دست‌های من است."
+        },
+        {
+          "text": "These are my feet.",
+          "meaning": "این‌ها پاهای من است."
+        },
+        {
+          "text": "Touch your nose.",
+          "meaning": "به بینی‌ات دست بزن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hands» یعنی چه؟ 👂",
+    "speak": "Hands",
+    "options": [
+      "سر",
+      "پاها",
+      "دست‌ها"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Feet",
+      "options": [
+        "🦶",
+        "🧑",
+        "👄"
+      ],
+      "answer": 0,
+      "success": "🦶 Feet",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دست‌ها» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Hands",
+        "Nose",
+        "Feet"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🦶",
+      "options": [
+        "Mouth",
+        "Feet",
+        "Ears"
+      ],
+      "answer": 1,
+      "success": "🦶 Feet",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Hands",
+      "options": [
+        "👂",
+        "👄",
+        "🙌"
+      ],
+      "answer": 2,
+      "success": "🙌 Hands",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Feet» یعنی «دست‌ها».",
+      "speak": "Feet",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Feet» یعنی «پاها».",
+      "speak": "Feet",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پاها» 🦶",
+      "answer": [
+        "feet"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

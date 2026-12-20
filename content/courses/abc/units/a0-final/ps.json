@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "د A0 وروستۍ بیاکتنه",
+    "intro": "هره کلمه له خپل انځور سره ونښلوه 🔗",
+    "pairs": [
+      [
+        "Six",
+        "6"
+      ],
+      [
+        "Green",
+        "🟢"
+      ],
+      [
+        "Sister",
+        "👧"
+      ],
+      [
+        "Bird",
+        "🐦"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا یوه څوکۍ ده.»",
+    "order": [
+      "It's",
+      "a",
+      "chair."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Six",
+      "options": [
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🟢",
+      "options": [
+        "Black",
+        "Orange",
+        "Green"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خور» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Brother",
+        "Baby",
+        "Sister"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bird» څه مانا لري؟ 👂",
+      "speak": "Bird",
+      "options": [
+        "پیشو",
+        "مرغه",
+        "غوا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🗄️",
+      "options": [
+        "It's a desk.",
+        "It's a chair.",
+        "It's a pen."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👃  This is my nose.",
+      "speak": "This is my nose.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's green.",
+      "options": [
+        "⚪",
+        "🔴",
+        "🟢"
+      ],
+      "answer": 2
+    }
+  ]
+}

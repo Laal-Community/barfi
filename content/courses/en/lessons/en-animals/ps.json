@@ -1,112 +1,129 @@
 {
-  "title": "ژوي",
+  "title": "ځنګلي ژوي",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "برفي یو ژوی دی. ملګري یې وپېژنه!",
+  "lead": "زمری، فیل او بیزو چېرته اوسېږي او څه ډول ښکاري؟ په صفتونو یې تشریح کړه.",
   "concept": [
     {
-      "emoji": "🐱",
-      "term": "Cat",
-      "meaning": "پیشو"
+      "emoji": "🦁",
+      "term": "Lion",
+      "meaning": "زمری"
     },
     {
-      "emoji": "🐶",
-      "term": "Dog",
-      "meaning": "سپی"
+      "emoji": "🐘",
+      "term": "Elephant",
+      "meaning": "فیل"
     },
     {
-      "emoji": "🐴",
-      "term": "Horse",
-      "meaning": "آس"
+      "emoji": "🐒",
+      "term": "Monkey",
+      "meaning": "بیزو"
     },
     {
-      "emoji": "🐦",
-      "term": "Bird",
-      "meaning": "مرغه"
+      "emoji": "🐍",
+      "term": "Snake",
+      "meaning": "مار"
+    },
+    {
+      "emoji": "🐻",
+      "term": "Bear",
+      "meaning": "ږیره"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Forest",
+      "meaning": "ځنګل"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "ژوی په صفت تشریح کړه: The elephant is big. او ووایه چې چېرته اوسېږي: Monkeys live in the forest."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "The cat is sleeping.",
-          "meaning": "پیشو ویده ده."
+          "text": "The elephant is big and grey.",
+          "meaning": "فیل لوی او خړ دی."
         },
         {
-          "text": "I see a bird.",
-          "meaning": "یوه مرغه وینم."
+          "text": "Monkeys live in the forest.",
+          "meaning": "بیزوګان په ځنګل کې اوسېږي."
         },
         {
-          "text": "Horses run fast.",
-          "meaning": "آسونه چټک منډې وهي."
+          "text": "A snake is long and thin.",
+          "meaning": "مار اوږد او نری دی."
+        },
+        {
+          "text": "Bears live in the mountains.",
+          "meaning": "ږیرې په غرونو کې اوسېږي."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Cat» څه مانا لري؟",
+    "prompt": "«Lion» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "سپی",
-      "پیشو",
-      "آس"
+      "بیزو",
+      "زمری",
+      "فیل"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«سپی» په انګلیسي کوم دی؟",
+      "prompt": "«فیل» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Dog",
-        "Horse",
-        "Bird"
+        "Snake",
+        "Elephant",
+        "Monkey"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Bird",
+      "speak": "Snake",
       "options": [
-        "پیشو",
-        "سپی",
-        "مرغه"
+        "فیل",
+        "مار",
+        "زمری"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«The cat is sleeping.» یعنې «یوه مرغه وینم.».",
+      "prompt": "«The elephant is big and grey.» یعنې «بیزوګان په ځنګل کې اوسېږي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "The cat is sleeping.",
+      "speak": "The elephant is big and grey.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I see a bird.» یعنې «یوه مرغه وینم.».",
+      "prompt": "«A snake is long and thin.» یعنې «مار اوږد او نری دی.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I see a bird.",
+      "speak": "A snake is long and thin.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «آس»",
+      "prompt": "په انګلیسي یې ولیکه: «بیزو»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "horse",
-        "horse"
+        "monkey"
       ]
     }
   ]

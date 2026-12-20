@@ -1,0 +1,161 @@
+{
+  "title": "مرور: خانواده و حیوانات",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "This is my father. — It's a rabbit.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پدر"
+    },
+    {
+      "emoji": "🐰",
+      "term": "Rabbit",
+      "meaning": "خرگوش"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Duck",
+      "meaning": "مرغابی"
+    },
+    {
+      "emoji": "👵",
+      "term": "Grandma",
+      "meaning": "مادرکلان"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "گاو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my father.",
+          "meaning": "این پدرم است."
+        },
+        {
+          "text": "It's a cow.",
+          "meaning": "این یک گاو است."
+        },
+        {
+          "text": "This is my grandma.",
+          "meaning": "این مادرکلانم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Father» یعنی چه؟ 👂",
+    "speak": "Father",
+    "options": [
+      "طفل",
+      "پدر",
+      "خواهر"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Father",
+      "options": [
+        "👶",
+        "👨",
+        "👧"
+      ],
+      "answer": 1,
+      "success": "👨 Father",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🐰",
+      "options": [
+        "Bird",
+        "Horse",
+        "Rabbit"
+      ],
+      "answer": 2,
+      "success": "🐰 Rabbit",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مرغابی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Horse",
+        "Cat",
+        "Duck"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👵",
+      "options": [
+        "This is the baby.",
+        "This is my father.",
+        "This is my grandma."
+      ],
+      "answer": 2,
+      "success": "This is my grandma.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a cow.",
+      "options": [
+        "🐄",
+        "🐰",
+        "🦆"
+      ],
+      "answer": 0,
+      "success": "It's a cow.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🐰  It's a cow.",
+      "speak": "It's a cow.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🦆  It's a duck.",
+      "speak": "It's a duck.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گاو» 🐄",
+      "answer": [
+        "cow"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

@@ -1,112 +1,139 @@
 {
-  "title": "خانواده",
+  "title": "خانوادهٔ بزرگ",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "بیا خانواده‌ات را به انگلیسی معرفی کنیم.",
+  "lead": "مادر و پدر را می‌شناسی؛ حالا کاکا، خاله، کاکازاده و دیگران را معرفی کن و با 's بگو مالِ کیست.",
   "concept": [
     {
-      "emoji": "👩",
-      "term": "Mother",
-      "meaning": "مادر"
+      "emoji": "👨",
+      "term": "Uncle",
+      "meaning": "کاکا یا ماما"
     },
     {
-      "emoji": "👨",
-      "term": "Father",
-      "meaning": "پدر"
+      "emoji": "👩",
+      "term": "Aunt",
+      "meaning": "عمه یا خاله"
+    },
+    {
+      "emoji": "🧒",
+      "term": "Cousin",
+      "meaning": "کاکازاده یا خاله‌زاده"
     },
     {
       "emoji": "👦",
-      "term": "Brother",
-      "meaning": "برادر"
+      "term": "Son",
+      "meaning": "پسر"
     },
     {
       "emoji": "👧",
-      "term": "Sister",
-      "meaning": "خواهر"
+      "term": "Daughter",
+      "meaning": "دختر"
+    },
+    {
+      "emoji": "🤵",
+      "term": "Husband",
+      "meaning": "شوهر"
+    },
+    {
+      "emoji": "👰",
+      "term": "Wife",
+      "meaning": "خانم"
+    },
+    {
+      "emoji": "👴",
+      "term": "Grandparents",
+      "meaning": "پدرکلان و مادرکلان"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "برای «مالِ کسی» به آخر نام 's اضافه کن: Ahmad's book (کتابِ احمد)، my uncle's house (خانهٔ کاکایم). uncle هم کاکا است هم ماما، و aunt هم عمه هم خاله."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "This is my mother.",
-          "meaning": "این مادر من است."
+          "text": "My uncle's son is my cousin.",
+          "meaning": "پسرِ کاکایم کاکازادهٔ من است."
         },
         {
-          "text": "I have one brother.",
-          "meaning": "من یک برادر دارم."
+          "text": "Sara is Ahmad's wife.",
+          "meaning": "سارا خانمِ احمد است."
         },
         {
-          "text": "My sister is a teacher.",
-          "meaning": "خواهرم معلم است."
+          "text": "My grandparents live in Herat.",
+          "meaning": "پدرکلان و مادرکلانم در هرات زندگی می‌کنند."
+        },
+        {
+          "text": "They have one son and two daughters.",
+          "meaning": "آن‌ها یک پسر و دو دختر دارند."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Mother» یعنی چه؟",
+    "prompt": "«Uncle» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "پدر",
-      "مادر",
-      "برادر"
+      "کاکازاده یا خاله‌زاده",
+      "کاکا یا ماما",
+      "عمه یا خاله"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«پدر» به انگلیسی کدام است؟",
+      "prompt": "«عمه یا خاله» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Father",
-        "Brother",
-        "Sister"
+        "Son",
+        "Aunt",
+        "Cousin"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Sister",
+      "speak": "Son",
       "options": [
-        "مادر",
-        "پدر",
-        "خواهر"
+        "پسر",
+        "کاکا یا ماما",
+        "عمه یا خاله"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«This is my mother.» یعنی «من یک برادر دارم.».",
+      "prompt": "«My uncle's son is my cousin.» یعنی «سارا خانمِ احمد است.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "This is my mother.",
+      "speak": "My uncle's son is my cousin.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I have one brother.» یعنی «من یک برادر دارم.».",
+      "prompt": "«My grandparents live in Herat.» یعنی «پدرکلان و مادرکلانم در هرات زندگی می‌کنند.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I have one brother.",
+      "speak": "My grandparents live in Herat.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «برادر»",
+      "prompt": "به انگلیسی بنویس: «کاکازاده یا خاله‌زاده»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "brother",
-        "brother"
+        "cousin"
       ]
     }
   ]

@@ -1,0 +1,127 @@
+{
+  "title": "برادر و خواهر",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "👦 👧 — brother, sister",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "Brother",
+      "meaning": "برادر"
+    },
+    {
+      "emoji": "👧",
+      "term": "Sister",
+      "meaning": "خواهر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my brother.",
+          "meaning": "این برادرم است."
+        },
+        {
+          "text": "This is my sister.",
+          "meaning": "این خواهرم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Brother» یعنی چه؟ 👂",
+    "speak": "Brother",
+    "options": [
+      "مادر",
+      "برادر",
+      "مادرکلان"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Sister",
+      "options": [
+        "👧",
+        "👦",
+        "👶"
+      ],
+      "answer": 0,
+      "success": "👧 Sister",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برادر» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Mother",
+        "Grandma",
+        "Brother"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👧",
+      "options": [
+        "Baby",
+        "Sister",
+        "Mother"
+      ],
+      "answer": 1,
+      "success": "👧 Sister",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Brother",
+      "options": [
+        "👶",
+        "👦",
+        "👵"
+      ],
+      "answer": 1,
+      "success": "👦 Brother",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sister» یعنی «برادر».",
+      "speak": "Sister",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sister» یعنی «خواهر».",
+      "speak": "Sister",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «خواهر» 👧",
+      "answer": [
+        "sister"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "title": "مادرکلان و پدرکلان",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "👵 👴 — grandma, grandpa",
+  "concept": [
+    {
+      "emoji": "👵",
+      "term": "Grandma",
+      "meaning": "مادرکلان"
+    },
+    {
+      "emoji": "👴",
+      "term": "Grandpa",
+      "meaning": "پدرکلان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my grandma.",
+          "meaning": "این مادرکلانم است."
+        },
+        {
+          "text": "This is my grandpa.",
+          "meaning": "این پدرکلانم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Grandma» یعنی چه؟ 👂",
+    "speak": "Grandma",
+    "options": [
+      "مادرکلان",
+      "مادر",
+      "برادر"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Grandpa",
+      "options": [
+        "👵",
+        "👩",
+        "👴"
+      ],
+      "answer": 2,
+      "success": "👴 Grandpa",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مادرکلان» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Baby",
+        "Grandma",
+        "Brother"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👴",
+      "options": [
+        "Grandpa",
+        "Brother",
+        "Baby"
+      ],
+      "answer": 0,
+      "success": "👴 Grandpa",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Grandma",
+      "options": [
+        "👨",
+        "👵",
+        "👦"
+      ],
+      "answer": 1,
+      "success": "👵 Grandma",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grandpa» یعنی «مادرکلان».",
+      "speak": "Grandpa",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grandpa» یعنی «پدرکلان».",
+      "speak": "Grandpa",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مادرکلان» 👵",
+      "answer": [
+        "grandma"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

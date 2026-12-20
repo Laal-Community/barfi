@@ -1,0 +1,136 @@
+{
+  "title": "سیب، کیله، مالته",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🍎 🍌 🍊 — apple, banana, orange",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "Apple",
+      "meaning": "سیب"
+    },
+    {
+      "emoji": "🍌",
+      "term": "Banana",
+      "meaning": "کیله"
+    },
+    {
+      "emoji": "🍊",
+      "term": "Orange",
+      "meaning": "مالته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I like apples.",
+          "meaning": "من سیب دوست دارم."
+        },
+        {
+          "text": "I like bananas.",
+          "meaning": "من کیله دوست دارم."
+        },
+        {
+          "text": "I like oranges.",
+          "meaning": "من مالته دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Apple» یعنی چه؟ 👂",
+    "speak": "Apple",
+    "options": [
+      "سیب",
+      "آب",
+      "شیر"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Banana",
+      "options": [
+        "🍌",
+        "💧",
+        "🍊"
+      ],
+      "answer": 0,
+      "success": "🍌 Banana",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالته» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Orange",
+        "Bread",
+        "Banana"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🍊",
+      "options": [
+        "Apple",
+        "Banana",
+        "Orange"
+      ],
+      "answer": 2,
+      "success": "🍊 Orange",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Apple",
+      "options": [
+        "🍌",
+        "🥛",
+        "🍎"
+      ],
+      "answer": 2,
+      "success": "🍎 Apple",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banana» یعنی «سیب».",
+      "speak": "Banana",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Orange» یعنی «مالته».",
+      "speak": "Orange",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سیب» 🍎",
+      "answer": [
+        "apple"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

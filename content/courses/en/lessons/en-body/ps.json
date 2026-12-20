@@ -1,112 +1,129 @@
 {
-  "title": "د بدن غړي",
+  "title": "د بدن غړي او درد",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "سر، لاس، سترګه او پښه؛ راځه خپل بدن په انګلیسي وپېژنو.",
+  "lead": "سر او لاس زده لرې؛ اوس اوږه، ځنګون، ګوته، شا او غاړه، او ووایه چې چېرته دې درد کوي.",
   "concept": [
     {
-      "emoji": "🙂",
-      "term": "Head",
-      "meaning": "سر"
+      "emoji": "🤷",
+      "term": "Shoulder",
+      "meaning": "اوږه"
     },
     {
-      "emoji": "✋",
-      "term": "Hand",
-      "meaning": "لاس"
+      "emoji": "🦵",
+      "term": "Knee",
+      "meaning": "ځنګون"
     },
     {
-      "emoji": "👁️",
-      "term": "Eye",
-      "meaning": "سترګه"
+      "emoji": "☝️",
+      "term": "Finger",
+      "meaning": "ګوته"
     },
     {
-      "emoji": "🦶",
-      "term": "Foot",
-      "meaning": "پښه"
+      "emoji": "🧍",
+      "term": "Back",
+      "meaning": "شا"
+    },
+    {
+      "emoji": "🦒",
+      "term": "Neck",
+      "meaning": "غاړه"
+    },
+    {
+      "emoji": "🤕",
+      "term": "Hurt",
+      "meaning": "درد کول"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "د درد لپاره ووایه: My + د بدن غړی + hurts، لکه My head hurts. د جمع لپاره: My feet hurt."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "Wash your hands.",
-          "meaning": "لاسونه دې ومینځه."
-        },
-        {
           "text": "My head hurts.",
           "meaning": "سر مې خوږېږي."
         },
         {
-          "text": "Barfi has blue eyes.",
-          "meaning": "برفي شنې سترګې لري."
+          "text": "My knee hurts.",
+          "meaning": "ځنګون مې خوږېږي."
+        },
+        {
+          "text": "I have five fingers on each hand.",
+          "meaning": "زما په هر لاس کې پنځه ګوتې دي."
+        },
+        {
+          "text": "My back and neck hurt.",
+          "meaning": "شا او غاړه مې خوږېږي."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Head» څه مانا لري؟",
+    "prompt": "«Shoulder» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "لاس",
-      "سر",
-      "سترګه"
+      "اوږه",
+      "ځنګون",
+      "ګوته"
     ],
-    "answer": 1
+    "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«لاس» په انګلیسي کوم دی؟",
+      "prompt": "«ځنګون» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Hand",
-        "Eye",
-        "Foot"
+        "Back",
+        "Knee",
+        "Finger"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Foot",
+      "speak": "Back",
       "options": [
-        "سر",
-        "لاس",
-        "پښه"
+        "ځنګون",
+        "شا",
+        "اوږه"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Wash your hands.» یعنې «سر مې خوږېږي.».",
+      "prompt": "«My head hurts.» یعنې «ځنګون مې خوږېږي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Wash your hands.",
+      "speak": "My head hurts.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«My head hurts.» یعنې «سر مې خوږېږي.».",
+      "prompt": "«I have five fingers on each hand.» یعنې «زما په هر لاس کې پنځه ګوتې دي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "My head hurts.",
+      "speak": "I have five fingers on each hand.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «سترګه»",
+      "prompt": "په انګلیسي یې ولیکه: «ګوته»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "eye",
-        "eye"
+        "finger"
       ]
     }
   ]

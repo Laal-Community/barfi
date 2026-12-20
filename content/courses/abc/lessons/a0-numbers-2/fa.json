@@ -1,0 +1,136 @@
+{
+  "title": "اعداد ۴ تا ۶",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "4️⃣ 5️⃣ 6️⃣ — four, five, six",
+  "concept": [
+    {
+      "emoji": "4️⃣",
+      "term": "Four",
+      "meaning": "چهار"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "Five",
+      "meaning": "پنج"
+    },
+    {
+      "emoji": "6️⃣",
+      "term": "Six",
+      "meaning": "شش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Four, five, six.",
+          "meaning": "چهار، پنج، شش."
+        },
+        {
+          "text": "How many? Five.",
+          "meaning": "چندتا؟ پنج‌تا."
+        },
+        {
+          "text": "Six pens.",
+          "meaning": "شش قلم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Four» یعنی چه؟ 👂",
+    "speak": "Four",
+    "options": [
+      "چهار",
+      "دو",
+      "یک"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Five",
+      "options": [
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 0,
+      "success": "5 Five",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شش» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Six",
+        "Ten",
+        "Two"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "6",
+      "options": [
+        "Six",
+        "One",
+        "Three"
+      ],
+      "answer": 0,
+      "success": "6 Six",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Four",
+      "options": [
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "success": "4 Four",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Five» یعنی «چهار».",
+      "speak": "Five",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Six» یعنی «شش».",
+      "speak": "Six",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شش» 6",
+      "answer": [
+        "six"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

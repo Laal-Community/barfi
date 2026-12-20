@@ -1,71 +1,89 @@
 {
-  "title": "غذا و نوشیدنی",
+  "title": "غذا: سفارش با ادب",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "سر دسترخوان چه می‌گوییم؟ این کلمه‌ها همیشه به کارت می‌آیند.",
+  "lead": "در رستورانت یا سر دسترخوان مؤدبانه بخواه: I'd like some rice, please.",
   "concept": [
     {
-      "emoji": "🍞",
-      "term": "Bread",
-      "meaning": "نان"
+      "emoji": "🙋",
+      "term": "I'd like",
+      "meaning": "می‌خواهم (مؤدبانه)"
     },
     {
-      "emoji": "💧",
-      "term": "Water",
-      "meaning": "آب"
+      "emoji": "🥄",
+      "term": "Some",
+      "meaning": "کمی، مقداری"
     },
     {
-      "emoji": "🍵",
-      "term": "Tea",
-      "meaning": "چای"
+      "emoji": "❔",
+      "term": "Any",
+      "meaning": "هیچ، کدام (در سؤال و منفی)"
     },
     {
       "emoji": "🍚",
       "term": "Rice",
       "meaning": "برنج"
+    },
+    {
+      "emoji": "🍲",
+      "term": "Soup",
+      "meaning": "شوروا"
+    },
+    {
+      "emoji": "🍖",
+      "term": "Meat",
+      "meaning": "گوشت"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "some در جملهٔ مثبت: I'd like some soup. any در سؤال و منفی: Is there any meat? We don't have any rice."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "I want water, please.",
-          "meaning": "لطفاً آب می‌خواهم."
+          "text": "I'd like some rice, please.",
+          "meaning": "کمی برنج می‌خواهم، لطفاً."
         },
         {
-          "text": "We drink tea.",
-          "meaning": "ما چای می‌نوشیم."
+          "text": "Is there any soup?",
+          "meaning": "شوروا هست؟"
         },
         {
-          "text": "The bread is hot.",
-          "meaning": "نان گرم است."
+          "text": "We don't have any meat.",
+          "meaning": "ما هیچ گوشت نداریم."
+        },
+        {
+          "text": "Can I have the menu, please?",
+          "meaning": "لطفاً مینو را بدهید."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Bread» یعنی چه؟",
+    "prompt": "«I'd like» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "آب",
-      "نان",
-      "چای"
+      "هیچ، کدام (در سؤال و منفی)",
+      "می‌خواهم (مؤدبانه)",
+      "کمی، مقداری"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«آب» به انگلیسی کدام است؟",
+      "prompt": "«کمی، مقداری» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Water",
-        "Tea",
+        "Some",
+        "Any",
         "Rice"
       ],
       "answer": 0
@@ -77,36 +95,35 @@
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "speak": "Rice",
       "options": [
-        "نان",
-        "آب",
-        "برنج"
+        "برنج",
+        "می‌خواهم (مؤدبانه)",
+        "کمی، مقداری"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«I want water, please.» یعنی «ما چای می‌نوشیم.».",
+      "prompt": "«I'd like some rice, please.» یعنی «شوروا هست؟».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I want water, please.",
+      "speak": "I'd like some rice, please.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«We drink tea.» یعنی «ما چای می‌نوشیم.».",
+      "prompt": "«We don't have any meat.» یعنی «ما هیچ گوشت نداریم.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "We drink tea.",
+      "speak": "We don't have any meat.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «چای»",
+      "prompt": "به انگلیسی بنویس: «شوروا»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "tea",
-        "tea"
+        "soup"
       ]
     }
   ]

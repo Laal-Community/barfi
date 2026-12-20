@@ -1,0 +1,136 @@
+{
+  "title": "کتاب، قلم، پنسل",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "📕 🖊️ ✏️ — book, pen, pencil",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "Book",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "✏️",
+      "term": "Pencil",
+      "meaning": "پنسل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a book.",
+          "meaning": "دا یو کتاب دی."
+        },
+        {
+          "text": "It's a pen.",
+          "meaning": "دا یو قلم دی."
+        },
+        {
+          "text": "It's a pencil.",
+          "meaning": "دا یو پنسل دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Book» څه مانا لري؟ 👂",
+    "speak": "Book",
+    "options": [
+      "پنسل",
+      "کتاب",
+      "خط کش"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Pen",
+      "options": [
+        "🧽",
+        "🖊️",
+        "🎒"
+      ],
+      "answer": 1,
+      "success": "🖊️ Pen",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پنسل» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Pen",
+        "Chair",
+        "Pencil"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "✏️",
+      "options": [
+        "Eraser",
+        "Pencil",
+        "Ruler"
+      ],
+      "answer": 1,
+      "success": "✏️ Pencil",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Book",
+      "options": [
+        "📕",
+        "🎒",
+        "🖊️"
+      ],
+      "answer": 0,
+      "success": "📕 Book",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pen» یعنې «کتاب».",
+      "speak": "Pen",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pencil» یعنې «پنسل».",
+      "speak": "Pencil",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «قلم» 🖊️",
+      "answer": [
+        "pen"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

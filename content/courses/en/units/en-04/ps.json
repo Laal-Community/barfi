@@ -4,71 +4,72 @@
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
-        "Bread",
-        "ډوډۍ"
+        "I'd like",
+        "غواړم (په ادب)"
       ],
       [
-        "Milk",
-        "شیدې"
+        "Green tea",
+        "شنه چای"
       ],
       [
-        "Apple",
-        "مڼه"
+        "Grapes",
+        "انګور"
       ],
       [
-        "Water",
-        "اوبه"
+        "Some",
+        "لږ، یو څه"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «انګور خواږه دي.»",
+    "orderTitle": "دا جمله جوړه کړه: «ښوروا شته؟»",
     "order": [
-      "Grapes",
-      "are",
-      "sweet."
+      "Is",
+      "there",
+      "any",
+      "soup?"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Water» څه مانا لري؟",
-      "speak": "Water",
+      "prompt": "«I'd like» څه مانا لري؟",
+      "speak": "I'd like",
       "options": [
-        "چای",
-        "وریجې",
-        "اوبه"
+        "لږ، یو څه",
+        "هېڅ، کوم (په پوښتنه او منفي کې)",
+        "غواړم (په ادب)"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«وریجې» په انګلیسي کوم دی؟",
+      "prompt": "«لږ، یو څه» په انګلیسي کوم دی؟",
       "options": [
-        "Bread",
-        "Tea",
-        "Rice"
+        "I'd like",
+        "Some",
+        "Any"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Juice» څه مانا لري؟",
-      "speak": "Juice",
+      "prompt": "«Green tea» څه مانا لري؟",
+      "speak": "Green tea",
       "options": [
         "قهوه",
-        "د مېوو اوبه",
-        "بوره"
+        "شنه چای",
+        "د مېوو اوبه"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«بوره» په انګلیسي کوم دی؟",
+      "prompt": "«د مېوو اوبه» په انګلیسي کوم دی؟",
       "options": [
-        "Milk",
-        "Sugar",
-        "Coffee"
+        "Coffee",
+        "Green tea",
+        "Juice"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -76,38 +77,38 @@
       "speak": "Grapes",
       "options": [
         "هندوانه",
-        "کېله",
+        "انار",
         "انګور"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«کېله» په انګلیسي کوم دی؟",
+      "prompt": "«هندوانه» په انګلیسي کوم دی؟",
       "options": [
-        "Apple",
-        "Banana",
-        "Watermelon"
+        "Grapes",
+        "Watermelon",
+        "Pomegranate"
       ],
       "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I eat an apple.» یعنې «زه یوه مڼه خورم.».",
-      "speak": "I eat an apple.",
+      "prompt": "«Tea with sugar, please.» یعنې «چای له بورې سره، مهرباني.».",
+      "speak": "Tea with sugar, please.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«I want water, please.» یعنې «ډوډۍ ګرمه ده.».",
-      "speak": "I want water, please.",
+      "prompt": "«I'd like some rice, please.» یعنې «ښوروا شته؟».",
+      "speak": "I'd like some rice, please.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «شیدې»",
+      "prompt": "په انګلیسي یې ولیکه: «انار»",
       "answer": [
-        "milk"
+        "pomegranate"
       ]
     }
   ]

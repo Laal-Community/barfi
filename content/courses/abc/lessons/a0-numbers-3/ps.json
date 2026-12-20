@@ -1,0 +1,141 @@
+{
+  "title": "شمېرې ۷ تر ۱۰",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "7️⃣ 8️⃣ 9️⃣ 🔟 — seven, eight, nine, ten",
+  "concept": [
+    {
+      "emoji": "7️⃣",
+      "term": "Seven",
+      "meaning": "اووه"
+    },
+    {
+      "emoji": "8️⃣",
+      "term": "Eight",
+      "meaning": "اته"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "Nine",
+      "meaning": "نهه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "Ten",
+      "meaning": "لس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "Seven, eight, nine, ten.",
+          "meaning": "اووه، اته، نهه، لس."
+        },
+        {
+          "text": "How many? Ten.",
+          "meaning": "څو دانې؟ لس."
+        },
+        {
+          "text": "Eight apples.",
+          "meaning": "اته مڼې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Seven» څه مانا لري؟ 👂",
+    "speak": "Seven",
+    "options": [
+      "لس",
+      "پنځه",
+      "اووه"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Eight",
+      "options": [
+        "10",
+        "5",
+        "8"
+      ],
+      "answer": 2,
+      "success": "8 Eight",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نهه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Three",
+        "Nine",
+        "Seven"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "10",
+      "options": [
+        "Six",
+        "Ten",
+        "Eight"
+      ],
+      "answer": 1,
+      "success": "10 Ten",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Seven",
+      "options": [
+        "2",
+        "3",
+        "7"
+      ],
+      "answer": 2,
+      "success": "7 Seven",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eight» یعنې «اووه».",
+      "speak": "Eight",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ten» یعنې «لس».",
+      "speak": "Ten",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لس» 10",
+      "answer": [
+        "ten"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

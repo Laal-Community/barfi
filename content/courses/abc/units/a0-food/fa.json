@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "مرور: خوراکی‌ها",
+    "intro": "هر کلمه را به تصویرش وصل کن 🔗",
+    "pairs": [
+      [
+        "Apple",
+        "🍎"
+      ],
+      [
+        "Bread",
+        "🍞"
+      ],
+      [
+        "Milk",
+        "🥛"
+      ],
+      [
+        "Banana",
+        "🍌"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من سیب دوست دارم.»",
+    "order": [
+      "I",
+      "like",
+      "apples."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Apple",
+      "options": [
+        "🥚",
+        "🥛",
+        "🍎"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🍞",
+      "options": [
+        "Banana",
+        "Bread",
+        "Egg"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شیر» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Water",
+        "Milk",
+        "Egg"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Banana» یعنی چه؟ 👂",
+      "speak": "Banana",
+      "options": [
+        "کیله",
+        "تخم مرغ",
+        "آب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🥚",
+      "options": [
+        "I like eggs.",
+        "I like water.",
+        "I like bananas."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "💧  I like water.",
+      "speak": "I like water.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "I like bread.",
+      "options": [
+        "🍞",
+        "🥛",
+        "💧"
+      ],
+      "answer": 0
+    }
+  ]
+}

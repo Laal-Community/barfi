@@ -1,112 +1,129 @@
 {
-  "title": "در صنف",
+  "title": "دستورهای صنف",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "در صنف چه چیزهایی می‌بینی؟",
+  "lead": "معلم در صنف چه می‌گوید؟ این دستورها را بشنو، بفهم و انجام بده.",
   "concept": [
     {
-      "emoji": "📕",
-      "term": "Book",
-      "meaning": "کتاب"
+      "emoji": "📖",
+      "term": "Open your book",
+      "meaning": "کتابت را باز کن"
     },
     {
-      "emoji": "🖊️",
-      "term": "Pen",
-      "meaning": "قلم"
+      "emoji": "🚪",
+      "term": "Close the door",
+      "meaning": "دروازه را ببند"
     },
     {
-      "emoji": "👨‍🏫",
-      "term": "Teacher",
-      "meaning": "معلم"
+      "emoji": "🪑",
+      "term": "Sit down",
+      "meaning": "بنشین"
     },
     {
-      "emoji": "🧑‍🎓",
-      "term": "Student",
-      "meaning": "شاگرد"
+      "emoji": "🧍",
+      "term": "Stand up",
+      "meaning": "ایستاده شو"
+    },
+    {
+      "emoji": "👂",
+      "term": "Listen",
+      "meaning": "گوش کن"
+    },
+    {
+      "emoji": "✋",
+      "term": "Raise your hand",
+      "meaning": "دستت را بالا کن"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "دستور با فعل شروع می‌شود: Open…، Sit…، Listen. با please مؤدبانه‌تر می‌شود: Please sit down."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "Open your book.",
-          "meaning": "کتابت را باز کن."
+          "text": "Please open your book.",
+          "meaning": "لطفاً کتابت را باز کن."
         },
         {
-          "text": "I need a pen.",
-          "meaning": "یک قلم لازم دارم."
+          "text": "Listen and repeat.",
+          "meaning": "گوش کن و تکرار کن."
         },
         {
-          "text": "She is a good student.",
-          "meaning": "او شاگرد خوبی است."
+          "text": "Close the door, please.",
+          "meaning": "لطفاً دروازه را ببند."
+        },
+        {
+          "text": "Stand up and come here.",
+          "meaning": "ایستاده شو و اینجا بیا."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Book» یعنی چه؟",
+    "prompt": "«Open your book» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "قلم",
-      "کتاب",
-      "معلم"
+      "دروازه را ببند",
+      "بنشین",
+      "کتابت را باز کن"
     ],
-    "answer": 1
+    "answer": 2
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«قلم» به انگلیسی کدام است؟",
+      "prompt": "«دروازه را ببند» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Pen",
-        "Teacher",
-        "Student"
+        "Stand up",
+        "Close the door",
+        "Sit down"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Student",
+      "speak": "Stand up",
       "options": [
-        "کتاب",
-        "قلم",
-        "شاگرد"
+        "ایستاده شو",
+        "کتابت را باز کن",
+        "دروازه را ببند"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Open your book.» یعنی «یک قلم لازم دارم.».",
+      "prompt": "«Please open your book.» یعنی «گوش کن و تکرار کن.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Open your book.",
+      "speak": "Please open your book.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I need a pen.» یعنی «یک قلم لازم دارم.».",
+      "prompt": "«Close the door, please.» یعنی «لطفاً دروازه را ببند.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I need a pen.",
+      "speak": "Close the door, please.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «معلم»",
+      "prompt": "به انگلیسی بنویس: «بنشین»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "teacher",
-        "teacher"
+        "sit down"
       ]
     }
   ]

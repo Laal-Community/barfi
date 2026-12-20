@@ -4,8 +4,8 @@
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
-        "Mother",
-        "مادر"
+        "Uncle",
+        "کاکا یا ماما"
       ],
       [
         "Have",
@@ -16,99 +16,99 @@
         "خانه"
       ],
       [
-        "Father",
-        "پدر"
+        "Aunt",
+        "عمه یا خاله"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «لطفاً دروازه را باز کن.»",
+    "orderTitle": "این جمله را بساز: «سارا خانمِ احمد است.»",
     "order": [
-      "Open",
-      "the",
-      "door,",
-      "please."
+      "Sara",
+      "is",
+      "Ahmad's",
+      "wife."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Father» یعنی چه؟",
-      "speak": "Father",
+      "prompt": "«Uncle» یعنی چه؟",
+      "speak": "Uncle",
       "options": [
-        "پدر",
-        "برادر",
-        "خواهر"
+        "کاکا یا ماما",
+        "عمه یا خاله",
+        "کاکازاده یا خاله‌زاده"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«خواهر» به انگلیسی کدام است؟",
-      "options": [
-        "Mother",
-        "Sister",
-        "Brother"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Has» یعنی چه؟",
-      "speak": "Has",
-      "options": [
-        "دارد",
-        "کاکا",
-        "خاله"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«خاله» به انگلیسی کدام است؟",
+      "prompt": "«عمه یا خاله» به انگلیسی کدام است؟",
       "options": [
         "Aunt",
-        "Have",
+        "Cousin",
         "Uncle"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«Door» یعنی چه؟",
-      "speak": "Door",
+      "prompt": "«Have» یعنی چه؟",
+      "speak": "Have",
       "options": [
-        "کلکین",
-        "بستر",
-        "دروازه"
+        "داشتن",
+        "دارد",
+        "کاکا"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«بستر» به انگلیسی کدام است؟",
+      "prompt": "«دارد» به انگلیسی کدام است؟",
       "options": [
-        "House",
-        "Window",
-        "Bed"
+        "Has",
+        "Uncle",
+        "Have"
       ],
-      "answer": 2
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«House» یعنی چه؟",
+      "speak": "House",
+      "options": [
+        "کلکین",
+        "خانه",
+        "دروازه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» به انگلیسی کدام است؟",
+      "options": [
+        "Door",
+        "Window",
+        "House"
+      ],
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«My house is big.» یعنی «خانهٔ من بزرگ است.».",
-      "speak": "My house is big.",
+      "prompt": "«He has a new bag.» یعنی «او یک بکس نو دارد.».",
+      "speak": "He has a new bag.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«This is my mother.» یعنی «خواهرم معلم است.».",
-      "speak": "This is my mother.",
+      "prompt": "«My uncle's son is my cousin.» یعنی «سارا خانمِ احمد است.».",
+      "speak": "My uncle's son is my cousin.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «داشتن»",
+      "prompt": "به انگلیسی بنویس: «کلکین»",
       "answer": [
-        "have"
+        "window"
       ]
     }
   ]

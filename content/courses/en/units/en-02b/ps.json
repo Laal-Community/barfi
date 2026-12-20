@@ -8,8 +8,8 @@
         "څو کلن"
       ],
       [
-        "Red",
-        "سور"
+        "What colour?",
+        "کوم رنګ؟"
       ],
       [
         "An apple",
@@ -20,95 +20,95 @@
         "کلن"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه یوه هګۍ خورم.»",
+    "orderTitle": "دا جمله جوړه کړه: «ته څو کلن یې؟»",
     "order": [
-      "I",
-      "eat",
-      "an",
-      "egg."
+      "How",
+      "old",
+      "are",
+      "you?"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Years old» څه مانا لري؟",
-      "speak": "Years old",
+      "prompt": "«How old» څه مانا لري؟",
+      "speak": "How old",
       "options": [
+        "کلن",
         "ځوان",
-        "زوړ",
-        "کلن"
+        "څو کلن"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«زوړ» په انګلیسي کوم دی؟",
+      "prompt": "«کلن» په انګلیسي کوم دی؟",
       "options": [
+        "Young",
         "How old",
-        "Old",
-        "Young"
+        "Years old"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«What colour?» څه مانا لري؟",
+      "speak": "What colour?",
+      "options": [
+        "تیاره",
+        "کوم رنګ؟",
+        "روښانه"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Blue» څه مانا لري؟",
-      "speak": "Blue",
+      "prompt": "«روښانه» په انګلیسي کوم دی؟",
       "options": [
-        "زرغون",
-        "شین",
-        "سپین"
+        "Dark",
+        "What colour?",
+        "Light"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«سپین» په انګلیسي کوم دی؟",
+      "prompt": "«An apple» څه مانا لري؟",
+      "speak": "An apple",
       "options": [
-        "Red",
-        "White",
-        "Green"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«A cat» څه مانا لري؟",
-      "speak": "A cat",
-      "options": [
-        "یوه پیشو",
         "هماغه (ټاکلی)",
-        "یوه هګۍ"
+        "یوه مڼه",
+        "یوه پیشو"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«یوه هګۍ» په انګلیسي کوم دی؟",
+      "prompt": "«یوه پیشو» په انګلیسي کوم دی؟",
       "options": [
+        "The",
         "An apple",
-        "An egg",
-        "The"
+        "A cat"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«This is a cat.» یعنې «دا یوه پیشو ده.».",
-      "speak": "This is a cat.",
+      "prompt": "«I have a red car.» یعنې «زه یو سور موټر لرم.».",
+      "speak": "I have a red car.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«How old are you?» یعنې «نیکه مې زوړ دی.».",
+      "prompt": "«How old are you?» یعنې «زه یوولس کلن یم.».",
       "speak": "How old are you?",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «سور»",
+      "prompt": "په انګلیسي یې ولیکه: «هماغه (ټاکلی)»",
       "answer": [
-        "red"
+        "the"
       ]
     }
   ]

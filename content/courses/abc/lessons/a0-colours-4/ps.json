@@ -1,0 +1,147 @@
+{
+  "title": "It's red.",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🔴 It's red. — رنګ په یوه لنډه جمله ووایه.",
+  "concept": [
+    {
+      "emoji": "🟡",
+      "term": "Yellow",
+      "meaning": "ژېړ"
+    },
+    {
+      "emoji": "🟢",
+      "term": "Green",
+      "meaning": "زرغون"
+    },
+    {
+      "emoji": "🔴",
+      "term": "Red",
+      "meaning": "سور"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سپین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's yellow.",
+          "meaning": "ژېړ دی."
+        },
+        {
+          "text": "It's green.",
+          "meaning": "زرغون دی."
+        },
+        {
+          "text": "It's red.",
+          "meaning": "سور دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Yellow» څه مانا لري؟ 👂",
+    "speak": "Yellow",
+    "options": [
+      "ژېړ",
+      "نصواري",
+      "شین"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🟡",
+      "options": [
+        "It's orange.",
+        "It's yellow.",
+        "It's blue."
+      ],
+      "answer": 1,
+      "success": "It's yellow.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's green.",
+      "options": [
+        "🟢",
+        "🔵",
+        "⚪"
+      ],
+      "answer": 0,
+      "success": "It's green.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🔴  It's red.",
+      "speak": "It's red.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🟢",
+      "options": [
+        "It's red.",
+        "It's blue.",
+        "It's green."
+      ],
+      "answer": 2,
+      "success": "It's green.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🟡  It's red.",
+      "speak": "It's red.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's red.",
+      "options": [
+        "💗",
+        "🔵",
+        "🔴"
+      ],
+      "answer": 2,
+      "success": "It's red.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژېړ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Orange",
+        "Green",
+        "Yellow"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

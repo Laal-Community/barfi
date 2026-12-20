@@ -1,0 +1,127 @@
+{
+  "title": "شیدې او اوبه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🥛 💧 — milk, water",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "Milk",
+      "meaning": "شیدې"
+    },
+    {
+      "emoji": "💧",
+      "term": "Water",
+      "meaning": "اوبه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "I like milk.",
+          "meaning": "زه شیدې خوښوم."
+        },
+        {
+          "text": "I like water.",
+          "meaning": "زه اوبه خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Milk» څه مانا لري؟ 👂",
+    "speak": "Milk",
+    "options": [
+      "هګۍ",
+      "شیدې",
+      "کېله"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Water",
+      "options": [
+        "🥚",
+        "💧",
+        "🥛"
+      ],
+      "answer": 1,
+      "success": "💧 Water",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شیدې» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Banana",
+        "Egg",
+        "Milk"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "💧",
+      "options": [
+        "Egg",
+        "Bread",
+        "Water"
+      ],
+      "answer": 2,
+      "success": "💧 Water",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Milk",
+      "options": [
+        "🥚",
+        "💧",
+        "🥛"
+      ],
+      "answer": 2,
+      "success": "🥛 Milk",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Water» یعنې «شیدې».",
+      "speak": "Water",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Water» یعنې «اوبه».",
+      "speak": "Water",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شیدې» 🥛",
+      "answer": [
+        "milk"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

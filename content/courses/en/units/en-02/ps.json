@@ -1,114 +1,115 @@
 {
   "review": {
-    "title": "بیاکتنه: شمېرې",
+    "title": "بیاکتنه: شمېرې ۱۱ تر ۱۰۰",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
-      [
-        "One",
-        "یو"
-      ],
-      [
-        "Six",
-        "شپږ"
-      ],
       [
         "Eleven",
         "یوولس"
       ],
       [
-        "Two",
-        "دوه"
+        "Twenty",
+        "شل"
+      ],
+      [
+        "Seventy",
+        "اویا"
+      ],
+      [
+        "Twelve",
+        "دولس"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه دولس قلمونه لرم.»",
+    "orderTitle": "دا جمله جوړه کړه: «یوولس جمع څلور پنځلس کېږي.»",
     "order": [
-      "I",
-      "have",
-      "twelve",
-      "pens."
+      "Eleven",
+      "plus",
+      "four",
+      "is",
+      "fifteen."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Two» څه مانا لري؟",
-      "speak": "Two",
+      "prompt": "«Eleven» څه مانا لري؟",
+      "speak": "Eleven",
       "options": [
-        "درې",
-        "دوه",
-        "پنځه"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«پنځه» په انګلیسي کوم دی؟",
-      "options": [
-        "One",
-        "Five",
-        "Three"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Seven» څه مانا لري؟",
-      "speak": "Seven",
-      "options": [
-        "اووه",
-        "لس",
-        "عدد"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«عدد» په انګلیسي کوم دی؟",
-      "options": [
-        "Six",
-        "Number",
-        "Ten"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Twelve» څه مانا لري؟",
-      "speak": "Twelve",
-      "options": [
+        "یوولس",
         "دولس",
-        "پنځلس",
-        "شل"
+        "دیارلس"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«شل» په انګلیسي کوم دی؟",
+      "prompt": "«دولس» په انګلیسي کوم دی؟",
       "options": [
         "Eleven",
-        "Twenty",
-        "Fifteen"
+        "Twelve",
+        "Thirteen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Twenty» څه مانا لري؟",
+      "speak": "Twenty",
+      "options": [
+        "شل",
+        "دېرش",
+        "څلوېښت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دېرش» په انګلیسي کوم دی؟",
+      "options": [
+        "Thirty",
+        "Forty",
+        "Twenty"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Seventy» څه مانا لري؟",
+      "speak": "Seventy",
+      "options": [
+        "اتیا",
+        "اویا",
+        "شپېته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شپېته» په انګلیسي کوم دی؟",
+      "options": [
+        "Seventy",
+        "Sixty",
+        "Eighty"
       ],
       "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«There are twenty students.» یعنې «شل زده‌کوونکي دي.».",
-      "speak": "There are twenty students.",
+      "prompt": "«There are thirty days in June.» یعنې «د جون میاشت دېرش ورځې لري.».",
+      "speak": "There are thirty days in June.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«I have two books.» یعنې «یو، دوه، درې، ځه!».",
-      "speak": "I have two books.",
+      "prompt": "«My brother is thirteen years old.» یعنې «زموږ په ټولګي کې اتلس زده کوونکي دي.».",
+      "speak": "My brother is thirteen years old.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «شپږ»",
+      "prompt": "په انګلیسي یې ولیکه: «اتیا»",
       "answer": [
-        "six"
+        "eighty"
       ]
     }
   ]

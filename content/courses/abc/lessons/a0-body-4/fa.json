@@ -1,0 +1,147 @@
+{
+  "title": "This is my nose.",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "👃 This is my nose. — بدنت را با یک جملهٔ کوتاه نشان بده.",
+  "concept": [
+    {
+      "emoji": "👃",
+      "term": "Nose",
+      "meaning": "بینی"
+    },
+    {
+      "emoji": "👀",
+      "term": "Eyes",
+      "meaning": "چشم‌ها"
+    },
+    {
+      "emoji": "🙌",
+      "term": "Hands",
+      "meaning": "دست‌ها"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Head",
+      "meaning": "سر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my nose.",
+          "meaning": "این بینیِ من است."
+        },
+        {
+          "text": "These are my eyes.",
+          "meaning": "این‌ها چشم‌های من است."
+        },
+        {
+          "text": "These are my hands.",
+          "meaning": "این‌ها دست‌های من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nose» یعنی چه؟ 👂",
+    "speak": "Nose",
+    "options": [
+      "بینی",
+      "دهن",
+      "دست‌ها"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👃",
+      "options": [
+        "This is my mouth.",
+        "This is my nose.",
+        "These are my eyes."
+      ],
+      "answer": 1,
+      "success": "This is my nose.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "These are my eyes.",
+      "options": [
+        "👀",
+        "🦶",
+        "👄"
+      ],
+      "answer": 0,
+      "success": "These are my eyes.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🙌  These are my hands.",
+      "speak": "These are my hands.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👀",
+      "options": [
+        "These are my eyes.",
+        "These are my feet.",
+        "These are my hands."
+      ],
+      "answer": 0,
+      "success": "These are my eyes.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👃  These are my hands.",
+      "speak": "These are my hands.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "These are my hands.",
+      "options": [
+        "🙌",
+        "👄",
+        "👃"
+      ],
+      "answer": 0,
+      "success": "These are my hands.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بینی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Head",
+        "Nose",
+        "Eyes"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

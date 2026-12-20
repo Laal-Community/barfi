@@ -1,0 +1,162 @@
+{
+  "title": "لوبه: ۱ تر ۱۰",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "ټولې شمېرې یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "7️⃣",
+      "term": "Seven",
+      "meaning": "اووه"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "Nine",
+      "meaning": "نهه"
+    },
+    {
+      "emoji": "6️⃣",
+      "term": "Six",
+      "meaning": "شپږ"
+    },
+    {
+      "emoji": "4️⃣",
+      "term": "Four",
+      "meaning": "څلور"
+    },
+    {
+      "emoji": "8️⃣",
+      "term": "Eight",
+      "meaning": "اته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "How many? Four.",
+          "meaning": "څو دانې؟ څلور."
+        },
+        {
+          "text": "How many? Eight.",
+          "meaning": "څو دانې؟ اته."
+        },
+        {
+          "text": "One, two, three, four, five.",
+          "meaning": "یو، دوه، درې، څلور، پنځه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Seven» څه مانا لري؟ 👂",
+    "speak": "Seven",
+    "options": [
+      "اووه",
+      "درې",
+      "نهه"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Seven",
+      "options": [
+        "7",
+        "4",
+        "2"
+      ],
+      "answer": 0,
+      "success": "7 Seven",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "9",
+      "options": [
+        "Four",
+        "Nine",
+        "Six"
+      ],
+      "answer": 1,
+      "success": "9 Nine",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شپږ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Nine",
+        "Three",
+        "Six"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "څو دانې دي؟ وې شمېره او ټک کړه 👆",
+      "quote": "🍎🍎🍎🍎",
+      "speak": "How many?",
+      "options": [
+        "Nine",
+        "One",
+        "Four"
+      ],
+      "answer": 2,
+      "success": "How many? Four.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "How many? Eight.",
+      "options": [
+        "10",
+        "8",
+        "5"
+      ],
+      "answer": 1,
+      "success": "How many? Eight.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "⭐⭐⭐⭐⭐⭐⭐⭐⭐  How many? Eight.",
+      "speak": "How many? Eight.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "⭐⭐⭐⭐⭐⭐  How many? Six.",
+      "speak": "How many? Six.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شپږ» 6",
+      "answer": [
+        "six"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

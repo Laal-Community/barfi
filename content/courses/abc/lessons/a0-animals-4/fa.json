@@ -1,0 +1,147 @@
+{
+  "title": "It's a cat.",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🐱 It's a cat. — حیوان را با یک جملهٔ کوتاه بگو.",
+  "concept": [
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "🐴",
+      "term": "Horse",
+      "meaning": "اسپ"
+    },
+    {
+      "emoji": "🐟",
+      "term": "Fish",
+      "meaning": "ماهی"
+    },
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پشک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a dog.",
+          "meaning": "این یک سگ است."
+        },
+        {
+          "text": "It's a horse.",
+          "meaning": "این یک اسپ است."
+        },
+        {
+          "text": "It's a fish.",
+          "meaning": "این یک ماهی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Dog» یعنی چه؟ 👂",
+    "speak": "Dog",
+    "options": [
+      "مرغابی",
+      "پرنده",
+      "سگ"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🐶",
+      "options": [
+        "It's a dog.",
+        "It's a cat.",
+        "It's a fish."
+      ],
+      "answer": 0,
+      "success": "It's a dog.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a horse.",
+      "options": [
+        "🐦",
+        "🐴",
+        "🐟"
+      ],
+      "answer": 1,
+      "success": "It's a horse.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🐟  It's a fish.",
+      "speak": "It's a fish.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🐴",
+      "options": [
+        "It's a dog.",
+        "It's a horse.",
+        "It's a bird."
+      ],
+      "answer": 1,
+      "success": "It's a horse.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🐶  It's a fish.",
+      "speak": "It's a fish.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a fish.",
+      "options": [
+        "🐟",
+        "🐱",
+        "🐰"
+      ],
+      "answer": 0,
+      "success": "It's a fish.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سگ» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Dog",
+        "Fish",
+        "Cow"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "title": "څو دانې؟ How many?",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🍎🍎🍎 How many? Three.",
+  "concept": [
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "درې"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "Five",
+      "meaning": "پنځه"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Two",
+      "meaning": "دوه"
+    },
+    {
+      "emoji": "4️⃣",
+      "term": "Four",
+      "meaning": "څلور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "How many? Three.",
+          "meaning": "څو دانې؟ درې."
+        },
+        {
+          "text": "How many? Five.",
+          "meaning": "څو دانې؟ پنځه."
+        },
+        {
+          "text": "How many apples?",
+          "meaning": "څو مڼې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Three» څه مانا لري؟ 👂",
+    "speak": "Three",
+    "options": [
+      "دوه",
+      "درې",
+      "اووه"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "څو دانې دي؟ وې شمېره او ټک کړه 👆",
+      "quote": "🍎🍎🍎",
+      "speak": "How many?",
+      "options": [
+        "Four",
+        "Three",
+        "Ten"
+      ],
+      "answer": 1,
+      "success": "How many? Three.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "How many? Five.",
+      "options": [
+        "5",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "success": "How many? Five.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🍎🍎  How many? Two.",
+      "speak": "How many? Two.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "څو دانې دي؟ وې شمېره او ټک کړه 👆",
+      "quote": "🍎🍎🍎🍎🍎",
+      "speak": "How many?",
+      "options": [
+        "Six",
+        "Five",
+        "Nine"
+      ],
+      "answer": 1,
+      "success": "How many? Five.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🍎🍎🍎  How many? Two.",
+      "speak": "How many? Two.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "How many? Two.",
+      "options": [
+        "2",
+        "6",
+        "3"
+      ],
+      "answer": 0,
+      "success": "How many? Two.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درې» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Eight",
+        "Three",
+        "Two"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

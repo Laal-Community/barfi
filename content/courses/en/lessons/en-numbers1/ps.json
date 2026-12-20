@@ -1,112 +1,120 @@
 {
-  "title": "عددونه ۱ تر ۵",
+  "title": "شمېرې ۱۱ تر ۲۰",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "په انګلیسي شمېرل اسانه دي. له یو تر پنځو پیل کوو.",
+  "lead": "له یوه تر لسو زده یې؛ اوس له یوولسو تر شلو وشمېره او عمر او شمېر ووایه.",
   "concept": [
     {
-      "emoji": "1️⃣",
-      "term": "One",
-      "meaning": "یو"
+      "emoji": "⚽",
+      "term": "Eleven",
+      "meaning": "یوولس"
     },
     {
-      "emoji": "2️⃣",
-      "term": "Two",
-      "meaning": "دوه"
+      "emoji": "🕛",
+      "term": "Twelve",
+      "meaning": "دولس"
     },
     {
-      "emoji": "3️⃣",
-      "term": "Three",
-      "meaning": "درې"
+      "emoji": "🎂",
+      "term": "Thirteen",
+      "meaning": "دیارلس"
     },
     {
-      "emoji": "5️⃣",
-      "term": "Five",
-      "meaning": "پنځه"
+      "emoji": "🕒",
+      "term": "Fifteen",
+      "meaning": "پنځلس"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Eighteen",
+      "meaning": "اتلس"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "له ۱۳ تر ۱۹ شمېرې په -teen پای ته رسېږي: thirteen، fourteen، fifteen… تلفظ ته پام وکړه: thirTEEN (۱۳) له THIRty (۳۰) سره توپیر لري."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "I have two books.",
-          "meaning": "زه دوه کتابونه لرم."
+          "text": "My brother is thirteen years old.",
+          "meaning": "زما ورور دیارلس کلن دی."
         },
         {
-          "text": "Three apples, please.",
-          "meaning": "درې مڼې، مهرباني."
+          "text": "There are eighteen students in my class.",
+          "meaning": "زموږ په ټولګي کې اتلس زده کوونکي دي."
         },
         {
-          "text": "One, two, three, go!",
-          "meaning": "یو، دوه، درې، ځه!"
+          "text": "Eleven plus four is fifteen.",
+          "meaning": "یوولس جمع څلور پنځلس کېږي."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«One» څه مانا لري؟",
+    "prompt": "«Eleven» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "دوه",
-      "یو",
-      "درې"
+      "یوولس",
+      "دولس",
+      "دیارلس"
     ],
-    "answer": 1
+    "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«دوه» په انګلیسي کوم دی؟",
+      "prompt": "«دولس» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Two",
-        "Three",
-        "Five"
+        "Fifteen",
+        "Twelve",
+        "Thirteen"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Five",
+      "speak": "Fifteen",
       "options": [
-        "یو",
-        "دوه",
-        "پنځه"
+        "دولس",
+        "پنځلس",
+        "یوولس"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I have two books.» یعنې «درې مڼې، مهرباني.».",
+      "prompt": "«My brother is thirteen years old.» یعنې «زموږ په ټولګي کې اتلس زده کوونکي دي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I have two books.",
+      "speak": "My brother is thirteen years old.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«Three apples, please.» یعنې «درې مڼې، مهرباني.».",
+      "prompt": "«Eleven plus four is fifteen.» یعنې «یوولس جمع څلور پنځلس کېږي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Three apples, please.",
+      "speak": "Eleven plus four is fifteen.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «درې»",
+      "prompt": "په انګلیسي یې ولیکه: «پنځلس»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "three",
-        "three"
+        "fifteen"
       ]
     }
   ]

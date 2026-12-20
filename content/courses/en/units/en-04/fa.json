@@ -4,71 +4,72 @@
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
-        "Bread",
-        "نان"
+        "I'd like",
+        "می‌خواهم (مؤدبانه)"
       ],
       [
-        "Milk",
-        "شیر"
+        "Green tea",
+        "چای سبز"
       ],
       [
-        "Apple",
-        "سیب"
+        "Grapes",
+        "انگور"
       ],
       [
-        "Water",
-        "آب"
+        "Some",
+        "کمی، مقداری"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «انگور شیرین است.»",
+    "orderTitle": "این جمله را بساز: «شوروا هست؟»",
     "order": [
-      "Grapes",
-      "are",
-      "sweet."
+      "Is",
+      "there",
+      "any",
+      "soup?"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Water» یعنی چه؟",
-      "speak": "Water",
+      "prompt": "«I'd like» یعنی چه؟",
+      "speak": "I'd like",
       "options": [
-        "چای",
-        "برنج",
-        "آب"
+        "کمی، مقداری",
+        "هیچ، کدام (در سؤال و منفی)",
+        "می‌خواهم (مؤدبانه)"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«برنج» به انگلیسی کدام است؟",
+      "prompt": "«کمی، مقداری» به انگلیسی کدام است؟",
       "options": [
-        "Bread",
-        "Tea",
-        "Rice"
+        "I'd like",
+        "Some",
+        "Any"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Juice» یعنی چه؟",
-      "speak": "Juice",
+      "prompt": "«Green tea» یعنی چه؟",
+      "speak": "Green tea",
       "options": [
         "قهوه",
-        "آب میوه",
-        "بوره"
+        "چای سبز",
+        "آب میوه"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«بوره» به انگلیسی کدام است؟",
+      "prompt": "«آب میوه» به انگلیسی کدام است؟",
       "options": [
-        "Milk",
-        "Sugar",
-        "Coffee"
+        "Coffee",
+        "Green tea",
+        "Juice"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -76,38 +77,38 @@
       "speak": "Grapes",
       "options": [
         "تربوز",
-        "کیله",
+        "انار",
         "انگور"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«کیله» به انگلیسی کدام است؟",
+      "prompt": "«تربوز» به انگلیسی کدام است؟",
       "options": [
-        "Apple",
-        "Banana",
-        "Watermelon"
+        "Grapes",
+        "Watermelon",
+        "Pomegranate"
       ],
       "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I eat an apple.» یعنی «من یک سیب می‌خورم.».",
-      "speak": "I eat an apple.",
+      "prompt": "«Tea with sugar, please.» یعنی «چای با بوره، لطفاً.».",
+      "speak": "Tea with sugar, please.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«I want water, please.» یعنی «نان گرم است.».",
-      "speak": "I want water, please.",
+      "prompt": "«I'd like some rice, please.» یعنی «شوروا هست؟».",
+      "speak": "I'd like some rice, please.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «شیر»",
+      "prompt": "به انگلیسی بنویس: «انار»",
       "answer": [
-        "milk"
+        "pomegranate"
       ]
     }
   ]

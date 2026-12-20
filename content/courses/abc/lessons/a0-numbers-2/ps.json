@@ -1,0 +1,136 @@
+{
+  "title": "شمېرې ۴ تر ۶",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "4️⃣ 5️⃣ 6️⃣ — four, five, six",
+  "concept": [
+    {
+      "emoji": "4️⃣",
+      "term": "Four",
+      "meaning": "څلور"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "Five",
+      "meaning": "پنځه"
+    },
+    {
+      "emoji": "6️⃣",
+      "term": "Six",
+      "meaning": "شپږ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "Four, five, six.",
+          "meaning": "څلور، پنځه، شپږ."
+        },
+        {
+          "text": "How many? Five.",
+          "meaning": "څو دانې؟ پنځه."
+        },
+        {
+          "text": "Six pens.",
+          "meaning": "شپږ قلمونه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Four» څه مانا لري؟ 👂",
+    "speak": "Four",
+    "options": [
+      "څلور",
+      "دوه",
+      "یو"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Five",
+      "options": [
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 0,
+      "success": "5 Five",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شپږ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Six",
+        "Ten",
+        "Two"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "6",
+      "options": [
+        "Six",
+        "One",
+        "Three"
+      ],
+      "answer": 0,
+      "success": "6 Six",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Four",
+      "options": [
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "success": "4 Four",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Five» یعنې «څلور».",
+      "speak": "Five",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Six» یعنې «شپږ».",
+      "speak": "Six",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شپږ» 6",
+      "answer": [
+        "six"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

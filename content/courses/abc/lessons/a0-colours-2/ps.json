@@ -1,0 +1,136 @@
+{
+  "title": "زرغون، تور، سپین",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🟢 ⚫ ⚪ — green, black, white",
+  "concept": [
+    {
+      "emoji": "🟢",
+      "term": "Green",
+      "meaning": "زرغون"
+    },
+    {
+      "emoji": "⚫",
+      "term": "Black",
+      "meaning": "تور"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سپین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's green.",
+          "meaning": "زرغون دی."
+        },
+        {
+          "text": "It's black.",
+          "meaning": "تور دی."
+        },
+        {
+          "text": "It's white.",
+          "meaning": "سپین دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Green» څه مانا لري؟ 👂",
+    "speak": "Green",
+    "options": [
+      "زرغون",
+      "شین",
+      "نصواري"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Black",
+      "options": [
+        "🔵",
+        "🟡",
+        "⚫"
+      ],
+      "answer": 2,
+      "success": "⚫ Black",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Green",
+        "Blue",
+        "White"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "⚪",
+      "options": [
+        "White",
+        "Blue",
+        "Pink"
+      ],
+      "answer": 0,
+      "success": "⚪ White",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Green",
+      "options": [
+        "⚪",
+        "🟢",
+        "🟤"
+      ],
+      "answer": 1,
+      "success": "🟢 Green",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Black» یعنې «زرغون».",
+      "speak": "Black",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«White» یعنې «سپین».",
+      "speak": "White",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «زرغون» 🟢",
+      "answer": [
+        "green"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

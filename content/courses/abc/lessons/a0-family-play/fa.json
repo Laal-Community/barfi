@@ -1,0 +1,161 @@
+{
+  "title": "بازی: خانواده",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ اعضای خانواده را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "Brother",
+      "meaning": "برادر"
+    },
+    {
+      "emoji": "👵",
+      "term": "Grandma",
+      "meaning": "مادرکلان"
+    },
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مادر"
+    },
+    {
+      "emoji": "👶",
+      "term": "Baby",
+      "meaning": "طفل"
+    },
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پدر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my brother.",
+          "meaning": "این برادرم است."
+        },
+        {
+          "text": "This is my grandma.",
+          "meaning": "این مادرکلانم است."
+        },
+        {
+          "text": "This is the baby.",
+          "meaning": "این طفل است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Brother» یعنی چه؟ 👂",
+    "speak": "Brother",
+    "options": [
+      "خواهر",
+      "برادر",
+      "مادر"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Brother",
+      "options": [
+        "👦",
+        "👵",
+        "👩"
+      ],
+      "answer": 0,
+      "success": "👦 Brother",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👵",
+      "options": [
+        "Grandma",
+        "Grandpa",
+        "Sister"
+      ],
+      "answer": 0,
+      "success": "👵 Grandma",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مادر» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Brother",
+        "Father",
+        "Mother"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👶",
+      "options": [
+        "This is my mother.",
+        "This is the baby.",
+        "This is my brother."
+      ],
+      "answer": 1,
+      "success": "This is the baby.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "This is my father.",
+      "options": [
+        "👨",
+        "👶",
+        "👩"
+      ],
+      "answer": 0,
+      "success": "This is my father.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👵  This is my father.",
+      "speak": "This is my father.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👩  This is my mother.",
+      "speak": "This is my mother.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «طفل» 👶",
+      "answer": [
+        "baby"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

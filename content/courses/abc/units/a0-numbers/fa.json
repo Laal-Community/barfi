@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "مرور: اعداد ۱ تا ۱۰",
+    "intro": "هر کلمه را به تصویرش وصل کن 🔗",
+    "pairs": [
+      [
+        "One",
+        "1"
+      ],
+      [
+        "Four",
+        "4"
+      ],
+      [
+        "Seven",
+        "7"
+      ],
+      [
+        "Ten",
+        "10"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «چندتا؟ هشت‌تا.»",
+    "order": [
+      "How",
+      "many?",
+      "Eight."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "One",
+      "options": [
+        "7",
+        "10",
+        "1"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "4",
+      "options": [
+        "Four",
+        "Three",
+        "Five"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هفت» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Two",
+        "Three",
+        "Seven"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ten» یعنی چه؟ 👂",
+      "speak": "Ten",
+      "options": [
+        "ده",
+        "هفت",
+        "دو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چندتا است؟ بشمار و بزن 👆",
+      "quote": "🍎🍎🍎",
+      "speak": "How many?",
+      "options": [
+        "Ten",
+        "Three",
+        "One"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "⭐⭐⭐⭐⭐⭐  How many? Six.",
+      "speak": "How many? Six.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "How many? Four.",
+      "options": [
+        "5",
+        "4",
+        "2"
+      ],
+      "answer": 1
+    }
+  ]
+}

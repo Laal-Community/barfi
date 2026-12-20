@@ -12,103 +12,102 @@
         "غر"
       ],
       [
-        "Cat",
-        "پیشو"
+        "Lion",
+        "زمری"
       ],
       [
         "Summer",
         "اوړی"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «پیشو ویده ده.»",
+    "orderTitle": "دا جمله جوړه کړه: «اوړی ګرم دی.»",
     "order": [
-      "The",
-      "cat",
+      "Summer",
       "is",
-      "sleeping."
+      "hot."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Summer» څه مانا لري؟",
-      "speak": "Summer",
+      "prompt": "«Spring» څه مانا لري؟",
+      "speak": "Spring",
       "options": [
+        "اوړی",
         "منی",
-        "ژمی",
-        "اوړی"
+        "پسرلی"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«ژمی» په انګلیسي کوم دی؟",
+      "prompt": "«اوړی» په انګلیسي کوم دی؟",
       "options": [
+        "Autumn",
         "Spring",
-        "Winter",
-        "Autumn"
+        "Summer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Mountain» څه مانا لري؟",
+      "speak": "Mountain",
+      "options": [
+        "غر",
+        "سیند",
+        "ونه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سیند» په انګلیسي کوم دی؟",
+      "options": [
+        "Mountain",
+        "River",
+        "Tree"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«River» څه مانا لري؟",
-      "speak": "River",
+      "prompt": "«Lion» څه مانا لري؟",
+      "speak": "Lion",
       "options": [
-        "ونه",
-        "ګل",
-        "سیند"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«ګل» په انګلیسي کوم دی؟",
-      "options": [
-        "Mountain",
-        "Tree",
-        "Flower"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Dog» څه مانا لري؟",
-      "speak": "Dog",
-      "options": [
-        "سپی",
-        "آس",
-        "مرغه"
+        "زمری",
+        "فیل",
+        "بیزو"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«مرغه» په انګلیسي کوم دی؟",
+      "prompt": "«فیل» په انګلیسي کوم دی؟",
       "options": [
-        "Bird",
-        "Cat",
-        "Horse"
+        "Lion",
+        "Elephant",
+        "Monkey"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I see a bird.» یعنې «یوه مرغه وینم.».",
-      "speak": "I see a bird.",
+      "prompt": "«The river is long.» یعنې «سیند اوږد دی.».",
+      "speak": "The river is long.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«Nowruz is in spring.» یعنې «ژمی مې خوښ دی.».",
+      "prompt": "«Nowruz is in spring.» یعنې «اوړی ګرم دی.».",
       "speak": "Nowruz is in spring.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «غر»",
+      "prompt": "په انګلیسي یې ولیکه: «بیزو»",
       "answer": [
-        "mountain"
+        "monkey"
       ]
     }
   ]

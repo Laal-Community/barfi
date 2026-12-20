@@ -1,0 +1,161 @@
+{
+  "title": "لوبه: رنګونه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "ټول رنګونه یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "شین"
+    },
+    {
+      "emoji": "💗",
+      "term": "Pink",
+      "meaning": "ګلابي"
+    },
+    {
+      "emoji": "⚫",
+      "term": "Black",
+      "meaning": "تور"
+    },
+    {
+      "emoji": "🟤",
+      "term": "Brown",
+      "meaning": "نصواري"
+    },
+    {
+      "emoji": "🟠",
+      "term": "Orange",
+      "meaning": "نارنجي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's blue.",
+          "meaning": "شین دی."
+        },
+        {
+          "text": "It's brown.",
+          "meaning": "نصواري دی."
+        },
+        {
+          "text": "It's orange.",
+          "meaning": "نارنجي دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Blue» څه مانا لري؟ 👂",
+    "speak": "Blue",
+    "options": [
+      "سور",
+      "شین",
+      "ژېړ"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Blue",
+      "options": [
+        "🔵",
+        "🟠",
+        "🟤"
+      ],
+      "answer": 0,
+      "success": "🔵 Blue",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "💗",
+      "options": [
+        "Pink",
+        "Yellow",
+        "Orange"
+      ],
+      "answer": 0,
+      "success": "💗 Pink",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تور» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Green",
+        "Black",
+        "Red"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🟤",
+      "options": [
+        "It's brown.",
+        "It's green.",
+        "It's pink."
+      ],
+      "answer": 0,
+      "success": "It's brown.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's orange.",
+      "options": [
+        "🔵",
+        "🔴",
+        "🟠"
+      ],
+      "answer": 2,
+      "success": "It's orange.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "💗  It's orange.",
+      "speak": "It's orange.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "⚫  It's black.",
+      "speak": "It's black.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شین» 🔵",
+      "answer": [
+        "blue"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "کتاب، قلم، پنسل",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "📕 🖊️ ✏️ — book, pen, pencil",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "Book",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "✏️",
+      "term": "Pencil",
+      "meaning": "پنسل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a book.",
+          "meaning": "این یک کتاب است."
+        },
+        {
+          "text": "It's a pen.",
+          "meaning": "این یک قلم است."
+        },
+        {
+          "text": "It's a pencil.",
+          "meaning": "این یک پنسل است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Book» یعنی چه؟ 👂",
+    "speak": "Book",
+    "options": [
+      "پنسل",
+      "کتاب",
+      "خط‌کش"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Pen",
+      "options": [
+        "🧽",
+        "🖊️",
+        "🎒"
+      ],
+      "answer": 1,
+      "success": "🖊️ Pen",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پنسل» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Pen",
+        "Chair",
+        "Pencil"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "✏️",
+      "options": [
+        "Eraser",
+        "Pencil",
+        "Ruler"
+      ],
+      "answer": 1,
+      "success": "✏️ Pencil",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Book",
+      "options": [
+        "📕",
+        "🎒",
+        "🖊️"
+      ],
+      "answer": 0,
+      "success": "📕 Book",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pen» یعنی «کتاب».",
+      "speak": "Pen",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pencil» یعنی «پنسل».",
+      "speak": "Pencil",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «قلم» 🖊️",
+      "answer": [
+        "pen"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

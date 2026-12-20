@@ -1,0 +1,127 @@
+{
+  "title": "آس او غوا",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🐴 🐄 — horse, cow",
+  "concept": [
+    {
+      "emoji": "🐴",
+      "term": "Horse",
+      "meaning": "آس"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "غوا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a horse.",
+          "meaning": "دا یو آس دی."
+        },
+        {
+          "text": "It's a cow.",
+          "meaning": "دا یوه غوا ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Horse» څه مانا لري؟ 👂",
+    "speak": "Horse",
+    "options": [
+      "هیلۍ",
+      "سپی",
+      "آس"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Cow",
+      "options": [
+        "🐦",
+        "🐶",
+        "🐄"
+      ],
+      "answer": 2,
+      "success": "🐄 Cow",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آس» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Bird",
+        "Rabbit",
+        "Horse"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🐄",
+      "options": [
+        "Cat",
+        "Duck",
+        "Cow"
+      ],
+      "answer": 2,
+      "success": "🐄 Cow",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Horse",
+      "options": [
+        "🐴",
+        "🦆",
+        "🐶"
+      ],
+      "answer": 0,
+      "success": "🐴 Horse",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cow» یعنې «آس».",
+      "speak": "Cow",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cow» یعنې «غوا».",
+      "speak": "Cow",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غوا» 🐄",
+      "answer": [
+        "cow"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "title": "لاسونه او پښې",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🙌 🦶 — hands, feet",
+  "concept": [
+    {
+      "emoji": "🙌",
+      "term": "Hands",
+      "meaning": "لاسونه"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Feet",
+      "meaning": "پښې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "These are my hands.",
+          "meaning": "دا زما لاسونه دي."
+        },
+        {
+          "text": "These are my feet.",
+          "meaning": "دا زما پښې دي."
+        },
+        {
+          "text": "Touch your nose.",
+          "meaning": "خپله پوزه لمس کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hands» څه مانا لري؟ 👂",
+    "speak": "Hands",
+    "options": [
+      "سر",
+      "پښې",
+      "لاسونه"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Feet",
+      "options": [
+        "🦶",
+        "🧑",
+        "👄"
+      ],
+      "answer": 0,
+      "success": "🦶 Feet",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لاسونه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Hands",
+        "Nose",
+        "Feet"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🦶",
+      "options": [
+        "Mouth",
+        "Feet",
+        "Ears"
+      ],
+      "answer": 1,
+      "success": "🦶 Feet",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Hands",
+      "options": [
+        "👂",
+        "👄",
+        "🙌"
+      ],
+      "answer": 2,
+      "success": "🙌 Hands",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Feet» یعنې «لاسونه».",
+      "speak": "Feet",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Feet» یعنې «پښې».",
+      "speak": "Feet",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پښې» 🦶",
+      "answer": [
+        "feet"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

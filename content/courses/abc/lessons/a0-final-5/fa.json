@@ -1,0 +1,161 @@
+{
+  "title": "مرور: همه با هم",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ جمله‌های A0 را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "🔟",
+      "term": "Ten",
+      "meaning": "ده"
+    },
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سفید"
+    },
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "چوکی"
+    },
+    {
+      "emoji": "👶",
+      "term": "Baby",
+      "meaning": "طفل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a dog.",
+          "meaning": "این یک سگ است."
+        },
+        {
+          "text": "This is the baby.",
+          "meaning": "این طفل است."
+        },
+        {
+          "text": "It's white.",
+          "meaning": "سفید است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ten» یعنی چه؟ 👂",
+    "speak": "Ten",
+    "options": [
+      "سه",
+      "یک",
+      "ده"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Ten",
+      "options": [
+        "6",
+        "1",
+        "10"
+      ],
+      "answer": 2,
+      "success": "10 Ten",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🐶",
+      "options": [
+        "Cow",
+        "Dog",
+        "Bird"
+      ],
+      "answer": 1,
+      "success": "🐶 Dog",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سفید» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "White",
+        "Brown",
+        "Green"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🪑",
+      "options": [
+        "It's a book.",
+        "It's an eraser.",
+        "It's a chair."
+      ],
+      "answer": 2,
+      "success": "It's a chair.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "This is the baby.",
+      "options": [
+        "👶",
+        "👩",
+        "👴"
+      ],
+      "answer": 0,
+      "success": "This is the baby.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🐶  This is the baby.",
+      "speak": "This is the baby.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "⚪  It's white.",
+      "speak": "It's white.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ده» 10",
+      "answer": [
+        "ten"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

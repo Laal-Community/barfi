@@ -1,0 +1,136 @@
+{
+  "title": "بکس، خط کش، رابړ",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🎒 📏 🧽 — bag, ruler, eraser",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "Bag",
+      "meaning": "بکس"
+    },
+    {
+      "emoji": "📏",
+      "term": "Ruler",
+      "meaning": "خط کش"
+    },
+    {
+      "emoji": "🧽",
+      "term": "Eraser",
+      "meaning": "رابړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a bag.",
+          "meaning": "دا یو بکس دی."
+        },
+        {
+          "text": "It's a ruler.",
+          "meaning": "دا یو خط کش دی."
+        },
+        {
+          "text": "It's an eraser.",
+          "meaning": "دا یو رابړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bag» څه مانا لري؟ 👂",
+    "speak": "Bag",
+    "options": [
+      "بکس",
+      "مېز",
+      "څوکۍ"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Ruler",
+      "options": [
+        "📏",
+        "🧽",
+        "🎒"
+      ],
+      "answer": 0,
+      "success": "📏 Ruler",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رابړ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Eraser",
+        "Bag",
+        "Ruler"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🧽",
+      "options": [
+        "Pen",
+        "Eraser",
+        "Pencil"
+      ],
+      "answer": 1,
+      "success": "🧽 Eraser",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Bag",
+      "options": [
+        "🖊️",
+        "📏",
+        "🎒"
+      ],
+      "answer": 2,
+      "success": "🎒 Bag",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ruler» یعنې «بکس».",
+      "speak": "Ruler",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eraser» یعنې «رابړ».",
+      "speak": "Eraser",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بکس» 🎒",
+      "answer": [
+        "bag"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

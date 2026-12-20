@@ -1,0 +1,136 @@
+{
+  "title": "مادر، پدر، طفل",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "👩 👨 👶 — mother, father, baby",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مادر"
+    },
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پدر"
+    },
+    {
+      "emoji": "👶",
+      "term": "Baby",
+      "meaning": "طفل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my mother.",
+          "meaning": "این مادرم است."
+        },
+        {
+          "text": "This is my father.",
+          "meaning": "این پدرم است."
+        },
+        {
+          "text": "This is the baby.",
+          "meaning": "این طفل است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mother» یعنی چه؟ 👂",
+    "speak": "Mother",
+    "options": [
+      "مادر",
+      "برادر",
+      "پدر"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Father",
+      "options": [
+        "👨",
+        "👦",
+        "👩"
+      ],
+      "answer": 0,
+      "success": "👨 Father",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«طفل» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Sister",
+        "Mother",
+        "Baby"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👶",
+      "options": [
+        "Grandma",
+        "Grandpa",
+        "Baby"
+      ],
+      "answer": 2,
+      "success": "👶 Baby",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Mother",
+      "options": [
+        "👶",
+        "👩",
+        "👵"
+      ],
+      "answer": 1,
+      "success": "👩 Mother",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Father» یعنی «مادر».",
+      "speak": "Father",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Baby» یعنی «طفل».",
+      "speak": "Baby",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «طفل» 👶",
+      "answer": [
+        "baby"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

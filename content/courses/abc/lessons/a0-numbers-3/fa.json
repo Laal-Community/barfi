@@ -1,0 +1,141 @@
+{
+  "title": "اعداد ۷ تا ۱۰",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "7️⃣ 8️⃣ 9️⃣ 🔟 — seven, eight, nine, ten",
+  "concept": [
+    {
+      "emoji": "7️⃣",
+      "term": "Seven",
+      "meaning": "هفت"
+    },
+    {
+      "emoji": "8️⃣",
+      "term": "Eight",
+      "meaning": "هشت"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "Nine",
+      "meaning": "نُه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "Ten",
+      "meaning": "ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Seven, eight, nine, ten.",
+          "meaning": "هفت، هشت، نُه، ده."
+        },
+        {
+          "text": "How many? Ten.",
+          "meaning": "چندتا؟ ده‌تا."
+        },
+        {
+          "text": "Eight apples.",
+          "meaning": "هشت سیب."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Seven» یعنی چه؟ 👂",
+    "speak": "Seven",
+    "options": [
+      "ده",
+      "پنج",
+      "هفت"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Eight",
+      "options": [
+        "10",
+        "5",
+        "8"
+      ],
+      "answer": 2,
+      "success": "8 Eight",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نُه» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Three",
+        "Nine",
+        "Seven"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "10",
+      "options": [
+        "Six",
+        "Ten",
+        "Eight"
+      ],
+      "answer": 1,
+      "success": "10 Ten",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Seven",
+      "options": [
+        "2",
+        "3",
+        "7"
+      ],
+      "answer": 2,
+      "success": "7 Seven",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eight» یعنی «هفت».",
+      "speak": "Eight",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ten» یعنی «ده».",
+      "speak": "Ten",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ده» 10",
+      "answer": [
+        "ten"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

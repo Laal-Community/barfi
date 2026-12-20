@@ -1,0 +1,106 @@
+{
+  "review": {
+    "title": "مرور: وسایل مکتب",
+    "intro": "هر کلمه را به تصویرش وصل کن 🔗",
+    "pairs": [
+      [
+        "Book",
+        "📕"
+      ],
+      [
+        "Bag",
+        "🎒"
+      ],
+      [
+        "Chair",
+        "🪑"
+      ],
+      [
+        "Pencil",
+        "✏️"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این یک قلم است.»",
+    "order": [
+      "It's",
+      "a",
+      "pen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Book",
+      "options": [
+        "📕",
+        "🧽",
+        "🖊️"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🎒",
+      "options": [
+        "Desk",
+        "Bag",
+        "Ruler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چوکی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Chair",
+        "Book",
+        "Bag"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Pencil» یعنی چه؟ 👂",
+      "speak": "Pencil",
+      "options": [
+        "قلم",
+        "بکس",
+        "پنسل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🖊️",
+      "options": [
+        "It's a bag.",
+        "It's a chair.",
+        "It's a pen."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "📏  It's a ruler.",
+      "speak": "It's a ruler.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's a bag.",
+      "options": [
+        "🎒",
+        "✏️",
+        "🖊️"
+      ],
+      "answer": 0
+    }
+  ]
+}

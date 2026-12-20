@@ -1,0 +1,161 @@
+{
+  "title": "بیاکتنه: خواړه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "I like bread. — I like oranges.",
+  "concept": [
+    {
+      "emoji": "🍊",
+      "term": "Orange",
+      "meaning": "مالټه"
+    },
+    {
+      "emoji": "🥚",
+      "term": "Egg",
+      "meaning": "هګۍ"
+    },
+    {
+      "emoji": "💧",
+      "term": "Water",
+      "meaning": "اوبه"
+    },
+    {
+      "emoji": "🍞",
+      "term": "Bread",
+      "meaning": "ډوډۍ"
+    },
+    {
+      "emoji": "🍌",
+      "term": "Banana",
+      "meaning": "کېله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "I like oranges.",
+          "meaning": "زه مالټې خوښوم."
+        },
+        {
+          "text": "I like bananas.",
+          "meaning": "زه کېلې خوښوم."
+        },
+        {
+          "text": "I like bread.",
+          "meaning": "زه ډوډۍ خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Orange» څه مانا لري؟ 👂",
+    "speak": "Orange",
+    "options": [
+      "کېله",
+      "مالټه",
+      "ډوډۍ"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Orange",
+      "options": [
+        "🥚",
+        "🍊",
+        "🍌"
+      ],
+      "answer": 1,
+      "success": "🍊 Orange",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🥚",
+      "options": [
+        "Water",
+        "Egg",
+        "Bread"
+      ],
+      "answer": 1,
+      "success": "🥚 Egg",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اوبه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Apple",
+        "Bread",
+        "Water"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🍞",
+      "options": [
+        "I like apples.",
+        "I like bread.",
+        "I like bananas."
+      ],
+      "answer": 1,
+      "success": "I like bread.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "I like bananas.",
+      "options": [
+        "🍌",
+        "🍊",
+        "🍞"
+      ],
+      "answer": 0,
+      "success": "I like bananas.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🥚  I like bananas.",
+      "speak": "I like bananas.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "💧  I like water.",
+      "speak": "I like water.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هګۍ» 🥚",
+      "answer": [
+        "egg"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

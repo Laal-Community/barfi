@@ -1,0 +1,161 @@
+{
+  "title": "مرور: عدد و رنگ",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "How many? Eight. — It's pink.",
+  "concept": [
+    {
+      "emoji": "8️⃣",
+      "term": "Eight",
+      "meaning": "هشت"
+    },
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "آبی"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "سه"
+    },
+    {
+      "emoji": "💗",
+      "term": "Pink",
+      "meaning": "گلابی"
+    },
+    {
+      "emoji": "🟤",
+      "term": "Brown",
+      "meaning": "نصواری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "How many? Eight.",
+          "meaning": "چندتا؟ هشت‌تا."
+        },
+        {
+          "text": "It's pink.",
+          "meaning": "گلابی است."
+        },
+        {
+          "text": "How many? Three.",
+          "meaning": "چندتا؟ سه‌تا."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Eight» یعنی چه؟ 👂",
+    "speak": "Eight",
+    "options": [
+      "نُه",
+      "چهار",
+      "هشت"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Eight",
+      "options": [
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "success": "8 Eight",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🔵",
+      "options": [
+        "Yellow",
+        "Green",
+        "Blue"
+      ],
+      "answer": 2,
+      "success": "🔵 Blue",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سه» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Three",
+        "Six",
+        "Two"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "💗",
+      "options": [
+        "It's green.",
+        "It's pink.",
+        "It's orange."
+      ],
+      "answer": 1,
+      "success": "It's pink.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's brown.",
+      "options": [
+        "🟡",
+        "🟠",
+        "🟤"
+      ],
+      "answer": 2,
+      "success": "It's brown.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🔵  It's brown.",
+      "speak": "It's brown.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🍎🍎🍎  How many? Three.",
+      "speak": "How many? Three.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آبی» 🔵",
+      "answer": [
+        "blue"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

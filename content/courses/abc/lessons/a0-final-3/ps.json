@@ -1,0 +1,161 @@
+{
+  "title": "بیاکتنه: ښوونځی او بدن",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "It's a bag. — These are my ears.",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "Bag",
+      "meaning": "بکس"
+    },
+    {
+      "emoji": "👂",
+      "term": "Ears",
+      "meaning": "غوږونه"
+    },
+    {
+      "emoji": "🧽",
+      "term": "Eraser",
+      "meaning": "رابړ"
+    },
+    {
+      "emoji": "👄",
+      "term": "Mouth",
+      "meaning": "خوله"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Feet",
+      "meaning": "پښې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a bag.",
+          "meaning": "دا یو بکس دی."
+        },
+        {
+          "text": "These are my feet.",
+          "meaning": "دا زما پښې دي."
+        },
+        {
+          "text": "This is my mouth.",
+          "meaning": "دا زما خوله ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bag» څه مانا لري؟ 👂",
+    "speak": "Bag",
+    "options": [
+      "څوکۍ",
+      "کتاب",
+      "بکس"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Bag",
+      "options": [
+        "🎒",
+        "🗄️",
+        "✏️"
+      ],
+      "answer": 0,
+      "success": "🎒 Bag",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "👂",
+      "options": [
+        "Ears",
+        "Eyes",
+        "Feet"
+      ],
+      "answer": 0,
+      "success": "👂 Ears",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رابړ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Eraser",
+        "Pen",
+        "Pencil"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👄",
+      "options": [
+        "This is my mouth.",
+        "These are my hands.",
+        "This is my nose."
+      ],
+      "answer": 0,
+      "success": "This is my mouth.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "These are my feet.",
+      "options": [
+        "👄",
+        "🧑",
+        "🦶"
+      ],
+      "answer": 2,
+      "success": "These are my feet.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👂  These are my feet.",
+      "speak": "These are my feet.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🧽  It's an eraser.",
+      "speak": "It's an eraser.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بکس» 🎒",
+      "answer": [
+        "bag"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "شمېرې ۱ تر ۳",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "1️⃣ 2️⃣ 3️⃣ — one, two, three",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "One",
+      "meaning": "یو"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Two",
+      "meaning": "دوه"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "درې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "One, two, three.",
+          "meaning": "یو، دوه، درې."
+        },
+        {
+          "text": "How many? Two.",
+          "meaning": "څو دانې؟ دوه."
+        },
+        {
+          "text": "Three books.",
+          "meaning": "درې کتابونه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«One» څه مانا لري؟ 👂",
+    "speak": "One",
+    "options": [
+      "شپږ",
+      "نهه",
+      "یو"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Two",
+      "options": [
+        "5",
+        "2",
+        "9"
+      ],
+      "answer": 1,
+      "success": "2 Two",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درې» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Three",
+        "Seven",
+        "Two"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "3",
+      "options": [
+        "Three",
+        "Eight",
+        "One"
+      ],
+      "answer": 0,
+      "success": "3 Three",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "One",
+      "options": [
+        "3",
+        "1",
+        "9"
+      ],
+      "answer": 1,
+      "success": "1 One",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Two» یعنې «یو».",
+      "speak": "Two",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Three» یعنې «درې».",
+      "speak": "Three",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «یو» 1",
+      "answer": [
+        "one"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

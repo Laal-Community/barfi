@@ -1,0 +1,136 @@
+{
+  "title": "سور، شین، ژېړ",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🔴 🔵 🟡 — red, blue, yellow",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "Red",
+      "meaning": "سور"
+    },
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "شین"
+    },
+    {
+      "emoji": "🟡",
+      "term": "Yellow",
+      "meaning": "ژېړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's red.",
+          "meaning": "سور دی."
+        },
+        {
+          "text": "It's blue.",
+          "meaning": "شین دی."
+        },
+        {
+          "text": "It's yellow.",
+          "meaning": "ژېړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Red» څه مانا لري؟ 👂",
+    "speak": "Red",
+    "options": [
+      "نصواري",
+      "تور",
+      "سور"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Blue",
+      "options": [
+        "🔴",
+        "🔵",
+        "🟤"
+      ],
+      "answer": 1,
+      "success": "🔵 Blue",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژېړ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Yellow",
+        "Pink",
+        "Blue"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🟡",
+      "options": [
+        "Yellow",
+        "Pink",
+        "Blue"
+      ],
+      "answer": 0,
+      "success": "🟡 Yellow",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Red",
+      "options": [
+        "🔴",
+        "⚫",
+        "🔵"
+      ],
+      "answer": 0,
+      "success": "🔴 Red",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Blue» یعنې «سور».",
+      "speak": "Blue",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yellow» یعنې «ژېړ».",
+      "speak": "Yellow",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «سور» 🔴",
+      "answer": [
+        "red"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "بکس، خط‌کش، پاک‌کن",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🎒 📏 🧽 — bag, ruler, eraser",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "Bag",
+      "meaning": "بکس"
+    },
+    {
+      "emoji": "📏",
+      "term": "Ruler",
+      "meaning": "خط‌کش"
+    },
+    {
+      "emoji": "🧽",
+      "term": "Eraser",
+      "meaning": "پاک‌کن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a bag.",
+          "meaning": "این یک بکس است."
+        },
+        {
+          "text": "It's a ruler.",
+          "meaning": "این یک خط‌کش است."
+        },
+        {
+          "text": "It's an eraser.",
+          "meaning": "این یک پاک‌کن است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bag» یعنی چه؟ 👂",
+    "speak": "Bag",
+    "options": [
+      "بکس",
+      "میز",
+      "چوکی"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Ruler",
+      "options": [
+        "📏",
+        "🧽",
+        "🎒"
+      ],
+      "answer": 0,
+      "success": "📏 Ruler",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاک‌کن» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Eraser",
+        "Bag",
+        "Ruler"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🧽",
+      "options": [
+        "Pen",
+        "Eraser",
+        "Pencil"
+      ],
+      "answer": 1,
+      "success": "🧽 Eraser",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Bag",
+      "options": [
+        "🖊️",
+        "📏",
+        "🎒"
+      ],
+      "answer": 2,
+      "success": "🎒 Bag",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ruler» یعنی «بکس».",
+      "speak": "Ruler",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eraser» یعنی «پاک‌کن».",
+      "speak": "Eraser",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بکس» 🎒",
+      "answer": [
+        "bag"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "title": "بازی: رنگ‌ها",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ رنگ‌ها را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "آبی"
+    },
+    {
+      "emoji": "💗",
+      "term": "Pink",
+      "meaning": "گلابی"
+    },
+    {
+      "emoji": "⚫",
+      "term": "Black",
+      "meaning": "سیاه"
+    },
+    {
+      "emoji": "🟤",
+      "term": "Brown",
+      "meaning": "نصواری"
+    },
+    {
+      "emoji": "🟠",
+      "term": "Orange",
+      "meaning": "نارنجی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's blue.",
+          "meaning": "آبی است."
+        },
+        {
+          "text": "It's brown.",
+          "meaning": "نصواری است."
+        },
+        {
+          "text": "It's orange.",
+          "meaning": "نارنجی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Blue» یعنی چه؟ 👂",
+    "speak": "Blue",
+    "options": [
+      "سرخ",
+      "آبی",
+      "زرد"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Blue",
+      "options": [
+        "🔵",
+        "🟠",
+        "🟤"
+      ],
+      "answer": 0,
+      "success": "🔵 Blue",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "💗",
+      "options": [
+        "Pink",
+        "Yellow",
+        "Orange"
+      ],
+      "answer": 0,
+      "success": "💗 Pink",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سیاه» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Green",
+        "Black",
+        "Red"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🟤",
+      "options": [
+        "It's brown.",
+        "It's green.",
+        "It's pink."
+      ],
+      "answer": 0,
+      "success": "It's brown.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's orange.",
+      "options": [
+        "🔵",
+        "🔴",
+        "🟠"
+      ],
+      "answer": 2,
+      "success": "It's orange.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "💗  It's orange.",
+      "speak": "It's orange.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "⚫  It's black.",
+      "speak": "It's black.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آبی» 🔵",
+      "answer": [
+        "blue"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

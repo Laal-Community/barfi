@@ -1,0 +1,162 @@
+{
+  "title": "بازی: ۱ تا ۱۰",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ عددها را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "7️⃣",
+      "term": "Seven",
+      "meaning": "هفت"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "Nine",
+      "meaning": "نُه"
+    },
+    {
+      "emoji": "6️⃣",
+      "term": "Six",
+      "meaning": "شش"
+    },
+    {
+      "emoji": "4️⃣",
+      "term": "Four",
+      "meaning": "چهار"
+    },
+    {
+      "emoji": "8️⃣",
+      "term": "Eight",
+      "meaning": "هشت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "How many? Four.",
+          "meaning": "چندتا؟ چهارتا."
+        },
+        {
+          "text": "How many? Eight.",
+          "meaning": "چندتا؟ هشت‌تا."
+        },
+        {
+          "text": "One, two, three, four, five.",
+          "meaning": "یک، دو، سه، چهار، پنج."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Seven» یعنی چه؟ 👂",
+    "speak": "Seven",
+    "options": [
+      "هفت",
+      "سه",
+      "نُه"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "Seven",
+      "options": [
+        "7",
+        "4",
+        "2"
+      ],
+      "answer": 0,
+      "success": "7 Seven",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "9",
+      "options": [
+        "Four",
+        "Nine",
+        "Six"
+      ],
+      "answer": 1,
+      "success": "9 Nine",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شش» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Nine",
+        "Three",
+        "Six"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "چندتا است؟ بشمار و بزن 👆",
+      "quote": "🍎🍎🍎🍎",
+      "speak": "How many?",
+      "options": [
+        "Nine",
+        "One",
+        "Four"
+      ],
+      "answer": 2,
+      "success": "How many? Four.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و عددش را بزن 👆",
+      "quote": "👂",
+      "speak": "How many? Eight.",
+      "options": [
+        "10",
+        "8",
+        "5"
+      ],
+      "answer": 1,
+      "success": "How many? Eight.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "⭐⭐⭐⭐⭐⭐⭐⭐⭐  How many? Eight.",
+      "speak": "How many? Eight.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "⭐⭐⭐⭐⭐⭐  How many? Six.",
+      "speak": "How many? Six.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شش» 6",
+      "answer": [
+        "six"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

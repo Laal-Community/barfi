@@ -1,0 +1,147 @@
+{
+  "title": "This is my mother.",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "👩 This is my mother. — خانواده‌ات را معرفی کن.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پدر"
+    },
+    {
+      "emoji": "👧",
+      "term": "Sister",
+      "meaning": "خواهر"
+    },
+    {
+      "emoji": "👴",
+      "term": "Grandpa",
+      "meaning": "پدرکلان"
+    },
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مادر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my father.",
+          "meaning": "این پدرم است."
+        },
+        {
+          "text": "This is my sister.",
+          "meaning": "این خواهرم است."
+        },
+        {
+          "text": "This is my grandpa.",
+          "meaning": "این پدرکلانم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Father» یعنی چه؟ 👂",
+    "speak": "Father",
+    "options": [
+      "پدر",
+      "مادرکلان",
+      "مادر"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👨",
+      "options": [
+        "This is my grandma.",
+        "This is my mother.",
+        "This is my father."
+      ],
+      "answer": 2,
+      "success": "This is my father.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "This is my sister.",
+      "options": [
+        "👩",
+        "👶",
+        "👧"
+      ],
+      "answer": 2,
+      "success": "This is my sister.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👴  This is my grandpa.",
+      "speak": "This is my grandpa.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👧",
+      "options": [
+        "This is my sister.",
+        "This is my brother.",
+        "This is my father."
+      ],
+      "answer": 0,
+      "success": "This is my sister.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👨  This is my grandpa.",
+      "speak": "This is my grandpa.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "This is my grandpa.",
+      "options": [
+        "👧",
+        "👴",
+        "👶"
+      ],
+      "answer": 1,
+      "success": "This is my grandpa.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پدر» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Grandma",
+        "Baby",
+        "Father"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

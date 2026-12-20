@@ -1,112 +1,139 @@
 {
-  "title": "کورنۍ",
+  "title": "لویه کورنۍ",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "راځه خپله کورنۍ په انګلیسي ور وپېژنو.",
+  "lead": "مور او پلار پېژنې؛ اوس تره، خاله، تربور او نور وروپېژنه او په 's ووایه چې د چا دی.",
   "concept": [
     {
-      "emoji": "👩",
-      "term": "Mother",
-      "meaning": "مور"
+      "emoji": "👨",
+      "term": "Uncle",
+      "meaning": "تره یا ماما"
     },
     {
-      "emoji": "👨",
-      "term": "Father",
-      "meaning": "پلار"
+      "emoji": "👩",
+      "term": "Aunt",
+      "meaning": "ترور یا خاله"
+    },
+    {
+      "emoji": "🧒",
+      "term": "Cousin",
+      "meaning": "تربور یا د خاله زوی"
     },
     {
       "emoji": "👦",
-      "term": "Brother",
-      "meaning": "ورور"
+      "term": "Son",
+      "meaning": "زوی"
     },
     {
       "emoji": "👧",
-      "term": "Sister",
-      "meaning": "خور"
+      "term": "Daughter",
+      "meaning": "لور"
+    },
+    {
+      "emoji": "🤵",
+      "term": "Husband",
+      "meaning": "مېړه"
+    },
+    {
+      "emoji": "👰",
+      "term": "Wife",
+      "meaning": "ښځه"
+    },
+    {
+      "emoji": "👴",
+      "term": "Grandparents",
+      "meaning": "نیکه او انا"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "د «د چا» لپاره د نوم په پای کې 's ورزیات کړه: Ahmad's book (د احمد کتاب)، my uncle's house (زما د تره کور). uncle هم تره ده هم ماما، او aunt هم ترور هم خاله."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "This is my mother.",
-          "meaning": "دا زما مور ده."
+          "text": "My uncle's son is my cousin.",
+          "meaning": "زما د تره زوی زما تربور دی."
         },
         {
-          "text": "I have one brother.",
-          "meaning": "زه یو ورور لرم."
+          "text": "Sara is Ahmad's wife.",
+          "meaning": "سارا د احمد ښځه ده."
         },
         {
-          "text": "My sister is a teacher.",
-          "meaning": "خور مې ښوونکې ده."
+          "text": "My grandparents live in Herat.",
+          "meaning": "زما نیکه او انا په هرات کې اوسېږي."
+        },
+        {
+          "text": "They have one son and two daughters.",
+          "meaning": "دوی یو زوی او دوې لوڼې لري."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Mother» څه مانا لري؟",
+    "prompt": "«Uncle» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "پلار",
-      "مور",
-      "ورور"
+      "تربور یا د خاله زوی",
+      "تره یا ماما",
+      "ترور یا خاله"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«پلار» په انګلیسي کوم دی؟",
+      "prompt": "«ترور یا خاله» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Father",
-        "Brother",
-        "Sister"
+        "Son",
+        "Aunt",
+        "Cousin"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Sister",
+      "speak": "Son",
       "options": [
-        "مور",
-        "پلار",
-        "خور"
+        "زوی",
+        "تره یا ماما",
+        "ترور یا خاله"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«This is my mother.» یعنې «زه یو ورور لرم.».",
+      "prompt": "«My uncle's son is my cousin.» یعنې «سارا د احمد ښځه ده.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "This is my mother.",
+      "speak": "My uncle's son is my cousin.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I have one brother.» یعنې «زه یو ورور لرم.».",
+      "prompt": "«My grandparents live in Herat.» یعنې «زما نیکه او انا په هرات کې اوسېږي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I have one brother.",
+      "speak": "My grandparents live in Herat.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «ورور»",
+      "prompt": "په انګلیسي یې ولیکه: «تربور یا د خاله زوی»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "brother",
-        "brother"
+        "cousin"
       ]
     }
   ]

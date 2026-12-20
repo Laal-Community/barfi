@@ -1,112 +1,129 @@
 {
-  "title": "رنگ‌ها",
+  "title": "چه رنگی است؟",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "دنیا پر از رنگ است. برفی سفید است و چشم‌هایش آبی!",
+  "lead": "نام رنگ‌ها را از A0 بلدی؛ حالا بپرس «What colour is it?»، رنگ را پیش از اسم بگو و روشن و تیره را فرق بگذار.",
   "concept": [
     {
-      "emoji": "🔴",
-      "term": "Red",
-      "meaning": "سرخ"
+      "emoji": "❓",
+      "term": "What colour?",
+      "meaning": "چه رنگ؟"
     },
     {
-      "emoji": "🔵",
-      "term": "Blue",
-      "meaning": "آبی"
+      "emoji": "🌤️",
+      "term": "Light",
+      "meaning": "روشن"
     },
     {
-      "emoji": "🟢",
-      "term": "Green",
-      "meaning": "سبز"
+      "emoji": "🌑",
+      "term": "Dark",
+      "meaning": "تیره"
     },
     {
-      "emoji": "⚪",
-      "term": "White",
-      "meaning": "سفید"
+      "emoji": "❤️",
+      "term": "Favourite",
+      "meaning": "دلخواه"
+    },
+    {
+      "emoji": "🟣",
+      "term": "Purple",
+      "meaning": "بنفش"
+    },
+    {
+      "emoji": "🩶",
+      "term": "Grey",
+      "meaning": "خاکستری"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "در انگلیسی رنگ پیش از اسم می‌آید: a red car (موتر سرخ)، a dark blue bag (بکس آبی تیره). جواب «What colour is it?» می‌شود «It's grey.»"
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "The sky is blue.",
-          "meaning": "آسمان آبی است."
+          "text": "What colour is your bag?",
+          "meaning": "بکس تو چه رنگ است؟"
         },
         {
-          "text": "Barfi is white.",
-          "meaning": "برفی سفید است."
+          "text": "I have a red car.",
+          "meaning": "من یک موتر سرخ دارم."
         },
         {
-          "text": "I like red.",
-          "meaning": "من رنگ سرخ را دوست دارم."
+          "text": "My favourite colour is dark blue.",
+          "meaning": "رنگ دلخواه من آبی تیره است."
+        },
+        {
+          "text": "It's light green.",
+          "meaning": "سبز روشن است."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Red» یعنی چه؟",
+    "prompt": "«What colour?» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "سرخ",
-      "آبی",
-      "سبز"
+      "تیره",
+      "چه رنگ؟",
+      "روشن"
     ],
-    "answer": 0
+    "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«آبی» به انگلیسی کدام است؟",
+      "prompt": "«روشن» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Green",
-        "White",
-        "Blue"
+        "Favourite",
+        "Light",
+        "Dark"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "White",
+      "speak": "Favourite",
       "options": [
-        "سرخ",
-        "سفید",
-        "آبی"
+        "دلخواه",
+        "چه رنگ؟",
+        "روشن"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«The sky is blue.» یعنی «برفی سفید است.».",
+      "prompt": "«What colour is your bag?» یعنی «من یک موتر سرخ دارم.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "The sky is blue.",
+      "speak": "What colour is your bag?",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«Barfi is white.» یعنی «برفی سفید است.».",
+      "prompt": "«My favourite colour is dark blue.» یعنی «رنگ دلخواه من آبی تیره است.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Barfi is white.",
+      "speak": "My favourite colour is dark blue.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «سبز»",
+      "prompt": "به انگلیسی بنویس: «تیره»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "green",
-        "green"
+        "dark"
       ]
     }
   ]

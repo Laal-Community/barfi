@@ -1,112 +1,129 @@
 {
-  "title": "حیوانات",
+  "title": "حیوانات وحشی",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "برفی یک حیوان است. دوستانش را بشناس!",
+  "lead": "شیر، فیل و شادی کجا زندگی می‌کنند و چه شکلی دارند؟ با صفت توصیفشان کن.",
   "concept": [
     {
-      "emoji": "🐱",
-      "term": "Cat",
-      "meaning": "پشک"
+      "emoji": "🦁",
+      "term": "Lion",
+      "meaning": "شیر"
     },
     {
-      "emoji": "🐶",
-      "term": "Dog",
-      "meaning": "سگ"
+      "emoji": "🐘",
+      "term": "Elephant",
+      "meaning": "فیل"
     },
     {
-      "emoji": "🐴",
-      "term": "Horse",
-      "meaning": "اسپ"
+      "emoji": "🐒",
+      "term": "Monkey",
+      "meaning": "شادی"
     },
     {
-      "emoji": "🐦",
-      "term": "Bird",
-      "meaning": "پرنده"
+      "emoji": "🐍",
+      "term": "Snake",
+      "meaning": "مار"
+    },
+    {
+      "emoji": "🐻",
+      "term": "Bear",
+      "meaning": "خرس"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Forest",
+      "meaning": "جنگل"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "حیوان را با صفت توصیف کن: The elephant is big. و بگو کجا زندگی می‌کند: Monkeys live in the forest."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "The cat is sleeping.",
-          "meaning": "پشک خواب است."
+          "text": "The elephant is big and grey.",
+          "meaning": "فیل بزرگ و خاکستری است."
         },
         {
-          "text": "I see a bird.",
-          "meaning": "یک پرنده می‌بینم."
+          "text": "Monkeys live in the forest.",
+          "meaning": "شادی‌ها در جنگل زندگی می‌کنند."
         },
         {
-          "text": "Horses run fast.",
-          "meaning": "اسپ‌ها تیز می‌دوند."
+          "text": "A snake is long and thin.",
+          "meaning": "مار دراز و باریک است."
+        },
+        {
+          "text": "Bears live in the mountains.",
+          "meaning": "خرس‌ها در کوه‌ها زندگی می‌کنند."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Cat» یعنی چه؟",
+    "prompt": "«Lion» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "سگ",
-      "پشک",
-      "اسپ"
+      "شادی",
+      "شیر",
+      "فیل"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«سگ» به انگلیسی کدام است؟",
+      "prompt": "«فیل» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Dog",
-        "Horse",
-        "Bird"
+        "Snake",
+        "Elephant",
+        "Monkey"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Bird",
+      "speak": "Snake",
       "options": [
-        "پشک",
-        "سگ",
-        "پرنده"
+        "فیل",
+        "مار",
+        "شیر"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«The cat is sleeping.» یعنی «یک پرنده می‌بینم.».",
+      "prompt": "«The elephant is big and grey.» یعنی «شادی‌ها در جنگل زندگی می‌کنند.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "The cat is sleeping.",
+      "speak": "The elephant is big and grey.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I see a bird.» یعنی «یک پرنده می‌بینم.».",
+      "prompt": "«A snake is long and thin.» یعنی «مار دراز و باریک است.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I see a bird.",
+      "speak": "A snake is long and thin.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «اسپ»",
+      "prompt": "به انگلیسی بنویس: «شادی»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "horse",
-        "horse"
+        "monkey"
       ]
     }
   ]

@@ -1,0 +1,161 @@
+{
+  "title": "لوبه: ژوي",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "ټول ژوي یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "🐰",
+      "term": "Rabbit",
+      "meaning": "سوی"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Duck",
+      "meaning": "هیلۍ"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "غوا"
+    },
+    {
+      "emoji": "🐦",
+      "term": "Bird",
+      "meaning": "مرغه"
+    },
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پیشو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a rabbit.",
+          "meaning": "دا یو سوی دی."
+        },
+        {
+          "text": "It's a cow.",
+          "meaning": "دا یوه غوا ده."
+        },
+        {
+          "text": "It's a cat.",
+          "meaning": "دا یوه پیشو ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Rabbit» څه مانا لري؟ 👂",
+    "speak": "Rabbit",
+    "options": [
+      "سپی",
+      "مرغه",
+      "سوی"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Rabbit",
+      "options": [
+        "🐰",
+        "🦆",
+        "🐶"
+      ],
+      "answer": 0,
+      "success": "🐰 Rabbit",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🦆",
+      "options": [
+        "Duck",
+        "Horse",
+        "Dog"
+      ],
+      "answer": 0,
+      "success": "🦆 Duck",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غوا» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Cow",
+        "Horse",
+        "Rabbit"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🐦",
+      "options": [
+        "It's a bird.",
+        "It's a rabbit.",
+        "It's a fish."
+      ],
+      "answer": 0,
+      "success": "It's a bird.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a cat.",
+      "options": [
+        "🐱",
+        "🐰",
+        "🐄"
+      ],
+      "answer": 0,
+      "success": "It's a cat.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🦆  It's a cat.",
+      "speak": "It's a cat.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🐄  It's a cow.",
+      "speak": "It's a cow.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غوا» 🐄",
+      "answer": [
+        "cow"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

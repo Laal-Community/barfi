@@ -1,0 +1,136 @@
+{
+  "title": "پشک، سگ، پرنده",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🐱 🐶 🐦 — cat, dog, bird",
+  "concept": [
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پشک"
+    },
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "🐦",
+      "term": "Bird",
+      "meaning": "پرنده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a cat.",
+          "meaning": "این یک پشک است."
+        },
+        {
+          "text": "It's a dog.",
+          "meaning": "این یک سگ است."
+        },
+        {
+          "text": "It's a bird.",
+          "meaning": "این یک پرنده است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Cat» یعنی چه؟ 👂",
+    "speak": "Cat",
+    "options": [
+      "اسپ",
+      "پشک",
+      "مرغابی"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Dog",
+      "options": [
+        "🐱",
+        "🐦",
+        "🐶"
+      ],
+      "answer": 2,
+      "success": "🐶 Dog",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرنده» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Bird",
+        "Duck",
+        "Rabbit"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🐦",
+      "options": [
+        "Cat",
+        "Fish",
+        "Bird"
+      ],
+      "answer": 2,
+      "success": "🐦 Bird",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Cat",
+      "options": [
+        "🐱",
+        "🐶",
+        "🦆"
+      ],
+      "answer": 0,
+      "success": "🐱 Cat",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dog» یعنی «پشک».",
+      "speak": "Dog",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bird» یعنی «پرنده».",
+      "speak": "Bird",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پشک» 🐱",
+      "answer": [
+        "cat"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

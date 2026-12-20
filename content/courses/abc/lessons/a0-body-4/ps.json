@@ -1,0 +1,147 @@
+{
+  "title": "This is my nose.",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "👃 This is my nose. — خپل بدن په یوه لنډه جمله وښیه.",
+  "concept": [
+    {
+      "emoji": "👃",
+      "term": "Nose",
+      "meaning": "پوزه"
+    },
+    {
+      "emoji": "👀",
+      "term": "Eyes",
+      "meaning": "سترګې"
+    },
+    {
+      "emoji": "🙌",
+      "term": "Hands",
+      "meaning": "لاسونه"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Head",
+      "meaning": "سر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my nose.",
+          "meaning": "دا زما پوزه ده."
+        },
+        {
+          "text": "These are my eyes.",
+          "meaning": "دا زما سترګې دي."
+        },
+        {
+          "text": "These are my hands.",
+          "meaning": "دا زما لاسونه دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nose» څه مانا لري؟ 👂",
+    "speak": "Nose",
+    "options": [
+      "پوزه",
+      "خوله",
+      "لاسونه"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👃",
+      "options": [
+        "This is my mouth.",
+        "This is my nose.",
+        "These are my eyes."
+      ],
+      "answer": 1,
+      "success": "This is my nose.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "These are my eyes.",
+      "options": [
+        "👀",
+        "🦶",
+        "👄"
+      ],
+      "answer": 0,
+      "success": "These are my eyes.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🙌  These are my hands.",
+      "speak": "These are my hands.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👀",
+      "options": [
+        "These are my eyes.",
+        "These are my feet.",
+        "These are my hands."
+      ],
+      "answer": 0,
+      "success": "These are my eyes.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "👃  These are my hands.",
+      "speak": "These are my hands.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "These are my hands.",
+      "options": [
+        "🙌",
+        "👄",
+        "👃"
+      ],
+      "answer": 0,
+      "success": "These are my hands.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پوزه» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Head",
+        "Nose",
+        "Eyes"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

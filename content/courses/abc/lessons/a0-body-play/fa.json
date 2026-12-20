@@ -1,0 +1,161 @@
+{
+  "title": "بازی: بدن",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ اعضای بدن را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "👄",
+      "term": "Mouth",
+      "meaning": "دهن"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Feet",
+      "meaning": "پاها"
+    },
+    {
+      "emoji": "👂",
+      "term": "Ears",
+      "meaning": "گوش‌ها"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Head",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👃",
+      "term": "Nose",
+      "meaning": "بینی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my mouth.",
+          "meaning": "این دهنِ من است."
+        },
+        {
+          "text": "These are my ears.",
+          "meaning": "این‌ها گوش‌های من است."
+        },
+        {
+          "text": "This is my head.",
+          "meaning": "این سرِ من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mouth» یعنی چه؟ 👂",
+    "speak": "Mouth",
+    "options": [
+      "پاها",
+      "بینی",
+      "دهن"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Mouth",
+      "options": [
+        "👄",
+        "👀",
+        "🦶"
+      ],
+      "answer": 0,
+      "success": "👄 Mouth",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🦶",
+      "options": [
+        "Head",
+        "Feet",
+        "Hands"
+      ],
+      "answer": 1,
+      "success": "🦶 Feet",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گوش‌ها» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Head",
+        "Ears",
+        "Hands"
+      ],
+      "answer": 1,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🧑",
+      "options": [
+        "This is my head.",
+        "This is my mouth.",
+        "These are my hands."
+      ],
+      "answer": 0,
+      "success": "This is my head.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "This is my nose.",
+      "options": [
+        "👄",
+        "🧑",
+        "👃"
+      ],
+      "answer": 2,
+      "success": "This is my nose.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🦶  This is my nose.",
+      "speak": "This is my nose.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👂  These are my ears.",
+      "speak": "These are my ears.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پاها» 🦶",
+      "answer": [
+        "feet"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

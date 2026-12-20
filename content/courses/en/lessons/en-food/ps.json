@@ -1,71 +1,89 @@
 {
-  "title": "خواړه او څښاک",
+  "title": "خواړه: په ادب فرمایش",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "پر دسترخوان څه وایو؟ دا کلمې تل په کار درځي.",
+  "lead": "په رستورانت یا دسترخوان کې په ادب وغواړه: I'd like some rice, please.",
   "concept": [
     {
-      "emoji": "🍞",
-      "term": "Bread",
-      "meaning": "ډوډۍ"
+      "emoji": "🙋",
+      "term": "I'd like",
+      "meaning": "غواړم (په ادب)"
     },
     {
-      "emoji": "💧",
-      "term": "Water",
-      "meaning": "اوبه"
+      "emoji": "🥄",
+      "term": "Some",
+      "meaning": "لږ، یو څه"
     },
     {
-      "emoji": "🍵",
-      "term": "Tea",
-      "meaning": "چای"
+      "emoji": "❔",
+      "term": "Any",
+      "meaning": "هېڅ، کوم (په پوښتنه او منفي کې)"
     },
     {
       "emoji": "🍚",
       "term": "Rice",
       "meaning": "وریجې"
+    },
+    {
+      "emoji": "🍲",
+      "term": "Soup",
+      "meaning": "ښوروا"
+    },
+    {
+      "emoji": "🍖",
+      "term": "Meat",
+      "meaning": "غوښه"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "some په مثبته جمله کې: I'd like some soup. any په پوښتنه او منفي کې: Is there any meat? We don't have any rice."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "I want water, please.",
-          "meaning": "مهرباني، اوبه غواړم."
+          "text": "I'd like some rice, please.",
+          "meaning": "لږ وریجې غواړم، مهرباني."
         },
         {
-          "text": "We drink tea.",
-          "meaning": "موږ چای څښو."
+          "text": "Is there any soup?",
+          "meaning": "ښوروا شته؟"
         },
         {
-          "text": "The bread is hot.",
-          "meaning": "ډوډۍ ګرمه ده."
+          "text": "We don't have any meat.",
+          "meaning": "موږ هېڅ غوښه نه لرو."
+        },
+        {
+          "text": "Can I have the menu, please?",
+          "meaning": "مهرباني وکړئ مینو راکړئ."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Bread» څه مانا لري؟",
+    "prompt": "«I'd like» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "اوبه",
-      "ډوډۍ",
-      "چای"
+      "هېڅ، کوم (په پوښتنه او منفي کې)",
+      "غواړم (په ادب)",
+      "لږ، یو څه"
     ],
     "answer": 1
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«اوبه» په انګلیسي کوم دی؟",
+      "prompt": "«لږ، یو څه» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Water",
-        "Tea",
+        "Some",
+        "Any",
         "Rice"
       ],
       "answer": 0
@@ -77,36 +95,35 @@
       "retry": "یو ځل بیا کلمې وګوره.",
       "speak": "Rice",
       "options": [
-        "ډوډۍ",
-        "اوبه",
-        "وریجې"
+        "وریجې",
+        "غواړم (په ادب)",
+        "لږ، یو څه"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«I want water, please.» یعنې «موږ چای څښو.».",
+      "prompt": "«I'd like some rice, please.» یعنې «ښوروا شته؟».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I want water, please.",
+      "speak": "I'd like some rice, please.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«We drink tea.» یعنې «موږ چای څښو.».",
+      "prompt": "«We don't have any meat.» یعنې «موږ هېڅ غوښه نه لرو.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "We drink tea.",
+      "speak": "We don't have any meat.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «چای»",
+      "prompt": "په انګلیسي یې ولیکه: «ښوروا»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "tea",
-        "tea"
+        "soup"
       ]
     }
   ]

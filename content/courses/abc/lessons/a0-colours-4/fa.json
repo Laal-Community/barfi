@@ -1,0 +1,147 @@
+{
+  "title": "It's red.",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🔴 It's red. — رنگ را با یک جملهٔ کوتاه بگو.",
+  "concept": [
+    {
+      "emoji": "🟡",
+      "term": "Yellow",
+      "meaning": "زرد"
+    },
+    {
+      "emoji": "🟢",
+      "term": "Green",
+      "meaning": "سبز"
+    },
+    {
+      "emoji": "🔴",
+      "term": "Red",
+      "meaning": "سرخ"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سفید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's yellow.",
+          "meaning": "زرد است."
+        },
+        {
+          "text": "It's green.",
+          "meaning": "سبز است."
+        },
+        {
+          "text": "It's red.",
+          "meaning": "سرخ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Yellow» یعنی چه؟ 👂",
+    "speak": "Yellow",
+    "options": [
+      "زرد",
+      "نصواری",
+      "آبی"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🟡",
+      "options": [
+        "It's orange.",
+        "It's yellow.",
+        "It's blue."
+      ],
+      "answer": 1,
+      "success": "It's yellow.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's green.",
+      "options": [
+        "🟢",
+        "🔵",
+        "⚪"
+      ],
+      "answer": 0,
+      "success": "It's green.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🔴  It's red.",
+      "speak": "It's red.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🟢",
+      "options": [
+        "It's red.",
+        "It's blue.",
+        "It's green."
+      ],
+      "answer": 2,
+      "success": "It's green.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🟡  It's red.",
+      "speak": "It's red.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "It's red.",
+      "options": [
+        "💗",
+        "🔵",
+        "🔴"
+      ],
+      "answer": 2,
+      "success": "It's red.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زرد» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Orange",
+        "Green",
+        "Yellow"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

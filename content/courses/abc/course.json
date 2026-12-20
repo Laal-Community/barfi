@@ -1,8 +1,8 @@
 {
   "id": "abc",
   "name": {
-    "fa": "الفبای انگلیسی از صفر",
-    "ps": "انګلیسي الفبا له صفره"
+    "fa": "انگلیسی A0 از صفر: الفبا و کلمه‌های اول",
+    "ps": "انګلیسي A0 له صفره: الفبا او لومړۍ کلمې"
   },
   "speech": "en-US",
   "sections": [
@@ -28,6 +28,31 @@
         "abc-5",
         "abc-6",
         "abc-final"
+      ]
+    },
+    {
+      "id": "a0-words",
+      "level": {
+        "fa": "A0",
+        "ps": "A0"
+      },
+      "title": {
+        "fa": "A0 · استارتر: کلمه‌های اول",
+        "ps": "A0 · سټارټر: لومړۍ کلمې"
+      },
+      "description": {
+        "fa": "اعداد، رنگ‌ها، خانواده، حیوانات، وسایل مکتب، بدن و خوراکی‌ها: کلمه با تصویر و صدا، و یک جملهٔ کوتاه.",
+        "ps": "شمېرې، رنګونه، کورنۍ، ژوي، د ښوونځي توکي، بدن او خواړه: کلمه له انځور او غږ سره، او یوه لنډه جمله."
+      },
+      "units": [
+        "a0-numbers",
+        "a0-colours",
+        "a0-family",
+        "a0-animals",
+        "a0-school",
+        "a0-body",
+        "a0-food",
+        "a0-final"
       ]
     }
   ],
@@ -159,6 +184,150 @@
         "abc-final-4",
         "abc-final-5",
         "abc-final-6"
+      ]
+    },
+    {
+      "id": "a0-numbers",
+      "title": {
+        "fa": "اعداد ۱ تا ۱۰",
+        "ps": "شمېرې له ۱ تر ۱۰"
+      },
+      "description": {
+        "fa": "از one تا ten: ببین، بشنو و بشمار. How many? Three.",
+        "ps": "له one تر ten: وګوره، واوره او وشمېره. How many? Three."
+      },
+      "lessons": [
+        "a0-numbers-1",
+        "a0-numbers-2",
+        "a0-numbers-3",
+        "a0-numbers-4",
+        "a0-numbers-play"
+      ]
+    },
+    {
+      "id": "a0-colours",
+      "title": {
+        "fa": "رنگ‌ها",
+        "ps": "رنګونه"
+      },
+      "description": {
+        "fa": "سرخ، آبی، زرد، سبز و … — It's red.",
+        "ps": "سور، شین، ژېړ، زرغون او … — It's red."
+      },
+      "lessons": [
+        "a0-colours-1",
+        "a0-colours-2",
+        "a0-colours-3",
+        "a0-colours-4",
+        "a0-colours-play"
+      ]
+    },
+    {
+      "id": "a0-family",
+      "title": {
+        "fa": "خانواده",
+        "ps": "کورنۍ"
+      },
+      "description": {
+        "fa": "مادر، پدر، برادر، خواهر و … — This is my mother.",
+        "ps": "مور، پلار، ورور، خور او … — This is my mother."
+      },
+      "lessons": [
+        "a0-family-1",
+        "a0-family-2",
+        "a0-family-3",
+        "a0-family-4",
+        "a0-family-play"
+      ]
+    },
+    {
+      "id": "a0-animals",
+      "title": {
+        "fa": "حیوانات",
+        "ps": "ژوي"
+      },
+      "description": {
+        "fa": "پشک، سگ، پرنده، ماهی و … — It's a cat.",
+        "ps": "پیشو، سپی، مرغه، کب او … — It's a cat."
+      },
+      "lessons": [
+        "a0-animals-1",
+        "a0-animals-2",
+        "a0-animals-3",
+        "a0-animals-4",
+        "a0-animals-play"
+      ]
+    },
+    {
+      "id": "a0-school",
+      "title": {
+        "fa": "وسایل مکتب",
+        "ps": "د ښوونځي توکي"
+      },
+      "description": {
+        "fa": "کتاب، قلم، پنسل، بکس و … — It's a pen.",
+        "ps": "کتاب، قلم، پنسل، بکس او … — It's a pen."
+      },
+      "lessons": [
+        "a0-school-1",
+        "a0-school-2",
+        "a0-school-3",
+        "a0-school-4",
+        "a0-school-play"
+      ]
+    },
+    {
+      "id": "a0-body",
+      "title": {
+        "fa": "بدن",
+        "ps": "بدن"
+      },
+      "description": {
+        "fa": "سر، چشم‌ها، گوش‌ها، بینی و … — This is my nose.",
+        "ps": "سر، سترګې، غوږونه، پوزه او … — This is my nose."
+      },
+      "lessons": [
+        "a0-body-1",
+        "a0-body-2",
+        "a0-body-3",
+        "a0-body-4",
+        "a0-body-play"
+      ]
+    },
+    {
+      "id": "a0-food",
+      "title": {
+        "fa": "خوراکی‌ها",
+        "ps": "خواړه"
+      },
+      "description": {
+        "fa": "سیب، کیله، مالته، نان و … — I like apples.",
+        "ps": "مڼه، کېله، مالټه، ډوډۍ او … — I like apples."
+      },
+      "lessons": [
+        "a0-food-1",
+        "a0-food-2",
+        "a0-food-3",
+        "a0-food-4",
+        "a0-food-play"
+      ]
+    },
+    {
+      "id": "a0-final",
+      "title": {
+        "fa": "مرور نهایی A0",
+        "ps": "د A0 وروستۍ بیاکتنه"
+      },
+      "description": {
+        "fa": "همهٔ کلمه‌های A0 یک‌جا: عدد، رنگ، خانواده، حیوان، مکتب، بدن و خوراکی.",
+        "ps": "د A0 ټولې کلمې یو ځای: شمېرې، رنګونه، کورنۍ، ژوي، ښوونځی، بدن او خواړه."
+      },
+      "lessons": [
+        "a0-final-1",
+        "a0-final-2",
+        "a0-final-3",
+        "a0-final-4",
+        "a0-final-5"
       ]
     }
   ]

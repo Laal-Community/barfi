@@ -1,0 +1,147 @@
+{
+  "title": "It's a cat.",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🐱 It's a cat. — ژوی په یوه لنډه جمله ووایه.",
+  "concept": [
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سپی"
+    },
+    {
+      "emoji": "🐴",
+      "term": "Horse",
+      "meaning": "آس"
+    },
+    {
+      "emoji": "🐟",
+      "term": "Fish",
+      "meaning": "کب"
+    },
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پیشو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a dog.",
+          "meaning": "دا یو سپی دی."
+        },
+        {
+          "text": "It's a horse.",
+          "meaning": "دا یو آس دی."
+        },
+        {
+          "text": "It's a fish.",
+          "meaning": "دا یو کب دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Dog» څه مانا لري؟ 👂",
+    "speak": "Dog",
+    "options": [
+      "هیلۍ",
+      "مرغه",
+      "سپی"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🐶",
+      "options": [
+        "It's a dog.",
+        "It's a cat.",
+        "It's a fish."
+      ],
+      "answer": 0,
+      "success": "It's a dog.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a horse.",
+      "options": [
+        "🐦",
+        "🐴",
+        "🐟"
+      ],
+      "answer": 1,
+      "success": "It's a horse.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🐟  It's a fish.",
+      "speak": "It's a fish.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🐴",
+      "options": [
+        "It's a dog.",
+        "It's a horse.",
+        "It's a bird."
+      ],
+      "answer": 1,
+      "success": "It's a horse.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🐶  It's a fish.",
+      "speak": "It's a fish.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a fish.",
+      "options": [
+        "🐟",
+        "🐱",
+        "🐰"
+      ],
+      "answer": 0,
+      "success": "It's a fish.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سپی» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Dog",
+        "Fish",
+        "Cow"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

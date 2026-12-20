@@ -1,0 +1,161 @@
+{
+  "title": "مرور: مکتب و بدن",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "It's a bag. — These are my ears.",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "Bag",
+      "meaning": "بکس"
+    },
+    {
+      "emoji": "👂",
+      "term": "Ears",
+      "meaning": "گوش‌ها"
+    },
+    {
+      "emoji": "🧽",
+      "term": "Eraser",
+      "meaning": "پاک‌کن"
+    },
+    {
+      "emoji": "👄",
+      "term": "Mouth",
+      "meaning": "دهن"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Feet",
+      "meaning": "پاها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a bag.",
+          "meaning": "این یک بکس است."
+        },
+        {
+          "text": "These are my feet.",
+          "meaning": "این‌ها پاهای من است."
+        },
+        {
+          "text": "This is my mouth.",
+          "meaning": "این دهنِ من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bag» یعنی چه؟ 👂",
+    "speak": "Bag",
+    "options": [
+      "چوکی",
+      "کتاب",
+      "بکس"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Bag",
+      "options": [
+        "🎒",
+        "🗄️",
+        "✏️"
+      ],
+      "answer": 0,
+      "success": "🎒 Bag",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "👂",
+      "options": [
+        "Ears",
+        "Eyes",
+        "Feet"
+      ],
+      "answer": 0,
+      "success": "👂 Ears",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاک‌کن» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Eraser",
+        "Pen",
+        "Pencil"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "👄",
+      "options": [
+        "This is my mouth.",
+        "These are my hands.",
+        "This is my nose."
+      ],
+      "answer": 0,
+      "success": "This is my mouth.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "These are my feet.",
+      "options": [
+        "👄",
+        "🧑",
+        "🦶"
+      ],
+      "answer": 2,
+      "success": "These are my feet.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "👂  These are my feet.",
+      "speak": "These are my feet.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🧽  It's an eraser.",
+      "speak": "It's an eraser.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بکس» 🎒",
+      "answer": [
+        "bag"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

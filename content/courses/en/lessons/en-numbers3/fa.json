@@ -1,111 +1,120 @@
 {
-  "title": "اعداد ۱۱ تا ۲۰",
+  "title": "اعداد ۶۰ تا ۱۰۰",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "از یازده تا بیست بشمار.",
+  "lead": "تا صد بشمار و قیمت و سن را بگو.",
   "concept": [
     {
-      "emoji": "1️⃣",
-      "term": "Eleven",
-      "meaning": "یازده"
+      "emoji": "👵",
+      "term": "Seventy",
+      "meaning": "هفتاد"
     },
     {
-      "emoji": "🔢",
-      "term": "Twelve",
-      "meaning": "دوازده"
-    },
-    {
-      "emoji": "⭐",
-      "term": "Fifteen",
-      "meaning": "پانزده"
+      "emoji": "📦",
+      "term": "Sixty",
+      "meaning": "شصت"
     },
     {
       "emoji": "🎯",
-      "term": "Twenty",
-      "meaning": "بیست"
+      "term": "Eighty",
+      "meaning": "هشتاد"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "Ninety",
+      "meaning": "نود"
+    },
+    {
+      "emoji": "💯",
+      "term": "One hundred",
+      "meaning": "صد"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "این‌ها را با هم اشتباه نکن: fifteen (۱۵) و fifty (۵۰)، eighteen (۱۸) و eighty (۸۰). ۱۰۰ را one hundred یا a hundred می‌گوییم."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "I have twelve pens.",
-          "meaning": "من دوازده قلم دارم."
+          "text": "My grandmother is seventy years old.",
+          "meaning": "مادرکلانم هفتاد ساله است."
         },
         {
-          "text": "There are twenty students.",
-          "meaning": "بیست شاگرد هست."
+          "text": "This book is ninety afghanis.",
+          "meaning": "این کتاب نود افغانی است."
         },
         {
-          "text": "My sister is fifteen.",
-          "meaning": "خواهرم پانزده ساله است."
+          "text": "One hundred people are here.",
+          "meaning": "صد نفر اینجا هستند."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Eleven» یعنی چه؟",
+    "prompt": "«Seventy» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "یازده",
-      "دوازده",
-      "پانزده"
+      "هفتاد",
+      "شصت",
+      "هشتاد"
     ],
     "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«دوازده» به انگلیسی کدام است؟",
+      "prompt": "«شصت» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Fifteen",
-        "Twenty",
-        "Twelve"
+        "Sixty",
+        "Eighty",
+        "Ninety"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Twenty",
+      "speak": "Ninety",
       "options": [
-        "یازده",
-        "دوازده",
-        "بیست"
+        "هفتاد",
+        "شصت",
+        "نود"
       ],
       "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«I have twelve pens.» یعنی «بیست شاگرد هست.».",
+      "prompt": "«My grandmother is seventy years old.» یعنی «این کتاب نود افغانی است.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I have twelve pens.",
+      "speak": "My grandmother is seventy years old.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«My sister is fifteen.» یعنی «خواهرم پانزده ساله است.».",
+      "prompt": "«One hundred people are here.» یعنی «صد نفر اینجا هستند.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "My sister is fifteen.",
+      "speak": "One hundred people are here.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «پانزده»",
+      "prompt": "به انگلیسی بنویس: «هشتاد»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "fifteen"
+        "eighty"
       ]
     }
   ]

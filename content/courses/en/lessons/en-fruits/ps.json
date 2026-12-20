@@ -1,13 +1,8 @@
 {
-  "title": "مېوې",
+  "title": "مېوې: څو او څومره؟",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "افغانستان خوندورې مېوې لري. نومونه یې په انګلیسي زده کړه.",
+  "lead": "په بازار کې مېوه واخله: یو کیلو انګور، څو زردالو، او وپوښته «How many?»",
   "concept": [
-    {
-      "emoji": "🍎",
-      "term": "Apple",
-      "meaning": "مڼه"
-    },
     {
       "emoji": "🍇",
       "term": "Grapes",
@@ -19,94 +14,116 @@
       "meaning": "هندوانه"
     },
     {
-      "emoji": "🍌",
-      "term": "Banana",
-      "meaning": "کېله"
+      "emoji": "🔴",
+      "term": "Pomegranate",
+      "meaning": "انار"
+    },
+    {
+      "emoji": "🍑",
+      "term": "Apricot",
+      "meaning": "زردالو"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "A kilo of",
+      "meaning": "یو کیلو"
+    },
+    {
+      "emoji": "🔢",
+      "term": "How many",
+      "meaning": "څو"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "د شمېرلو وړ شیانو لپاره: How many apricots? (څو زردالو؟). د وزن لپاره: a kilo of grapes (یو کیلو انګور)."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "Grapes are sweet.",
-          "meaning": "انګور خواږه دي."
+          "text": "A kilo of grapes, please.",
+          "meaning": "یو کیلو انګور، مهرباني."
         },
         {
-          "text": "I eat an apple.",
-          "meaning": "زه یوه مڼه خورم."
+          "text": "How many apricots do you want?",
+          "meaning": "څو زردالو غواړې؟"
         },
         {
-          "text": "Two bananas, please.",
-          "meaning": "دوه کېلې، مهرباني."
+          "text": "Kandahar pomegranates are sweet.",
+          "meaning": "د کندهار انار خواږه دي."
+        },
+        {
+          "text": "Two watermelons, please.",
+          "meaning": "دوه هندوانې، مهرباني."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Apple» څه مانا لري؟",
+    "prompt": "«Grapes» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
       "انګور",
       "هندوانه",
-      "مڼه"
+      "انار"
     ],
-    "answer": 2
+    "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«انګور» په انګلیسي کوم دی؟",
+      "prompt": "«هندوانه» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Watermelon",
-        "Grapes",
-        "Banana"
+        "Pomegranate",
+        "Apricot",
+        "Watermelon"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Banana",
+      "speak": "Apricot",
       "options": [
-        "کېله",
-        "مڼه",
-        "انګور"
+        "زردالو",
+        "انګور",
+        "هندوانه"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Grapes are sweet.» یعنې «زه یوه مڼه خورم.».",
+      "prompt": "«A kilo of grapes, please.» یعنې «څو زردالو غواړې؟».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Grapes are sweet.",
+      "speak": "A kilo of grapes, please.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«I eat an apple.» یعنې «زه یوه مڼه خورم.».",
+      "prompt": "«Kandahar pomegranates are sweet.» یعنې «د کندهار انار خواږه دي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I eat an apple.",
+      "speak": "Kandahar pomegranates are sweet.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «هندوانه»",
+      "prompt": "په انګلیسي یې ولیکه: «انار»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "watermelon",
-        "watermelon"
+        "pomegranate"
       ]
     }
   ]

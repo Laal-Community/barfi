@@ -16,99 +16,99 @@
         "اوږد"
       ],
       [
-        "Cow",
-        "غوا"
+        "Goat",
+        "وزه"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «د هغې ویښتان اوږده دي.»",
+    "orderTitle": "دا جمله جوړه کړه: «موږ لس پسونه لرو.»",
     "order": [
-      "Her",
-      "hair",
-      "is",
-      "long."
+      "We",
+      "have",
+      "ten",
+      "sheep."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Cow» څه مانا لري؟",
-      "speak": "Cow",
+      "prompt": "«Sheep» څه مانا لري؟",
+      "speak": "Sheep",
       "options": [
-        "غوا",
-        "چرګه",
-        "وزه"
+        "وزه",
+        "خر",
+        "پسه"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«وزه» په انګلیسي کوم دی؟",
       "options": [
         "Sheep",
-        "Chicken",
-        "Goat"
+        "Goat",
+        "Donkey"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Small» څه مانا لري؟",
-      "speak": "Small",
+      "prompt": "«Big» څه مانا لري؟",
+      "speak": "Big",
       "options": [
-        "کوچنی",
         "چټک",
-        "پیاوړی"
+        "لوی",
+        "کوچنی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کوچنی» په انګلیسي کوم دی؟",
+      "options": [
+        "Small",
+        "Fast",
+        "Big"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«پیاوړی» په انګلیسي کوم دی؟",
-      "options": [
-        "Big",
-        "Strong",
-        "Fast"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Short» څه مانا لري؟",
-      "speak": "Short",
+      "prompt": "«Long» څه مانا لري؟",
+      "speak": "Long",
       "options": [
         "خلاص",
-        "لنډ",
-        "بند"
+        "اوږد",
+        "لنډ"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«بند» په انګلیسي کوم دی؟",
+      "prompt": "«لنډ» په انګلیسي کوم دی؟",
       "options": [
+        "Open",
         "Long",
-        "Closed",
-        "Open"
+        "Short"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«The shop is closed.» یعنې «دوکان بند دی.».",
-      "speak": "The shop is closed.",
+      "prompt": "«Barfi is strong.» یعنې «برفي پیاوړی دی.».",
+      "speak": "Barfi is strong.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«The cow gives milk.» یعنې «چرګه په باغچه کې ده.».",
-      "speak": "The cow gives milk.",
+      "prompt": "«The goat gives milk.» یعنې «موږ لس پسونه لرو.».",
+      "speak": "The goat gives milk.",
       "answer": false
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «لوی»",
+      "prompt": "په انګلیسي یې ولیکه: «خلاص»",
       "answer": [
-        "big"
+        "open"
       ]
     }
   ]

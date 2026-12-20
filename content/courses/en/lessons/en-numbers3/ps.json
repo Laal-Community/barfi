@@ -1,111 +1,120 @@
 {
-  "title": "شمېرې له ۱۱ تر ۲۰",
+  "title": "شمېرې ۶۰ تر ۱۰۰",
   "duration": "۳ تر ۵ دقیقې",
-  "lead": "له یوولسو تر شلو پورې وشمېره.",
+  "lead": "تر سلو وشمېره او بیه او عمر ووایه.",
   "concept": [
     {
-      "emoji": "1️⃣",
-      "term": "Eleven",
-      "meaning": "یوولس"
+      "emoji": "👵",
+      "term": "Seventy",
+      "meaning": "اویا"
     },
     {
-      "emoji": "🔢",
-      "term": "Twelve",
-      "meaning": "دولس"
-    },
-    {
-      "emoji": "⭐",
-      "term": "Fifteen",
-      "meaning": "پنځلس"
+      "emoji": "📦",
+      "term": "Sixty",
+      "meaning": "شپېته"
     },
     {
       "emoji": "🎯",
-      "term": "Twenty",
-      "meaning": "شل"
+      "term": "Eighty",
+      "meaning": "اتیا"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "Ninety",
+      "meaning": "نوي"
+    },
+    {
+      "emoji": "💯",
+      "term": "One hundred",
+      "meaning": "سل"
     }
   ],
   "sections": [
+    {
+      "title": "یادونه",
+      "text": "دا سره مه ګډوه: fifteen (۱۵) او fifty (۵۰)، eighteen (۱۸) او eighty (۸۰). ۱۰۰ ته one hundred یا a hundred وايو."
+    },
     {
       "title": "جملې",
       "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "I have twelve pens.",
-          "meaning": "زه دولس قلمونه لرم."
+          "text": "My grandmother is seventy years old.",
+          "meaning": "زما انا اویا کلنه ده."
         },
         {
-          "text": "There are twenty students.",
-          "meaning": "شل زده‌کوونکي دي."
+          "text": "This book is ninety afghanis.",
+          "meaning": "دا کتاب نوي افغانۍ دی."
         },
         {
-          "text": "My sister is fifteen.",
-          "meaning": "خور مې پنځلس کلنه ده."
+          "text": "One hundred people are here.",
+          "meaning": "دلته سل کسان دي."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Eleven» څه مانا لري؟",
+    "prompt": "«Seventy» څه مانا لري؟",
     "success": "آفرین!",
     "retry": "یو ځل بیا کلمې وګوره.",
     "options": [
-      "یوولس",
-      "دولس",
-      "پنځلس"
+      "اویا",
+      "شپېته",
+      "اتیا"
     ],
     "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«دولس» په انګلیسي کوم دی؟",
+      "prompt": "«شپېته» په انګلیسي کوم دی؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
-        "Fifteen",
-        "Twenty",
-        "Twelve"
+        "Sixty",
+        "Eighty",
+        "Ninety"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "څه دې واورېدل؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Twenty",
+      "speak": "Ninety",
       "options": [
-        "یوولس",
-        "دولس",
-        "شل"
+        "اویا",
+        "شپېته",
+        "نوي"
       ],
       "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«I have twelve pens.» یعنې «شل زده‌کوونکي دي.».",
+      "prompt": "«My grandmother is seventy years old.» یعنې «دا کتاب نوي افغانۍ دی.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "I have twelve pens.",
+      "speak": "My grandmother is seventy years old.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«My sister is fifteen.» یعنې «خور مې پنځلس کلنه ده.».",
+      "prompt": "«One hundred people are here.» یعنې «دلته سل کسان دي.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "My sister is fifteen.",
+      "speak": "One hundred people are here.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «پنځلس»",
+      "prompt": "په انګلیسي یې ولیکه: «اتیا»",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "answer": [
-        "fifteen"
+        "eighty"
       ]
     }
   ]

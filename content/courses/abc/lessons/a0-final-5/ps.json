@@ -1,0 +1,161 @@
+{
+  "title": "بیاکتنه: ټول یو ځای",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "د A0 ټولې جملې یو ځای تمرین کړه.",
+  "concept": [
+    {
+      "emoji": "🔟",
+      "term": "Ten",
+      "meaning": "لس"
+    },
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سپی"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سپین"
+    },
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "څوکۍ"
+    },
+    {
+      "emoji": "👶",
+      "term": "Baby",
+      "meaning": "ماشوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a dog.",
+          "meaning": "دا یو سپی دی."
+        },
+        {
+          "text": "This is the baby.",
+          "meaning": "دا ماشوم دی."
+        },
+        {
+          "text": "It's white.",
+          "meaning": "سپین دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ten» څه مانا لري؟ 👂",
+    "speak": "Ten",
+    "options": [
+      "درې",
+      "یو",
+      "لس"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Ten",
+      "options": [
+        "6",
+        "1",
+        "10"
+      ],
+      "answer": 2,
+      "success": "10 Ten",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🐶",
+      "options": [
+        "Cow",
+        "Dog",
+        "Bird"
+      ],
+      "answer": 1,
+      "success": "🐶 Dog",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "White",
+        "Brown",
+        "Green"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "🪑",
+      "options": [
+        "It's a book.",
+        "It's an eraser.",
+        "It's a chair."
+      ],
+      "answer": 2,
+      "success": "It's a chair.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "This is the baby.",
+      "options": [
+        "👶",
+        "👩",
+        "👴"
+      ],
+      "answer": 0,
+      "success": "This is the baby.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🐶  This is the baby.",
+      "speak": "This is the baby.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "⚪  It's white.",
+      "speak": "It's white.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لس» 10",
+      "answer": [
+        "ten"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

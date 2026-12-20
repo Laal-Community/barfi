@@ -1,112 +1,120 @@
 {
-  "title": "اعداد ۶ تا ۱۰",
+  "title": "اعداد ۲۰ تا ۵۰",
   "duration": "۳ تا ۵ دقیقه",
-  "lead": "حالا تا ده بشماریم و سن خودت را بگوییم.",
+  "lead": "ده‌تایی‌ها را یاد بگیر: twenty، thirty، forty، fifty، و عددهای مرکب مثل twenty-five.",
   "concept": [
     {
-      "emoji": "6️⃣",
-      "term": "Six",
-      "meaning": "شش"
-    },
-    {
-      "emoji": "7️⃣",
-      "term": "Seven",
-      "meaning": "هفت"
-    },
-    {
-      "emoji": "🔟",
-      "term": "Ten",
-      "meaning": "ده"
-    },
-    {
       "emoji": "🔢",
-      "term": "Number",
-      "meaning": "عدد"
+      "term": "Twenty",
+      "meaning": "بیست"
+    },
+    {
+      "emoji": "📆",
+      "term": "Thirty",
+      "meaning": "سی"
+    },
+    {
+      "emoji": "👨",
+      "term": "Forty",
+      "meaning": "چهل"
+    },
+    {
+      "emoji": "🪙",
+      "term": "Fifty",
+      "meaning": "پنجاه"
+    },
+    {
+      "emoji": "➕",
+      "term": "Twenty-five",
+      "meaning": "بیست‌وپنج"
     }
   ],
   "sections": [
+    {
+      "title": "نکته",
+      "text": "بین ده‌تایی و یکان خط تیره می‌آید: twenty-one، thirty-six، forty-eight."
+    },
     {
       "title": "جمله‌ها",
       "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "I am ten years old.",
-          "meaning": "من ده ساله هستم."
+          "text": "My father is forty years old.",
+          "meaning": "پدرم چهل ساله است."
         },
         {
-          "text": "Seven days in a week.",
-          "meaning": "هفت روز در یک هفته."
+          "text": "There are thirty days in June.",
+          "meaning": "ماه جون سی روز دارد."
         },
         {
-          "text": "My number is six.",
-          "meaning": "عدد من شش است."
+          "text": "I have twenty-five afghanis.",
+          "meaning": "من بیست‌وپنج افغانی دارم."
         }
       ]
     }
   ],
   "challenge": {
     "type": "mcq",
-    "prompt": "«Six» یعنی چه؟",
+    "prompt": "«Twenty» یعنی چه؟",
     "success": "آفرین!",
     "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
     "options": [
-      "هفت",
-      "ده",
-      "شش"
+      "بیست",
+      "سی",
+      "چهل"
     ],
-    "answer": 2
+    "answer": 0
   },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«هفت» به انگلیسی کدام است؟",
+      "prompt": "«سی» به انگلیسی کدام است؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "options": [
-        "Ten",
-        "Seven",
-        "Number"
+        "Thirty",
+        "Forty",
+        "Fifty"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "چه شنیدی؟",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Number",
+      "speak": "Fifty",
       "options": [
-        "عدد",
-        "شش",
-        "هفت"
+        "بیست",
+        "سی",
+        "پنجاه"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«I am ten years old.» یعنی «هفت روز در یک هفته.».",
+      "prompt": "«My father is forty years old.» یعنی «ماه جون سی روز دارد.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "I am ten years old.",
+      "speak": "My father is forty years old.",
       "answer": false
     },
     {
       "type": "tf",
-      "prompt": "«Seven days in a week.» یعنی «هفت روز در یک هفته.».",
+      "prompt": "«I have twenty-five afghanis.» یعنی «من بیست‌وپنج افغانی دارم.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Seven days in a week.",
+      "speak": "I have twenty-five afghanis.",
       "answer": true
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «ده»",
+      "prompt": "به انگلیسی بنویس: «چهل»",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
       "answer": [
-        "ten",
-        "ten"
+        "forty"
       ]
     }
   ]

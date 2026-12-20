@@ -1,0 +1,161 @@
+{
+  "title": "بازی: خوراکی‌ها",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "همهٔ خوراکی‌ها را یک‌جا تمرین کن.",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "Bread",
+      "meaning": "نان"
+    },
+    {
+      "emoji": "💧",
+      "term": "Water",
+      "meaning": "آب"
+    },
+    {
+      "emoji": "🥚",
+      "term": "Egg",
+      "meaning": "تخم مرغ"
+    },
+    {
+      "emoji": "🍎",
+      "term": "Apple",
+      "meaning": "سیب"
+    },
+    {
+      "emoji": "🍌",
+      "term": "Banana",
+      "meaning": "کیله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I like bread.",
+          "meaning": "من نان دوست دارم."
+        },
+        {
+          "text": "I like eggs.",
+          "meaning": "من تخم مرغ دوست دارم."
+        },
+        {
+          "text": "I like apples.",
+          "meaning": "من سیب دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bread» یعنی چه؟ 👂",
+    "speak": "Bread",
+    "options": [
+      "نان",
+      "آب",
+      "کیله"
+    ],
+    "answer": 0,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Bread",
+      "options": [
+        "🥚",
+        "🍞",
+        "🍎"
+      ],
+      "answer": 1,
+      "success": "🍞 Bread",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "💧",
+      "options": [
+        "Orange",
+        "Water",
+        "Bread"
+      ],
+      "answer": 1,
+      "success": "💧 Water",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخم مرغ» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Milk",
+        "Bread",
+        "Egg"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام جمله با تصویر جور است؟ 👀",
+      "quote": "🍎",
+      "options": [
+        "I like milk.",
+        "I like apples.",
+        "I like water."
+      ],
+      "answer": 1,
+      "success": "I like apples.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👂",
+      "quote": "👂",
+      "speak": "I like bananas.",
+      "options": [
+        "🍊",
+        "🥛",
+        "🍌"
+      ],
+      "answer": 2,
+      "success": "I like bananas.",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "💧  I like bananas.",
+      "speak": "I like bananas.",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "تصویر و جمله با هم جور است؟ 👀",
+      "quote": "🥚  I like eggs.",
+      "speak": "I like eggs.",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تخم مرغ» 🥚",
+      "answer": [
+        "egg"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

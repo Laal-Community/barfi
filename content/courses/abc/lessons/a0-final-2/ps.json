@@ -1,0 +1,161 @@
+{
+  "title": "بیاکتنه: کورنۍ او ژوي",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "This is my father. — It's a rabbit.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "🐰",
+      "term": "Rabbit",
+      "meaning": "سوی"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Duck",
+      "meaning": "هیلۍ"
+    },
+    {
+      "emoji": "👵",
+      "term": "Grandma",
+      "meaning": "انا"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "غوا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "This is my father.",
+          "meaning": "دا زما پلار دی."
+        },
+        {
+          "text": "It's a cow.",
+          "meaning": "دا یوه غوا ده."
+        },
+        {
+          "text": "This is my grandma.",
+          "meaning": "دا زما انا ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Father» څه مانا لري؟ 👂",
+    "speak": "Father",
+    "options": [
+      "ماشوم",
+      "پلار",
+      "خور"
+    ],
+    "answer": 1,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Father",
+      "options": [
+        "👶",
+        "👨",
+        "👧"
+      ],
+      "answer": 1,
+      "success": "👨 Father",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🐰",
+      "options": [
+        "Bird",
+        "Horse",
+        "Rabbit"
+      ],
+      "answer": 2,
+      "success": "🐰 Rabbit",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هیلۍ» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Horse",
+        "Cat",
+        "Duck"
+      ],
+      "answer": 2,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "👵",
+      "options": [
+        "This is the baby.",
+        "This is my father.",
+        "This is my grandma."
+      ],
+      "answer": 2,
+      "success": "This is my grandma.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a cow.",
+      "options": [
+        "🐄",
+        "🐰",
+        "🦆"
+      ],
+      "answer": 0,
+      "success": "It's a cow.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🐰  It's a cow.",
+      "speak": "It's a cow.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🦆  It's a duck.",
+      "speak": "It's a duck.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غوا» 🐄",
+      "answer": [
+        "cow"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

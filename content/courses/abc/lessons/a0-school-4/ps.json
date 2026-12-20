@@ -1,0 +1,147 @@
+{
+  "title": "It's a pen.",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "🖊️ It's a pen. — د ښوونځي توکي په یوه لنډه جمله ووایه.",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "Book",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "📏",
+      "term": "Ruler",
+      "meaning": "خط کش"
+    },
+    {
+      "emoji": "✏️",
+      "term": "Pencil",
+      "meaning": "پنسل"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "It's a book.",
+          "meaning": "دا یو کتاب دی."
+        },
+        {
+          "text": "It's a ruler.",
+          "meaning": "دا یو خط کش دی."
+        },
+        {
+          "text": "It's a pencil.",
+          "meaning": "دا یو پنسل دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Book» څه مانا لري؟ 👂",
+    "speak": "Book",
+    "options": [
+      "کتاب",
+      "څوکۍ",
+      "قلم"
+    ],
+    "answer": 0,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "📕",
+      "options": [
+        "It's a chair.",
+        "It's a book.",
+        "It's a desk."
+      ],
+      "answer": 1,
+      "success": "It's a book.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a ruler.",
+      "options": [
+        "🗄️",
+        "📏",
+        "🎒"
+      ],
+      "answer": 1,
+      "success": "It's a ruler.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "✏️  It's a pencil.",
+      "speak": "It's a pencil.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "📏",
+      "options": [
+        "It's a ruler.",
+        "It's a pen.",
+        "It's an eraser."
+      ],
+      "answer": 0,
+      "success": "It's a ruler.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "📕  It's a pencil.",
+      "speak": "It's a pencil.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's a pencil.",
+      "options": [
+        "✏️",
+        "🎒",
+        "🗄️"
+      ],
+      "answer": 0,
+      "success": "It's a pencil.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کتاب» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Pen",
+        "Book",
+        "Eraser"
+      ],
+      "answer": 1,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

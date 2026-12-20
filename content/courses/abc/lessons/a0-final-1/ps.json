@@ -1,0 +1,161 @@
+{
+  "title": "بیاکتنه: شمېرې او رنګونه",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "How many? Eight. — It's pink.",
+  "concept": [
+    {
+      "emoji": "8️⃣",
+      "term": "Eight",
+      "meaning": "اته"
+    },
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "شین"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "درې"
+    },
+    {
+      "emoji": "💗",
+      "term": "Pink",
+      "meaning": "ګلابي"
+    },
+    {
+      "emoji": "🟤",
+      "term": "Brown",
+      "meaning": "نصواري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمې او جملې",
+      "text": "وګوره، پر 🔊 ټک وکړه او واوره، بیا یې په لوړ غږ تکرار کړه.",
+      "exampleTitle": "انګلیسي او مانا",
+      "phrases": [
+        {
+          "text": "How many? Eight.",
+          "meaning": "څو دانې؟ اته."
+        },
+        {
+          "text": "It's pink.",
+          "meaning": "ګلابي دی."
+        },
+        {
+          "text": "How many? Three.",
+          "meaning": "څو دانې؟ درې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Eight» څه مانا لري؟ 👂",
+    "speak": "Eight",
+    "options": [
+      "نهه",
+      "څلور",
+      "اته"
+    ],
+    "answer": 2,
+    "success": "سمه ده ✅",
+    "retry": "خبره نشته، بیا یې هڅه وکړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او شمېره یې ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Eight",
+      "options": [
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "success": "8 Eight",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "دا په انګلیسي څه دی؟ 👀",
+      "quote": "🔵",
+      "options": [
+        "Yellow",
+        "Green",
+        "Blue"
+      ],
+      "answer": 2,
+      "success": "🔵 Blue",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درې» په انګلیسي کوم دی؟ ✍️",
+      "options": [
+        "Three",
+        "Six",
+        "Two"
+      ],
+      "answer": 0,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه جمله له انځور سره سمون لري؟ 👀",
+      "quote": "💗",
+      "options": [
+        "It's green.",
+        "It's pink.",
+        "It's orange."
+      ],
+      "answer": 1,
+      "success": "It's pink.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او انځور یې ټک کړه 👂",
+      "quote": "👂",
+      "speak": "It's brown.",
+      "options": [
+        "🟡",
+        "🟠",
+        "🟤"
+      ],
+      "answer": 2,
+      "success": "It's brown.",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🔵  It's brown.",
+      "speak": "It's brown.",
+      "answer": false,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "tf",
+      "prompt": "انځور او جمله سره سمون لري؟ 👀",
+      "quote": "🍎🍎🍎  How many? Three.",
+      "speak": "How many? Three.",
+      "answer": true,
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شین» 🔵",
+      "answer": [
+        "blue"
+      ],
+      "success": "سمه ده ✅",
+      "retry": "خبره نشته، بیا یې هڅه وکړه."
+    }
+  ]
+}

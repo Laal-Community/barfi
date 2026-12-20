@@ -1,0 +1,136 @@
+{
+  "title": "سرخ، آبی، زرد",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🔴 🔵 🟡 — red, blue, yellow",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "Red",
+      "meaning": "سرخ"
+    },
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "آبی"
+    },
+    {
+      "emoji": "🟡",
+      "term": "Yellow",
+      "meaning": "زرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's red.",
+          "meaning": "سرخ است."
+        },
+        {
+          "text": "It's blue.",
+          "meaning": "آبی است."
+        },
+        {
+          "text": "It's yellow.",
+          "meaning": "زرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Red» یعنی چه؟ 👂",
+    "speak": "Red",
+    "options": [
+      "نصواری",
+      "سیاه",
+      "سرخ"
+    ],
+    "answer": 2,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Blue",
+      "options": [
+        "🔴",
+        "🔵",
+        "🟤"
+      ],
+      "answer": 1,
+      "success": "🔵 Blue",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زرد» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Yellow",
+        "Pink",
+        "Blue"
+      ],
+      "answer": 0,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🟡",
+      "options": [
+        "Yellow",
+        "Pink",
+        "Blue"
+      ],
+      "answer": 0,
+      "success": "🟡 Yellow",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Red",
+      "options": [
+        "🔴",
+        "⚫",
+        "🔵"
+      ],
+      "answer": 0,
+      "success": "🔴 Red",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Blue» یعنی «سرخ».",
+      "speak": "Blue",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yellow» یعنی «زرد».",
+      "speak": "Yellow",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سرخ» 🔴",
+      "answer": [
+        "red"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}

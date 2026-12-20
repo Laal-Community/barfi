@@ -1,0 +1,136 @@
+{
+  "title": "ماهی، خرگوش، مرغابی",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "🐟 🐰 🦆 — fish, rabbit, duck",
+  "concept": [
+    {
+      "emoji": "🐟",
+      "term": "Fish",
+      "meaning": "ماهی"
+    },
+    {
+      "emoji": "🐰",
+      "term": "Rabbit",
+      "meaning": "خرگوش"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Duck",
+      "meaning": "مرغابی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلمه‌ها و جمله‌ها",
+      "text": "ببین، روی 🔊 بزن و بشنو، بعد بلند تکرار کن.",
+      "exampleTitle": "انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It's a fish.",
+          "meaning": "این یک ماهی است."
+        },
+        {
+          "text": "It's a rabbit.",
+          "meaning": "این یک خرگوش است."
+        },
+        {
+          "text": "It's a duck.",
+          "meaning": "این یک مرغابی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Fish» یعنی چه؟ 👂",
+    "speak": "Fish",
+    "options": [
+      "مرغابی",
+      "ماهی",
+      "پرنده"
+    ],
+    "answer": 1,
+    "success": "درست است ✅",
+    "retry": "اشکالی ندارد، دوباره امتحان کن."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Rabbit",
+      "options": [
+        "🐟",
+        "🐰",
+        "🐴"
+      ],
+      "answer": 1,
+      "success": "🐰 Rabbit",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مرغابی» به انگلیسی کدام است؟ ✍️",
+      "options": [
+        "Horse",
+        "Rabbit",
+        "Duck"
+      ],
+      "answer": 2,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "این به انگلیسی چیست؟ 👀",
+      "quote": "🦆",
+      "options": [
+        "Duck",
+        "Rabbit",
+        "Cat"
+      ],
+      "answer": 0,
+      "success": "🦆 Duck",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و تصویرش را بزن 👆",
+      "quote": "👂",
+      "speak": "Fish",
+      "options": [
+        "🦆",
+        "🐟",
+        "🐴"
+      ],
+      "answer": 1,
+      "success": "🐟 Fish",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rabbit» یعنی «ماهی».",
+      "speak": "Rabbit",
+      "answer": false,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "tf",
+      "prompt": "«Duck» یعنی «مرغابی».",
+      "speak": "Duck",
+      "answer": true,
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ماهی» 🐟",
+      "answer": [
+        "fish"
+      ],
+      "success": "درست است ✅",
+      "retry": "اشکالی ندارد، دوباره امتحان کن."
+    }
+  ]
+}
