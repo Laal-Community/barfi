@@ -148,14 +148,24 @@ img { max-width: 100%; }
 /* The guide sits beside the node furthest out, on the free side of the curve: a zero-height slot right
    before that node, as wide as the path, so it never pushes nodes apart or lands on top of one. */
 .mascot-slot { position: relative; align-self: stretch; height: 0; margin-bottom: calc(-1 * var(--path-gap)); pointer-events: none; }
-/* The guide stands beside a node row on the empty side. Busts are cut flat at the bottom, so the bottom fades out
-   instead of ending in a hard edge; the mask sits on the still wrapper, so the breathing Character inside stays faded. */
-.path-mascot { position: absolute; z-index: 0; top: -24px; width: 120px; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
-
-.path-mascot.left { left: 2%; }
-.path-mascot.right { right: 2%; }
-@media (max-width: 480px) { .path-mascot { width: 84px; top: -8px; } .path-mascot.left { left: 0; } .path-mascot.right { right: 0; } }
+/* The guide stands full body beside a node row on the empty side, big: the box is the free half of the path minus the
+   node's half and a margin (so it never reaches a node, the current node's ring or the start tooltip on a centred row),
+   and about 2.2 times as tall as it is wide (~135 x 300 px on a 390 px phone). It is centred on the furthest-out row,
+   whose neighbours above and below curve away from it. The 3D camera fits the standing body tightly to this tall box
+   (characterScene "body" framing), so the character fills it head to feet; a soft shadow is the ground under the feet.
+   Purely decorative: taps go straight through to the path. */
+.path-mascot { --pm-w: min(calc(50% - 46px), 176px); position: absolute; z-index: 0; top: 40px; width: var(--pm-w); aspect-ratio: 9 / 20;
+  transform: translateY(-50%); pointer-events: none; }
+.path-mascot::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 0; height: 4%; border-radius: 50%;
+  background: currentColor; opacity: .1; z-index: -1; }
+.path-mascot.left { left: 2px; }
+.path-mascot.right { right: 2px; }
+.path-mascot .char-art, .path-mascot .live3d, .path-mascot .live3d .char-stage { display: block; width: 100%; height: 100%; aspect-ratio: auto; }
+.path-mascot .live3d .char-still { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+/* Where 3D can't run (reduced motion, no WebGL) the still artwork is a bust cut flat at the bottom: fade it out there
+   instead of a hard edge, and no ground shadow. */
+.path-mascot .live3d.is-still { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); }
+.path-mascot:has(.is-still)::after { display: none; }
 /* A chapter's name between its part of the path and the one before it. */
 .chapter-divider { position: relative; z-index: 1; align-self: stretch; display: flex; align-items: center; gap: .75rem; margin: .5rem 0 -.25rem; color: var(--muted); font-weight: 800; font-size: .9rem; }
 .chapter-divider::before, .chapter-divider::after { content: ""; flex: 1; height: 2px; background: var(--line); }

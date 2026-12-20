@@ -93,15 +93,19 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   const framing = (bust: boolean) => {
     const top = box.max.y + size.y * (bust ? 0.025 : 0.04);
     const bottom = bust ? Math.max(box.min.y, headY - headH * 0.95) : box.min.y - size.y * 0.02;
-    return { aim: new Vector3(center.x, (top + bottom) / 2, center.z), tall: top - bottom, wide: bust ? Math.min(size.x, headH * 2.6) : size.x };
+    return { aim: new Vector3(center.x, (top + bottom) / 2, center.z), bottom, tall: top - bottom, wide: bust ? Math.min(size.x, headH * 2.6) : size.x };
   };
   const BODY = framing(false), BUST = framing(true);
   const fit = () => {
     const half = (camera.fov * Math.PI) / 360;
     // "auto": a box clearly taller than wide (aspect under 0.8) has room for the whole body
-    const { aim, tall, wide } = opts.frame === "bust" || (opts.frame === "auto" && camera.aspect >= 0.8) ? BUST : BODY;
+    const bust = opts.frame === "bust" || (opts.frame === "auto" && camera.aspect >= 0.8);
+    const { aim: centre, bottom, tall, wide } = bust ? BUST : BODY;
     // fit both the height and the width (with a small margin) in the canvas's aspect
     const need = Math.max(tall, wide / Math.max(0.3, camera.aspect)) * 1.06;
+    // A whole body in a box narrower than the character (a wide tail in a tall box) stands on the box's bottom edge,
+    // feet on the ground, with the spare room above the head instead of floating in the middle.
+    const aim = bust || need <= tall * 1.07 ? centre : new Vector3(centre.x, bottom - tall * 0.02 + need / 2, centre.z);
     const dist = need / 2 / Math.tan(half) + size.z * 0.3;
     camera.position.set(aim.x, aim.y, aim.z + dist);
     camera.lookAt(aim);
