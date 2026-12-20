@@ -1,5 +1,5 @@
 // Multiple choice, true/false and typed answers (the existing question types of every course).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon, Speech, useT, mascotImg, sayCard } from "../components/ui";
 import { fd } from "../lib/text";
 import { grade } from "../lib/grading";
@@ -19,7 +19,14 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   const [ok, setOk] = useState<boolean | null>(null);
   const [almost, setAlmost] = useState(false);
   useEffect(() => { if (q.speak) { const id = setTimeout(() => say(q.speak!), 250); return () => clearTimeout(id); } }, [q.speak]);
-  const check = () => { if (value === null || ok !== null || (q.type === "fill" && !value.trim())) return; const r = grade(q, value); setOk(r.correct); setAlmost(r.almost); onAnswer(r.correct); };
+  const input = useRef<HTMLInputElement>(null);
+  // A typed answer is read from the field itself when checking: on iOS the last word can still be composing
+  // (predictive text, autocorrect) when the button is tapped, so React state may not have it yet.
+  const check = () => {
+    const typed = q.type === "fill" && input.current ? input.current.value : value;
+    if (typed === null || ok !== null || (q.type === "fill" && !typed.trim())) return;
+    if (typed !== value) setValue(typed);
+    const r = grade(q, typed); setOk(r.correct); setAlmost(r.almost); onAnswer(r.correct); };
   useEnter(check, ok === null);
   useEffect(() => {
     if ((q.type !== "mcq" && q.type !== "tf") || ok !== null) return;
@@ -43,7 +50,7 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("true"); }}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("false"); }}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
-  else control = <input className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? "en" : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} />;
+  else control = <input ref={input} className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? "en" : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} onCompositionEnd={(e) => setValue(e.currentTarget.value)} />;
   return frame(
     <><p className="kicker">{heading}</p>
       {q.passage && <div className="passage" data-testid="passage">{q.passage.map((line, i) => <span key={i} dir="auto">{line} </span>)}</div>}

@@ -54,7 +54,7 @@ export function alternativeFor(step: Extract<Step, { kind: "listen" }>, pool: re
   const picked = [...others].sort((a, b) => hash(`${phrase.text}|${a.text}`) - hash(`${phrase.text}|${b.text}`));
   switch (kind) {
     case "arrange": return { kind: "arrange", id: `${step.id}~arrange`, phrase, words: wordsOf(phrase.text), extra: [] };
-    case "write": return { kind: "question", q: { type: "fill", intro: text.writeIntro, prompt: phrase.meaning, answer: [phrase.text] } };
+    case "write": return { kind: "question", q: { type: "fill", intro: text.writeIntro, prompt: phrase.meaning, answer: [phrase.text], sentence: true } };
     case "choose": {
       const options = [phrase.text, ...picked.slice(0, 3).map((p) => p.text)];
       const order = options.map((o, i) => ({ o, i, h: hash(`${phrase.text}#${o}`) })).sort((a, b) => a.h - b.h);

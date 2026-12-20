@@ -2,7 +2,10 @@
 export const fd = (v: string | number) => String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
 // Normalise an answer so Persian/Arabic digits, Arabic yeh/kaf, harakat, ZWNJ and extra spaces don't matter.
-export const norm = (v: unknown) => String(v ?? "").trim().toLocaleLowerCase()
+// Also: Unicode compatibility forms (NFKC), zero-width characters and non-breaking spaces that phone keyboards
+// and copy-paste can add, and curly quotes/apostrophes typed by iOS "smart punctuation".
+export const norm = (v: unknown) => String(v ?? "").normalize("NFKC").replace(/[\u200b\u200d\u2060\ufeff\u00ad]/g, "")
+  .replace(/[’‘ʼ]/g, "'").replace(/[“”„«»]/g, "\"").trim().toLocaleLowerCase()
   .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
   .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
   .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u064B-\u0652]/g, "")

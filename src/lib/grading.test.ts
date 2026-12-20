@@ -50,3 +50,47 @@ describe("typo tolerance", () => {
     expect(grade({ type: "mcq", prompt: "?", options: ["a", "b"], answer: 1 }, "0")).toEqual({ correct: false, almost: false });
   });
 });
+
+describe("typed translations from a phone keyboard (barfi: «Proponents argue…» marked wrong)", () => {
+  const A = "Proponents argue that the tax is fair.";
+  // The "I can't listen now" write step: a plain fill question, not marked as a sentence.
+  const plainFill = fill(A);
+  const sentence: Question = { type: "fill", prompt: "?", answer: [A], sentence: true };
+  const ok = [
+    "Proponents argue that the tax is fair",            // no final full stop (the reported case)
+    "Proponents argue that the tax is fair.",
+    "proponents argue that the tax is fair",            // no autocapital
+    "Proponents argue that the tax is fair ",           // predictive text's trailing space
+    "  Proponents  argue that the tax is  fair  ",      // double spaces
+    "Proponents\u00a0argue that the tax is fair",       // non-breaking space
+    "Pro\u200bponents argue\u200d that the tax is fair\ufeff", // zero-width characters
+    "Proponents argue that the tax is fair!",
+    "Proponents, argue that the tax is fair;",
+    "Ｐｒｏｐｏｎｅｎｔｓ argue that the tax is fair",       // full-width letters (NFKC)
+  ];
+  for (const v of ok) it(`accepts ${JSON.stringify(v)}`, () => {
+    expect(grade(plainFill, v)).toEqual({ correct: true, almost: false });
+    expect(grade(sentence, v)).toEqual({ correct: true, almost: false });
+  });
+  it("still accepts a small slip and still rejects a different sentence", () => {
+    expect(grade(plainFill, "Proponents argue that the tax is fiar")).toEqual({ correct: true, almost: true });
+    expect(isCorrect(plainFill, "Critics claim that it hurts the poor")).toBe(false);
+    expect(isCorrect(plainFill, "")).toBe(false);
+  });
+  it("treats smart apostrophes and quotes like straight ones", () => {
+    expect(isCorrect(fill("I don't know."), "I don’t know")).toBe(true);
+    expect(isCorrect(fill("He said \"hi\"."), "He said “hi”")).toBe(true);
+  });
+  it("keeps listed alternate answers", () => {
+    expect(isCorrect(fill("What are you doing?", "What're you doing?"), "what’re you doing")).toBe(true);
+  });
+  it("handles Dari text with Arabic letters, Persian digits and ZWNJ", () => {
+    expect(isCorrect(fill("من کتاب می‌خوانم."), "من كتاب مي خوانم")).toBe(true);
+    expect(isCorrect(fill("۱۲"), "12")).toBe(true);
+  });
+  it("keeps code, numbers and single words exact", () => {
+    expect(isCorrect(fill("O(V+E)"), "O(V+E")).toBe(false);
+    expect(isCorrect(fill("x.y"), "xy")).toBe(false);
+    expect(isCorrect(fill("tea"), "tea.")).toBe(false);
+  });
+});

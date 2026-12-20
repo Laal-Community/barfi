@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **جملهٔ تایپ‌شده بدون نقطه دیگر «غلط» حساب نمی‌شود:** در تمرینِ «این را به انگلیسی بنویس» (که به‌جای تمرین شنیداری
+  می‌آید) نبودنِ نقطهٔ آخر، حرف بزرگ، فاصلهٔ اضافه، فاصلهٔ نشکن، نویسه‌های نامرئی و آپاستروف خمیدهٔ آیفون دیگر جواب
+  درست را غلط نمی‌کند، و جواب از خودِ خانهٔ متن خوانده می‌شود تا کلمهٔ آخری که کیبورد هنوز ثبت نکرده گم نشود.
+- **Typed translations marked wrong for a missing full stop** (e.g. "Proponents argue that the tax is fair"): the
+  "I can't listen now" write step (`src/exercises/alternatives.ts`) built its question without `sentence: true`, so it
+  was graded as an exact single answer where the final "." counted and no typo was allowed. It is now a sentence
+  question, any multi-word prose answer is graded as a sentence (`isProse` in `src/lib/grading.ts`), `norm` also
+  applies NFKC, drops zero-width characters and unifies smart quotes, and the check reads the input element's value
+  so an iOS keyboard that is still composing the last word can't leave a stale answer.
+
 ## [0.17.0] - 2026-12-20
 
 Android versionCode 1700.
