@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **صفحهٔ مدیریت برای موبایل:** صفحهٔ مدیریت از نو چیده شد تا روی گوشی بدون اسکرول افقی کار کند: سه زبانه (نمای کلی، کاربران،
+  مدیران)، کاربران به شکل کارت روی گوشی و جدول روی صفحهٔ بزرگ، فیلترها پشت یک دکمه، بازه و گام نمودار با یک لمس، نمودارهای
+  خوانا با عدد زیر انگشت، و ایمیل‌های بلند که دیگر صفحه را پهن نمی‌کنند.
+- **Admin page rebuilt for phones** (`src/screens/Admin.tsx`, `src/screens/admin/`). No sideways scrolling from 320px
+  up (checked at 320, 360, 412, 768 and 1200px): three tabs (overview, learners, admins) with a sticky switch; learners
+  as cards in a narrow column and a table from 720px (by the column's real width, `useWidth`); search with a Filters
+  button (count badge) opening a two-column grid that also holds sort and direction; range and step as one-tap
+  segmented switches; charts drawn at their real pixel width (11px text on a phone, date labels thinned to fit, a
+  finger or pointer shows the value); long emails cut with an ellipsis instead of widening the page; 16px inputs (no
+  iPhone zoom); 42px+ touch targets; a refresh button. Faster: the page's styles are in `admin/admin.css`, loaded only
+  with the page; the search is deferred (`useDeferredValue`) so typing stays instant; charts and cards are memoised; the
+  growth charts only render on the overview tab. The admin rules moved out of `game.css`.
+
 ### Fixed
 - **جملهٔ تایپ‌شده بدون نقطه دیگر «غلط» حساب نمی‌شود:** در تمرینِ «این را به انگلیسی بنویس» (که به‌جای تمرین شنیداری
   می‌آید) نبودنِ نقطهٔ آخر، حرف بزرگ، فاصلهٔ اضافه، فاصلهٔ نشکن، نویسه‌های نامرئی و آپاستروف خمیدهٔ آیفون دیگر جواب

@@ -1,73 +1,105 @@
-// A small dependency-free SVG chart for the admin page: a line, bars, or stacked bars over time buckets.
-// Time runs left to right (oldest first) in every language, as charts usually read.
+// A small dependency-free SVG chart for the admin page: a line, bars, or stacked bars over time buckets. It draws at
+// the card's real pixel width (so text stays 11px on a phone), thins its date labels to what fits, and shows the
+// value under a finger or the pointer. Time runs left to right (oldest first) in every language, as charts usually read.
+import { memo, useState } from "react";
 import { fd } from "../../lib/text";
+import { useWidth } from "./useWidth";
 
 export interface Series { key: string; label: string; color: string; values: number[] }
 interface Props {
   title: string; kind: "line" | "bars" | "stacked"; labels: string[]; series: Series[];
   empty: string; fmtLabel?: (s: string) => string;
+  /** The headline number shown beside the title (e.g. the latest total). */
+  headline?: string;
 }
 
-const W = 640, H = 220, PAD = { l: 44, r: 12, t: 12, b: 28 };
+const H = 168, PAD = { t: 10, b: 24, r: 8 };
 
-/** A "nice" ceiling for the y axis (1, 2, 5 × 10^n) and four even ticks. */
+/** A "nice" ceiling for the y axis (1, 2, 5 × 10^n). */
 export function niceMax(v: number): number {
   if (v <= 4) return 4;
   const p = 10 ** Math.floor(Math.log10(v)), m = v / p;
   return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
 }
+/** Gridlines at whole numbers only: quarters when the ceiling divides by 4, else halves. */
+export const ticksFor = (top: number) => (top % 4 === 0 ? [0, 1, 2, 3, 4].map((k) => (top * k) / 4) : [0, top / 2, top]);
 
-export default function Chart({ title, kind, labels, series, empty, fmtLabel = (s) => s }: Props) {
+function Chart({ title, kind, labels, series, empty, fmtLabel = (s) => s, headline }: Props) {
+  const [box, W] = useWidth<HTMLDivElement>(320);
+  const [hover, setHover] = useState<number | null>(null);
   const n = labels.length;
   const totals = labels.map((_, i) => kind === "stacked" ? series.reduce((a, s) => a + (s.values[i] ?? 0), 0) : Math.max(0, ...series.map((s) => s.values[i] ?? 0)));
   const top = niceMax(Math.max(0, ...totals));
-  const iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
-  const x = (i: number) => PAD.l + (n <= 1 ? iw / 2 : (i * iw) / (n - 1));
-  const bw = Math.max(2, Math.min(28, (iw / Math.max(1, n)) * 0.7));
-  const bx = (i: number) => PAD.l + ((i + 0.5) * iw) / Math.max(1, n) - bw / 2;
+  const L = Math.max(26, String(fd(top)).length * 7 + 10);
+  const iw = Math.max(10, W - L - PAD.r), ih = H - PAD.t - PAD.b;
+  const slot = iw / Math.max(1, n);
+  const x = (i: number) => (kind === "line" ? L + (n <= 1 ? iw / 2 : (i * iw) / (n - 1)) : L + (i + 0.5) * slot);
+  const bw = Math.max(1.5, Math.min(22, slot * 0.68));
   const y = (v: number) => PAD.t + ih - (v / top) * ih;
-  const ticks = [0, 1, 2, 3, 4].map((k) => (top * k) / 4);
-  const every = Math.max(1, Math.ceil(n / 6));
+  const ticks = ticksFor(top);
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 62))));
   const has = totals.some((v) => v > 0);
+  const pick = (clientX: number, el: SVGSVGElement) => {
+    const r = el.getBoundingClientRect();
+    const px = ((clientX - r.left) / r.width) * W;
+    const i = kind === "line" ? Math.round(((px - L) / Math.max(1, iw)) * (n - 1)) : Math.floor((px - L) / slot);
+    setHover(i >= 0 && i < n ? i : null);
+  };
+  const shown = hover ?? (n ? n - 1 : null);
 
   return (
-    <figure className="card admin-chart">
+    <figure className="adm-chart">
       <figcaption>
-        <strong>{title}</strong>
-        {series.length > 1 && <span className="admin-legend">{series.map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}</span>)}</span>}
+        <span className="adm-chart-title">{title}</span>
+        {headline && <strong>{headline}</strong>}
       </figcaption>
-      {!n || !has ? <p className="muted admin-empty">{empty}</p> : (
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ direction: "ltr" }}>
-          {ticks.map((t) => (
-            <g key={t}>
-              <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} className="grid" />
-              <text x={PAD.l - 6} y={y(t) + 4} textAnchor="end">{fd(Math.round(t))}</text>
-            </g>
-          ))}
-          {labels.map((l, i) => i % every === 0 && (
-            <text key={l} x={kind === "line" ? x(i) : bx(i) + bw / 2} y={H - 8} textAnchor="middle">{fmtLabel(l)}</text>
-          ))}
-          {kind === "line" && series.map((s) => (
-            <g key={s.key}>
-              <path d={`M${s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L")}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z`} fill={s.color} opacity=".12" />
-              <polyline points={s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")} fill="none" stroke={s.color} strokeWidth="2.5" strokeLinejoin="round" />
-              {n <= 40 && s.values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r="3" fill={s.color}><title>{`${fmtLabel(labels[i])}: ${fd(v)}`}</title></circle>)}
-            </g>
-          ))}
-          {kind !== "line" && labels.map((l, i) => {
-            let base = 0;
-            return (
-              <g key={l}>
-                {(kind === "bars" ? series.slice(0, 1) : series).map((s) => {
-                  const v = s.values[i] ?? 0, y0 = y(base), y1 = y(base + v);
-                  base += v;
-                  return v > 0 ? <rect key={s.key} x={bx(i)} y={y1} width={bw} height={Math.max(0, y0 - y1)} rx="2" fill={s.color}><title>{`${fmtLabel(l)} · ${s.label}: ${fd(v)}`}</title></rect> : null;
-                })}
+      <div ref={box} className="adm-chart-box">
+        {!n || !has ? <p className="adm-empty">{empty}</p> : (
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ direction: "ltr", touchAction: "pan-y" }}
+            onPointerMove={(e) => pick(e.clientX, e.currentTarget)} onPointerDown={(e) => pick(e.clientX, e.currentTarget)} onPointerLeave={() => setHover(null)}>
+            {ticks.map((t) => (
+              <g key={t}>
+                <line x1={L} x2={W - PAD.r} y1={y(t)} y2={y(t)} className="grid" />
+                <text x={L - 6} y={y(t) + 4} textAnchor="end">{fd(Math.round(t))}</text>
               </g>
-            );
-          })}
-        </svg>
+            ))}
+            {labels.map((l, i) => (i % every === 0 || i === n - 1) && (n - 1 - i >= every || i === n - 1) && (
+              <text key={l} x={Math.min(W - PAD.r - 14, Math.max(L + 14, x(i)))} y={H - 7} textAnchor="middle">{fmtLabel(l)}</text>
+            ))}
+            {kind === "line" && series.map((s) => {
+              const pts = s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+              return (
+                <g key={s.key}>
+                  <path d={`M${pts.join("L")}L${x(n - 1).toFixed(1)},${y(0)}L${x(0).toFixed(1)},${y(0)}Z`} fill={s.color} opacity=".12" />
+                  <polyline points={pts.join(" ")} fill="none" stroke={s.color} strokeWidth="2.25" strokeLinejoin="round" strokeLinecap="round" />
+                </g>
+              );
+            })}
+            {kind !== "line" && labels.map((l, i) => {
+              let base = 0;
+              return (
+                <g key={l} opacity={hover === null || hover === i ? 1 : 0.55}>
+                  {(kind === "bars" ? series.slice(0, 1) : series).map((s) => {
+                    const v = s.values[i] ?? 0, y0 = y(base), y1 = y(base + v);
+                    base += v;
+                    return v > 0 ? <rect key={s.key} x={x(i) - bw / 2} y={y1} width={bw} height={Math.max(0, y0 - y1)} rx={Math.min(3, bw / 3)} fill={s.color} /> : null;
+                  })}
+                </g>
+              );
+            })}
+            {shown !== null && kind === "line" && <line x1={x(shown)} x2={x(shown)} y1={PAD.t} y2={PAD.t + ih} className="cursor" />}
+            {shown !== null && kind === "line" && series.map((s) => <circle key={s.key} cx={x(shown)} cy={y(s.values[shown] ?? 0)} r="4" fill={s.color} stroke="var(--card)" strokeWidth="2" />)}
+          </svg>
+        )}
+      </div>
+      {n > 0 && has && shown !== null && (
+        <div className="adm-chart-read" aria-live="polite">
+          <span>{fmtLabel(labels[shown])}</span>
+          {series.map((s) => <span key={s.key}><i style={{ background: s.color }} />{series.length > 1 ? `${s.label}: ` : ""}<b>{fd(s.values[shown] ?? 0)}</b></span>)}
+        </div>
       )}
     </figure>
   );
 }
+
+export default memo(Chart);

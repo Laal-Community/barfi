@@ -64,6 +64,8 @@ const EXTRA = {
       interval: "گام", day: "روزانه", week: "هفتگی", month: "ماهانه",
       chartTotal: "همهٔ کاربران", chartNew: "ثبت‌نام تازه", chartPlans: "ثبت‌نام بر پایهٔ پلن", chartActive: "یادگیرندهٔ فعال (میانگین روزانه)",
       noData: "هنوز داده‌ای نیست.",
+      tabOverview: "نمای کلی", filters: "فیلترها", sortAsc: "صعودی", sortDesc: "نزولی", refresh: "تازه کردن",
+      lastLesson: "آخرین درس", search2: "جستجو…",
       you: "تو",
     },
     friends: {
@@ -160,6 +162,8 @@ const EXTRA = {
       interval: "ګام", day: "ورځنی", week: "اوونیز", month: "میاشتنی",
       chartTotal: "ټول کارنان", chartNew: "نوې نوم‌لیکنې", chartPlans: "نوم‌لیکنې د پلان له مخې", chartActive: "فعال زده‌کوونکي (ورځنۍ منځنۍ)",
       noData: "تر اوسه معلومات نشته.",
+      tabOverview: "لنډیز", filters: "چاڼګرونه", sortAsc: "لوړېدونکی", sortDesc: "ښکته کېدونکی", refresh: "تازه کول",
+      lastLesson: "وروستی لوست", search2: "لټون…",
       you: "ته",
     },
     friends: {
@@ -255,6 +259,8 @@ const EXTRA = {
       interval: "Step", day: "Daily", week: "Weekly", month: "Monthly",
       chartTotal: "Total learners", chartNew: "New sign-ups", chartPlans: "Sign-ups by plan", chartActive: "Active learners (daily average)",
       noData: "No data yet.",
+      tabOverview: "Overview", filters: "Filters", sortAsc: "Ascending", sortDesc: "Descending", refresh: "Refresh",
+      lastLesson: "Last lesson", search2: "Search…",
       you: "you",
     },
     friends: {

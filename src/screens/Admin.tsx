@@ -1,6 +1,7 @@
-// The admin page: sign-in stats, every learner with their plan, growth charts, and the list of admins. Only shown when is_admin() says so; every
-// action is checked again on the server (supabase/migrations/0005_admin.sql). Loaded on demand.
-import { useCallback, useEffect, useState } from "react";
+// The admin page: sign-in stats and growth charts, every learner with their plan, and the list of admins, on three
+// tabs so a phone shows one thing at a time. Only shown when is_admin() says so; every action is checked again on the
+// server (supabase/migrations/0005_admin.sql, 0012_admin_users.sql). Loaded on demand, with its own stylesheet.
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useT, useLang, Art } from "../components/ui";
 import { useX } from "../i18n/extra";
 import { fd } from "../lib/text";
@@ -9,23 +10,31 @@ import { adminAdd, adminList, adminRemove, adminStats, looksLikeEmail, type Admi
 import { adminUsers, providersOf, type AdminUser } from "../lib/adminUsers";
 import UsersTable from "./admin/UsersTable";
 import GrowthCharts from "./admin/GrowthCharts";
+import { Seg } from "./admin/controls";
+import "./admin/admin.css";
+
+type Tab = "overview" | "users" | "admins";
 
 export default function Admin({ onBack }: { onBack(): void }) {
   const t = useT(), x = useX().admin, lang = useLang();
   const me = useCloud((c) => c.user?.email?.toLowerCase() ?? "");
+  const [tab, setTab] = useState<Tab>("overview");
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [admins, setAdmins] = useState<AdminRow[] | null>(null);
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
-  const [busy, setBusy] = useState(false);
   const locale = lang === "ps" ? "ps-AF" : "fa-AF";
-  const when = (iso: string) => { try { return new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }); } catch { return iso; } };
+  const dtf = useMemo(() => { try { return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }); } catch { return null; } }, [locale]);
+  const when = (iso: string) => (dtf ? dtf.format(new Date(iso)) : iso);
+  const providers = useMemo(() => (users ? providersOf(users) : []), [users]);
 
   const load = useCallback(async () => {
-    setFailed(false);
+    setFailed(false); setBusy(true);
     const [s, a, u] = await Promise.all([adminStats(), adminList(), adminUsers()]);
+    setBusy(false);
     if (s.ok) setStats(s.data); if (a.ok) setAdmins(a.data); if (u.ok) setUsers(u.data);
     if (!s.ok || !a.ok || !u.ok) setFailed(true);
   }, []);
@@ -50,52 +59,66 @@ export default function Admin({ onBack }: { onBack(): void }) {
     else setNote({ ok: false, text: r.error === "last" ? x.lastAdmin : x.failed });
   };
 
-  const box = (val: number | undefined, label: string) => (
-    <div className="card stat-box admin-stat"><strong>{val === undefined ? "–" : fd(val)}</strong><span>{label}</span></div>
+  const stat = (val: number | undefined, label: string) => (
+    <div className="adm-card adm-stat"><strong>{val === undefined ? "–" : fd(val)}</strong><span>{label}</span></div>
   );
+  const loading = <p className="adm-muted">{x.loading}</p>;
+
   return (
-    <>
+    <div className="adm">
       <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>
-      <h1 className="page-title"><Art name="shield" className="art-lead" />{x.title}</h1>
-      {failed && <p className="backup-note bad" role="status">{x.failed} <button className="link-btn" onClick={() => void load()}>{x.retry}</button></p>}
-      {!stats && !failed && <p className="muted">{x.loading}</p>}
-      <div className="stat-grid admin-grid">
-        {box(stats?.total, x.totalAccounts)}
-        {box(stats?.new_24h, x.new24h)}
-        {box(stats?.new_7d, x.new7d)}
-        {box(stats?.active_24h, x.active24h)}
-        {box(stats?.active_7d, x.active7d)}
+      <div className="adm-head">
+        <h1 className="page-title"><Art name="shield" className="art-lead" />{x.title}</h1>
+        <button type="button" className="adm-btn" disabled={busy} onClick={() => void load()} aria-label={x.refresh}>{busy ? "…" : "↻"}</button>
       </div>
-      {stats?.at && <small className="muted admin-updated">{x.updated(when(stats.at))}</small>}
+      {stats?.at && <small className="adm-muted adm-updated">{x.updated(when(stats.at))}</small>}
+      {failed && <p className="adm-note bad" role="status">{x.failed} <button className="adm-link" onClick={() => void load()}>{x.retry}</button></p>}
 
-      <h2 className="section-title">{x.growth}</h2>
-      {users ? <GrowthCharts rows={users} x={x} locale={locale} providers={providersOf(users)} /> : !failed && <p className="muted">{x.loading}</p>}
+      <div className="adm-tabs">
+        <Seg label={x.title} value={tab} onChange={(v) => setTab(v as Tab)}
+          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["admins", x.admins]]} />
+      </div>
 
-      <h2 className="section-title">{x.users}</h2>
-      {users ? <UsersTable rows={users} x={x} locale={locale} providers={providersOf(users)} /> : !failed && <p className="muted">{x.loading}</p>}
+      {tab === "overview" && (
+        <>
+          <div className="adm-stats">
+            {stat(stats?.total, x.totalAccounts)}
+            {stat(stats?.new_24h, x.new24h)}
+            {stat(stats?.new_7d, x.new7d)}
+            {stat(stats?.active_24h, x.active24h)}
+            {stat(stats?.active_7d, x.active7d)}
+          </div>
+          <h2 className="adm-h2">{x.growth}</h2>
+          {users ? <GrowthCharts rows={users} x={x} locale={locale} providers={providers} /> : !failed && loading}
+          <h2 className="adm-h2">{x.recentSignups}</h2>
+          <ul className="adm-card adm-list recent">
+            {(stats?.recent ?? []).map((r) => (
+              <li key={r.email + r.created_at}><span dir="ltr" className="adm-mail">{r.email}</span><small>{when(r.created_at)}</small></li>
+            ))}
+          </ul>
+        </>
+      )}
 
-      <h2 className="section-title">{x.recentSignups}</h2>
-      <ul className="card admin-list">
-        {(stats?.recent ?? []).map((r) => (
-          <li key={r.email + r.created_at}><span dir="ltr" className="admin-email">{r.email}</span><small className="muted">{when(r.created_at)}</small></li>
-        ))}
-      </ul>
+      {tab === "users" && (users ? <UsersTable rows={users} x={x} locale={locale} providers={providers} /> : !failed && loading)}
 
-      <h2 className="section-title">{x.admins}</h2>
-      <ul className="card admin-list">
-        {(admins ?? []).map((a) => (
-          <li key={a.email}>
-            <span dir="ltr" className="admin-email">{a.email}{a.email === me ? ` (${x.you})` : ""}</span>
-            <button className="link-btn danger" disabled={busy || (admins?.length ?? 0) <= 1} title={(admins?.length ?? 0) <= 1 ? x.lastAdmin : undefined} onClick={() => void remove(a.email)}>{x.remove}</button>
-          </li>
-        ))}
-      </ul>
-      <form className="admin-add" onSubmit={add}>
-        <input className="answer-input" type="email" dir="ltr" inputMode="email" autoComplete="off" placeholder={x.emailPlaceholder} aria-label={x.emailPlaceholder}
-          value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
-        <button className="btn primary small" disabled={busy || !email.trim()}>{x.addAdmin}</button>
-      </form>
-      {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
-    </>
+      {tab === "admins" && (
+        <>
+          <ul className="adm-card adm-list">
+            {(admins ?? []).map((a) => (
+              <li key={a.email}>
+                <span dir="ltr" className="adm-mail">{a.email}{a.email === me ? ` (${x.you})` : ""}</span>
+                <button className="adm-link danger" disabled={busy || (admins?.length ?? 0) <= 1} title={(admins?.length ?? 0) <= 1 ? x.lastAdmin : undefined} onClick={() => void remove(a.email)}>{x.remove}</button>
+              </li>
+            ))}
+          </ul>
+          <form className="adm-add" onSubmit={add}>
+            <input className="adm-input" size={1} type="email" dir="ltr" inputMode="email" autoComplete="off" placeholder={x.emailPlaceholder} aria-label={x.emailPlaceholder}
+              value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
+            <button className="btn primary small" disabled={busy || !email.trim()}>{x.addAdmin}</button>
+          </form>
+        </>
+      )}
+      {note && <p className={`adm-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
+    </div>
   );
 }
