@@ -16,7 +16,7 @@ const problem = (e: NonNullable<Err>): AdminError =>
     : /last admin/i.test(e.message ?? "") ? "last"
       : e.code === "22023" || /invalid email/i.test(e.message ?? "") ? "invalid" : "error";
 
-async function call<T>(fn: string, args?: Record<string, unknown>): Promise<AdminResult<T>> {
+export async function callAdmin<T>(fn: string, args?: Record<string, unknown>): Promise<AdminResult<T>> {
   try {
     const sb = await getSupabase();
     if (!sb || !useCloud.getState().user) return { ok: false, error: "notadmin" };
@@ -30,11 +30,11 @@ async function call<T>(fn: string, args?: Record<string, unknown>): Promise<Admi
 
 /** True only when the server says the signed-in learner is an admin (false on any problem). */
 export async function isAdmin(): Promise<boolean> {
-  const r = await call<boolean>("is_admin");
+  const r = await callAdmin<boolean>("is_admin");
   return r.ok && r.data === true;
 }
-export const adminStats = () => call<AdminStats>("admin_stats");
-export const adminList = () => call<AdminRow[]>("admin_list");
-export const adminAdd = (email: string) => call<null>("admin_add", { email: email.trim().toLowerCase() });
-export const adminRemove = (email: string) => call<null>("admin_remove", { email });
+export const adminStats = () => callAdmin<AdminStats>("admin_stats");
+export const adminList = () => callAdmin<AdminRow[]>("admin_list");
+export const adminAdd = (email: string) => callAdmin<null>("admin_add", { email: email.trim().toLowerCase() });
+export const adminRemove = (email: string) => callAdmin<null>("admin_remove", { email });
 export const looksLikeEmail = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());

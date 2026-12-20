@@ -112,7 +112,7 @@ barfi/
 ## ذخیرهٔ ابری با Supabase (برای نگه‌دارندگان)
 
 1. یک پروژه در [Supabase](https://supabase.com) بساز.
-2. محتوای `supabase/migrations/0001_progress.sql` و بعد `0002_gamification.sql` را در SQL Editor پروژه اجرا کن. اولی جدول `progress` را می‌سازد و دومی جدول‌های `profiles` و `weekly_xp` را برای لیگ‌های هفتگی (همه با RLS و دسترسی‌های لازم). برای پرداخت `0003_payments.sql` و برای تازه‌ها، دنبال کردن و تبریک `0004_social.sql` را هم به همین ترتیب اجرا کن.
+2. محتوای `supabase/migrations/0001_progress.sql` و بعد `0002_gamification.sql` را در SQL Editor پروژه اجرا کن. اولی جدول `progress` را می‌سازد و دومی جدول‌های `profiles` و `weekly_xp` را برای لیگ‌های هفتگی (همه با RLS و دسترسی‌های لازم). برای پرداخت `0003_payments.sql` و برای تازه‌ها، دنبال کردن و تبریک `0004_social.sql` را هم به همین ترتیب اجرا کن. برای جدول کاربران و نمودارهای رشد در صفحهٔ مدیریت، `0012_admin_users.sql` را بعد از `0005_admin.sql` اجرا کن.
 3. در Authentication → URL Configuration، نشانی سایت (`Site URL`) و نشانی‌های برگشت (`Redirect URLs`) را بگذار؛ مثلاً `https://laal-community.github.io/barfi/` و نشانی Vercel. پیوند تأیید ایمیل و تغییر رمز به `window.location.origin + BASE_URL` برمی‌گردد.
 4. دو متغیر را تنظیم کن:
 

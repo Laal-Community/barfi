@@ -1,4 +1,4 @@
-// The admin page: sign-in stats from Supabase and the list of admins. Only shown when is_admin() says so; every
+// The admin page: sign-in stats, every learner with their plan, growth charts, and the list of admins. Only shown when is_admin() says so; every
 // action is checked again on the server (supabase/migrations/0005_admin.sql). Loaded on demand.
 import { useCallback, useEffect, useState } from "react";
 import { useT, useLang, Art } from "../components/ui";
@@ -6,12 +6,16 @@ import { useX } from "../i18n/extra";
 import { fd } from "../lib/text";
 import { useCloud } from "../lib/supabase";
 import { adminAdd, adminList, adminRemove, adminStats, looksLikeEmail, type AdminRow, type AdminStats } from "../lib/admin";
+import { adminUsers, providersOf, type AdminUser } from "../lib/adminUsers";
+import UsersTable from "./admin/UsersTable";
+import GrowthCharts from "./admin/GrowthCharts";
 
 export default function Admin({ onBack }: { onBack(): void }) {
   const t = useT(), x = useX().admin, lang = useLang();
   const me = useCloud((c) => c.user?.email?.toLowerCase() ?? "");
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [admins, setAdmins] = useState<AdminRow[] | null>(null);
+  const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [email, setEmail] = useState("");
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -21,9 +25,9 @@ export default function Admin({ onBack }: { onBack(): void }) {
 
   const load = useCallback(async () => {
     setFailed(false);
-    const [s, a] = await Promise.all([adminStats(), adminList()]);
-    if (s.ok) setStats(s.data); if (a.ok) setAdmins(a.data);
-    if (!s.ok || !a.ok) setFailed(true);
+    const [s, a, u] = await Promise.all([adminStats(), adminList(), adminUsers()]);
+    if (s.ok) setStats(s.data); if (a.ok) setAdmins(a.data); if (u.ok) setUsers(u.data);
+    if (!s.ok || !a.ok || !u.ok) setFailed(true);
   }, []);
   useEffect(() => { void load(); }, [load]);
 
@@ -63,6 +67,12 @@ export default function Admin({ onBack }: { onBack(): void }) {
         {box(stats?.active_7d, x.active7d)}
       </div>
       {stats?.at && <small className="muted admin-updated">{x.updated(when(stats.at))}</small>}
+
+      <h2 className="section-title">{x.growth}</h2>
+      {users ? <GrowthCharts rows={users} x={x} locale={locale} providers={providersOf(users)} /> : !failed && <p className="muted">{x.loading}</p>}
+
+      <h2 className="section-title">{x.users}</h2>
+      {users ? <UsersTable rows={users} x={x} locale={locale} providers={providersOf(users)} /> : !failed && <p className="muted">{x.loading}</p>}
 
       <h2 className="section-title">{x.recentSignups}</h2>
       <ul className="card admin-list">
