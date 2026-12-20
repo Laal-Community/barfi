@@ -66,6 +66,7 @@ const EXTRA = {
       noData: "هنوز داده‌ای نیست.",
       tabOverview: "نمای کلی", filters: "فیلترها", sortAsc: "صعودی", sortDesc: "نزولی", refresh: "تازه کردن",
       lastLesson: "آخرین درس", search2: "جستجو…",
+      newestShown: (n: string, all: string) => `تازه‌ترین ${n} کاربر از ${all}`, showAll: "نمایش همه", showLess: "نمایش کمتر",
       you: "تو",
     },
     friends: {
@@ -164,6 +165,7 @@ const EXTRA = {
       noData: "تر اوسه معلومات نشته.",
       tabOverview: "لنډیز", filters: "چاڼګرونه", sortAsc: "لوړېدونکی", sortDesc: "ښکته کېدونکی", refresh: "تازه کول",
       lastLesson: "وروستی لوست", search2: "لټون…",
+      newestShown: (n: string, all: string) => `وروستي ${n} کارنان له ${all}`, showAll: "ټول وښایه", showLess: "لږ وښایه",
       you: "ته",
     },
     friends: {
@@ -261,6 +263,7 @@ const EXTRA = {
       noData: "No data yet.",
       tabOverview: "Overview", filters: "Filters", sortAsc: "Ascending", sortDesc: "Descending", refresh: "Refresh",
       lastLesson: "Last lesson", search2: "Search…",
+      newestShown: (n: string, all: string) => `Newest ${n} of ${all} learners`, showAll: "Show all", showLess: "Show fewer",
       you: "you",
     },
     friends: {

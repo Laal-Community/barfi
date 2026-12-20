@@ -77,6 +77,17 @@ export function filterUsers(rows: readonly AdminUser[], f: UserFilter, now = Dat
   });
 }
 
+/** How many learners the admin page lists before "Show all": the newest sign-ups only. */
+export const NEWEST_SHOWN = 10;
+
+/** The `n` newest sign-ups, newest first (ties by id so the order is stable). Does not change the input. */
+export function newestUsers(rows: readonly AdminUser[], n = NEWEST_SHOWN): AdminUser[] {
+  if (n <= 0) return [];
+  return [...rows]
+    .sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0) || a.id.localeCompare(b.id))
+    .slice(0, n);
+}
+
 export const providersOf = (rows: readonly AdminUser[]) => [...new Set(rows.map((u) => u.provider))].sort();
 export const planCounts = (rows: readonly AdminUser[]) => ({
   free: rows.filter((u) => u.plan === "free").length, plus: rows.filter((u) => u.plan === "plus").length,
