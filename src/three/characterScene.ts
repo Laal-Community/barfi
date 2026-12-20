@@ -10,6 +10,7 @@ import { clone as cloneRig } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { FaceController } from "./faceController";
 import { Confetti3D } from "./confetti3d";
+import { dressBarfi, type Dressed } from "./outfit3d";
 
 export interface CharacterOptions {
   dpr: number;
@@ -24,6 +25,8 @@ export interface CharacterOptions {
   confetti?: boolean;
   /** The browser took the WebGL context away (memory pressure on phones): show the still picture instead. */
   onLost?: () => void;
+  /** Barfi only: shop outfit accessory ids to wear (outfit3d.ts). */
+  outfit?: readonly string[];
 }
 
 export interface CharacterHandle {
@@ -78,6 +81,8 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   if (rest) { mixer.clipAction(rest).play(); mixer.update(0); }
   model.updateMatrixWorld(true);
   const box = new Box3().setFromObject(model, true);
+  // the outfit goes on in the same rest pose (after framing, so a kite does not shrink him)
+  const dressed: Dressed | null = who === "barfi" && opts.outfit?.length ? dressBarfi(model, opts.outfit) : null;
   if (rest) mixer.stopAllAction();
   const size = box.getSize(new Vector3()), center = box.getCenter(new Vector3());
   const headBone = model.getObjectByName("mixamorig:Head") ?? model.getObjectByName("mixamorigHead");
@@ -116,7 +121,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   ro?.observe(host);
 
-  const faces = new FaceController(model, renderer, who, { lowMemory: !!opts.lowEnd });
+  const faces = new FaceController(model, renderer, who, { lowMemory: !!opts.lowEnd, paint: dressed?.paint });
   const confetti = opts.calm || opts.confetti === false ? null : new Confetti3D(scene, { count: opts.lowEnd ? 70 : 130, size: 0.034 * size.y });
   const fire = () => confetti?.burst({ origin: [center.x, box.min.y + size.y * 0.88, center.z - 0.02 * size.y], spread: 0.34 * size.y, up: 1.8 * Math.sqrt(size.y) });
   faces.onEvent = (e) => { if (e.type === "confetti") fire(); };
@@ -177,6 +182,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
       ro?.disconnect();
       mixer.stopAllAction();
       mixer.uncacheRoot(model);
+      dressed?.dispose();
       // the meshes, materials and textures stay with the parsed copy for the next stage
       renderer.dispose();
       renderer.forceContextLoss();

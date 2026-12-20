@@ -93,9 +93,12 @@ export interface CharacterStageProps {
   frame?: "body" | "bust" | "auto";
   /** Confetti on the clip's celebration beats (default true; never with reduced motion). */
   confetti?: boolean;
+  /** Barfi only: the shop outfit to wear (mascot accessory ids such as "pakol"; see outfit3d.ts). */
+  outfit?: readonly string[];
 }
 
-export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, className = "", onFail, frame = "body", confetti = true }: CharacterStageProps) {
+export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, className = "", onFail, frame = "body", confetti = true, outfit }: CharacterStageProps) {
+  const wear = who === "barfi" ? (outfit ?? []).join(",") : "";
   const want = mood ?? clip ?? "idle";
   const host = useRef<HTMLSpanElement>(null);
   const handle = useRef<CharacterHandle | null>(null);
@@ -120,7 +123,7 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
       if (gone) return;
       const h = await createCharacter(el, who, glb, { dpr: capDpr(window.devicePixelRatio, isLowEnd()), calm: reducedMotion(), 
         // iPhone Safari drops a WebGL context under memory pressure: keep one GPU face texture there (not ten)
-        lowEnd: isLowEnd() || isIOS(), frame, confetti,
+        lowEnd: isLowEnd() || isIOS(), frame, confetti, outfit: wear ? wear.split(",") : undefined,
         onLost: () => { if (!gone) failRef.current?.("lost"); } });
       if (gone) { h.dispose(); return; }
       handle.current = h;
@@ -131,7 +134,7 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
       setLive(true);
     })().catch(() => { if (!gone) failRef.current?.("error"); });
     return () => { gone = true; stages--; stopWatch?.(); handle.current?.dispose(); handle.current = null; setLive(false); };
-  }, [who]);
+  }, [who, wear]);
 
   // A new mood (or a new `play`) picks a fresh variation; the first one is picked when the model loads.
   const first = useRef(true);
