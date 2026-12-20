@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.15.6] - 2026-12-20
+
+### Changed
+- **تصویر گلناز و آیدا:** تصویرهای گلناز و آیدا در «دوستان برفی» به همان سبک سه‌بعدی سعد و زید دوباره کشیده شد.
+  لباس، روسری و رنگ‌هایشان همان است.
+- **Redrew Gulnaz and Aida** (`public/img/char-gulnaz.webp`, `public/img/char-aida.webp`) in the same soft 3D
+  portrait style as Saad and Zaid. Their outfits, headscarves and colours are unchanged; size stays 242x320.
+
 ## [0.15.5] - 2026-12-19
 
 ### Changed
