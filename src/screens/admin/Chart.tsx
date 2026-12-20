@@ -1,5 +1,7 @@
 // A small dependency-free SVG chart for the admin page: a line, bars, or stacked bars over time buckets.
-// Time runs left to right (oldest first) in every language, as charts usually read.
+// Time runs left to right (oldest first) in every language, as charts usually read. The drawing is as wide as its card
+// (one SVG unit = one CSS pixel), so labels keep their size on a phone and the chart never pushes the page wider.
+import { useEffect, useRef, useState } from "react";
 import { fd } from "../../lib/text";
 
 export interface Series { key: string; label: string; color: string; values: number[] }
@@ -8,7 +10,12 @@ interface Props {
   empty: string; fmtLabel?: (s: string) => string;
 }
 
-const W = 640, H = 220, PAD = { l: 44, r: 12, t: 12, b: 28 };
+const MAX_W = 640, MIN_W = 260, PAD = { l: 40, r: 10, t: 12, b: 28 };
+/** The drawing's width for a card `w` CSS pixels wide (inside its padding), and a height that suits it. */
+export const chartSize = (w: number) => {
+  const W = Math.round(Math.min(MAX_W, Math.max(MIN_W, w || MAX_W)));
+  return { W, H: W < 420 ? 180 : 220 };
+};
 
 /** A "nice" ceiling for the y axis (1, 2, 5 × 10^n) and four even ticks. */
 export function niceMax(v: number): number {
@@ -18,6 +25,16 @@ export function niceMax(v: number): number {
 }
 
 export default function Chart({ title, kind, labels, series, empty, fmtLabel = (s) => s }: Props) {
+  const box = useRef<HTMLElement>(null);
+  const [width, setWidth] = useState(MAX_W);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const { W, H } = chartSize(width);
   const n = labels.length;
   const totals = labels.map((_, i) => kind === "stacked" ? series.reduce((a, s) => a + (s.values[i] ?? 0), 0) : Math.max(0, ...series.map((s) => s.values[i] ?? 0)));
   const top = niceMax(Math.max(0, ...totals));
@@ -27,11 +44,11 @@ export default function Chart({ title, kind, labels, series, empty, fmtLabel = (
   const bx = (i: number) => PAD.l + ((i + 0.5) * iw) / Math.max(1, n) - bw / 2;
   const y = (v: number) => PAD.t + ih - (v / top) * ih;
   const ticks = [0, 1, 2, 3, 4].map((k) => (top * k) / 4);
-  const every = Math.max(1, Math.ceil(n / 6));
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 72))));
   const has = totals.some((v) => v > 0);
 
   return (
-    <figure className="card admin-chart">
+    <figure className="card admin-chart" ref={box}>
       <figcaption>
         <strong>{title}</strong>
         {series.length > 1 && <span className="admin-legend">{series.map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}</span>)}</span>}

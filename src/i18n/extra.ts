@@ -64,6 +64,7 @@ const EXTRA = {
       interval: "گام", day: "روزانه", week: "هفتگی", month: "ماهانه",
       chartTotal: "همهٔ کاربران", chartNew: "ثبت‌نام تازه", chartPlans: "ثبت‌نام بر پایهٔ پلن", chartActive: "یادگیرندهٔ فعال (میانگین روزانه)",
       noData: "هنوز داده‌ای نیست.",
+      newestShown: (n: string, all: string) => `تازه‌ترین ${n} کاربر از ${all}`, showAll: "نمایش همه", showLess: "نمایش کمتر",
       you: "تو",
     },
     friends: {
@@ -160,6 +161,7 @@ const EXTRA = {
       interval: "ګام", day: "ورځنی", week: "اوونیز", month: "میاشتنی",
       chartTotal: "ټول کارنان", chartNew: "نوې نوم‌لیکنې", chartPlans: "نوم‌لیکنې د پلان له مخې", chartActive: "فعال زده‌کوونکي (ورځنۍ منځنۍ)",
       noData: "تر اوسه معلومات نشته.",
+      newestShown: (n: string, all: string) => `وروستي ${n} کارنان له ${all}`, showAll: "ټول وښایه", showLess: "لږ وښایه",
       you: "ته",
     },
     friends: {
@@ -255,6 +257,7 @@ const EXTRA = {
       interval: "Step", day: "Daily", week: "Weekly", month: "Monthly",
       chartTotal: "Total learners", chartNew: "New sign-ups", chartPlans: "Sign-ups by plan", chartActive: "Active learners (daily average)",
       noData: "No data yet.",
+      newestShown: (n: string, all: string) => `Newest ${n} of ${all} learners`, showAll: "Show all", showLess: "Show fewer",
       you: "you",
     },
     friends: {
