@@ -35,3 +35,13 @@ describe("can't listen now", () => {
     expect(alternativeFor(step, [], txt, 3).kind).toMatch(/arrange|question/);
   });
 });
+
+describe("the typed alternative to listening", () => {
+  it("is graded as a sentence, so a missing full stop is fine", () => {
+    const phrase = { text: "Proponents argue that the tax is fair.", meaning: "طرفداران استدلال می‌کنند که این مالیات منصفانه است." };
+    const s = alternativeFor({ kind: "listen", id: "l1", phrase }, [phrase], txt, 1);
+    if (s.kind !== "question" || s.q.type !== "fill") throw new Error("expected the write step");
+    expect(s.q.sentence).toBe(true);
+    expect(grade(s.q, "Proponents argue that the tax is fair").correct).toBe(true);
+  });
+});

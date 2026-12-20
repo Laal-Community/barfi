@@ -42,7 +42,9 @@ export function grade(q: Question, value: string): Grade {
   if (q.type === "tf") return { correct: String(q.answer) === value, almost: false };
   // A traced letter is checked stroke by stroke while it is drawn (lib/trace); the step reports "done" when it is.
   if (q.type === "trace") return { correct: value === "done", almost: false };
-  if (q.sentence) {
+  // A typed answer that is plain words with only sentence punctuation (an English or Dari/Pashto sentence) is graded
+  // as a sentence even when the question was not marked as one, so a missing full stop is never "wrong".
+  if (q.sentence || (q.type === "fill" && q.answer.some(isProse))) {
     // A whole typed sentence: case and punctuation do not matter, and a slip of a few letters is accepted.
     const v = plainSentence(value);
     if (q.answer.some((a) => plainSentence(a) === v)) return { correct: true, almost: false };
@@ -56,6 +58,12 @@ export function grade(q: Question, value: string): Grade {
 }
 
 /** A sentence for comparison: lower case, no punctuation, single spaces, curly apostrophes as straight ones. */
-export const plainSentence = (s: string) => norm(s).replace(/[’‘]/g, "'").replace(/[.,!?;:"“”()\-–—…]/g, " ").replace(/\s+/g, " ").trim();
+export const plainSentence = (s: string) => norm(s).replace(/[’‘]/g, "'").replace(/[.,!?;:"“”()\-–—…،؛؟]/g, " ").replace(/\s+/g, " ").trim();
+
+/** Two or more words of letters, with no punctuation beyond what ends or splits a sentence (no digits, code or symbols). */
+export const isProse = (answer: string) => {
+  const a = norm(answer);
+  return /^[\p{L}\p{M}' ,.!?"\-–—…،؟]+$/u.test(a) && /\p{L}[^ ]* +[^ ]*\p{L}/u.test(a);
+};
 
 export const isCorrect = (q: Question, value: string) => grade(q, value).correct;
