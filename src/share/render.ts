@@ -375,7 +375,7 @@ export function drawSeal(ctx: Ctx, cx: number, cy: number, r: number) {
 // The certificate: cream paper, red silk ribbons with gold edges in two corners, a gold double frame, the Laal
 // Community and Barfi logos (as they are), a red and gold title, the name large in deep red, a gold rosette seal with
 // red ribbons, the certificate id and the date. A faint Laal mark and Barfi's face sit in the paper as watermarks.
-const R = { red: "#9b1c22", redD: "#6e0f14", redL: "#d43a3a", gold: "#c9962a", goldD: "#9c6f16", goldL: "#f3d27a", ink: "#1f1f24", grey: "#55555c", paper: "#fffaf6", paper2: "#fbece6" };
+const R = { laal: "#8f000e", red: "#9b1c22", redD: "#6e0f14", redL: "#d43a3a", gold: "#c9962a", goldD: "#9c6f16", goldL: "#f3d27a", ink: "#1f1f24", grey: "#55555c", paper: "#fffaf6", paper2: "#fbece6" };
 
 function goldGrad(ctx: Ctx, x0: number, y0: number, x1: number, y1: number) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
@@ -466,8 +466,8 @@ function imageH(ctx: Ctx, img: Img, cx: number, top: number, h: number) {
   return w;
 }
 
-/** The gold rosette with a red centre holding both logos, and two red ribbon tails. */
-function rosette(ctx: Ctx, cx: number, cy: number, r: number, a: { laal?: Img | null; icon?: Img | null }) {
+/** The gold rosette with two red ribbon tails; its centre is Barfi's head on the Laal logo's red. */
+function rosette(ctx: Ctx, cx: number, cy: number, r: number, a: { logo?: Img | null }) {
   ctx.save();
   // ribbon tails
   for (const s of [-1, 1]) {
@@ -485,17 +485,13 @@ function rosette(ctx: Ctx, cx: number, cy: number, r: number, a: { laal?: Img | 
   ctx.beginPath(); ctx.arc(cx, cy, r * 0.84, 0, Math.PI * 2); ctx.fillStyle = goldGrad(ctx, cx + r, cy - r, cx - r, cy + r); ctx.fill();
   // red centre
   ctx.beginPath(); ctx.arc(cx, cy, r * 0.72, 0, Math.PI * 2);
-  const rg = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.25, r * 0.1, cx, cy, r * 0.72); rg.addColorStop(0, R.redL); rg.addColorStop(1, R.redD);
-  ctx.fillStyle = rg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = R.goldL; ctx.stroke();
+  ctx.fillStyle = R.laal; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = R.goldL; ctx.stroke();
   // laurel dots
   ctx.fillStyle = R.goldL;
   for (const s of [-1, 1]) for (let k = 0; k < 7; k++) { const ang = Math.PI / 2 + s * (0.5 + k * 0.17); ctx.beginPath(); ctx.ellipse(cx + Math.cos(ang) * r * 0.64, cy + Math.sin(ang) * r * 0.64, 2.6, 5, ang, 0, Math.PI * 2); ctx.fill(); }
-  // logos
-  if (a.laal) { const h = r * 0.62; imageH(ctx, a.laal, cx - r * 0.3, cy - h * 0.62, h); }
-  ctx.fillStyle = R.goldL; ctx.fillRect(cx - 1, cy - r * 0.38, 2, r * 0.62);
-  if (a.icon) roundedImage(ctx, a.icon, cx + r * 0.1, cy - r * 0.34, r * 0.42, r * 0.09);
-  laalWord(ctx, cx - r * 0.3, cy + r * 0.38, r * 0.12, "#fff");
-  line(ctx, "Barfi", cx + r * 0.31, cy + r * 0.38, { weight: 800, size: r * 0.14, color: "#fff", rtl: false });
+  // Barfi's head only (the logo image; the vector head when it did not load)
+  if (a.logo) { const w = r * 1.02; ctx.drawImage(a.logo, cx - w / 2, cy - w / 2 - r * 0.04, w, w); }
+  else barfiHead(ctx, cx, cy - r * 0.02, r * 0.9);
   ctx.restore();
 }
 
