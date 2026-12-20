@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-21
+
+Android versionCode 1701. First APK with 0.17.0 (Barfi wears his shop outfit in 3D) plus the fixes below.
+
 ### Fixed
 - **جملهٔ تایپ‌شده بدون نقطه دیگر «غلط» حساب نمی‌شود:** در تمرینِ «این را به انگلیسی بنویس» (که به‌جای تمرین شنیداری
   می‌آید) نبودنِ نقطهٔ آخر، حرف بزرگ، فاصلهٔ اضافه، فاصلهٔ نشکن، نویسه‌های نامرئی و آپاستروف خمیدهٔ آیفون دیگر جواب
