@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **جدول کاربران در صفحهٔ مدیریت:** همهٔ کاربران با نامی که در اپ گذاشته‌اند، نام کاربری، ایمیل و پلن (فعلاً همه رایگان)،
+  سطح، XP، روزهای پیاپی، درس‌های ۳۰ روز گذشته، تاریخ ثبت‌نام و آخرین ورود. جستجو در نام، نام کاربری و ایمیل؛ فیلتر پلن،
+  زمان ثبت‌نام، فعالیت و روش ورود؛ مرتب‌سازی با هر ستون، صفحه‌بندی ۲۵تایی و دریافت CSV.
+- **نمودارهای رشد کاربران:** همهٔ کاربران، ثبت‌نام تازه، ثبت‌نام بر پایهٔ پلن و یادگیرندهٔ فعال، با فیلتر بازه (۳۰ و ۹۰ روز،
+  یک سال، همه)، گام (روزانه، هفتگی، ماهانه)، پلن و روش ورود. بدون کتابخانهٔ تازه (SVG).
+- **Admin learners table and growth charts** (`src/screens/admin/`, `src/lib/adminUsers.ts`). New migration
+  `supabase/migrations/0012_admin_users.sql` adds `admin_users()` and `admin_activity(p_days)`, both SECURITY DEFINER
+  and admin-only like `0005_admin.sql`. Run it after `0005_admin.sql`.
+
+### Changed
+- **برفی سه‌بعدی:** سه ژست برفی (دست تکان دادن، فکر کردن، جشن) به همان سبک سه‌بعدی تصویر بچه‌ها دوباره کشیده شد. لوگو و
+  آیکون اپ تغییری نکرد.
+- **Redrew Barfi's wave, think and celebrate poses** (`public/img/barfi-*.webp`) in the 3D portrait style. Same file
+  names and sizes; the logo and app icon are unchanged.
+
 ## [0.15.6] - 2026-12-20
 
 ### Changed
