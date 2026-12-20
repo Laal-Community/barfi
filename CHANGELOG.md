@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-20
+
+Android versionCode 1700.
+
+### Added
+- **لباس‌های برفی روی برفیِ سه‌بعدی:** هر چه از فروشگاه برای برفی خریده و پوشانده شود، حالا روی خودِ مدل سه‌بعدی دیده
+  می‌شود، در همهٔ صفحه‌ها و با همهٔ حرکت‌ها: پکول و کلاه قره‌قل و عینک گرد روی سرش، دستمال گردن سرخ یا اطلس به‌جای دستمال
+  سبزش، واسکت سرخ با لبهٔ طلایی یا چپن راه‌راه روی تنش، و گُدی‌پران در دستش. جایی که سه‌بعدی اجرا نمی‌شود، برفیِ کشیده‌شده
+  همان لباس‌ها را می‌پوشد.
+- **Barfi wears his shop outfit in 3D** (`src/three/outfit3d.ts`), everywhere he appears and through every clip: the
+  pakol, the karakul and the round glasses are built from simple shapes and fixed to his head bone, the kite to his
+  right paw; the red or atlas scarf replaces his teal one and the waistcoat or chapan is painted onto his torso (and
+  arms and legs for the chapan) in his own texture, so the cloth bends with him at no extra cost. The same paint goes
+  on every face texture (`faceController` takes a painter), so it stays on through grins and laughs. Barfi wears what
+  the learner put on him by default (`ArtBarfi` reads the outfit from the store); the shop's try-on passes its own.
+  Where 3D can't run, the drawn Barfi wears the outfit instead of the plain picture.
+
+### Changed
+- `BarfiPreview` uses the 3D Barfi again (he wears outfits now); 0.16.0 had switched it to the drawn Barfi.
+
 ## [0.16.0] - 2026-12-20
 
 Android versionCode 1600. First APK since 0.15.3: it carries everything from 0.15.4 to 0.15.6 (real 3D characters

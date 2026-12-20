@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// The shop's try-on preview and the streak sheets must show Barfi wearing what was bought (the 3D Barfi does not wear
-// outfits, so the preview uses the drawn one).
+// The shop's try-on preview and the streak sheets must show Barfi wearing what was bought: in 3D the model wears it
+// (three/outfit3d.ts); where 3D can't run (as here, jsdom has no WebGL) the drawn Barfi wears it.
 import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -16,7 +16,7 @@ async function show(items: string[]) {
   host = document.createElement("div"); document.body.append(host); root = createRoot(host);
   await act(async () => { root!.render(<BarfiPreview accessories={outfitAccessories(items)} items={items} />); });
   // the drawn Barfi loads on demand
-  for (let i = 0; i < 20 && !host.querySelector(".bp-live svg"); i++) await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+  for (let i = 0; i < 20 && !host.querySelector(".bp-live svg, .bp-live img.char-still"); i++) await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
   return host;
 }
 
@@ -28,9 +28,9 @@ describe("BarfiPreview", () => {
     expect(el.querySelector(".bp-live img")).toBeNull();
   });
 
-  it("shows the default teal scarf and nothing on the head when nothing is worn", async () => {
+  it("shows his plain picture when nothing is worn", async () => {
     const el = await show([]);
-    expect(el.querySelector(".lv-slot-neck")).not.toBeNull();
+    expect(el.querySelector(".bp-live img.char-still")).not.toBeNull();
     expect(el.querySelector(".lv-slot-head")).toBeNull();
   });
 });

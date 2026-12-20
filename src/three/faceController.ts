@@ -4,6 +4,7 @@
 import { SRGBColorSpace, TextureLoader, type AnimationAction, type Material, type Object3D, type Texture, type WebGLRenderer } from "three";
 import { eventsBetween, faceAt, faceSetFor, timelinesFor, type ClipEvent, type Timelines } from "./faces";
 import { faceUrl } from "./support";
+import { paintedTexture, type Painter } from "./outfit3d";
 export class FaceController {
   private materials: (Material & { map: Texture | null })[] = [];
   private textures = new Map<string, Texture>();
@@ -19,7 +20,8 @@ export class FaceController {
   readonly ready: Promise<void>;
 
   /** `lowMemory`: one GPU texture whose pixels are re-uploaded on each swap (cheap phones). */
-  constructor(root: Object3D, renderer: WebGLRenderer, who: string, opts: { lowMemory?: boolean; withFaces?: boolean } = {}) {
+  /** `paint`: the outfit painter (outfit3d.ts), applied to every face texture so the clothes stay on through clips. */
+  constructor(root: Object3D, renderer: WebGLRenderer, who: string, opts: { lowMemory?: boolean; withFaces?: boolean; paint?: Painter | null } = {}) {
     const low = !!opts.lowMemory;
     this.tl = timelinesFor(who);
     const set = faceSetFor(who);
@@ -46,7 +48,10 @@ export class FaceController {
           this.normal = tex;
         }).catch(() => undefined)
       : Promise.resolve();
-    this.ready = Promise.all([normal, ...this.tl.faces_list.map((n) => loader.loadAsync(url(n)).then((tex) => {
+    const paint = opts.paint ?? null;
+    this.ready = Promise.all([normal, ...this.tl.faces_list.map((n) => loader.loadAsync(url(n)).then((loaded) => {
+      let tex: Texture = loaded;
+      if (paint) { like(loaded, template); const p = paintedTexture(loaded, paint); if (p) { loaded.dispose(); tex = p; } }
       like(tex, template); tex.colorSpace = SRGBColorSpace;
       if (!low) renderer.initTexture(tex);
       this.textures.set(n, tex);

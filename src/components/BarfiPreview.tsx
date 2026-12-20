@@ -1,9 +1,8 @@
 // Barfi wearing an outfit, for the shop's try-on preview and the streak sheets.
 //
-// A thin adapter: the drawn, rigged Barfi (src/mascot `SvgBarfi`, `<SvgBarfi state accessories />`) is loaded on
-// demand, because it is the one that wears outfits (accessories.ts). The 3D Barfi the rest of the app shows does not
-// wear them yet, so it must not be used here: the shop and streak sheets would show him without what was bought.
-// Until the drawn Barfi loads, his picture is shown with a chip for each worn item.
+// A thin adapter: Barfi from src/mascot (`<Barfi state accessories />`) is loaded on demand. He wears the outfit in 3D
+// (three/outfit3d.ts), and the drawn Barfi wears it where 3D can't run. Until he loads, his picture is shown with a
+// chip for each worn item.
 import { useEffect, useState, type ComponentType } from "react";
 import { mascotImg } from "./ui";
 import { ShopThumb } from "./ShopArt";
@@ -12,14 +11,14 @@ export type BarfiState = "idle" | "wave" | "correct" | "streak" | "complete" | "
 type MascotProps = { state?: string; accessories?: readonly string[]; className?: string; label?: string };
 
 // Present only when src/mascot/index.tsx exists; an empty object otherwise (Vite resolves this at build time).
-const mascotModules = import.meta.glob<{ SvgBarfi?: ComponentType<MascotProps> }>("../mascot/index.tsx");
+const mascotModules = import.meta.glob<{ Barfi?: ComponentType<MascotProps> }>("../mascot/index.tsx");
 let loaded: ComponentType<MascotProps> | null | undefined;
 let loading: Promise<ComponentType<MascotProps> | null> | undefined;
 function loadMascot(): Promise<ComponentType<MascotProps> | null> {
   if (loaded !== undefined) return Promise.resolve(loaded);
   const load = Object.values(mascotModules)[0];
   if (!load) { loaded = null; return Promise.resolve(null); }
-  loading ??= load().then((m) => (loaded = m.SvgBarfi ?? null), () => (loaded = null));
+  loading ??= load().then((m) => (loaded = m.Barfi ?? null), () => (loaded = null));
   return loading;
 }
 /** True when the animated mascot is part of this build. */
