@@ -26,7 +26,7 @@ describe("children's alphabet course", () => {
   it("is read aloud in English: six units of four or five letters and a final unit over the whole alphabet", () => {
     expect(meta.speech).toBe("en-US");
     expect(meta.units.map((u) => u.id)).toEqual(["abc-1", "abc-2", "abc-3", "abc-4", "abc-5", "abc-6", "abc-final"]);
-    expect(meta.sections?.map((s) => s.level.fa)).toEqual(["Pre-A1"]);
+    expect(meta.sections?.map((s) => s.level.fa)).toEqual(["A0"]);
     for (const u of letterUnits) {
       const letters = u.lessons.filter((l) => !l.endsWith("-play"));
       expect(letters.length, u.id).toBeGreaterThanOrEqual(4);

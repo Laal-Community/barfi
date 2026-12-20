@@ -77,7 +77,7 @@ describe("beginners stay easy (tiers 0 and 1)", { timeout: 60_000 }, () => {
   });
 });
 
-describe("children's alphabet (Pre-A1)", () => {
+describe("alphabet from zero (A0)", () => {
   it("every unit stays at words: tier 0, nothing generated, the unit's own exams", async () => {
     for (const lang of LANGS) {
       const c = await loadCourse("abc", lang);
