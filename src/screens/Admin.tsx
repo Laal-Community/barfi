@@ -54,7 +54,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
     <div className="card stat-box admin-stat"><strong>{val === undefined ? "–" : fd(val)}</strong><span>{label}</span></div>
   );
   return (
-    <>
+    <div className="admin-page">
       <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>
       <h1 className="page-title"><Art name="shield" className="art-lead" />{x.title}</h1>
       {failed && <p className="backup-note bad" role="status">{x.failed} <button className="link-btn" onClick={() => void load()}>{x.retry}</button></p>}
@@ -96,6 +96,6 @@ export default function Admin({ onBack }: { onBack(): void }) {
         <button className="btn primary small" disabled={busy || !email.trim()}>{x.addAdmin}</button>
       </form>
       {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
-    </>
+    </div>
   );
 }

@@ -16,6 +16,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   question, any multi-word prose answer is graded as a sentence (`isProse` in `src/lib/grading.ts`), `norm` also
   applies NFKC, drops zero-width characters and unifies smart quotes, and the check reads the input element's value
   so an iOS keyboard that is still composing the last word can't leave a stale answer.
+- **صفحهٔ مدیریت روی موبایل از صفحه بیرون نمی‌زند:** کارت‌های آمار، فیلترها، نمودارها و فهرست کاربران حالا در عرض
+  ۳۲۰ تا ۴۳۰ پیکسل جا می‌شوند (بی‌اسکرول افقی). در صفحه فقط ۱۰ کاربرِ تازه دیده می‌شوند و دکمهٔ «نمایش همه» فهرست
+  کامل را با جستجو و فیلتر در جعبه‌ای با اسکرولِ خودش باز می‌کند.
+- **Admin page overflowed the screen on phones** (RTL, ~390px): the 760px-wide learners table set the width of the
+  whole column, pushing stat cards, filters and charts off the left edge. The page now sizes from the column
+  (`contain: inline-size`), grids use `minmax(0, 1fr)`, filters stack two per row, charts draw at their card's width,
+  and the learners list shows only the 10 newest sign-ups as cards until "Show all" opens the full list (cards with a
+  sort menu on phones, the sortable table on wider screens) in its own scroll box. Totals and charts still use every
+  learner from `admin_users()`; no database change.
 
 ## [0.17.0] - 2026-12-20
 
