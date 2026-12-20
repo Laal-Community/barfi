@@ -10,6 +10,8 @@ import { mergeProgress, parseProgress } from "./progress";
 import { reconcile } from "./offlineQueue";
 import { authParams, isNative, NATIVE_AUTH_BRIDGE } from "./platform";
 import { isOnline } from "./net";
+import { readBaseline, endGuest } from "./guest";
+import { mergeGuest } from "./guestMerge";
 
 const SAVE_DELAY = 3000;
 const RETRY_DELAY = 30000;
@@ -79,14 +81,21 @@ async function pullAndMerge() {
   if (id !== userId) return;
   const local = syncedOf(useStore.getState());
   let merged = local;
+  let cloud: ReturnType<typeof parseProgress> | null = null;
   if (data?.data) {
-    try { merged = mergeProgress(local, parseProgress(data.data)); }
+    try { cloud = parseProgress(data.data); }
     catch { console.warn("Barfi cloud: ignoring a cloud copy that is not valid progress"); }
   }
+  // Progress made as an offline guest (lib/guest) is added to the account once; then this device is no longer a guest.
+  const guest = readBaseline();
+  if (guest) merged = mergeGuest(local, cloud, guest);
+  else if (cloud) merged = mergeProgress(local, cloud);
   // Runs finished on this device that the cloud has not seen yet must survive the merge.
   merged = reconcile(merged, useStore.getState().pendingRuns ?? []);
   applying = true;
   try { useStore.getState().applyProgress(merged); } finally { applying = false; }
+  // The merged copy is on the device now, so a later merge must not add the guest's progress again.
+  if (guest) endGuest();
   await push();
 }
 

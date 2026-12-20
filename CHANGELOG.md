@@ -22,6 +22,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Admin learners table and growth charts** (`src/screens/admin/`, `src/lib/adminUsers.ts`). New migration
   `supabase/migrations/0012_admin_users.sql` adds `admin_users()` and `admin_activity(p_days)`, both SECURITY DEFINER
   and admin-only like `0005_admin.sql`. Run it after `0005_admin.sql`.
+- **بدون انترنت هم بدون حساب:** اگر برفی بدون انترنت باز شود (حتی بار اول، وقتی سایت یک بار قبلاً باز شده باشد)، دیگر
+  صفحهٔ ورود جلوی آن را نمی‌گیرد: یادگیرنده به‌عنوان مهمان وارد برنامه می‌شود و درس‌ها، امتیاز، روزهای پیاپی و انرژی
+  روی همین دستگاه ذخیره می‌شود. وقتی دوباره به انترنت وصل شد، پنجرهٔ ورود/ساختن حساب باز می‌شود (با دکمهٔ «بعداً»)، و پس
+  از ورود هر چه بدون انترنت یاد گرفته به حسابش اضافه می‌شود.
+- **Offline guest mode.** With no saved session and no connection (navigator offline, or the sign-in server not
+  answering), the app now opens straight away as a local guest instead of the sign-in gate. Onboarding, lessons, XP,
+  streak, energy, gems and quests work and save on the device as before; league, feed, friends and invites show their
+  existing "sign in" / "offline" states. Online, a learner with no session still sees the sign-in gate first.
+  (`src/lib/guest.ts`, `src/App.tsx`)
+- **Sign-in sheet when a guest is back online** (`src/components/GuestPrompt.tsx`): shown when the app opens online,
+  on each reconnect and after a finished lesson, only after a real check that the sign-in server answers
+  (`/auth/v1/health`); dismissable ("Later") and offered again at most every 15 minutes. Dari, Pashto and English text
+  in `src/i18n/guest.ts`; the profile's account card says the learner is a guest.
+- **Guest progress merges into the account on sign-in** (`src/lib/guestMerge.ts`, used by `src/lib/sync.ts`). What the
+  guest earned since guest mode began (XP and XP per day, gems earned/spent, perfect lessons, words, quests) is added to
+  the account's totals; what the device already held before (e.g. an older copy of the same account) is only taken
+  as the larger value, never added twice. Lessons, achievements and items are united; the account's streak continues
+  through the guest's study days; the account keeps its name and avatar, while the app language and open course follow
+  the device. A new account simply takes the guest's progress. The offline run queue is still applied afterwards.
 
 ### Changed
 - **برفی سه‌بعدی:** سه ژست برفی (دست تکان دادن، فکر کردن، جشن) به همان سبک سه‌بعدی تصویر بچه‌ها دوباره کشیده شد. لوگو و

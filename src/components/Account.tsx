@@ -4,13 +4,18 @@ import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 import { LegalLinks } from "./LegalLinks";
 import { useBack } from "../lib/back";
+import { useGuest } from "../lib/guest";
+import { useGuestT } from "../i18n/guest";
 
-// Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate).
+// Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate), except
+// offline: then the app opens as a guest (lib/guest) and the sheet is offered once back online (GuestPrompt).
 const sync = () => import("../lib/sync");
 
 export function AccountSection() {
   const t = useT();
   const { user, status } = useCloud();
+  const guest = useGuest((g) => g.guest);
+  const g = useGuestT();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!cloudEnabled) return null;
@@ -27,7 +32,7 @@ export function AccountSection() {
           </>
         ) : (
           <>
-            <p>{t.accountHint}</p>
+            <p>{guest ? g.guestNote : t.accountHint}</p>
             <button className="btn primary small" onClick={() => setOpen(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>
           </>
         )}
@@ -46,7 +51,11 @@ export function PasswordRecovery() {
 
 type Mode = "signIn" | "signUp" | "reset" | "newPassword";
 
-export function AccountSheet({ initial = "signIn", onClose, required = false }: { initial?: Mode; onClose(): void; required?: boolean }) {
+export function AccountSheet({ initial = "signIn", onClose, required = false, intro }: {
+  initial?: Mode; onClose(): void; required?: boolean;
+  /** A title, text and close button of its own (the sheet offered to a guest back online). */
+  intro?: { title: string; body: string; later: string };
+}) {
   const t = useT();
   const [mode, setMode] = useState<Mode>(initial);
   useBack(!required, onClose);
@@ -56,7 +65,11 @@ export function AccountSheet({ initial = "signIn", onClose, required = false }: 
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const go = (m: Mode) => { setMode(m); setMsg(null); };
-  const bad = (p: AuthProblem) => setMsg({ ok: false, text: t.authErrors[p] });
+  const bad = (p: AuthProblem) => {
+    setMsg({ ok: false, text: t.authErrors[p] });
+    // The sign-in gate cannot reach the server: open the app as an offline guest instead of leaving the learner stuck.
+    if (required && p === "network") useGuest.setState({ unreachable: true });
+  };
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -85,9 +98,9 @@ export function AccountSheet({ initial = "signIn", onClose, required = false }: 
     <div className={required ? "modal sign-in-gate" : "modal"} onClick={required ? undefined : onClose}>
       <form className="modal-card account-sheet" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
         {!required && <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}><Icon name="close" /></button>}
-        <h3 id="account-title"><Art name="cloud" className="art-lead" />{title}</h3>
+        <h3 id="account-title"><Art name="cloud" className="art-lead" />{intro && (mode === "signIn" || mode === "signUp") ? intro.title : title}</h3>
         {mode === "signIn" || mode === "signUp" ? <>
-          <p>{required ? t.signInRequired : t.accountHint}</p>
+          <p>{intro ? intro.body : required ? t.signInRequired : t.accountHint}</p>
           <button type="button" className="btn google-btn" disabled={busy} onClick={async () => {
             setBusy(true); setMsg(null);
             try { const r = await (await sync()).signInWithGoogle(); if (!r.ok) bad(r.problem); } catch { bad("other"); } finally { setBusy(false); }
@@ -112,6 +125,7 @@ export function AccountSheet({ initial = "signIn", onClose, required = false }: 
           <button type="button" className="link-btn" onClick={() => go("signUp")}>{t.noAccount}</button>
         </>}
         {mode === "signUp" && <button type="button" className="link-btn" onClick={() => go("signIn")}>{t.haveAccount}</button>}
+        {intro && <button type="button" className="btn ghost small guest-later" onClick={onClose}>{intro.later}</button>}
         {mode === "reset" && <button type="button" className="link-btn" onClick={() => go("signIn")}>{t.backToSignIn}</button>}
         {/* Google's OAuth verification needs the privacy policy linked from the home page, which is this gate. */}
         <LegalLinks />

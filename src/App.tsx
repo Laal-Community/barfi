@@ -18,6 +18,8 @@ import { InstallPrompt } from "./components/InstallPrompt";
 import { detectKeyboard } from "./lib/keys";
 import { StreakSheets } from "./components/StreakSheets";
 import { inviteCodeFromLocation, savePendingInvite } from "./lib/invite";
+import { authGate, hasSavedSession, needsGuest, probeCloud, startGuest, useGuest } from "./lib/guest";
+import { GuestPrompt } from "./components/GuestPrompt";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -68,6 +70,24 @@ export default function App() {
   const hasProfile = useStore((s) => !!s.profile);
   const signedIn = useCloud((c) => !!c.user);
   const authChecked = useCloud((c) => c.checked);
+  const guest = useGuest((g) => g.guest);
+  const unreachable = useGuest((g) => g.unreachable);
+  const online = useNet((n) => n.online);
+  // Offline (or with the sign-in server out of reach) a learner without a session uses the app as a guest (lib/guest).
+  const gateInput = { cloud: cloudEnabled, checked: authChecked, signedIn, guest, online, savedSession: hasSavedSession(), unreachable };
+  const gate = authGate(gateInput);
+  const enterGuest = needsGuest(gateInput);
+  useEffect(() => { if (enterGuest) startGuest(useStore.getState()); }, [enterGuest]);
+  // At the sign-in gate, check that the server really answers; if not, open the app as a guest.
+  const atGate = gate === "signin";
+  useEffect(() => {
+    if (!atGate) return;
+    let live = true;
+    void probeCloud().then((ok) => { if (live && !ok && !useCloud.getState().user) useGuest.setState({ unreachable: true }); });
+    return () => { live = false; };
+  }, [atGate]);
+  // A finished lesson is a good moment to offer a guest the sign-in sheet again (GuestPrompt).
+  const [lessonsDone, setLessonsDone] = useState(0);
   // A study buddy invite link (/i/CODE or ?invite=CODE): kept through sign-in, then offered by BuddyLayer.
   useState(() => {
     const code = inviteCodeFromLocation(location.pathname, location.search, import.meta.env.BASE_URL);
@@ -125,14 +145,14 @@ export default function App() {
     if (new URLSearchParams(window.location.search).has("pay")) { setView("shop"); void handlePayReturn(); }
   }, [signedIn]);
 
-  // Sign-in is required: nothing else opens until the learner is signed in.
-  if (cloudEnabled && !authChecked) return <Loading screen />;
-  if (cloudEnabled && !signedIn) return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
+  // Sign-in is required online: nothing else opens until the learner is signed in. Offline the app opens as a guest.
+  if (gate === "loading") return <Loading screen />;
+  if (gate === "signin") return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
   if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading screen />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
   if (active) return <Suspense fallback={<Loading screen />}><Session key={JSON.stringify(active)} run={active}
-    onExit={() => { setActive(null); if (active.type === "path") { setView("learn"); setTrail([]); } }}
+    onExit={() => { setActive(null); setLessonsDone((n) => n + 1); if (active.type === "path") { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined} /></Suspense>;
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
-    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /></>;
+    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} /></>;
 }
