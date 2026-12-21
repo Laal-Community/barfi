@@ -11,6 +11,7 @@ import { fd } from "../lib/text";
 import { useCloud } from "../lib/supabase";
 import { adminAdd, adminList, adminRemove, adminStats, looksLikeEmail, type AdminRow, type AdminStats } from "../lib/admin";
 import { adminUsers, providersOf, type AdminUser } from "../lib/adminUsers";
+import { recentSignups } from "../lib/adminRecent";
 import UsersTable from "./admin/UsersTable";
 import GrowthCharts from "./admin/GrowthCharts";
 import SalesPanel from "./admin/SalesPanel";
@@ -36,6 +37,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
   const dtf = useMemo(() => { try { return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }); } catch { return null; } }, [locale]);
   const when = (iso: string) => (dtf ? dtf.format(new Date(iso)) : iso);
   const providers = useMemo(() => (users ? providersOf(users) : []), [users]);
+  const recent = useMemo(() => recentSignups(users, stats?.recent), [users, stats]);
 
   const load = useCallback(async () => {
     setFailed(false); setBusy(true); setReload((n) => n + 1);
@@ -98,8 +100,14 @@ export default function Admin({ onBack }: { onBack(): void }) {
           {users ? <GrowthCharts rows={users} x={x} locale={locale} providers={providers} /> : !failed && loading}
           <h2 className="adm-h2">{x.recentSignups}</h2>
           <ul className="adm-card adm-list recent">
-            {(stats?.recent ?? []).map((r) => (
-              <li key={r.email + r.created_at}><span dir="ltr" className="adm-mail">{r.email}</span><small>{when(r.created_at)}</small></li>
+            {recent.map((r) => (
+              <li key={r.key} className="adm-recent">
+                <div className="adm-recent-id">
+                  {r.name && <b dir="auto">{r.name}</b>}
+                  <span dir="ltr" className="adm-mail" title={r.email}>{r.email || "—"}{r.provider && <small> · {r.provider}</small>}</span>
+                </div>
+                <small className="adm-recent-date">{when(r.created_at)}</small>
+              </li>
             ))}
           </ul>
         </>

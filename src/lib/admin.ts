@@ -4,7 +4,7 @@ import { getSupabase, useCloud } from "./supabase";
 
 export interface AdminStats {
   total: number; new_24h: number; new_7d: number; active_24h: number; active_7d: number;
-  recent: { email: string; created_at: string }[]; at: string;
+  recent: { email: string | null; created_at: string }[]; at: string;
 }
 export interface AdminRow { email: string; added_by: string | null; created_at: string }
 /** "missing": the server has no such function yet (its migration has not been run). */
