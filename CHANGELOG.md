@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **پیش‌نمایش گواهی‌نامه:** اگر هنوز گواهی‌نامه‌ای نداری، صفحهٔ گواهی‌نامه‌ها یک نمونه با نام خودت و سطح بعدی‌ات نشان می‌دهد،
+  همراه با پیشرفتت تا گواهی‌نامهٔ بعدی و سه قدم برای گرفتنش.
+- **Certificate preview** (`share/ShareMoments.tsx` → `CertPreview`, `share/milestones.ts` → `trackProgress`): with no
+  certificate yet, the certificates page draws a sample certificate (the learner's name, their next level, a "Sample"
+  ribbon), their progress toward it (units finished of the level's units, or "only the final exam is left") and three
+  steps to earn it. Persian, Pashto and English text.
+
 ### Changed
 - **صفحهٔ مدیریت برای موبایل (روی #70):** سه زبانه (نمای کلی، کاربران، مدیران). در زبانهٔ کاربران مثل قبل اول ۱۰ کاربر تازه
   دیده می‌شوند و «نمایش همه» فهرست کامل را باز می‌کند؛ حالا با کارت روی گوشی، جدول روی صفحهٔ بزرگ، و فیلترها پشت یک دکمه.

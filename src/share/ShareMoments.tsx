@@ -12,7 +12,7 @@ import { pathItems, doneChecker } from "../lib/path";
 import { cardText, num, trackNameEn, courseNameEn, type CardLang } from "./text";
 import type { CardData, CertData } from "./render";
 import { renderCard, renderCertificate, toBlob, certificatePdf, shareFile, saveFile, type ShareOutcome } from "./export";
-import { markSeen, momentKey, certFor, setCertName, readShare, tracksOf, doneTracks, reachedStreaks, type ShareMoment } from "./milestones";
+import { markSeen, momentKey, certFor, setCertName, readShare, tracksOf, doneTracks, reachedStreaks, trackProgress, type ShareMoment } from "./milestones";
 import "./share.css";
 
 const SHARE_URL = "https://barfiaf.vercel.app";
@@ -170,7 +170,7 @@ export function ShareGallery() {
             );
           })}
         </div>
-      ) : <p className="hint-line">{t.noCerts}</p>}
+      ) : <CertPreview />}
       {(streaks.length > 0 || units.length > 0) && (
         <>
           <h2 className="section-title">{t.cardsTitle}</h2>
@@ -190,5 +190,49 @@ export function ShareGallery() {
       )}
       {open && <ShareMoments moments={[open]} onDone={() => setOpen(null)} />}
     </>
+  );
+}
+
+/** No certificate yet: a sample of the certificate (with the learner's name and their next level) and how to earn it,
+ * with their progress toward the next one. */
+function CertPreview() {
+  const appLang = useLang();
+  const completed = useStore((s) => s.completed);
+  const course = useStore((s) => s.course);
+  const profileName = useStore((s) => s.profile?.name ?? "");
+  const t = cardText(appLang);
+  const progress = useMemo(() => trackProgress(getOutline(course, appLang), completed), [course, completed, appLang]);
+  const next = progress.find((p) => !p.complete) ?? progress[0];
+  const [img, setImg] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true, url = "";
+    const n = next ? trackNames(course, next.track.key, appLang) : { local: getOutline(course, appLang).name, en: courseNameEn(course) };
+    void renderCertificate({ lang: appLang, name: profileName.trim() || t.nameLabel, track: n.local, trackEn: n.en, day: today(), id: "BARFI-SAMPLE" }, 0.8)
+      .then((c) => toBlob(c, "image/png"))
+      .then((b) => { url = URL.createObjectURL(b); if (live) setImg(url); else URL.revokeObjectURL(url); })
+      .catch(() => {});
+    return () => { live = false; if (url) URL.revokeObjectURL(url); };
+  }, [course, appLang, profileName, next?.track.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pct = next && next.total ? Math.round((next.done / next.total) * 100) : 0;
+  return (
+    <div className="cert-preview">
+      <p className="cert-preview-title">{t.previewTitle}</p>
+      <div className="cert-sample" aria-label={t.sampleBadge}>
+        {img ? <img src={img} alt={t.previewTitle} /> : <div className="cert-sample-blank" />}
+        <span className="cert-sample-badge">{t.sampleBadge}</span>
+      </div>
+      {next && (
+        <div className="card cert-next">
+          <div className="cert-next-head">
+            <span className="ms-seal" aria-hidden="true" />
+            <div><small>{t.nextCert}</small><strong>{trackNames(course, next.track.key, appLang).local}</strong></div>
+          </div>
+          <div className="cert-bar" role="progressbar" aria-valuemin={0} aria-valuemax={next.total} aria-valuenow={next.done}><i style={{ width: `${pct}%` }} /></div>
+          <small className="cert-next-sub">{next.done >= next.total ? t.finalLeft : t.unitsDone(num(appLang, next.done), num(appLang, next.total))}</small>
+        </div>
+      )}
+      <h3 className="sub-title">{t.howTitle}</h3>
+      <ol className="cert-steps">{t.howSteps.map((step, i) => <li key={i}><b>{num(appLang, i + 1)}</b><span>{step}</span></li>)}</ol>
+    </div>
   );
 }
