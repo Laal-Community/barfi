@@ -6,44 +6,51 @@
 .ltr-run { direction: ltr; unicode-bidi: isolate; }
 .choice .ltr-run.whole { display: inline-block; }
 
-/* ---- Bottom bar (phones): a white, rounded, floating bar; the selected tab rises into a filled circle that sits in
-   a curved notch carved into the bar, and both slide to the new tab (Shell.tsx BottomNav sets --nx, the selected
-   button's centre in px from the bar's left edge, so RTL and LTR line up the same way). ---- */
-@property --nx { syntax: "<length>"; inherits: true; initial-value: 0px; }
+/* ---- Bottom bar (phones): a white, rounded, floating bar; the selected tab rises into a Barfi-blue circle sitting in a
+   curved notch. src/nav/BottomNav.tsx draws the bar + notch (.bn-svg, one path), the circle (.bn-blob, a liquid
+   metaball), its icon (.bn-ics) and, in winter, the snow cap and the snow that falls into the notch (.bn-snow); it
+   morphs them in JS (transform/opacity and one path, only while moving). ---- */
 @media (max-width: 899px) {
   .bottomnav {
-    --bn-h: 64px; --bub: 54px; --raise: 22px; --gap: 6px;
-    --ncy: calc(var(--bub) / 2 - var(--raise));          /* the circle's (and the notch's) centre, from the bar's top */
-    --nr: calc(var(--bub) / 2 + var(--gap));             /* notch radius: the circle plus a little air */
+    --bn-h: 64px;
     inset: auto max(10px, var(--safe-left)) calc(10px + var(--safe-bottom)) max(10px, var(--safe-right));
     height: var(--bn-h); padding: 0 6px; gap: 0; align-items: stretch;
     border: 0; border-radius: 24px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
-    transition: --nx .42s cubic-bezier(.3, 1.2, .5, 1);
   }
   :root[data-theme="dark"] .bottomnav { background: none; box-shadow: none; }
-  /* The bar itself: the shadow sits on the outer span so the notch's cut-out doesn't clip it. */
-  .bottomnav .bn-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 8px 18px rgba(17, 24, 39, .13)) drop-shadow(0 1px 2px rgba(17, 24, 39, .06)); }
-  .bottomnav .bn-bg i { position: absolute; inset: 0; border-radius: 24px; background: #FFFFFF; }
-  .bottomnav.bn-ready .bn-bg i {
-    -webkit-mask: radial-gradient(circle var(--nr) at var(--nx) var(--ncy), transparent calc(var(--nr) - .6px), #000 calc(var(--nr) + .6px));
-    mask: radial-gradient(circle var(--nr) at var(--nx) var(--ncy), transparent calc(var(--nr) - .6px), #000 calc(var(--nr) + .6px));
+  .bottomnav .bn-svg, .bottomnav .bn-blob { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  /* The bar. Its soft shadow is a static box-shadow on the nav's own box (never re-rendered while the path morphs);
+     the negative spread keeps it out of the notch's mouth. */
+  .bottomnav .bn-svg { z-index: -1; border-radius: 24px; box-shadow: 0 10px 22px -6px rgba(17, 24, 39, .16), 0 2px 4px -1px rgba(17, 24, 39, .07); }
+  .bottomnav .bn-bar { fill: #FFFFFF; }
+  :root[data-theme="dark"] .bottomnav .bn-svg { box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .5); }
+  :root[data-theme="dark"] .bottomnav .bn-bar { fill: var(--card); }
+  .bottomnav:not(.bn-ready) .bn-svg { border-radius: 24px; background: #FFFFFF; }
+  /* Winter's snow cap: a cool shaded underlayer and the white snow, with a crisp edge. */
+  .bottomnav .bn-cap-e { fill: rgba(80, 120, 170, .42); }
+  .bottomnav .bn-cap-u { fill: #bcd6f1; }
+  .bottomnav .bn-cap { fill: #FFFFFF; }
+  :root[data-theme="dark"] .bottomnav .bn-cap-e { fill: rgba(0, 0, 0, .3); }
+  :root[data-theme="dark"] .bottomnav .bn-cap-u { fill: #8fb0d6; }
+  :root[data-theme="dark"] .bottomnav .bn-cap { fill: #e6f0fb; }
+  /* The notch's hollow: a faint cool shade along its inner wall, so it reads as a well (and snow in it reads). */
+  .bottomnav .bn-w0 { stop-color: #7f9cc4; stop-opacity: 0; }
+  .bottomnav .bn-w1 { stop-color: #7f9cc4; stop-opacity: .16; }
+  .bottomnav .bn-w2 { stop-color: #5f7fae; stop-opacity: .36; }
+  :root[data-theme="dark"] .bottomnav .bn-w1, :root[data-theme="dark"] .bottomnav .bn-w2 { stop-color: #000; }
+  .bottomnav .bn-snow { position: absolute; left: 0; top: -44px; width: 100%; height: calc(100% + 44px); z-index: 1; pointer-events: none; }
+  /* The raised circle. */
+  .bottomnav .bn-blob { z-index: 2; opacity: 0; }
+  .bottomnav .bn-s1 { stop-color: var(--blue); } .bottomnav .bn-s2 { stop-color: var(--green); } .bottomnav .bn-s3 { stop-color: var(--green-d); }
+  .bottomnav .bn-shadow {
+    position: absolute; left: 0; top: 0; z-index: 1; width: 54px; height: 54px; border-radius: 50%; pointer-events: none; opacity: 0;
+    box-shadow: 0 8px 18px rgba(47, 109, 179, .38), 0 2px 5px rgba(47, 109, 179, .28); will-change: transform;
   }
-  :root[data-theme="dark"] .bottomnav .bn-bg { filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); }
-  :root[data-theme="dark"] .bottomnav .bn-bg i { background: var(--card); }
-  /* The raised circle: Barfi blue, white icon, soft shadow. */
-  .bottomnav .bn-bubble {
-    position: absolute; top: calc(-1 * var(--raise)); left: 0; z-index: 2; width: var(--bub); height: var(--bub); border-radius: 50%;
-    display: grid; place-items: center; pointer-events: none; color: #fff; opacity: 0;
-    background: linear-gradient(150deg, var(--blue) 0%, var(--green) 55%, var(--green-d) 100%);
-    box-shadow: 0 8px 18px rgba(47, 109, 179, .38), 0 2px 5px rgba(47, 109, 179, .28), inset 0 1px 0 rgba(255, 255, 255, .35);
-    transform: translateX(calc(var(--nx) - 50%));
-    transition: transform .42s cubic-bezier(.3, 1.2, .5, 1), opacity .2s;
-  }
-  .bottomnav.bn-ready .bn-bubble { opacity: 1; }
-  .bottomnav .bn-bubble .bn-ic { display: grid; place-items: center; animation: bn-pop .42s cubic-bezier(.3, 1.6, .5, 1) both; }
-  .bottomnav .bn-bubble .icon { width: 26px; height: 26px; }
-  .bottomnav .bn-bubble .nav-avatar { width: 34px !important; height: 34px !important; box-shadow: 0 0 0 2px #fff; }
-  @keyframes bn-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .bottomnav .bn-ics { position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; color: #fff; opacity: 0; will-change: transform; }
+  .bottomnav .bn-ic { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; display: grid; place-items: center; opacity: 0; will-change: transform, opacity; }
+  .bottomnav.bn-ready .bn-blob, .bottomnav.bn-ready .bn-shadow, .bottomnav.bn-ready .bn-ics { opacity: 1; }
+  .bottomnav .bn-ic .icon { width: 26px; height: 26px; }
+  .bottomnav .bn-ic .nav-avatar { width: 34px !important; height: 34px !important; box-shadow: 0 0 0 2px #fff; }
   .bottomnav .nav-btn {
     position: relative; flex: 1 1 0; min-width: 0; min-height: 0; height: 100%; justify-content: center; gap: 3px;
     padding: 6px 2px; border: 0; border-radius: 16px; background: none; color: var(--muted);
@@ -67,12 +74,8 @@
   /* The "Super" tag sits on the icon's top corner, inside the bar (never cut at the screen edge). */
   .bottomnav .nav-tag { top: -7px; inset-inline-end: -4px; inset-inline-start: auto; font-size: .58rem; line-height: 1.55; padding: 0 .4rem; white-space: nowrap; box-shadow: 0 0 0 2px var(--card); }
   .bottomnav .nav-count { top: -6px; inset-inline-end: 2px; }
-  /* Winter's snow cap on the bar (celebrate/winter.css) follows the rounded corners and opens around the notch. */
-  .shell.season-winter .bottomnav::before { left: 16px; right: 16px; }
-  .shell.season-winter .bottomnav.bn-ready::before {
-    -webkit-mask: radial-gradient(circle calc(var(--nr) + 3px) at calc(var(--nx) - 16px) calc(var(--ncy) + 14px), transparent calc(var(--nr) + 2.4px), #000 calc(var(--nr) + 3.6px));
-    mask: radial-gradient(circle calc(var(--nr) + 3px) at calc(var(--nx) - 16px) calc(var(--ncy) + 14px), transparent calc(var(--nr) + 2.4px), #000 calc(var(--nr) + 3.6px));
-  }
+  /* Winter's snow cap is drawn by BottomNav (it opens and re-forms with the notch), not celebrate/winter.css's strip. */
+  .shell.season-winter .bottomnav::before { display: none; }
 
   /* Nothing hides behind the bar: every scrolling screen ends above it. */
   .main { padding-bottom: calc(108px + var(--safe-bottom)); }
@@ -241,7 +244,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .step-in, .cd-energy { animation: none !important; }
-  .bottomnav, .bottomnav .bn-bubble, .bottomnav .bn-bubble .bn-ic { transition: none !important; animation: none !important; }
   .combo-drop .cd-fall { animation: cd-fade var(--cd-total, 1.3s) linear both !important; }
   .progress span, .abar > span, .btn.primary, .btn.danger, .mission-pill { transition: none !important; }
 }

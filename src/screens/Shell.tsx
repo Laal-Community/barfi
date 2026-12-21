@@ -28,6 +28,7 @@ import { closeOnScroll } from "../lib/dismiss";
 import { tier } from "../lib/haptics";
 import { useP } from "../i18n/polish";
 import { MissionPill } from "../components/MissionPill";
+import { BottomNav } from "../nav/BottomNav";
 import { PullToRefresh } from "../components/PullToRefresh";
 import { useWinter } from "../celebrate/season";
 import { Snow } from "../celebrate/Snow";
@@ -49,6 +50,7 @@ export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "ques
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "community", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
+const TAB_IDS = TABS.map((x) => x.id);
 const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
 const SEGMENT_KEY = "barfi-community-segment";
 /** The half of the community tab the learner chose last (the league the first time). */
@@ -151,40 +153,9 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
         <InstallButton />
         <p className="rail-foot">{t.footer}</p>
       </aside>
-      <BottomNav tab={tab} bubble={tab === "profile" ? <Avatar a={avatar} size={34} className="nav-avatar" /> : <Icon name={TABS.find((x) => x.id === tab)?.icon ?? "home"} />} label={t.learn}>{nav}</BottomNav>
+      <BottomNav tab={tab} tabs={TAB_IDS} winter={winter} label={t.learn}
+        bubbles={Object.fromEntries(TABS.map(({ id, icon }) => [id, id === "profile" ? <Avatar a={avatar} size={34} className="nav-avatar" /> : <Icon name={icon} />]))}>{nav}</BottomNav>
     </div>
-  );
-}
-
-/**
- * The phone tab bar: a white, rounded, floating bar. The selected tab rises into a filled circle that sits in a curved
- * notch carved into the bar; both slide to the new tab when the selection changes. The notch and the circle follow
- * the selected button's measured centre (--nx, in px from the bar's left edge), so they line up in RTL (Dari, Pashto)
- * and LTR alike and at any width. The circle only shows the icon; the button underneath still takes the tap.
- */
-function BottomNav({ tab, bubble, label, children }: { tab: Tab; bubble: React.ReactNode; label: string; children: React.ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
-  const [ready, setReady] = useState(false);
-  useLayoutEffect(() => {
-    const nav = ref.current;
-    if (!nav) return;
-    const place = () => {
-      const b = nav.querySelector<HTMLElement>(".nav-btn.active");
-      if (!b || !nav.offsetWidth) return;
-      nav.style.setProperty("--nx", `${b.offsetLeft + b.offsetWidth / 2}px`);
-      setReady(true);
-    };
-    place();
-    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(place) : null;
-    ro?.observe(nav);
-    return () => ro?.disconnect();
-  }, [tab]);
-  return (
-    <nav ref={ref} className={`bottomnav ${ready ? "bn-ready" : ""}`} aria-label={label}>
-      <span className="bn-bg" aria-hidden="true"><i /></span>
-      <span className="bn-bubble" aria-hidden="true"><span key={tab} className="bn-ic">{bubble}</span></span>
-      {children}
-    </nav>
   );
 }
 

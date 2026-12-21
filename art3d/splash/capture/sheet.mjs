@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'; import { serve } from './serve.mjs';
-const srv = await serve('/workspace/work/splash3d/dist-local', 8814);
+const srv = await serve(process.env.DIST || '/workspace/work/splash3d/dist-local', 8814);
 const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
 const seed = { state: { language: 'fa', course: 'en', completed: ['en-greetings'], xp: 260, streak: { count: 3, last: day(-1) }, history: {}, profile: { name: 'Mina', level: 0, reason: 0, goal: 1 }, sound: false, haptics: false, themeMode: process.argv[3] || 'light', streakShown: '' }, version: 3 };
 const b = await chromium.launch();
