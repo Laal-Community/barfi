@@ -17,6 +17,7 @@ import { useT, Art } from "./components/ui";
 import { checkAuthWithin, cloudEnabled, useCloud } from "./lib/supabase";
 import { isNative } from "./lib/platform";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { finishSplash, startSplash } from "./splash/splash";
 import { initErrorReporting } from "./lib/errorReport";
 
 // Cache the app for offline use; new versions install themselves on the next visit.
@@ -25,18 +26,11 @@ let notifyOffline: (() => void) | null = null;
 if (!isNative()) registerSW({ immediate: true, onOfflineReady: () => notifyOffline?.() });
 else void import("./lib/native").then((m) => m.startNative());
 
-/** The launch screen in index.html stays a moment (at least SPLASH_MS from page start), then fades out. */
-const SPLASH_MS = 700;
-function hideSplash() {
-  const el = document.getElementById("splash");
-  const wait = Math.max(0, SPLASH_MS - performance.now());
-  setTimeout(() => {
-    if (isNative()) void import("./lib/native").then((m) => m.hideSplash());
-    if (!el) return;
-    el.classList.add("sp-hide");
-    setTimeout(() => el.remove(), 320);
-  }, wait);
-}
+// The launch splash (index.html #splash, src/splash/splash.ts): at least SPLASH_MIN_MS on every open, with the live 3D
+// Barfi. In the Android app the native launch screen (a plain background, no logo: android/.../styles.xml) hands over
+// to it at once, so there is one splash, not two.
+startSplash();
+if (isNative()) void import("./lib/native").then((m) => m.hideSplash());
 
 // Crash reports to the admin page's Errors tab (supabase/migrations/0014_client_errors.sql); off without Supabase.
 void initErrorReporting().catch(() => {});
@@ -63,4 +57,4 @@ createRoot(document.getElementById("app")!).render(
     <UpdatePrompt />
   </StrictMode>,
 );
-requestAnimationFrame(() => requestAnimationFrame(hideSplash));
+requestAnimationFrame(() => requestAnimationFrame(() => finishSplash()));

@@ -28,6 +28,7 @@ import { closeOnScroll } from "../lib/dismiss";
 import { tier } from "../lib/haptics";
 import { useP } from "../i18n/polish";
 import { MissionPill } from "../components/MissionPill";
+import { BottomNav } from "../nav/BottomNav";
 import { PullToRefresh } from "../components/PullToRefresh";
 import { useWinter } from "../celebrate/season";
 import { Snow } from "../celebrate/Snow";
@@ -49,6 +50,7 @@ export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "ques
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "community", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
+const TAB_IDS = TABS.map((x) => x.id);
 const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
 const SEGMENT_KEY = "barfi-community-segment";
 /** The half of the community tab the learner chose last (the league the first time). */
@@ -151,7 +153,8 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
         <InstallButton />
         <p className="rail-foot">{t.footer}</p>
       </aside>
-      <nav className="bottomnav" aria-label={t.learn}>{nav}</nav>
+      <BottomNav tab={tab} tabs={TAB_IDS} winter={winter} label={t.learn}
+        bubbles={Object.fromEntries(TABS.map(({ id, icon }) => [id, id === "profile" ? <Avatar a={avatar} size={34} className="nav-avatar" /> : <Icon name={icon} />]))}>{nav}</BottomNav>
     </div>
   );
 }

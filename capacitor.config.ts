@@ -13,10 +13,11 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      // Hidden by the app as soon as the first screen has drawn (src/lib/native.ts); this is only the safety net.
+      // A plain background (no logo) hidden as soon as the web splash is on screen (src/main.tsx -> lib/native.ts);
+      // the web splash (index.html #splash) is the one splash. The 3000 ms is only the safety net.
       launchAutoHide: false,
       launchShowDuration: 3000,
-      backgroundColor: "#f7f9fc",
+      backgroundColor: "#e2eeff",
       androidScaleType: "CENTER_INSIDE",
       showSpinner: false,
     },

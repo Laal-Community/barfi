@@ -1,0 +1,16 @@
+import { chromium } from 'playwright'; import { serve } from './serve.mjs';
+const srv = await serve(process.env.DIST || '/workspace/work/splash3d/dist-local', 8814);
+const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
+const seed = { state: { language: 'fa', course: 'en', completed: ['en-greetings'], xp: 260, streak: { count: 3, last: day(-1) }, history: {}, profile: { name: 'Mina', level: 0, reason: 0, goal: 1 }, sound: false, haptics: false, themeMode: process.argv[3] || 'light', streakShown: '' }, version: 3 };
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+await ctx.addInitScript((s) => { localStorage.setItem('barfi-progress', JSON.stringify(s)); document.documentElement.style.setProperty('--sab', '48px'); }, seed);
+const p = await ctx.newPage();
+await p.goto('http://localhost:8814/', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 30000 });
+await p.screenshot({ path: process.argv[2] + '/nav-sab48.png' });
+console.log(await p.evaluate(() => [...document.querySelectorAll('.course-ic')].map((e) => e.className + '|' + (e.offsetParent ? 'vis' : 'hid'))));
+await p.locator('.course-ic.active').filter({ visible: true }).first().click();
+await p.waitForTimeout(600);
+await p.screenshot({ path: process.argv[2] + '/course-sheet.png' });
+await b.close(); srv.close();
