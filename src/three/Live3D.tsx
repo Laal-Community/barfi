@@ -8,6 +8,7 @@ import { reducedMotion } from "../lib/fx";
 import { CharacterStage, characterState, type CharacterId, type StageFail } from "./CharacterStage";
 import { MOMENT_MOOD, loops, type Moment } from "./moments";
 import type { Mood } from "./moods";
+import { modelName } from "./support";
 
 export interface Live3DProps {
   who: CharacterId;
@@ -42,6 +43,8 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
   const m = mood ?? (moment ? MOMENT_MOOD[moment] : "idle");
   const box = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<Phase>("wait");
+  /** The Android app has not downloaded this character's 3D yet: its own picture, standing still. */
+  const [pending, setPending] = useState(false);
   // bumped to ask again (a retry); also the stage's key, so a retry mounts a fresh stage (a new WebGL context)
   const [attempt, setAttempt] = useState(0);
   const tries = useRef(0), lost = useRef(0);
@@ -79,7 +82,9 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
     if (reducedMotion()) { setPhase("still"); return; }
     void characterState(who).then((s) => {
       if (gone) return;
-      if (s === "retry") retryLater(); else setPhase(s);
+      if (s === "retry") retryLater();
+      else if (s === "pending") { setPending(true); setPhase("still"); }
+      else { setPending(false); setPhase(s); }
     });
     return () => { gone = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -99,12 +104,15 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
     <span ref={box} className={`live3d ${on3d ? "is-3d" : phase === "still" ? "is-still" : "is-wait"} ${className}`} data-who={who} data-mood={m} aria-label={label} {...(label && !onTap ? { role: "img" } : {})} {...tap}>
       {on3d && near ? <CharacterStage key={attempt} who={who} mood={m} play={play} loop={loop ?? loops(m)} frame={frame} confetti={confetti} outfit={outfit} onFail={onFail} />
         : on3d || phase === "wait" ? <span className="char-stage is-wait" aria-hidden="true" />
-          : still}
+          : still ?? (pending ? <StillArt src={portrait(who)} /> : null)}
     </span>
   );
 }
 
 /** The picture a 3D moment shows where 3D can't run: the artwork standing still (no CSS motion, no fake blinks). */
+/** A character's own 2D picture (shipped in the Android app), for a 3D moment whose model has not downloaded yet. */
+export const portrait = (who: string): string => `${import.meta.env.BASE_URL ?? "/"}img/${who === "barfi" ? "barfi-wave" : `char-${modelName(who)}`}.webp`;
+
 export function StillArt({ src, className = "" }: { src: string; className?: string }) {
   return <img className={`char-still ${className}`} src={src} alt="" draggable={false} />;
 }

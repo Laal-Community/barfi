@@ -1,6 +1,10 @@
 // What the 3D stages need to know before loading three.js: is WebGL there, is this a cheap phone, and does a
 // character's GLB exist yet. Nothing here imports three.js, so the main bundle stays small.
 
+import { isNative } from "../lib/platform";
+import { isHeavyAsset } from "../build/heavyAssets";
+import { localAssetUrl, modelReady } from "../lib/assetStore";
+
 let webgl: boolean | null = null;
 
 /** True when the browser can make a WebGL context (checked once, the test context is released right away). */
@@ -32,11 +36,23 @@ export function isLowEnd(): boolean {
 export const MODEL_FILE: Readonly<Record<string, string>> = { barfi: "barfi", ali: "saad", aryan: "zaid", gulnaz: "gulnaz", aida: "aida", saad: "saad", zaid: "zaid" };
 export const modelName = (who: string) => MODEL_FILE[who] ?? who;
 
-const base3d = () => `${import.meta.env.BASE_URL ?? "/"}3d/`;
+/**
+ * Where a file under public/ is loaded from ("3d/saad.glb"). On the website, and for everything the Android app ships
+ * in its APK, the app's own copy (a relative path, never another site). The characters' 3D (src/build/heavyAssets.ts)
+ * is not in the APK: there it is the phone's downloaded copy (lib/assetStore.ts), the same path while it is not.
+ */
+export function assetUrl(rel: string): string {
+  if (isNative() && isHeavyAsset(rel)) { const u = localAssetUrl(rel); if (u) return u; }
+  return `${import.meta.env.BASE_URL ?? "/"}${rel}`;
+}
+/** Can this model be drawn now? Always on the website; in the Android app once its files have downloaded. */
+export const modelAvailable = (who: string): boolean => !isNative() || modelReady(modelName(who));
 /** Where a character's rigged model lives: public/3d/<model>.glb (see MODEL_FILE). */
-export const glbUrl = (who: string) => `${base3d()}${modelName(who)}.glb`;
+export const glbUrl = (who: string) => assetUrl(`3d/${modelName(who)}.glb`);
+/** A face texture file in public/3d/faces/ ("barfi-face-grin.jpg"). */
+export const faceFileUrl = (file: string) => assetUrl(`3d/faces/${file}`);
 /** Where a character's face textures live: public/3d/faces/<model>-face-<face>.jpg. */
-export const faceUrl = (who: string, face: string) => `${base3d()}faces/${modelName(who)}-face-${face}.jpg`;
+export const faceUrl = (who: string, face: string) => faceFileUrl(`${modelName(who)}-face-${face}.jpg`);
 
 /** A GLB file starts with the bytes "glTF" (a missing file comes back as the app's index.html with a 200). */
 export const isGlb = (bytes: ArrayBuffer | Uint8Array) => {

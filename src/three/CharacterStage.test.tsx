@@ -4,13 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
-const h = vi.hoisted(() => ({ webgl: false, glb: null as ArrayBuffer | null, netFail: 0 }));
+const h = vi.hoisted(() => ({ webgl: false, glb: null as ArrayBuffer | null, netFail: 0, available: true }));
 vi.mock("./support", () => ({
   hasWebGL: () => h.webgl,
   isLowEnd: () => false,
   isIOS: () => false,
   loadGlb: () => (h.netFail-- > 0 ? Promise.reject(new Error("Load failed")) : Promise.resolve(h.glb)),
   watchVisible: () => () => {},
+  modelAvailable: () => h.available,
 }));
 const parse = vi.fn(() => Promise.resolve({}));
 vi.mock("./characterScene", () => ({ parseCharacter: parse, createCharacter: vi.fn() }));
@@ -21,7 +22,7 @@ import { CharacterStage, characterReady, characterState, resetCharacterReady } f
 
 let root: Root, el: HTMLDivElement;
 beforeEach(() => { el = document.createElement("div"); document.body.appendChild(el); root = createRoot(el); resetCharacterReady(); parse.mockClear(); });
-afterEach(() => { act(() => root.unmount()); el.remove(); h.webgl = false; h.glb = null; h.netFail = 0; });
+afterEach(() => { act(() => root.unmount()); el.remove(); h.webgl = false; h.glb = null; h.netFail = 0; h.available = true; });
 
 const GLB = new Uint8Array([0x67, 0x6c, 0x54, 0x46, 2, 0, 0, 0, 12, 0, 0, 0]).buffer;
 
@@ -80,5 +81,14 @@ describe("characterReady", () => {
     expect(await characterState("gulnaz")).toBe("still");
     h.webgl = true; resetCharacterReady();
     expect(await characterState("gulnaz")).toBe("still");
+  });
+});
+
+describe("characterState in the Android app before the download", () => {
+  it("is pending (not remembered) until the character's 3D is on the phone, then 3d", async () => {
+    h.webgl = true; h.glb = GLB; h.available = false;
+    expect(await characterState("ali")).toBe("pending");
+    h.available = true;
+    expect(await characterState("ali")).toBe("3d");
   });
 });
