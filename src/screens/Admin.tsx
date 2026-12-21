@@ -1,22 +1,27 @@
-// The admin page: sign-in stats and growth charts, every learner with their plan, and the list of admins, on three
-// tabs so a phone shows one thing at a time. Only shown when is_admin() says so; every action is checked again on the
-// server (supabase/migrations/0005_admin.sql, 0012_admin_users.sql). Loaded on demand, with its own stylesheet.
+// The admin page: sign-in stats and growth charts, every learner with their plan, sales, app errors and the list of
+// admins, on tabs so a phone shows one thing at a time. Only shown when is_admin() says so; every action is checked
+// again on the server (supabase/migrations/0005_admin.sql, 0012_admin_users.sql, 0013_admin_sales.sql,
+// 0014_client_errors.sql). Sales and errors load when their tab opens and say which migration to run if the server
+// does not have them yet. Loaded on demand, with its own stylesheet.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useT, useLang, Art } from "../components/ui";
 import { useX } from "../i18n/extra";
+import { useOps } from "../i18n/ops";
 import { fd } from "../lib/text";
 import { useCloud } from "../lib/supabase";
 import { adminAdd, adminList, adminRemove, adminStats, looksLikeEmail, type AdminRow, type AdminStats } from "../lib/admin";
 import { adminUsers, providersOf, type AdminUser } from "../lib/adminUsers";
 import UsersTable from "./admin/UsersTable";
 import GrowthCharts from "./admin/GrowthCharts";
+import SalesPanel from "./admin/SalesPanel";
+import ErrorsPanel from "./admin/ErrorsPanel";
 import { Seg } from "./admin/controls";
 import "./admin/admin.css";
 
-type Tab = "overview" | "users" | "admins";
+type Tab = "overview" | "users" | "sales" | "errors" | "admins";
 
 export default function Admin({ onBack }: { onBack(): void }) {
-  const t = useT(), x = useX().admin, lang = useLang();
+  const t = useT(), x = useX().admin, ops = useOps(), lang = useLang();
   const me = useCloud((c) => c.user?.email?.toLowerCase() ?? "");
   const [tab, setTab] = useState<Tab>("overview");
   const [stats, setStats] = useState<AdminStats | null>(null);
@@ -24,6 +29,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [reload, setReload] = useState(0);
   const [email, setEmail] = useState("");
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const locale = lang === "ps" ? "ps-AF" : "fa-AF";
@@ -32,7 +38,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
   const providers = useMemo(() => (users ? providersOf(users) : []), [users]);
 
   const load = useCallback(async () => {
-    setFailed(false); setBusy(true);
+    setFailed(false); setBusy(true); setReload((n) => n + 1);
     const [s, a, u] = await Promise.all([adminStats(), adminList(), adminUsers()]);
     setBusy(false);
     if (s.ok) setStats(s.data); if (a.ok) setAdmins(a.data); if (u.ok) setUsers(u.data);
@@ -76,7 +82,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
 
       <div className="adm-tabs">
         <Seg label={x.title} value={tab} onChange={(v) => setTab(v as Tab)}
-          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["admins", x.admins]]} />
+          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["sales", ops.sales.tab], ["errors", ops.errors.tab], ["admins", x.admins]]} />
       </div>
 
       {tab === "overview" && (
@@ -100,6 +106,10 @@ export default function Admin({ onBack }: { onBack(): void }) {
       )}
 
       {tab === "users" && (users ? <UsersTable rows={users} x={x} locale={locale} providers={providers} /> : !failed && loading)}
+
+      {tab === "sales" && <SalesPanel s={ops.sales} locale={locale} failedText={x.failed} retryText={x.retry} loadingText={x.loading} reload={reload} />}
+
+      {tab === "errors" && <ErrorsPanel e={ops.errors} locale={locale} failedText={x.failed} retryText={x.retry} loadingText={x.loading} reload={reload} />}
 
       {tab === "admins" && (
         <>

@@ -16,6 +16,8 @@ import { UpdatePrompt } from "./components/UpdatePrompt";
 import { useT, Art } from "./components/ui";
 import { checkAuthWithin, cloudEnabled, useCloud } from "./lib/supabase";
 import { isNative } from "./lib/platform";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { initErrorReporting } from "./lib/errorReport";
 
 // Cache the app for offline use; new versions install themselves on the next visit.
 // The Android app ships every file inside the APK, so it needs no service worker.
@@ -36,6 +38,9 @@ function hideSplash() {
   }, wait);
 }
 
+// Crash reports to the admin page's Errors tab (supabase/migrations/0014_client_errors.sql); off without Supabase.
+void initErrorReporting().catch(() => {});
+
 // Accounts: when Supabase is configured, learners sign in before using the app (see SignInGate in App.tsx).
 // Never wait forever for the saved session: the app opens after AUTH_CHECK_WAIT whatever happens.
 if (cloudEnabled) {
@@ -52,7 +57,7 @@ function OfflineToast() {
 
 createRoot(document.getElementById("app")!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary><App /></ErrorBoundary>
     <OfflineToast />
     <Toasts />
     <UpdatePrompt />

@@ -7,12 +7,16 @@ export interface AdminStats {
   recent: { email: string; created_at: string }[]; at: string;
 }
 export interface AdminRow { email: string; added_by: string | null; created_at: string }
-export type AdminError = "notadmin" | "last" | "invalid" | "error";
+/** "missing": the server has no such function yet (its migration has not been run). */
+export type AdminError = "notadmin" | "last" | "invalid" | "missing" | "error";
 export type AdminResult<T> = { ok: true; data: T } | { ok: false; error: AdminError };
 
 type Err = { code?: string; message?: string } | null;
-const problem = (e: NonNullable<Err>): AdminError =>
-  e.code === "42501" || /not an admin/i.test(e.message ?? "") ? "notadmin"
+/** PostgREST answers PGRST202 (Postgres 42883) when the function does not exist, e.g. before its migration is run. */
+export const isMissingFunction = (e: NonNullable<Err>) =>
+  e.code === "PGRST202" || e.code === "42883" || /could not find the function|function .* does not exist/i.test(e.message ?? "");
+export const problem = (e: NonNullable<Err>): AdminError =>
+  isMissingFunction(e) ? "missing" : e.code === "42501" || /not an admin/i.test(e.message ?? "") ? "notadmin"
     : /last admin/i.test(e.message ?? "") ? "last"
       : e.code === "22023" || /invalid email/i.test(e.message ?? "") ? "invalid" : "error";
 

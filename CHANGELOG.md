@@ -7,6 +7,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **گزارش فروش در صفحهٔ مدیریت:** زبانهٔ تازهٔ «فروش» با درآمد پرداخت‌شده، تعداد خریدها و خریداران، خریدهای در انتظار،
+  ناموفق و نیازمند بررسی، نمودار درآمد روزانه، هفتگی و ماهانه، پرفروش‌ترین‌ها، و ۵۰ خرید تازه با ایمیل خریدار و دریافت CSV.
+  اگر هنوز فروشی نبوده، یک پیام دوستانه نشان می‌دهد.
+- **Sales reports on the admin page** (`supabase/migrations/0013_admin_sales.sql`, `lib/adminSales.ts`,
+  `screens/admin/SalesPanel.tsx`): `admin_sales(p_days)`, SECURITY DEFINER and `is_admin()`-gated, reads
+  `public.purchases` only (the HesabPay flow is untouched) and returns all-time and in-range totals, counts by status,
+  paid revenue per day (every day), week and month, top products, and the 50 newest purchases with the buyer's email. A
+  "Sales" tab shows summary cards, revenue and purchase charts (the admin `Chart`), top products, the latest purchases
+  (table when wide, cards on a phone) and a CSV download (BOM, formula-safe). With no purchase ever it shows an empty
+  state; before the migration is run it says to run 0013.
+- **ثبت خطاهای برنامه، بی‌سرویس پولی:** وقتی برنامه (سایت یا اندروید) به خطا می‌خورد، خطا بی‌نام و بی‌ایمیل در Supabase
+  ثبت می‌شود و مدیرها در زبانهٔ «خطاها» آن را گروه‌بندی‌شده می‌بینند (تعداد، آخرین بار، صفحه، نسخه). اگر صفحه‌ای خراب شود،
+  به جای صفحهٔ سفید یک پیام کوتاه با دکمهٔ «دوباره باز کن» دیده می‌شود.
+- **Error monitoring** (`supabase/migrations/0014_client_errors.sql`, `lib/errorReport.ts`,
+  `components/ErrorBoundary.tsx`, `api/_lib/errlog.ts`, `screens/admin/ErrorsPanel.tsx`): `public.client_errors`
+  (RLS on, no policies, no grants to anon/authenticated) is written only by `log_client_error(...)`, SECURITY DEFINER,
+  callable by anon and authenticated: user id from the session, message/stack/route/version/user agent cut to fixed
+  lengths, one row per error fingerprint per UTC day with a count, at most 30 counted reports of one error a minute and
+  120 new errors a minute overall; rows older than 90 days are cleared. `admin_errors(p_days)` (admin only) groups them.
+  The app reports `window` errors, unhandled rejections and React render crashes (new error boundary with a reload
+  card), debounced (2 s batch), deduplicated (once a minute per error, 20 a session), scrubbed (emails, tokens, ids,
+  query strings; the route is the path and `?view=` only), off without Supabase and off for the session if the RPC is
+  missing. `api/teacher.ts` logs Gemini failures to the same table when `SUPABASE_SERVICE_ROLE_KEY` is set. Admin
+  "Errors" tab: count, last seen, message, page, version, platform, stack on demand.
 - **پیدا شدن در گوگل:** سایت حالا فایل‌های `robots.txt` و `sitemap.xml` واقعی دارد (پیش از این، صفحهٔ برنامه به جای
   آن‌ها باز می‌شد)، و صفحهٔ اصلی نشانی اصلی (canonical) و اطلاعات ساخت‌یافته برای نتیجه‌های جستجو دارد.
 - **robots.txt and sitemap.xml** (`src/build/seo.ts`, `vite.config.ts`, `vercel.json`): written at build time, so the
