@@ -43,6 +43,7 @@ import { CodeBlock } from "../components/CodeBlock";
 import { hasRtl, isCodeExample } from "../lib/bidi";
 import { useWarmNext } from "../lib/preload";
 import { Barfi } from "../mascot";
+import { orderQuestions, seededRandom } from "../lib/questionOrder";
 
 export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
 
@@ -100,9 +101,12 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [it] = useState(() => run.type === "path" ? findItem(course, items, run.itemId, doneChecker(items, useStore.getState().completed)) : null);
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
   const altText = { writeIntro: t.altWrite, chooseIntro: t.altChoose };
+  const sessionId = useRef(newSessionId());
   const [steps, setSteps] = useState<Step[]>(() => {
     const s = useStore.getState();
-    const built = run.type === "practice" ? buildPractice(run.mode, course, s, new Date().toLocaleDateString("en-CA")) : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
+    const authored = run.type === "practice" ? buildPractice(run.mode, course, s, new Date().toLocaleDateString("en-CA")) : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
+    // Questions in a fresh order every session, so true/false answers never follow the authored pattern (lib/questionOrder).
+    const built = orderQuestions(authored, seededRandom(sessionId.current));
     // "I can't listen now" was pressed a few minutes ago: ask listening steps another way.
     return listenOff() ? built.map((st) => (st.kind === "listen" ? alternativeFor(st, phrasePool(course, st.id), altText) : st)) : built;
   });
@@ -131,7 +135,6 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   useBack(phase === "play", () => setQuitting((q) => !q));
   const [result, setResult] = useState<SessionResult | null>(null);
   const finished = useRef(false);
-  const sessionId = useRef(newSessionId());
   const wrongs = useRef<string[]>([]);
   const toast = useToasts((s) => s.push);
   const guide: GuideView = !it || it.kind === "review" ? reviewGuide(lang) : guideFor(course, it.chapter, lang);
