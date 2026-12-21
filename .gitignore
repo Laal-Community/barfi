@@ -157,3 +157,10 @@ artifacts/
 
 # TypeScript
 *.tsbuildinfo
+
+# Release signing: never commit the key or its passwords (docs/RELEASING.md)
+*.jks
+*.keystore
+*.jks.b64
+keystore.properties
+*.idsig

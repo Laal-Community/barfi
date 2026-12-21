@@ -26,7 +26,8 @@ cd android
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`npm run android:apk` does both steps for a debug APK.
+`npm run android:apk` does both steps for a debug APK. To ship a release (CI build, signing, verifying, GitHub
+Releases, AppKhana, update prompt), follow [RELEASING.md](RELEASING.md).
 
 The version comes from `package.json`: `versionName` is the version, `versionCode` is
 `major * 10000 + minor * 100 + patch`.
