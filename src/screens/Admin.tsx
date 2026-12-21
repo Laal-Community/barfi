@@ -104,7 +104,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
               <li key={r.key} className="adm-recent">
                 <div className="adm-recent-id">
                   {r.name && <b dir="auto">{r.name}</b>}
-                  <span dir="ltr" className="adm-mail" title={r.email}>{r.email || "—"}{r.provider && <small> · {r.provider}</small>}</span>
+                  <span dir="ltr" className="adm-mailrow" title={r.email}><span className="adm-mail">{r.email || "—"}</span>{r.provider && <small>· {r.provider}</small>}</span>
                 </div>
                 <small className="adm-recent-date">{when(r.created_at)}</small>
               </li>

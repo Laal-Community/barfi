@@ -178,7 +178,7 @@ const UserCard = memo(function UserCard({ u, x, plan, date }: { u: AdminUser; x:
         </div>
         {plan}
       </div>
-      <div className="adm-mail" dir="ltr" title={u.email ?? ""}>{u.email ?? "—"}<small> · {u.provider}</small></div>
+      <div className="adm-mailrow" dir="ltr" title={u.email ?? ""}><span className="adm-mail">{u.email ?? "—"}</span><small>· {u.provider}</small></div>
       <dl className="adm-facts">
         <div><dt>{x.colLevel}</dt><dd>{fd(u.level)}</dd></div>
         <div><dt>{x.colXp}</dt><dd>{fd(u.total_xp)}</dd></div>
