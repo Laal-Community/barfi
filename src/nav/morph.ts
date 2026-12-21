@@ -15,7 +15,7 @@ export const CY = R - RAISE;    // circle (and notch) centre, below the bar's to
 export const RN = R + GAP;      // notch radius
 export const CORNER = 24;       // the bar's corner radius
 export const CAP_HALF = 35;     // half the width of the snow cap's opening over a fully open notch
-export const MORPH_MS = 540;    // one tab change
+export const MORPH_MS = 2160;   // one tab change: slow, as the owner chose (Dec 22, 2026; 4x the first 540 ms)
 export const FADE_MS = 200;     // reduced motion: a quick cross-fade instead
 
 export const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
