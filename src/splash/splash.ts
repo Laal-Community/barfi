@@ -55,6 +55,8 @@ interface Run {
   barfiAt: number | null;
   /** The app asked the splash to leave (it has drawn its first screen) and is waiting for Barfi's time. */
   wantLeave: boolean; onHidden?: () => void;
+  /** Resolves when Barfi has appeared (or the splash is gone): see afterSplashBarfi. */
+  settled: Promise<void>; settle: () => void;
 }
 
 let started = false;
@@ -87,9 +89,11 @@ export function startSplash(): void {
 
 function play(el: HTMLElement, shownAt: number): void {
   const stage = el.querySelector<HTMLElement>(".sp-stage");
-  const r: Run = { el, shownAt, gone: false, finishing: false, scene: null, barfiAt: null, wantLeave: false };
+  let settle = () => {};
+  const settled = new Promise<void>((ok) => { settle = ok; });
+  const r: Run = { el, shownAt, gone: false, finishing: false, scene: null, barfiAt: null, wantLeave: false, settled, settle };
   run = r;
-  const appeared = () => { if (r.barfiAt === null) { r.barfiAt = now(); tryLeave(r); } };
+  const appeared = () => { if (r.barfiAt === null) { r.barfiAt = now(); r.settle(); tryLeave(r); } };
   let stillShown = false;
   const showStill = () => {
     if (stillShown || el.classList.contains("sp-live")) return;
@@ -148,10 +152,17 @@ function tryLeave(r: Run): void {
   r.finishing = true;
   setTimeout(() => {
     r.gone = true;
+    r.settle();
     r.onHidden?.();
     r.el.classList.add("sp-hide");
     setTimeout(() => { r.scene?.dispose(); r.scene = null; r.el.remove(); if (run === r) run = null; }, SPLASH_FADE_MS + 40);
   }, exitDelay(now(), r.barfiAt));
+}
+
+/** Resolves once the splash's Barfi is on screen (or there is no splash): the app's other 3D characters wait for it
+ *  before downloading, so on a weak network the splash model gets the bandwidth first. */
+export function afterSplashBarfi(): Promise<void> {
+  return run && run.barfiAt === null && !run.gone ? run.settled : Promise.resolve();
 }
 
 /** The app has drawn its first screen: leave once the minimum time is up (never sooner), then clean up. */

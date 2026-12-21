@@ -18,10 +18,16 @@ describe("splash preload", () => {
     expect(splashChunks(bundle)).toEqual(["assets/splashScene-c.js", "assets/three-b.js"]);
     expect(preloadLinks(["assets/x.js"], "/")).toBe('<link rel="modulepreload" href="/assets/x.js" crossorigin fetchpriority="high">');
   });
-  it("preloads the model and every face the splash uses at the very top of the head, with high priority", () => {
+  it("preloads the model and every face the splash uses as soon as the splash is painted, with high priority", () => {
     expect(head).toContain(SPLASH_PRELOAD_MARK);
-    const firstPreload = head.indexOf('rel="preload"');
-    expect(firstPreload).toBeLessThan(head.indexOf("<script"));
+    // in a <template> the parser does not fetch: added to the head once the splash is painted (not before, so they do
+    // not take bandwidth from the page's own CSS, fonts and script before its first frame)
+    const tpl = head.slice(head.indexOf('<template id="sp-preload">'), head.indexOf("</template>"));
+    expect(tpl).toContain(SPLASH_PRELOAD_MARK);
+    expect(tpl).toContain(SPLASH_GLB);
+    expect(head.replace(tpl, "")).not.toMatch(/rel="(module)?preload"[^>]*(3d\/|splashScene|three)/);
+    const after = HTML.slice(HTML.indexOf("__barfiSplashShown = performance.now()"));
+    expect(after.slice(0, 300)).toMatch(/getElementById\("sp-preload"\)[\s\S]*document\.head\.appendChild\(t\.content\)/);
     expect(head).toMatch(new RegExp(`<link rel="preload" href="%BASE_URL%${SPLASH_GLB}" as="fetch"[^>]*crossorigin[^>]*fetchpriority="high">`));
     const set = FACE_SETS.get("barfi-splash")!;
     for (const f of SPLASH_FACES) {
