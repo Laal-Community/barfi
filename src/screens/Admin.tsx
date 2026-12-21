@@ -1,7 +1,7 @@
 // The admin page: sign-in stats and growth charts, every learner with their plan, sales, app errors and the list of
 // admins, on tabs so a phone shows one thing at a time. Only shown when is_admin() says so; every action is checked
 // again on the server (supabase/migrations/0005_admin.sql, 0012_admin_users.sql, 0013_admin_sales.sql,
-// 0014_client_errors.sql). Sales and errors load when their tab opens and say which migration to run if the server
+// 0014_client_errors.sql, 0015_protect_first_admin.sql). Sales and errors load when their tab opens and say which migration to run if the server
 // does not have them yet. Loaded on demand, with its own stylesheet.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useT, useLang, Art } from "../components/ui";
@@ -17,6 +17,8 @@ import GrowthCharts from "./admin/GrowthCharts";
 import SalesPanel from "./admin/SalesPanel";
 import ErrorsPanel from "./admin/ErrorsPanel";
 import { Seg } from "./admin/controls";
+import AdminsList from "./admin/AdminsList";
+import { isProtectedAdmin } from "../lib/adminConfig";
 import "./admin/admin.css";
 
 type Tab = "overview" | "users" | "sales" | "errors" | "admins";
@@ -58,6 +60,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
     else setNote({ ok: false, text: r.error === "invalid" ? x.invalidEmail : x.failed });
   };
   const remove = async (target: string) => {
+    if (isProtectedAdmin(target)) return;
     if ((admins?.length ?? 0) <= 1) return setNote({ ok: false, text: x.lastAdmin });
     if (!confirm(x.confirmRemove(target))) return;
     setBusy(true);
@@ -121,14 +124,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
 
       {tab === "admins" && (
         <>
-          <ul className="adm-card adm-list">
-            {(admins ?? []).map((a) => (
-              <li key={a.email}>
-                <span dir="ltr" className="adm-mail">{a.email}{a.email === me ? ` (${x.you})` : ""}</span>
-                <button className="adm-link danger" disabled={busy || (admins?.length ?? 0) <= 1} title={(admins?.length ?? 0) <= 1 ? x.lastAdmin : undefined} onClick={() => void remove(a.email)}>{x.remove}</button>
-              </li>
-            ))}
-          </ul>
+          <AdminsList admins={admins} me={me} busy={busy} youText={x.you} removeText={x.remove} lastAdminText={x.lastAdmin} onRemove={(e) => void remove(e)} />
           <form className="adm-add" onSubmit={add}>
             <input className="adm-input" size={1} type="email" dir="ltr" inputMode="email" autoComplete="off" placeholder={x.emailPlaceholder} aria-label={x.emailPlaceholder}
               value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />

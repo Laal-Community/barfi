@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+- **The first admin can't be removed** (`supabase/migrations/0015_protect_first_admin.sql`, `lib/adminConfig.ts`):
+  `admin_remove` refuses minanakwali@gmail.com and triggers on `public.admins` block deleting, renaming or truncating
+  that row. The Admins tab lists it first with no remove button. Run 0015 in the Supabase SQL editor.
+
 ### Added
 - **صفحهٔ آغاز، نسخهٔ ۲:** نوشته‌ها با فونت‌های تمیز و واضح (وزیرمتن برای «برفی» و شعار، Inter برای نوشته‌های لاتین)،
   برفی کمی کوچک‌تر و با فضای بیشتر، و دست تکان دادنش حالا کنار صورت و جلوتر است و دیگر پشت سرش نمی‌رود. صفحهٔ آغاز
