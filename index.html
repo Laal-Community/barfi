@@ -24,6 +24,50 @@
   <meta name="description" content="برفی: برنامه‌نویسی و زبان انگلیسی را به فارسی یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر.">
   <title>برفی · Barfi — برنامه‌نویسی و انگلیسی به فارسی و پښتو</title>
   <!-- Link previews (WhatsApp, Telegram, Facebook, X). %BASE_URL% is "/" on Vercel and "/barfi/" on GitHub Pages. -->
+  <!-- One address for search engines: the Vercel site (also for the GitHub Pages mirror). The app has no per-language
+       URLs (Dari or Pashto is chosen inside the app), so there is no hreflang: the page declares both languages below. -->
+  <link rel="canonical" href="https://barfiaf.vercel.app/">
+  <!-- Structured data for search results: the website, the Android app and who makes it (src/build/seo.test.ts checks it parses). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://barfiaf.vercel.app/#website",
+        "url": "https://barfiaf.vercel.app/",
+        "name": "برفی · Barfi",
+        "alternateName": "Barfi",
+        "description": "برنامه‌نویسی و زبان انگلیسی را به فارسی یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر. Learn programming and English in Dari and Pashto.",
+        "inLanguage": ["fa", "ps"],
+        "publisher": { "@id": "https://barfiaf.vercel.app/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://barfiaf.vercel.app/#app",
+        "name": "برفی · Barfi",
+        "url": "https://barfiaf.vercel.app/",
+        "operatingSystem": "Android, Web",
+        "applicationCategory": "EducationalApplication",
+        "description": "Short, game-like lessons in programming and English, in Dari and Pashto. Works offline.",
+        "inLanguage": ["fa", "ps"],
+        "image": "https://barfiaf.vercel.app/img/icon-512.png",
+        "downloadUrl": "https://myappkhana.com/fa/app/barfi",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AFN" },
+        "publisher": { "@id": "https://barfiaf.vercel.app/#org" }
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://barfiaf.vercel.app/#org",
+        "name": "Laal Community · لعل کامیونیتی",
+        "url": "https://barfiaf.vercel.app/",
+        "logo": "https://barfiaf.vercel.app/img/icon-512.png",
+        "sameAs": ["https://github.com/Laal-Community"]
+      }
+    ]
+  }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="برفی · Barfi">
   <meta property="og:title" content="برفی · Barfi — برنامه‌نویسی و انگلیسی به فارسی و پښتو">

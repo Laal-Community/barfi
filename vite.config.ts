@@ -8,6 +8,7 @@ import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 import { inviteConfig } from "./src/build/inviteConfig.ts";
+import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
@@ -32,6 +33,8 @@ export default defineConfig(({ mode }) => ({
     legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
     // /i/config.js: the Supabase address and public key for the invite page's pending claim (src/build/inviteConfig.ts).
     inviteConfig({ ...loadEnv(mode, process.cwd(), ["VITE_"]), ...process.env }),
+    // /robots.txt and /sitemap.xml for search engines, listing this build's public pages (src/build/seo.ts).
+    seoFiles(process.env),
     VitePWA({
       // The Android app ships every file in the APK and registers no service worker.
       disable: android,
@@ -94,8 +97,8 @@ export default defineConfig(({ mode }) => ({
         ],
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
-        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html) nor /.well-known (src/build/swDenylist.ts).
-        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, "auth/app", "i", ".well-known"]),
+        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html) nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
+        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
       },
     }),
   ],
