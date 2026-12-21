@@ -3,6 +3,8 @@
 // GET  /api/teacher → { configured: boolean }
 // POST /api/teacher { messages: [{ role: "user" | "model", text }], context } → { text }
 // Without the key it answers 503 { error: "not-configured" } and the app says the teacher is not set up.
+// Upstream failures are also logged to the admin page's Errors tab when SUPABASE_SERVICE_ROLE_KEY is set (_lib/errlog.ts).
+import { logServerError } from "./_lib/errlog.js";
 
 interface Req { method?: string; body?: unknown; headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } }
 interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(): void }
@@ -94,13 +96,19 @@ export default async function handler(req: Req, res: Res) {
       }),
     });
     if (r.status === 429) return res.status(429).json({ error: "rate-limited" });
-    if (!r.ok) { console.error("Gemini error", r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: "upstream" }); }
+    if (!r.ok) {
+      const detail = (await r.text()).slice(0, 300);
+      console.error("Gemini error", r.status, detail);
+      await logServerError({ source: "api/teacher", message: `Gemini HTTP ${r.status}`, stack: detail });
+      return res.status(502).json({ error: "upstream" });
+    }
     const data = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
     const text = (data.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("").trim();
-    if (!text) return res.status(502).json({ error: "empty" });
+    if (!text) { await logServerError({ source: "api/teacher", message: "Gemini answered with no text" }); return res.status(502).json({ error: "empty" }); }
     return res.status(200).json({ text });
   } catch (e) {
     console.error("Teacher failed", e instanceof Error ? e.message : e);
+    await logServerError({ source: "api/teacher", message: e instanceof Error ? `${e.name}: ${e.message}` : String(e), stack: e instanceof Error ? e.stack : null });
     return res.status(502).json({ error: "upstream" });
   }
 }

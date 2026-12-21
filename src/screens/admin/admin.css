@@ -136,3 +136,30 @@
 .adm-newest-sum { display: block; font-size: .8rem; margin: 0 0 .4rem; }
 .adm-show-row { display: flex; justify-content: center; margin: .75rem 0; }
 .adm-all { margin-top: .25rem; }
+
+/* sales and errors (v0.18.0) */
+.adm-migrate { padding: .9rem 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.adm-empty-state { padding: 1.6rem 1rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.adm-empty-state b { font-size: 1.05rem; font-weight: 900; }
+.adm-empty-state p { margin: 0; color: var(--muted); font-size: .9rem; max-width: 34rem; line-height: 1.7; }
+.adm-empty-icon { font-size: 2.2rem; line-height: 1.2; }
+.adm-stats .adm-stat.warn strong { color: var(--orange, var(--gold-d)); }
+.adm-sales .adm-stats { margin-bottom: .3rem; }
+.adm-sales .adm-charts { margin-top: .5rem; }
+.adm-bar .adm-h2 { margin: .75rem 0 .25rem; }
+.adm-grow { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-pill.st-paid { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green-d); }
+.adm-pill.st-pending { background: var(--soft); color: var(--muted); }
+.adm-pill.st-review { background: color-mix(in srgb, var(--gold) 25%, transparent); color: var(--gold-d); }
+.adm-pill.st-failed { background: color-mix(in srgb, var(--red-d) 14%, transparent); color: var(--red-d); }
+.adm-purchase .adm-dates b { color: var(--ink); }
+.adm-count { flex: none; min-width: 2.6rem; padding: .15rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--red-d) 14%, transparent); color: var(--red-d); font-weight: 900; font-size: .8rem; text-align: center; }
+.adm-err-msg { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; text-align: left; }
+.adm-error .adm-dates { justify-content: flex-start; }
+.adm-error code { font-size: .75rem; }
+.adm-stack summary { cursor: pointer; font-size: .78rem; font-weight: 800; color: var(--blue-d); }
+.adm-stack pre { margin: .4rem 0 0; padding: .6rem; max-height: 260px; overflow: auto; background: var(--soft); border-radius: 10px; font-size: .72rem; line-height: 1.5; white-space: pre-wrap; word-break: break-all; text-align: left; }
+/* five tabs: they keep their full labels and the switch scrolls sideways on the narrowest phones */
+.adm-tabs .adm-seg { overflow-x: auto; scrollbar-width: none; }
+.adm-tabs .adm-seg::-webkit-scrollbar { display: none; }
+.adm-tabs .adm-seg button { flex: 1 0 auto; padding: .3rem .6rem; }
