@@ -2,7 +2,7 @@
 // Streak cards: 7, 14, 30, 50, 100 and 365 days in a row. Unit cards: a unit exam passed for the first time.
 // Certificates: a whole track (a course level such as English A1 or Python Basics: all sections with the same level)
 // finished, i.e. every section final in it passed. Everything is read from progress on this device, so it works offline.
-import type { CourseOutline } from "../content";
+import { partSections, type CourseOutline } from "../content";
 import { pathItems, doneChecker, FINAL_PREFIX } from "../lib/path";
 
 export const SHARE_STREAKS = [7, 14, 30, 50, 100, 365] as const;
@@ -37,10 +37,14 @@ export function tracksOf(course: CourseOutline): Track[] {
   return out;
 }
 
-/** Tracks whose every section final is done. */
+/** Tracks whose every section final is done. A track from a course's part (English A0) also needs at least one of its
+ * lessons really taken: learners who start English at A1 pass over A0 without earning its certificate. */
 export function doneTracks(course: CourseOutline, completed: Iterable<string>): Track[] {
-  const done = doneChecker(pathItems(course), completed);
-  return tracksOf(course).filter((t) => t.finals.every(done));
+  const list = [...completed];
+  const items = pathItems(course), done = doneChecker(items, list), taken = new Set(list);
+  const part = new Set(partSections(course.id));
+  return tracksOf(course).filter((t) => t.finals.every(done) && (!t.sections.every((s) => part.has(s))
+    || items.some((it) => it.kind === "lesson" && taken.has(it.id) && t.sections.includes(course.sections[it.section]?.id))));
 }
 
 /** What a finished run newly earned: tracks that were not done before it and are done after it. */
@@ -64,10 +68,16 @@ const memory = new Map<string, string>();
 const fallback: KV = { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => void memory.set(k, v) };
 const kv = (): KV => { try { return typeof localStorage !== "undefined" ? localStorage : fallback; } catch { return fallback; } };
 
+// The A0 English course ("abc") is now the start of English: its certificate and share keys move to "en".
+const fromAbc = (k: string) => k.replace(/^(track:|unit:)?abc:/, (_, pre = "") => `${pre}en:`);
 export function readShare(store: KV = kv()): ShareState {
   try {
     const p = JSON.parse(store.getItem(SHARE_STORAGE_KEY) ?? "null") as Partial<ShareState> | null;
-    return { seen: Array.isArray(p?.seen) ? p!.seen.filter((x) => typeof x === "string") : [], certs: p?.certs && typeof p.certs === "object" ? p.certs : {} };
+    const certs = p?.certs && typeof p.certs === "object" ? p.certs : {};
+    return {
+      seen: Array.isArray(p?.seen) ? p!.seen.filter((x) => typeof x === "string").map(fromAbc) : [],
+      certs: Object.fromEntries(Object.entries(certs).map(([k, v]) => [fromAbc(k), v])),
+    };
   } catch { return { seen: [], certs: {} }; }
 }
 const write = (s: ShareState, store: KV) => { try { store.setItem(SHARE_STORAGE_KEY, JSON.stringify(s)); } catch { /* storage full or blocked: offering again is harmless */ } };

@@ -23,6 +23,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   steps to earn it. Persian, Pashto and English text.
 
 ### Changed
+- **انگلیسی یک دوره شد:** A0 (الفبا و کلمه‌های اول) حالا بخش اولِ دورهٔ «زبان انگلیسی» است، نه دورهٔ جدا. کسی که از صفر
+  شروع می‌کند از الفبا شروع می‌کند و بی‌وقفه به A1 می‌رسد؛ کسی که کمی انگلیسی بلد است مستقیم از A1. پیشرفت، گواهی‌نامه و
+  کارت‌های قبلی A0 سر جایشان می‌مانند.
+- **English is one course** (`content/index.ts` `PARTS`): the A0 part (alphabet and first words, still in
+  `content/courses/abc` so its build script is unchanged) is shown and taken as the first two sections of English, its
+  lessons and unit files loaded with English. `CourseId` is now `code | en | ds` (`ContentId` keeps `abc` for the
+  folder); saves pointing at `abc` open English (`store` `withCourse`, `progress` schema), and an earned A0 certificate
+  and its share keys move from `abc:` to `en:` (`share/milestones` `readShare`). Onboarding: "from zero" starts at A0,
+  any other level marks the A0 section finals done so the path opens at A1; the A0 certificate needs at least one A0
+  lesson really taken. The English/A0 switch in the course sheet and the "go on to English" button are gone; the
+  course's description now reads A0 to C1.
 - **صفحهٔ مدیریت برای موبایل (روی #70):** سه زبانه (نمای کلی، کاربران، مدیران). در زبانهٔ کاربران مثل قبل اول ۱۰ کاربر تازه
   دیده می‌شوند و «نمایش همه» فهرست کامل را باز می‌کند؛ حالا با کارت روی گوشی، جدول روی صفحهٔ بزرگ، و فیلترها پشت یک دکمه.
 - **Admin page, mobile-first on top of #70** (`src/screens/Admin.tsx`, `src/screens/admin/`). Keeps #70's behaviour

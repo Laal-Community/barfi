@@ -33,17 +33,23 @@ describe("streak share milestones", () => {
 describe("tracks", () => {
   const en = getOutline("en", "fa"), code = getOutline("code", "fa");
   it("groups consecutive sections of one level into a track", () => {
-    const a1 = tracksOf(en)[0];
+    const a1 = tracksOf(en).find((t) => t.key === "en:a1-1")!;
     expect(a1.key).toBe("en:a1-1");
     expect(a1.sections).toEqual(["a1-1", "a1-2", "a1-3"]);
     expect(a1.finals).toEqual(["final-a1-1", "final-a1-2", "final-a1-3"]);
     expect(tracksOf(code)[0].sections).toEqual(["basics-1", "basics-2", "web"]);
-    expect(trackNameEn("en", tracksOf(en)[0].level)).toBe("English A1");
+    expect(trackNameEn("en", a1.level)).toBe("English A1");
+    expect(trackNameEn("en", tracksOf(en)[0].level)).toBe("English A0");
     expect(trackNameEn("code", tracksOf(code)[0].level)).toBe("Python Basics");
   });
   it("is done only when every section final in it is passed", () => {
     expect(doneTracks(en, ["final-a1-1", "final-a1-2"]).map((t) => t.key)).toEqual([]);
     expect(doneTracks(en, ["final-a1-1", "final-a1-2", "final-a1-3"]).map((t) => t.key)).toEqual(["en:a1-1"]);
+  });
+  it("gives the A0 certificate only to learners who took its lessons", () => {
+    const a0Lesson = en.units[en.sections[0].units[0]].lessons[0];
+    expect(doneTracks(en, ["final-a0-words"]).map((t) => t.key)).toEqual([]);
+    expect(doneTracks(en, [a0Lesson, "final-a0-words"]).map((t) => t.key)).toEqual(["en:abc"]);
   });
   it("reports only the tracks a run newly finished", () => {
     const before = ["final-a1-1", "final-a1-2"], after = [...before, "final-a1-3"];
@@ -150,5 +156,17 @@ describe("certificate progress (shown before the first certificate)", () => {
     const allA1 = trackProgress(en, ["final-a1-1", "final-a1-2", "final-a1-3"]).find((p) => p.track.key === "en:a1-1")!;
     expect(allA1.complete).toBe(true);
     expect(allA1.done).toBe(allA1.total);
+  });
+});
+
+describe("the A0 course is now the start of English", () => {
+  it("moves an earned A0 certificate and its share keys to English", () => {
+    const m = new Map<string, string>([["barfi-share-moments", JSON.stringify({ seen: ["track:abc:abc", "unit:abc:abc-1", "streak:7"], certs: { "abc:abc": { id: "BRF-1", day: "2026-12-01" } } })]]);
+    const s = readShare({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v) });
+    expect(s.certs).toEqual({ "en:abc": { id: "BRF-1", day: "2026-12-01" } });
+    expect(s.seen).toEqual(["track:en:abc", "unit:en:abc-1", "streak:7"]);
+    const en = getOutline("en", "fa");
+    expect(tracksOf(en)[0].key).toBe("en:abc");
+    expect(en.sections.slice(0, 2).map((x) => x.level)).toEqual(["A0", "A0"]);
   });
 });

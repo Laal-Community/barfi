@@ -155,8 +155,9 @@ describe("A0 starter: the alphabet", () => {
 
   it("stays at letter level on the difficulty curve: only taps and tracing, nothing derived or generated", async () => {
     for (const lang of LANGS) {
-      const c = await loadCourse("abc", lang);
+      const c = await loadCourse("en", lang);
       c.units.forEach((u, i) => {
+        if (!ALPHABET_UNITS.includes(u.id) && !WORD_UNITS.includes(u.id)) return;
         expect(tierOf(c, i), u.id).toBe(0);
         if (!ALPHABET_UNITS.includes(u.id)) return;
         u.lessons.forEach((id, k) => {
@@ -231,7 +232,7 @@ describe("A0 starter: first words", () => {
 
   it("stays at word level on the difficulty curve: tier 0, the lesson's own questions and nothing generated", async () => {
     for (const lang of LANGS) {
-      const c = await loadCourse("abc", lang);
+      const c = await loadCourse("en", lang);
       c.units.forEach((u, i) => {
         if (!WORD_UNITS.includes(u.id)) return;
         expect(tierOf(c, i), u.id).toBe(0);

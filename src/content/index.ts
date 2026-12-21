@@ -1,4 +1,4 @@
-import type { CourseId, CourseMeta, Lang, Lesson, UnitFile, UnitMoreText, Characters } from "./schema";
+import type { ContentId, CourseId, CourseMeta, Lang, Lesson, UnitFile, UnitMoreText, Characters } from "./schema";
 import type { Pack } from "./packs/collect";
 import charactersJson from "../../content/characters.json";
 import demoStringsJson from "../../content/demo-strings.json";
@@ -24,14 +24,35 @@ export interface Course extends CourseOutline {
 }
 
 const metas = Object.values(courseFiles);
+/** Content that opens another course: English starts with its A0 part (the alphabet and first words), kept in its own
+ * folder (content/courses/abc) but shown and taken as the first sections of English. Ids of lessons, chapters and
+ * section finals are unique across folders, so progress made in either part keeps working. */
+export const PARTS: Partial<Record<CourseId, ContentId[]>> = { en: ["abc"] };
+const asGroups = (m: CourseMeta) => m.groups ?? m.units.map((u) => ({ id: u.id, title: u.title, description: u.description, units: [u.id] }));
+function metaOf(id: CourseId): CourseMeta | undefined {
+  const own = metas.find((m) => m.id === id);
+  const parts = (PARTS[id] ?? []).map((p) => metas.find((m) => m.id === p)).filter((m): m is CourseMeta => !!m);
+  if (!own || !parts.length) return own;
+  const all = [...parts, own];
+  const sectionsOf = (m: CourseMeta) => m.sections ?? [{ id: m.id, level: m.name, title: m.name, description: m.name, units: m.units.map((u) => u.id) }];
+  return {
+    ...own,
+    sections: all.flatMap(sectionsOf),
+    units: all.flatMap((m) => m.units),
+    groups: all.some((m) => m.groups) ? all.flatMap(asGroups) : undefined,
+  };
+}
+/** The ids of a course's sections that come from its parts (English: its A0 sections). */
+export const partSections = (id: CourseId): string[] =>
+  (PARTS[id] ?? []).flatMap((p) => { const m = metas.find((x) => x.id === p); return m?.sections?.map((s) => s.id) ?? (m ? [m.id] : []); });
 const outlines = new Map<string, CourseOutline>();
 export function getOutline(id: CourseId, lang: Lang): CourseOutline {
   const k = `${id}:${lang}`;
   if (!outlines.has(k)) {
-    const meta = metas.find((m) => m.id === id);
+    const meta = metaOf(id);
     if (!meta) throw new Error(`Unknown course ${id}`);
     outlines.set(k, {
-      id: meta.id, name: meta.name[lang], speech: meta.speech,
+      id, name: meta.name[lang], speech: meta.speech,
       units: meta.units.map((u) => ({ id: u.id, title: u.title[lang], description: u.description[lang], lessons: u.lessons })),
       groups: meta.groups
         ? meta.groups.map((g) => ({ id: g.id, title: g.title[lang], description: g.description[lang], units: g.units.map((id) => meta.units.findIndex((u) => u.id === id)) }))
@@ -62,8 +83,14 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
   const hit = cache.get(k);
   if (hit) return Promise.resolve(hit);
   if (!pending.has(k)) {
-    const load = packFiles[`./packs/${id}-${lang}.ts`];
-    if (!load) return Promise.reject(new Error(`Unknown course ${k}`));
+    const loads = [id, ...(PARTS[id] ?? [])].map((c) => packFiles[`./packs/${c}-${lang}.ts`]);
+    if (loads.some((l) => !l)) return Promise.reject(new Error(`Unknown course ${k}`));
+    const load = () => Promise.all(loads.map((l) => l!())).then((packs): Pack => ({
+      ...packs[0],
+      lessons: Object.assign({}, ...packs.map((p) => p.lessons)),
+      unitFiles: Object.assign({}, ...packs.map((p) => p.unitFiles)),
+      more: Object.assign({}, ...packs.map((p) => p.more ?? {})),
+    }));
     pending.set(k, load().then((pack) => {
       const course: Course = { ...getOutline(id, lang), ...pack };
       cache.set(k, course);
@@ -81,11 +108,11 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
   return pending.get(k)!;
 }
 
-export const COURSE_IDS: CourseId[] = ["code", "en", "ds", "abc"];
-/** The courses a learner picks between. The English alphabet is the first part of English, not a course of its own. */
-export const PICK_COURSES: CourseId[] = ["code", "en", "ds"];
-/** The course a course belongs to in the picker: the alphabet belongs to English. */
-export const pickerCourse = (id: CourseId): CourseId => (id === "abc" ? "en" : id);
+export const COURSE_IDS: CourseId[] = ["code", "en", "ds"];
+/** The courses a learner picks between (English includes its A0 part). */
+export const PICK_COURSES: CourseId[] = COURSE_IDS;
+/** A saved course id as a course today: the old separate A0 course ("abc") is now the start of English. */
+export const asCourse = (id: string): CourseId => (id === "abc" ? "en" : id === "dsa" ? "code" : (COURSE_IDS as string[]).includes(id) ? (id as CourseId) : "code");
 /** The big unit (group) a chapter belongs to. */
 export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));
 /** The section a chapter belongs to. */

@@ -35,7 +35,7 @@ describe("practice sessions", () => {
     const c = await loadCourse("en", "fa");
     const none = { completed: [], srs: {}, mistakes: [] };
     expect(Object.values(practiceCounts(c, none, "2026-12-15", { speech: true, speaking: true })).every((n) => n === 0)).toBe(true);
-    const first = c.units[0].lessons[0];
+    const first = c.units.find((u) => u.id === "en-01")!.lessons[0];
     let srs = recordInDeck({}, `${first}#0`, false, "2026-12-15");
     srs = recordInDeck(srs, "not-a-question", false, "2026-12-15");
     const s = { completed: [first], srs, mistakes: [] };
