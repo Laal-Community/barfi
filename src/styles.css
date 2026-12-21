@@ -7,6 +7,16 @@
   --gold: #2f9c95; --gold-d: #23807a; --orange: #ef7d7f;
   --ink: #3b4252; --muted: #7b8496; --line: #e3e7ee; --line-d: #c9d0db; --bg: #fff; --soft: #f4f6fa; --card: #fff; --faint: #a3abba;
   --radius: 16px;
+  /* Safe areas: where the system bars (status bar, gesture handle or 3-button navigation bar) and cutouts cover the page.
+     Use these instead of env(safe-area-inset-*) everywhere (src/lib/safeArea.test.ts checks it).
+     env() is right on iOS Safari, desktop and newer Android WebViews; the Android app also pushes the real overlap
+     from the window insets (--sat/--sab/--sal/--sar, android/.../SafeAreaInsets.java), because the Android System
+     WebView often reports env() as 0 when the app draws edge to edge (Android 15+). Capacitor's own
+     --safe-area-inset-* is a third source. max() never adds them up, and on the web the variables are unset (0). */
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--sat, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--sab, 0px), var(--safe-area-inset-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--sal, 0px), var(--safe-area-inset-left, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--sar, 0px), var(--safe-area-inset-right, 0px));
   font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, sans-serif;
   color: var(--ink);
 }
@@ -76,7 +86,7 @@ img { max-width: 100%; }
 .stat.lang { border: 2px solid var(--line); border-radius: 12px; background: var(--card); padding: .2rem .7rem; font-size: .9rem; color: var(--ink); }
 .stat.fire.on { color: var(--orange); }
 .stat.gem { color: var(--blue); }
-.bottomnav { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; justify-content: space-around; background: var(--card); border-top: 2px solid var(--line); padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom)); }
+.bottomnav { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; justify-content: space-around; background: var(--card); border-top: 2px solid var(--line); padding: .35rem .5rem calc(.35rem + var(--safe-bottom)); }
 .nav-btn { display: flex; flex-direction: column; align-items: center; gap: .1rem; border: 2px solid transparent; background: none; border-radius: 12px; padding: .35rem .9rem; color: #a3abba; font-weight: 800; font-size: .78rem; }
 .nav-btn .icon { width: 1.7rem; height: 1.7rem; }
 .nav-btn.active { color: var(--blue); border-color: #a9cdf2; background: var(--blue-l); }
@@ -215,7 +225,7 @@ img { max-width: 100%; }
 /* Keep the close button, progress bar, combo and energy in view while a long lesson scrolls. */
 .session-top {
   position: sticky; top: 0; z-index: 15; background: var(--bg);
-  max-width: none; padding-top: calc(1.25rem + env(safe-area-inset-top));
+  max-width: none; padding-top: calc(1.25rem + var(--safe-top));
   padding-inline: max(1rem, calc((100% - 1000px) / 2 + 1rem));
   box-shadow: 0 2px 0 var(--line);
 }
@@ -223,10 +233,10 @@ img { max-width: 100%; }
 .progress span { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width .35s; box-shadow: inset 0 -5px 0 rgba(255,255,255,0) , inset 0 4px 0 rgba(255,255,255,.3); }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .exam-count { font-weight: 900; color: var(--muted); }
-.session-body { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 1.25rem 1rem 9rem; }
+.session-body { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 1.25rem 1rem calc(9rem + var(--safe-bottom)); }
 .session-foot {
   position: fixed; inset: auto 0 0 0; border-top: 2px solid var(--line); background: var(--card);
-  padding: 1rem max(1rem, calc((100vw - 640px) / 2)) calc(1rem + env(safe-area-inset-bottom));
+  padding: 1rem max(1rem, calc((100vw - 640px) / 2)) calc(1rem + var(--safe-bottom));
   display: flex; flex-direction: column; gap: .75rem; z-index: 20;
 }
 .session-foot:has(> .good) { background: var(--green-l); border-color: transparent; color: var(--green-d); }
@@ -302,7 +312,7 @@ img { max-width: 100%; }
 .try-it { margin-top: .5rem; }
 
 /* ---------- end screens & modal ---------- */
-.end-screen { position: relative; max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 3rem 1.25rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+.end-screen { position: relative; max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 3rem 1.25rem calc(2rem + var(--safe-bottom)); text-align: center; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
 .end-mascot { width: 220px; }
 @keyframes hop2 { 50% { transform: translateY(-14px); } }
 .end-screen h1 { font-size: 2rem; font-weight: 900; color: var(--gold-d); margin: 1rem 0 .25rem; }
@@ -317,7 +327,7 @@ img { max-width: 100%; }
 .confetti i { position: absolute; top: -12px; left: calc(var(--i) * 4.2%); width: 10px; height: 16px; border-radius: 3px; background: hsl(calc(195 + var(--i) * 6), calc(30% + var(--i) * 2%), 62%); animation: fall calc(2.2s + var(--i) * .05s) ease-in forwards; animation-delay: calc(var(--i) * .04s); }
 @keyframes fall { to { transform: translateY(105vh) rotate(calc(var(--i) * 90deg)); opacity: .2; } }
 .modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: grid; place-items: end center; }
-.modal-card { width: 100%; max-width: 520px; background: var(--card); border-radius: 24px 24px 0 0; padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); text-align: center; display: grid; gap: .75rem; animation: rise .2s ease-out; }
+.modal-card { width: 100%; max-width: 520px; background: var(--card); border-radius: 24px 24px 0 0; padding: 1.5rem 1.25rem calc(1.5rem + var(--safe-bottom)); text-align: center; display: grid; gap: .75rem; animation: rise .2s ease-out; }
 .modal-card img { width: 130px; margin: 0 auto; }
 .modal-card h3 { margin: 0; font-size: 1.4rem; }
 .modal-card p { margin: 0 0 .5rem; color: var(--muted); }
@@ -491,7 +501,7 @@ img { max-width: 100%; }
    the guide's box takes the free width and the screen's free height next to the bubble, from the top of the row to
    its bottom; the bubble keeps its own size and sits vertically centred against the guide. Framing is "auto": the
    whole body when the box is tall, head and shoulders when it is not (characterScene.ts). */
-.session-body:has(> .speech:not(.big):not(.done)) { display: flex; flex-direction: column; padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
+.session-body:has(> .speech:not(.big):not(.done)) { display: flex; flex-direction: column; padding-bottom: calc(7rem + var(--safe-bottom)); }
 .session-body > .speech:not(.big):not(.done) { flex: 1 1 auto; align-items: stretch; min-height: 0; }
 .session-body > .speech:not(.big):not(.done) > .bubble { align-self: center; flex: 0 1 auto; }
 .session-body > .speech:not(.big):not(.done) > .live3d { flex: 1 0 32%; min-width: 104px; max-width: 46%; min-height: 120px; max-height: 52vh; display: flex; align-items: flex-end; justify-content: center; align-self: stretch; }

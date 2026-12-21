@@ -14,5 +14,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BarfiAuthTabPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // Android 15+ draws the page under the status bar and the navigation bar. Tell the page how much they cover
+        // (--sat/--sab/--sal/--sar), since the WebView's env(safe-area-inset-*) is often 0 (SafeAreaInsets.java).
+        SafeAreaInsets.install(getBridge());
     }
 }
