@@ -125,6 +125,7 @@ barfi/
 - **پروژهٔ دیگر یا fork:** مقدارها را در Vercel (Settings → Environment Variables) یا به‌عنوان GitHub Actions secrets با همین نام‌ها بگذار؛ workflow آن‌ها را به مرحلهٔ ساخت می‌دهد و بر `.env.production` مقدم‌اند.
 - **اجرای محلی:** `.env.example` را به `.env.local` کپی کن و پر کن. اگر این دو متغیر نباشند، بخش حساب نشان داده نمی‌شود و برفی مثل قبل فقط محلی کار می‌کند.
 5. **ورود با Google:** در Authentication → Providers، Google را روشن کن (Client ID و Secret از Google Cloud). در کد برفی چیزی لازم نیست؛ برگشت به `window.location.origin + BASE_URL` است و باید در Redirect URLs باشد.
+6. **پشتیبان‌گیری:** هر شب یک نسخهٔ رمزگذاری‌شده از پایگاه داده گرفته می‌شود؛ راه‌اندازی، اجرای دستی و بازگردانی در [docs/BACKUPS.md](docs/BACKUPS.md) (به انگلیسی).
 
 ## استاد برفی (هوش مصنوعی)
 
