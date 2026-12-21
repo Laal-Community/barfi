@@ -1,5 +1,8 @@
-// The launch splash (web and the Android app): plays every time the app opens, for at least SPLASH_MIN_MS, and stays
-// up while the app is still loading. Its first frame is plain HTML/CSS in index.html (#splash: snowy sky, the name,
+// The launch splash (web and the Android app): plays EVERY time the app opens (each page load and reload, deep links,
+// an installed PWA launch, an Android cold start) for at least SPLASH_MIN_MS, and stays up while the app is still
+// loading. Nothing remembers that it was seen: no storage, cookie or session flag is read or written here, so it never
+// skips. The Android app also plays it again when it comes back after more than RESUME_REPLAY_MS in the background
+// (lib/native.ts -> replaySplash), as an overlay over the app, so the learner stays exactly where they were. Its first frame is plain HTML/CSS in index.html (#splash: snowy sky, the name,
 // the Laal Community footer), so it shows before any script. This module (in the main bundle; no three.js) adds the
 // live 3D Barfi from a lazily loaded chunk (splashScene.ts), or the still render of the same 3D model where WebGL
 // can't run, motion is reduced, or the model is slow to arrive. Never a flat picture moved with CSS.
@@ -18,6 +21,11 @@ export const SPLASH_GLB = "3d/splash/barfi-splash.glb";
 export const SPLASH_FACES = ["neutral", "blink", "surprised", "smile", "smile_blink", "grin", "grin_blink"] as const;
 /** When Barfi lifts his head in splash_notice_1 (s): a late start skips into the clip so the look-up is still seen. */
 export const NOTICE_LOOK_UP_S = 0.85;
+
+/** Back in the foreground (Android) after more than this in the background: the splash plays again (ms). */
+export const RESUME_REPLAY_MS = 60_000;
+/** Should the splash play again after `awayMs` in the background? */
+export const shouldReplay = (awayMs: number) => Number.isFinite(awayMs) && awayMs > RESUME_REPLAY_MS;
 
 /** How long to keep the splash up from `now` (ms since page start): the rest of the minimum, never less than 0. */
 export function exitDelay(now: number, min = SPLASH_MIN_MS): number {
@@ -43,11 +51,13 @@ import { hasWebGL, isGlb, isLowEnd } from "../three/support";
 
 interface SceneHandle { start(offset: number): void; setRunning(on: boolean): void; dispose(): void }
 
+/** One showing of the splash: the page load's, or a replay after the app comes back from the background. */
+interface Run { el: HTMLElement; t0: number; gone: boolean; finishing: boolean; scene: SceneHandle | null }
+
 let started = false;
-let finishing = false;
-/** The splash has left the screen (its fade-out began): nothing more is added to it. */
-let gone = false;
-let scene: SceneHandle | null = null;
+let run: Run | null = null;
+/** The splash exactly as index.html wrote it (before any script touched it), to play it again on a resume. */
+let markup: string | null = null;
 const now = () => (typeof performance !== "undefined" ? performance.now() : 0);
 
 function env(): SplashEnv {
@@ -61,36 +71,46 @@ export function startSplash(): void {
   if (started || typeof document === "undefined") return;
   started = true;
   const el = document.getElementById("splash");
-  const stage = el?.querySelector<HTMLElement>(".sp-stage");
-  if (!el || !stage) return;
+  if (!el) return;
+  markup = el.outerHTML;
+  play(el, 0);
+}
+
+function play(el: HTMLElement, t0: number): void {
+  const stage = el.querySelector<HTMLElement>(".sp-stage");
+  const r: Run = { el, t0, gone: false, finishing: false, scene: null };
+  run = r;
+  if (!stage) return;
+  const since = () => now() - t0;
   const e = env();
   let posterShown = false;
   const showPoster = () => { if (!posterShown && !el.classList.contains("sp-live")) { posterShown = true; el.classList.add("sp-still"); } };
   // the page's own CSS already faded the still in (a slow script): keep it on screen as this takes over
-  if (now() >= POSTER_AFTER_MS) showPoster();
+  if (since() >= POSTER_AFTER_MS) showPoster();
   el.classList.add("sp-js");
   if (!wants3D(e)) { showPoster(); return; }
-  const posterTimer = setTimeout(showPoster, Math.max(0, POSTER_AFTER_MS - now()));
+  const posterTimer = setTimeout(showPoster, Math.max(0, POSTER_AFTER_MS - since()));
   void (async () => {
     if (!hasWebGL()) { clearTimeout(posterTimer); showPoster(); return; }
     const glb = await fetchGlb();
-    if (gone) return;
+    if (r.gone) return;
     if (!glb) { clearTimeout(posterTimer); showPoster(); return; }
     const { createSplashScene } = await import("./splashScene");
-    if (gone) return;
+    if (r.gone) return;
     const lowEnd = isLowEnd();
     const handle = await createSplashScene(stage, glb, { lowEnd, dpr: Math.min(window.devicePixelRatio || 1, lowEnd ? 1.25 : 1.75), onLost: () => { el.classList.remove("sp-live"); showPoster(); } });
-    const at = now();
-    if (gone || !canSwapIn(at, posterShown)) { handle.dispose(); return; }
+    const at = since();
+    if (r.gone || !canSwapIn(at, posterShown)) { handle.dispose(); return; }
     clearTimeout(posterTimer);
-    scene = handle;
+    r.scene = handle;
     handle.start(noticeOffset(at));
-    // a hidden tab (or the app sent to the background) stops drawing
-    document.addEventListener("visibilitychange", () => scene?.setRunning(document.visibilityState !== "hidden"));
     el.classList.remove("sp-still");
     el.classList.add("sp-live");
   })().catch(() => { clearTimeout(posterTimer); showPoster(); });
 }
+
+// a hidden tab (or the app sent to the background) stops drawing
+if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => run?.scene?.setRunning(document.visibilityState !== "hidden"));
 
 async function fetchGlb(): Promise<ArrayBuffer | null> {
   try {
@@ -103,16 +123,35 @@ async function fetchGlb(): Promise<ArrayBuffer | null> {
   }
 }
 
+/** Leave once this run's minimum time is up (never sooner), then clean up. */
+function leave(r: Run, onHidden?: () => void): void {
+  if (r.finishing) return;
+  r.finishing = true;
+  setTimeout(() => {
+    r.gone = true;
+    onHidden?.();
+    r.el.classList.add("sp-hide");
+    setTimeout(() => { r.scene?.dispose(); r.scene = null; r.el.remove(); if (run === r) run = null; }, SPLASH_FADE_MS + 40);
+  }, exitDelay(now() - r.t0));
+}
+
 /** The app has drawn its first screen: leave once the minimum time is up (never sooner), then clean up. */
 export function finishSplash(onHidden?: () => void): void {
-  if (finishing || typeof document === "undefined") return;
-  finishing = true;
-  const el = document.getElementById("splash");
-  setTimeout(() => {
-    gone = true;
-    onHidden?.();
-    if (!el) return;
-    el.classList.add("sp-hide");
-    setTimeout(() => { scene?.dispose(); scene = null; el.remove(); }, SPLASH_FADE_MS + 40);
-  }, exitDelay(now()));
+  if (typeof document === "undefined" || !run) return;
+  leave(run, onHidden);
+}
+
+/** Play the splash again over the app as it is (the Android app back from the background: see shouldReplay). The
+ *  app underneath is not touched, so the learner is exactly where they left off when it fades. Returns false when
+ *  there is nothing to replay (no splash in the page) or one is already on screen. */
+export function replaySplash(): boolean {
+  if (typeof document === "undefined" || !markup || document.getElementById("splash")) return false;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = markup;
+  const el = tpl.content.firstElementChild as HTMLElement | null;
+  if (!el) return false;
+  document.body.prepend(el);
+  play(el, now());
+  leave(run!);
+  return true;
 }

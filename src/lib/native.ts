@@ -51,7 +51,16 @@ export async function startNative() {
     setTimeout(() => { void import("./deferredInvite").then((d) => d.runDeferredInvite()).catch(() => {}); }, 1500);
   });
   // Back in the foreground: save anything waiting (lessons finished offline) and refresh offline lessons.
-  App.addListener("resume", () => window.dispatchEvent(new Event("barfi:resume")));
+  // Back after more than a minute away: the launch splash plays again over the app as it is (the learner's screen,
+  // lesson and scroll stay where they were underneath), like a fresh open (src/splash/splash.ts).
+  let pausedAt = 0;
+  App.addListener("pause", () => { pausedAt = Date.now(); });
+  App.addListener("resume", () => {
+    const away = pausedAt ? Date.now() - pausedAt : 0;
+    pausedAt = 0;
+    void import("../splash/splash").then((s) => { if (s.shouldReplay(away)) s.replaySplash(); }).catch(() => {});
+    window.dispatchEvent(new Event("barfi:resume"));
+  });
   try {
     const st = await Network.getStatus();
     useNet.setState({ online: st.connected });

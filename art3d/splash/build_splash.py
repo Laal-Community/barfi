@@ -179,8 +179,8 @@ def notice(c, t):
     p = base_idle(c, t, amp=keys(t, [(0, 0.55), (0.95, 0.55), (1.6, 1.0)]))
     look = keys(t, [(0, 1), (0.8, 1), (1.06, 0, 'back')])
     read = keys(t, [(0, 0), (0.25, 2.5), (0.5, -1.0), (0.8, 1.0)]) * look
-    hx = 30 * look + read + keys(t, [(0, 0), (0.85, 0), (1.12, -9, 'out'), (1.6, -3, 'io')])
-    hy = keys(t, [(0, 0), (1.15, 0), (1.6, 8, 'io'), (2.4, 8), (3.0, 3, 'io')])
+    hx = LOOK_DOWN * look + read + keys(t, [(0, 0), (0.85, 0), (1.12, -9, 'out'), (1.6, -3, 'io')])
+    hy = keys(t, [(0, 0), (1.15, 0), (1.6, 8, 'io'), (2.4, 8), (3.0, 3, 'io')]) + WAVE_TILT * notice_wave(t)
     hz = keys(t, [(0, -4), (0.8, -4), (1.1, 0, 'out')])
     head(p, x=hx, y=hy, z=hz)
     p.addv('Spine2', x=6 * look); p.addv('Spine1', x=3 * look)
@@ -208,7 +208,15 @@ def idle_phone(t):
     b = 0.004 * sin(t, 3.0)
     return phone_matrix(P0 + Vector((0, 0, -0.012 + b)), TILT0 - 5)
 
-WAVE_C = Vector((0.27, -0.13, 0.62))
+# The waving (left) wrist. Barfi's arms are short (shoulder to wrist ~0.21) and his head is wide (|x| up to 0.27 at
+# cheek height, face front at y ~ -0.32), so the wave lives OUT TO THE SIDE of the cheek, a little forward, paw up and
+# turned to the viewer; the head tilts a touch away from it. Checked per frame by tools/wave_probe.py: no part of the
+# arm is ever hidden behind the head and it never touches the head or ears.
+WAVE_C = Vector([float(v) for v in os.environ.get('WAVE_C', '0.335,-0.17,0.55').split(',')])
+WAVE_SWAY = float(os.environ.get('WAVE_SWAY', '0.012'))      # wrist sway (out/in) during the wave, m
+WAVE_AIM = Vector([float(v) for v in os.environ.get('WAVE_AIM', '0.04,-0.05,0.1').split(',')])   # paw points up/out/forward
+WAVE_TILT = float(os.environ.get('WAVE_TILT', '-6'))         # head roll away from the waving paw while it is up, deg
+LOOK_DOWN = float(os.environ.get('LOOK_DOWN', '14'))   # head pitch while reading the phone; more and his chin meets his paw, deg
 CLIPS = {
     'splash_notice_1': (notice, notice_phone, notice_wave, 3.0, False),
     'splash_idle_1': (idle, idle_phone, lambda t: 0.0, 3.0, True),
@@ -242,9 +250,13 @@ for name, (fn, phone_fn, wave_fn, dur, loop) in CLIPS.items():
         for k, sg in (('L', 1), ('R', -1)):
             wr, aim = targets(PM, k)
             if k == 'L' and w > 0:
-                wc = WAVE_C + Vector((0.028 * math.sin(math.tau * (t - 1.72) / 0.42) * clamp01((t - 1.6) / 0.15), 0, 0))
-                wr = wr.lerp(wc, w)
-                aim = aim.lerp(wc + Vector((0.02 * math.sin(math.tau * (t - 1.72) / 0.42), -0.03, 0.1)), w)
+                sway = math.sin(math.tau * (t - 1.72) / 0.42) * clamp01((t - 1.6) / 0.15)
+                # sway only outward of the rest point, so the paw never swings in toward the cheek
+                wc = WAVE_C + Vector((WAVE_SWAY * (0.5 + 0.5 * sway), 0, 0.004 * sway))
+                # going up and coming down, the paw travels out to the side first (an arc), never across the face
+                arc = math.sin(math.pi * clamp01(w)) * 0.05
+                wr = wr.lerp(wc, w) + Vector((arc, -0.3 * arc, 0))
+                aim = aim.lerp(wc + WAVE_AIM + Vector((0.035 * sway, 0, 0)), w)
             key_empty(E['wrist' + k], Matrix.Translation(wr), f)
             key_empty(E['aim' + k], Matrix.Translation(aim), f)
             key_empty(E['pole' + k], Matrix.Translation(Vector((sg * 0.42, 0.12, 0.26))), f)

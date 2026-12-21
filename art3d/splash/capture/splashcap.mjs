@@ -4,7 +4,7 @@ const srv = await serve(process.env.ROOT ?? '/workspace/work/barfi-splash/dist',
 const [url, out, secs = '4.2', fps = '30', scheme = 'light'] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: scheme, hasTouch: true, isMobile: true });
+const ctx = await b.newContext({ viewport: { width: +(process.env.VW ?? 390), height: +(process.env.VH ?? 844) }, deviceScaleFactor: +(process.env.DPR ?? 2), serviceWorkers: 'block', colorScheme: scheme, hasTouch: (process.env.VW ?? 390) < 700, isMobile: (process.env.VW ?? 390) < 700 });
 const p = await ctx.newPage();
 const errs = [];
 p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

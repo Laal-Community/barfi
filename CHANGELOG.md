@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **صفحهٔ آغاز، نسخهٔ ۲:** نوشته‌ها با فونت‌های تمیز و واضح (وزیرمتن برای «برفی» و شعار، Inter برای نوشته‌های لاتین)،
+  برفی کمی کوچک‌تر و با فضای بیشتر، و دست تکان دادنش حالا کنار صورت و جلوتر است و دیگر پشت سرش نمی‌رود. صفحهٔ آغاز
+  هر بار پخش می‌شود و در برنامهٔ اندروید، اگر بیش از یک دقیقه بیرون بوده باشی، دوباره پخش می‌شود و تو همان‌جا می‌مانی.
+- **Splash v2:** typography rebuilt: the wordmark, tagline, "BARFI" and footer use self-hosted, subset, preloaded fonts
+  (Vazirmatn 800/400, Inter 600/500; `public/fonts/splash/`, about 10 KB, `font-display: block`), so there is no
+  fallback flash; crisp text with one shine sweep, no blur, glow or text-shadow. Barfi is about 65% of his old size on
+  screen. The wave in `splash_notice_1` now stays beside and in front of the head (it used to pass behind it), checked
+  per frame by `art3d/splash/wave_probe.py`, which `build.sh` runs. The splash never skips (no storage flag) and, in the
+  Android app, plays again over the current screen after more than 60 s in the background.
 - **صفحهٔ آغاز تازه:** هر بار که برنامه یا سایت باز می‌شود، حدود ۳ ثانیه برفیِ سه‌بعدی با گوشی‌اش دیده می‌شود: به گوشی
   نگاه می‌کند، سرش را بالا می‌آورد و تو را می‌بیند، تعجب می‌کند، پلک می‌زند، لبخند می‌زند و دست تکان می‌دهد؛ با برف،
   نور نرم و درخشش. پایین صفحه نشان لعل کامیونیتی و «Made with ❤️ by Laal Community» است.

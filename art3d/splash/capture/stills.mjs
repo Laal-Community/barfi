@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'; import { serve } from './serve.mjs';
-const srv = await serve('/workspace/work/splash3d/dist-local', 8815);
+const srv = await serve(process.env.ROOT ?? '/workspace/work/barfi-splash/dist', 8815);
 const out = process.argv[2];
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [name, o] of [['reduced', { reducedMotion: 'reduce' }], ['dark', { colorScheme: 'dark' }], ['nowebgl', {}]]) {

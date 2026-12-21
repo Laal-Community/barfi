@@ -47,6 +47,13 @@ In the app (`src/lib/sound.ts`) every sound goes through a master gain and a lim
 | `levelup`, `streak`, `achievement`, `goal`, `claim` | level up, streak milestone, achievement, daily goal, rewards |
 | `break` | a combo of 5 or more broke |
 
+## Fonts
+
+The launch splash (`index.html` `#splash`) uses tiny subsets of two open fonts, self-hosted in `public/fonts/splash/`
+with their licences (`art3d/splash/make_splash_fonts.py` builds them):
+[Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL Open Font License 1.1, also the app's font via
+`@fontsource-variable/vazirmatn`) and [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1).
+
 ## Images
 
 Character and mascot artwork in `public/img/` belongs to the Barfi project.
