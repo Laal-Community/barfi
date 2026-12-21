@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-21
+
+نسخهٔ اندروید 1702. دکمه‌ها و نوارهای پایین دیگر زیر نوار ناوبری اندروید نمی‌روند، به‌همراه گزارش فروش و خطاها در صفحهٔ مدیریت و پشتیبان‌گیری شبانه.
+Android versionCode 1702. Brings the navigation-bar fix (#76) to the app, plus admin sales and error reports, nightly backups and SEO files.
+
 ### Added
 - **گزارش فروش در صفحهٔ مدیریت:** زبانهٔ تازهٔ «فروش» با درآمد پرداخت‌شده، تعداد خریدها و خریداران، خریدهای در انتظار،
   ناموفق و نیازمند بررسی، نمودار درآمد روزانه، هفتگی و ماهانه، پرفروش‌ترین‌ها، و ۵۰ خرید تازه با ایمیل خریدار و دریافت CSV.
