@@ -7,41 +7,38 @@
 // live 3D Barfi from a lazily loaded chunk (splashScene.ts), or the still render of the same 3D model where WebGL
 // can't run, motion is reduced, or the model is slow to arrive. Never a flat picture moved with CSS.
 
-/** The splash shows at least this long from the moment the page started (ms). */
+/** Barfi (the live 3D, or the still render when the 3D can't come) stays on screen at least this long (ms). The clock
+ *  starts when he appears, never at navigation start: on a slow phone network the page itself can take seconds to
+ *  paint, and a clock started at navigation start had used up most of the minimum before anyone saw the splash. */
 export const SPLASH_MIN_MS = 3200;
-/** The 3D isn't drawing yet by now (slow network or phone): the still render of the model fades in instead (ms). */
-export const POSTER_AFTER_MS = 1200;
-/** After this, a late 3D model is not swapped in any more: the still stays until the splash leaves (ms). */
-export const LATE_SWAP_MS = 2000;
+/** Wait this long (from when the splash was first painted) for the 3D model to be ready before showing the still
+ *  render of it instead (ms). Before then the stage keeps its soft glow, never a picture that the 3D then replaces. */
+export const BARFI_WAIT_MS = 6000;
 /** The splash's own fade-out (ms; matches #splash.sp-hide in index.html). */
 export const SPLASH_FADE_MS = 420;
 /** The 3D splash model and its face textures (public/3d/splash/, runtime-cached by the service worker). */
 export const SPLASH_GLB = "3d/splash/barfi-splash.glb";
 /** The faces the splash clips use (faceSets/barfi-splash.json), so a first visit downloads only these. */
 export const SPLASH_FACES = ["neutral", "blink", "surprised", "smile", "smile_blink", "grin", "grin_blink"] as const;
-/** When Barfi lifts his head in splash_notice_1 (s): a late start skips into the clip so the look-up is still seen. */
-export const NOTICE_LOOK_UP_S = 0.85;
-
 /** Back in the foreground (Android) after more than this in the background: the splash plays again (ms). */
 export const RESUME_REPLAY_MS = 60_000;
 /** Should the splash play again after `awayMs` in the background? */
 export const shouldReplay = (awayMs: number) => Number.isFinite(awayMs) && awayMs > RESUME_REPLAY_MS;
 
-/** How long to keep the splash up from `now` (ms since page start): the rest of the minimum, never less than 0. */
-export function exitDelay(now: number, min = SPLASH_MIN_MS): number {
-  return Math.max(0, min - now);
+/** How long to keep the splash up from `now`: until Barfi has been on screen SPLASH_MIN_MS. `barfiAt` is when he
+ *  appeared (ms, same clock as `now`). Never less than 0. */
+export function exitDelay(now: number, barfiAt: number, min = SPLASH_MIN_MS): number {
+  return Math.max(0, barfiAt + min - now);
 }
 
-/** Where to start splash_notice_1 when the 3D is ready at `readyAt` ms: from the top when early, else part-way in so
- *  Barfi still looks up at you (about 1 s before the splash can leave). Seconds into the clip. */
-export function noticeOffset(readyAt: number, min = SPLASH_MIN_MS): number {
-  const left = (min - readyAt) / 1000;          // seconds until the splash may leave
-  const want = NOTICE_LOOK_UP_S + 1.1;          // look down a moment, look up, and smile for a second
-  return Math.max(0, Math.min(NOTICE_LOOK_UP_S - 0.25, want - left));
+/** How long, from `now`, to keep waiting for the 3D before the still render (`shownAt`: when the splash was painted). */
+export function stillDelay(now: number, shownAt: number, wait = BARFI_WAIT_MS): number {
+  return Math.max(0, shownAt + wait - now);
 }
 
-/** May a 3D model that became ready at `readyAt` still replace the still picture? */
-export const canSwapIn = (readyAt: number, posterShown: boolean) => !posterShown || readyAt < LATE_SWAP_MS;
+/** May a 3D model that became ready replace what is on screen? Only while the still is not up yet: once it is, it
+ *  stays (no pop from a picture to the 3D). */
+export const canSwapIn = (stillShown: boolean) => !stillShown;
 
 export interface SplashEnv { webgl: boolean; reducedMotion: boolean; saveData: boolean }
 /** The live 3D splash runs only with WebGL, normal motion, and no data saver; otherwise the still render. */
@@ -52,13 +49,25 @@ import { hasWebGL, isGlb, isLowEnd } from "../three/support";
 interface SceneHandle { start(offset: number): void; setRunning(on: boolean): void; dispose(): void }
 
 /** One showing of the splash: the page load's, or a replay after the app comes back from the background. */
-interface Run { el: HTMLElement; t0: number; gone: boolean; finishing: boolean; scene: SceneHandle | null }
+interface Run {
+  el: HTMLElement; shownAt: number; gone: boolean; finishing: boolean; scene: SceneHandle | null;
+  /** When Barfi appeared (3D or still), or null while he is still on his way. */
+  barfiAt: number | null;
+  /** The app asked the splash to leave (it has drawn its first screen) and is waiting for Barfi's time. */
+  wantLeave: boolean; onHidden?: () => void;
+}
 
 let started = false;
 let run: Run | null = null;
 /** The splash exactly as index.html wrote it (before any script touched it), to play it again on a resume. */
 let markup: string | null = null;
 const now = () => (typeof performance !== "undefined" ? performance.now() : 0);
+/** When the page's splash was first painted: index.html records it in the first animation frame after #splash
+ *  (window.__barfiSplashShown), so the clock starts when it is really on screen. */
+const pageShownAt = () => {
+  const t = (globalThis as { __barfiSplashShown?: number }).__barfiSplashShown;
+  return typeof t === "number" && Number.isFinite(t) ? t : now();
+};
 
 function env(): SplashEnv {
   const mm = (q: string) => typeof matchMedia === "function" && matchMedia(q).matches;
@@ -73,40 +82,44 @@ export function startSplash(): void {
   const el = document.getElementById("splash");
   if (!el) return;
   markup = el.outerHTML;
-  play(el, 0);
+  play(el, pageShownAt());
 }
 
-function play(el: HTMLElement, t0: number): void {
+function play(el: HTMLElement, shownAt: number): void {
   const stage = el.querySelector<HTMLElement>(".sp-stage");
-  const r: Run = { el, t0, gone: false, finishing: false, scene: null };
+  const r: Run = { el, shownAt, gone: false, finishing: false, scene: null, barfiAt: null, wantLeave: false };
   run = r;
-  if (!stage) return;
-  const since = () => now() - t0;
-  const e = env();
-  let posterShown = false;
-  const showPoster = () => { if (!posterShown && !el.classList.contains("sp-live")) { posterShown = true; el.classList.add("sp-still"); } };
-  // the page's own CSS already faded the still in (a slow script): keep it on screen as this takes over
-  if (since() >= POSTER_AFTER_MS) showPoster();
+  const appeared = () => { if (r.barfiAt === null) { r.barfiAt = now(); tryLeave(r); } };
+  let stillShown = false;
+  const showStill = () => {
+    if (stillShown || el.classList.contains("sp-live")) return;
+    stillShown = true; el.classList.add("sp-still"); appeared();
+  };
+  // the page's own CSS already faded the still in (a very slow script): keep it on screen as this takes over
+  if (stillDelay(now(), shownAt) === 0) showStill();
   el.classList.add("sp-js");
-  if (!wants3D(e)) { showPoster(); return; }
-  const posterTimer = setTimeout(showPoster, Math.max(0, POSTER_AFTER_MS - since()));
+  if (!stage || !wants3D(env())) { showStill(); return; }
+  const stillTimer = setTimeout(showStill, stillDelay(now(), shownAt));
+  const fallBack = () => { clearTimeout(stillTimer); showStill(); };
   void (async () => {
-    if (!hasWebGL()) { clearTimeout(posterTimer); showPoster(); return; }
+    if (!hasWebGL()) { fallBack(); return; }
     const glb = await fetchGlb();
     if (r.gone) return;
-    if (!glb) { clearTimeout(posterTimer); showPoster(); return; }
+    if (!glb) { fallBack(); return; }
     const { createSplashScene } = await import("./splashScene");
     if (r.gone) return;
     const lowEnd = isLowEnd();
-    const handle = await createSplashScene(stage, glb, { lowEnd, dpr: Math.min(window.devicePixelRatio || 1, lowEnd ? 1.25 : 1.75), onLost: () => { el.classList.remove("sp-live"); showPoster(); } });
-    const at = since();
-    if (r.gone || !canSwapIn(at, posterShown)) { handle.dispose(); return; }
-    clearTimeout(posterTimer);
+    const handle = await createSplashScene(stage, glb, { lowEnd, dpr: Math.min(window.devicePixelRatio || 1, lowEnd ? 1.25 : 1.75), onLost: () => { el.classList.remove("sp-live"); stillShown = false; showStill(); } });
+    if (r.gone || !canSwapIn(stillShown)) { handle.dispose(); return; }
+    clearTimeout(stillTimer);
     r.scene = handle;
-    handle.start(noticeOffset(at));
+    handle.start(0);              // he is ready before anyone could miss him: the notice clip plays from the top
     el.classList.remove("sp-still");
     el.classList.add("sp-live");
-  })().catch(() => { clearTimeout(posterTimer); showPoster(); });
+    // his time on screen counts from the first frame that shows him (the frame after this one has been painted)
+    requestAnimationFrame(() => requestAnimationFrame(appeared));
+    setTimeout(appeared, 1500);    // no frames (a hidden tab): never wait on them
+  })().catch(fallBack);
 }
 
 // a hidden tab (or the app sent to the background) stops drawing
@@ -123,16 +136,22 @@ async function fetchGlb(): Promise<ArrayBuffer | null> {
   }
 }
 
-/** Leave once this run's minimum time is up (never sooner), then clean up. */
+/** The app wants the splash gone: leave once Barfi has had his SPLASH_MIN_MS on screen (never sooner), then clean up. */
 function leave(r: Run, onHidden?: () => void): void {
-  if (r.finishing) return;
+  if (r.wantLeave) return;
+  r.wantLeave = true; r.onHidden = onHidden;
+  tryLeave(r);
+}
+
+function tryLeave(r: Run): void {
+  if (!r.wantLeave || r.finishing || r.barfiAt === null) return;
   r.finishing = true;
   setTimeout(() => {
     r.gone = true;
-    onHidden?.();
+    r.onHidden?.();
     r.el.classList.add("sp-hide");
     setTimeout(() => { r.scene?.dispose(); r.scene = null; r.el.remove(); if (run === r) run = null; }, SPLASH_FADE_MS + 40);
-  }, exitDelay(now() - r.t0));
+  }, exitDelay(now(), r.barfiAt));
 }
 
 /** The app has drawn its first screen: leave once the minimum time is up (never sooner), then clean up. */

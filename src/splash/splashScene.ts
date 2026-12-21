@@ -14,6 +14,9 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { FaceController } from "../three/faceController";
 import { SPLASH_FACES } from "./splash";
 
+/** The most to wait for the face textures once the model is parsed (ms). */
+const FACES_WAIT_MS = 2500;
+
 /** Camera (three.js, Y up): keep in sync with art3d/splash/render_poster.py so the still and the 3D line up. */
 export const CAM = { y: 0.53, d: 2.35, fov: 30 } as const;
 
@@ -160,6 +163,13 @@ export async function createSplashScene(host: HTMLElement, glb: ArrayBuffer, opt
     running = on;
     if (on) { last = 0; raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
   };
+  // his face textures arrive with him (preloaded by index.html, so this is usually instant): never show the model
+  // with a stand-in face that then changes. A face that is very late is not waited for forever.
+  await Promise.race([faces.ready.catch(() => undefined), new Promise((ok) => setTimeout(ok, FACES_WAIT_MS))]);
+  // compile the shaders and upload the textures now, while the stage still shows its glow: the first frame drawn
+  // after start() would otherwise freeze the page for up to a second on a phone, eating into his time on screen
+  try { mixer.update(0); faces.update(); resize(); place(0); renderer.compile(scene, camera); renderer.render(scene, camera); } catch { /* drawn on the first frame instead */ }
+
   return {
     start(offset) {
       host.appendChild(canvas);

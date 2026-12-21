@@ -43,6 +43,43 @@ describe("splash on repeat loads", () => {
     }
   });
 
+  it("counts the minimum from when the splash was painted and Barfi appeared, not from navigation start", async () => {
+    const s = await load();
+    // a slow phone network: 2.7 s pass before the page paints its first frame (index.html records it)
+    vi.advanceTimersByTime(2700);
+    (globalThis as { __barfiSplashShown?: number }).__barfiSplashShown = performance.now();
+    s.startSplash();
+    s.finishSplash();          // the app is already drawn underneath
+    vi.advanceTimersByTime(s.SPLASH_MIN_MS - 100);
+    expect(document.getElementById("splash")?.classList.contains("sp-hide"), "still up 3.1 s after it appeared").toBe(false);
+    vi.advanceTimersByTime(100 + s.SPLASH_FADE_MS + 100);
+    expect(document.getElementById("splash")).toBeNull();
+    delete (globalThis as { __barfiSplashShown?: number }).__barfiSplashShown;
+  });
+
+  it("waits for the 3D Barfi (up to the cap), then keeps him SPLASH_MIN_MS; the still only after the cap", async () => {
+    const s = await load();
+    // full motion and WebGL, but the model never arrives (a very weak network)
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }));
+    vi.stubGlobal("fetch", () => new Promise(() => {}));
+    vi.stubGlobal("WebGLRenderingContext", function WebGLRenderingContext() {});
+    const canvas = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = (() => ({ getExtension: () => null })) as unknown as typeof canvas;
+    try {
+      s.startSplash(); s.finishSplash();
+      const el = () => document.getElementById("splash");
+      vi.advanceTimersByTime(s.SPLASH_MIN_MS + 500);
+      expect(el()?.classList.contains("sp-hide"), "does not leave before Barfi appears").toBe(false);
+      expect(el()?.classList.contains("sp-still"), "no still before the cap").toBe(false);
+      vi.advanceTimersByTime(s.BARFI_WAIT_MS - s.SPLASH_MIN_MS - 500 + 10);
+      expect(el()?.classList.contains("sp-still"), "the still after the cap").toBe(true);
+      vi.advanceTimersByTime(s.SPLASH_MIN_MS - 100);
+      expect(el()?.classList.contains("sp-hide"), "the still stays the minimum").toBe(false);
+      vi.advanceTimersByTime(100 + s.SPLASH_FADE_MS + 100);
+      expect(el()).toBeNull();
+    } finally { HTMLCanvasElement.prototype.getContext = canvas; }
+  });
+
   it("never reads or writes storage, cookies or a 'seen' flag", () => {
     const files = [join(ROOT, "src/splash/splash.ts"), join(ROOT, "src/splash/splashScene.ts")];
     for (const f of files) {
