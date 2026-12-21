@@ -17,6 +17,9 @@ const base = process.env.BASE_PATH ?? "/";
 const android = process.env.BARFI_ANDROID === "1";
 /** The oldest WebView the Android app supports (Capacitor 9: Android 8+, Chrome 60+). */
 const ANDROID_TARGETS = ["chrome >= 60", "android >= 60"];
+// `npm run build:ios` (BARFI_IOS=1) builds the copy that ships inside the iOS app: no service worker, and JavaScript and
+// CSS lowered for the oldest WKWebView the app supports (Capacitor 9: iOS 16).
+const ios = process.env.BARFI_IOS === "1";
 
 const reEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 
@@ -36,8 +39,8 @@ export default defineConfig(({ mode }) => ({
     // /robots.txt and /sitemap.xml for search engines, listing this build's public pages (src/build/seo.ts).
     seoFiles(process.env),
     VitePWA({
-      // The Android app ships every file in the APK and registers no service worker.
-      disable: android,
+      // The Android and iOS apps ship every file inside the app and register no service worker.
+      disable: android || ios,
       registerType: "autoUpdate",
       includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
@@ -105,6 +108,10 @@ export default defineConfig(({ mode }) => ({
   // Lessons load per course and language as separate chunks; the service worker precaches them all for offline use.
   // Android: the modern chunks go to WebViews that pass the legacy plugin's modern check (Chrome 64+), so they are
   // lowered to ES2018 for those; older WebViews get the legacy chunks.
-  build: { chunkSizeWarningLimit: 500, ...(android ? { target: ["chrome64"], cssTarget: ["chrome60"] } : {}) },
+  // iOS: Safari 16.0 (iOS 16) is the oldest WebView the app runs in.
+  build: {
+    chunkSizeWarningLimit: 500,
+    ...(android ? { target: ["chrome64"], cssTarget: ["chrome60"] } : ios ? { target: ["safari16"], cssTarget: ["safari16"] } : {}),
+  },
   test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
 }));
