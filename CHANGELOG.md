@@ -19,6 +19,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   passed lesson on a day whose streak was already extended but not yet celebrated plays it, rolling from yesterday's
   count (`streakFrom`). Daily streak days also get confetti on the stamp. Tests: `lib/streakMoment.test.ts`
   (shield-covered day 6 regression), `celebrate/EndSequence.test.tsx`.
+- **پاسخ سؤال‌های درست/نادرست دیگر قابل حدس نیست:** در محتوا، جملهٔ نادرست معمولاً پیش از اصلاح درستش آمده بود، برای همین
+  «اولی همیشه نادرست و دومی همیشه درست» بود. حالا هر بار که درس یا امتحان باز می‌شود، ترتیب سؤال‌ها تازه چیده می‌شود و
+  دو سؤال درست/نادرست تا جای ممکن پشت سر هم نمی‌آیند. خود سؤال‌ها و پیشرفت تو همان است.
+- **True/false answers are no longer predictable by position** (owner report, 2026-12-21: "the first one is always
+  false and the second one is always true"). Content puts the false statement before its true correction (346 lesson
+  files read F then T), and sessions asked questions in authored order. Every session (lessons, reviews, exams,
+  practice) now orders its questions with a per-session seed (`lib/questionOrder.ts`): only question steps move and
+  only into question slots; word work stays before sentence work (true/false counts as word work); reading questions
+  stay after their text; two true/false items are kept apart when possible, so a correction never directly follows
+  its statement. Same questions, same ids (mistakes and spaced repetition unchanged). The True/False buttons keep
+  their places. Across the real courses the first true/false item asked in a mixed lesson was false 62% of the time
+  and the second true 72%; now each position is about half and half over seeded sessions
+  (`lib/questionOrder.test.ts`).
 
 ## [0.17.2] - 2026-12-21
 
