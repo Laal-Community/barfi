@@ -9,6 +9,7 @@ import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 import { inviteConfig } from "./src/build/inviteConfig.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
+import { splashPreload } from "./src/build/splashPreload.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
@@ -27,6 +28,8 @@ export default defineConfig(({ mode }) => ({
     react(),
     // Plain colour fallbacks in front of color-mix() for browsers and WebViews that do not know it (all builds).
     cssFallbacks(),
+    // The splash scene and three.js start downloading with the page (src/build/splashPreload.ts).
+    splashPreload(base),
     // Android app only: transpiled + polyfilled chunks for WebViews without modern JavaScript (loaded only there).
     android && legacy({ targets: ANDROID_TARGETS, modernTargets: ["chrome >= 64"], modernPolyfills: true }),
     // Public /privacy and /terms pages (static HTML) and the Google Search Console verification tag (src/legal/plugin.ts).
@@ -68,7 +71,8 @@ export default defineConfig(({ mode }) => ({
         // file answers a range request with a full 200, which Safari rejects. They get their own cache instead, which
         // answers ranges with 206 and fills on first play (the app fetches them all once audio is unlocked). The app asks for
         // them with ?v=SFX_VERSION (src/lib/sound.ts), so changed sounds get new URLs and never come stale from this cache.
-        globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}"],
+        // + the launch splash's 3D model and its face textures, so a repeat visit has Barfi at once (and offline).
+        globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}", "3d/splash/*.glb", "3d/faces/barfi-splash-face-*.jpg"],
         globIgnores: ["**/*.woff"],
         runtimeCaching: [
           {

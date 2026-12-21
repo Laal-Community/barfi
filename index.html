@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The launch splash's 3D Barfi starts downloading with the page, in parallel and first: the model, the face
+       textures his clips use (src/splash/splash.ts SPLASH_GLB, SPLASH_FACES; faceSets/barfi-splash.json), and the
+       splash scene's code with three.js (modulepreload links added here at build time: src/build/splashPreload.ts).
+       All are local files (also inside the Android app) and precached by the service worker (vite.config.ts). -->
+  <link rel="preload" href="%BASE_URL%3d/splash/barfi-splash.glb" as="fetch" type="model/gltf-binary" crossorigin fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-neutral.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-surprised.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-smile.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-smile_blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-grin.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-grin_blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+  <!-- splash-modulepreload -->
   <meta name="theme-color" content="#3b78c2">
   <script>
     // A Google sign-in started in the Barfi app can end on this website instead of the bridge page that hands it to
@@ -133,7 +146,7 @@
     #splash .sp-stage::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 1.5%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(47, 92, 160, .22), rgba(47, 92, 160, 0)); }
     #splash .sp-poster, #splash .sp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     #splash .sp-poster { opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .45s ease-out, transform .6s cubic-bezier(.2, .9, .3, 1.15); }
-    #splash:not(.sp-js) .sp-poster { animation: sp-show .5s 1.2s ease-out both; }
+    #splash:not(.sp-js) .sp-poster { animation: sp-show .5s 6s ease-out both; } /* no script yet by BARFI_WAIT_MS: the still */
     #splash.sp-still .sp-poster { opacity: 1; transform: none; }
     #splash.sp-live .sp-poster { display: none; }
     #splash .sp-canvas { animation: sp-show .45s ease-out both; }
@@ -201,6 +214,9 @@
   </div>
   <!-- Shown until the app starts (and to crawlers that do not run JavaScript): links to the public legal pages,
        which Google's OAuth verification requires on the home page. React replaces it on first render. -->
+  <!-- When the splash is really on screen (the first frame drawn after it): its minimum time counts from here, not
+       from navigation start (src/splash/splash.ts pageShownAt). -->
+  <script>requestAnimationFrame(function () { window.__barfiSplashShown = performance.now(); });</script>
   <div id="app"><footer class="legal-links static-legal" dir="ltr"><a href="%BASE_URL%privacy">Privacy Policy · پالیسی حریم خصوصی</a> · <a href="%BASE_URL%terms">Terms of Service · شرایط استفاده</a></footer></div>
   <noscript>برای استفاده از برفی، JavaScript را فعال کن.</noscript>
   <script type="module" src="/src/main.tsx"></script>

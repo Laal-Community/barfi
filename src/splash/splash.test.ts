@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { canSwapIn, exitDelay, LATE_SWAP_MS, noticeOffset, NOTICE_LOOK_UP_S, SPLASH_FACES, SPLASH_GLB, SPLASH_MIN_MS, wants3D } from "./splash";
+import { BARFI_WAIT_MS, canSwapIn, exitDelay, SPLASH_FACES, SPLASH_GLB, SPLASH_MIN_MS, stillDelay, wants3D } from "./splash";
 import { FACE_SETS, TIMELINES } from "../three/faces";
 
 const ROOT = join(__dirname, "..", "..");
@@ -11,23 +11,23 @@ const glbJson = (file: string) => {
 };
 
 describe("splash timing", () => {
-  it("stays at least SPLASH_MIN_MS (about 3.2 s) from page start, and never longer than needed after that", () => {
+  it("keeps Barfi on screen at least SPLASH_MIN_MS (about 3.2 s) from when he APPEARS, not from navigation start", () => {
     expect(SPLASH_MIN_MS).toBeGreaterThanOrEqual(3000);
     expect(SPLASH_MIN_MS).toBeLessThanOrEqual(3500);
-    expect(exitDelay(400)).toBe(SPLASH_MIN_MS - 400);
-    expect(exitDelay(SPLASH_MIN_MS)).toBe(0);
-    expect(exitDelay(9000)).toBe(0); // a slow load: leaves as soon as the app is drawn
+    // a slow phone network: the page painted at 2.7 s and Barfi came at 3.1 s; the old clock (from 0) left at 3.2 s
+    expect(exitDelay(3100, 3100)).toBe(SPLASH_MIN_MS);
+    expect(exitDelay(5000, 3100)).toBe(SPLASH_MIN_MS - 1900);
+    expect(exitDelay(9000, 3100)).toBe(0); // the app was slower still: leave as soon as it is drawn
   });
-  it("plays the notice clip from the top when the 3D is early, and skips in (still showing the look-up) when late", () => {
-    expect(noticeOffset(300)).toBe(0);
-    const late = noticeOffset(1800);
-    expect(late).toBeGreaterThan(0);
-    expect(late).toBeLessThan(NOTICE_LOOK_UP_S); // he still lifts his head on screen
+  it("waits up to BARFI_WAIT_MS (about 6 s) after the splash is painted for the 3D, then shows the still", () => {
+    expect(BARFI_WAIT_MS).toBeGreaterThanOrEqual(5000);
+    expect(BARFI_WAIT_MS).toBeLessThanOrEqual(7000);
+    expect(stillDelay(2700, 2700)).toBe(BARFI_WAIT_MS);
+    expect(stillDelay(2700 + BARFI_WAIT_MS + 1, 2700)).toBe(0);
   });
-  it("never swaps a late model in over the still picture right before leaving", () => {
-    expect(canSwapIn(1500, true)).toBe(true);
-    expect(canSwapIn(LATE_SWAP_MS + 1, true)).toBe(false);
-    expect(canSwapIn(5000, false)).toBe(true); // nothing on screen yet: the 3D is better than nothing
+  it("never swaps a late model in over the still picture", () => {
+    expect(canSwapIn(false)).toBe(true);
+    expect(canSwapIn(true)).toBe(false);
   });
   it("uses the still render of the 3D model without WebGL, with reduced motion, or with data saver", () => {
     expect(wants3D({ webgl: true, reducedMotion: false, saveData: false })).toBe(true);
