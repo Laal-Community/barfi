@@ -21,6 +21,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   certificate yet, the certificates page draws a sample certificate (the learner's name, their next level, a "Sample"
   ribbon), their progress toward it (units finished of the level's units, or "only the final exam is left") and three
   steps to earn it. Persian, Pashto and English text.
+- **پشتیبان‌گیری خودکار پایگاه داده:** هر شب ساعت ۲ بامداد به وقت کابل، یک نسخهٔ رمزگذاری‌شده از حساب‌ها و پیشرفت
+  یادگیرنده‌ها در GitHub Actions ذخیره می‌شود و ۹۰ روز می‌ماند. راهنما در `docs/BACKUPS.md`.
+- **Nightly database backups** (`.github/workflows/db-backup.yml`, `scripts/db-backup.sh`, `scripts/db-restore.sh`,
+  `docs/BACKUPS.md`): at 21:30 UTC (02:00 Kabul) and on demand, `pg_dump -Fc` of the `public` schema and the `public`
+  and `auth` data (plus pg_cron jobs), encrypted with `gpg --symmetric` AES256 and kept as a 90-day artifact. Needs the
+  `SUPABASE_DB_URL` and `BACKUP_PASSPHRASE` repository secrets; fails clearly without them. The restore script loads a
+  backup into a new Supabase project.
+- **CI runs the tests** (`.github/workflows/ci.yml`): `npm ci`, `npm run typecheck` and `npm test` on every push and
+  pull request to `main`.
 
 ### Changed
 - **انگلیسی یک دوره شد:** A0 (الفبا و کلمه‌های اول) حالا بخش اولِ دورهٔ «زبان انگلیسی» است، نه دورهٔ جدا. کسی که از صفر

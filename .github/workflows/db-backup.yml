@@ -1,0 +1,90 @@
+name: Database backup
+
+# Nightly encrypted dump of the Supabase database (public + auth schemas). See docs/BACKUPS.md.
+on:
+  schedule:
+    - cron: "30 21 * * *" # 21:30 UTC = 02:00 in Kabul (UTC+4:30)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # pg_dump must be at least the server's major version; the job checks the server and installs a newer
+      # client if Supabase has moved on.
+      PG_MAJOR: "17"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          missing=0
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Repository secret SUPABASE_DB_URL is missing. Add the Supabase session pooler connection string under Settings → Secrets and variables → Actions (see docs/BACKUPS.md)."
+            missing=1
+          fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::Repository secret BACKUP_PASSPHRASE is missing. Add a long random passphrase under Settings → Secrets and variables → Actions (see docs/BACKUPS.md)."
+            missing=1
+          fi
+          [ "$missing" = 0 ] || exit 1
+          # Secrets are masked whole by GitHub; also mask the password inside the URL, raw and URL-decoded.
+          rest="${SUPABASE_DB_URL#*://}"
+          userinfo="${rest%@*}"
+          if [ "$userinfo" != "$rest" ] && [ "${userinfo#*:}" != "$userinfo" ]; then
+            pw="${userinfo#*:}"
+            echo "::add-mask::$pw"
+            pw_dec="$(printf '%b' "${pw//%/\\x}")"
+            [ -z "$pw_dec" ] || echo "::add-mask::$pw_dec"
+          fi
+          echo "::add-mask::$BACKUP_PASSPHRASE"
+
+      - name: Install PostgreSQL client (PGDG)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends "postgresql-client-$PG_MAJOR"
+          # Use the server's major version if it is newer than PG_MAJOR.
+          num="$(PGSSLMODE=require "/usr/lib/postgresql/$PG_MAJOR/bin/psql" --dbname="$SUPABASE_DB_URL" -XAtc 'show server_version_num' 2>/dev/null || true)"
+          major="$PG_MAJOR"
+          if [ -n "$num" ] && [ $((num / 10000)) -gt "$PG_MAJOR" ]; then
+            major=$((num / 10000))
+            echo "Server is PostgreSQL $major; installing the matching client."
+            sudo apt-get install -y -q --no-install-recommends "postgresql-client-$major"
+          fi
+          echo "PG_BIN=/usr/lib/postgresql/$major/bin" >>"$GITHUB_ENV"
+          "/usr/lib/postgresql/$major/bin/pg_dump" --version
+
+      - name: Dump and encrypt
+        id: dump
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          OUT_DIR: backup-out
+        run: bash scripts/db-backup.sh
+
+      - name: Upload encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.dump.outputs.name }}
+          path: ${{ steps.dump.outputs.file }}
+          retention-days: 90
+          compression-level: 0 # already compressed and encrypted
+          if-no-files-found: error
