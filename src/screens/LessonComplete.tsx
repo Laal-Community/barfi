@@ -65,6 +65,9 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
   // cards and certificates the run earned come last either way.
   const queue = () => [...(steps.length ? [] : [sum.levelAfter > sum.levelBefore ? "level" : null, streakOverlay]), result.shares?.length ? "share" : null].filter(Boolean) as Overlay[];
   const [pending, setPending] = useState(queue);
+  // The day's streak moment counts as seen only once its screen is up (the sequence's streak step or a streak card).
+  const markStreak = () => useStore.getState().markStreakShown(sum.day);
+  useEffect(() => { if (overlay === "daily" || overlay === "streak") markStreak(); }, [overlay]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // How the end feels in the hand: a failed exam is an error buzz, a finished unit the heavy success, any other finished
   // lesson a medium tap (the sequence then adds its own beats: level up, streak).
@@ -110,10 +113,11 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       <EndSequence steps={steps} big={tier === "unit" || tier === "perfect"}
         title={tier === "unit" ? t.unitComplete : tier === "perfect" ? c.perfectTitle : c.titles[(r.total + result.correct) % c.titles.length]}
         xp={r.total} accuracy={result.accuracy} secs={result.secs} xpBefore={Math.max(0, xpAfter - r.total)} xpAfter={xpAfter}
-        avgAccuracy={avgAccuracy} courseName={course} streakBefore={sum.streakBefore} streakAfter={sum.streakAfter}
+        avgAccuracy={avgAccuracy} courseName={course} streakBefore={sum.streakFrom} streakAfter={sum.streakAfter}
         milestoneGems={sum.milestoneGems} history={s.history ?? {}} firstName={first}
         extras={extras.length ? extras : undefined}
         shareText={(step) => (step === "streak" ? c.shareStreak(fd(sum.streakAfter)) : c.shareXp(fd(r.total), fd(sum.streakAfter)))}
+        onStreakShown={markStreak}
         onDone={() => { setInSequence(false); if (pending.length) { setOverlay(pending[0]); setPending(pending.slice(1)); } else onExit(); }} />
     );
   }
@@ -163,7 +167,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       {overlay === "level" && <LevelUp level={sum.levelAfter} xp={s.xp} onDone={closeOverlay} />}
       {overlay === "streak" && sum.streakMilestone && <StreakMilestone days={sum.streakMilestone} gems={sum.milestoneGems} onDone={closeOverlay} />}
       {overlay === "share" && result.shares && <Suspense fallback={null}><ShareMoments moments={result.shares} onDone={closeOverlay} /></Suspense>}
-      {overlay === "daily" && <DailyStreak from={sum.streakBefore} to={sum.streakAfter} history={s.history ?? {}} onDone={closeOverlay} />}
+      {overlay === "daily" && <DailyStreak from={sum.streakFrom} to={sum.streakAfter} history={s.history ?? {}} onDone={closeOverlay} />}
     </section>
   );
 }

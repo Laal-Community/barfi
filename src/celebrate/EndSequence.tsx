@@ -51,6 +51,8 @@ export interface EndSequenceProps {
   extras?: ReactNode;
   /** Text for the share button on each step. */
   shareText(step: Step): string;
+  /** The streak step is on screen: the day's streak moment has been seen (store.markStreakShown). */
+  onStreakShown?(): void;
   onDone(): void;
 }
 
@@ -225,14 +227,18 @@ const FlyingCoin = () => (
 
 // ---------- 3. streak ----------
 
-function Streak({ state, streakBefore, streakAfter, history, milestoneGems }: StepProps) {
+function Streak({ state, streakBefore, streakAfter, history, milestoneGems, onStreakShown }: StepProps) {
   const c = useC();
   const flame = useRef<HTMLDivElement>(null);
   const stamp = useRef<HTMLSpanElement>(null);
+  // Only now, with the streak step on screen, does today's celebration count as seen (see lib/streakMoment).
+  const shown = useRef(onStreakShown);
+  useEffect(() => { shown.current?.(); }, []);
   const milestone = isStreakMilestone(streakAfter);
   useOnBeat(state, "ignite", () => { sfx.streak(); feel.ignite(streakAfter); if (!state.instant) burst(flame.current, milestone ? 1.6 : 1.1, FIRE); });
   useOnBeat(state, "roll", () => { if (!state.instant) sfx.tick(); });
-  useOnBeat(state, "stamp", () => { feel.stamp(); sfx.match(); if (!state.instant) sparkle(stamp.current, FIRE); });
+  // Today's circle is stamped: confetti on every streak day (milestones add their bigger burst on "burst").
+  useOnBeat(state, "stamp", () => { feel.stamp(); sfx.match(); if (!state.instant) { sparkle(stamp.current, FIRE); if (!milestone) confetti(70, FIRE); } });
   useOnBeat(state, milestone ? "burst" : "stamp", () => {
     if (!milestone) return;
     feel.milestone(streakAfter); sfx.achievement();

@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **جشن روزهای پیاپی دیگر گم نمی‌شود:** اگر پایان درس پیش از رسیدن به صفحهٔ شعلهٔ روزهای پیاپی بسته یا دوباره باز می‌شد،
+  جشن آن روز از دست می‌رفت و درس بعدی هم آن را نشان نمی‌داد. حالا روز فقط وقتی «دیده‌شده» حساب می‌شود که صفحهٔ روزهای
+  پیاپی واقعاً دیده شود، و اگر دیده نشده باشد، درس موفق بعدی همان روز آن را نشان می‌دهد (مثلاً از ۵ به ۶). در هر روز
+  پیاپی کاغذ رنگی هم می‌ریزد.
+- **The daily streak celebration is no longer lost** (owner report, 2026-12-21: day 6, no streak animation). The day
+  was marked as celebrated in `finishRun` when the lesson ended, before the streak step was on screen, and only a run
+  that itself grew the streak could show it. A lesson end that never reached the streak step (the app closed,
+  reloaded or killed first) used up the day, and later lessons that day could not show it. Now the streak screen
+  marks the day itself (`markStreakShown`, from the end sequence's streak step or the daily/milestone card), and a
+  passed lesson on a day whose streak was already extended but not yet celebrated plays it, rolling from yesterday's
+  count (`streakFrom`). Daily streak days also get confetti on the stamp. Tests: `lib/streakMoment.test.ts`
+  (shield-covered day 6 regression), `celebrate/EndSequence.test.tsx`.
+
 ## [0.17.2] - 2026-12-21
 
 نسخهٔ اندروید 1702. دکمه‌ها و نوارهای پایین دیگر زیر نوار ناوبری اندروید نمی‌روند، به‌همراه گزارش فروش و خطاها در صفحهٔ مدیریت و پشتیبان‌گیری شبانه.
