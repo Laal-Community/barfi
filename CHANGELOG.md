@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.3] - 2026-12-21
+
+نسخهٔ اندروید 1703. جشن روزهای پیاپی دیگر گم نمی‌شود، و ترتیب سؤال‌ها در هر درس تازه چیده می‌شود تا پاسخ درست/نادرست قابل حدس نباشد.
+Android versionCode 1703. Brings the streak-celebration fix (#78) and the per-session question order (#79) to the app.
+
 ### Fixed
 - **جشن روزهای پیاپی دیگر گم نمی‌شود:** اگر پایان درس پیش از رسیدن به صفحهٔ شعلهٔ روزهای پیاپی بسته یا دوباره باز می‌شد،
   جشن آن روز از دست می‌رفت و درس بعدی هم آن را نشان نمی‌داد. حالا روز فقط وقتی «دیده‌شده» حساب می‌شود که صفحهٔ روزهای
@@ -32,6 +37,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   their places. Across the real courses the first true/false item asked in a mixed lesson was false 62% of the time
   and the second true 72%; now each position is about half and half over seeded sessions
   (`lib/questionOrder.test.ts`).
+
+### Changed
+- **راهنمای انتشار و ابزار امضا در مخزن:** مراحل ساختن، امضا، بررسی و انتشار نسخهٔ اندروید (GitHub و AppKhana) حالا در
+  `docs/RELEASING.md` نوشته شده و ابزارهایش در `scripts/release/` است. کلید امضا و رمزهایش هرگز در مخزن نمی‌آید.
+- **Release tooling and docs in the repo** (`docs/RELEASING.md`, `scripts/release/`): `sign-apk.sh` signs the unsigned
+  CI APK with apksigner (keystore, alias and passwords from env vars only) and checks signer and alignment;
+  `zipalign_check.py`, `verify-apk.py` (androguard: package, versionName/versionCode, not debuggable, signer) and the
+  pre-merge `check.sh`. The release workflow no longer attaches a debug-signed APK when the `ANDROID_KEYSTORE_*`
+  secrets are missing, so `releases/latest/download/barfi.apk` stays release-signed. `.gitignore` keeps keystores,
+  `keystore.properties` and `.idsig` files out.
 
 ## [0.17.2] - 2026-12-21
 
