@@ -137,3 +137,17 @@ export function runShareMoments(r: {
   const fresh = new Set(unseen(out.map(momentKey), store));
   return out.filter((m) => fresh.has(momentKey(m)));
 }
+
+export interface TrackProgress { track: Track; done: number; total: number; finalsLeft: number; complete: boolean }
+/** How far the learner is in each certificate track of a course: units finished (every lesson, review and exam of
+ * the unit), out of the track's units, and how many section finals are still to pass. */
+export function trackProgress(course: CourseOutline, completed: Iterable<string>): TrackProgress[] {
+  const items = pathItems(course), done = doneChecker(items, completed);
+  return tracksOf(course).map((track) => {
+    const secs = course.sections.length ? course.sections.filter((s) => track.sections.includes(s.id)) : [{ units: course.units.map((_, i) => i) }];
+    const units = secs.flatMap((s) => s.units);
+    const finished = units.filter((u) => items.every((it) => it.unit !== u || ("scope" in it && it.scope) || done(it.id))).length;
+    const finalsLeft = track.finals.filter((f) => !done(f)).length;
+    return { track, done: finished, total: units.length, finalsLeft, complete: finalsLeft === 0 };
+  });
+}

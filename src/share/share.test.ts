@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getOutline } from "../content";
 import {
-  streakShareMilestone, reachedStreaks, tracksOf, doneTracks, newTracks, runShareMoments, markSeen, unseen, momentKey,
+  streakShareMilestone, reachedStreaks, tracksOf, doneTracks, trackProgress, newTracks, runShareMoments, markSeen, unseen, momentKey,
   certFor, setCertName, readShare, streakKey, type KV,
 } from "./milestones";
 import { toSolarHijri, formatDate, formatRange, trackNameEn, num } from "./text";
@@ -135,5 +135,20 @@ describe("pdf", () => {
     expect(text.slice(start, start + 4)).toBe("xref");
     const offsets = [...text.slice(start).matchAll(/^(\d{10}) 00000 n $/gm)].map((m) => Number(m[1]));
     offsets.forEach((o, i) => expect(text.slice(o, o + `${i + 1} 0 obj`.length)).toBe(`${i + 1} 0 obj`));
+  });
+});
+
+describe("certificate progress (shown before the first certificate)", () => {
+  const en = getOutline("en", "fa");
+  it("counts finished units per track and the finals still to pass", () => {
+    const none = trackProgress(en, []);
+    expect(none.length).toBe(tracksOf(en).length);
+    expect(none.every((p) => p.done === 0 && !p.complete && p.total > 0)).toBe(true);
+    const first = en.sections[0], u0 = en.units[first.units[0]];
+    const p1 = trackProgress(en, [`exam-${u0.id}`])[0];
+    expect(p1.done).toBe(1);
+    const allA1 = trackProgress(en, ["final-a1-1", "final-a1-2", "final-a1-3"]).find((p) => p.track.key === "en:a1-1")!;
+    expect(allA1.complete).toBe(true);
+    expect(allA1.done).toBe(allA1.total);
   });
 });
