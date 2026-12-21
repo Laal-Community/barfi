@@ -74,7 +74,8 @@ function AllUsers({ rows, x, locale, providers }: Props) {
   const date = dateIn(useDateFormat(locale));
   const active = (["plan", "joined", "activity", "provider"] as const).filter((k) => f[k] !== DEFAULT_FILTER[k]).length;
   const dirty = active > 0 || f.q !== "" || f.sort !== DEFAULT_FILTER.sort || f.desc !== DEFAULT_FILTER.desc;
-  const wide = width >= TABLE_MIN;
+  // the table needs both a wide column and a wide screen: on a phone it is always cards, whatever was measured
+  const wide = width >= TABLE_MIN && (typeof window === "undefined" || !window.matchMedia || !window.matchMedia(`(max-width: ${TABLE_MIN - 1}px)`).matches);
   const slice = shown.slice(at * PAGE, at * PAGE + PAGE);
 
   const download = () => {
@@ -177,7 +178,7 @@ const UserCard = memo(function UserCard({ u, x, plan, date }: { u: AdminUser; x:
         </div>
         {plan}
       </div>
-      <div className="adm-mail" dir="ltr" title={u.email ?? ""}>{u.email ?? "—"}<small> · {u.provider}</small></div>
+      <div className="adm-mailrow" dir="ltr" title={u.email ?? ""}><span className="adm-mail">{u.email ?? "—"}</span><small>· {u.provider}</small></div>
       <dl className="adm-facts">
         <div><dt>{x.colLevel}</dt><dd>{fd(u.level)}</dd></div>
         <div><dt>{x.colXp}</dt><dd>{fd(u.total_xp)}</dd></div>
@@ -186,6 +187,7 @@ const UserCard = memo(function UserCard({ u, x, plan, date }: { u: AdminUser; x:
       </dl>
       <div className="adm-dates">
         <span>{x.colJoined}: {date(u.created_at)}</span>
+        {u.last_sign_in_at && <span>{x.colLastSeen}: {date(u.last_sign_in_at)}</span>}
         <span>{x.lastLesson}: {since === null ? x.never : date(u.last_lesson)}</span>
       </div>
     </li>

@@ -78,7 +78,7 @@ img { max-width: 100%; }
 /* ---------- shell ---------- */
 .shell { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
 .sidenav, .rail { display: none; }
-.main { padding-bottom: 90px; }
+.main { padding-bottom: 90px; min-width: 0; /* a wide child (a table) never widens the grid column past the screen */ }
 .content { max-width: 600px; margin: 0 auto; padding: 1rem 1rem 2rem; }
 .stats { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; }
 .mobile-only { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 2px solid var(--line); }
