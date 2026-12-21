@@ -1,5 +1,5 @@
 // Practice hub: spaced-repetition review, hard questions, flashcards, quick practice, listening, speaking, and repeating lessons.
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { useStore } from "../store";
 import { Loading, useCourse, useT, Art } from "../components/ui";
 import { CountUp } from "../components/motion";
@@ -10,6 +10,10 @@ import { fd, today } from "../lib/text";
 import { PRACTICE_SESSIONS_PER_DAY } from "../lib/rewards";
 import { groupOf, type Course } from "../content";
 import { Barfi } from "../mascot";
+import { PRON_TEXT } from "../lib/pronunciation";
+import "./pronunciation.css";
+
+const Pronunciation = lazy(() => import("./Pronunciation"));
 
 export default function Practice({ onPractice, onStart }: { onPractice(m: PracticeMode): void; onStart(id: string): void }) {
   const { course, failed, retry } = useCourse();
@@ -19,6 +23,7 @@ export default function Practice({ onPractice, onStart }: { onPractice(m: Practi
 
 function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: PracticeMode): void; onStart(id: string): void }) {
   const t = useT(), s = useStore();
+  const [pron, setPron] = useState(false);
   const opts = { speech: canSpeak(), speaking: canRecognize() };
   const counts = useMemo(() => practiceCounts(course, s, today(), opts), [course, s.completed, s.srs, s.mistakes]); // eslint-disable-line react-hooks/exhaustive-deps
   const done = pathItems(course).filter((it) => it.kind === "lesson" && s.completed.includes(it.id));
@@ -28,10 +33,18 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
     if ((m === "mistakes" || m === "hard") && done.length) return t.nothingDue;
     return t.needLessons;
   };
+  if (pron) return <Suspense fallback={<Loading />}><Pronunciation onBack={() => setPron(false)} /></Suspense>;
+  const px = PRON_TEXT[s.language ?? "fa"];
   return (
     <>
       <div className="page-hero"><Barfi state="think" /><div><h1 className="page-title">{t.practiceTitle} · {t.courses[course.id][1]}</h1><p className="page-sub">{t.practiceSub}</p></div></div>
       {course.id === "en" && (s.wordsLearned ?? 0) > 0 && <p className="hint-line"><Art name="letters" className="art-lead" />{t.learnedWords(fd(s.wordsLearned))}</p>}
+      {!!course.speech && (
+        <button type="button" className="card pron-entry" onClick={() => { setPron(true); window.scrollTo({ top: 0 }); }}>
+          <span className="pron-entry-ic" aria-hidden="true"><Art name="speaker" /></span>
+          <span><strong>{px.title}</strong><small>{px.cardSub}</small></span>
+        </button>
+      )}
       <div className="practice-grid">
         {PRACTICE_MODES.map((m, i) => {
           const n = counts[m], [emoji, name, sub] = t.modes[m];

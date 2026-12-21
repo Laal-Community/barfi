@@ -1,0 +1,53 @@
+/* The English pronunciation lab (screens/Pronunciation.tsx), loaded only with it. */
+.pron { min-width: 0; }
+.pron-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .75rem; }
+.pron-topic { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; padding: .85rem .9rem; text-align: start; cursor: pointer; }
+.pron-topic b { font-size: 1.15rem; font-weight: 900; color: var(--blue-d); }
+.pron-topic span { font-size: .85rem; font-weight: 700; color: var(--muted); line-height: 1.5; }
+.pron-sounds { margin: -.25rem 0 .6rem; color: var(--blue-d); font-weight: 900; font-size: 1.1rem; text-align: right; }
+.pron-tip { padding: .85rem 1rem; }
+.pron-tip strong { display: block; margin-bottom: .25rem; }
+.pron-tip p { margin: 0; line-height: 1.9; }
+.pron-list { list-style: none; margin: 0; padding: .25rem .85rem; }
+.pron-list > li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.pron-list > li:last-child { border-bottom: 0; }
+.pron-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.pron-word { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; min-width: 0; }
+.pron-word.solo { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.pron-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.pron-word .pron-say small { flex-basis: 100%; }
+.pron-word > b { font-size: 1.1rem; font-weight: 900; min-width: 0; overflow-wrap: anywhere; }
+.pron-word.solo > b { flex: 1 1 6rem; }
+.pron-note { color: var(--muted); font-weight: 700; }
+.pron-play, .pron-say { display: inline-flex; align-items: center; gap: .3rem; }
+.pron-say { flex-wrap: wrap; }
+.pron-word .pron-acts { width: 100%; }
+.pron-ic {
+  width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--card); cursor: pointer; font-size: 1rem; padding: 0;
+}
+.pron-ic .art, .pron-ic img, .pron-ic svg { width: 20px; height: 20px; }
+.pron-ic.mic { border-color: #a9cdf2; background: var(--blue-l); }
+.pron-ic.mic.on { animation: pron-pulse 1s ease-in-out infinite; border-color: var(--red); }
+.pron-ic.mic.ok { border-color: var(--green); background: var(--green-l); }
+.pron-ic.mic.no { border-color: var(--red); background: var(--red-l); }
+@keyframes pron-pulse { 50% { transform: scale(1.12); } }
+.pron-said { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.pron-said.ok { color: var(--green-d); } .pron-said.no { color: var(--red-d); }
+.pron-quiz-btn { margin-top: .75rem; }
+.pron-quiz { margin-top: .75rem; padding: 1rem; display: grid; justify-items: center; gap: .6rem; text-align: center; }
+.pron-quiz p { margin: 0; color: var(--muted); }
+.pron-quiz-head { width: 100%; display: flex; justify-content: space-between; align-items: baseline; }
+.pron-big-play { width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--blue); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 0 var(--blue-d); }
+.pron-big-play .art, .pron-big-play img, .pron-big-play svg { width: 36px; height: 36px; }
+.pron-choices { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.pron-choice { min-height: 56px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: var(--card); font: inherit; font-size: 1.2rem; font-weight: 900; cursor: pointer; }
+.pron-choice.right { border-color: var(--green); background: var(--green-l); color: var(--green-d); }
+.pron-choice.wrong { border-color: var(--red); background: var(--red-l); color: var(--red-d); }
+.pron-quiz.done strong { font-size: 1.3rem; }
+.pron-quiz-actions { display: flex; gap: .5rem; }
+.pron-entry { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .9rem 1rem; margin: .25rem 0 1rem; text-align: start; cursor: pointer; }
+.pron-entry .pron-entry-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--blue-l); }
+.pron-entry .pron-entry-ic .art, .pron-entry .pron-entry-ic img, .pron-entry .pron-entry-ic svg { width: 26px; height: 26px; }
+.pron-entry span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.pron-entry small { color: var(--muted); font-weight: 600; }

@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **بخش تلفظ انگلیسی در تمرین:** ۱۱ صدای سخت برای فارسی‌زبان‌ها و پشتوزبان‌ها (v و w، دو نوع th، ship و sheep، bad و bed،
+  cup و cop، p و b، شروع با sp/st/sk، پایان ‑ed، تکیهٔ کلمه، حرف‌های بی‌صدا): راهنمای «چطور بگویی»، پخش عادی و آهسته،
+  آزمونک «کدام را شنیدی؟» و «بگو» با میکروفون.
+- **English pronunciation lab** (`screens/Pronunciation.tsx`, `lib/pronunciation.ts`): a "Pronunciation" card on the
+  Practice hub of the English course opens 11 sound topics chosen for Dari and Pashto speakers. Each has a how-to (mouth,
+  lips, tongue) in Persian and Pashto, minimal pairs or practice words (stress and silent letters marked), normal and
+  slow playback, a five-question "which did you hear?" quiz, and "say it" with speech recognition (tells you when it
+  heard the other word of the pair). No XP or hearts; its styles load only with it.
 - **پیش‌نمایش گواهی‌نامه:** اگر هنوز گواهی‌نامه‌ای نداری، صفحهٔ گواهی‌نامه‌ها یک نمونه با نام خودت و سطح بعدی‌ات نشان می‌دهد،
   همراه با پیشرفتت تا گواهی‌نامهٔ بعدی و سه قدم برای گرفتنش.
 - **Certificate preview** (`share/ShareMoments.tsx` → `CertPreview`, `share/milestones.ts` → `trackProgress`): with no
