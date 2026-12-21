@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- The launch splash's 3D Barfi starts downloading with the page, in parallel and first: the model, the face
-       textures his clips use (src/splash/splash.ts SPLASH_GLB, SPLASH_FACES; faceSets/barfi-splash.json), and the
-       splash scene's code with three.js (modulepreload links added here at build time: src/build/splashPreload.ts).
+  <!-- The launch splash's 3D Barfi: the model, the face textures his clips use (src/splash/splash.ts SPLASH_GLB,
+       SPLASH_FACES; faceSets/barfi-splash.json), and the splash scene's code with three.js (modulepreload links added
+       at build time: src/build/splashPreload.ts). They start downloading the moment the splash is first painted (the
+       script after #splash adds this template to the head), not before: fetched with the page they took bandwidth
+       from the page's own CSS, fonts and script, and on a phone network the splash itself painted 2 to 8 s later.
        All are local files (also inside the Android app) and precached by the service worker (vite.config.ts). -->
-  <link rel="preload" href="%BASE_URL%3d/splash/barfi-splash.glb" as="fetch" type="model/gltf-binary" crossorigin fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-neutral.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-surprised.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-smile.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-smile_blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-grin.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-grin_blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
-  <!-- splash-modulepreload -->
+  <template id="sp-preload">
+    <link rel="preload" href="%BASE_URL%3d/splash/barfi-splash.glb" as="fetch" type="model/gltf-binary" crossorigin fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-neutral.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-surprised.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-smile.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-smile_blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-grin.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="%BASE_URL%3d/faces/barfi-splash-face-grin_blink.jpg" as="image" crossorigin="anonymous" fetchpriority="high">
+    <!-- splash-modulepreload -->
+  </template>
   <meta name="theme-color" content="#3b78c2">
   <script>
     // A Google sign-in started in the Barfi app can end on this website instead of the bridge page that hands it to
@@ -215,8 +219,11 @@
   <!-- Shown until the app starts (and to crawlers that do not run JavaScript): links to the public legal pages,
        which Google's OAuth verification requires on the home page. React replaces it on first render. -->
   <!-- When the splash is really on screen (the first frame drawn after it): its minimum time counts from here, not
-       from navigation start (src/splash/splash.ts pageShownAt). -->
-  <script>requestAnimationFrame(function () { window.__barfiSplashShown = performance.now(); });</script>
+       from navigation start (src/splash/splash.ts pageShownAt). Then the 3D Barfi starts downloading (#sp-preload). -->
+  <script>requestAnimationFrame(function () {
+    window.__barfiSplashShown = performance.now();
+    var t = document.getElementById("sp-preload"); if (t && t.content) document.head.appendChild(t.content);
+  });</script>
   <div id="app"><footer class="legal-links static-legal" dir="ltr"><a href="%BASE_URL%privacy">Privacy Policy · پالیسی حریم خصوصی</a> · <a href="%BASE_URL%terms">Terms of Service · شرایط استفاده</a></footer></div>
   <noscript>برای استفاده از برفی، JavaScript را فعال کن.</noscript>
   <script type="module" src="/src/main.tsx"></script>

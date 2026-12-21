@@ -9,6 +9,7 @@ import { reducedMotion } from "../lib/fx";
 import { capDpr } from "./levels";
 import { nextClip, type Mood } from "./moods";
 import { hasWebGL, isIOS, isLowEnd, loadGlb, watchVisible } from "./support";
+import { afterSplashBarfi } from "../splash/splash";
 import type { CharacterHandle } from "./characterScene";
 import "./three.css";
 
@@ -39,6 +40,8 @@ export function characterState(who: CharacterId): Promise<CharacterState> {
   if (!p) {
     p = (async (): Promise<CharacterState> => {
       if (!hasWebGL()) return "still";
+      // the launch splash's own Barfi downloads first (a weak network shares its bandwidth with nothing else)
+      await afterSplashBarfi();
       let glb: ArrayBuffer | null;
       try { glb = await loadGlb(who); } catch { return "retry"; }
       if (!glb) return "still";
