@@ -2,10 +2,14 @@ import { useState } from "react";
 import { useStore, GOALS } from "../store";
 import { UI } from "../i18n/ui";
 import { Option, Speech, useT, useLang, mascot, mascotImg } from "../components/ui";
-import { characters, img, getOutline, PICK_COURSES } from "../content";
+import { characters, img, getOutline, partSections, PICK_COURSES, type CourseOutline } from "../content";
 import type { CourseId } from "../content/schema";
 import { fd } from "../lib/text";
-import { pathItems } from "../lib/path";
+import { pathItems, FINAL_PREFIX } from "../lib/path";
+
+/** English's A0 part (alphabet and first words) passed over for learners who already know some English: its section
+ * finals, which open A1 (everything before the furthest done item counts as done, see lib/path doneChecker). */
+export const a0Items = (en: CourseOutline) => partSections("en").map((id) => `${FINAL_PREFIX}${id}`).filter((id) => pathItems(en).some((it) => it.id === id));
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { randomAvatar, type AvatarConfig } from "../components/Avatar";
 import { LegalLinks } from "../components/LegalLinks";
@@ -51,8 +55,7 @@ export function Onboarding() {
   if (key === "avatar") { q = t.avatarQ; body = <AvatarBuilder value={o.avatar} onChange={(avatar) => set({ avatar })} />; }
   if (key === "level") {
     // Each course asks about its own subject: English, data science, the English alphabet, or programming.
-    const [lq, levels] = o.course === "en" ? [t.levelQEn, t.levelsEn] : o.course === "ds" ? [t.levelQDs, t.levelsDs]
-      : o.course === "abc" ? [t.levelQAbc, t.levelsAbc] : [ob.levelQ, ob.levels];
+    const [lq, levels] = o.course === "en" ? [t.levelQEn, t.levelsEn] : o.course === "ds" ? [t.levelQDs, t.levelsDs] : [ob.levelQ, ob.levels];
     q = lq(o.name); ready = o.level !== null; body = <div className="choices">{levels.map(([e, ti, sub], i) => <Option key={i} selected={o.level === i} emoji={e} title={ti} sub={sub} onClick={() => set({ level: i })} />)}</div>; }
   if (key === "reason") { q = why.q; ready = o.reason !== null; body = <div className="choices">{why.reasons.map(([e, ti], i) => <Option key={i} selected={o.reason === i} emoji={e} title={ti} onClick={() => set({ reason: i })} />)}</div>; }
   if (key === "goal") { q = ob.goalQ; body = <div className="choices">{GOALS.map((g, i) => <button key={i} className={`choice opt goal-opt ${o.goal === i ? "selected" : ""}`} aria-pressed={o.goal === i} onClick={() => set({ goal: i })}><strong>{ob.minutes(fd(g.min))}</strong><small>{ob.goals[i]}</small></button>)}</div>; }
@@ -61,10 +64,11 @@ export function Onboarding() {
 
   function next() {
     if (key !== "done") return set({ step: o.step + 1 });
+    // English from zero starts with its A0 part (the alphabet and first words); anyone who knows some English starts at A1.
     const skip = o.start === 1 && o.level === 2 && o.course === "code"
-      ? pathItems(getOutline("code", lang)).filter((it) => it.unit === 0).map((it) => it.id) : [];
-    // English from zero starts with the alphabet (the first part of English), then goes on to A1.
-    const course: CourseId = o.course === "en" && o.level === 0 ? "abc" : o.course;
+      ? pathItems(getOutline("code", lang)).filter((it) => it.unit === 0).map((it) => it.id)
+      : o.course === "en" && (o.level ?? 0) > 0 ? a0Items(getOutline("en", lang)) : [];
+    const course: CourseId = o.course;
     store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal, avatar: o.avatar }, course, skip);
   }
   function back() {

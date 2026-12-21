@@ -115,4 +115,7 @@ export type CourseMeta = z.infer<typeof CourseSchema>;
 export type Characters = z.infer<typeof CharactersSchema>;
 export type Guide = Characters["guides"][number];
 export type Demo = z.infer<typeof DemoSchema>;
-export type CourseId = CourseMeta["id"];
+/** Every content folder's id ("abc" is the A0 part of English, not a course of its own). */
+export type ContentId = CourseMeta["id"];
+/** The courses a learner can take. */
+export type CourseId = Exclude<ContentId, "abc">;

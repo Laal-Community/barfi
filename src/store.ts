@@ -301,9 +301,11 @@ export function weeklyCounters(s: SyncedProgress, d = today()): Counters {
   return { lessons: w.lessons, xp: weekXp(s, d), correct: w.correct, perfect: w.perfect, combo: w.combo, days: activeDaysInWeek(s, d) };
 }
 
-// The DSA course became part of the programming course; a save that still points at it opens programming.
+// The DSA course became part of the programming course, and the A0 English course ("abc") the start of English;
+// a save that still points at either opens the course it is part of now.
 function withCourse<T extends { course?: unknown }>(s: T): T {
-  return (s.course as string) === "dsa" ? { ...s, course: "code" } : s;
+  const c = s.course as string;
+  return c === "dsa" ? { ...s, course: "code" } : c === "abc" ? { ...s, course: "en" } : s;
 }
 
 /** What the feed compares before and after a moment (see lib/feed). */

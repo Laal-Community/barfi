@@ -19,7 +19,7 @@ describe("answers", () => {
 
 describe("path", () => {
   it("builds lessons, review and exam for each unit and unlocks in order", async () => {
-    for (const id of ["code", "en", "ds", "abc"] as const) {
+    for (const id of ["code", "en", "ds"] as const) {
       const c = await loadCourse(id, "fa");
       expect(pathItems(getOutline(id, "fa")).map((x) => x.id)).toEqual(pathItems(c).map((x) => x.id));
       const items = pathItems(c);
@@ -37,7 +37,8 @@ describe("sections", () => {
   it("every chapter has exactly three lessons and every section ends with its final exam", async () => {
     for (const id of ["code", "en", "ds"] as const) {
       const c = await loadCourse(id, "fa");
-      for (const u of c.units) expect(u.lessons.length, u.id).toBe(3);
+      // English's A0 part (alphabet and first words) has short lessons of its own: one letter or word set each.
+      for (const u of c.units) if (!/^(abc|a0)-/.test(u.id)) expect(u.lessons.length, u.id).toBe(3);
       const items = pathItems(c);
       c.sections.forEach((sec, si) => {
         const last = items.filter((it) => it.section === si).pop()!;
