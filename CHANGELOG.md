@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **پیدا شدن در گوگل:** سایت حالا فایل‌های `robots.txt` و `sitemap.xml` واقعی دارد (پیش از این، صفحهٔ برنامه به جای
+  آن‌ها باز می‌شد)، و صفحهٔ اصلی نشانی اصلی (canonical) و اطلاعات ساخت‌یافته برای نتیجه‌های جستجو دارد.
+- **robots.txt and sitemap.xml** (`src/build/seo.ts`, `vite.config.ts`, `vercel.json`): written at build time, so the
+  sitemap lists this build's public pages (home, `/privacy`, `/terms`; the noindex `/i/` invite links are left out) with
+  the build date. robots.txt allows the site, disallows `/api/`, `/auth/`, `?code=` and `?view=admin`, and names the
+  sitemap. Vercel's catch-all rewrite and the service worker's navigation fallback no longer answer them with the app
+  shell, and Vercel sends `text/plain` and `application/xml`. `index.html` gains a canonical link and JSON-LD (WebSite,
+  MobileApplication, EducationalOrganization). No hreflang: the app has no per-language URLs.
 - **بخش تلفظ انگلیسی در تمرین:** ۱۱ صدای سخت برای فارسی‌زبان‌ها و پشتوزبان‌ها (v و w، دو نوع th، ship و sheep، bad و bed،
   cup و cop، p و b، شروع با sp/st/sk، پایان ‑ed، تکیهٔ کلمه، حرف‌های بی‌صدا): راهنمای «چطور بگویی»، پخش عادی و آهسته،
   آزمونک «کدام را شنیدی؟» و «بگو» با میکروفون.
