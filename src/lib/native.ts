@@ -64,7 +64,8 @@ export async function startNative() {
   } catch { /* keep navigator.onLine */ }
 }
 
-/** Hide the launch screen once the first screen has drawn (the web splash takes over for its short fade). */
+/** Hide the native launch screen as soon as the web splash (index.html #splash) is on screen: it carries the whole
+ *  splash, so the native one is only a plain background of the same colour for the first moment. */
 export function hideSplash() {
-  void SplashScreen.hide({ fadeOutDuration: 200 }).catch(() => {});
+  void SplashScreen.hide({ fadeOutDuration: 150 }).catch(() => {});
 }

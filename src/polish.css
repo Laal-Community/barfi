@@ -6,39 +6,76 @@
 .ltr-run { direction: ltr; unicode-bidi: isolate; }
 .choice .ltr-run.whole { display: inline-block; }
 
-/* ---- Bottom bar (phones): solid, full width, five even tabs ---- */
+/* ---- Bottom bar (phones): a white, rounded, floating bar; the selected tab rises into a filled circle that sits in
+   a curved notch carved into the bar, and both slide to the new tab (Shell.tsx BottomNav sets --nx, the selected
+   button's centre in px from the bar's left edge, so RTL and LTR line up the same way). ---- */
+@property --nx { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @media (max-width: 899px) {
   .bottomnav {
-    inset: auto 0 0 0; border-radius: 0; gap: 0;
-    padding: 6px max(6px, var(--safe-left)) calc(6px + var(--safe-bottom)) max(6px, var(--safe-right));
-    background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none;
-    border: 0; border-top: 1px solid #E5E7EB;
-    box-shadow: 0 -4px 16px rgba(17, 24, 39, .06), 0 -1px 2px rgba(17, 24, 39, .04);
+    --bn-h: 64px; --bub: 54px; --raise: 22px; --gap: 6px;
+    --ncy: calc(var(--bub) / 2 - var(--raise));          /* the circle's (and the notch's) centre, from the bar's top */
+    --nr: calc(var(--bub) / 2 + var(--gap));             /* notch radius: the circle plus a little air */
+    inset: auto max(10px, var(--safe-left)) calc(10px + var(--safe-bottom)) max(10px, var(--safe-right));
+    height: var(--bn-h); padding: 0 6px; gap: 0; align-items: stretch;
+    border: 0; border-radius: 24px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    transition: --nx .42s cubic-bezier(.3, 1.2, .5, 1);
   }
-  :root[data-theme="dark"] .bottomnav { background: var(--card); border-top-color: var(--line); box-shadow: 0 -4px 16px rgba(0, 0, 0, .35); }
+  :root[data-theme="dark"] .bottomnav { background: none; box-shadow: none; }
+  /* The bar itself: the shadow sits on the outer span so the notch's cut-out doesn't clip it. */
+  .bottomnav .bn-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 8px 18px rgba(17, 24, 39, .13)) drop-shadow(0 1px 2px rgba(17, 24, 39, .06)); }
+  .bottomnav .bn-bg i { position: absolute; inset: 0; border-radius: 24px; background: #FFFFFF; }
+  .bottomnav.bn-ready .bn-bg i {
+    -webkit-mask: radial-gradient(circle var(--nr) at var(--nx) var(--ncy), transparent calc(var(--nr) - .6px), #000 calc(var(--nr) + .6px));
+    mask: radial-gradient(circle var(--nr) at var(--nx) var(--ncy), transparent calc(var(--nr) - .6px), #000 calc(var(--nr) + .6px));
+  }
+  :root[data-theme="dark"] .bottomnav .bn-bg { filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); }
+  :root[data-theme="dark"] .bottomnav .bn-bg i { background: var(--card); }
+  /* The raised circle: Barfi blue, white icon, soft shadow. */
+  .bottomnav .bn-bubble {
+    position: absolute; top: calc(-1 * var(--raise)); left: 0; z-index: 2; width: var(--bub); height: var(--bub); border-radius: 50%;
+    display: grid; place-items: center; pointer-events: none; color: #fff; opacity: 0;
+    background: linear-gradient(150deg, var(--blue) 0%, var(--green) 55%, var(--green-d) 100%);
+    box-shadow: 0 8px 18px rgba(47, 109, 179, .38), 0 2px 5px rgba(47, 109, 179, .28), inset 0 1px 0 rgba(255, 255, 255, .35);
+    transform: translateX(calc(var(--nx) - 50%));
+    transition: transform .42s cubic-bezier(.3, 1.2, .5, 1), opacity .2s;
+  }
+  .bottomnav.bn-ready .bn-bubble { opacity: 1; }
+  .bottomnav .bn-bubble .bn-ic { display: grid; place-items: center; animation: bn-pop .42s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .bottomnav .bn-bubble .icon { width: 26px; height: 26px; }
+  .bottomnav .bn-bubble .nav-avatar { width: 34px !important; height: 34px !important; box-shadow: 0 0 0 2px #fff; }
+  @keyframes bn-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
   .bottomnav .nav-btn {
-    flex: 1 1 0; min-width: 0; min-height: 56px; justify-content: center; gap: 4px;
-    padding: 8px 2px 4px; border: 0; border-radius: 14px; background: none; color: var(--muted);
+    position: relative; flex: 1 1 0; min-width: 0; min-height: 0; height: 100%; justify-content: center; gap: 3px;
+    padding: 6px 2px; border: 0; border-radius: 16px; background: none; color: var(--muted);
   }
-  .bottomnav .nav-btn.active { background: none; color: var(--green); }
+  .bottomnav .nav-btn.active { background: none; color: var(--green); justify-content: flex-end; padding-bottom: 9px; }
   :root[data-theme="dark"] .bottomnav .nav-btn.active { background: none; color: #8fb8ea; }
   .bottomnav .nav-btn.active::after { display: none; }
   .bottomnav .nav-btn span.nav-ic {
-    position: relative; display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px;
-    overflow: visible; max-width: none;
+    position: relative; display: grid; place-items: center; width: 44px; height: 28px; border-radius: 999px;
+    overflow: visible; max-width: none; background: none;
   }
-  .bottomnav .nav-btn.active .nav-ic { background: var(--green-l); }
-  :root[data-theme="dark"] .bottomnav .nav-btn.active .nav-ic { background: color-mix(in srgb, var(--green) 26%, transparent); }
+  .bottomnav .nav-btn.active .nav-ic, :root[data-theme="dark"] .bottomnav .nav-btn.active .nav-ic { background: none; }
+  /* the selected tab's icon is drawn in the circle above it (its "Super" tag stays) */
+  .bottomnav .nav-btn.active .nav-ic { position: absolute; top: 4px; }
+  .bottomnav .nav-btn.active .nav-ic > :not(em) { visibility: hidden; }
   .bottomnav .nav-btn .icon { width: 24px; height: 24px; }
   .bottomnav .nav-btn.active .icon, .bottomnav .nav-btn.active .nav-avatar { transform: none; }
   .bottomnav .nav-avatar { width: 26px !important; height: 26px !important; }
   .bottomnav .nav-btn .nav-label { font-size: .72rem; line-height: 1.25; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bottomnav .nav-btn.active .nav-label { font-weight: 900; }
   /* The "Super" tag sits on the icon's top corner, inside the bar (never cut at the screen edge). */
   .bottomnav .nav-tag { top: -7px; inset-inline-end: -4px; inset-inline-start: auto; font-size: .58rem; line-height: 1.55; padding: 0 .4rem; white-space: nowrap; box-shadow: 0 0 0 2px var(--card); }
   .bottomnav .nav-count { top: -6px; inset-inline-end: 2px; }
+  /* Winter's snow cap on the bar (celebrate/winter.css) follows the rounded corners and opens around the notch. */
+  .shell.season-winter .bottomnav::before { left: 16px; right: 16px; }
+  .shell.season-winter .bottomnav.bn-ready::before {
+    -webkit-mask: radial-gradient(circle calc(var(--nr) + 3px) at calc(var(--nx) - 16px) calc(var(--ncy) + 14px), transparent calc(var(--nr) + 2.4px), #000 calc(var(--nr) + 3.6px));
+    mask: radial-gradient(circle calc(var(--nr) + 3px) at calc(var(--nx) - 16px) calc(var(--ncy) + 14px), transparent calc(var(--nr) + 2.4px), #000 calc(var(--nr) + 3.6px));
+  }
 
   /* Nothing hides behind the bar: every scrolling screen ends above it. */
-  .main { padding-bottom: calc(96px + var(--safe-bottom)); }
+  .main { padding-bottom: calc(108px + var(--safe-bottom)); }
 }
 .nav-ic { position: relative; display: inline-grid; place-items: center; }
 .sidenav .nav-btn .nav-ic { overflow: visible; }
@@ -204,6 +241,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .step-in, .cd-energy { animation: none !important; }
+  .bottomnav, .bottomnav .bn-bubble, .bottomnav .bn-bubble .bn-ic { transition: none !important; animation: none !important; }
   .combo-drop .cd-fall { animation: cd-fade var(--cd-total, 1.3s) linear both !important; }
   .progress span, .abar > span, .btn.primary, .btn.danger, .mission-pill { transition: none !important; }
 }

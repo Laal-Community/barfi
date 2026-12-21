@@ -6,6 +6,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **صفحهٔ آغاز تازه:** هر بار که برنامه یا سایت باز می‌شود، حدود ۳ ثانیه برفیِ سه‌بعدی با گوشی‌اش دیده می‌شود: به گوشی
+  نگاه می‌کند، سرش را بالا می‌آورد و تو را می‌بیند، تعجب می‌کند، پلک می‌زند، لبخند می‌زند و دست تکان می‌دهد؛ با برف،
+  نور نرم و درخشش. پایین صفحه نشان لعل کامیونیتی و «Made with ❤️ by Laal Community» است.
+- **Launch splash with a live 3D Barfi** (web and Android): plays on every open for at least 3.2 s (`SPLASH_MIN_MS`)
+  and stays while the app is still loading, never longer. Barfi (the owner-approved rig) holds a phone with the logo
+  on its back; clip `splash_notice_1`: looks at the phone, looks up at you (surprised → blink → grin), ear twitch,
+  a wave, then `splash_idle_1` loops. Drifting snow, a soft glow and sparkles in the same WebGL scene; the name
+  animates in with a shine. Low-end phones: capped pixel ratio, no antialiasing, fewer flakes, one face texture.
+  Without WebGL, with reduced motion or data saver, or when the model is slow, a still render of the same 3D model.
+  Footer: Laal Community logo and "Made with ❤️ by Laal Community" (owner's text), above the safe area.
+  Model, Blender source and scripts: `art3d/splash/` (`build.sh`); GLB `public/3d/splash/barfi-splash.glb` (670 KB,
+  meshopt, runtime-cached by the service worker).
+- **Bottom tab bar restyled:** a white, rounded, floating bar; the selected tab rises into a filled Barfi-blue circle
+  in a curved notch carved into the bar, and both slide to the new tab. Follows the measured tab centre, so RTL and
+  LTR line up; keeps the safe-area insets; winter's snow cap opens around the notch.
+
+### Changed
+- Android: the native launch screen is now a plain background in the splash's colour (no icon or badge) and hands
+  over to the web splash at once, so there is one splash and no white flash.
+
+### Fixed
+- Cheap phones (one shared face texture): a face swap no longer overwrites the first face's pixels, so "neutral"
+  stops showing the last face (e.g. a blink) on the 3D characters.
+
 ## [0.17.3] - 2026-12-21
 
 نسخهٔ اندروید 1703. جشن روزهای پیاپی دیگر گم نمی‌شود، و ترتیب سؤال‌ها در هر درس تازه چیده می‌شود تا پاسخ درست/نادرست قابل حدس نباشد.

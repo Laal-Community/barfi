@@ -34,7 +34,7 @@
 .invite-popup .invite-card { width: 100%; text-align: start; }
 .ip-art svg, .ip-art img { width: 4rem; height: 4rem; }
 @media (min-width: 700px) { .sheet-modal .buddy-sheet { border-radius: 26px; } }
-.nudge-inbox { position: fixed; z-index: 60; inset-inline: .75rem; bottom: calc(5.2rem + var(--safe-bottom)); max-width: 520px; margin-inline: auto; display: flex; align-items: center; gap: .6rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
+.nudge-inbox { position: fixed; z-index: 60; inset-inline: .75rem; bottom: calc(6.6rem + var(--safe-bottom)); max-width: 520px; margin-inline: auto; display: flex; align-items: center; gap: .6rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
 .ni-text { display: grid; flex: 1; min-width: 0; }
 .ni-text small { color: var(--muted); }
 .cohort-note { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; padding: .55rem .8rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); font-size: .88rem; }

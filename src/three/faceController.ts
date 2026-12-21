@@ -1,7 +1,7 @@
 // Swaps a 3D character's face texture to follow the clip playing (timelines in faces.ts) and reports its confetti
 // events. Lives in the lazily loaded 3D chunk with three.js. GPU cost: ten 1024px textures (~5.6 MB each with
 // mipmaps); `lowMemory` keeps ONE GPU texture and re-uploads its pixels on a swap (a few ms, a few times a clip).
-import { SRGBColorSpace, TextureLoader, type AnimationAction, type Material, type Object3D, type Texture, type WebGLRenderer } from "three";
+import { TextureSource, SRGBColorSpace, TextureLoader, type AnimationAction, type Material, type Object3D, type Texture, type WebGLRenderer } from "three";
 import { eventsBetween, faceAt, faceSetFor, timelinesFor, type ClipEvent, type Timelines } from "./faces";
 import { faceUrl } from "./support";
 import { paintedTexture, type Painter } from "./outfit3d";
@@ -21,7 +21,8 @@ export class FaceController {
 
   /** `lowMemory`: one GPU texture whose pixels are re-uploaded on each swap (cheap phones). */
   /** `paint`: the outfit painter (outfit3d.ts), applied to every face texture so the clothes stay on through clips. */
-  constructor(root: Object3D, renderer: WebGLRenderer, who: string, opts: { lowMemory?: boolean; withFaces?: boolean; paint?: Painter | null } = {}) {
+  /** `only`: load just these faces (the splash uses a few, so a first visit downloads less). */
+  constructor(root: Object3D, renderer: WebGLRenderer, who: string, opts: { lowMemory?: boolean; withFaces?: boolean; paint?: Painter | null; only?: readonly string[] } = {}) {
     const low = !!opts.lowMemory;
     this.tl = timelinesFor(who);
     const set = faceSetFor(who);
@@ -29,6 +30,8 @@ export class FaceController {
     root.traverse((o) => {
       const m = o as Object3D & { isMesh?: boolean; material?: Material & { map?: Texture | null } };
       if (!m.isMesh || !m.material || !m.material.map) return;
+      // props carried by a character (the splash phone: materials named phone_*) keep their own textures
+      if (/^phone/i.test(m.material.name ?? "")) return;
       m.material = m.material.clone();        // own copy: swapping its map must not change other stages
       this.materials.push(m.material as Material & { map: Texture | null });
     });
@@ -49,7 +52,7 @@ export class FaceController {
         }).catch(() => undefined)
       : Promise.resolve();
     const paint = opts.paint ?? null;
-    this.ready = Promise.all([normal, ...this.tl.faces_list.map((n) => loader.loadAsync(url(n)).then((loaded) => {
+    this.ready = Promise.all([normal, ...this.tl.faces_list.filter((n) => !opts.only || opts.only.includes(n) || n === this.tl.base).map((n) => loader.loadAsync(url(n)).then((loaded) => {
       let tex: Texture = loaded;
       if (paint) { like(loaded, template); const p = paintedTexture(loaded, paint); if (p) { loaded.dispose(); tex = p; } }
       like(tex, template); tex.colorSpace = SRGBColorSpace;
@@ -58,7 +61,9 @@ export class FaceController {
     }).catch(() => undefined))]).then(() => {
       if (low) {
         const first = this.textures.get(this.tl.base) ?? [...this.textures.values()][0];
-        if (first) { this.shared = first.clone(); this.shared.needsUpdate = true; renderer.initTexture(this.shared); }
+        // its own Source: a clone shares the first face's, so each swap overwrote that face's pixels too
+        // (on cheap phones "neutral" then showed whatever face came last, e.g. a blink)
+        if (first) { this.shared = first.clone(); this.shared.source = new TextureSource(first.image); this.shared.needsUpdate = true; renderer.initTexture(this.shared); }
       }
       const f = this.face; this.face = null;
       this.set(f ?? this.tl.base);
