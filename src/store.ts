@@ -23,7 +23,7 @@ import { achievementStats, feedMarks } from "./lib/stats";
 import { feedEvents, type FeedSnapshot } from "./lib/feed";
 import { useSocial } from "./lib/socialStore";
 import { enqueueRun, clearSynced, type QueuedRun } from "./lib/offlineQueue";
-import { streakMoment, type StreakMoment } from "./lib/streakMoment";
+import { streakMoment, streakFrom, type StreakMoment } from "./lib/streakMoment";
 import { addRun, type StudyLog } from "./lib/studyTime";
 
 export { XP, MAX_ENERGY };
@@ -150,6 +150,10 @@ export interface FinishSummary {
   firstTime: boolean;
   /** The full-screen streak moment to show: milestone, the daily one, or none. */
   streakMoment: StreakMoment;
+  /** The count the streak screen rolls up from (yesterday's count when an earlier lesson today grew the streak). */
+  streakFrom: number;
+  /** The day (YYYY-MM-DD) the run counted for: what markStreakShown records once the streak screen is seen. */
+  day: string;
 }
 
 interface Actions {
@@ -185,6 +189,8 @@ interface Actions {
   repairStreak(): boolean;
   /** The shield sheet for `day` was shown. */
   markShieldSeen(day: string): void;
+  /** The learner saw the streak moment of `day` (the end sequence's streak step or a streak card): no more that day. */
+  markStreakShown(day: string): void;
   /** The repair offer for break `key` was shown. */
   markRepairOffered(key: string): void;
   /** Spend energy for an answer (nothing with Barfi Super); returns the energy left. */
@@ -377,7 +383,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const empty: Rewards = { base: 0, perfect: 0, combo: 0, unit: 0, total: 0, perfectRun: false };
       const lvl0 = levelOf(s0.xp).level, st0 = streakOn(s0.streak, s0.freezes, d);
       if ((s0.sessions ?? []).includes(r.sessionId)) {
-        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, energyBonus: 0, achievements: [], questsReady: [], firstTime: false, streakMoment: null };
+        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, energyBonus: 0, achievements: [], questsReady: [], firstTime: false, streakMoment: null, streakFrom: st0, day: d };
       }
       const feedBefore = feedSnapshot(s0, d);
       get().ensureQuests();
@@ -432,15 +438,18 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       });
       const achievements = unlock(false);
       post(feedBefore);
-      const moment = streakMoment({ passed: r.passed, streakBefore: st0, streakAfter: st1, streakMilestone: milestone }, get().streakShown ?? "", d);
+      // The day is marked as shown by the streak screen itself (markStreakShown), not here: a lesson end the learner
+      // never saw (app closed or reloaded first) must not use up the day's celebration.
+      const run = { passed: r.passed, streakBefore: st0, streakAfter: st1, streakMilestone: milestone, extendedToday: s0.streak.last === d };
+      const moment = streakMoment(run, get().streakShown ?? "", d);
       set({
-        ...(moment ? { streakShown: d } : {}),
         ...(r.passed ? { pendingRuns: enqueueRun(get().pendingRuns ?? [], { id: r.sessionId, day: d, item: r.itemId, xp: rewards.total, at: Date.now() }) } : {}),
       });
       const s2 = get();
       return {
         duplicate: false, rewards, goalHit, usedFreeze, levelBefore: lvl0, levelAfter: levelOf(s2.xp).level, streakBefore: st0, streakAfter: st1,
         streakMilestone: milestone, milestoneGems, energyBonus, achievements, questsReady: readyQuests(s, s2), firstTime, streakMoment: moment,
+        streakFrom: streakFrom(run), day: d,
       };
     },
     answered(questionId, ok, firstTry) {
@@ -533,6 +542,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       set({ streak, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), repairs: mergeRepairs(s.repairs, [{ key: b.key, count: b.count, day: d }]), ...touch() });
       return true;
     },
+    markStreakShown: (day) => { if (day && day !== get().streakShown) set({ streakShown: day }); },
     markShieldSeen: (day) => { if (day > (get().shieldSeen ?? "")) set({ shieldSeen: day, ...touch() }); },
     markRepairOffered: (key) => { if (key !== get().repairOffered) set({ repairOffered: key, ...touch() }); },
     spendEnergy(cost) {

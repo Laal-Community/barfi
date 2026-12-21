@@ -47,6 +47,23 @@ describe("EndSequence", () => {
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
+  it("marks the streak moment as seen only when the streak step is on screen, once", () => {
+    setReduced(true);
+    const onStreakShown = vi.fn();
+    act(() => root.render(<EndSequence {...props({ onStreakShown, streakBefore: 5, streakAfter: 6 })} />));
+    expect(onStreakShown).not.toHaveBeenCalled();
+    act(() => cta().click());
+    expect(step()).toBe("progress");
+    expect(onStreakShown).not.toHaveBeenCalled();
+    act(() => cta().click());
+    expect(step()).toBe("streak");
+    expect(host.querySelector(".cs-day-num.old")?.textContent).toBe("۵");
+    expect(host.querySelector(".cs-day-num.new")?.textContent).toBe("۶");
+    expect(onStreakShown).toHaveBeenCalledTimes(1);
+    act(() => { vi.advanceTimersByTime(5000); });
+    expect(onStreakShown).toHaveBeenCalledTimes(1);
+  });
+
   it("with motion: the tiles land one by one on their timers, and a tap skips a beat", () => {
     setReduced(false);
     act(() => root.render(<EndSequence {...props({ steps: ["results"] })} />));
