@@ -3,7 +3,7 @@ import {
   activeByBucket, activityDays, bucketStart, daysSinceLesson, filterUsers, growth, nameOf, planCounts, providersOf, toCsv,
   DEFAULT_FILTER, DEFAULT_GROWTH, type AdminUser,
 } from "./adminUsers";
-import { niceMax } from "../screens/admin/Chart";
+import { niceMax, ticksFor } from "../screens/admin/Chart";
 
 const NOW = Date.parse("2026-12-20T12:00:00Z");
 const u = (o: Partial<AdminUser> & { id: string; created_at: string }): AdminUser => ({
@@ -106,5 +106,8 @@ describe("admin growth charts", () => {
 
   it("rounds the y axis to a friendly ceiling", () => {
     expect([0, 3, 7, 13, 48, 120, 999].map(niceMax)).toEqual([4, 4, 10, 20, 50, 200, 1000]);
+    expect(ticksFor(20)).toEqual([0, 5, 10, 15, 20]);
+    expect(ticksFor(50)).toEqual([0, 25, 50]);
+    expect(ticksFor(10)).toEqual([0, 5, 10]);
   });
 });

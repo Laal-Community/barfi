@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **صفحهٔ مدیریت برای موبایل (روی #70):** سه زبانه (نمای کلی، کاربران، مدیران). در زبانهٔ کاربران مثل قبل اول ۱۰ کاربر تازه
+  دیده می‌شوند و «نمایش همه» فهرست کامل را باز می‌کند؛ حالا با کارت روی گوشی، جدول روی صفحهٔ بزرگ، و فیلترها پشت یک دکمه.
+- **Admin page, mobile-first on top of #70** (`src/screens/Admin.tsx`, `src/screens/admin/`). Keeps #70's behaviour
+  (newest 10 learners as cards until "Show all", 25 a page, `chartSize`, its tests) and adds: three tabs (overview,
+  learners, admins) with a sticky switch; the full list as cards in a narrow column and the sortable table from 720px
+  (measured before paint); search with a Filters button (count badge) opening a two-column grid with sort and
+  direction; range and step as one-tap switches; charts that show the value under a finger; whole-number gridlines;
+  16px inputs and 42px+ touch targets; a refresh button. Styles moved from `game.css` to `admin/admin.css`, loaded only
+  with the page; deferred search; memoised charts and cards.
+
 ## [0.17.1] - 2026-12-21
 
 Android versionCode 1701. First APK with 0.17.0 (Barfi wears his shop outfit in 3D) plus the fixes below.
