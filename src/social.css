@@ -157,7 +157,7 @@ strong.fc-name { cursor: default; }
 
 /* Website install popup: Android app from MyAppKhana / APK, or "Add to Home Screen" steps on iPhone and iPad. */
 .install-prompt { z-index: 70; animation: install-prompt-fade .25s ease-out; }
-.install-prompt-card { position: relative; max-height: calc(100dvh - 2rem); overflow-y: auto; animation: install-prompt-up .3s cubic-bezier(.2, .9, .3, 1.2); }
+.install-prompt-card { position: relative; max-height: calc(100dvh - 2rem - var(--safe-top) - var(--safe-bottom)); overflow-y: auto; animation: install-prompt-up .3s cubic-bezier(.2, .9, .3, 1.2); }
 .install-prompt-x { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
 .install-prompt-x:hover { background: var(--soft); }
 .install-prompt-x svg { width: 20px; height: 20px; }

@@ -39,7 +39,7 @@
   color: var(--muted); font: inherit; font-weight: 800; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
 }
 .adm-seg button.on { background: var(--card); color: var(--blue-d); box-shadow: 0 1px 3px rgba(17, 24, 39, .12), 0 0 0 1px var(--line); }
-.adm-tabs { position: sticky; top: 0; z-index: 3; padding: .4rem 0; margin: 0 0 .5rem; background: var(--bg); }
+.adm-tabs { position: sticky; top: var(--safe-top); z-index: 3; padding: .4rem 0; margin: 0 0 .5rem; background: var(--bg); }
 
 /* labelled select */
 .adm-pick { display: flex; flex-direction: column; gap: .2rem; font-size: .75rem; font-weight: 700; color: var(--muted); }

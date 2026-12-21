@@ -63,6 +63,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **CI runs the tests** (`.github/workflows/ci.yml`): `npm ci`, `npm run typecheck` and `npm test` on every push and
   pull request to `main`.
 
+### Fixed
+- **دکمه‌ها دیگر زیر نوار ناوبری اندروید نمی‌روند:** در گوشی‌هایی با سه دکمهٔ ناوبری (مثل Galaxy A15)، دکمهٔ «رفتن به این دوره»
+  و بخش پایین فهرست‌ها زیر دکمه‌های |||، ○ و < می‌رفت. حالا همهٔ نوارهای پایین (نوار زبانه‌ها، دکمهٔ بررسی و ادامهٔ درس،
+  برگه‌ها، پیام‌ها و پنجره‌ها) بالای نوار سیستم می‌مانند و آخرین مورد هر فهرست پنهان نمی‌شود.
+- **Android: nothing under the navigation bar or status bar.** The course sheet's sticky "go to this course" footer
+  stuck at `bottom: calc(-1rem - env(safe-area-inset-bottom))` with only `.2rem` of its own padding, so its button sat
+  inside the bottom inset (under the 3-button navigation bar); the footer now sticks at `bottom: 0` and carries the
+  safe area itself. App-wide, every safe-area padding now uses `--safe-top/bottom/left/right` (src/styles.css): the
+  larger of `env(safe-area-inset-*)`, the overlap the app measures natively (`--sat/--sab/--sal/--sar`, set by the new
+  `SafeAreaInsets.java` from the window's system-bar and cutout insets, kept current on rotation, keyboard, resize and
+  navigation-mode changes) and Capacitor's `--safe-area-inset-*`, since the Android WebView often reports `env()` as 0
+  edge to edge. The lesson body, end screen, chat box, celebration and reveal overlays, install popup and admin tabs
+  also clear the bars. On the web and iOS the new variables are unset, so `env()` alone decides as before.
+  `src/lib/safeArea.test.ts` keeps bare `env(safe-area-inset-*)` out of the stylesheets; `SafeAreaMathTest` covers the
+  overlap arithmetic.
+
 ### Changed
 - **انگلیسی یک دوره شد:** A0 (الفبا و کلمه‌های اول) حالا بخش اولِ دورهٔ «زبان انگلیسی» است، نه دورهٔ جدا. کسی که از صفر
   شروع می‌کند از الفبا شروع می‌کند و بی‌وقفه به A1 می‌رسد؛ کسی که کمی انگلیسی بلد است مستقیم از A1. پیشرفت، گواهی‌نامه و
