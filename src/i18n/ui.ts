@@ -260,7 +260,7 @@ const UI_DATA = {
     },
     friendsLink: "دوستان برفی", settings: "تنظیمات",
     special: "چالش ویژه", legendary: "چالش افسانه‌ای", unitProgress: (a: string, b: string) => `${a} از ${b}`,
-    continueGoogle: "ادامه با Google", orEmail: "یا با ایمیل",
+    continueGoogle: "ادامه با Google", orEmail: "یا با ایمیل", continueEmail: "ادامه با ایمیل",
     sectionN: (n: string) => `مرحلهٔ ${n}`, finalExam: "آزمون پایانی مرحله", jumpHere: "پرش به این‌جا", jumpQ: "این‌ها را بلدی؟",
     sectionLocked: "این مرحله قفل است. آزمون پایانی مرحلهٔ قبل را قبول شو، یا با یک آزمون به این‌جا بپر.",
     jumpEnd: "اگر این مرحله را از قبل بلدی، با یک آزمون مستقیم به مرحلهٔ بعد برو.",
@@ -561,7 +561,7 @@ const UI_DATA = {
     },
     friendsLink: "د برفي ملګري", settings: "تنظیمات",
     special: "ځانګړې ننګونه", legendary: "افسانوي ننګونه", unitProgress: (a: string, b: string) => `${a} له ${b}`,
-    continueGoogle: "له Google سره دوام", orEmail: "یا له برېښنالیک سره",
+    continueGoogle: "له Google سره دوام", orEmail: "یا له برېښنالیک سره", continueEmail: "له برېښنالیک سره دوام", // TODO(native review): new Pashto string
     sectionN: (n: string) => `پړاو ${n}`, finalExam: "د پړاو وروستۍ ازموینه", jumpHere: "دلته ټوپ ووهه", jumpQ: "دا درته معلوم دي؟",
     sectionLocked: "دا پړاو تړل شوی دی. د مخکیني پړاو وروستۍ ازموینه بریالۍ کړه، یا له یوې ازموینې سره دلته ټوپ ووهه.",
     jumpEnd: "که دا پړاو دې له مخکې زده وي، له یوې ازموینې سره نېغ بل پړاو ته لاړ شه.",

@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from "react";
-import { useT, Art, Icon } from "./ui";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useT, useLang, Art, Icon } from "./ui";
+import { characters } from "../content";
+import type { SplashScene } from "../splash/splashScene";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 import { LegalLinks } from "./LegalLinks";
@@ -58,8 +60,11 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
 }) {
   const t = useT();
   const [mode, setMode] = useState<Mode>(initial);
+  // The sign-in gate opens on a welcome screen (Google / email pills over the mountains); the email form is one tap in.
+  const [welcome, setWelcome] = useState(required && initial === "signIn" && !intro);
   useBack(!required, onClose);
   useBack(required && (mode === "signUp" || mode === "reset"), () => setMode("signIn"));
+  useBack(required && !welcome && mode === "signIn", () => { setWelcome(true); setMsg(null); });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -70,6 +75,11 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
     // The sign-in gate cannot reach the server: open the app as an offline guest instead of leaving the learner stuck.
     if (required && p === "network") useGuest.setState({ unreachable: true });
   };
+
+  async function google() {
+    setBusy(true); setMsg(null);
+    try { const r = await (await sync()).signInWithGoogle(); if (!r.ok) bad(r.problem); } catch { bad("other"); } finally { setBusy(false); }
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -94,18 +104,24 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
 
   const title = mode === "signUp" ? t.signUp : mode === "reset" ? t.forgotPassword : mode === "newPassword" ? t.newPassword : t.signIn;
   const action = mode === "signUp" ? t.signUp : mode === "reset" ? t.sendReset : mode === "newPassword" ? t.setPassword : t.signIn;
+  if (welcome && mode === "signIn") return (
+    <WelcomeGate busy={busy} msg={msg} onGoogle={google} onEmail={() => { setWelcome(false); setMsg(null); }} />
+  );
   return (
-    <div className={required ? "modal sign-in-gate" : "modal"} onClick={required ? undefined : onClose}>
+    <div className={required ? "modal sign-in-gate mountain-gate" : "modal"} onClick={required ? undefined : onClose}>
+      {required && <MountainBackdrop />}
+      {required && <button type="button" className="icon-btn mg-back" aria-label={t.onb.back} onClick={() => {
+        if (mode === "signIn") { setWelcome(true); setMsg(null); } else go("signIn");
+      }}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
       <form className="modal-card account-sheet" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
         {!required && <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}><Icon name="close" /></button>}
         <h3 id="account-title"><Art name="cloud" className="art-lead" />{intro && (mode === "signIn" || mode === "signUp") ? intro.title : title}</h3>
         {mode === "signIn" || mode === "signUp" ? <>
           <p>{intro ? intro.body : required ? t.signInRequired : t.accountHint}</p>
-          <button type="button" className="btn google-btn" disabled={busy} onClick={async () => {
-            setBusy(true); setMsg(null);
-            try { const r = await (await sync()).signInWithGoogle(); if (!r.ok) bad(r.problem); } catch { bad("other"); } finally { setBusy(false); }
-          }}><GoogleMark />{t.continueGoogle}</button>
-          <p className="or-line"><span>{t.orEmail}</span></p>
+          {!required && <>
+            <button type="button" className="btn google-btn" disabled={busy} onClick={google}><GoogleMark />{t.continueGoogle}</button>
+            <p className="or-line"><span>{t.orEmail}</span></p>
+          </>}
         </> : null}
         {mode !== "newPassword" && (
           <label className="field"><span>{t.email}</span>
@@ -131,6 +147,75 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
         <LegalLinks />
       </form>
     </div>
+  );
+}
+
+/** The full-bleed snowy mountains behind the sign-in gate. A 150-byte blurred copy is painted at once (CSS), and the
+ *  real picture (public/img/signin/mountains.webp, ~110 KB, bundled in the APK) fades in over it once decoded. */
+function MountainBackdrop() {
+  const ref = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => { if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true); }, []);
+  return (
+    <div className="mg-backdrop" aria-hidden="true">
+      <img ref={ref} className={loaded ? "mg-bg loaded" : "mg-bg"} src={`${import.meta.env.BASE_URL}img/signin/mountains.webp`} alt=""
+        decoding="async" draggable={false} onLoad={() => setLoaded(true)} />
+    </div>
+  );
+}
+
+/** Barfi standing above the logo: his still portrait (the splash's own render, no motion) until the live 3D is drawn,
+ *  then the 3D takes over (src/splash/gateBarfi.ts). Back to the still if the WebGL context is lost. */
+function GateBarfi() {
+  const host = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    let cancelled = false, scene: SplashScene | null = null;
+    const onVis = () => scene?.setRunning(document.visibilityState !== "hidden");
+    void import("../splash/gateBarfi").then((m) => m.mountGateBarfi(host.current!, () => cancelled, () => {
+      setLive(false); scene?.dispose(); scene = null;
+    })).then((s) => {
+      if (!s) return;
+      if (cancelled) { s.dispose(); return; }
+      scene = s; setLive(true);
+      document.addEventListener("visibilitychange", onVis);
+    }).catch(() => {});
+    return () => { cancelled = true; document.removeEventListener("visibilitychange", onVis); scene?.dispose(); scene = null; };
+  }, []);
+  return (
+    <div ref={host} className={live ? "mg-stage live" : "mg-stage"} aria-hidden="true">
+      <img className="mg-still" src={`${import.meta.env.BASE_URL}img/splash-barfi.webp`} alt="" draggable={false} />
+    </div>
+  );
+}
+
+/** The gate's first screen: logo and wordmark low on the mountains, then the existing sign-in ways as pills. */
+function WelcomeGate({ busy, msg, onGoogle, onEmail }: {
+  busy: boolean; msg: { ok: boolean; text: string } | null; onGoogle(): void; onEmail(): void;
+}) {
+  const t = useT(), lang = useLang();
+  // Its entrance waits for the launch splash to start fading (html.sp-gone, src/splash/splash.ts); never forever.
+  useEffect(() => {
+    const id = setTimeout(() => document.documentElement.classList.add("sp-gone"), 12_000);
+    return () => clearTimeout(id);
+  }, []);
+  return (
+    <main className="sign-in-gate mountain-gate mg-welcome" aria-labelledby="mg-title">
+      <MountainBackdrop />
+      <div className="mg-content">
+        <GateBarfi />
+        <h1 id="mg-title" className="mg-brand">
+          <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" width={44} height={44} draggable={false} />
+          <span>{characters.mascot.name[lang]}</span>
+        </h1>
+        {msg && <p className={`account-msg mg-msg ${msg.ok ? "ok" : "bad"}`} role={msg.ok ? "status" : "alert"}>{msg.text}</p>}
+        <div className="mg-actions">
+          <button type="button" className="mg-pill mg-pill-light" disabled={busy} onClick={onGoogle}><GoogleMark />{t.continueGoogle}</button>
+          <button type="button" className="mg-pill mg-pill-dark" disabled={busy} onClick={onEmail}>{t.continueEmail}</button>
+        </div>
+        <LegalLinks className="mg-legal" />
+      </div>
+    </main>
   );
 }
 

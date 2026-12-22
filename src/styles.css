@@ -517,3 +517,74 @@ img { max-width: 100%; }
 .loading.is-screen.is-orbit .loading-orbit i { transform-origin: 7px min(24vh, 24dvh, 46vw); }
 .loading.is-screen.is-walk .loading-stage { width: min(92vw, 30rem); }
 .loading.is-screen.is-bounce .loading-stage::after { width: 40%; bottom: -6px; }
+
+/* ---------- sign-in gate: snowy mountains (components/Account.tsx WelcomeGate / MountainBackdrop / GateBarfi) ---------- */
+.mountain-gate { position: fixed; inset: 0; z-index: 60; overflow: hidden; color: #fff; background: #09111c; }
+.mg-backdrop { position: absolute; inset: 0; overflow: hidden;
+  background: #09111c url("data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBQCdASoYADQAPu1mpk6ppaMiMBgKATAdiWMAvkgQ78BCPr40mKFT4t8d7IQ2vZ7bJdFAAP64k7Z7dVTRo+pXfhOtly/8V/Kp5gdJlPteQ+/TBRdVeIbRLXIOGvzObt7hM/GScTuyN75pyYJlyOzqDSpxH4zdzL2xaw6aNrlFE0AA") center top / cover no-repeat; }
+.mg-backdrop::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(9,17,28,0) 42%, rgba(9,17,28,.55) 62%, #09111c 86%); }
+.mg-bg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0; transform: scale(1.04);
+  transition: opacity 1s ease-out, transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+html.sp-gone .mg-bg.loaded { opacity: 1; transform: none; }
+@media (min-aspect-ratio: 4/5) { .mg-bg { object-position: center 30%; } }
+
+.mg-welcome { display: flex; flex-direction: column; justify-content: flex-end; }
+.mg-content { position: relative; z-index: 1; width: 100%; max-width: 440px; margin: 0 auto; box-sizing: border-box;
+  padding: 0 24px calc(18px + var(--safe-bottom)); display: flex; flex-direction: column; align-items: center; }
+.mg-stage { position: relative; height: min(28vh, 62vw, 260px); aspect-ratio: 4 / 5; margin-bottom: 6px; }
+.mg-stage::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 1%; height: 5%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.35), rgba(0,0,0,0)); }
+.mg-still, .mg-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mg-stage.live .mg-still { display: none; }
+.mg-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 clamp(28px, 6vh, 56px);
+  font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.2; color: #fff; }
+.mg-brand img { width: 44px; height: 44px; border-radius: 50%; }
+.mg-actions { width: 100%; display: grid; gap: 12px; }
+.mg-pill { width: 100%; min-height: 54px; padding: 0 20px; border-radius: 999px; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, background-color .2s ease; }
+.mg-pill svg { flex: none; }
+.mg-pill:active:not(:disabled) { transform: scale(.98); }
+.mg-pill:disabled { opacity: .6; cursor: default; }
+.mg-pill:focus-visible, .mg-back:focus-visible, .mg-legal a:focus-visible { outline: 3px solid #9cc4ff; outline-offset: 3px; }
+.mg-pill-light { background: #fff; color: #141a24; }
+.mg-pill-light:hover:not(:disabled) { background: #eef2f8; }
+.mg-pill-dark { background: rgba(255,255,255,.13); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.mg-pill-dark:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+.mg-msg { width: 100%; box-sizing: border-box; margin: 0 0 12px !important; padding: .6rem .9rem; border-radius: 14px; text-align: center; font-size: .9rem; line-height: 1.7; }
+.mg-msg.bad { background: rgba(229,83,75,.18); color: #ffd6d3 !important; }
+.mg-msg.ok { background: rgba(79,147,219,.2); color: #d8e9ff !important; }
+.mountain-gate .legal-links { color: rgba(255,255,255,.55); }
+.mountain-gate .legal-links a { color: rgba(255,255,255,.62); font-weight: 500; text-decoration: none; }
+.mountain-gate .legal-links a:hover { color: #fff; }
+.mg-legal { margin-top: 20px; }
+
+/* entrance: waits for the launch splash to start fading (html.sp-gone) */
+.mg-welcome .mg-content > * { animation: mg-rise .7s cubic-bezier(.22, 1, .36, 1) both; }
+.mg-welcome .mg-content > .mg-brand { animation-delay: .12s; }
+.mg-welcome .mg-content > .mg-actions { animation-delay: .24s; }
+.mg-welcome .mg-content > .mg-legal { animation-delay: .36s; }
+html:not(.sp-gone) .mg-welcome .mg-content > * { animation-play-state: paused; }
+@keyframes mg-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* the email form, as a dark glass card on the same mountains */
+.mountain-gate.modal { display: grid; place-items: end center; }
+.mg-back { position: absolute; z-index: 2; top: calc(12px + var(--safe-top)); inset-inline-start: 12px; width: 44px; height: 44px; justify-content: center; align-items: center;
+  border-radius: 50%; color: #fff; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* the chevron points right: "back" in the app's right-to-left layout; mirrored if a page is ever left-to-right */
+[dir="ltr"] .mg-back svg { transform: scaleX(-1); }
+.mountain-gate .modal-card { position: relative; z-index: 1; box-sizing: border-box; width: calc(100% - 32px); max-width: 440px;
+  margin: 0 16px calc(16px + var(--safe-bottom)); padding: 1.5rem 1.25rem 1.25rem; border-radius: 28px; color: #eef2f8;
+  background: rgba(13,21,35,.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.mountain-gate .modal-card h3 { color: #fff; }
+.mountain-gate .account-sheet p { color: rgba(255,255,255,.7); }
+.mountain-gate .field span { color: rgba(255,255,255,.82); }
+.mountain-gate .field small { color: rgba(255,255,255,.55); }
+.mountain-gate .answer-input { min-height: 52px; color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
+.mountain-gate .answer-input:focus { background: rgba(255,255,255,.12); border-color: #9cc4ff; }
+.mountain-gate .account-sheet .btn.primary { min-height: 54px; border: 0; margin: .25rem 0 0; border-radius: 999px; background: #fff; color: #141a24; filter: none; box-shadow: none; }
+.mountain-gate .account-sheet .btn.primary:disabled { opacity: .6; }
+.mountain-gate .link-btn { color: #9cc4ff; }
+@media (prefers-reduced-motion: reduce) {
+  .mg-bg, .mg-welcome .mg-content > * { transition: none !important; animation: none !important; }
+}

@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.4] - 2026-12-22
+
+نسخهٔ اندروید 1704. صفحهٔ آغاز تازه با برفیِ سه‌بعدی، نوار پایین تازه با برف، و اصلاح‌های صفحهٔ مدیریت به برنامه می‌آید.
+Android versionCode 1704. Brings the launch splash with 3D Barfi and the liquid tab bar with snow (#81), the admin page
+fixes (#82), the splash timing and preload changes (#83, #85) and the protected first admin (#84) to the app.
+
+### Security
+- **The first admin can't be removed** (`supabase/migrations/0015_protect_first_admin.sql`, `lib/adminConfig.ts`):
+  `admin_remove` refuses minanakwali@gmail.com and triggers on `public.admins` block deleting, renaming or truncating
+  that row. The Admins tab lists it first with no remove button. Run 0015 in the Supabase SQL editor.
+
 ### Added
 - **صفحهٔ آغاز، نسخهٔ ۲:** نوشته‌ها با فونت‌های تمیز و واضح (وزیرمتن برای «برفی» و شعار، Inter برای نوشته‌های لاتین)،
   برفی کمی کوچک‌تر و با فضای بیشتر، و دست تکان دادنش حالا کنار صورت و جلوتر است و دیگر پشت سرش نمی‌رود. صفحهٔ آغاز
@@ -33,6 +44,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   LTR line up; keeps the safe-area insets; winter's snow cap opens around the notch.
 
 ### Changed
+- **Launch splash timing** (#83, #85): Barfi stays on screen at least 3.2 s counted from when he appears, not from
+  navigation start; the splash waits up to 6 s after first paint for the 3D model, then shows the 3D still render. The
+  splash 3D files start downloading at first paint, and the other characters' 3D waits until the splash Barfi is on
+  screen.
+- **Admin page on phones** (#82): recent sign-ups show name, email and sign-in provider (from `admin_users()`, no
+  migration); wide tables can no longer widen the page; learners are always shown as cards on phones.
 - Android: the native launch screen is now a plain background in the splash's colour (no icon or badge) and hands
   over to the web splash at once, so there is one splash and no white flash.
 
