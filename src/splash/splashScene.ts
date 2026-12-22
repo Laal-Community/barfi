@@ -20,7 +20,11 @@ const FACES_WAIT_MS = 2500;
 /** Camera (three.js, Y up): keep in sync with art3d/splash/render_poster.py so the still and the 3D line up. */
 export const CAM = { y: 0.53, d: 2.35, fov: 30 } as const;
 
-export interface SplashSceneOptions { lowEnd: boolean; dpr: number; onLost?: () => void }
+export interface SplashSceneOptions {
+  lowEnd: boolean; dpr: number; onLost?: () => void;
+  /** Peak opacity of the soft glow behind him (default: by colour scheme). The sign-in gate keeps it faint on the mountains. */
+  glow?: number;
+}
 export interface SplashScene { start(offset: number): void; setRunning(on: boolean): void; dispose(): void }
 
 function softDot(size = 32): CanvasTexture {
@@ -71,7 +75,7 @@ export async function createSplashScene(host: HTMLElement, glb: ArrayBuffer, opt
   const dot = softDot(64);
   // (kept inside the canvas's view, so it never shows a hard edge; fainter on the dark theme)
   const dark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
-  const glowMax = dark ? 0.3 : 0.75;
+  const glowMax = opts.glow ?? (dark ? 0.3 : 0.75);
   const glow = new Sprite(new SpriteMaterial({ map: dot, color: 0xdcebff, transparent: true, opacity: glowMax, depthWrite: false }));
   glow.position.set(0, 0.6, -0.5); glow.scale.set(1.05, 1.05, 1); glow.renderOrder = -1;
   scene.add(glow);
