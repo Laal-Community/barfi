@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.5] - 2026-12-22
+
+نسخهٔ اندروید 1705. برنامهٔ کوچک‌تر که سه‌بعدیِ شخصیت‌ها را پس از نصب دانلود می‌کند، صفحهٔ ورود تازه با کوه‌های برفی، اصلاح متن‌های پشتو، زمانِ مطمئن از سرور و هفته‌ای که از شنبه آغاز می‌شود به برنامه می‌آید.
+Android versionCode 1705. Brings the smaller APK with the characters' 3D downloaded in the background after install
+(#86), the snowy mountain sign-in screen (#88), the owner's Pashto review (#89), server-trusted time and the Saturday
+week (#90) to the app.
+
 ### Security
 - **Server-trusted time** (`lib/clock.ts`, `lib/nativeClock.ts`, `BarfiClockPlugin.java`,
   `supabase/migrations/0016_server_time.sql`): changing the phone's date or time no longer grants a streak day, refills
@@ -14,7 +21,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on reconnect; every save is checked (`progress_time_guard`) and anything a changed clock granted is quietly not kept.
   Run 0016 in the Supabase SQL editor. See `docs/SERVER_TIME.md`.
 
+### Added
+- **Mountain sign-in screen** (#88, `WelcomeGate` in `src/components/Account.tsx`): a snowy mountain background
+  (`public/img/signin/mountains.webp`, 106 KB) with the live 3D Barfi from the splash above the logo and wordmark, a
+  white *Continue with Google* pill and a dark *Continue with email* pill, then the legal links; the email form sits on a
+  dark glass card. Google and email only, as before. Reuses the bundled splash model, so no new download. New string
+  `continueEmail`.
+
 ### Changed
+- **Smaller APK; characters' 3D downloads after install** (#86, `src/build/heavyAssets.ts`, `src/lib/assetStore.ts`):
+  only the splash Barfi, its faces and fonts, 2D pictures and sounds ship in the APK; the other characters' 3D files
+  (about 14 MB) download in the background on every open, before or without sign-in, in resumable 512 KB pieces checked
+  against `asset-manifest.json` hashes, and are kept in the app's private storage. Until a character has arrived, its
+  still 2D picture shows; the next screen draws it in 3D. `scripts/check-offline-assets.ts` fails the APK build if a
+  splash file is missing, a character's 3D is bundled, or anything loads from a remote URL or CDN.
+- **Pashto review** (#89): the owner's reviewed Pashto sheet applied, 64 corrections across app text and lessons.
 - **هفته از شنبه آغاز می‌شود** (شنبه تا جمعه): چالش‌های هفته، نوار هفتهٔ رشته، نمودار هفته، لیگ و گزارش هفته.
 - **The week starts on Saturday** (Saturday to Friday, the Afghan week) everywhere: weekly challenges and weekly XP, the
   streak week strip and the daily streak screen, the week chart, the league week, the weekly recap and the admin charts
