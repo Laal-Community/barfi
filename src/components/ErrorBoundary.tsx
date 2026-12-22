@@ -4,11 +4,13 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { reportError } from "../lib/errorReport";
 import { useOps } from "../i18n/ops";
+import { CastMoment } from "./CastMoment";
 
 function Crashed() {
   const c = useOps().crash;
   return (
     <div className="crash-card" role="alert" style={{ maxWidth: 420, margin: "18vh auto 0", padding: "24px 20px", textAlign: "center" }}>
+      <CastMoment kind="error" who="barfi" className="crash-cast" />
       <h1 style={{ fontSize: 20, margin: "0 0 8px" }}>{c.title}</h1>
       <p style={{ margin: "0 0 18px", opacity: 0.8 }}>{c.body}</p>
       <button type="button" className="btn primary" onClick={() => location.reload()}>{c.reload}</button>

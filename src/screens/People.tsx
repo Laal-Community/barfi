@@ -1,5 +1,6 @@
 // Finding and following learners: search, suggestions, a learner's public profile, and follower lists.
 // Pages are kept in the social store (lib/socialStore) so Back walks the trail. Loaded on demand.
+import { CastMoment } from "../components/CastMoment";
 import { useEffect, useState, type FormEvent } from "react";
 import { useT, Loading, Art } from "../components/ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
@@ -12,7 +13,6 @@ import { fd } from "../lib/text";
 import { FriendStreaksSection, StartFriendStreak } from "../components/FriendStreaks";
 import { StudyBuddiesSection } from "../components/StudyBuddies";
 import type { FeedPost, Learner, LearnerProfile, SocialProblem, SocialResult } from "../lib/social";
-import { Barfi } from "../mascot";
 
 const social = () => import("../lib/social");
 
@@ -38,7 +38,7 @@ function Problem({ p, onRetry }: { p: SocialProblem; onRetry?(): void }) {
   const t = useT();
   return (
     <div className="card empty-state">
-      <Barfi state={p === "offline" ? "sleepy" : p === "signedout" ? "wave" : "think"} />
+      <CastMoment kind={p === "offline" ? "offline" : p === "signedout" ? "signedout" : "error"} />
       <p>{problemText(t, p)}</p>
       {onRetry && p !== "nocloud" && p !== "signedout" && <button className="btn ghost" onClick={onRetry}>{t.refresh}</button>}
     </div>
@@ -141,7 +141,7 @@ function LearnerPage({ id, onOpen }: { id: string; onOpen(id: string): void }) {
   if (!prof) return <Loading />;
   if (prof.status !== "ok") return <Problem p={prof.status} onRetry={retry} />;
   const p = prof.data;
-  if (!p) return <div className="card empty-state"><Barfi state="searching" /><p>{t.social.notFound}</p></div>;
+  if (!p) return <div className="card empty-state"><CastMoment kind="notfound" /><p>{t.social.notFound}</p></div>;
   const friend = p.iFollow && p.followsMe;
   const onFollow = (on: boolean) => setProf({ ...p, iFollow: on, followers: Math.max(0, p.followers + (on ? 1 : -1)) } satisfies LearnerProfile);
   const onReact = async (post: CardPost, emoji: Reaction | null) => {

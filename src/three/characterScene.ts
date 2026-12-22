@@ -11,6 +11,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { FaceController } from "./faceController";
 import { Confetti3D } from "./confetti3d";
 import { dressBarfi, type Dressed } from "./outfit3d";
+import { Nodder } from "./nod";
 
 export interface CharacterOptions {
   dpr: number;
@@ -37,6 +38,8 @@ export interface CharacterHandle {
   setRunning(on: boolean): void;
   /** Fires a confetti burst now (no-op when confetti is off). */
   burst(): void;
+  /** A small head nod over the current clip (a right answer). */
+  nod(): void;
   dispose(): void;
 }
 
@@ -126,6 +129,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   ro?.observe(host);
 
   const faces = new FaceController(model, renderer, who, { lowMemory: !!opts.lowEnd, paint: dressed?.paint });
+  const nodder = new Nodder(model);
   const confetti = opts.calm || opts.confetti === false ? null : new Confetti3D(scene, { count: opts.lowEnd ? 70 : 130, size: 0.034 * size.y });
   const fire = () => confetti?.burst({ origin: [center.x, box.min.y + size.y * 0.88, center.z - 0.02 * size.y], spread: 0.34 * size.y, up: 1.8 * Math.sqrt(size.y) });
   faces.onEvent = (e) => { if (e.type === "confetti") fire(); };
@@ -151,6 +155,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
     raf = requestAnimationFrame(frame);
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     mixer.update(dt);
+    nodder.update(dt);
     faces.update();
     confetti?.update(dt);
     last = now;
@@ -179,6 +184,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
       if (on) { last = 0; raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
     },
     burst: fire,
+    nod: () => nodder.nod(),
     dispose() {
       disposed = true;
       cancelAnimationFrame(raf); running = false;

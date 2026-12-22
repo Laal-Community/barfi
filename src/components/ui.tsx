@@ -3,7 +3,9 @@ import { useStore, goalOf, xpToday } from "../store";
 import { UI } from "../i18n/ui";
 import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
-import { Mascot, kidForImage } from "../mascot";
+import { kidForImage } from "../mascot";
+import { CastMoment } from "./CastMoment";
+import type { CharacterId } from "../three/CharacterStage";
 import { Live3D, StillArt } from "../three/Live3D";
 import { MOMENT_MOOD } from "../three/moments";
 import { artUrl, isArt } from "./art";
@@ -78,26 +80,19 @@ export function useOutline() {
   return getOutline(id, lang);
 }
 
-// Every load shows one of Barfi's friends with one of several animations, picked fresh each time.
-const LOADING_STYLES = ["bounce", "orbit", "walk", "dots"] as const;
-const loadingCast = () => [
-  characters.mascot.images.think, characters.mascot.images.wave, characters.mascot.images.celebrate,
-  ...characters.guides.map((g) => g.image),
-];
+// Every load shows one of Barfi's friends in real 3D, thinking it over (a failed load: a surprised friend with a retry),
+// picked fresh each time. Only the dots under them move with CSS; the character itself is the 3D model.
+const LOADING_CAST: readonly CharacterId[] = ["barfi", "ali", "gulnaz", "aryan", "aida"];
 const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
 
 /** The loader. `screen`: the whole-screen loader (app start, a lesson opening): the character about half the screen tall. */
 export function Loading({ failed = false, onRetry, screen = false }: { failed?: boolean; onRetry?(): void; screen?: boolean }) {
   const t = useT();
-  const [look] = useState(() => ({ style: pick(LOADING_STYLES), image: pick(loadingCast()), line: pick(t.loadingLines) }));
+  const [look] = useState(() => ({ who: pick(LOADING_CAST), line: pick(t.loadingLines) }));
   return (
-    <div className={`loading is-${failed ? "failed" : look.style}${screen ? " is-screen" : ""}`} role="status" aria-live="polite">
-      <div className="loading-stage">
-        {look.style === "orbit" && <span className="loading-orbit" aria-hidden="true"><i /><i /><i /></span>}
-        <Mascot src={img(failed ? characters.mascot.images.think : look.image)} state={failed ? "think" : "loading"} tappable={false} />
-        {look.style === "walk" && <span className="loading-track" aria-hidden="true"><i /></span>}
-      </div>
-      {look.style === "dots" && !failed && <span className="loading-dots" aria-hidden="true"><i /><i /><i /></span>}
+    <div className={`loading is-${failed ? "failed" : "dots"}${screen ? " is-screen" : ""}`} role="status" aria-live="polite">
+      <div className="loading-stage"><CastMoment kind={failed ? "error" : "loading"} who={look.who} /></div>
+      {!failed && <span className="loading-dots" aria-hidden="true"><i /><i /><i /></span>}
       <p>{failed ? t.loadFailed : look.line}</p>
       {failed && onRetry && <button className="btn primary small" onClick={onRetry}>{t.tryAgain}</button>}
     </div>

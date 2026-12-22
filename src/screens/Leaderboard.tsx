@@ -1,4 +1,5 @@
 // Weekly league table from real weekly XP on Supabase. Signed-out learners see a prompt to sign in; no fake rows ever.
+import { CastMoment } from "../components/CastMoment";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { useStore, weekXp } from "../store";
 import { useT, Loading, Art } from "../components/ui";
@@ -13,7 +14,6 @@ import { CohortNote } from "../components/CohortNote";
 import { addDays, daysBetween, fd, today, weekStart } from "../lib/text";
 import type { LeagueResult } from "../lib/leaderboard";
 import { useNet } from "../lib/net";
-import { Barfi } from "../mascot";
 
 const RANK_KEY = "barfi-last-rank";
 
@@ -53,7 +53,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
   if (!online) return (
     <>
       {header()}
-      <div className="card empty-state" role="status"><Barfi state="sleepy" /><p>{t.leagueOffline}</p></div>
+      <div className="card empty-state" role="status"><CastMoment kind="offline" /><p>{t.leagueOffline}</p></div>
     </>
   );
   if (!res) return <>{header()}<Loading /></>;
@@ -63,7 +63,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
       <>
         {header()}
         <div className="card empty-state">
-          <Barfi state={res.status === "signedout" ? "wave" : "think"} />
+          <CastMoment kind={res.status === "signedout" ? "signedout" : res.status === "notready" ? "soon" : "error"} />
           <p>{msg}</p>
           {res.status === "signedout" && <button className="btn primary" onClick={() => setSignIn(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>}
           {(res.status === "error" || res.status === "notready") && <button className="btn ghost" onClick={() => void load()}>{t.refresh}</button>}

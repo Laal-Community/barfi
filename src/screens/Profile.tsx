@@ -11,7 +11,9 @@ import { TIER_SEED } from "../lib/levels";
 import { levelOf } from "../lib/levels";
 import { courseStats, achievementStats } from "../lib/stats";
 import { ACHIEVEMENTS } from "../lib/achievements";
-import { THEMES } from "../lib/shop";
+import { THEMES, itemById, accessoryOf } from "../lib/shop";
+import { TrophyShelf } from "../three/Scenery";
+import { useV } from "../i18n/visual";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
 import { useX } from "../i18n/extra";
 import { CARD_TEXT } from "../share/text";
@@ -144,7 +146,7 @@ function BackLink({ onBack }: { onBack(): void }) {
 }
 
 function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void }) {
-  const t = useT(), s = useStore(), lang = useLang();
+  const t = useT(), s = useStore(), lang = useLang(), v = useV();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(avatarOf(s));
   const [nameEdit, setNameEdit] = useState<string | null>(null);
@@ -171,7 +173,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
   );
 
   const unlocked = new Set(s.achievements ?? []);
-  const earned = ACHIEVEMENTS.filter((a) => unlocked.has(a.id));
+  const ownedOutfits = (s.owned ?? []).filter((id) => itemById(id)?.kind === "outfit").map(accessoryOf);
 
   return (
     <>
@@ -196,11 +198,13 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
         </div>
       </div>
 
-      {/* Certificates: one card right under the name card; it opens the page with all of them. */}
-      <button className="card link-card certs-link" onClick={() => go("certificates")}>
-        <span className="certs-seal" aria-hidden="true" />
-        <span className="lc-main"><strong>{CARD_TEXT[lang].certsTitle}</strong><small>{certCount ? fd(certCount) : CARD_TEXT[lang].noCerts}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
-      </button>
+      {/* The trophy shelf, right under the name card: certificates (opens their page), badges and outfits (the shop). */}
+      <TrophyShelf label={v.shelf} certificates={certCount} badges={{ earned: unlocked.size, total: ACHIEVEMENTS.length }} outfits={ownedOutfits}
+        zones={[
+          { key: "certs", label: CARD_TEXT[lang].certsTitle, value: fd(certCount), onOpen: () => go("certificates") },
+          { key: "badges", label: t.achievements, value: `${fd(unlocked.size)}/${fd(ACHIEVEMENTS.length)}`, onOpen: () => go("badges") },
+          { key: "outfits", label: v.outfits, value: fd(ownedOutfits.length), onOpen: () => go("shop") },
+        ]} />
 
       {onPeople && <FollowCard onPeople={onPeople} courses={courses.filter((c) => c.done > 0).length} />}
       {onPeople && cloudEnabled && <Suspense fallback={null}><InviteEntry /></Suspense>}
@@ -227,11 +231,6 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
           </button>
         ))}
       </div>
-
-      <button className="card link-card badges-link" onClick={() => go("badges")}>
-        <span className="bl-icons" aria-hidden="true">{[...earned, ...ACHIEVEMENTS.filter((x) => !unlocked.has(x.id))].slice(0, 4).map((a) => <span key={a.id} className={unlocked.has(a.id) ? "on" : ""}><Art name={a.icon} /></span>)}</span>
-        <span className="lc-main"><strong>{t.achievements}</strong><small>{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
-      </button>
 
       <button className="card friends-link" onClick={() => go("friends")}>
         <span className="fl-faces">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} still tappable={false} />)}</span>

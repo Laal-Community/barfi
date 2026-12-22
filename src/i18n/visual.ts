@@ -14,22 +14,18 @@ const VISUAL = {
     shelf: "تاقچهٔ جایزه‌ها",
     /** The outfits slot on the shelf (opens the shop). */
     outfits: "لباس‌ها",
-    /** Wrong answer: Barfi shows the right one. */
-    rightAnswer: "جواب درست",
   },
   ps: {
     peak: "څوکه",
     homeScene: "برفي په غرونو کې",
     shelf: "د جایزو المارۍ",
     outfits: "جامې",
-    rightAnswer: "سم ځواب",
   },
   en: {
     peak: "Peak",
     homeScene: "Barfi in the mountains",
     shelf: "Trophy shelf",
     outfits: "Outfits",
-    rightAnswer: "Right answer",
   },
 } as const;
 

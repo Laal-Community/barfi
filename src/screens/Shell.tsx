@@ -1,5 +1,5 @@
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { HomeDiorama, TrailBarfi } from "../three/Scenery";
+import { HomeDiorama, LanternGlyph, TrailBarfi } from "../three/Scenery";
 import { footprints } from "../three/sky";
 import { useV, peakName } from "../i18n/visual";
 import { outfitAccessories } from "../lib/shop";
@@ -15,7 +15,7 @@ import { groupOf, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
 import { Character } from "../components/Character";
 import { InstallButton } from "../components/Install";
-import { AnimatedBar, CountUp, Flame } from "../components/motion";
+import { AnimatedBar, CountUp } from "../components/motion";
 import { QuestList } from "../components/QuestList";
 import { burst } from "../lib/fx";
 import type { PracticeMode } from "../lib/practice";
@@ -170,7 +170,7 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
     <div className={`stats ${className}`}>
       <CoursePick />
       <button className={`stat fire ${streak ? "on" : ""}`} onClick={() => go("profile")} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
-        <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" role="img" aria-label={t.freezeReady}><Art name="shield" /></span>}
+        <LanternGlyph lit={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" role="img" aria-label={t.freezeReady}><Art name="shield" /></span>}
       </button>
       <EnergyStat go={go} />
       <button className="stat gem" onClick={() => go("shop")} title={t.gems}><Icon name="gem" /><span className="sr-only">{t.gems}: </span><CountUp value={gemsOf(s)} /></button>

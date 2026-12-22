@@ -101,9 +101,11 @@ export interface CharacterStageProps {
   confetti?: boolean;
   /** Barfi only: the shop outfit to wear (mascot accessory ids such as "pakol"; see outfit3d.ts). */
   outfit?: readonly string[];
+  /** Change it (a counter) to play a small head nod over the clip (a right answer). */
+  nod?: number;
 }
 
-export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, className = "", onFail, frame = "body", confetti = true, outfit }: CharacterStageProps) {
+export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, className = "", onFail, frame = "body", confetti = true, outfit, nod }: CharacterStageProps) {
   const wear = who === "barfi" ? (outfit ?? []).join(",") : "";
   const want = mood ?? clip ?? "idle";
   const host = useRef<HTMLSpanElement>(null);
@@ -151,6 +153,11 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
     const pick = nextClip(who, h.clips, want);
     if (pick) h.play(pick.clip, { loop, speed });
   }, [who, want, play, loop, speed]);
+
+  // a nod asked for before the model was ready plays once it is (a quick right answer on a slow phone)
+  const nodWant = useRef(nod);
+  useEffect(() => { if (nod && nod !== nodWant.current) { nodWant.current = nod; handle.current?.nod(); } }, [nod]);
+  useEffect(() => { if (live && nod) handle.current?.nod(); }, [live]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only the 3D canvas is ever drawn here; there is no 2D stand-in.
   return <span ref={host} className={`char-stage ${live ? "is-live" : ""} ${className}`} data-who={who} data-mood={want} aria-hidden="true" />;
