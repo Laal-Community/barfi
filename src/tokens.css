@@ -1,0 +1,44 @@
+/* Barfi design tokens: one corner radius, a Vazirmatn type scale, spacing steps and the scenery colours, plus dark
+   mode as "night in the mountains" (a real navy palette with starlight accents and soft snow, matching the sign-in
+   screen, never an inversion). Every new style uses these; older one-off values were folded into them. */
+:root {
+  /* one corner radius for every card, button, input, sheet and tile; pills and circles stay round */
+  --radius: 16px;
+  --r-pill: 999px;
+  /* type scale (Vazirmatn variable): caption, small, body, large, title, display */
+  --fs-xs: .78rem; --fs-sm: .88rem; --fs-md: 1rem; --fs-lg: 1.15rem; --fs-xl: 1.35rem; --fs-2xl: 1.75rem;
+  --lh-text: 1.8; --lh-title: 1.45;
+  /* spacing steps */
+  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.5rem; --sp-6: 2rem;
+  /* button: one height, two looks (primary filled, secondary outlined) */
+  --btn-h: 50px; --btn-edge: 4px;
+  /* motion: screen changes stay under 300 ms */
+  --t-fast: 120ms; --t-screen: 220ms;
+  /* scenery */
+  --snow: #ffffff; --snow-slope: #eef4fb; --trail-bed: #dfe8f3; --print: rgba(42, 92, 153, .45); --peak-rock: #8b9bb4; --ridge: #dbe5f1;
+  --star: #ffe7a3; --glow-good: rgba(46, 180, 120, .38);
+}
+
+/* ---------- dark mode: night in the mountains ---------- */
+:root[data-theme="dark"] {
+  --bg: #0a1220; --card: #111c30; --soft: #16233a; --line: #22324d; --line-d: #314566;
+  --ink: #e8eef8; --muted: #a3b1c8; --faint: #74839c;
+  --green-l: #15294a; --blue-l: #142843; --red-l: #2e1f2c;
+  --red: #f07a73; --orange: #ffb08a;
+  --snow: #eaf2ff; --snow-slope: #111f37; --trail-bed: #1b2b47; --print: rgba(234, 242, 255, .32); --peak-rock: #3b4e70; --ridge: #13223b;
+  --star: #ffe7a3; --glow-good: rgba(92, 214, 160, .32);
+}
+/* the night sky behind the app: deep navy, a scatter of faint stars and a soft snow haze low down */
+:root[data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 12% 8%, rgba(255, 231, 163, .55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 22%, rgba(255, 255, 255, .45) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 71% 12%, rgba(255, 231, 163, .5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 34%, rgba(255, 255, 255, .4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 46%, rgba(255, 255, 255, .3) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 58% 58%, rgba(255, 231, 163, .35) 50%, transparent 51%),
+    radial-gradient(120% 60% at 50% 115%, rgba(156, 196, 255, .10), transparent 60%),
+    linear-gradient(180deg, #08101d 0%, #0a1220 45%, #0d172a 100%);
+  background-attachment: fixed;
+}
