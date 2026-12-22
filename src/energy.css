@@ -7,8 +7,8 @@
 .stat.energy-stat.empty { color: #a3abba; }
 .stat.energy-stat.plus { color: var(--plus); }
 .stat.energy-stat .icon { width: 1.5rem; height: 1.5rem; }
-.energy-next { font-size: .68rem; font-weight: 800; color: var(--muted); margin-inline-start: .1rem; font-variant-numeric: tabular-nums; }
-.energy { display: inline-flex; align-items: center; gap: .25rem; color: var(--energy); font-weight: 900; font-size: 1.1rem; }
+.energy-next { font-size: var(--fs-2xs); font-weight: 800; color: var(--muted); margin-inline-start: .1rem; font-variant-numeric: tabular-nums; }
+.energy { display: inline-flex; align-items: center; gap: .25rem; color: var(--energy); font-weight: 900; font-size: var(--fs-lg); }
 .energy.plus { color: var(--plus); }
 .energy .icon { width: 1.4rem; height: 1.4rem; }
 .energy.lose { animation: energy-lose .5s ease-in-out; }
@@ -18,17 +18,17 @@
 @keyframes energy-gain { 30% { transform: scale(1.45); filter: drop-shadow(0 0 8px rgba(242,165,22,.75)); } }
 
 /* feedback line after a wrong answer */
-.energy-lost { margin-top: .3rem !important; font-size: .88rem; display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+.energy-lost { margin-top: .3rem !important; font-size: var(--fs-sm); display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
 .energy-lost-ic { color: var(--energy-d); display: inline-flex; }
 .energy-lost-ic .icon { width: 1rem; height: 1rem; }
 
 /* out-of-energy screen */
 .energy-empty .energy-meter { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; padding: .35rem .9rem; border-radius: 999px;
-  background: var(--energy-l); color: var(--energy-d); font-weight: 900; font-size: 1.2rem; }
+  background: var(--energy-l); color: var(--energy-d); font-weight: 900; font-size: var(--fs-lg); }
 .energy-empty .energy-meter .icon { width: 1.8rem; height: 1.8rem; animation: energy-wait 2.4s ease-in-out infinite; }
 @keyframes energy-wait { 50% { opacity: .45; transform: scale(.92); } }
 .energy-countdown { display: grid; gap: .15rem; margin: .75rem auto 0; font-weight: 800; font-variant-numeric: tabular-nums; }
-.energy-countdown span { font-size: 1.15rem; color: var(--ink); }
+.energy-countdown span { font-size: var(--fs-lg); color: var(--ink); }
 .energy-countdown small { color: var(--muted); font-weight: 700; }
 .buy-refill .icon { width: 1.1rem; height: 1.1rem; }
 .buy-refill .have { opacity: .8; font-weight: 700; }

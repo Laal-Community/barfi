@@ -6,7 +6,7 @@
   --radius: 16px;
   --r-pill: 999px;
   /* type scale (Vazirmatn variable): caption, small, body, large, title, display */
-  --fs-xs: .78rem; --fs-sm: .88rem; --fs-md: 1rem; --fs-lg: 1.15rem; --fs-xl: 1.35rem; --fs-2xl: 1.75rem;
+  --fs-2xs: .7rem; --fs-xs: .78rem; --fs-sm: .88rem; --fs-md: 1rem; --fs-lg: 1.15rem; --fs-xl: 1.35rem; --fs-2xl: 1.75rem;
   --lh-text: 1.8; --lh-title: 1.45;
   /* spacing steps */
   --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.5rem; --sp-6: 2rem;

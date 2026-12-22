@@ -52,12 +52,21 @@ export function useHubScene<T extends ViewSpec>(make: (r: WebGLRenderer, env: { 
   return { ref, phase, spec, invalidate };
 }
 
-/** A character for a hub scene, or null (no model yet in the APK, no model at all, a failed download). */
-async function sceneCharacter(who: CharacterId, r: WebGLRenderer, env: { lowEnd: boolean; calm: boolean }, outfit?: readonly string[]): Promise<HubCharacter | null> {
-  const st = await characterState(who);
-  if (st !== "3d") return null;
-  const { hubCharacter } = await import("./hubCharacter");
-  return hubCharacter(who, r, { ...env, outfit });
+/**
+ * A character for a hub scene, or null (no model yet in the APK, no model at all, a failed download). The scene does
+ * not wait for it: the scenery draws at once and the character steps in when ready (`onPending`: the APK is still
+ * downloading its 3D, show its still picture meanwhile). `redraw` draws a fresh frame once the model and its face are
+ * in, for a scene standing still (reduced motion).
+ */
+function sceneCharacter(who: CharacterId, r: WebGLRenderer, env: { lowEnd: boolean; calm: boolean }, opts: { outfit?: readonly string[]; onPending?(): void; redraw?(): void } = {}): Promise<HubCharacter | null> {
+  return characterState(who).then(async (st) => {
+    if (st === "pending") opts.onPending?.();
+    if (st !== "3d") return null;
+    const { hubCharacter } = await import("./hubCharacter");
+    const c = await hubCharacter(who, r, { ...env, outfit: opts.outfit });
+    if (c) { opts.redraw?.(); void c.ready.then(() => opts.redraw?.()); }
+    return c;
+  }).catch(() => null);
 }
 
 /** Kabul's sky phase now, refreshed every minute (for the CSS backdrop and data-phase). */
@@ -78,12 +87,12 @@ export function HomeDiorama({ streak, outfit, label, children }: { streak: numbe
   const phase = useSkyPhase();
   const [pending, setPending] = useState(false);
   const wear = (outfit ?? []).join(",");
+  const redraw = useRef(() => {});
   const { ref, phase: state, spec, invalidate } = useHubScene<DioramaHandle>(async (r, env) => {
     const { createDiorama } = await import("./dioramaScene");
-    const st = await characterState("barfi");
-    if (st === "pending") setPending(true);
-    return createDiorama(r, { streak, now: clockNow, ...env, barfi: sceneCharacter("barfi", r, env, wear ? wear.split(",") : undefined) });
+    return createDiorama(r, { streak, now: clockNow, ...env, barfi: sceneCharacter("barfi", r, env, { outfit: wear ? wear.split(",") : undefined, onPending: () => setPending(true), redraw: () => redraw.current() }) });
   }, [wear]);
+  redraw.current = invalidate;
   useEffect(() => { spec.current?.setStreak(streak); invalidate(); }, [streak, spec]); // eslint-disable-line react-hooks/exhaustive-deps
   const [taps, setTaps] = useState(0);
   const tap = () => { setTaps((n) => n + 1); spec.current?.react((["cheer", "wave", "clap"] as Mood[])[taps % 3]); };
@@ -101,12 +110,12 @@ export function HomeDiorama({ streak, outfit, label, children }: { streak: numbe
 /** Barfi standing on the trail at the next lesson. `arrive` (a changing key) plays his arrival: a hop over from the last node. */
 export function TrailBarfi({ arrive, from = 1 }: { arrive?: string | null; from?: -1 | 1 }) {
   const [pending, setPending] = useState(false);
-  const { ref, spec } = useHubScene<ViewSpec & { arrive(dir: number): void; react(m: Mood): void }>(async (r, env) => {
+  const redraw = useRef(() => {});
+  const { ref, spec, invalidate } = useHubScene<ViewSpec & { arrive(dir: number): void; react(m: Mood): void }>(async (r, env) => {
     const { createTrailBarfi } = await import("./trailScene");
-    const st = await characterState("barfi");
-    if (st === "pending") setPending(true);
-    return createTrailBarfi(r, { ...env, barfi: sceneCharacter("barfi", r, env) });
+    return createTrailBarfi(r, { ...env, barfi: sceneCharacter("barfi", r, env, { onPending: () => setPending(true), redraw: () => redraw.current() }) });
   }, []);
+  redraw.current = invalidate;
   useEffect(() => { if (arrive) { const id = setTimeout(() => spec.current?.arrive(from), 350); return () => clearTimeout(id); } }, [arrive, from, spec]);
   return (
     <span className="trail-barfi" ref={ref} aria-hidden="true" onPointerDown={() => spec.current?.react("cheer")}>

@@ -166,3 +166,17 @@
 .loading .loading-stage .cast-moment.live3d { width: 150px; }
 .loading.is-screen .loading-stage, .loading.is-screen .loading-stage .cast-moment.live3d { width: min(56vw, 240px); }
 .crash-cast.live3d { width: 140px; margin: 0 auto var(--sp-3); }
+
+/* ---------- 4. one card style: flat 2px line for content, a raised bottom edge only on things you tap ---------- */
+.section-head, .concept, .jump-card { border-radius: var(--radius); }
+.section-head, .concept { border-bottom-width: 2px; }
+.card { border-radius: var(--radius); }
+.page-title { font-size: var(--fs-2xl); line-height: var(--lh-title); }
+.section-title { font-size: var(--fs-lg); }
+
+/* ---------- 10. motion budget: screen changes under 300 ms, entrances short, nothing with reduced motion ---------- */
+.content { animation: view-in var(--t-screen) ease-out both; }
+@keyframes view-in { from { opacity: 0; } }
+.stat-box, .badge, .practice-card, .lt-row, .bg-badge, .concept, .choices .choice { animation-duration: .24s; }
+.btn { transition: filter var(--t-fast), transform 50ms; }
+@media (prefers-reduced-motion: reduce) { .content { animation: none; } }

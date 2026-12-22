@@ -94,7 +94,7 @@ export default function Feed({ onPeople }: { onPeople(p: PeoplePage): void }) {
         {state.status === "loading" ? <Loading /> : state.status !== "ok" ? (
           <>
             <div className="card empty-state">
-              <CastMoment kind={state.status === "signedout" ? "signedout" : state.status === "offline" ? "offline" : "error"} />
+              <CastMoment kind={state.status === "signedout" ? "signedout" : state.status === "offline" ? "offline" : state.status === "nocloud" || state.status === "notready" ? "soon" : "error"} />
               <p>{problemText(t, state.status)}</p>
               {state.status === "signedout" && <button className="btn primary" onClick={() => setSignIn(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>}
               {(state.status === "error" || state.status === "notready" || state.status === "offline") && <button className="btn ghost" onClick={() => void load(tab)}>{t.refresh}</button>}
