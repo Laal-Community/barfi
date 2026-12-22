@@ -9,3 +9,9 @@ class MemoryStorage implements Storage {
   setItem(k: string, v: string) { this.m.set(k, String(v)); }
 }
 if (typeof globalThis.localStorage === "undefined") (globalThis as { localStorage: Storage }).localStorage = new MemoryStorage();
+
+// The app's clock (lib/clock) normally counts elapsed time on a monotonic counter that ignores changes to the device
+// clock. Most tests move the clock with vi.setSystemTime / fake timers and expect the app to follow it, so by default
+// the counter follows Date.now() here. Tests of the clock itself install their own fake source (src/lib/clock.test.ts).
+import { setClockSource } from "../lib/clock";
+setClockSource({ wall: () => Date.now(), mono: () => Date.now(), session: () => "test", sleepy: false });

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, energyRefillsOf, gemsOf, plusOf, energyOf } from "../store";
 import { LessonMood, Icon, Loading, sayCard, Speech, useT, useCourse, useLang, Art } from "../components/ui";
-import { fd } from "../lib/text";
+import { fd, today } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { tier } from "../lib/haptics";
@@ -44,6 +44,7 @@ import { hasRtl, isCodeExample } from "../lib/bidi";
 import { useWarmNext } from "../lib/preload";
 import { Barfi } from "../mascot";
 import { orderQuestions, seededRandom } from "../lib/questionOrder";
+import { now as clockNow } from "../lib/clock";
 
 export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
 
@@ -104,7 +105,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const sessionId = useRef(newSessionId());
   const [steps, setSteps] = useState<Step[]>(() => {
     const s = useStore.getState();
-    const authored = run.type === "practice" ? buildPractice(run.mode, course, s, new Date().toLocaleDateString("en-CA")) : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
+    const authored = run.type === "practice" ? buildPractice(run.mode, course, s, today()) : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
     // Questions in a fresh order every session, so true/false answers never follow the authored pattern (lib/questionOrder).
     const built = orderQuestions(authored, seededRandom(sessionId.current));
     // "I can't listen now" was pressed a few minutes ago: ask listening steps another way.
@@ -190,7 +191,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end
   };
   /** Out of energy: the session pauses (nothing is lost) until energy comes back, a refill, or Plus. */
-  const needsEnergy = (i: number) => i < steps.length && isExercise(steps[i]) && !canAnswer(useStore.getState().energy, Date.now(), free);
+  const needsEnergy = (i: number) => i < steps.length && isExercise(steps[i]) && !canAnswer(useStore.getState().energy, clockNow(), free);
   const advance = () => {
     setBroke(0); setLostEnergy(0);
     if (pos + 1 < steps.length) {
@@ -348,14 +349,14 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
 /** The current energy, re-read every second so regeneration shows up while the screen is open. */
 function useEnergyTick() {
   const stored = useStore((s) => s.energy);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => clockNow());
   const full = energyOf({ energy: stored }, now) >= MAX_ENERGY;
   useEffect(() => {
     if (full) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
+    const id = setInterval(() => setNow(clockNow()), 1000);
     return () => clearInterval(id);
   }, [full]);
-  return energyOf({ energy: stored }, Math.max(now, Date.now()));
+  return energyOf({ energy: stored }, Math.max(now, clockNow()));
 }
 
 function LiveEnergyCount({ plus, label }: { plus: boolean; label: string }) {
@@ -377,8 +378,8 @@ export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; o
   const t = useT(), store = useStore();
   const toast = useToasts((s) => s.push);
   useBack(!preview, onExit);
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  const [now, setNow] = useState(() => clockNow());
+  useEffect(() => { const id = setInterval(() => setNow(clockNow()), 1000); return () => clearInterval(id); }, []);
   const configured = usePay((p) => p.configured);
   const busy = usePay((p) => p.busy);
   const [problem, setProblem] = useState<CheckoutProblem | "gems" | null>(null);

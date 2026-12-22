@@ -3,13 +3,14 @@
 import { useEffect } from "react";
 import { useStore } from "../store";
 import { addStudy, createStudyClock, localDay, type StudyDay } from "./studyTime";
+import { now as clockNow } from "./clock";
 
 const FLUSH_MS = 30_000;
 let clock: ReturnType<typeof createStudyClock> | null = null;
 
 function save(add: Record<string, Partial<StudyDay>>) {
   if (!Object.keys(add).length) return;
-  try { useStore.setState((s) => ({ studyLog: addStudy(s.studyLog, add, localDay(Date.now())) })); } catch { /* never break learning */ }
+  try { useStore.setState((s) => ({ studyLog: addStudy(s.studyLog, add, localDay(clockNow())) })); } catch { /* never break learning */ }
 }
 const flush = () => { if (clock) save(Object.fromEntries(Object.entries(clock.take()).map(([d, s]) => [d, { s }]))); };
 

@@ -1,3 +1,4 @@
+import { weekDays } from "../lib/week";
 // The lesson-end sequence as a small, pure state machine: which steps a finished run shows, the beats inside each
 // step (the little moments that play one after another), and how timers, taps and the main button move through them.
 // The screen (EndSequence.tsx) only renders `state` and dispatches; everything that decides "what shows when" is here
@@ -111,9 +112,4 @@ export function levelValue(info: { level: number; pct: number }): number {
 // ---------- the week row ----------
 
 /** The seven days (YYYY-MM-DD) of the week that holds `day`, Saturday first, as weeks are counted in Afghanistan. */
-export function weekFromSaturday(day: string): string[] {
-  const [y, m, d] = day.split("-").map(Number);
-  const wd = new Date(y, m - 1, d).getDay(); // 0 = Sunday … 6 = Saturday
-  const back = (wd + 1) % 7;
-  return Array.from({ length: 7 }, (_, i) => new Date(y, m - 1, d - back + i).toLocaleDateString("en-CA"));
-}
+export const weekFromSaturday = (day: string): string[] => weekDays(day);

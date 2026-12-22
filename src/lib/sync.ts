@@ -12,6 +12,8 @@ import { authParams, isNative, NATIVE_AUTH_BRIDGE } from "./platform";
 import { isOnline } from "./net";
 import { readBaseline, endGuest } from "./guest";
 import { mergeGuest } from "./guestMerge";
+import { applyServerTime, monoNow, now as clockNow, timeZone, isTrusted } from "./clock";
+import { serverCorrections } from "./serverTime";
 
 const SAVE_DELAY = 3000;
 const RETRY_DELAY = 30000;
@@ -22,17 +24,58 @@ const setStatus = (status: ReturnType<typeof useCloud.getState>["status"]) => us
 const online = () => isOnline() && (typeof navigator === "undefined" || navigator.onLine !== false);
 /** Back online or back in the foreground: merge with the cloud, then save (at most every RESYNC_GAP). */
 const RESYNC_GAP = 20000;
-let lastResync = 0;
+let lastResync = -Infinity;
 function resync() {
-  if (!userId || !online() || Date.now() - lastResync < RESYNC_GAP) return;
-  lastResync = Date.now();
+  if (!online()) return;
+  // Signed in or not, the clock is pinned to the server again (a resumed page or app may have slept).
+  if (!userId) { void syncClock(); return; }
+  if (performance.now() - lastResync < RESYNC_GAP) return;
+  lastResync = performance.now();
   void pullAndMerge();
+}
+
+let lastClock = -Infinity;
+/** When the server has no clock functions yet (0016 not run), ask again only after this long. */
+const CLOCK_MISSING_RETRY = 10 * 60_000;
+let clockMissingAt = -Infinity;
+const missingFunction = (e: { code?: string; message?: string } | null) => !!e && (e.code === "PGRST202" || e.code === "42883" || /could not find the function|does not exist/i.test(e.message ?? ""));
+/** Anchors older than this are refreshed before a save (they stay valid; this only keeps drift small). */
+const CLOCK_FRESH = 15 * 60_000;
+/**
+ * Ask the server for the time and pin lib/clock to it. Signed in, the runs finished on this device that the cloud has
+ * not seen yet go along, so the server can place them in time from the phone's counter (public.progress_clock).
+ * Without the 0016 migration, or offline, nothing changes: the clock stays provisional and the app works as before.
+ */
+export async function syncClock(): Promise<boolean> {
+  const sb = await getSupabase();
+  if (!sb || !online()) return false;
+  // Not deployed yet: the app keeps its provisional clock (clock changes inside a session are still ignored) and the
+  // saves go through as before; nothing breaks and nothing is lost.
+  if (performance.now() - clockMissingAt < CLOCK_MISSING_RETRY) return false;
+  const m0 = monoNow();
+  try {
+    if (userId) {
+      const runs = (useStore.getState().pendingRuns ?? []).flatMap((r) => (r.mono ? [{ id: r.id, mono: { s: r.mono.s, m: r.mono.m, a: r.mono.a } }] : []));
+      const { data, error } = await sb.rpc("progress_clock", { p_session: m0.s, p_mono: m0.m, p_tz: timeZone(), p_runs: runs });
+      if (missingFunction(error)) clockMissingAt = performance.now();
+      if (error || !data || typeof data !== "object") return false;
+      const ok = applyServerTime(Number((data as { now?: unknown }).now), m0, monoNow(), ((data as { anchor?: unknown }).anchor as string | null) ?? null);
+      if (ok) lastClock = performance.now();
+      return ok;
+    }
+    const { data, error } = await sb.rpc("server_now");
+    if (missingFunction(error)) clockMissingAt = performance.now();
+    if (error) return false;
+    const ok = applyServerTime(Number(data), m0, monoNow(), null);
+    if (ok) lastClock = performance.now();
+    return ok;
+  } catch { return false; }
 }
 
 /** Merges with the cloud now (pull to refresh on the home screen). Does nothing when signed out or offline. */
 export async function syncNow() {
   if (!userId || !online()) return;
-  lastResync = Date.now();
+  lastResync = performance.now();
   await pullAndMerge();
 }
 
@@ -41,6 +84,7 @@ export async function startSync() {
   started = true;
   const sb = await getSupabase();
   if (!sb) return useCloud.setState({ checked: true });
+  void syncClock(); // the time first: signed out it still pins the clock (public.server_now)
   sb.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") useCloud.setState({ recovery: true });
     const u = session?.user ?? null;
@@ -59,7 +103,7 @@ export async function startSync() {
     if (SYNCED_KEYS.some((k) => s[k] !== prev[k])) schedule();
   });
   // Never push straight away when the connection returns: another device may have saved meanwhile.
-  window.addEventListener("online", () => { lastResync = 0; resync(); });
+  window.addEventListener("online", () => { lastResync = -Infinity; resync(); });
   window.addEventListener("barfi:resume", resync);
   window.addEventListener("offline", () => { if (userId) setStatus("offline"); });
 }
@@ -76,6 +120,8 @@ async function pullAndMerge() {
   if (!sb || !id) return;
   if (!online()) { dirty = true; return setStatus("offline"); }
   setStatus("saving");
+  // The time and the runs finished offline first, so the save below is checked against verified days.
+  await syncClock();
   const { data, error } = await sb.from("progress").select("data").eq("user_id", id).maybeSingle();
   if (error) { console.warn("Barfi cloud: could not read progress", error.message); setStatus("error"); return schedule(RETRY_DELAY); }
   if (id !== userId) return;
@@ -106,9 +152,17 @@ async function push() {
   if (!online()) { dirty = true; return setStatus("offline"); }
   dirty = false;
   setStatus("saving");
-  const savedAt = Date.now();
-  const { error } = await sb.from("progress").upsert({ user_id: id, data: syncedOf(useStore.getState()), updated_at: new Date(savedAt).toISOString() });
+  // Runs waiting to be placed in time, or an old anchor: check in with the server's clock before saving.
+  if ((useStore.getState().pendingRuns ?? []).length || !isTrusted() || performance.now() - lastClock > CLOCK_FRESH) await syncClock();
+  if (id !== userId) return;
+  const savedAt = clockNow();
+  const sent = syncedOf(useStore.getState());
+  // The time zone goes with the save so the server counts the same local day (0016_server_time.sql).
+  const { data: back, error } = await sb.from("progress").upsert({ user_id: id, data: { ...sent, clock: { tz: timeZone() } }, updated_at: new Date(savedAt).toISOString() }).select("data").maybeSingle();
   if (error) { console.warn("Barfi cloud: could not save progress", error.message); setStatus(online() ? "error" : "offline"); return schedule(RETRY_DELAY); }
+  // The server may have kept something a changed clock tried to grant: take its values (quietly, no message).
+  const fix = back?.data ? serverCorrections(sent, back.data, syncedOf(useStore.getState())) : null;
+  if (fix) { applying = true; try { useStore.setState(fix); } finally { applying = false; } }
   useStore.getState().markSynced(savedAt);
   if (!dirty) setStatus("saved");
   // The public profile first, then feed posts waiting on this device (both optional).

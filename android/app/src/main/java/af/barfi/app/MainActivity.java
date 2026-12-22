@@ -12,6 +12,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BarfiWidgetPlugin.class);
         // Google sign-in in a Custom Tab of a browser that has them (src/lib/authTab.ts).
         registerPlugin(BarfiAuthTabPlugin.class);
+        // The phone's monotonic clock for server-trusted time (src/lib/nativeClock.ts).
+        registerPlugin(BarfiClockPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // Android 15+ draws the page under the status bar and the navigation bar. Tell the page how much they cover

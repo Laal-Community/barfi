@@ -3,6 +3,7 @@
 // drop it (and never count it twice: everything here lifts values to at least what the run earned, it never adds twice).
 import type { SyncedProgress } from "../store";
 import { advanceStreak } from "./streak";
+import type { MonoStamp } from "./clock";
 
 export interface QueuedRun {
   /** The run's session id (the same id the store uses to never count a finish twice). */
@@ -13,8 +14,13 @@ export interface QueuedRun {
   item?: string;
   /** XP the run paid. */
   xp: number;
-  /** When it was finished (ms). */
+  /** When it was finished (ms, on the server-trusted clock of lib/clock; provisional while offline). */
   at: number;
+  /**
+   * Where it was finished on the phone's monotonic counter (lib/clock stamp). The server places the run in time from
+   * this, never from `at` or `day` (public.progress_clock in 0016_server_time.sql). Runs queued by older versions lack it.
+   */
+  mono?: MonoStamp;
 }
 
 export const MAX_QUEUE = 200;

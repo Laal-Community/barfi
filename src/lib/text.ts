@@ -1,4 +1,5 @@
 // Small text helpers shared across screens.
+import { clockToday } from "./clock";
 export const fd = (v: string | number) => String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
 // Normalise an answer so Persian/Arabic digits, Arabic yeh/kaf, harakat, ZWNJ and extra spaces don't matter.
@@ -17,7 +18,8 @@ export function shuffle<T>(a: readonly T[]): T[] {
   return r;
 }
 export const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
-export const today = () => new Date().toLocaleDateString("en-CA");
+/** Today (YYYY-MM-DD) in the learner's time zone, on the server-trusted clock (lib/clock): changing the phone's date doesn't move it. */
+export const today = () => clockToday();
 export const daysBetween = (a: string, b: string) => Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
 /** A YYYY-MM-DD date `n` days after `day` (local calendar, no time-zone drift). */
 export function addDays(day: string, n: number): string {
@@ -25,12 +27,8 @@ export function addDays(day: string, n: number): string {
   const x = new Date(y, m - 1, d + n);
   return x.toLocaleDateString("en-CA");
 }
-/** The Monday that starts the week of `day` (YYYY-MM-DD, local). */
-export function weekStart(day: string): string {
-  const [y, m, d] = day.split("-").map(Number);
-  const wd = new Date(y, m - 1, d).getDay(); // 0 = Sunday
-  return addDays(day, -((wd + 6) % 7));
-}
+/** The Saturday that starts the week of `day` (YYYY-MM-DD): Barfi's week runs Saturday to Friday (lib/week). */
+export { weekStart } from "./week";
 /** A small, stable hash of a string (for picking quests by date without randomness). */
 export function hash(s: string): number {
   let h = 2166136261;

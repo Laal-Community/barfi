@@ -136,7 +136,7 @@ export function StreakCalendar() {
   );
 }
 
-/** XP per day for this week (Monday to Sunday), drawn as growing bars. */
+/** XP per day for this week (Saturday to Friday, lib/week), drawn as growing bars. */
 export function WeekChart() {
   const t = useT(), s = useStore();
   const d = today(), w = weekStart(d);

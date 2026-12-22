@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+- **Server-trusted time** (`lib/clock.ts`, `lib/nativeClock.ts`, `BarfiClockPlugin.java`,
+  `supabase/migrations/0016_server_time.sql`): changing the phone's date or time no longer grants a streak day, refills
+  energy, opens a new day's quests or keeps Barfi Super running. The app's clock is pinned to the server and counts on a
+  monotonic counter (Android: `SystemClock.elapsedRealtime()`); runs finished offline are placed in time by the server
+  on reconnect; every save is checked (`progress_time_guard`) and anything a changed clock granted is quietly not kept.
+  Run 0016 in the Supabase SQL editor. See `docs/SERVER_TIME.md`.
+
+### Changed
+- **هفته از شنبه آغاز می‌شود** (شنبه تا جمعه): چالش‌های هفته، نوار هفتهٔ رشته، نمودار هفته، لیگ و گزارش هفته.
+- **The week starts on Saturday** (Saturday to Friday, the Afghan week) everywhere: weekly challenges and weekly XP, the
+  streak week strip and the daily streak screen, the week chart, the league week, the weekly recap and the admin charts
+  (Kabul days). One shared helper, `lib/week.ts`. Run `supabase/migrations/0017_saturday_week.sql` (additive).
+
 ## [0.17.4] - 2026-12-22
 
 نسخهٔ اندروید 1704. صفحهٔ آغاز تازه با برفیِ سه‌بعدی، نوار پایین تازه با برف، و اصلاح‌های صفحهٔ مدیریت به برنامه می‌آید.
