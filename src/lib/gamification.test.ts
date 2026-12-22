@@ -135,8 +135,8 @@ describe("achievements", () => {
     expect(newlyUnlocked(s, ["first-lesson", "xp100", "combo-starter", "combo-master"])).toEqual([]);
   });
   it("finds a perfect week only when all seven days met the goal", () => {
-    const mon = weekStart("2026-12-16");
-    expect(mon).toBe("2026-12-14");
+    const mon = weekStart("2026-12-16"); // the week's first day: Saturday 12 Dec
+    expect(mon).toBe("2026-12-12");
     const h: Record<string, number> = {};
     for (let i = 0; i < 7; i++) h[addDays(mon, i)] = 25;
     expect(hasPerfectWeek(h, 20)).toBe(true);

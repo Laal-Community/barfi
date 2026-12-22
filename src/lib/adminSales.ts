@@ -1,6 +1,7 @@
 // The admin page's sales reports: one call to admin_sales(p_days) (supabase/migrations/0013_admin_sales.sql), and the
 // pure helpers that pick a series, sum it up and write the CSV. Read-only: nothing here touches the payment flow.
 import { callAdmin, type AdminResult } from "./admin";
+import { weekStart } from "./week";
 
 export type PurchaseStatus = "paid" | "pending" | "review" | "failed";
 export interface SalesPoint { start: string; revenue: number; count: number }
@@ -57,11 +58,11 @@ export const noSalesYet = (r: SalesReport) => r.all_time.count === 0;
 
 const DAY = 86_400_000;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-/** The Monday of a date's week, or the 1st of its month (UTC). */
+/** The Saturday of a date's week (Barfi's week runs Saturday to Friday, lib/week), or the 1st of its month. */
 function bucketOf(day: string, interval: Exclude<SalesInterval, "day">): string {
+  if (interval === "week") return weekStart(day);
   const d = new Date(`${day}T00:00:00Z`);
-  if (interval === "week") d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  else d.setUTCDate(1);
+  d.setUTCDate(1);
   return iso(d);
 }
 

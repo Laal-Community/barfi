@@ -45,6 +45,8 @@ export async function startNative() {
     void a.syncAssets(env);
     for (const ev of ["online", "barfi:resume"]) window.addEventListener(ev, a.nudgeAssets);
   }).catch(() => {});
+  // Server-trusted time: the phone's monotonic counter (lib/nativeClock), read now and again on every resume.
+  const clock = import("./nativeClock").then((m) => m.refreshNativeClock()).catch(() => false);
   App.addListener("backButton", () => {
     if (handleBack()) return;
     if (navigateBack()) return;
@@ -67,7 +69,9 @@ export async function startNative() {
     const away = pausedAt ? Date.now() - pausedAt : 0;
     pausedAt = 0;
     void import("../splash/splash").then((s) => { if (s.shouldReplay(away)) s.replaySplash(); }).catch(() => {});
-    window.dispatchEvent(new Event("barfi:resume"));
+    // Read the counter again before anything uses the time (the WebView's own counter pauses in the background).
+    void clock.then(() => import("./nativeClock")).then((m) => m.refreshNativeClock()).catch(() => false)
+      .finally(() => window.dispatchEvent(new Event("barfi:resume")));
   });
   try {
     const st = await Network.getStatus();

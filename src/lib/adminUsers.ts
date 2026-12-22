@@ -3,6 +3,7 @@
 // bucket them. Everything below the two RPC calls is plain data work, so it is tested without a server.
 import { callAdmin, type AdminResult } from "./admin";
 import { norm } from "./text";
+import { WEEK_START_DAY } from "./week";
 
 export type Plan = "free" | "plus";
 export interface AdminUser {
@@ -111,11 +112,16 @@ export const RANGE_DAYS: Record<Exclude<Range, "all">, number> = { "30d": 30, "9
 export interface Bucket { start: string; signups: number; total: number; free: number; plus: number }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-const startOfDay = (t: number) => { const d = new Date(t); d.setUTCHours(0, 0, 0, 0); return d; };
-/** The bucket a moment falls in (UTC): the day, the Monday of its week, or the 1st of its month. */
+/**
+ * Charts count days in Kabul time (UTC+4:30 all year: Afghanistan has no daylight saving). A bucket is labelled by its
+ * Kabul date, held in a Date at 00:00 UTC of that date so the rest of the chart code stays plain UTC arithmetic.
+ */
+export const KABUL_OFFSET_MS = 4.5 * 3_600_000;
+const startOfDay = (t: number) => { const d = new Date(t + KABUL_OFFSET_MS); d.setUTCHours(0, 0, 0, 0); return d; };
+/** The bucket a moment falls in (Kabul day): the day, the Saturday of its week (lib/week), or the 1st of its month. */
 export function bucketStart(t: number, interval: Interval): Date {
   const d = startOfDay(t);
-  if (interval === "week") d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  if (interval === "week") d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() - WEEK_START_DAY + 7) % 7));
   if (interval === "month") d.setUTCDate(1);
   return d;
 }
@@ -138,7 +144,7 @@ export function growth(rows: readonly AdminUser[], f: GrowthFilter, now = Date.n
   const first = bucketStart(from, f.interval);
   const buckets: Bucket[] = [];
   const index = new Map<string, Bucket>();
-  for (let d = first; d.getTime() <= now; d = next(d, f.interval)) {
+  for (let d = first; d.getTime() <= now + KABUL_OFFSET_MS; d = next(d, f.interval)) {
     const b = { start: iso(d), signups: 0, total: 0, free: 0, plus: 0 };
     buckets.push(b); index.set(b.start, b);
     if (buckets.length > 800) break;
@@ -147,7 +153,7 @@ export function growth(rows: readonly AdminUser[], f: GrowthFilter, now = Date.n
   keep.forEach((u) => {
     const t = Date.parse(u.created_at);
     if (Number.isNaN(t)) return;
-    if (t < first.getTime()) { before++; return; }
+    if (t + KABUL_OFFSET_MS < first.getTime()) { before++; return; }
     const b = index.get(iso(bucketStart(t, f.interval)));
     if (!b) return;
     b.signups++; b[u.plan]++;

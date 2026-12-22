@@ -32,6 +32,7 @@ import { BottomNav } from "../nav/BottomNav";
 import { PullToRefresh } from "../components/PullToRefresh";
 import { useWinter } from "../celebrate/season";
 import { Snow } from "../celebrate/Snow";
+import { now as clockNow } from "../lib/clock";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -181,11 +182,11 @@ function EnergyStat({ go }: { go(v: View): void }) {
   const t = useT();
   const stored = useStore((s) => s.energy);
   const plus = useStore((s) => plusOf(s));
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => clockNow());
   const value = energyOf({ energy: stored }, now);
   useEffect(() => {
     if (plus || value >= MAX_ENERGY) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
+    const id = setInterval(() => setNow(clockNow()), 1000);
     return () => clearInterval(id);
   }, [plus, value]);
   const next = !plus && value < MAX_ENERGY ? formatCountdown(msToNext(stored, now)) : "";

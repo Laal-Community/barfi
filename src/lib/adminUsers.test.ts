@@ -69,16 +69,19 @@ describe("admin learners table", () => {
 });
 
 describe("admin growth charts", () => {
-  it("starts weeks on Monday and months on the 1st (UTC)", () => {
-    expect(bucketStart(Date.parse("2026-12-20T12:00:00Z"), "week").toISOString().slice(0, 10)).toBe("2026-12-14");
+  it("starts weeks on Saturday and months on the 1st, by the Kabul day", () => {
+    expect(bucketStart(Date.parse("2026-12-20T12:00:00Z"), "week").toISOString().slice(0, 10)).toBe("2026-12-19");
     expect(bucketStart(Date.parse("2026-12-20T12:00:00Z"), "month").toISOString().slice(0, 10)).toBe("2026-12-01");
-    expect(bucketStart(Date.parse("2026-12-20T23:59:00Z"), "day").toISOString().slice(0, 10)).toBe("2026-12-20");
+    expect(bucketStart(Date.parse("2026-12-20T23:59:00Z"), "day").toISOString().slice(0, 10)).toBe("2026-12-21");
+    // Friday 23:59 Kabul is still last week; Saturday 00:00 Kabul starts the next one.
+    expect(bucketStart(Date.parse("2026-12-25T19:29:00Z"), "week").toISOString().slice(0, 10)).toBe("2026-12-19");
+    expect(bucketStart(Date.parse("2026-12-25T19:30:00Z"), "week").toISOString().slice(0, 10)).toBe("2026-12-26");
   });
 
   it("counts sign-ups per bucket and a running total that includes earlier learners", () => {
     const b = growth(rows, { ...DEFAULT_GROWTH, range: "30d", interval: "week" }, NOW);
-    expect(b[0].start).toBe("2026-11-16");
-    expect(b.at(-1)).toMatchObject({ start: "2026-12-14", signups: 2, total: 4, free: 2, plus: 0 });
+    expect(b[0].start).toBe("2026-11-21");
+    expect(b.at(-1)).toMatchObject({ start: "2026-12-19", signups: 1, total: 4, free: 1, plus: 0 });
     expect(b.reduce((a, x) => a + x.signups, 0)).toBe(2);
     expect(b[0].total).toBe(2);
   });
@@ -99,7 +102,7 @@ describe("admin growth charts", () => {
 
   it("averages daily active learners per bucket and asks for the right number of days", () => {
     const days = [{ day: "2026-12-14", learners: 2 }, { day: "2026-12-15", learners: 4 }, { day: "2026-12-21", learners: 9 }];
-    expect(activeByBucket(days, "week")).toEqual([{ start: "2026-12-14", learners: 3 }, { start: "2026-12-21", learners: 9 }]);
+    expect(activeByBucket(days, "week")).toEqual([{ start: "2026-12-12", learners: 3 }, { start: "2026-12-19", learners: 9 }]);
     expect(activityDays({ ...DEFAULT_GROWTH, range: "90d" }, rows, NOW)).toBe(90);
     expect(activityDays({ ...DEFAULT_GROWTH, range: "all" }, rows, NOW)).toBe(569);
   });

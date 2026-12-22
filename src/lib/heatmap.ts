@@ -1,6 +1,7 @@
 // The learning calendar's heatmap: how green a day is (minutes learned), which days a shield saved, which were missed,
 // and the month / 12-week grids. Pure functions; the drawing is in components/StreakCalendar.
 import { addDays } from "./text";
+import { WEEK_START_DAY, weekdayOf, weekStart } from "./week";
 import type { StudyLog } from "./studyTime";
 
 /**
@@ -49,14 +50,11 @@ export function dayInfo(day: string, src: HeatSource, today: string, first = fir
 }
 
 /** Day of the week, 0 = Sunday … 6 = Saturday, of a YYYY-MM-DD date (local calendar). */
-export function weekday(day: string): number {
-  const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).getDay();
-}
-/** Weeks start on Saturday (Afghan calendar convention). */
-export const WEEK_START = 6;
+export const weekday = weekdayOf;
+/** Weeks start on Saturday (Afghan calendar convention): the shared constant from lib/week. */
+export const WEEK_START = WEEK_START_DAY;
 /** The Saturday that starts the week of `day`. */
-export const satWeekStart = (day: string) => addDays(day, -((weekday(day) - WEEK_START + 7) % 7));
+export const satWeekStart = weekStart;
 
 /** A month (`YYYY-MM`) as week rows of 7 cells (Saturday first), null outside the month. */
 export function monthWeeks(month: string): (string | null)[][] {

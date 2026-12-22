@@ -40,9 +40,9 @@ describe("salesSeries", () => {
   it("keeps every day", () => {
     expect(salesSeries(r, "day")).toHaveLength(14);
   });
-  it("groups days into Monday weeks and months, with the same total", () => {
+  it("groups days into Saturday weeks (the Afghan week) and months, with the same total", () => {
     const w = salesSeries(r, "week");
-    expect(w.map((x) => x.start)).toEqual(["2026-12-07", "2026-12-14", "2026-12-21"]);
+    expect(w.map((x) => x.start)).toEqual(["2026-12-05", "2026-12-12", "2026-12-19"]);
     expect(w.reduce((a, x) => a + x.revenue, 0)).toBe(260);
     expect(w[0]).toMatchObject({ revenue: 50, count: 1 });
     expect(w.at(-1)).toMatchObject({ revenue: 210, count: 1 });

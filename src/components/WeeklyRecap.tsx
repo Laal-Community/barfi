@@ -10,6 +10,7 @@ import { recapText, type RecapText } from "../i18n/recap";
 import { HEAT } from "../i18n/heatmap";
 import type { Course } from "../content";
 import "../recap.css";
+import { now as clockNow } from "../lib/clock";
 
 const DISMISS_KEY = "barfi-recap-dismissed";
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -37,8 +38,8 @@ function topicResolver(course: Course | null): TopicOf | undefined {
 
 export function WeeklyRecapSlot({ course, now: nowProp }: { course: Course | null; now?: Date }) {
   const s = useStore(), lang = useLang(), t = useT();
-  const [now, setNow] = useState(() => nowProp ?? new Date());
-  useEffect(() => { if (nowProp) return; const id = setInterval(() => setNow(new Date()), 60_000); return () => clearInterval(id); }, [nowProp]);
+  const [now, setNow] = useState(() => nowProp ?? new Date(clockNow()));
+  useEffect(() => { if (nowProp) return; const id = setInterval(() => setNow(new Date(clockNow())), 60_000); return () => clearInterval(id); }, [nowProp]);
   const week = recapWeekAt(now);
   const [dismissed, setDismissed] = useState(() => { try { return localStorage.getItem(DISMISS_KEY) ?? ""; } catch { return ""; } });
   const recap = useMemo(() => (week ? getWeeklyRecap(week, { history: s.history, studyLog: s.studyLog, xp: s.xp }, topicResolver(course)) : null),

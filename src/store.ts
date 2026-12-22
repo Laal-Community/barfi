@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import type { CourseId, Lang } from "./content/schema";
 import { today, weekStart, addDays } from "./lib/text";
+import { now as clockNow, stamp as clockStamp } from "./lib/clock";
 import { advanceStreak, streakOn, crossedMilestone, streakMilestoneGems, MAX_FREEZES } from "./lib/streak";
 import { addMistake, removeMistake } from "./lib/mistakes";
 import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
@@ -230,7 +231,7 @@ export const SYNCED_KEYS = ["language", "studyLog", "course", "completed", "xp",
   "owned", "energyRefills", "energy", "equipped", "srs", "updatedAt",
   "purchases", "shieldsApplied", "outfit", "shieldSeen", "lastBreak", "repairs", "repairOffered"] as const satisfies readonly (keyof SyncedProgress)[];
 export const syncedOf = (s: SyncedProgress): SyncedProgress => Object.fromEntries(SYNCED_KEYS.map((k) => [k, s[k]])) as unknown as SyncedProgress;
-const touch = () => ({ updatedAt: Date.now() });
+const touch = () => ({ updatedAt: clockNow() });
 
 /** Add XP to a day in the history, dropping days older than HISTORY_DAYS. */
 export function addHistory(h: Record<string, number>, day: string, xp: number): Record<string, number> {
@@ -273,12 +274,12 @@ export const gemBalance = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid; purc
 export const gemsOf = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid; purchases?: readonly Purchase[] }) => Math.max(0, gemBalance(s));
 export const energyRefillsOf = (s: Pick<SyncedProgress, "energyRefills">) => Math.max(0, (s.energyRefills?.bought ?? 0) - (s.energyRefills?.used ?? 0));
 /** True while Barfi Super (unlimited energy) is active for this learner. */
-export const plusOf = (s: { paid?: Paid }, now = Date.now()) => plusActive(s.paid?.plusUntil, now);
+export const plusOf = (s: { paid?: Paid }, now = clockNow()) => plusActive(s.paid?.plusUntil, now);
 /** Energy right now (after regeneration). */
-export const energyOf = (s: Pick<SyncedProgress, "energy">, now = Date.now()) => energyAt(s.energy, now).value;
+export const energyOf = (s: Pick<SyncedProgress, "energy">, now = clockNow()) => energyAt(s.energy, now).value;
 
 /** Bring progress saved with hearts (store version < 3) to energy: unused heart refills become energy refills. */
-export function migrateHearts<T extends Record<string, unknown>>(p: T, now = Date.now()): T {
+export function migrateHearts<T extends Record<string, unknown>>(p: T, now = clockNow()): T {
   const o = { ...p } as Record<string, unknown>;
   const old = o.heartRefills as { bought?: unknown; used?: unknown } | undefined;
   if (!o.energyRefills && old && typeof old === "object") o.energyRefills = { bought: Number(old.bought) || 0, used: Number(old.used) || 0 };
@@ -405,7 +406,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const perfect = r.passed && rewards.perfectRun && r.kind !== "practice" ? 1 : 0;
       const milestone = r.passed ? crossedMilestone(st0, st1) : null;
       const energyBefore = energyAt(s1.energy);
-      const energyAfter = gainEnergy(energyBefore, finishBonus({ passed: r.passed, practice: r.kind === "practice", perfect: r.passed && rewards.perfectRun }), Date.now(), MAX_ENERGY);
+      const energyAfter = gainEnergy(energyBefore, finishBonus({ passed: r.passed, practice: r.kind === "practice", perfect: r.passed && rewards.perfectRun }), clockNow(), MAX_ENERGY);
       const energyBonus = energyAfter.value - energyBefore.value;
       const milestoneGems = milestone ? streakMilestoneGems(milestone) : 0;
       const nextDaily: Daily = {
@@ -443,7 +444,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const run = { passed: r.passed, streakBefore: st0, streakAfter: st1, streakMilestone: milestone, extendedToday: s0.streak.last === d };
       const moment = streakMoment(run, get().streakShown ?? "", d);
       set({
-        ...(r.passed ? { pendingRuns: enqueueRun(get().pendingRuns ?? [], { id: r.sessionId, day: d, item: r.itemId, xp: rewards.total, at: Date.now() }) } : {}),
+        ...(r.passed ? { pendingRuns: enqueueRun(get().pendingRuns ?? [], { id: r.sessionId, day: d, item: r.itemId, xp: rewards.total, at: clockNow(), mono: clockStamp() }) } : {}),
       });
       const s2 = get();
       return {
@@ -514,7 +515,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const it = itemById(id)!;
       const qty = it.qty ?? 1;
       // One set() call: the gems, the item and the ledger entry change together or not at all.
-      const patch: Partial<SyncedProgress> = { purchases: [...(s.purchases ?? []), { id: pid, item: id, qty, price: it.price, at: Date.now() }] };
+      const patch: Partial<SyncedProgress> = { purchases: [...(s.purchases ?? []), { id: pid, item: id, qty, price: it.price, at: clockNow() }] };
       if (it.kind === "freeze") { patch.freezes = Math.min(MAX_FREEZES, s.freezes + qty); patch.shieldsApplied = [...(s.shieldsApplied ?? []), pid]; }
       else if (it.kind === "energy") patch.energyRefills = { ...s.energyRefills, bought: s.energyRefills.bought + 1 };
       else {
@@ -547,13 +548,13 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     markRepairOffered: (key) => { if (key !== get().repairOffered) set({ repairOffered: key, ...touch() }); },
     spendEnergy(cost) {
       const s = get();
-      const energy = spend(s.energy, cost, Date.now(), plusOf(s));
+      const energy = spend(s.energy, cost, clockNow(), plusOf(s));
       if (energy.value !== energyOf(s) || energy.at !== s.energy?.at) set({ energy, ...touch() });
       return energy.value;
     },
     gainEnergy(n, cap = ENERGY_BONUS_CAP) {
       const s = get();
-      const energy = gainEnergy(s.energy, n, Date.now(), cap);
+      const energy = gainEnergy(s.energy, n, clockNow(), cap);
       set({ energy, ...touch() });
       return energy.value;
     },
@@ -568,7 +569,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       if (energyOf(s) >= MAX_ENERGY) return "full";
       const it = itemById("energy-refill")!;
       if (gemsOf(s) < it.price) return "gems";
-      set({ purchases: [...(s.purchases ?? []), { id: newPurchaseId(), item: it.id, qty: 0, price: it.price, at: Date.now() }], energy: refillEnergy(s.energy), ...touch() });
+      set({ purchases: [...(s.purchases ?? []), { id: newPurchaseId(), item: it.id, qty: 0, price: it.price, at: clockNow() }], energy: refillEnergy(s.energy), ...touch() });
       return null;
     },
     setPaid: (paid) => set({ paid }),

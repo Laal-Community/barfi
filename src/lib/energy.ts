@@ -4,10 +4,13 @@
 // - Full energy is MAX_ENERGY (30). Each answered exercise costs 1; a wrong answer costs 1 more (2 in all).
 // - Starting a lesson, review or exam costs LESSON_START_COST (1) on top of its answers (practice is free).
 // - Below full, energy comes back by itself: +1 every REGEN_MS (12 minutes), so 0 → 30 takes 6 hours.
-//   It is worked out from timestamps, so it refills while the app is closed or offline.
+//   It is worked out from timestamps on the server-trusted clock (lib/clock), so it refills while the app is closed or
+//   offline, but changing the phone's clock refills nothing (the server re-checks it too: 0016_server_time.sql).
 // - Combos (every 5 right in a row) give +1, even above full, up to ENERGY_BONUS_CAP (35).
 // - Finishing a lesson, review or exam gives a small bonus (never above full).
 // - Barfi Super: energy is unlimited while it lasts; nothing is spent.
+
+import { now as clockNow } from "./clock";
 
 /** Full energy. */
 export const MAX_ENERGY = 30;
@@ -35,7 +38,7 @@ export const ENERGY_COMBO_EVERY = 5;
 /** Saved energy: `value` as it was at time `at` (ms since 1970). */
 export interface EnergyState { value: number; at: number }
 
-export const fullEnergy = (now = Date.now()): EnergyState => ({ value: MAX_ENERGY, at: now });
+export const fullEnergy = (now = clockNow()): EnergyState => ({ value: MAX_ENERGY, at: now });
 
 const clean = (e: Partial<EnergyState> | null | undefined, now: number): EnergyState => {
   const value = Number.isFinite(e?.value) ? Math.max(0, Math.min(ENERGY_BONUS_CAP, Math.floor(e!.value!))) : MAX_ENERGY;
@@ -48,7 +51,7 @@ const clean = (e: Partial<EnergyState> | null | undefined, now: number): EnergyS
  * Energy right now after regeneration. Returns the normalized state: `at` keeps the partial progress
  * toward the next point, so spending never throws away minutes already waited.
  */
-export function energyAt(e: Partial<EnergyState> | null | undefined, now = Date.now()): EnergyState {
+export function energyAt(e: Partial<EnergyState> | null | undefined, now = clockNow()): EnergyState {
   const s = clean(e, now);
   if (s.value >= MAX_ENERGY) return { value: s.value, at: now };
   const gained = Math.floor((now - s.at) / REGEN_MS);
@@ -58,16 +61,16 @@ export function energyAt(e: Partial<EnergyState> | null | undefined, now = Date.
 }
 
 /** The current number (convenience). */
-export const energyNow = (e: Partial<EnergyState> | null | undefined, now = Date.now()) => energyAt(e, now).value;
+export const energyNow = (e: Partial<EnergyState> | null | undefined, now = clockNow()) => energyAt(e, now).value;
 
 /** Milliseconds until the next point comes back (0 when full or above). */
-export function msToNext(e: Partial<EnergyState> | null | undefined, now = Date.now()): number {
+export function msToNext(e: Partial<EnergyState> | null | undefined, now = clockNow()): number {
   const s = energyAt(e, now);
   return s.value >= MAX_ENERGY ? 0 : REGEN_MS - (now - s.at);
 }
 
 /** Milliseconds until energy is full again (0 when full or above). */
-export function msToFull(e: Partial<EnergyState> | null | undefined, now = Date.now()): number {
+export function msToFull(e: Partial<EnergyState> | null | undefined, now = clockNow()): number {
   const s = energyAt(e, now);
   if (s.value >= MAX_ENERGY) return 0;
   return msToNext(s, now) + (MAX_ENERGY - s.value - 1) * REGEN_MS;
@@ -79,7 +82,7 @@ export const answerCost = (ok: boolean, opts: { pairMatch?: boolean; tracing?: b
   opts.tracing ? 0 : opts.pairMatch ? (ok ? 0 : MISTAKE_COST) : ANSWER_COST + (ok ? 0 : MISTAKE_COST);
 
 /** Spend energy (never below 0). With Plus, nothing is spent. */
-export function spendEnergy(e: Partial<EnergyState> | null | undefined, cost: number, now = Date.now(), plus = false): EnergyState {
+export function spendEnergy(e: Partial<EnergyState> | null | undefined, cost: number, now = clockNow(), plus = false): EnergyState {
   const s = energyAt(e, now);
   if (plus || cost <= 0) return s;
   const value = Math.max(0, s.value - cost);
@@ -88,7 +91,7 @@ export function spendEnergy(e: Partial<EnergyState> | null | undefined, cost: nu
 }
 
 /** Add energy, never above `cap` (full for refills and finish bonuses, ENERGY_BONUS_CAP for combos). */
-export function gainEnergy(e: Partial<EnergyState> | null | undefined, n: number, now = Date.now(), cap = MAX_ENERGY): EnergyState {
+export function gainEnergy(e: Partial<EnergyState> | null | undefined, n: number, now = clockNow(), cap = MAX_ENERGY): EnergyState {
   const s = energyAt(e, now);
   if (n <= 0 || s.value >= cap) return s;
   const value = Math.min(cap, s.value + n);
@@ -96,7 +99,7 @@ export function gainEnergy(e: Partial<EnergyState> | null | undefined, n: number
 }
 
 /** Refill to full (keeps any combo bonus above full). */
-export const refillEnergy = (e: Partial<EnergyState> | null | undefined, now = Date.now()) => gainEnergy(e, MAX_ENERGY, now, MAX_ENERGY);
+export const refillEnergy = (e: Partial<EnergyState> | null | undefined, now = clockNow()) => gainEnergy(e, MAX_ENERGY, now, MAX_ENERGY);
 
 /** True when this right answer earns +1 energy: every multiple of 5 in a row, until the bonus cap. */
 export const winsEnergy = (count: number, energy: number) => energy < ENERGY_BONUS_CAP && count > 0 && count % ENERGY_COMBO_EVERY === 0;
@@ -106,10 +109,10 @@ export const finishBonus = (r: { passed: boolean; practice: boolean; perfect: bo
   !r.passed || r.practice ? 0 : FINISH_BONUS + (r.perfect ? PERFECT_BONUS : 0);
 
 /** Can the next exercise start? It needs at least one energy (or Plus). */
-export const canAnswer = (e: Partial<EnergyState> | null | undefined, now = Date.now(), plus = false) => plus || energyNow(e, now) >= ANSWER_COST;
+export const canAnswer = (e: Partial<EnergyState> | null | undefined, now = clockNow(), plus = false) => plus || energyNow(e, now) >= ANSWER_COST;
 
 /** Plus is active when its end time is in the future. */
-export const plusActive = (plusUntil: number | null | undefined, now = Date.now()) => !!plusUntil && plusUntil > now;
+export const plusActive = (plusUntil: number | null | undefined, now = clockNow()) => !!plusUntil && plusUntil > now;
 
 /** "m:ss" (or "h:mm:ss") for a countdown, in Latin digits; the UI converts digits. */
 export function formatCountdown(ms: number): string {

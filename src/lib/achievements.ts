@@ -52,7 +52,7 @@ export const achievementById = (id: string) => ACHIEVEMENTS.find((x) => x.id ===
 /** Achievements whose condition holds now but that are not unlocked yet. */
 export const newlyUnlocked = (s: AchStats, unlocked: readonly string[]) => ACHIEVEMENTS.filter((x) => !unlocked.includes(x.id) && x.check(s)).map((x) => x.id);
 
-/** True when some whole Monday–Sunday week in `history` met the daily goal on all seven days. */
+/** True when some whole Saturday–Friday week in `history` met the daily goal on all seven days. */
 export function hasPerfectWeek(history: Record<string, number>, goalXp: number): boolean {
   const weeks = new Set(Object.keys(history).map(weekStart));
   for (const w of weeks) {
