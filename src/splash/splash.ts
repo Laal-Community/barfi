@@ -82,7 +82,7 @@ export function startSplash(): void {
   if (started || typeof document === "undefined") return;
   started = true;
   const el = document.getElementById("splash");
-  if (!el) return;
+  if (!el) { markGone(); return; }
   markup = el.outerHTML;
   play(el, pageShownAt());
 }
@@ -140,6 +140,12 @@ async function fetchGlb(): Promise<ArrayBuffer | null> {
   }
 }
 
+/** `html.sp-gone` from the moment the first splash starts to fade (or at once when there is none): screens behind
+ *  it, such as the sign-in welcome, hold their entrance until then so it plays where the learner can see it. */
+function markGone(): void {
+  if (typeof document !== "undefined") document.documentElement.classList.add("sp-gone");
+}
+
 /** The app wants the splash gone: leave once Barfi has had his SPLASH_MIN_MS on screen (never sooner), then clean up. */
 function leave(r: Run, onHidden?: () => void): void {
   if (r.wantLeave) return;
@@ -152,6 +158,7 @@ function tryLeave(r: Run): void {
   r.finishing = true;
   setTimeout(() => {
     r.gone = true;
+    markGone();
     r.settle();
     r.onHidden?.();
     r.el.classList.add("sp-hide");
