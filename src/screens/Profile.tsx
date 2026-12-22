@@ -12,7 +12,7 @@ import { levelOf } from "../lib/levels";
 import { courseStats, achievementStats } from "../lib/stats";
 import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES, itemById, accessoryOf } from "../lib/shop";
-import { TrophyShelf } from "../three/Scenery";
+import { LanternGlyph, TrophyShelf } from "../three/Scenery";
 import { useV } from "../i18n/visual";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
 import { useX } from "../i18n/extra";
@@ -158,7 +158,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
   const reasonList = s.course === "code" ? (t.onb.reasons as [string, string][]) : t.whyBy[s.course as "en" | "ds" | "abc"]?.reasons ?? (t.onb.reasons as [string, string][]);
   const reason = reasonList[s.profile?.reason ?? 3];
   const box = (ic: IconName | string, val: number, label: string, cls: string) => (
-    <div className={`card stat-box ${cls}`}>{ic.length > 2 ? <Icon name={ic as IconName} /> : <span className="emoji-ic">{ic}</span>}<strong><CountUp value={val} from={0} /></strong><span>{label}</span></div>
+    <div className={`card stat-box ${cls}`}>{ic === "fire" ? <span className="icon"><LanternGlyph lit={val > 0} /></span> : ic.length > 2 ? <Icon name={ic as IconName} /> : <span className="emoji-ic">{ic}</span>}<strong><CountUp value={val} from={0} /></strong><span>{label}</span></div>
   );
 
   if (editing) return (
