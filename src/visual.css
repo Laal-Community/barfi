@@ -1,77 +1,9 @@
-/* Visual refresh: the living Home scene, the mountain trail, the streak lantern, the trophy shelf, answer feedback and
+/* Visual refresh: the streak lantern, the trophy shelf, answer feedback and
    the characters on empty, loading and error screens. Tokens come from tokens.css. Motion stays under 300 ms for
    screen changes and stops entirely with prefers-reduced-motion. */
 
 /* ---------- shared: scenes drawn by the shared renderer (three/hub.ts) ---------- */
 .hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-
-/* ---------- 1. the living Home scene ---------- */
-.diorama {
-  position: relative; height: clamp(150px, 42vw, 210px); margin: 0 0 var(--sp-3); border-radius: var(--radius); overflow: hidden;
-  /* the sky without WebGL (and while three.js loads): the same four looks as the 3D sky */
-  background: linear-gradient(180deg, #3f8fe0 0%, #9cc6ef 62%, #eef4fb 62.5%, #f6f9fd 100%);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04); cursor: pointer; isolation: isolate;
-}
-.diorama[data-phase="dawn"] { background: linear-gradient(180deg, #34477d 0%, #f3a77f 62%, #f3ede9 62.5%, #f7f3f0 100%); }
-.diorama[data-phase="sunset"] { background: linear-gradient(180deg, #5a5f9e 0%, #f59a6b 62%, #f1e9e7 62.5%, #f5efed 100%); }
-.diorama[data-phase="night"] { background: radial-gradient(1px 1px at 20% 18%, #fff8e0 50%, transparent 51%), radial-gradient(1px 1px at 64% 10%, #fff8e0 50%, transparent 51%),
-  radial-gradient(1.5px 1.5px at 82% 30%, #fff8e0 50%, transparent 51%), radial-gradient(1px 1px at 40% 34%, #fff8e0 50%, transparent 51%),
-  linear-gradient(180deg, #070d1f 0%, #1d2d58 62%, #c9d3e6 62.5%, #d7deec 100%); }
-.diorama-stage { position: absolute; inset: 0; }
-.diorama.is-live .diorama-stage { background: none; }
-.diorama-still { position: absolute; bottom: 6%; left: 50%; width: 30%; max-width: 120px; transform: translateX(-50%); }
-.diorama-still .char-still { width: 100%; height: auto; display: block; }
-
-/* ---------- 2. the path as a mountain trail ---------- */
-/* each open section is a mountainside: faint ridges behind the trail, rising toward its summit */
-.section:not(.locked) { position: relative; isolation: isolate; }
-.section:not(.locked)::before {
-  content: ""; position: absolute; inset: 120px -1rem 0; z-index: -1; pointer-events: none; opacity: .9;
-  background:
-    linear-gradient(180deg, transparent 0, var(--snow-slope) 20%, var(--snow-slope) 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 92%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 92%, transparent);
-}
-/* each unit's stretch of trail climbs past a ridge of its own */
-.unit-path::before {
-  content: ""; position: absolute; left: -1rem; right: -1rem; bottom: 0; height: 130px; z-index: -1; pointer-events: none; background: var(--ridge); opacity: .8;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 130' preserveAspectRatio='none'%3E%3Cpath d='M0 130V80l52-44 30 22 48-46 36 34 30-18 54 50 34-26 52 38 64-40V130z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 130' preserveAspectRatio='none'%3E%3Cpath d='M0 130V80l52-44 30 22 48-46 36 34 30-18 54 50 34-26 52 38 64-40V130z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
-}
-.unit:nth-of-type(even) .unit-path::before { transform: scaleX(-1); }
-.unit-path { isolation: isolate; }
-/* the trail: a soft, wide bed of packed snow under the path line */
-.trail-bed { fill: none; stroke-linecap: round; stroke-width: 26; stroke: var(--trail-bed); }
-.trail-bed.locked { stroke: color-mix(in srgb, var(--trail-bed) 55%, transparent); }
-.seg.done { stroke: none; }
-.print { fill: var(--print); }
-/* Barfi stands beside the next lesson (3D, the shared renderer); taps on him cheer, the node stays the tap target */
-.path-barfi { position: absolute; bottom: -10px; width: 88px; height: 112px; z-index: 1; }
-.path-barfi.left { right: calc(100% + 6px); }
-.path-barfi.right { left: calc(100% + 6px); }
-.trail-barfi { position: relative; display: block; width: 100%; height: 100%; }
-.trail-barfi .char-still { position: absolute; inset: auto 0 0; width: 100%; height: auto; }
-/* the summit at the end of each section */
-.peak-card { position: relative; display: grid; justify-items: center; gap: var(--sp-1); margin: var(--sp-2) auto var(--sp-5); max-width: 320px; text-align: center; }
-.peak-art { width: 100%; height: auto; display: block; overflow: visible; }
-.peak-rock { fill: var(--peak-rock); }
-.peak-snow { fill: var(--snow); }
-.peak-flag path { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; }
-.peak-flag .peak-flag-cloth { fill: var(--line-d); stroke: none; }
-.peak-card.summit .peak-flag .peak-flag-cloth { fill: var(--gold); }
-.peak-name { font-size: var(--fs-lg); font-weight: 900; color: var(--ink); margin-top: calc(-1 * var(--sp-2)); }
-.peak-card small { color: var(--muted); font-weight: 700; font-size: var(--fs-sm); }
-
-@media (prefers-reduced-motion: reduce) {
-  .diorama, .peak-card { transition: none; }
-}
-
-/* the ridges behind the trail: a silhouette near the bottom of each open section, just above its summit */
-.section:not(.locked)::after {
-  content: ""; position: absolute; left: -1rem; right: -1rem; bottom: 40px; height: 150px; z-index: -1; pointer-events: none; background: var(--ridge);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V96l38-30 26 18 44-52 30 26 34-44 40 50 26-20 46 40 30-22 40 34 46-30V150z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V96l38-30 26 18 44-52 30 26 34-44 40 50 26-20 46 40 30-22 40 34 46-30V150z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
-}
 
 /* ---------- 8. the streak lantern with the week lit beneath it ---------- */
 .lantern { position: relative; display: block; width: 100%; height: 100%; }

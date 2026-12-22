@@ -1,8 +1,6 @@
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { HomeDiorama, LanternGlyph, TrailBarfi } from "../three/Scenery";
-import { footprints } from "../three/sky";
-import { useV, peakName } from "../i18n/visual";
-import { outfitAccessories } from "../lib/shop";
+import { Live3D, StillArt } from "../three/Live3D";
+import { LanternGlyph } from "../three/Scenery";
 import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf, energyOf, plusOf } from "../store";
 import { MAX_ENERGY, msToNext, formatCountdown } from "../lib/energy";
 import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName, Art } from "../components/ui";
@@ -269,7 +267,7 @@ function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQ
 const LAST_CURRENT = "barfi-last-current";
 
 function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onStart(id: string): void; onQuests(): void; onStreak(): void }) {
-  const t = useT(), lang = useLang(), s = useStore(), v = useV();
+  const t = useT(), lang = useLang(), s = useStore();
   const { items, done, current } = usePath(course);
   const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect; roomBelow?: number } | null>(null);
   useBack(!!pop, () => setPop(null));
@@ -304,9 +302,8 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
     <>
       {/* The path and the next lesson come first: greeting and missions share one compact row above it; the weekly
           recap (only in its week, dismissible) sits right under that row. */}
-      <HomeDiorama streak={streakNow(s)} outfit={outfitAccessories(s.outfit ?? [])} label={v.homeScene} />
       <div className="home-head">
-        <div className="greet compact"><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong> <span>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</span>
+        <div className="greet compact"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong> <span>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</span>
           {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
         <MissionPill onAll={onQuests} className="mobile-quests-pill" />
       </div>
@@ -361,8 +358,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
                 const chapter = course.units[u];
                 const guide = guideFor(course, chapter.id, lang);
                 const chapterItems = groupItems.filter((it) => it.unit === u);
-                // Barfi stands at the next lesson himself; that chapter's guide steps aside so they never overlap
-                let mascotPlaced = chapterItems.some((it) => it.id === current);
+                let mascotPlaced = false;
                 return (
                   <Fragment key={chapter.id}>
                     {group.units.length > 1 && <div className="chapter-divider"><span>{chapter.title}</span></div>}
@@ -378,10 +374,9 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
                       if (showMascot) mascotPlaced = true;
                       return (
                         <Fragment key={it.id}>
-                          {showMascot && <div className="mascot-slot" aria-hidden="true"><span className={`path-mascot ${x > 0 ? "left" : "right"}`}><Character src={guide.image} state="idle" /></span></div>}
+                          {showMascot && <div className="mascot-slot" aria-hidden="true"><span className={`path-mascot ${x > 0 ? "left" : "right"}`}>{u === 0 ? <Live3D who="barfi" mood="idle" confetti={false} still={<StillArt src={mascotImg("wave")} />} /> : <Character src={guide.image} state="idle" />}</span></div>}
                           <div className="node-row" style={{ "--x": `${x}px` } as React.CSSProperties}>
                             {status === "current" && <span className="start-bubble">{t.start}</span>}
-                            {status === "current" && <span className={`path-barfi ${x > 0 || (x === 0 && dir < 0) ? "left" : "right"}`}><TrailBarfi arrive={unlocking === it.id ? it.id : null} from={x > 0 ? -1 : 1} /></span>}
                             <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}
                               onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect(), roomBelow: (e.currentTarget.closest("section")?.getBoundingClientRect().bottom ?? Infinity) - e.currentTarget.getBoundingClientRect().bottom }); }}><Icon name={ic} /></button>
                           </div>
@@ -395,7 +390,6 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
           </section>
         );
       })}
-            <PeakCard section={si} done={secDone} total={secItems.length} name={peakName(si, lang)} label={`${v.peak} ${peakName(si, lang)}`} progress={t.unitProgress(fd(secDone), fd(secItems.length))} />
             {next && secDone < secItems.length && (
               <div className="jump-card end">
                 <p><strong>{t.jumpQ}</strong> {t.jumpEnd}</p>
@@ -418,7 +412,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
 /** The nodes of one unit, joined by connectors drawn from their measured centres (done segments filled in). */
 function UnitPath({ children, sig }: { children: React.ReactNode; sig: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [segs, setSegs] = useState<{ d: string; state: string; prints: ReturnType<typeof footprints> }[]>([]);
+  const [segs, setSegs] = useState<{ d: string; state: string }[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
     const el = ref.current;
@@ -430,9 +424,7 @@ function UnitPath({ children, sig }: { children: React.ReactNode; sig: string })
       setSize({ w: box.width, h: box.height });
       setSegs(pts.slice(1).map((p, i) => {
         const a = pts[i], my = (a.y + p.y) / 2;
-        const state = a.s === "done" && p.s === "done" ? "done" : a.s === "done" && p.s === "current" ? "active" : "locked";
-        // finished stretches of the trail keep Barfi's footprints in the snow
-        return { d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)} C${a.x.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`, state, prints: state === "locked" ? [] : footprints(a, p) };
+        return { d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)} C${a.x.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`, state: a.s === "done" && p.s === "done" ? "done" : a.s === "done" && p.s === "current" ? "active" : "locked" };
       }));
     };
     measure();
@@ -443,36 +435,9 @@ function UnitPath({ children, sig }: { children: React.ReactNode; sig: string })
   return (
     <div className="unit-path" ref={ref}>
       <svg className="connectors" width={size.w} height={size.h} aria-hidden="true">
-        {segs.map((s, i) => <path key={`b${i}`} d={s.d} className={`trail-bed ${s.state}`} />)}
         {segs.map((s, i) => <path key={i} d={s.d} className={`seg ${s.state}`} />)}
-        {segs.map((s, i) => s.prints.map((f, j) => (
-          <g key={`f${i}-${j}`} className="print" transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${((f.angle * 180) / Math.PI + 90).toFixed(0)})`}>
-            <ellipse cx="0" cy="1" rx="3.1" ry="2.6" /><circle cx="-2.7" cy="-2.6" r="1.25" /><circle cx="0" cy="-3.8" r="1.3" /><circle cx="2.7" cy="-2.6" r="1.25" />
-          </g>)))}
       </svg>
       {children}
-    </div>
-  );
-}
-
-/**
- * The summit at the end of a course section: a snowy peak (drawn in code, a few hundred bytes of SVG) with its Afghan
- * name, and a flag planted once every unit of the section is done.
- */
-function PeakCard({ section, done, total, name, label, progress }: { section: number; done: number; total: number; name: string; label: string; progress: string }) {
-  const top = done >= total && total > 0;
-  // each section's peak has its own outline
-  const k = (section * 37) % 9;
-  const ridge = `M0 120 L${40 + k} ${78 - k} L${70 + k} ${92 - k} L${112 + k} ${36 - k / 2} L130 18 L${150 - k} ${40 + k} L${176 - k} ${70} L${206} ${58 + k} L260 120 Z`;
-  return (
-    <div className={`peak-card ${top ? "summit" : ""}`} role="img" aria-label={`${label} · ${progress}`}>
-      <svg viewBox="0 0 260 120" aria-hidden="true" className="peak-art">
-        <path className="peak-rock" d={ridge} />
-        <path className="peak-snow" d={`M${112 + k} ${36 - k / 2} L130 18 L${150 - k} ${40 + k} L141 37 L133 46 L124 38 Z`} />
-        <g className="peak-flag" transform="translate(130 18)"><path d="M0 0 V-16" /><path className="peak-flag-cloth" d="M0 -16 L13 -12 L0 -8 Z" /></g>
-      </svg>
-      <span className="peak-name">{name}</span>
-      <small>{progress}</small>
     </div>
   );
 }

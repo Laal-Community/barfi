@@ -1,5 +1,5 @@
-// The heavy-scene budget (pure, no three.js): of the scenery scenes on screen (the Home diorama, Barfi on the trail,
-// the streak lantern, the profile shelf) only ONE animates at a time. The others keep the last frame they drew,
+// The heavy-scene budget (pure, no three.js): of the scenery scenes on screen (the streak lantern, the profile shelf)
+// only ONE animates at a time. The others keep the last frame they drew,
 // standing still, until they become the one on screen most. Low-end phones (a Galaxy A15) then only ever pay for one
 // moving WebGL scene, drawn by one shared renderer (three/hub.ts).
 
@@ -7,7 +7,7 @@ export interface Candidate {
   id: number;
   /** How much of the scene is on screen, in px² (0 when off screen or the tab is hidden). */
   visibleArea: number;
-  /** Weight: a scene the learner is looking at on purpose (Barfi on the trail) beats the scenery around it. */
+  /** Weight: a scene the learner is looking at on purpose beats the scenery around it. */
   priority: number;
   /** A scene that never moves (reduced motion, nothing to animate) does not need the budget. */
   animated: boolean;

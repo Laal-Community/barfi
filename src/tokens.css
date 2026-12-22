@@ -15,7 +15,6 @@
   /* motion: screen changes stay under 300 ms */
   --t-fast: 120ms; --t-screen: 220ms;
   /* scenery */
-  --snow: #ffffff; --snow-slope: #eef4fb; --trail-bed: #dfe8f3; --print: rgba(42, 92, 153, .45); --peak-rock: #8b9bb4; --ridge: #dbe5f1;
   --star: #ffe7a3; --glow-good: rgba(46, 180, 120, .38);
 }
 
@@ -25,7 +24,6 @@
   --ink: #e8eef8; --muted: #a3b1c8; --faint: #74839c;
   --green-l: #15294a; --blue-l: #142843; --red-l: #2e1f2c;
   --red: #f07a73; --orange: #ffb08a;
-  --snow: #eaf2ff; --snow-slope: #111f37; --trail-bed: #1b2b47; --print: rgba(234, 242, 255, .32); --peak-rock: #3b4e70; --ridge: #13223b;
   --star: #ffe7a3; --glow-good: rgba(92, 214, 160, .32);
 }
 /* the night sky behind the app: deep navy, a scatter of faint stars and a soft snow haze low down */
