@@ -10,6 +10,7 @@ import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 import { inviteConfig } from "./src/build/inviteConfig.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
 import { splashPreload } from "./src/build/splashPreload.ts";
+import { assetManifest } from "./src/build/assetManifest.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
@@ -21,15 +22,20 @@ const ANDROID_TARGETS = ["chrome >= 60", "android >= 60"];
 
 const reEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 
+const APP_VERSION = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version as string;
+
 export default defineConfig(({ mode }) => ({
   base,
-  define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version) },
+  define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
   plugins: [
     react(),
     // Plain colour fallbacks in front of color-mix() for browsers and WebViews that do not know it (all builds).
     cssFallbacks(),
     // The splash scene and three.js start downloading with the page (src/build/splashPreload.ts).
     splashPreload(base),
+    // asset-manifest.json for the Android app's background download of the characters' 3D (src/build/assetManifest.ts);
+    // the Android build leaves those files out of the APK.
+    assetManifest({ version: APP_VERSION, android }),
     // Android app only: transpiled + polyfilled chunks for WebViews without modern JavaScript (loaded only there).
     android && legacy({ targets: ANDROID_TARGETS, modernTargets: ["chrome >= 64"], modernPolyfills: true }),
     // Public /privacy and /terms pages (static HTML) and the Google Search Console verification tag (src/legal/plugin.ts).

@@ -36,6 +36,10 @@ jobs:
           packages: platform-tools
       - run: npm ci
       - run: npm run build:android
+      # the splash plays offline from the APK, the characters' 3D is left out (downloaded on first open), and nothing
+      # in the app loads an asset from another site (src/build/offlineAssets.ts)
+      - run: node scripts/check-offline-assets.ts android/app/src/main/assets/public --android
+      - run: du -sh android/app/src/main/assets/public
       # Sign with the team's release key when the repository has it as secrets (Settings > Secrets and variables >
       # Actions): ANDROID_KEYSTORE_BASE64 (base64 of barfi-release.jks), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
       # ANDROID_KEY_PASSWORD. Without them nothing is attached: a debug-signed APK cannot update a release-signed

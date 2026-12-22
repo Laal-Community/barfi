@@ -37,6 +37,14 @@ async function openUrl(url: string) {
 
 export async function startNative() {
   document.documentElement.classList.add("native");
+  // The characters' 3D is not in the APK: the phone's copy is read now and whatever is missing downloads in the
+  // background, signed in or not, without holding anything up (lib/assetStore.ts).
+  void import("./assetStore").then(async (a) => {
+    const env = await a.nativeAssetEnv();
+    await a.loadLocal(env);
+    void a.syncAssets(env);
+    for (const ev of ["online", "barfi:resume"]) window.addEventListener(ev, a.nudgeAssets);
+  }).catch(() => {});
   App.addListener("backButton", () => {
     if (handleBack()) return;
     if (navigateBack()) return;

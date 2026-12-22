@@ -3,7 +3,7 @@
 // mipmaps); `lowMemory` keeps ONE GPU texture and re-uploads its pixels on a swap (a few ms, a few times a clip).
 import { TextureSource, SRGBColorSpace, TextureLoader, type AnimationAction, type Material, type Object3D, type Texture, type WebGLRenderer } from "three";
 import { eventsBetween, faceAt, faceSetFor, timelinesFor, type ClipEvent, type Timelines } from "./faces";
-import { faceUrl } from "./support";
+import { faceFileUrl, faceUrl } from "./support";
 import { paintedTexture, type Painter } from "./outfit3d";
 export class FaceController {
   private materials: (Material & { map: Texture | null })[] = [];
@@ -41,10 +41,10 @@ export class FaceController {
       tex.flipY = false;
       if (from) { tex.wrapS = from.wrapS; tex.wrapT = from.wrapT; tex.magFilter = from.magFilter; tex.minFilter = from.minFilter; tex.channel = from.channel; }
     };
-    const dir = (name: string) => faceUrl(who, name).replace(/[^/]*$/, "");
-    const url = (n: string) => (set.files?.[n] ? dir(n) + set.files[n] : faceUrl(who, n));
+    // each file on its own (on the phone the downloaded faces and the APK's splash faces live in different places)
+    const url = (n: string) => (set.files?.[n] ? faceFileUrl(set.files[n]) : faceUrl(who, n));
     const normal = set.normalMap
-      ? loader.loadAsync(dir("") + set.normalMap.replace(/^.*\//, "")).then((tex) => {
+      ? loader.loadAsync(faceFileUrl(set.normalMap.replace(/^.*\//, ""))).then((tex) => {
           const m0 = this.materials[0] as Material & { normalMap?: Texture | null };
           like(tex, m0.normalMap ?? template);
           for (const m of this.materials as (Material & { normalMap?: Texture | null; needsUpdate: boolean })[]) if (m.normalMap) m.normalMap = tex;

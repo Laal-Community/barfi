@@ -32,6 +32,19 @@ describe("Live3D", () => {
     expect(img.className.trim()).toBe("char-still");
     expect(el.querySelector(".char-art, .char-body, .char-lid")).toBeNull();
   });
+  it("Android app, 3D not downloaded yet: the character's own picture standing still, then 3D on the next showing", async () => {
+    h.states = ["pending"];
+    await act(async () => { root.render(<Live3D who="aryan" moment="wrong" />); });
+    const img = el.querySelector("img")!;
+    expect(img.getAttribute("src")).toBe("/img/char-zaid.webp");
+    expect(img.className.trim()).toBe("char-still");
+    act(() => root.unmount());
+    root = createRoot(el);
+    h.ready = true;                     // the download finished: the next screen draws it in 3D, no reload
+    await act(async () => { root.render(<Live3D who="aryan" moment="wrong" />); });
+    expect(el.querySelector("img")).toBeNull();
+    expect(el.querySelector("[data-testid=stage]")).not.toBeNull();
+  });
   it("shows nothing for a wrong answer without 3D", async () => {
     await act(async () => { root.render(<Live3D who="barfi" moment="wrong" />); });
     expect(el.querySelector("img, .char-stage")).toBeNull();
