@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "text": "Ben öğrenciyim.",
+      "meaning": {
+        "fa": "من شاگرد هستم.",
+        "ps": "زه زده‌کوونکی یم."
+      },
+      "wrong": [
+        "Ben öğrencisin.",
+        "Sen öğrenciyim."
+      ]
+    },
+    {
+      "text": "Kalemim çantada.",
+      "meaning": {
+        "fa": "قلمم در بکس است.",
+        "ps": "قلم مې په بکس کې دی."
+      },
+      "wrong": [
+        "Kalemim çantadan.",
+        "Kalemim çantaya."
+      ]
+    },
+    {
+      "text": "Biraz Türkçe konuşuyorum.",
+      "meaning": {
+        "fa": "کمی ترکی گپ می‌زنم.",
+        "ps": "لږ ترکي خبرې کوم."
+      },
+      "wrong": [
+        "Biraz Türkçe konuşuyorsun.",
+        "Biraz Türkçe konuşmak."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Benim adım Zaid.",
+      "Ben öğrenciyim.",
+      "Sınıfımızda yirmi öğrenci var.",
+      "Öğretmenimizin adı Aida Hanım.",
+      "Biz Türkçe öğreniyoruz."
+    ],
+    "questions": [
+      {
+        "prompt": "Sınıfta kaç öğrenci var?",
+        "options": [
+          "on",
+          "on beş",
+          "yirmi"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Öğretmenin adı ne?",
+        "options": [
+          "Aida Hanım",
+          "Gülnaz Hanım"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

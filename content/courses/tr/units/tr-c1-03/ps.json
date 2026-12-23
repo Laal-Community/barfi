@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: د مورنۍ ژبې ویونکو په څېر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "göz atmak",
+        "چټکه کتنه کول"
+      ],
+      [
+        "Damlaya damlaya göl olur.",
+        "څاڅکی څاڅکی سیند جوړېږي."
+      ],
+      [
+        "karar vermek",
+        "پرېکړه کول"
+      ],
+      [
+        "kulak vermek",
+        "په دقت غوږ نیول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا موضوع ډېر اهمیت لري.»",
+    "order": [
+      "Bu",
+      "konu",
+      "büyük",
+      "önem",
+      "taşıyor."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kulak vermek» څه مانا لري؟",
+      "speak": "kulak vermek",
+      "options": [
+        "له خوښۍ په جامو کې نه ځایېدل",
+        "له وېرې کنګل کېدل",
+        "په دقت غوږ نیول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«له وېرې کنګل کېدل» په ترکي کوم دی؟",
+      "options": [
+        "göz atmak",
+        "eli ayağı buz kesmek",
+        "ağzı kulaklarına varmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Demir tavında dövülür.» څه مانا لري؟",
+      "speak": "Demir tavında dövülür.",
+      "options": [
+        "په یوه لاس چکچکه نه کېږي.",
+        "اوسپنه تر ګرمۍ پورې ټکول کېږي.",
+        "متل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«متل» په ترکي کوم دی؟",
+      "options": [
+        "atasözü",
+        "Damlaya damlaya göl olur.",
+        "Bir elin nesi var, iki elin sesi var."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«önem taşımak» څه مانا لري؟",
+      "speak": "önem taşımak",
+      "options": [
+        "رول لوبول",
+        "پام راګرځول",
+        "اهمیت لرل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پام راګرځول» په ترکي کوم دی؟",
+      "options": [
+        "karar vermek",
+        "dikkat çekmek",
+        "rol oynamak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aileler eğitimde önemli bir rol oynar.» یعنې «کورنۍ په زده کړه کې مهم رول لوبوي.».",
+      "speak": "Aileler eğitimde önemli bir rol oynar.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rapora kısaca göz attım.» یعنې «مهرباني وکړه زما خبرو ته په دقت غوږ ونیسه.».",
+      "speak": "Rapora kısaca göz attım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «څاڅکی څاڅکی سیند جوړېږي.»",
+      "answer": [
+        "damlaya damlaya göl olur."
+      ]
+    }
+  ]
+}

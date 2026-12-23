@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "text": "Benim evim küçük.",
+      "meaning": {
+        "fa": "خانهٔ من کوچک است.",
+        "ps": "زما کور واړه دی."
+      },
+      "wrong": [
+        "Benim evin küçük.",
+        "Senin evim küçük."
+      ]
+    },
+    {
+      "text": "Evde üç oda var.",
+      "meaning": {
+        "fa": "خانه سه اتاق دارد.",
+        "ps": "کور درې کوټې لري."
+      },
+      "wrong": [
+        "Evde üç odalar var.",
+        "Evden üç oda var."
+      ]
+    },
+    {
+      "text": "Bardak mutfakta.",
+      "meaning": {
+        "fa": "گیلاس در آشپزخانه است.",
+        "ps": "ګیلاس په پخلنځي کې دی."
+      },
+      "wrong": [
+        "Bardak mutfaktan.",
+        "Bardak mutfağa."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Bizim evimiz Kabil'de.",
+      "Evde dört oda var.",
+      "Mutfak büyük ve güzel.",
+      "Benim odamda bir yatak ve bir masa var."
+    ],
+    "questions": [
+      {
+        "prompt": "Evde kaç oda var?",
+        "options": [
+          "iki",
+          "dört",
+          "altı"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Ev nerede?",
+        "options": [
+          "Kabil'de",
+          "Herat'ta",
+          "Ankara'da"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

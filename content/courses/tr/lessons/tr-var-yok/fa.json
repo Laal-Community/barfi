@@ -1,0 +1,112 @@
+{
+  "title": "var و yok",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "var یعنی «هست» و yok یعنی «نیست». «داشتن» در ترکی فعل ندارد: اسم + پسوند ملکی + var/yok. Bir ablam var = یک خواهر بزرگ دارم؛ Kardeşim yok = خواهر و برادر ندارم.",
+  "concept": [
+    {
+      "emoji": "✔️",
+      "term": "var",
+      "meaning": "هست"
+    },
+    {
+      "emoji": "✖️",
+      "term": "yok",
+      "meaning": "نیست"
+    },
+    {
+      "emoji": "👧",
+      "term": "abla",
+      "meaning": "خواهر بزرگ"
+    },
+    {
+      "emoji": "👦",
+      "term": "ağabey",
+      "meaning": "برادر بزرگ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kaç kardeşin var?",
+          "meaning": "چند خواهر و برادر داری؟"
+        },
+        {
+          "text": "Bir ablam var.",
+          "meaning": "یک خواهر بزرگ دارم."
+        },
+        {
+          "text": "Benim ağabeyim yok.",
+          "meaning": "من برادر بزرگ ندارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«var» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هست",
+      "نیست",
+      "خواهر بزرگ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نیست» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "abla",
+        "ağabey",
+        "yok"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ağabey",
+      "options": [
+        "هست",
+        "نیست",
+        "برادر بزرگ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kaç kardeşin var?» یعنی «یک خواهر بزرگ دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kaç kardeşin var?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim ağabeyim yok.» یعنی «من برادر بزرگ ندارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Benim ağabeyim yok.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خواهر بزرگ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "abla"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ګاونډیان او اپارتمان",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په اپارتمان کې د ودانۍ قوانین (apartman kuralları) د ودانۍ مدیر (yönetici) وايي. مؤدبانه غوښتنه: -ebilir misiniz? (... کولای شئ؟). gürültü yapmamak = شور نه کول.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "apartman",
+      "meaning": "اپارتماني ودانۍ"
+    },
+    {
+      "emoji": "🧑‍💼",
+      "term": "yönetici",
+      "meaning": "د ودانۍ مدیر"
+    },
+    {
+      "emoji": "🏠",
+      "term": "komşu",
+      "meaning": "ګاونډی"
+    },
+    {
+      "emoji": "🔊",
+      "term": "gürültü",
+      "meaning": "شور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Gece geç saatte gürültü yapmayın lütfen.",
+          "meaning": "مهرباني وکړئ د شپې ناوخته شور مه کوئ."
+        },
+        {
+          "text": "Çöpleri sabah dışarı çıkarabilir misiniz?",
+          "meaning": "کولای شئ کثافات سهار بهر کېږدئ؟"
+        },
+        {
+          "text": "Yeni komşumuz çok kibar.",
+          "meaning": "زموږ نوی ګاونډی ډېر مؤدب دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«apartman» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د ودانۍ مدیر",
+      "ګاونډی",
+      "اپارتماني ودانۍ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ودانۍ مدیر» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "komşu",
+        "yönetici",
+        "gürültü"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gürültü",
+      "options": [
+        "شور",
+        "اپارتماني ودانۍ",
+        "د ودانۍ مدیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gece geç saatte gürültü yapmayın lütfen.» یعنې «کولای شئ کثافات سهار بهر کېږدئ؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gece geç saatte gürültü yapmayın lütfen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yeni komşumuz çok kibar.» یعنې «زموږ نوی ګاونډی ډېر مؤدب دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yeni komşumuz çok kibar.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ګاونډی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "komşu"
+      ]
+    }
+  ]
+}

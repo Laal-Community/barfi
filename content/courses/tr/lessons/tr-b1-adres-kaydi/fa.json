@@ -1,0 +1,112 @@
+{
+  "title": "ثبت نفوس و آدرس",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بعد از کوچ کردن باید آدرست را در Nüfus Müdürlüğü یا از طریق e-Devlet ثبت کنی (adres kaydı). از muhtar (کلانتر محل) می‌توانی سند سکونت بگیری. -mek gerekiyor = لازم است که ...",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "Nüfus Müdürlüğü",
+      "meaning": "ادارهٔ ثبت احوال نفوس"
+    },
+    {
+      "emoji": "📍",
+      "term": "adres kaydı",
+      "meaning": "ثبت آدرس"
+    },
+    {
+      "emoji": "🧾",
+      "term": "ikametgâh belgesi",
+      "meaning": "سند سکونت"
+    },
+    {
+      "emoji": "🧔",
+      "term": "muhtar",
+      "meaning": "کلانتر محل، وکیل گذر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Yeni adresimi kaydettirmem gerekiyor.",
+          "meaning": "باید آدرس جدیدم را ثبت کنم."
+        },
+        {
+          "text": "Muhtarlıktan bir belge aldım.",
+          "meaning": "از دفتر کلانتر یک سند گرفتم."
+        },
+        {
+          "text": "Online randevu aldım.",
+          "meaning": "آنلاین نوبت گرفتم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nüfus Müdürlüğü» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ثبت آدرس",
+      "ادارهٔ ثبت احوال نفوس",
+      "سند سکونت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ثبت آدرس» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ikametgâh belgesi",
+        "adres kaydı",
+        "muhtar"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "muhtar",
+      "options": [
+        "ادارهٔ ثبت احوال نفوس",
+        "ثبت آدرس",
+        "کلانتر محل، وکیل گذر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yeni adresimi kaydettirmem gerekiyor.» یعنی «از دفتر کلانتر یک سند گرفتم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yeni adresimi kaydettirmem gerekiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Online randevu aldım.» یعنی «آنلاین نوبت گرفتم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Online randevu aldım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سند سکونت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ikametgâh belgesi"
+      ]
+    }
+  ]
+}

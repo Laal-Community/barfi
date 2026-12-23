@@ -1,0 +1,112 @@
+{
+  "title": "تېر وخت له -dı سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لیدلی تېر وخت: رېښه + -dı + شخص. همغږي: -dı، -di، -du، -dü. د ç f h k p s ş t وروسته → -tı: gittim، yaptım. شخصونه: geldim، geldin، geldi، geldik، geldiniz، geldiler.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "geldim",
+      "meaning": "راغلم"
+    },
+    {
+      "emoji": "🚶",
+      "term": "gittim",
+      "meaning": "لاړم"
+    },
+    {
+      "emoji": "🛒",
+      "term": "aldım",
+      "meaning": "ومې اخیستل"
+    },
+    {
+      "emoji": "✔️",
+      "term": "yaptım",
+      "meaning": "ومې کړل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Dün markete gittim.",
+          "meaning": "پرون سوپرمارکېټ ته لاړم."
+        },
+        {
+          "text": "Farid Herat'tan geldi.",
+          "meaning": "فرید له هراته راغی."
+        },
+        {
+          "text": "Akşam ne yaptın?",
+          "meaning": "ماښام دې څه وکړل؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«geldim» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لاړم",
+      "راغلم",
+      "ومې اخیستل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لاړم» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "aldım",
+        "yaptım",
+        "gittim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yaptım",
+      "options": [
+        "راغلم",
+        "لاړم",
+        "ومې کړل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün markete gittim.» یعنې «فرید له هراته راغی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dün markete gittim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam ne yaptın?» یعنې «ماښام دې څه وکړل؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Akşam ne yaptın?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ومې اخیستل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "aldım"
+      ]
+    }
+  ]
+}

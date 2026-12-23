@@ -1,0 +1,112 @@
+{
+  "title": "کارهای هر روز",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ترتیب جملهٔ ترکی: فاعل + زمان + جا یا مفعول + فعل. فعل همیشه آخر است: (Ben) saat altıda kalkıyorum. ضمیر را معمولاً نمی‌گوییم، چون پسوند فعل شخص را نشان می‌دهد.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "kalkmak",
+      "meaning": "برخاستن"
+    },
+    {
+      "emoji": "🪥",
+      "term": "diş fırçalamak",
+      "meaning": "دندان شستن"
+    },
+    {
+      "emoji": "🚌",
+      "term": "otobüse binmek",
+      "meaning": "سوار بس شدن"
+    },
+    {
+      "emoji": "🏠",
+      "term": "eve dönmek",
+      "meaning": "به خانه برگشتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Saat altıda kalkıyorum.",
+          "meaning": "ساعت شش برمی‌خیزم."
+        },
+        {
+          "text": "Sonra dişlerimi fırçalıyorum.",
+          "meaning": "بعد دندان‌هایم را می‌شویم."
+        },
+        {
+          "text": "Akşam eve dönüyorum.",
+          "meaning": "شام به خانه برمی‌گردم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kalkmak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "برخاستن",
+      "دندان شستن",
+      "سوار بس شدن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دندان شستن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "diş fırçalamak",
+        "otobüse binmek",
+        "eve dönmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "eve dönmek",
+      "options": [
+        "برخاستن",
+        "دندان شستن",
+        "به خانه برگشتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saat altıda kalkıyorum.» یعنی «بعد دندان‌هایم را می‌شویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Saat altıda kalkıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam eve dönüyorum.» یعنی «شام به خانه برمی‌گردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Akşam eve dönüyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سوار بس شدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "otobüse binmek"
+      ]
+    }
+  ]
+}

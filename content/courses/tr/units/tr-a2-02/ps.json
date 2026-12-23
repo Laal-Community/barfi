@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: د تېر وخت کیسې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "sonra",
+        "وروسته"
+      ],
+      [
+        "gelmiş",
+        "(اورېدلي مې) راغلی"
+      ],
+      [
+        "mezun olmak",
+        "فارغېدل"
+      ],
+      [
+        "çocukken",
+        "کله چې ماشوم وم"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د کابل له پوهنتون څخه فارغ شوم.»",
+    "order": [
+      "Kabil",
+      "Üniversitesinden",
+      "mezun",
+      "oldum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«çocukken» څه مانا لري؟",
+      "speak": "çocukken",
+      "options": [
+        "کله چې ماشوم وم",
+        "یوه ورځ",
+        "په پای کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په پای کې» په ترکي کوم دی؟",
+      "options": [
+        "en sonunda",
+        "sonra",
+        "bir gün"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«evlenmiş» څه مانا لري؟",
+      "speak": "evlenmiş",
+      "options": [
+        "ګورم چې هېر مې کړی",
+        "(اورېدلي مې) واده یې کړی",
+        "واورېدل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«واورېدل» په ترکي کوم دی؟",
+      "options": [
+        "gelmiş",
+        "unutmuşum",
+        "duydum"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«iş başvurusu» څه مانا لري؟",
+      "speak": "iş başvurusu",
+      "options": [
+        "د دندې غوښتنلیک",
+        "معاش",
+        "تجربه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تجربه» په ترکي کوم دی؟",
+      "options": [
+        "mezun olmak",
+        "maaş",
+        "deneyim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beş yıl öğretmen olarak çalıştım.» یعنې «پنځه کاله مې د ښوونکي په توګه کار وکړ.».",
+      "speak": "Beş yıl öğretmen olarak çalıştım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çocukken Herat'ta yaşadım.» یعنې «بیا مو یوځای چای وڅښه.».",
+      "speak": "Çocukken Herat'ta yaşadım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «(اورېدلي مې) راغلی»",
+      "answer": [
+        "gelmiş"
+      ]
+    }
+  ]
+}

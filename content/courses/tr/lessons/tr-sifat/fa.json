@@ -1,0 +1,112 @@
+{
+  "title": "صفت‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "صفت پیش از اسم می‌آید و هیچ‌وقت تغییر نمی‌کند: büyük ev، büyük evler. «یک خانهٔ کلان» = büyük bir ev.",
+  "concept": [
+    {
+      "emoji": "🏰",
+      "term": "büyük",
+      "meaning": "کلان"
+    },
+    {
+      "emoji": "🐭",
+      "term": "küçük",
+      "meaning": "خورد"
+    },
+    {
+      "emoji": "🌹",
+      "term": "güzel",
+      "meaning": "زیبا"
+    },
+    {
+      "emoji": "💎",
+      "term": "pahalı",
+      "meaning": "گران"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Büyük bir evimiz var.",
+          "meaning": "ما یک خانهٔ کلان داریم."
+        },
+        {
+          "text": "Bu çanta çok pahalı.",
+          "meaning": "این بکس خیلی گران است."
+        },
+        {
+          "text": "Herat güzel bir şehir.",
+          "meaning": "هرات یک شهر زیباست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«büyük» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خورد",
+      "زیبا",
+      "کلان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خورد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "küçük",
+        "güzel",
+        "pahalı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "pahalı",
+      "options": [
+        "گران",
+        "کلان",
+        "خورد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Büyük bir evimiz var.» یعنی «این بکس خیلی گران است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Büyük bir evimiz var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat güzel bir şehir.» یعنی «هرات یک شهر زیباست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Herat güzel bir şehir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «زیبا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "güzel"
+      ]
+    }
+  ]
+}

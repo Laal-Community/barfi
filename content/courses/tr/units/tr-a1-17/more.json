@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ben elmayı yiyorum.",
+      "meaning": {
+        "fa": "من سیب را می‌خورم.",
+        "ps": "زه هغه مڼه خورم."
+      },
+      "wrong": [
+        "Ben elmayi yiyorum.",
+        "Ben elmaı yiyorum."
+      ]
+    },
+    {
+      "text": "Farid suyu içiyor.",
+      "meaning": {
+        "fa": "فرید آب را می‌نوشد.",
+        "ps": "فرید هغه اوبه څښي."
+      },
+      "wrong": [
+        "Farid suyı içiyor.",
+        "Farid suyü içiyor."
+      ]
+    },
+    {
+      "text": "Kitabı masaya koyuyorum.",
+      "meaning": {
+        "fa": "کتاب را روی میز می‌گذارم.",
+        "ps": "کتاب په مېز ږدم."
+      },
+      "wrong": [
+        "Kitapı masaya koyuyorum.",
+        "Kitabi masaya koyuyorum."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra'nın yeni bir çantası var.",
+      "Yeni çanta büyük ve kırmızı.",
+      "Eski çantası küçük ve siyah.",
+      "Zahra yeni çantayı çok seviyor.",
+      "Eski çantayı kız kardeşine veriyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Yeni çanta nasıl?",
+        "options": [
+          "Küçük ve siyah",
+          "Büyük ve kırmızı",
+          "Eski ve beyaz"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Eski çanta ne renk?",
+        "options": [
+          "Siyah",
+          "Kırmızı",
+          "Mavi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Zahra eski çantayı kime veriyor?",
+        "options": [
+          "Annesine",
+          "Kız kardeşine",
+          "Arkadaşına"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "نفوس و اقامت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در ترکیه اجازهٔ اقامت (ikamet izni) را ادارهٔ مهاجرت (Göç İdaresi) می‌دهد و درخواست آن آنلاین شروع می‌شود. ادارهٔ نفوس (nüfus müdürlüğü) برای ثبت آدرس، تولد و ازدواج است. پاسپورت و عکس را همیشه با خود ببر.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "nüfus müdürlüğü",
+      "meaning": "ادارهٔ ثبت نفوس"
+    },
+    {
+      "emoji": "🪪",
+      "term": "ikamet izni",
+      "meaning": "اجازهٔ اقامت"
+    },
+    {
+      "emoji": "📋",
+      "term": "başvuru formu",
+      "meaning": "فورمهٔ درخواست"
+    },
+    {
+      "emoji": "✍️",
+      "term": "imza",
+      "meaning": "امضا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu formu doldurmanız gerekiyor.",
+          "meaning": "باید این فورمه را پر کنید."
+        },
+        {
+          "text": "Buraya imza atın, lütfen.",
+          "meaning": "لطفاً اینجا امضا کنید."
+        },
+        {
+          "text": "İkamet iznim için başvurdum.",
+          "meaning": "برای اجازهٔ اقامتم درخواست دادم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«nüfus müdürlüğü» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اجازهٔ اقامت",
+      "فورمهٔ درخواست",
+      "ادارهٔ ثبت نفوس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجازهٔ اقامت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "başvuru formu",
+        "ikamet izni",
+        "imza"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "imza",
+      "options": [
+        "امضا",
+        "ادارهٔ ثبت نفوس",
+        "اجازهٔ اقامت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu formu doldurmanız gerekiyor.» یعنی «لطفاً اینجا امضا کنید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu formu doldurmanız gerekiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«İkamet iznim için başvurdum.» یعنی «برای اجازهٔ اقامتم درخواست دادم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İkamet iznim için başvurdum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «فورمهٔ درخواست»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "başvuru formu"
+      ]
+    }
+  ]
+}

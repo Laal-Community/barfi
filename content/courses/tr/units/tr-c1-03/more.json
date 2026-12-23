@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Rapora kısaca göz attım.",
+      "meaning": {
+        "fa": "نگاه کوتاهی به گزارش انداختم.",
+        "ps": "راپور ته مې لنډه کتنه وکړه."
+      },
+      "wrong": [
+        "Rapora kısaca kulak attım.",
+        "Raporu kısaca göz attım."
+      ]
+    },
+    {
+      "text": "Bu konu büyük önem taşıyor.",
+      "meaning": {
+        "fa": "این موضوع اهمیت زیادی دارد.",
+        "ps": "دا موضوع ډېر اهمیت لري."
+      },
+      "wrong": [
+        "Bu konu büyük önem veriyor.",
+        "Bu konu büyük önemi taşıyor."
+      ]
+    },
+    {
+      "text": "Damlaya damlaya göl olur.",
+      "meaning": {
+        "fa": "قطره قطره دریا شود.",
+        "ps": "څاڅکی څاڅکی سیند جوړېږي."
+      },
+      "wrong": [
+        "Damlayı damlaya göl olur.",
+        "Damlaya damlaya deniz olur."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Aida yeni işine başladığı gün eli ayağı buz kesmişti.",
+      "Ama müdürü ona \"Acele etme, demir tavında dövülür; fırsatlar gelecek\" dedi.",
+      "Aida her gün meslektaşlarına kulak verdi ve küçük adımlarla ilerledi.",
+      "Bir yıl sonra terfi aldığında ağzı kulaklarına vardı."
+    ],
+    "questions": [
+      {
+        "prompt": "İlk gün Aida nasıl hissediyordu?",
+        "options": [
+          "Çok mutluydu",
+          "Çok korkmuştu",
+          "Çok yorgundu"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aida meslektaşlarına ne yaptı?",
+        "options": [
+          "Dikkatle dinledi",
+          "Hediye verdi",
+          "Şikâyet etti"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Bir yıl sonra ne oldu?",
+        "options": [
+          "İşten ayrıldı",
+          "Başka şehre taşındı",
+          "Terfi aldı"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

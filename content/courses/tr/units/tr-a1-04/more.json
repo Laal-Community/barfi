@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Ben öğrenciyim.",
+      "meaning": {
+        "fa": "من شاگرد هستم.",
+        "ps": "زه زده‌کوونکی یم."
+      },
+      "wrong": [
+        "Ben öğrencisin.",
+        "Sen öğrenciyim."
+      ]
+    },
+    {
+      "text": "Biz öğrenciyiz.",
+      "meaning": {
+        "fa": "ما شاگرد هستیم.",
+        "ps": "موږ زده‌کوونکي یو."
+      },
+      "wrong": [
+        "Biz öğrenciyim.",
+        "Biz öğrencisiniz."
+      ]
+    },
+    {
+      "text": "Ben yorgun değilim.",
+      "meaning": {
+        "fa": "من خسته نیستم.",
+        "ps": "زه ستړی نه یم."
+      },
+      "wrong": [
+        "Ben yorgun değilsin.",
+        "Ben yorgun yokum."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Bu Aida.",
+      "Aida Heratlı.",
+      "O öğretmen.",
+      "Zaid de Heratlı.",
+      "Zaid öğretmen değil, o doktor."
+    ],
+    "questions": [
+      {
+        "prompt": "Aida nereli?",
+        "options": [
+          "Kabilli",
+          "Heratlı",
+          "İzmirli"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aida doktor mu?",
+        "options": [
+          "Evet, doktor.",
+          "Hayır, öğretmen."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zaid ne?",
+        "options": [
+          "Öğretmen",
+          "Doktor",
+          "Öğrenci"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

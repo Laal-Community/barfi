@@ -1,0 +1,112 @@
+{
+  "title": "غونډه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د غونډې پیل: Toplantıya başlayalım. د خبرو وار: Söz almak istiyorum / Sözü ... -e bırakıyorum. د ورځې اجنډا: gündem. لنډیز: Özetlemek gerekirse ...",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "gündem",
+      "meaning": "اجنډا"
+    },
+    {
+      "emoji": "🙋",
+      "term": "söz almak",
+      "meaning": "د خبرو وار اخیستل"
+    },
+    {
+      "emoji": "📝",
+      "term": "tutanak",
+      "meaning": "د غونډې صورت"
+    },
+    {
+      "emoji": "🔁",
+      "term": "özetlemek gerekirse",
+      "meaning": "که لنډیز یې وکړو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Gündemin ilk maddesiyle başlayalım.",
+          "meaning": "د اجنډا له لومړي ټکي پیل وکړو."
+        },
+        {
+          "text": "Bir konuda söz almak istiyorum.",
+          "meaning": "په یوه موضوع کې غواړم خبرې وکړم."
+        },
+        {
+          "text": "Özetlemek gerekirse, proje zamanında bitecek.",
+          "meaning": "که لنډیز یې وکړو، پروژه به په خپل وخت پای ته ورسېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gündem» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د خبرو وار اخیستل",
+      "اجنډا",
+      "د غونډې صورت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د خبرو وار اخیستل» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "söz almak",
+        "tutanak",
+        "özetlemek gerekirse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "özetlemek gerekirse",
+      "options": [
+        "که لنډیز یې وکړو",
+        "اجنډا",
+        "د خبرو وار اخیستل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gündemin ilk maddesiyle başlayalım.» یعنې «په یوه موضوع کې غواړم خبرې وکړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gündemin ilk maddesiyle başlayalım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Özetlemek gerekirse, proje zamanında bitecek.» یعنې «که لنډیز یې وکړو، پروژه به په خپل وخت پای ته ورسېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Özetlemek gerekirse, proje zamanında bitecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د غونډې صورت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tutanak"
+      ]
+    }
+  ]
+}

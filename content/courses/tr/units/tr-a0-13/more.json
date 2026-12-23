@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "text": "Başım ağrıyor.",
+      "meaning": {
+        "fa": "سرم درد می‌کند.",
+        "ps": "سر مې درد کوي."
+      },
+      "wrong": [
+        "Başım ağrıyorum.",
+        "Başım ağrıyorsun."
+      ]
+    },
+    {
+      "text": "Ben on dört yaşındayım.",
+      "meaning": {
+        "fa": "من چهارده ساله هستم.",
+        "ps": "زه څوارلس کلن یم."
+      },
+      "wrong": [
+        "Ben on dört yaşındasın.",
+        "Sen on dört yaşındayım."
+      ]
+    },
+    {
+      "text": "Sınıfta yirmi öğrenci var.",
+      "meaning": {
+        "fa": "در صنف بیست شاگرد است.",
+        "ps": "په ټولګي کې شل زده‌کوونکي دي."
+      },
+      "wrong": [
+        "Sınıfta yirmi öğrenciler var.",
+        "Sınıftan yirmi öğrenci var."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid on iki yaşında.",
+      "Kız kardeşi Gülnaz on beş yaşında.",
+      "Farid'in gözleri kahverengi.",
+      "Bugün Farid'in karnı ağrıyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Farid kaç yaşında?",
+        "options": [
+          "on iki",
+          "on beş",
+          "yirmi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Bugün Farid'in neresi ağrıyor?",
+        "options": [
+          "başı",
+          "karnı",
+          "kolu"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

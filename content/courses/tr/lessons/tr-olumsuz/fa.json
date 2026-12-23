@@ -1,0 +1,112 @@
+{
+  "title": "منفی: -mıyor، değil، yok",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل منفی: ریشه + -me/-ma؛ با -iyor می‌شود -miyor، -mıyor، -muyor، -müyor: gelmiyorum، içmiyorum. برای اسم و صفت değil (pahalı değil). «ندارم/نیست» = yok (arabam yok).",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "değil",
+      "meaning": "نیست (برای اسم و صفت)"
+    },
+    {
+      "emoji": "🈳",
+      "term": "yok",
+      "meaning": "وجود ندارد"
+    },
+    {
+      "emoji": "❌",
+      "term": "gelmiyorum",
+      "meaning": "نمی‌آیم"
+    },
+    {
+      "emoji": "🙅",
+      "term": "hayır",
+      "meaning": "نخیر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Arabam yok.",
+          "meaning": "من موتر ندارم."
+        },
+        {
+          "text": "Bu pahalı değil.",
+          "meaning": "این گران نیست."
+        },
+        {
+          "text": "Hayır, kahve içmiyorum.",
+          "meaning": "نخیر، قهوه نمی‌نوشم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«değil» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نیست (برای اسم و صفت)",
+      "وجود ندارد",
+      "نمی‌آیم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وجود ندارد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gelmiyorum",
+        "hayır",
+        "yok"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "hayır",
+      "options": [
+        "نیست (برای اسم و صفت)",
+        "وجود ندارد",
+        "نخیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Arabam yok.» یعنی «این گران نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Arabam yok.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hayır, kahve içmiyorum.» یعنی «نخیر، قهوه نمی‌نوشم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hayır, kahve içmiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نمی‌آیم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gelmiyorum"
+      ]
+    }
+  ]
+}

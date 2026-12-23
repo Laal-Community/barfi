@@ -1,0 +1,112 @@
+{
+  "title": "اصطلاح‌ها (deyimler)",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "deyim معنای مجازی دارد و کلمه‌به‌کلمه ترجمه نمی‌شود. بسیاری با اعضای بدن ساخته می‌شوند: göz atmak (نگاه سریع کردن)، kulak vermek (گوش دادن با دقت)، ağzı kulaklarına varmak (از خوشی در پوست نگنجیدن).",
+  "concept": [
+    {
+      "emoji": "👀",
+      "term": "göz atmak",
+      "meaning": "نگاه سریع انداختن"
+    },
+    {
+      "emoji": "👂",
+      "term": "kulak vermek",
+      "meaning": "با دقت گوش دادن"
+    },
+    {
+      "emoji": "😁",
+      "term": "ağzı kulaklarına varmak",
+      "meaning": "از خوشی در پوست نگنجیدن"
+    },
+    {
+      "emoji": "🥶",
+      "term": "eli ayağı buz kesmek",
+      "meaning": "از ترس یخ کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Rapora kısaca göz attım.",
+          "meaning": "نگاه کوتاهی به گزارش انداختم."
+        },
+        {
+          "text": "Haberi duyunca ağzı kulaklarına vardı.",
+          "meaning": "وقتی خبر را شنید، از خوشی در پوست نمی‌گنجید."
+        },
+        {
+          "text": "Lütfen söylediklerime kulak ver.",
+          "meaning": "لطفاً با دقت به حرف‌هایم گوش بده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«göz atmak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نگاه سریع انداختن",
+      "با دقت گوش دادن",
+      "از خوشی در پوست نگنجیدن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«با دقت گوش دادن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ağzı kulaklarına varmak",
+        "kulak vermek",
+        "eli ayağı buz kesmek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "eli ayağı buz kesmek",
+      "options": [
+        "از ترس یخ کردن",
+        "نگاه سریع انداختن",
+        "با دقت گوش دادن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rapora kısaca göz attım.» یعنی «وقتی خبر را شنید، از خوشی در پوست نمی‌گنجید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rapora kısaca göz attım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lütfen söylediklerime kulak ver.» یعنی «لطفاً با دقت به حرف‌هایم گوش بده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Lütfen söylediklerime kulak ver.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «از خوشی در پوست نگنجیدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ağzı kulaklarına varmak"
+      ]
+    }
+  ]
+}

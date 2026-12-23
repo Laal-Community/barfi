@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: د نړۍ په اړه بحث",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "eşitlik",
+        "برابري"
+      ],
+      [
+        "araştırma",
+        "څېړنه"
+      ],
+      [
+        "kaynak",
+        "سرچینه"
+      ],
+      [
+        "toplumsal",
+        "ټولنیز"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د خبر له خپرولو مخکې یې سرچینه وګوره.»",
+    "order": [
+      "Haberi",
+      "paylaşmadan",
+      "önce",
+      "kaynağını",
+      "kontrol",
+      "et."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«toplumsal» څه مانا لري؟",
+      "speak": "toplumsal",
+      "options": [
+        "ټولنیز",
+        "مسؤلیت",
+        "د فرصتونو برابري"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د فرصتونو برابري» په ترکي کوم دی؟",
+      "options": [
+        "eşitlik",
+        "fırsat eşitliği",
+        "sorumluluk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«veri» څه مانا لري؟",
+      "speak": "veri",
+      "options": [
+        "موندنه",
+        "طریقه، مېتود",
+        "ډېټا، معلومات"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«طریقه، مېتود» په ترکي کوم دی؟",
+      "options": [
+        "araştırma",
+        "yöntem",
+        "bulgu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«güvenilir» څه مانا لري؟",
+      "speak": "güvenilir",
+      "options": [
+        "د باور وړ",
+        "جعلي خبر",
+        "بې‌پرې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بې‌پرې» په ترکي کوم دی؟",
+      "options": [
+        "kaynak",
+        "yalan haber",
+        "tarafsız"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yalan haberler sosyal medyada hızla yayılıyor.» یعنې «جعلي خبرونه په ټولنیزو رسنیو کې په چټکۍ خپرېږي.».",
+      "speak": "Yalan haberler sosyal medyada hızla yayılıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kız çocuklarının eğitimi toplumsal bir sorumluluktur.» یعنې «د ټولو لپاره باید د فرصتونو برابري برابره شي.».",
+      "speak": "Kız çocuklarının eğitimi toplumsal bir sorumluluktur.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «څېړنه»",
+      "answer": [
+        "araştırma"
+      ]
+    }
+  ]
+}

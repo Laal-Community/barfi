@@ -1,0 +1,112 @@
+{
+  "title": "مخکې: önce",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«مخکې» په ترکي کې د وخت وروسته راځي: iki gün önce (دوه ورځې مخکې)، bir saat önce. «geçen» یعنې تېر: geçen hafta، geçen yıl. dün = پرون.",
+  "concept": [
+    {
+      "emoji": "⏪",
+      "term": "önce",
+      "meaning": "مخکې"
+    },
+    {
+      "emoji": "📆",
+      "term": "dün",
+      "meaning": "پرون"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "geçen hafta",
+      "meaning": "تېره اونۍ"
+    },
+    {
+      "emoji": "🎆",
+      "term": "geçen yıl",
+      "meaning": "پر کال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İki yıl önce Türkiye'ye geldim.",
+          "meaning": "دوه کاله مخکې ترکیې ته راغلم."
+        },
+        {
+          "text": "Geçen hafta Ankara'daydık.",
+          "meaning": "تېره اونۍ په انقره کې وو."
+        },
+        {
+          "text": "Bir saat önce aradım.",
+          "meaning": "یو ساعت مخکې مې زنګ وواهه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«önce» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مخکې",
+      "پرون",
+      "تېره اونۍ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پرون» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "geçen hafta",
+        "geçen yıl",
+        "dün"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "geçen yıl",
+      "options": [
+        "مخکې",
+        "پر کال",
+        "پرون"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«İki yıl önce Türkiye'ye geldim.» یعنې «تېره اونۍ په انقره کې وو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İki yıl önce Türkiye'ye geldim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir saat önce aradım.» یعنې «یو ساعت مخکې مې زنګ وواهه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir saat önce aradım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تېره اونۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "geçen hafta"
+      ]
+    }
+  ]
+}

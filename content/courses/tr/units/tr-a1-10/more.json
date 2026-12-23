@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ben bir kilo domates istiyorum.",
+      "meaning": {
+        "fa": "من یک کیلو بادنجان رومی می‌خواهم.",
+        "ps": "زه یو کیلو رومي بانجان غواړم."
+      },
+      "wrong": [
+        "Ben bir kilo domates istiyoruz.",
+        "Ben bir kilo domates istiyor."
+      ]
+    },
+    {
+      "text": "Salata kaç lira?",
+      "meaning": {
+        "fa": "سلاته چند لیره است؟",
+        "ps": "سلاته په څو لیرې ده؟"
+      },
+      "wrong": [
+        "Salata kim lira?",
+        "Salata nerede lira?"
+      ]
+    },
+    {
+      "text": "Kahvaltıda ekmek yiyorum.",
+      "meaning": {
+        "fa": "در صبحانه نان می‌خورم.",
+        "ps": "په ناري کې ډوډۍ خورم."
+      },
+      "wrong": [
+        "Kahvaltıde ekmek yiyorum.",
+        "Kahvaltıta ekmek yiyorum."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra pazara gidiyor.",
+      "Patates ve domates istiyor.",
+      "Bir kilo patates yirmi lira.",
+      "Domatesler otuz lira.",
+      "Akşam Zahra aile için çorba yapıyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Zahra ne istiyor?",
+        "options": [
+          "Elma ve muz",
+          "Patates ve domates",
+          "Et ve pilav"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Bir kilo patates kaç lira?",
+        "options": [
+          "On lira",
+          "Yirmi lira",
+          "Elli lira"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zahra akşam ne yapıyor?",
+        "options": [
+          "Çorba",
+          "Pilav",
+          "Çay"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

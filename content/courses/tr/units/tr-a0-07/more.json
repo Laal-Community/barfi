@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Bu benim annem.",
+      "meaning": {
+        "fa": "این مادر من است.",
+        "ps": "دا زما مور ده."
+      },
+      "wrong": [
+        "Bu benim annen.",
+        "Bu sen annem."
+      ]
+    },
+    {
+      "text": "Bir kız kardeşim var.",
+      "meaning": {
+        "fa": "من یک خواهر دارم.",
+        "ps": "زه یوه خور لرم."
+      },
+      "wrong": [
+        "Bir kız kardeşler var.",
+        "İki kız kardeşim var."
+      ]
+    },
+    {
+      "text": "Dedem Herat'ta yaşıyor.",
+      "meaning": {
+        "fa": "پدرکلانم در هرات زندگی می‌کند.",
+        "ps": "نیکه مې په هرات کې اوسېږي."
+      },
+      "wrong": [
+        "Dedem Herat'ta yaşıyorum.",
+        "Dedem Herat'ta yaşıyorsun."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Benim adım Saad.",
+      "Ailem büyük.",
+      "Annem öğretmen.",
+      "Babam doktor.",
+      "Bir erkek kardeşim ve bir kız kardeşim var."
+    ],
+    "questions": [
+      {
+        "prompt": "Saad'ın annesi ne iş yapıyor?",
+        "options": [
+          "öğretmen",
+          "doktor",
+          "öğrenci"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Saad'ın kaç kardeşi var?",
+        "options": [
+          "bir",
+          "iki",
+          "üç"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

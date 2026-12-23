@@ -1,0 +1,112 @@
+{
+  "title": "ډوډۍ، پلاو، غوښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "yiyorum یعنې خورم. فعل تل د جملې په پای کې راځي: Ben ekmek yiyorum (زه ډوډۍ خورم).",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "ekmek",
+      "meaning": "ډوډۍ"
+    },
+    {
+      "emoji": "🍚",
+      "term": "pilav",
+      "meaning": "پلاو"
+    },
+    {
+      "emoji": "🍖",
+      "term": "et",
+      "meaning": "غوښه"
+    },
+    {
+      "emoji": "🥣",
+      "term": "yoğurt",
+      "meaning": "مستې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben ekmek yiyorum.",
+          "meaning": "زه ډوډۍ خورم."
+        },
+        {
+          "text": "Pilav çok lezzetli.",
+          "meaning": "پلاو ډېر خوندور دی."
+        },
+        {
+          "text": "Etli pilav yiyoruz.",
+          "meaning": "موږ له غوښې سره پلاو خورو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ekmek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ډوډۍ",
+      "پلاو",
+      "غوښه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلاو» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "et",
+        "yoğurt",
+        "pilav"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yoğurt",
+      "options": [
+        "ډوډۍ",
+        "پلاو",
+        "مستې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben ekmek yiyorum.» یعنې «پلاو ډېر خوندور دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben ekmek yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Etli pilav yiyoruz.» یعنې «موږ له غوښې سره پلاو خورو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Etli pilav yiyoruz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غوښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "et"
+      ]
+    }
+  ]
+}

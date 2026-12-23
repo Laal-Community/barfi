@@ -1,0 +1,112 @@
+{
+  "title": "-den beri و önce",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "-den beri (-dan/-den/-tan/-ten + beri) = از ... به این طرف، و فعل معمولاً با -iyor می‌آید: 2020'den beri Ankara'da yaşıyorum. ... önce = ... پیش، با گذشته: iki hafta önce. برای مدت: üç yıldır (سه سال است که).",
+  "concept": [
+    {
+      "emoji": "⏳",
+      "term": "-den beri",
+      "meaning": "از ... به این طرف"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "önce",
+      "meaning": "... پیش"
+    },
+    {
+      "emoji": "📅",
+      "term": "üç yıldır",
+      "meaning": "سه سال است که"
+    },
+    {
+      "emoji": "❓",
+      "term": "ne zamandan beri",
+      "meaning": "از کِی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Üç aydır Türkçe öğreniyorum.",
+          "meaning": "سه ماه است که ترکی یاد می‌گیرم."
+        },
+        {
+          "text": "Saad bir hafta önce geldi.",
+          "meaning": "سعد یک هفته پیش آمد."
+        },
+        {
+          "text": "Gulnaz 2020'den beri İzmir'de yaşıyor.",
+          "meaning": "گلناز از ۲۰۲۰ در ازمیر زندگی می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«-den beri» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "... پیش",
+      "سه سال است که",
+      "از ... به این طرف"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«... پیش» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "üç yıldır",
+        "önce",
+        "ne zamandan beri"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ne zamandan beri",
+      "options": [
+        "از ... به این طرف",
+        "... پیش",
+        "از کِی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Üç aydır Türkçe öğreniyorum.» یعنی «سعد یک هفته پیش آمد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Üç aydır Türkçe öğreniyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz 2020'den beri İzmir'de yaşıyor.» یعنی «گلناز از ۲۰۲۰ در ازمیر زندگی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gulnaz 2020'den beri İzmir'de yaşıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سه سال است که»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "üç yıldır"
+      ]
+    }
+  ]
+}

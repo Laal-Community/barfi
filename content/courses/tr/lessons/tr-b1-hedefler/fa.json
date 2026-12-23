@@ -1,0 +1,112 @@
+{
+  "title": "هدف‌ها و آرزوها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آینده با -ecek/-acak: çalışacağım. آرزو: ... -mek istiyorum. هدف: Hedefim ... olmak. قصد: ... -meyi düşünüyorum (به ... فکر می‌کنم، قصد دارم).",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "hedef",
+      "meaning": "هدف"
+    },
+    {
+      "emoji": "🌠",
+      "term": "hayal",
+      "meaning": "رویا، آرزو"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "düşünüyorum",
+      "meaning": "قصد دارم، فکر می‌کنم"
+    },
+    {
+      "emoji": "📈",
+      "term": "kurs",
+      "meaning": "کورس، دوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Hedefim doktor olmak.",
+          "meaning": "هدفم داکتر شدن است."
+        },
+        {
+          "text": "Türkiye'de okumayı düşünüyorum.",
+          "meaning": "قصد دارم در ترکیه درس بخوانم."
+        },
+        {
+          "text": "Zaid bilgisayar kursuna gidecek.",
+          "meaning": "زید به کورس کمپیوتر خواهد رفت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hedef» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رویا، آرزو",
+      "هدف",
+      "قصد دارم، فکر می‌کنم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رویا، آرزو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "düşünüyorum",
+        "kurs",
+        "hayal"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kurs",
+      "options": [
+        "کورس، دوره",
+        "هدف",
+        "رویا، آرزو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hedefim doktor olmak.» یعنی «قصد دارم در ترکیه درس بخوانم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hedefim doktor olmak.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid bilgisayar kursuna gidecek.» یعنی «زید به کورس کمپیوتر خواهد رفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid bilgisayar kursuna gidecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قصد دارم، فکر می‌کنم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "düşünüyorum"
+      ]
+    }
+  ]
+}

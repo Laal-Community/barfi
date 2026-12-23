@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: ټولنه او نړۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "çevre",
+        "چاپېریال"
+      ],
+      [
+        "sosyal medya",
+        "ټولنیزې رسنۍ"
+      ],
+      [
+        "haber",
+        "خبر"
+      ],
+      [
+        "küresel ısınma",
+        "د ځمکې ګرمېدل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د خبر له مخې سبا واوره اوري.»",
+    "order": [
+      "Habere",
+      "göre",
+      "yarın",
+      "kar",
+      "yağacak."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«küresel ısınma» څه مانا لري؟",
+      "speak": "küresel ısınma",
+      "options": [
+        "بیا کارونه",
+        "ککړتیا",
+        "د ځمکې ګرمېدل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ککړتیا» په ترکي کوم دی؟",
+      "options": [
+        "çevre",
+        "geri dönüşüm",
+        "kirlilik"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yapay zekâ» څه مانا لري؟",
+      "speak": "yapay zekâ",
+      "options": [
+        "مصنوعي ځیرکتیا",
+        "شخصي محرمیت",
+        "د ... په برکت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ... په برکت» په ترکي کوم دی؟",
+      "options": [
+        "sayesinde",
+        "sosyal medya",
+        "gizlilik"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«açıklama» څه مانا لري؟",
+      "speak": "açıklama",
+      "options": [
+        "د خبر له مخې",
+        "پرمختګ، نوې پېښه",
+        "اعلامیه، څرګندونه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرمختګ، نوې پېښه» په ترکي کوم دی؟",
+      "options": [
+        "gelişme",
+        "haber",
+        "habere göre"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bakanlık yeni bir açıklama yaptı.» یعنې «وزارت یوه نوې اعلامیه خپره کړه.».",
+      "speak": "Bakanlık yeni bir açıklama yaptı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hava kirliliği Kabil'de büyük bir sorun.» یعنې «پلاستیکي کثافات باید بیا وکارول شي.».",
+      "speak": "Hava kirliliği Kabil'de büyük bir sorun.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ټولنیزې رسنۍ»",
+      "answer": [
+        "sosyal medya"
+      ]
+    }
+  ]
+}

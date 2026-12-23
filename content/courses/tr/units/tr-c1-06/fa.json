@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: بحث دربارهٔ جهان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "eşitlik",
+        "برابری"
+      ],
+      [
+        "araştırma",
+        "پژوهش"
+      ],
+      [
+        "kaynak",
+        "منبع"
+      ],
+      [
+        "toplumsal",
+        "اجتماعی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «پیش از نشر خبر، منبع آن را بررسی کن.»",
+    "order": [
+      "Haberi",
+      "paylaşmadan",
+      "önce",
+      "kaynağını",
+      "kontrol",
+      "et."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«toplumsal» یعنی چه؟",
+      "speak": "toplumsal",
+      "options": [
+        "اجتماعی",
+        "مسئولیت",
+        "برابری فرصت‌ها"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برابری فرصت‌ها» به ترکی کدام است؟",
+      "options": [
+        "eşitlik",
+        "fırsat eşitliği",
+        "sorumluluk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«veri» یعنی چه؟",
+      "speak": "veri",
+      "options": [
+        "یافته",
+        "روش",
+        "داده‌ها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«روش» به ترکی کدام است؟",
+      "options": [
+        "araştırma",
+        "yöntem",
+        "bulgu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«güvenilir» یعنی چه؟",
+      "speak": "güvenilir",
+      "options": [
+        "قابل اعتماد",
+        "خبر جعلی",
+        "بی‌طرف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بی‌طرف» به ترکی کدام است؟",
+      "options": [
+        "kaynak",
+        "yalan haber",
+        "tarafsız"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yalan haberler sosyal medyada hızla yayılıyor.» یعنی «خبرهای جعلی در رسانه‌های اجتماعی به‌سرعت پخش می‌شوند.».",
+      "speak": "Yalan haberler sosyal medyada hızla yayılıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kız çocuklarının eğitimi toplumsal bir sorumluluktur.» یعنی «برای همه باید برابری فرصت‌ها فراهم شود.».",
+      "speak": "Kız çocuklarının eğitimi toplumsal bir sorumluluktur.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پژوهش»",
+      "answer": [
+        "araştırma"
+      ]
+    }
+  ]
+}

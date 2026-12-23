@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: زما کور",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "ev",
+        "کور"
+      ],
+      [
+        "sandalye",
+        "چوکۍ"
+      ],
+      [
+        "burası",
+        "دلته"
+      ],
+      [
+        "oda",
+        "کوټه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا زما کوټه ده.»",
+    "order": [
+      "Burası",
+      "benim",
+      "odam."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«oda» څه مانا لري؟",
+      "speak": "oda",
+      "options": [
+        "کوټه",
+        "پخلنځی",
+        "تشناب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تشناب» په ترکي کوم دی؟",
+      "options": [
+        "banyo",
+        "ev",
+        "mutfak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«masa» څه مانا لري؟",
+      "speak": "masa",
+      "options": [
+        "بستره",
+        "مېز",
+        "المارۍ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«المارۍ» په ترکي کوم دی؟",
+      "options": [
+        "sandalye",
+        "dolap",
+        "yatak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«orası» څه مانا لري؟",
+      "speak": "orası",
+      "options": [
+        "هلته",
+        "چېرته",
+        "بڼ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بڼ» په ترکي کوم دی؟",
+      "options": [
+        "burası",
+        "bahçe",
+        "nerede"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banyo nerede?» یعنې «تشناب چېرته دی؟».",
+      "speak": "Banyo nerede?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bizim evimiz küçük.» یعنې «پخلنځی ډېر پاک دی.».",
+      "speak": "Bizim evimiz küçük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «چوکۍ»",
+      "answer": [
+        "sandalye"
+      ]
+    }
+  ]
+}

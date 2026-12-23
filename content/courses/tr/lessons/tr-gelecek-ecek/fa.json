@@ -1,0 +1,112 @@
+{
+  "title": "آینده با -ecek",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آینده: ریشه + -ecek/-acak + شخص: gideceğim، yapacağız. پیش از پسوند واکه‌دار k → ğ می‌شود: gideceğim، ولی gidecek. «gelecek» خودش یعنی «آینده»: gelecek hafta.",
+  "concept": [
+    {
+      "emoji": "🌅",
+      "term": "yarın",
+      "meaning": "فردا"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "gelecek hafta",
+      "meaning": "هفتهٔ آینده"
+    },
+    {
+      "emoji": "🧭",
+      "term": "gideceğim",
+      "meaning": "خواهم رفت"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "yapacağım",
+      "meaning": "خواهم کرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Yarın İzmir'e gideceğim.",
+          "meaning": "فردا به ازمیر خواهم رفت."
+        },
+        {
+          "text": "Gelecek hafta ne yapacaksın?",
+          "meaning": "هفتهٔ آینده چه خواهی کرد؟"
+        },
+        {
+          "text": "Zaid Türkçe öğrenecek.",
+          "meaning": "زید ترکی یاد خواهد گرفت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yarın» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فردا",
+      "هفتهٔ آینده",
+      "خواهم رفت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هفتهٔ آینده» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gelecek hafta",
+        "gideceğim",
+        "yapacağım"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yapacağım",
+      "options": [
+        "فردا",
+        "هفتهٔ آینده",
+        "خواهم کرد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın İzmir'e gideceğim.» یعنی «هفتهٔ آینده چه خواهی کرد؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yarın İzmir'e gideceğim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid Türkçe öğrenecek.» یعنی «زید ترکی یاد خواهد گرفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid Türkçe öğrenecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خواهم رفت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gideceğim"
+      ]
+    }
+  ]
+}

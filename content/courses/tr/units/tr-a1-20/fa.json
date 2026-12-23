@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: کار و شغل",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "öğretmen",
+        "معلم"
+      ],
+      [
+        "çalışmak",
+        "کار کردن"
+      ],
+      [
+        "ofis",
+        "دفتر"
+      ],
+      [
+        "doktor",
+        "داکتر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز ساعت سه جلسه است.»",
+    "order": [
+      "Bugün",
+      "saat",
+      "üçte",
+      "toplantı",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«doktor» یعنی چه؟",
+      "speak": "doktor",
+      "options": [
+        "دریور",
+        "آشپز",
+        "داکتر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آشپز» به ترکی کدام است؟",
+      "options": [
+        "öğretmen",
+        "şoför",
+        "aşçı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«başlamak» یعنی چه؟",
+      "speak": "başlamak",
+      "options": [
+        "تمام کردن",
+        "شروع کردن",
+        "استراحت کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«استراحت کردن» به ترکی کدام است؟",
+      "options": [
+        "dinlenmek",
+        "çalışmak",
+        "bitirmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«toplantı» یعنی چه؟",
+      "speak": "toplantı",
+      "options": [
+        "جلسه",
+        "مدیر",
+        "سند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سند» به ترکی کدام است؟",
+      "options": [
+        "belge",
+        "ofis",
+        "müdür"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Müdür ofiste değil.» یعنی «مدیر در دفتر نیست.».",
+      "speak": "Müdür ofiste değil.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben öğretmenim.» یعنی «سعد چه کار می‌کند؟».",
+      "speak": "Ben öğretmenim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کار کردن»",
+      "answer": [
+        "çalışmak"
+      ]
+    }
+  ]
+}

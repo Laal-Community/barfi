@@ -37,6 +37,13 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
   vocabulary and grammar (topic and grammar order: articles, du/Sie, verb second, Akkusativ and Dativ, Perfekt,
   separable verbs, subordinate clauses, Konjunktiv II, Passiv).
 
+## Turkish (sections by CEFR level, A0 to C1)
+- Council of Europe, *CEFR* and its *Companion Volume* (2020), as for German.
+- Yunus Emre Enstitüsü, *Türkçe Öğretimi Ortak Metni* (the CEFR-based curriculum for teaching Turkish as a foreign
+  language) and its level word lists: what each section asks and at which level a word is taught.
+- Yunus Emre Enstitüsü, *Türkçe Yeterlik Sınavı (TYS)*: its themes and its four skills (Okuma, Dinleme, Yazma,
+  Konuşma). The app's TYS-style practice exams are practice only and are never called official.
+
 ## How lessons are built
 - English lessons: `scripts/build_en.py` (course outline in `scripts/en_course.py`, lesson data in
   `scripts/en_a1_data.py`, `scripts/en_more_data.py` and `scripts/en_c1_data.py` for C1).
@@ -44,6 +51,9 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 - German: `scripts/build_de.py` with `scripts/de_data_a0.py`, `de_data_a1a.py`, `de_data_a1b.py`, `de_data_a1c_a2.py`
   and `de_data_b1_c1.py` (format in `scripts/de_SPEC.md`, checked by `scripts/de_check.py`). Built the same way as
   English: lessons, reviews, exams and each chapter's sentence and reading material (`more.json`).
+- Turkish: `scripts/build_tr.py` with `scripts/tr_data_a0.py`, `tr_data_a1a.py`, `tr_data_a1b.py`, `tr_data_a1c_a2.py`
+  and `tr_data_b1_c1.py` (format in `scripts/tr_SPEC.md`, checked by `scripts/tr_check.py`). German and Turkish share
+  one builder, `scripts/lang_course.py`.
 - English alphabet for children: `scripts/build_abc.py` with `scripts/abc_data.py` (one picture word per letter,
   look-alike letters, letter names that rhyme). Written for children under 6: one letter per lesson, letters and
   pictures only (nothing to read, type or translate), with finger tracing; the picture words are everyday objects

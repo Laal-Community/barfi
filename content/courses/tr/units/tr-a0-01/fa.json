@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های A تا G",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "A – araba",
+        "A (اَ): موتر"
+      ],
+      [
+        "Ç – çay",
+        "Ç (چِه): چای"
+      ],
+      [
+        "F – fil",
+        "F (فِه): فیل"
+      ],
+      [
+        "A – armut",
+        "A (اَ): ناک"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «کوه خیلی بلند است.»",
+    "order": [
+      "Dağ",
+      "çok",
+      "yüksek."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«A – armut» یعنی چه؟",
+      "speak": "A – armut",
+      "options": [
+        "A (اَ): ناک",
+        "B (بِه): ماهی",
+        "C (جِه): مسجد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«C (جِه): مسجد» به ترکی کدام است؟",
+      "options": [
+        "A – araba",
+        "B – balık",
+        "C – cami"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ç – çanta» یعنی چه؟",
+      "speak": "Ç – çanta",
+      "options": [
+        "D (دِه): کتابچه",
+        "Ç (چِه): بکس",
+        "E (اِ): خانه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«E (اِ): خانه» به ترکی کدام است؟",
+      "options": [
+        "E – ev",
+        "Ç – çay",
+        "D – defter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G – gül» یعنی چه؟",
+      "speak": "G – gül",
+      "options": [
+        "Ğ: کوه",
+        "Ğ: باران",
+        "G (گِه): گل گلاب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ğ: باران» به ترکی کدام است؟",
+      "options": [
+        "Ğ – yağmur",
+        "F – fil",
+        "Ğ – dağ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün yağmur var.» یعنی «امروز باران است.».",
+      "speak": "Bugün yağmur var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu bir araba.» یعنی «مسجد خیلی بزرگ است.».",
+      "speak": "Bu bir araba.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «Ç (چِه): چای»",
+      "answer": [
+        "ç – çay"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "اسپ، درخت، گل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "hayvan یعنی حیوان. çiçek هر گلی است و gül فقط گل گلاب.",
+  "concept": [
+    {
+      "emoji": "🐾",
+      "term": "hayvan",
+      "meaning": "حیوان"
+    },
+    {
+      "emoji": "🐴",
+      "term": "at",
+      "meaning": "اسپ"
+    },
+    {
+      "emoji": "🌳",
+      "term": "ağaç",
+      "meaning": "درخت"
+    },
+    {
+      "emoji": "🌸",
+      "term": "çiçek",
+      "meaning": "گل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "At çok hızlı.",
+          "meaning": "اسپ خیلی تیز است."
+        },
+        {
+          "text": "Ağaç çok büyük.",
+          "meaning": "درخت خیلی بزرگ است."
+        },
+        {
+          "text": "Bu çiçek annem için.",
+          "meaning": "این گل برای مادرم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hayvan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "حیوان",
+      "اسپ",
+      "درخت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اسپ» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ağaç",
+        "at",
+        "çiçek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çiçek",
+      "options": [
+        "حیوان",
+        "گل",
+        "اسپ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«At çok hızlı.» یعنی «درخت خیلی بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "At çok hızlı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu çiçek annem için.» یعنی «این گل برای مادرم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu çiçek annem için.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «درخت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ağaç"
+      ]
+    }
+  ]
+}

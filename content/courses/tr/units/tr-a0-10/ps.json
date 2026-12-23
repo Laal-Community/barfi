@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: خواړه او څښاک",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "ekmek",
+        "ډوډۍ"
+      ],
+      [
+        "elma",
+        "مڼه"
+      ],
+      [
+        "su",
+        "اوبه"
+      ],
+      [
+        "pilav",
+        "پلاو"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه چای څښم.»",
+    "order": [
+      "Ben",
+      "çay",
+      "içiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«pilav» څه مانا لري؟",
+      "speak": "pilav",
+      "options": [
+        "غوښه",
+        "مستې",
+        "پلاو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مستې» په ترکي کوم دی؟",
+      "options": [
+        "ekmek",
+        "et",
+        "yoğurt"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«muz» څه مانا لري؟",
+      "speak": "muz",
+      "options": [
+        "ناک",
+        "مالټه",
+        "کېله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالټه» په ترکي کوم دی؟",
+      "options": [
+        "elma",
+        "armut",
+        "portakal"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«çay» څه مانا لري؟",
+      "speak": "çay",
+      "options": [
+        "شیدې",
+        "د مېوو اوبه",
+        "چای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د مېوو اوبه» په ترکي کوم دی؟",
+      "options": [
+        "su",
+        "süt",
+        "meyve suyu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Su, lütfen.» یعنې «اوبه، مهرباني.».",
+      "speak": "Su, lütfen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben ekmek yiyorum.» یعنې «موږ له غوښې سره پلاو خورو.».",
+      "speak": "Ben ekmek yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مڼه»",
+      "answer": [
+        "elma"
+      ]
+    }
+  ]
+}

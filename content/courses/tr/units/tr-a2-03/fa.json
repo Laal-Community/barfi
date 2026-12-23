@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: مقایسه و توصیف",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "daha büyük",
+        "بزرگ‌تر"
+      ],
+      [
+        "en büyük",
+        "بزرگ‌ترین"
+      ],
+      [
+        "uzun boylu",
+        "قدبلند"
+      ],
+      [
+        "daha ucuz",
+        "ارزان‌تر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «فرید قدبلند و لاغر است.»",
+    "order": [
+      "Farid",
+      "uzun",
+      "boylu",
+      "ve",
+      "zayıf."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«daha ucuz» یعنی چه؟",
+      "speak": "daha ucuz",
+      "options": [
+        "ارزان‌تر",
+        "به اندازهٔ",
+        "یکسان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یکسان» به ترکی کدام است؟",
+      "options": [
+        "daha büyük",
+        "kadar",
+        "aynı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«en güzel» یعنی چه؟",
+      "speak": "en güzel",
+      "options": [
+        "زیباترین",
+        "ارزان‌ترین",
+        "بهترین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بهترین» به ترکی کدام است؟",
+      "options": [
+        "en iyi",
+        "en büyük",
+        "en ucuz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kısa boylu» یعنی چه؟",
+      "speak": "kısa boylu",
+      "options": [
+        "موی سیاه",
+        "قدکوتاه",
+        "عینکی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عینکی» به ترکی کدام است؟",
+      "options": [
+        "gözlüklü",
+        "uzun boylu",
+        "siyah saçlı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kız kardeşim siyah saçlı.» یعنی «خواهرم موی سیاه دارد.».",
+      "speak": "Kız kardeşim siyah saçlı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil Herat'tan daha büyük.» یعنی «زهرا به اندازهٔ مادرش قدبلند است.».",
+      "speak": "Kabil Herat'tan daha büyük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بزرگ‌ترین»",
+      "answer": [
+        "en büyük"
+      ]
+    }
+  ]
+}

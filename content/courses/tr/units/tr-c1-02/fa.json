@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: دستور زبان پیشرفته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "açılan",
+        "که باز شد"
+      ],
+      [
+        "uygulanması",
+        "اجرا شدنِ آن"
+      ],
+      [
+        "dilekçe",
+        "عریضه، درخواست‌نامه"
+      ],
+      [
+        "sevdiği",
+        "که دوستش دارد"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «با احترام خواهشمندم اقدام لازم شود.»",
+    "order": [
+      "Gereğini",
+      "saygılarımla",
+      "arz",
+      "ederim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sevdiği» یعنی چه؟",
+      "speak": "sevdiği",
+      "options": [
+        "که انجام خواهد شد",
+        "که دوستش دارد",
+        "مورد بحث، یادشده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مورد بحث، یادشده» به ترکی کدام است؟",
+      "options": [
+        "açılan",
+        "yapılacak",
+        "söz konusu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bakış açısı» یعنی چه؟",
+      "speak": "bakış açısı",
+      "options": [
+        "کاهش",
+        "زاویهٔ دید",
+        "درک، فهم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درک، فهم» به ترکی کدام است؟",
+      "options": [
+        "anlayış",
+        "uygulanması",
+        "azalma"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«arz ederim» یعنی چه؟",
+      "speak": "arz ederim",
+      "options": [
+        "مربوط",
+        "عرض می‌کنم",
+        "در مورد، دربارهٔ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در مورد، دربارهٔ» به ترکی کدام است؟",
+      "options": [
+        "dilekçe",
+        "hususunda",
+        "ilgili"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başvurular ilgili birimde değerlendirilmektedir.» یعنی «درخواست‌ها در بخش مربوط بررسی می‌شوند.».",
+      "speak": "Başvurular ilgili birimde değerlendirilmektedir.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen yıl açılan kütüphane çok kalabalık.» یعنی «پروژهٔ مورد بحث ماه آینده شروع می‌شود.».",
+      "speak": "Geçen yıl açılan kütüphane çok kalabalık.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «اجرا شدنِ آن»",
+      "answer": [
+        "uygulanması"
+      ]
+    }
+  ]
+}

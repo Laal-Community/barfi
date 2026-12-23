@@ -1,0 +1,112 @@
+{
+  "title": "د فعلي صفتونو لړۍ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په پرمختللي متن کې څو فعلي صفتونه پرله‌پسې له نوم مخکې راځي: geçen yıl açılan ve öğrencilerin çok sevdiği kütüphane (هغه کتابتون چې پروسږ کال پرانیستل شو او زده کوونکي یې ډېر خوښوي). -en د فاعل، -dik د مفعول، -ecek د راتلونکي لپاره؛ په ve سره نښلي.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "açılan",
+      "meaning": "چې پرانیستل شو"
+    },
+    {
+      "emoji": "❤️",
+      "term": "sevdiği",
+      "meaning": "چې خوښوي یې"
+    },
+    {
+      "emoji": "🔜",
+      "term": "yapılacak",
+      "meaning": "چې ترسره به شي"
+    },
+    {
+      "emoji": "📌",
+      "term": "söz konusu",
+      "meaning": "یاده شوې، تر بحث لاندې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Geçen yıl açılan kütüphane çok kalabalık.",
+          "meaning": "هغه کتابتون چې پروسږ کال پرانیستل شو ډېر ګڼ دی."
+        },
+        {
+          "text": "Öğrencilerin en çok sevdiği ders Türkçe.",
+          "meaning": "هغه مضمون چې زده کوونکي یې تر ټولو ډېر خوښوي ترکي ده."
+        },
+        {
+          "text": "Söz konusu proje gelecek ay başlayacak.",
+          "meaning": "یاده شوې پروژه به راتلونکې میاشت پیل شي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«açılan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چې پرانیستل شو",
+      "چې خوښوي یې",
+      "چې ترسره به شي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چې خوښوي یې» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yapılacak",
+        "söz konusu",
+        "sevdiği"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "söz konusu",
+      "options": [
+        "یاده شوې، تر بحث لاندې",
+        "چې پرانیستل شو",
+        "چې خوښوي یې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen yıl açılan kütüphane çok kalabalık.» یعنې «هغه مضمون چې زده کوونکي یې تر ټولو ډېر خوښوي ترکي ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Geçen yıl açılan kütüphane çok kalabalık.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Söz konusu proje gelecek ay başlayacak.» یعنې «یاده شوې پروژه به راتلونکې میاشت پیل شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Söz konusu proje gelecek ay başlayacak.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «چې ترسره به شي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yapılacak"
+      ]
+    }
+  ]
+}

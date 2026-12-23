@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: صداها، هجی و اعداد ۰ تا ۱۰",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "kitaplar",
+        "کتاب‌ها"
+      ],
+      [
+        "ad",
+        "نام"
+      ],
+      [
+        "sıfır",
+        "صفر"
+      ],
+      [
+        "evler",
+        "خانه‌ها"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من دو برادر و خواهر دارم.»",
+    "order": [
+      "İki",
+      "kardeşim",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«evler» یعنی چه؟",
+      "speak": "evler",
+      "options": [
+        "سیب‌ها",
+        "گل‌ها",
+        "خانه‌ها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گل‌ها» به ترکی کدام است؟",
+      "options": [
+        "kitaplar",
+        "elmalar",
+        "güller"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«harf» یعنی چه؟",
+      "speak": "harf",
+      "options": [
+        "حرف",
+        "ببخشید، چه گفتید؟",
+        "نوشتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشتن» به ترکی کدام است؟",
+      "options": [
+        "ad",
+        "Efendim?",
+        "yazmak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bir» یعنی چه؟",
+      "speak": "bir",
+      "options": [
+        "یک",
+        "پنج",
+        "ده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ده» به ترکی کدام است؟",
+      "options": [
+        "sıfır",
+        "on",
+        "beş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben on yaşındayım.» یعنی «من ده ساله هستم.».",
+      "speak": "Ben on yaşındayım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitaplar masada.» یعنی «در باغ گل‌ها هست.».",
+      "speak": "Kitaplar masada.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نام»",
+      "answer": [
+        "ad"
+      ]
+    }
+  ]
+}

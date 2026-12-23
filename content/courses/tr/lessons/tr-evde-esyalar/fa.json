@@ -1,0 +1,112 @@
+{
+  "title": "در خانه: پسوند -de",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پسوند مکان -de یعنی «در» یا «روی»: masa → masada (روی میز). شکل‌ها: -de/-da، و بعد از حروف بی‌صدای ç f h k p s ş t می‌شود -te/-ta: mutfak → mutfakta. ترتیب: اسم + پسوند ملکی + -de: odamda (در اتاقم).",
+  "concept": [
+    {
+      "emoji": "🪑",
+      "term": "sandalye",
+      "meaning": "چوکی"
+    },
+    {
+      "emoji": "🟫",
+      "term": "masa",
+      "meaning": "میز"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "yatak",
+      "meaning": "بستر"
+    },
+    {
+      "emoji": "🗄️",
+      "term": "dolap",
+      "meaning": "الماری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kitap masada.",
+          "meaning": "کتاب روی میز است."
+        },
+        {
+          "text": "Odamda bir dolap var.",
+          "meaning": "در اتاقم یک الماری است."
+        },
+        {
+          "text": "Annem mutfakta.",
+          "meaning": "مادرم در آشپزخانه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sandalye» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "میز",
+      "چوکی",
+      "بستر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«میز» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "masa",
+        "yatak",
+        "dolap"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "dolap",
+      "options": [
+        "چوکی",
+        "الماری",
+        "میز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap masada.» یعنی «در اتاقم یک الماری است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitap masada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Annem mutfakta.» یعنی «مادرم در آشپزخانه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Annem mutfakta.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بستر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yatak"
+      ]
+    }
+  ]
+}

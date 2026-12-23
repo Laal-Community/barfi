@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: هره ورځ او څو ځله",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "her gün",
+        "هره ورځ"
+      ],
+      [
+        "içmem",
+        "نه څښم"
+      ],
+      [
+        "her zaman",
+        "تل"
+      ],
+      [
+        "kalkarım",
+        "پاڅېږم"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په اونۍ کې دوه ځله ورزش کوم.»",
+    "order": [
+      "Haftada",
+      "iki",
+      "kez",
+      "spor",
+      "yaparım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kalkarım» څه مانا لري؟",
+      "speak": "kalkarım",
+      "options": [
+        "څښم",
+        "پاڅېږم",
+        "ځم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ځم» په ترکي کوم دی؟",
+      "options": [
+        "giderim",
+        "her gün",
+        "içerim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«içmez» څه مانا لري؟",
+      "speak": "içmez",
+      "options": [
+        "څښې؟",
+        "نه څښي",
+        "نه خوري"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه خوري» په ترکي کوم دی؟",
+      "options": [
+        "yemez",
+        "içmem",
+        "içer misin?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sık sık» څه مانا لري؟",
+      "speak": "sık sık",
+      "options": [
+        "کله کله",
+        "ډېر ځله",
+        "هېڅکله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هېڅکله» په ترکي کوم دی؟",
+      "options": [
+        "her zaman",
+        "bazen",
+        "hiçbir zaman"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bazen otobüsle işe gelirim.» یعنې «کله کله په بس کار ته راځم.».",
+      "speak": "Bazen otobüsle işe gelirim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her sabah altıda kalkarım.» یعنې «ترکان ډېر چای څښي.».",
+      "speak": "Her sabah altıda kalkarım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نه څښم»",
+      "answer": [
+        "içmem"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "A، B، C",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ترکي الفبا ۲۹ توري لري او q، w او x نه لري. ترکي په لاتیني تورو لیکل کېږي او هر توری تل یو غږ لري. پام کوه: C په ترکي کې د «ج» په شان لوستل کېږي، نه د «ک» یا «س» په شان.",
+  "concept": [
+    {
+      "emoji": "🚗",
+      "term": "A – araba",
+      "meaning": "A (اَ): موټر"
+    },
+    {
+      "emoji": "🍐",
+      "term": "A – armut",
+      "meaning": "A (اَ): ناک"
+    },
+    {
+      "emoji": "🐟",
+      "term": "B – balık",
+      "meaning": "B (بِه): کب"
+    },
+    {
+      "emoji": "🕌",
+      "term": "C – cami",
+      "meaning": "C (جِه): جومات"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu bir araba.",
+          "meaning": "دا یو موټر دی."
+        },
+        {
+          "text": "Balık çok taze.",
+          "meaning": "کب ډېر تازه دی."
+        },
+        {
+          "text": "Cami çok büyük.",
+          "meaning": "جومات ډېر لوی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«A – araba» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "A (اَ): ناک",
+      "B (بِه): کب",
+      "A (اَ): موټر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«A (اَ): ناک» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "B – balık",
+        "A – armut",
+        "C – cami"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "C – cami",
+      "options": [
+        "A (اَ): موټر",
+        "A (اَ): ناک",
+        "C (جِه): جومات"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu bir araba.» یعنې «کب ډېر تازه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu bir araba.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cami çok büyük.» یعنې «جومات ډېر لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cami çok büyük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «B (بِه): کب»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "b – balık"
+      ]
+    }
+  ]
+}

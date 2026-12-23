@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: شمېرې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "bir",
+        "یو"
+      ],
+      [
+        "on bir",
+        "یوولس"
+      ],
+      [
+        "telefon",
+        "ټیلیفون"
+      ],
+      [
+        "iki",
+        "دوه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ستاسو د ټیلیفون شمېره څو ده؟»",
+    "order": [
+      "Telefon",
+      "numaranız",
+      "kaç?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«iki» څه مانا لري؟",
+      "speak": "iki",
+      "options": [
+        "درې",
+        "دوه",
+        "لس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لس» په ترکي کوم دی؟",
+      "options": [
+        "bir",
+        "üç",
+        "on"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yirmi» څه مانا لري؟",
+      "speak": "yirmi",
+      "options": [
+        "شل",
+        "پنځوس",
+        "سل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سل» په ترکي کوم دی؟",
+      "options": [
+        "yüz",
+        "on bir",
+        "elli"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«numara» څه مانا لري؟",
+      "speak": "numara",
+      "options": [
+        "څو",
+        "صفر",
+        "شمېره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صفر» په ترکي کوم دی؟",
+      "options": [
+        "telefon",
+        "kaç",
+        "sıfır"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tekrar eder misiniz, lütfen?» یعنې «مهرباني وکړئ، بیا یې ووایاست؟».",
+      "speak": "Tekrar eder misiniz, lütfen?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir, iki, üç!» یعنې «پنځه جمع پنځه لس کېږي.».",
+      "speak": "Bir, iki, üç!",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «یوولس»",
+      "answer": [
+        "on bir"
+      ]
+    }
+  ]
+}

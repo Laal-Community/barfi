@@ -1,0 +1,112 @@
+{
+  "title": "معلم، داکتر و دریور",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شغل را با پسوند «هستم» بگو: öğretmenim (معلم هستم)، doktorsun (داکتر هستی). ترکی پیش از شغل «یک» نمی‌گذارد. سؤال: Ne iş yapıyorsun? (چه کار می‌کنی؟)",
+  "concept": [
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "معلم"
+    },
+    {
+      "emoji": "🩺",
+      "term": "doktor",
+      "meaning": "داکتر"
+    },
+    {
+      "emoji": "🚖",
+      "term": "şoför",
+      "meaning": "دریور"
+    },
+    {
+      "emoji": "👨‍🍳",
+      "term": "aşçı",
+      "meaning": "آشپز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Ben öğretmenim.",
+          "meaning": "من معلم هستم."
+        },
+        {
+          "text": "Babam hastanede doktor.",
+          "meaning": "پدرم در شفاخانه داکتر است."
+        },
+        {
+          "text": "Saad ne iş yapıyor?",
+          "meaning": "سعد چه کار می‌کند؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öğretmen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داکتر",
+      "معلم",
+      "دریور"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داکتر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "doktor",
+        "şoför",
+        "aşçı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "aşçı",
+      "options": [
+        "معلم",
+        "آشپز",
+        "داکتر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben öğretmenim.» یعنی «پدرم در شفاخانه داکتر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ben öğretmenim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad ne iş yapıyor?» یعنی «سعد چه کار می‌کند؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Saad ne iş yapıyor?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دریور»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "şoför"
+      ]
+    }
+  ]
+}

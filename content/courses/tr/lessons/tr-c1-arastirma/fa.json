@@ -1,0 +1,112 @@
+{
+  "title": "پژوهش",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زبان پژوهش: araştırma (پژوهش)، veri (داده)، bulgu (یافته)، yöntem (روش). ساختارها: ... -diği tespit edilmiştir (مشخص شده است که ...)، Araştırmaya göre ... ، ... ile ilişkili (مرتبط با ...).",
+  "concept": [
+    {
+      "emoji": "🔬",
+      "term": "araştırma",
+      "meaning": "پژوهش"
+    },
+    {
+      "emoji": "📊",
+      "term": "veri",
+      "meaning": "داده‌ها"
+    },
+    {
+      "emoji": "💎",
+      "term": "bulgu",
+      "meaning": "یافته"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "yöntem",
+      "meaning": "روش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Araştırmaya göre gençler daha az kitap okuyor.",
+          "meaning": "بر اساس پژوهش، جوانان کمتر کتاب می‌خوانند."
+        },
+        {
+          "text": "Veriler iki yıl boyunca toplandı.",
+          "meaning": "داده‌ها در طول دو سال جمع‌آوری شد."
+        },
+        {
+          "text": "Bulgular uyku ile başarının ilişkili olduğunu gösteriyor.",
+          "meaning": "یافته‌ها نشان می‌دهند که خواب با موفقیت مرتبط است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«araştırma» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داده‌ها",
+      "یافته",
+      "پژوهش"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داده‌ها» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "veri",
+        "bulgu",
+        "yöntem"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yöntem",
+      "options": [
+        "پژوهش",
+        "داده‌ها",
+        "روش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araştırmaya göre gençler daha az kitap okuyor.» یعنی «داده‌ها در طول دو سال جمع‌آوری شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Araştırmaya göre gençler daha az kitap okuyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bulgular uyku ile başarının ilişkili olduğunu gösteriyor.» یعنی «یافته‌ها نشان می‌دهند که خواب با موفقیت مرتبط است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bulgular uyku ile başarının ilişkili olduğunu gösteriyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «یافته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bulgu"
+      ]
+    }
+  ]
+}

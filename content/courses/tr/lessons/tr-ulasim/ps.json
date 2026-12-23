@@ -1,0 +1,112 @@
+{
+  "title": "بس، اورګاډی او ټکسي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وسیله له -le/-la (په) سره ویل کېږي: otobüsle، trenle. د غږیز وروسته -yle/-yla: taksiyle. پلی = yürüyerek. تمځای = durak.",
+  "concept": [
+    {
+      "emoji": "🚌",
+      "term": "otobüs",
+      "meaning": "بس"
+    },
+    {
+      "emoji": "🚆",
+      "term": "tren",
+      "meaning": "اورګاډی"
+    },
+    {
+      "emoji": "🚕",
+      "term": "taksi",
+      "meaning": "ټکسي"
+    },
+    {
+      "emoji": "🚇",
+      "term": "metro",
+      "meaning": "مترو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Otobüsle işe gidiyorum.",
+          "meaning": "په بس کار ته ځم."
+        },
+        {
+          "text": "Ankara'ya trenle gidiyoruz.",
+          "meaning": "په اورګاډي انقرې ته ځو."
+        },
+        {
+          "text": "Metro durağı nerede?",
+          "meaning": "د مترو تمځای چېرته دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«otobüs» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اورګاډی",
+      "بس",
+      "ټکسي"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اورګاډی» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "taksi",
+        "metro",
+        "tren"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "metro",
+      "options": [
+        "بس",
+        "مترو",
+        "اورګاډی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Otobüsle işe gidiyorum.» یعنې «په اورګاډي انقرې ته ځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Otobüsle işe gidiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Metro durağı nerede?» یعنې «د مترو تمځای چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Metro durağı nerede?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ټکسي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "taksi"
+      ]
+    }
+  ]
+}

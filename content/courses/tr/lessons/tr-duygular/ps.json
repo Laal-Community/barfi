@@ -1,0 +1,112 @@
+{
+  "title": "احساسات",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«یم» په ترکي کې وروستاړی دی: mutluyum (خوشحاله یم)، yorgunsun (ستړی یې)، hastayız (ناروغ یو). د «هغه» لپاره وروستاړی نه غواړي: Aida yorgun.",
+  "concept": [
+    {
+      "emoji": "😊",
+      "term": "mutlu",
+      "meaning": "خوشحاله"
+    },
+    {
+      "emoji": "😢",
+      "term": "üzgün",
+      "meaning": "خپه"
+    },
+    {
+      "emoji": "🥱",
+      "term": "yorgun",
+      "meaning": "ستړی"
+    },
+    {
+      "emoji": "🤒",
+      "term": "hasta",
+      "meaning": "ناروغ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün çok mutluyum.",
+          "meaning": "نن ډېر خوشحاله یم."
+        },
+        {
+          "text": "Aida biraz yorgun.",
+          "meaning": "آیدا لږه ستړې ده."
+        },
+        {
+          "text": "Neden üzgünsün?",
+          "meaning": "ولې خپه یې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mutlu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خپه",
+      "ستړی",
+      "خوشحاله"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خپه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yorgun",
+        "üzgün",
+        "hasta"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "hasta",
+      "options": [
+        "ناروغ",
+        "خوشحاله",
+        "خپه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün çok mutluyum.» یعنې «آیدا لږه ستړې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün çok mutluyum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Neden üzgünsün?» یعنې «ولې خپه یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Neden üzgünsün?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ستړی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yorgun"
+      ]
+    }
+  ]
+}

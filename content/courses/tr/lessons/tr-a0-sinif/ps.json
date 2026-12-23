@@ -1,0 +1,112 @@
+{
+  "title": "په ټولګي کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "öğretmen هم د نارینه ښوونکي لپاره دی او هم د ښځینه ښوونکې؛ ترکي جنس نه لري. په درناوي د ښځې له نوم وروسته Hanım او د سړي له نوم وروسته Bey وايي.",
+  "concept": [
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "ښوونکی"
+    },
+    {
+      "emoji": "🧑‍🎓",
+      "term": "öğrenci",
+      "meaning": "زده‌کوونکی"
+    },
+    {
+      "emoji": "⬛",
+      "term": "tahta",
+      "meaning": "تخته"
+    },
+    {
+      "emoji": "🏫",
+      "term": "sınıf",
+      "meaning": "ټولګی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Öğretmenin adı Aida Hanım.",
+          "meaning": "د ښوونکې نوم مېرمن عایده ده."
+        },
+        {
+          "text": "Ben öğrenciyim.",
+          "meaning": "زه زده‌کوونکی یم."
+        },
+        {
+          "text": "Kelime tahtada.",
+          "meaning": "کلمه پر تخته ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öğretmen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښوونکی",
+      "زده‌کوونکی",
+      "تخته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زده‌کوونکی» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "öğrenci",
+        "tahta",
+        "sınıf"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sınıf",
+      "options": [
+        "ښوونکی",
+        "ټولګی",
+        "زده‌کوونکی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öğretmenin adı Aida Hanım.» یعنې «زه زده‌کوونکی یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Öğretmenin adı Aida Hanım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kelime tahtada.» یعنې «کلمه پر تخته ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kelime tahtada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تخته»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tahta"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "سړی، ښځه او ماشوم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ښه خبر: ترکي حرف تعریف (لکه the) او ګرامري جنس نه لري. adam، kadın او çocuk ټول یو ډول کارېږي.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "adam",
+      "meaning": "سړی"
+    },
+    {
+      "emoji": "👩",
+      "term": "kadın",
+      "meaning": "ښځه"
+    },
+    {
+      "emoji": "🧒",
+      "term": "çocuk",
+      "meaning": "ماشوم"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "arkadaş",
+      "meaning": "ملګری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Adam uzun boylu.",
+          "meaning": "سړی جګ دی."
+        },
+        {
+          "text": "Çocuk oynuyor.",
+          "meaning": "ماشوم لوبې کوي."
+        },
+        {
+          "text": "Zaid benim arkadaşım.",
+          "meaning": "زید زما ملګری دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«adam» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښځه",
+      "ماشوم",
+      "سړی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښځه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kadın",
+        "çocuk",
+        "arkadaş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "arkadaş",
+      "options": [
+        "سړی",
+        "ښځه",
+        "ملګری"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adam uzun boylu.» یعنې «ماشوم لوبې کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Adam uzun boylu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid benim arkadaşım.» یعنې «زید زما ملګری دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid benim arkadaşım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ماشوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "çocuk"
+      ]
+    }
+  ]
+}

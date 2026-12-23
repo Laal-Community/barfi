@@ -1,0 +1,112 @@
+{
+  "title": "گذشته با -dı",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "گذشتهٔ دیده‌شده: ریشه + -dı + شخص. هماهنگی: -dı، -di، -du، -dü. بعد از ç f h k p s ş t → -tı: gittim، yaptım. شخص‌ها: geldim، geldin، geldi، geldik، geldiniz، geldiler.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "geldim",
+      "meaning": "آمدم"
+    },
+    {
+      "emoji": "🚶",
+      "term": "gittim",
+      "meaning": "رفتم"
+    },
+    {
+      "emoji": "🛒",
+      "term": "aldım",
+      "meaning": "خریدم"
+    },
+    {
+      "emoji": "✔️",
+      "term": "yaptım",
+      "meaning": "انجام دادم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Dün markete gittim.",
+          "meaning": "دیروز به سوپرمارکیت رفتم."
+        },
+        {
+          "text": "Farid Herat'tan geldi.",
+          "meaning": "فرید از هرات آمد."
+        },
+        {
+          "text": "Akşam ne yaptın?",
+          "meaning": "شام چه کردی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«geldim» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رفتم",
+      "آمدم",
+      "خریدم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رفتم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "aldım",
+        "yaptım",
+        "gittim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yaptım",
+      "options": [
+        "آمدم",
+        "رفتم",
+        "انجام دادم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün markete gittim.» یعنی «فرید از هرات آمد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dün markete gittim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam ne yaptın?» یعنی «شام چه کردی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Akşam ne yaptın?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خریدم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "aldım"
+      ]
+    }
+  ]
+}

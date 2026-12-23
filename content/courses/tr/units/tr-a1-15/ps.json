@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: جامې او هوا",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "gömlek",
+        "کمیس"
+      ],
+      [
+        "giymek",
+        "اغوستل"
+      ],
+      [
+        "hava",
+        "هوا"
+      ],
+      [
+        "pantolon",
+        "پتلون"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن هوا لمریزه ده.»",
+    "order": [
+      "Bugün",
+      "hava",
+      "güneşli."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«pantolon» څه مانا لري؟",
+      "speak": "pantolon",
+      "options": [
+        "بوټ",
+        "جاکټ",
+        "پتلون"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جاکټ» په ترکي کوم دی؟",
+      "options": [
+        "ceket",
+        "gömlek",
+        "ayakkabı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«çıkarmak» څه مانا لري؟",
+      "speak": "çıkarmak",
+      "options": [
+        "پر سر یا سترګو کول (خولۍ، عینکې)",
+        "ایستل",
+        "یخ کېدل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یخ کېدل» په ترکي کوم دی؟",
+      "options": [
+        "giymek",
+        "takmak",
+        "üşümek"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«güneşli» څه مانا لري؟",
+      "speak": "güneşli",
+      "options": [
+        "باران",
+        "لمریز",
+        "واوره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«واوره» په ترکي کوم دی؟",
+      "options": [
+        "hava",
+        "kar",
+        "yağmur"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yağmur yağıyor.» یعنې «باران ورېږي.».",
+      "speak": "Yağmur yağıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beyaz bir gömlek istiyorum.» یعنې «زما بوټان نوي دي.».",
+      "speak": "Beyaz bir gömlek istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اغوستل»",
+      "answer": [
+        "giymek"
+      ]
+    }
+  ]
+}

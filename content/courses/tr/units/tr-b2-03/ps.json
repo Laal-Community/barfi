@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: نښلول، نقل او فعلي صفت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "buna rağmen",
+        "سره له دې"
+      ],
+      [
+        "-diğini söyledi",
+        "وې ویل چې ..."
+      ],
+      [
+        "okuyan",
+        "چې لولي"
+      ],
+      [
+        "bu yüzden",
+        "نو، له همدې امله"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «هغه نجلۍ چې کتاب لولي عایده ده.»",
+    "order": [
+      "Kitap",
+      "okuyan",
+      "kız",
+      "Aida'dır."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«bu yüzden» څه مانا لري؟",
+      "speak": "bu yüzden",
+      "options": [
+        "سربېره پر دې",
+        "نو، له همدې امله",
+        "هر څومره چې ..."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هر څومره چې ...» په ترکي کوم دی؟",
+      "options": [
+        "buna rağmen",
+        "ayrıca",
+        "-dikçe"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«-eceğini söyledi» څه مانا لري؟",
+      "speak": "-eceğini söyledi",
+      "options": [
+        "وې پوښتل چې آیا ...",
+        "وې ویل چې ... به وکړي",
+        "نقل کول، رسول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نقل کول، رسول» په ترکي کوم دی؟",
+      "options": [
+        "-diğini söyledi",
+        "-ip -mediğini sordu",
+        "aktarmak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«okuduğum» څه مانا لري؟",
+      "speak": "okuduğum",
+      "options": [
+        "چې ما ولوست",
+        "چې موږ به ورځو",
+        "کارکوونکی، څوک چې کار کوي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کارکوونکی، څوک چې کار کوي» په ترکي کوم دی؟",
+      "options": [
+        "okuyan",
+        "gideceğimiz",
+        "çalışan"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün okuduğum kitap çok güzeldi.» یعنې «هغه کتاب چې پرون مې ولوست ډېر ښه و.».",
+      "speak": "Dün okuduğum kitap çok güzeldi.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yorgundu, buna rağmen çalışmaya devam etti.» یعنې «بس رانه غی، له همدې امله پلي ولاړو.».",
+      "speak": "Yorgundu, buna rağmen çalışmaya devam etti.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «وې ویل چې ...»",
+      "answer": [
+        "-diğini söyledi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "نوم جوړونه: -me، -mek او -iş",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په رسمي سبک کې د جملې پر ځای نوم جوړوي: -me/-ma (عمل): kuralların uygulanması (د قوانینو پلي کول). -iş/-ış (طریقه یا پخپله عمل): bakış açısı، gelişme. -mek عام مصدر دی: Okumak önemlidir.",
+  "concept": [
+    {
+      "emoji": "⚙️",
+      "term": "uygulanması",
+      "meaning": "د هغه پلي کېدل"
+    },
+    {
+      "emoji": "👀",
+      "term": "bakış açısı",
+      "meaning": "د لید زاویه"
+    },
+    {
+      "emoji": "📉",
+      "term": "azalma",
+      "meaning": "کمښت"
+    },
+    {
+      "emoji": "🧠",
+      "term": "anlayış",
+      "meaning": "پوهه، درک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kuralların uygulanması herkesin görevidir.",
+          "meaning": "د قوانینو پلي کول د هر چا دنده ده."
+        },
+        {
+          "text": "Nüfusun azalması ciddi bir sorundur.",
+          "meaning": "د نفوس کمېدل جدي ستونزه ده."
+        },
+        {
+          "text": "Farklı bakış açılarına saygı gösterelim.",
+          "meaning": "د لید بېلابېلو زاویو ته درناوی وکړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«uygulanması» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د لید زاویه",
+      "د هغه پلي کېدل",
+      "کمښت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د لید زاویه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bakış açısı",
+        "azalma",
+        "anlayış"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "anlayış",
+      "options": [
+        "د هغه پلي کېدل",
+        "د لید زاویه",
+        "پوهه، درک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kuralların uygulanması herkesin görevidir.» یعنې «د نفوس کمېدل جدي ستونزه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kuralların uygulanması herkesin görevidir.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farklı bakış açılarına saygı gösterelim.» یعنې «د لید بېلابېلو زاویو ته درناوی وکړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farklı bakış açılarına saygı gösterelim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کمښت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "azalma"
+      ]
+    }
+  ]
+}

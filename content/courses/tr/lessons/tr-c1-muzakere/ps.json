@@ -1,0 +1,112 @@
+{
+  "title": "خبرې اترې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په خبرو اترو کې وړاندیز مشروط کوې: ... -irseniz, biz de ... -ebiliriz (که تاسو ...، موږ هم کولای شو ...). orta yol = منځنۍ لاره، teklif = د بیې وړاندیز، uzlaşmak = جوړجاړي ته رسېدل.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "teklif",
+      "meaning": "د بیې وړاندیز"
+    },
+    {
+      "emoji": "🛤️",
+      "term": "orta yol",
+      "meaning": "منځنۍ لاره"
+    },
+    {
+      "emoji": "🤝",
+      "term": "uzlaşmak",
+      "meaning": "جوړجاړي ته رسېدل"
+    },
+    {
+      "emoji": "📉",
+      "term": "indirim",
+      "meaning": "تخفیف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Siparişi artırırsanız, biz de indirim yapabiliriz.",
+          "meaning": "که فرمایش زیات کړئ، موږ هم تخفیف درکولای شو."
+        },
+        {
+          "text": "Bir orta yol bulalım.",
+          "meaning": "یوه منځنۍ لاره پیدا کړو."
+        },
+        {
+          "text": "Teklifinizi dikkatle inceledik.",
+          "meaning": "ستاسو وړاندیز مو په دقت وکوت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«teklif» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "منځنۍ لاره",
+      "د بیې وړاندیز",
+      "جوړجاړي ته رسېدل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«منځنۍ لاره» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "uzlaşmak",
+        "indirim",
+        "orta yol"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "indirim",
+      "options": [
+        "د بیې وړاندیز",
+        "تخفیف",
+        "منځنۍ لاره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Siparişi artırırsanız, biz de indirim yapabiliriz.» یعنې «یوه منځنۍ لاره پیدا کړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Siparişi artırırsanız, biz de indirim yapabiliriz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Teklifinizi dikkatle inceledik.» یعنې «ستاسو وړاندیز مو په دقت وکوت.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Teklifinizi dikkatle inceledik.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «جوړجاړي ته رسېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "uzlaşmak"
+      ]
+    }
+  ]
+}

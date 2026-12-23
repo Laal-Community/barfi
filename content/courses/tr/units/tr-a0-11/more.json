@@ -1,0 +1,64 @@
+{
+  "sentences": [
+    {
+      "text": "Kedi uyuyor.",
+      "meaning": {
+        "fa": "پشک خواب است.",
+        "ps": "پیشو ویده ده."
+      },
+      "wrong": [
+        "Kedi uyuyorum.",
+        "Kedi uyuyorsun."
+      ]
+    },
+    {
+      "text": "Bugün hava çok soğuk.",
+      "meaning": {
+        "fa": "امروز هوا خیلی سرد است.",
+        "ps": "نن هوا ډېره سړه ده."
+      },
+      "wrong": [
+        "Bugün hava çok soğuklar.",
+        "Dün hava çok soğuk."
+      ]
+    },
+    {
+      "text": "Kuş ağaçta.",
+      "meaning": {
+        "fa": "پرنده روی درخت است.",
+        "ps": "مرغۍ پر ونه ده."
+      },
+      "wrong": [
+        "Kuş ağaçtan.",
+        "Kuş ağaca."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Bugün Kabil'de hava soğuk.",
+      "Rüzgâr da var.",
+      "Benim köpeğim bahçede.",
+      "Kedim evde uyuyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Kabil'de hava nasıl?",
+        "options": [
+          "sıcak",
+          "soğuk"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Kedi nerede?",
+        "options": [
+          "bahçede",
+          "evde",
+          "okulda"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "فوتبال، شنا و دویدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای بازی‌های توپی oynamak (بازی کردن) می‌آید: futbol oynamak. برای شنا: yüzmek یا yüzmeye gitmek. دویدن: koşmak. روز هفته با günü: cuma günü (روز جمعه).",
+  "concept": [
+    {
+      "emoji": "⚽",
+      "term": "futbol",
+      "meaning": "فوتبال"
+    },
+    {
+      "emoji": "🏐",
+      "term": "voleybol",
+      "meaning": "والیبال"
+    },
+    {
+      "emoji": "🏊",
+      "term": "yüzme",
+      "meaning": "شنا"
+    },
+    {
+      "emoji": "🏃",
+      "term": "koşu",
+      "meaning": "دویدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Cuma günü futbol oynuyoruz.",
+          "meaning": "روز جمعه فوتبال بازی می‌کنیم."
+        },
+        {
+          "text": "Saad her sabah koşuyor.",
+          "meaning": "سعد هر صبح می‌دود."
+        },
+        {
+          "text": "Voleybol oynuyor musun?",
+          "meaning": "والیبال بازی می‌کنی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«futbol» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فوتبال",
+      "والیبال",
+      "شنا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«والیبال» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yüzme",
+        "voleybol",
+        "koşu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "koşu",
+      "options": [
+        "فوتبال",
+        "دویدن",
+        "والیبال"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cuma günü futbol oynuyoruz.» یعنی «سعد هر صبح می‌دود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cuma günü futbol oynuyoruz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Voleybol oynuyor musun?» یعنی «والیبال بازی می‌کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Voleybol oynuyor musun?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شنا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yüzme"
+      ]
+    }
+  ]
+}

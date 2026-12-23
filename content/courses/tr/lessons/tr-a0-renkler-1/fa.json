@@ -1,0 +1,112 @@
+{
+  "title": "سرخ، آبی، سبز، زرد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "رنگ پیش از اسم می‌آید و هیچ وقت عوض نمی‌شود: kırmızı top (توپ سرخ)، Top kırmızı (توپ سرخ است).",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "kırmızı",
+      "meaning": "سرخ"
+    },
+    {
+      "emoji": "🔵",
+      "term": "mavi",
+      "meaning": "آبی"
+    },
+    {
+      "emoji": "🟢",
+      "term": "yeşil",
+      "meaning": "سبز"
+    },
+    {
+      "emoji": "🟡",
+      "term": "sarı",
+      "meaning": "زرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün gökyüzü mavi.",
+          "meaning": "امروز آسمان آبی است."
+        },
+        {
+          "text": "Muz sarı.",
+          "meaning": "کیله زرد است."
+        },
+        {
+          "text": "Ağaç yeşil.",
+          "meaning": "درخت سبز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kırmızı» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سرخ",
+      "آبی",
+      "سبز"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آبی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "mavi",
+        "yeşil",
+        "sarı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sarı",
+      "options": [
+        "زرد",
+        "سرخ",
+        "آبی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gökyüzü mavi.» یعنی «کیله زرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün gökyüzü mavi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ağaç yeşil.» یعنی «درخت سبز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ağaç yeşil.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سبز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yeşil"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: صفتونه او مفعول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "büyük",
+        "لوی"
+      ],
+      [
+        "sıcak",
+        "ګرم"
+      ],
+      [
+        "elmayı",
+        "هغه مڼه (ټاکلې)"
+      ],
+      [
+        "küçük",
+        "کوچنی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «کتاب په مېز ږدم.»",
+    "order": [
+      "Kitabı",
+      "masaya",
+      "koyuyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«küçük» څه مانا لري؟",
+      "speak": "küçük",
+      "options": [
+        "ښکلی",
+        "ګران",
+        "کوچنی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګران» په ترکي کوم دی؟",
+      "options": [
+        "büyük",
+        "güzel",
+        "pahalı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«soğuk» څه مانا لري؟",
+      "speak": "soğuk",
+      "options": [
+        "زوړ",
+        "نوی",
+        "سوړ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوی» په ترکي کوم دی؟",
+      "options": [
+        "yeni",
+        "sıcak",
+        "eski"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kitabı» څه مانا لري؟",
+      "speak": "kitabı",
+      "options": [
+        "هغې اوبه (ټاکلې)",
+        "هغه کتاب (ټاکلی)",
+        "تا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تا» په ترکي کوم دی؟",
+      "options": [
+        "seni",
+        "elmayı",
+        "suyu"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitabı masaya koyuyorum.» یعنې «کتاب په مېز ږدم.».",
+      "speak": "Kitabı masaya koyuyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Büyük bir evimiz var.» یعنې «هرات یو ښکلی ښار دی.».",
+      "speak": "Büyük bir evimiz var.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ګرم»",
+      "answer": [
+        "sıcak"
+      ]
+    }
+  ]
+}

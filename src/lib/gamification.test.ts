@@ -295,7 +295,7 @@ describe("finishing a run in the store (anti-exploit)", () => {
     expect(d.code).toBe(0);
     expect(useStore.getState().wordsLearned).toBe(before + 4);
     expect(d.quests.every((id) => !questById(id)?.only || questById(id)!.only!.includes("de"))).toBe(true);
-    expect(questById("d-words10")!.only).toEqual(["en", "de"]);
+    expect(questById("d-words10")!.only).toEqual(["en", "de", "tr"]);
   });
   it("replaces a removed quest (the old data science ones) with one that exists", () => {
     useStore.getState().ensureQuests();

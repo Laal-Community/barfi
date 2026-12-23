@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: کور او ګاونډیان",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "ilan",
+        "اعلان"
+      ],
+      [
+        "kira sözleşmesi",
+        "د کرایې تړون"
+      ],
+      [
+        "apartman",
+        "اپارتماني ودانۍ"
+      ],
+      [
+        "emlakçı",
+        "د املاکو رهنما"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «مهرباني وکړئ د شپې ناوخته شور مه کوئ.»",
+    "order": [
+      "Gece",
+      "geç",
+      "saatte",
+      "gürültü",
+      "yapmayın",
+      "lütfen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«emlakçı» څه مانا لري؟",
+      "speak": "emlakçı",
+      "options": [
+        "له فرنیچر سره",
+        "دوه خونې او یو سالون",
+        "د املاکو رهنما"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوه خونې او یو سالون» په ترکي کوم دی؟",
+      "options": [
+        "2+1",
+        "ilan",
+        "eşyalı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«depozito» څه مانا لري؟",
+      "speak": "depozito",
+      "options": [
+        "د اپارتمان د لګښتونو پیسې",
+        "تضمیني پیسې",
+        "د کور خاوند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د کور خاوند» په ترکي کوم دی؟",
+      "options": [
+        "ev sahibi",
+        "kira sözleşmesi",
+        "aidat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yönetici» څه مانا لري؟",
+      "speak": "yönetici",
+      "options": [
+        "ګاونډی",
+        "شور",
+        "د ودانۍ مدیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شور» په ترکي کوم دی؟",
+      "options": [
+        "apartman",
+        "gürültü",
+        "komşu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çöpleri sabah dışarı çıkarabilir misiniz?» یعنې «کولای شئ کثافات سهار بهر کېږدئ؟».",
+      "speak": "Çöpleri sabah dışarı çıkarabilir misiniz?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eşyalı bir 2+1 daire arıyoruz.» یعنې «کله اپارتمان لیدلی شم؟».",
+      "speak": "Eşyalı bir 2+1 daire arıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د کرایې تړون»",
+      "answer": [
+        "kira sözleşmesi"
+      ]
+    }
+  ]
+}

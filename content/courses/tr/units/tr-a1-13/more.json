@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Ben kahve içmiyorum.",
+      "meaning": {
+        "fa": "من قهوه نمی‌نوشم.",
+        "ps": "زه قهوه نه څښم."
+      },
+      "wrong": [
+        "Ben kahve içmıyorum.",
+        "Ben kahve içmiyorsun."
+      ]
+    },
+    {
+      "text": "Yorgun musun?",
+      "meaning": {
+        "fa": "خسته هستی؟",
+        "ps": "ستړی یې؟"
+      },
+      "wrong": [
+        "Yorgun misin?",
+        "Yorgun mısın?"
+      ]
+    },
+    {
+      "text": "Nerede yaşıyorsun?",
+      "meaning": {
+        "fa": "کجا زندگی می‌کنی؟",
+        "ps": "چېرته اوسېږې؟"
+      },
+      "wrong": [
+        "Kim yaşıyorsun?",
+        "Nereye yaşıyorsun?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid bir öğrenci.",
+      "Zaid'in arabası yok.",
+      "Okula otobüsle gidiyor.",
+      "Kahve içmiyor, çay içiyor.",
+      "Cuma günü okula gitmiyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Zaid'in arabası var mı?",
+        "options": [
+          "Evet, var.",
+          "Hayır, yok."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zaid ne içiyor?",
+        "options": [
+          "Kahve",
+          "Çay",
+          "Süt"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zaid hangi gün okula gitmiyor?",
+        "options": [
+          "Pazartesi",
+          "Cuma",
+          "Salı"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

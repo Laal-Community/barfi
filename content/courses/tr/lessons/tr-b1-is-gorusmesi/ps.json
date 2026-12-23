@@ -1,0 +1,112 @@
+{
+  "title": "د دندې مرکه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په مرکه کې تل siz وایې او فعل له -siniz سره راځي: Neden bizimle çalışmak istiyorsunuz? د ... په توګه = olarak: öğretmen olarak çalıştım.",
+  "concept": [
+    {
+      "emoji": "📄",
+      "term": "başvuru",
+      "meaning": "غوښتنلیک"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "özgeçmiş",
+      "meaning": "ژوندلیک"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "iş görüşmesi",
+      "meaning": "د دندې مرکه"
+    },
+    {
+      "emoji": "💰",
+      "term": "maaş",
+      "meaning": "معاش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Neden bizimle çalışmak istiyorsunuz?",
+          "meaning": "ولې غواړئ له موږ سره کار وکړئ؟"
+        },
+        {
+          "text": "Üç yıl öğretmen olarak çalıştım.",
+          "meaning": "ما درې کاله د ښوونکي په توګه کار وکړ."
+        },
+        {
+          "text": "En güçlü yanım takım çalışmasıdır.",
+          "meaning": "زما تر ټولو پیاوړې خوا په ټیم کې کار دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«başvuru» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ژوندلیک",
+      "د دندې مرکه",
+      "غوښتنلیک"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ژوندلیک» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "iş görüşmesi",
+        "özgeçmiş",
+        "maaş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "maaş",
+      "options": [
+        "غوښتنلیک",
+        "معاش",
+        "ژوندلیک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Neden bizimle çalışmak istiyorsunuz?» یعنې «ما درې کاله د ښوونکي په توګه کار وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Neden bizimle çalışmak istiyorsunuz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«En güçlü yanım takım çalışmasıdır.» یعنې «زما تر ټولو پیاوړې خوا په ټیم کې کار دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "En güçlü yanım takım çalışmasıdır.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د دندې مرکه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "iş görüşmesi"
+      ]
+    }
+  ]
+}

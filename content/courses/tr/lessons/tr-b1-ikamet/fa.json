@@ -1,0 +1,112 @@
+{
+  "title": "ادارهٔ مهاجرت و اجازهٔ اقامت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در Göç İdaresi اجازهٔ اقامت (ikamet izni) می‌گیری یا تمدید می‌کنی. درخواست را آنلاین پر می‌کنی و بعد با اسناد به نوبت (randevu) می‌روی. -tirmek/-dirmek یعنی دادن کار به دیگری: uzatmak → uzattırmak (تمدید کردن دادن).",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "Göç İdaresi",
+      "meaning": "ادارهٔ مهاجرت"
+    },
+    {
+      "emoji": "🪪",
+      "term": "ikamet izni",
+      "meaning": "اجازهٔ اقامت"
+    },
+    {
+      "emoji": "⏳",
+      "term": "uzatmak",
+      "meaning": "تمدید کردن"
+    },
+    {
+      "emoji": "📑",
+      "term": "belgeler",
+      "meaning": "اسناد و مدارک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İkamet iznimin süresi mayısta bitiyor.",
+          "meaning": "مدت اجازهٔ اقامتم در ماه می تمام می‌شود."
+        },
+        {
+          "text": "İkamet iznimi uzatmak istiyorum.",
+          "meaning": "می‌خواهم اجازهٔ اقامتم را تمدید کنم."
+        },
+        {
+          "text": "Hangi belgeleri getirmem gerekiyor?",
+          "meaning": "کدام اسناد را باید بیاورم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Göç İdaresi» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اجازهٔ اقامت",
+      "ادارهٔ مهاجرت",
+      "تمدید کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجازهٔ اقامت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "uzatmak",
+        "ikamet izni",
+        "belgeler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "belgeler",
+      "options": [
+        "اسناد و مدارک",
+        "ادارهٔ مهاجرت",
+        "اجازهٔ اقامت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İkamet iznimin süresi mayısta bitiyor.» یعنی «می‌خواهم اجازهٔ اقامتم را تمدید کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İkamet iznimin süresi mayısta bitiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hangi belgeleri getirmem gerekiyor?» یعنی «کدام اسناد را باید بیاورم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hangi belgeleri getirmem gerekiyor?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «تمدید کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "uzatmak"
+      ]
+    }
+  ]
+}

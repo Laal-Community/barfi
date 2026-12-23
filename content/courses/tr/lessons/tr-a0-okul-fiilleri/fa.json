@@ -1,0 +1,112 @@
+{
+  "title": "خواندن، نوشتن، گوش دادن، گپ زدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مصدر ترکی به -mak یا -mek ختم می‌شود (باز هم هماهنگی صداها!): okumak، dinlemek. «من دارم می‌خوانم»: Ben okuyorum.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "okumak",
+      "meaning": "خواندن"
+    },
+    {
+      "emoji": "✍️",
+      "term": "yazmak",
+      "meaning": "نوشتن"
+    },
+    {
+      "emoji": "👂",
+      "term": "dinlemek",
+      "meaning": "گوش دادن"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "konuşmak",
+      "meaning": "گپ زدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Ben kitap okuyorum.",
+          "meaning": "من کتاب می‌خوانم."
+        },
+        {
+          "text": "Adımı yazıyorum.",
+          "meaning": "نامم را می‌نویسم."
+        },
+        {
+          "text": "Biraz Türkçe konuşuyorum.",
+          "meaning": "کمی ترکی گپ می‌زنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okumak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نوشتن",
+      "گوش دادن",
+      "خواندن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نوشتن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yazmak",
+        "dinlemek",
+        "konuşmak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "konuşmak",
+      "options": [
+        "خواندن",
+        "نوشتن",
+        "گپ زدن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben kitap okuyorum.» یعنی «نامم را می‌نویسم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ben kitap okuyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Biraz Türkçe konuşuyorum.» یعنی «کمی ترکی گپ می‌زنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Biraz Türkçe konuşuyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گوش دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dinlemek"
+      ]
+    }
+  ]
+}

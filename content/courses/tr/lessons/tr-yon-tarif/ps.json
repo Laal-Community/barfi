@@ -1,0 +1,112 @@
+{
+  "title": "ښي، کیڼ، نېغ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لار وپوښته او وښیه: … nerede? لوری له -e سره راځي: sağa (ښي لور ته)، sola (کیڼ لور ته). له siz سره امر -in/-ın اخلي: Düz gidin، sağa dönün.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "sağ",
+      "meaning": "ښي"
+    },
+    {
+      "emoji": "👈",
+      "term": "sol",
+      "meaning": "کیڼ"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "düz",
+      "meaning": "نېغ"
+    },
+    {
+      "emoji": "📐",
+      "term": "köşe",
+      "meaning": "کونج"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Affedersiniz, postane nerede?",
+          "meaning": "بښنه غواړم، پوسته‌خانه چېرته ده؟"
+        },
+        {
+          "text": "Düz gidin, sonra sağa dönün.",
+          "meaning": "نېغ لاړ شئ، بیا ښي لور ته تاو شئ."
+        },
+        {
+          "text": "Banka köşede.",
+          "meaning": "بانک په کونج کې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sağ» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کیڼ",
+      "ښي",
+      "نېغ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیڼ» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "düz",
+        "köşe",
+        "sol"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "köşe",
+      "options": [
+        "کونج",
+        "ښي",
+        "کیڼ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Affedersiniz, postane nerede?» یعنې «نېغ لاړ شئ، بیا ښي لور ته تاو شئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Affedersiniz, postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banka köşede.» یعنې «بانک په کونج کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Banka köşede.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نېغ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "düz"
+      ]
+    }
+  ]
+}

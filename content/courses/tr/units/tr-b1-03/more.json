@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Özgeçmişimi ekte bulabilirsiniz.",
+      "meaning": {
+        "fa": "سوانحم را در پیوست می‌یابید.",
+        "ps": "زما ژوندلیک په ضمیمه کې موندلی شئ."
+      },
+      "wrong": [
+        "Özgeçmişimi ekte bulabiliyorum.",
+        "Özgeçmişim ekte bulabilirsiniz."
+      ]
+    },
+    {
+      "text": "İki yıl muhasebeci olarak çalıştım.",
+      "meaning": {
+        "fa": "دو سال به حیث محاسب کار کردم.",
+        "ps": "ما دوه کاله د محاسب په توګه کار وکړ."
+      },
+      "wrong": [
+        "İki yıl muhasebeciyi olarak çalıştım.",
+        "İki yıl muhasebeci gibi çalıştım."
+      ]
+    },
+    {
+      "text": "Hedefim kendi şirketimi kurmak.",
+      "meaning": {
+        "fa": "هدفم ساختن شرکت خودم است.",
+        "ps": "زما موخه د خپل شرکت جوړول دي."
+      },
+      "wrong": [
+        "Hedefim kendi şirketimi kurdum.",
+        "Hedefim kendi şirketime kurmak."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Sayın Ayşe Hanım,",
+      "ilanınızda belirttiğiniz satış danışmanı pozisyonuna başvurmak istiyorum.",
+      "Üç yıldır Kabil'de bir mağazada çalışıyorum ve müşterilerle iletişimim çok iyidir.",
+      "Özgeçmişimi ekte bulabilirsiniz; bir iş görüşmesi için her zaman uygunum.",
+      "Saygılarımla, Saad Ahmadi"
+    ],
+    "questions": [
+      {
+        "prompt": "Saad hangi pozisyona başvuruyor?",
+        "options": [
+          "Muhasebeci",
+          "Satış danışmanı",
+          "Öğretmen"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Saad ne zamandan beri mağazada çalışıyor?",
+        "options": [
+          "Üç yıldır",
+          "Bir yıldır",
+          "Beş yıldır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "E-postaya ne eklenmiş?",
+        "options": [
+          "Bir fotoğraf",
+          "Bir diploma",
+          "Özgeçmiş"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

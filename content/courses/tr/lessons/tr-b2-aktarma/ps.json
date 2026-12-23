@@ -1,0 +1,112 @@
+{
+  "title": "نقل قول: -diğini söyledi او -mış",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "غیرمستقیم نقل: فعل له -dik/-ecek + ملکي + -i سره: geleceğini söyledi (وې ویل چې راځي)، hasta olduğunu söyledi (وې ویل چې ناروغ دی). په ساده خبرو کې له -mış سره: Ali hastaymış. پوښتنه: ... -ip -mediğini sordu (وې پوښتل چې آیا ...).",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "-diğini söyledi",
+      "meaning": "وې ویل چې ..."
+    },
+    {
+      "emoji": "🔮",
+      "term": "-eceğini söyledi",
+      "meaning": "وې ویل چې ... به وکړي"
+    },
+    {
+      "emoji": "❓",
+      "term": "-ip -mediğini sordu",
+      "meaning": "وې پوښتل چې آیا ..."
+    },
+    {
+      "emoji": "📝",
+      "term": "aktarmak",
+      "meaning": "نقل کول، رسول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Zahra yarın geleceğini söyledi.",
+          "meaning": "زهرا وویل چې سبا راځي."
+        },
+        {
+          "text": "Saad hasta olduğunu söyledi.",
+          "meaning": "سعد وویل چې ناروغ دی."
+        },
+        {
+          "text": "Öğretmen ödevi yapıp yapmadığımı sordu.",
+          "meaning": "ښوونکي وپوښتل چې کورنی کار مې کړی که نه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«-diğini söyledi» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وې ویل چې ... به وکړي",
+      "وې ویل چې ...",
+      "وې پوښتل چې آیا ..."
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وې ویل چې ... به وکړي» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "-ip -mediğini sordu",
+        "-eceğini söyledi",
+        "aktarmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "aktarmak",
+      "options": [
+        "وې ویل چې ...",
+        "نقل کول، رسول",
+        "وې ویل چې ... به وکړي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra yarın geleceğini söyledi.» یعنې «سعد وویل چې ناروغ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra yarın geleceğini söyledi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öğretmen ödevi yapıp yapmadığımı sordu.» یعنې «ښوونکي وپوښتل چې کورنی کار مې کړی که نه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Öğretmen ödevi yapıp yapmadığımı sordu.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «وې پوښتل چې آیا ...»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "-ip -mediğini sordu"
+      ]
+    }
+  ]
+}

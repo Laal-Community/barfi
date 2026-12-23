@@ -1,0 +1,112 @@
+{
+  "title": "د کور لټون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په اعلانونو کې کور د خونو او سالون په شمېر لیکي: 2+1 = دوه خونې او یو سالون. eşyalı = له فرنیچر سره. emlakçı = د املاکو رهنما. د تشریح لپاره فعلي صفت -en: bahçesi olan bir ev (هغه کور چې انګړ لري).",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "ilan",
+      "meaning": "اعلان"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "emlakçı",
+      "meaning": "د املاکو رهنما"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "eşyalı",
+      "meaning": "له فرنیچر سره"
+    },
+    {
+      "emoji": "🚪",
+      "term": "2+1",
+      "meaning": "دوه خونې او یو سالون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Eşyalı bir 2+1 daire arıyoruz.",
+          "meaning": "یو دوه خونیز اپارتمان له فرنیچر سره لټوو."
+        },
+        {
+          "text": "Kira ne kadar, aidat dahil mi?",
+          "meaning": "کرایه څومره ده، د اپارتمان فیس پکې شامل دی؟"
+        },
+        {
+          "text": "Daireyi ne zaman görebilirim?",
+          "meaning": "کله اپارتمان لیدلی شم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ilan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د املاکو رهنما",
+      "له فرنیچر سره",
+      "اعلان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د املاکو رهنما» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "eşyalı",
+        "emlakçı",
+        "2+1"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "2+1",
+      "options": [
+        "دوه خونې او یو سالون",
+        "اعلان",
+        "د املاکو رهنما"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eşyalı bir 2+1 daire arıyoruz.» یعنې «کرایه څومره ده، د اپارتمان فیس پکې شامل دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Eşyalı bir 2+1 daire arıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Daireyi ne zaman görebilirim?» یعنې «کله اپارتمان لیدلی شم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Daireyi ne zaman görebilirim?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «له فرنیچر سره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "eşyalı"
+      ]
+    }
+  ]
+}

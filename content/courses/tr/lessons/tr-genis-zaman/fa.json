@@ -1,0 +1,112 @@
+{
+  "title": "عادت‌ها: زمان گسترده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زمان گسترده (geniş zaman) برای عادت و حقیقت: بعد از واکه -r: okur. ریشهٔ یک‌هجایی معمولاً -ar/-er: yapar، gider. چندهجایی -ır/-ir/-ur/-ür: çalışır. استثناهای مهم: gelir، alır، kalır، olur، bilir، bulur، görür، verir.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "her gün",
+      "meaning": "هر روز"
+    },
+    {
+      "emoji": "⏰",
+      "term": "kalkarım",
+      "meaning": "بیدار می‌شوم"
+    },
+    {
+      "emoji": "🍵",
+      "term": "içerim",
+      "meaning": "می‌نوشم"
+    },
+    {
+      "emoji": "🚶",
+      "term": "giderim",
+      "meaning": "می‌روم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Her sabah altıda kalkarım.",
+          "meaning": "هر صبح ساعت شش بیدار می‌شوم."
+        },
+        {
+          "text": "Babam her gün gazete okur.",
+          "meaning": "پدرم هر روز روزنامه می‌خواند."
+        },
+        {
+          "text": "Türkler çok çay içer.",
+          "meaning": "ترک‌ها زیاد چای می‌نوشند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«her gün» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هر روز",
+      "بیدار می‌شوم",
+      "می‌نوشم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیدار می‌شوم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "içerim",
+        "kalkarım",
+        "giderim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "giderim",
+      "options": [
+        "هر روز",
+        "می‌روم",
+        "بیدار می‌شوم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her sabah altıda kalkarım.» یعنی «پدرم هر روز روزنامه می‌خواند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Her sabah altıda kalkarım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkler çok çay içer.» یعنی «ترک‌ها زیاد چای می‌نوشند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Türkler çok çay içer.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «می‌نوشم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "içerim"
+      ]
+    }
+  ]
+}

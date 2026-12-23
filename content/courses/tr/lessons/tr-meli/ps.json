@@ -1,0 +1,112 @@
+{
+  "title": "باید: -meli",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«باید» = رېښه + -meli/-malı + شخص: gitmeliyim (باید لاړ شم)، içmelisin. منفي: -memeli/-mamalı: içmemelisin (باید ونه څښې). «gerek» او «lazım» هم یعنې اړین دی: Dinlenmen gerek.",
+  "concept": [
+    {
+      "emoji": "🏃",
+      "term": "gitmeliyim",
+      "meaning": "باید لاړ شم"
+    },
+    {
+      "emoji": "🛌",
+      "term": "dinlenmelisin",
+      "meaning": "باید دمه وکړې"
+    },
+    {
+      "emoji": "🚫",
+      "term": "içmemelisin",
+      "meaning": "باید ونه څښې"
+    },
+    {
+      "emoji": "❗",
+      "term": "gerek",
+      "meaning": "اړین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bol su içmelisin.",
+          "meaning": "باید ډېرې اوبه وڅښې."
+        },
+        {
+          "text": "Bugün evde dinlenmeliyim.",
+          "meaning": "نن باید په کور کې دمه وکړم."
+        },
+        {
+          "text": "Bu ilacı günde üç kez almalısınız.",
+          "meaning": "دا درمل باید په ورځ کې درې ځله وخورئ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gitmeliyim» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "باید دمه وکړې",
+      "باید ونه څښې",
+      "باید لاړ شم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باید دمه وکړې» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "içmemelisin",
+        "dinlenmelisin",
+        "gerek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gerek",
+      "options": [
+        "باید لاړ شم",
+        "اړین",
+        "باید دمه وکړې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bol su içmelisin.» یعنې «نن باید په کور کې دمه وکړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bol su içmelisin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ilacı günde üç kez almalısınız.» یعنې «دا درمل باید په ورځ کې درې ځله وخورئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu ilacı günde üç kez almalısınız.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «باید ونه څښې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "içmemelisin"
+      ]
+    }
+  ]
+}

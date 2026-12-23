@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: هره ورځ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "yemek",
+        "خوړل"
+      ],
+      [
+        "yaşıyorum",
+        "اوسېږم"
+      ],
+      [
+        "kalkmak",
+        "پاڅېدل"
+      ],
+      [
+        "uyumak",
+        "ویده کېدل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په شپږو بجو پاڅېږم.»",
+    "order": [
+      "Saat",
+      "altıda",
+      "kalkıyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«uyumak» څه مانا لري؟",
+      "speak": "uyumak",
+      "options": [
+        "ویده کېدل",
+        "تلل",
+        "زده کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زده کول» په ترکي کوم دی؟",
+      "options": [
+        "öğrenmek",
+        "yemek",
+        "gitmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yaşıyorsun» څه مانا لري؟",
+      "speak": "yaşıyorsun",
+      "options": [
+        "اوسېږي",
+        "اوسېږو",
+        "اوسېږې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اوسېږو» په ترکي کوم دی؟",
+      "options": [
+        "yaşıyorum",
+        "yaşıyor",
+        "yaşıyoruz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«diş fırçalamak» څه مانا لري؟",
+      "speak": "diş fırçalamak",
+      "options": [
+        "غاښونه مینځل",
+        "په بس کې سپرېدل",
+        "کور ته راستنېدل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کور ته راستنېدل» په ترکي کوم دی؟",
+      "options": [
+        "kalkmak",
+        "eve dönmek",
+        "otobüse binmek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sonra dişlerimi fırçalıyorum.» یعنې «بیا خپل غاښونه مینځم.».",
+      "speak": "Sonra dişlerimi fırçalıyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkçe öğreniyorum.» یعنې «ماشوم ویده دی.».",
+      "speak": "Türkçe öğreniyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اوسېږم»",
+      "answer": [
+        "yaşıyorum"
+      ]
+    }
+  ]
+}

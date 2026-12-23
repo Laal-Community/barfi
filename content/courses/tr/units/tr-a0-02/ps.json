@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: توري له H تر N",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "H – hastane",
+        "H (هِه): روغتون"
+      ],
+      [
+        "J – Japonya",
+        "J (ژِه): جاپان"
+      ],
+      [
+        "M – masa",
+        "M (مِه): مېز"
+      ],
+      [
+        "ı – ışık",
+        "ı (بې ټکي): رڼا"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د کندهار انار ډېر مشهور دی.»",
+    "order": [
+      "Kandahar",
+      "narı",
+      "çok",
+      "meşhur."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ı – ışık» څه مانا لري؟",
+      "speak": "ı – ışık",
+      "options": [
+        "ı (بې ټکي): رڼا",
+        "i (ټکي لرونکی): غوا",
+        "İ (لوی ټکي لرونکی): استانبول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«İ (لوی ټکي لرونکی): استانبول» په ترکي کوم دی؟",
+      "options": [
+        "İ – İstanbul",
+        "H – hastane",
+        "i – inek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«K – kedi» څه مانا لري؟",
+      "speak": "K – kedi",
+      "options": [
+        "K (کِه): پیشو",
+        "K (کِه): کتاب",
+        "L (لِه): لیمو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«L (لِه): لیمو» په ترکي کوم دی؟",
+      "options": [
+        "J – Japonya",
+        "K – kitap",
+        "L – limon"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M – muz» څه مانا لري؟",
+      "speak": "M – muz",
+      "options": [
+        "N (نِه): انار",
+        "N (نِه): پودینه",
+        "M (مِه): کېله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N (نِه): پودینه» په ترکي کوم دی؟",
+      "options": [
+        "N – nane",
+        "M – masa",
+        "N – nar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Masa çok büyük.» یعنې «مېز ډېر لوی دی.».",
+      "speak": "Masa çok büyük.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«İstanbul çok güzel.» یعنې «روغتون ډېر نږدې دی.».",
+      "speak": "İstanbul çok güzel.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «J (ژِه): جاپان»",
+      "answer": [
+        "j – japonya"
+      ]
+    }
+  ]
+}

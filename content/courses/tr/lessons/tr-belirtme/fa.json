@@ -1,0 +1,112 @@
+{
+  "title": "مفعول معین: -ı",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مفعول معین (همان چیز مشخص، مثل «را») پسوند -ı، -i، -u، -ü می‌گیرد: Elmayı yiyorum (سیب را می‌خورم). بعد از واکه y می‌آید: elma → elmayı، su → suyu. مفعول نامعین پسوند ندارد: Elma yiyorum. p آخر به b تبدیل می‌شود: kitap → kitabı.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "elmayı",
+      "meaning": "سیب را (همان سیب)"
+    },
+    {
+      "emoji": "📕",
+      "term": "kitabı",
+      "meaning": "کتاب را"
+    },
+    {
+      "emoji": "💧",
+      "term": "suyu",
+      "meaning": "آب را"
+    },
+    {
+      "emoji": "🫵",
+      "term": "seni",
+      "meaning": "تو را"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Elmayı yiyorum.",
+          "meaning": "سیب را می‌خورم."
+        },
+        {
+          "text": "Kitabı masaya koyuyorum.",
+          "meaning": "کتاب را روی میز می‌گذارم."
+        },
+        {
+          "text": "Seni çok seviyorum.",
+          "meaning": "تو را خیلی دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elmayı» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتاب را",
+      "سیب را (همان سیب)",
+      "آب را"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کتاب را» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "suyu",
+        "kitabı",
+        "seni"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "seni",
+      "options": [
+        "تو را",
+        "سیب را (همان سیب)",
+        "کتاب را"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elmayı yiyorum.» یعنی «کتاب را روی میز می‌گذارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Elmayı yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Seni çok seviyorum.» یعنی «تو را خیلی دوست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Seni çok seviyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آب را»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "suyu"
+      ]
+    }
+  ]
+}

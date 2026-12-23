@@ -1,0 +1,112 @@
+{
+  "title": "پوسته‌خانه، بانک او پولیس",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په پوسته‌خانه (postane) کې لیک (mektup) او پارسل لېږې او په بانک (banka) کې حساب (hesap) لرې. په ترکیه کې د پولیسو، امبولانس او اور وژنې لپاره یوه شمېره ده: ۱۱۲.",
+  "concept": [
+    {
+      "emoji": "📮",
+      "term": "postane",
+      "meaning": "پوسته‌خانه"
+    },
+    {
+      "emoji": "✉️",
+      "term": "mektup",
+      "meaning": "لیک"
+    },
+    {
+      "emoji": "🏦",
+      "term": "banka",
+      "meaning": "بانک"
+    },
+    {
+      "emoji": "🚓",
+      "term": "polis",
+      "meaning": "پولیس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Postane nerede?",
+          "meaning": "پوسته‌خانه چېرته ده؟"
+        },
+        {
+          "text": "Bankada bir hesabım var.",
+          "meaning": "په بانک کې یو حساب لرم."
+        },
+        {
+          "text": "Kabil'e bir mektup gönderiyorum.",
+          "meaning": "کابل ته یو لیک لېږم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«postane» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پوسته‌خانه",
+      "لیک",
+      "بانک"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لیک» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "banka",
+        "mektup",
+        "polis"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "polis",
+      "options": [
+        "پوسته‌خانه",
+        "لیک",
+        "پولیس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Postane nerede?» یعنې «په بانک کې یو حساب لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'e bir mektup gönderiyorum.» یعنې «کابل ته یو لیک لېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabil'e bir mektup gönderiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بانک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "banka"
+      ]
+    }
+  ]
+}

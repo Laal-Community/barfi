@@ -1,0 +1,112 @@
+{
+  "title": "سبزی‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سبزی‌های بازار را به ترکی بگو. بعد از عدد اسم جمع نمی‌شود: iki domates (دو بادنجان رومی)، نه iki domatesler.",
+  "concept": [
+    {
+      "emoji": "🥔",
+      "term": "patates",
+      "meaning": "کچالو"
+    },
+    {
+      "emoji": "🍅",
+      "term": "domates",
+      "meaning": "بادنجان رومی"
+    },
+    {
+      "emoji": "🥦",
+      "term": "sebze",
+      "meaning": "سبزی"
+    },
+    {
+      "emoji": "🥗",
+      "term": "salata",
+      "meaning": "سلاته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Patates ve domates alıyoruz.",
+          "meaning": "ما کچالو و بادنجان رومی می‌خریم."
+        },
+        {
+          "text": "Domatesler çok taze.",
+          "meaning": "بادنجان رومی‌ها خیلی تازه است."
+        },
+        {
+          "text": "Annem salata yapıyor.",
+          "meaning": "مادرم سلاته درست می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«patates» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بادنجان رومی",
+      "کچالو",
+      "سبزی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بادنجان رومی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sebze",
+        "salata",
+        "domates"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "salata",
+      "options": [
+        "کچالو",
+        "سلاته",
+        "بادنجان رومی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Patates ve domates alıyoruz.» یعنی «بادنجان رومی‌ها خیلی تازه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Patates ve domates alıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Annem salata yapıyor.» یعنی «مادرم سلاته درست می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Annem salata yapıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سبزی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sebze"
+      ]
+    }
+  ]
+}

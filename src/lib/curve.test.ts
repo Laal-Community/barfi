@@ -14,10 +14,10 @@ import type { Step } from "../exercises/common";
 import type { Course } from "../content";
 
 const root = join(__dirname, "../../content/courses");
-const COURSES = ["en", "code", "de"] as const;
+const COURSES = ["en", "code", "de", "tr"] as const;
 /** The German course is written in parts (scripts/de_data_*.py); the top-tier checks need its C1 sections, so they
  * wait until the course has them (the complete build does). */
-const incomplete = (id: string) => id === "de" && !JSON.parse(readFileSync(join(root, "de", "course.json"), "utf8")).sections.some((s: { level: { fa: string } }) => s.level.fa === "C1");
+const incomplete = (id: string) => (id === "de" || id === "tr") && !JSON.parse(readFileSync(join(root, id, "course.json"), "utf8")).sections.some((s: { level: { fa: string } }) => s.level.fa === "C1");
 
 /** The lesson exercises as they were before the curve (0.11.3), to check that beginners get exactly the same. */
 function before(c: Course, lessonId: string, o: { speech: boolean; speaking: boolean }): Step[] {

@@ -1,0 +1,112 @@
+{
+  "title": "-den beri او önce",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "-den beri (-dan/-den/-tan/-ten + beri) = له ... راهیسې، او فعل معمولاً له -iyor سره راځي: 2020'den beri Ankara'da yaşıyorum. ... önce = ... مخکې، له تېر وخت سره: iki hafta önce. د مودې لپاره: üç yıldır (درې کاله کېږي چې).",
+  "concept": [
+    {
+      "emoji": "⏳",
+      "term": "-den beri",
+      "meaning": "له ... راهیسې"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "önce",
+      "meaning": "... مخکې"
+    },
+    {
+      "emoji": "📅",
+      "term": "üç yıldır",
+      "meaning": "درې کاله کېږي چې"
+    },
+    {
+      "emoji": "❓",
+      "term": "ne zamandan beri",
+      "meaning": "له کومه وخته راهیسې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Üç aydır Türkçe öğreniyorum.",
+          "meaning": "درې میاشتې کېږي چې ترکي زده کوم."
+        },
+        {
+          "text": "Saad bir hafta önce geldi.",
+          "meaning": "سعد یوه اونۍ مخکې راغی."
+        },
+        {
+          "text": "Gulnaz 2020'den beri İzmir'de yaşıyor.",
+          "meaning": "ګلناز له ۲۰۲۰ راهیسې په ازمیر کې اوسېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«-den beri» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "... مخکې",
+      "درې کاله کېږي چې",
+      "له ... راهیسې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«... مخکې» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "üç yıldır",
+        "önce",
+        "ne zamandan beri"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ne zamandan beri",
+      "options": [
+        "له ... راهیسې",
+        "... مخکې",
+        "له کومه وخته راهیسې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Üç aydır Türkçe öğreniyorum.» یعنې «سعد یوه اونۍ مخکې راغی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Üç aydır Türkçe öğreniyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz 2020'den beri İzmir'de yaşıyor.» یعنې «ګلناز له ۲۰۲۰ راهیسې په ازمیر کې اوسېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gulnaz 2020'den beri İzmir'de yaşıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «درې کاله کېږي چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "üç yıldır"
+      ]
+    }
+  ]
+}

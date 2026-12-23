@@ -12,8 +12,7 @@ import { groupOf, isLanguageCourse, type Course } from "../content";
 import { Barfi } from "../mascot";
 import { PRON_TEXT } from "../lib/pronunciation";
 import { GoetheList } from "../components/Goethe";
-import { goetheExam, goetheItems, goetheLevels } from "../lib/goethe";
-import { isGermanCourse } from "../lib/german";
+import { goetheExam, goetheItems, goetheLevels, hasPracticeExams } from "../lib/goethe";
 import "./pronunciation.css";
 
 const Pronunciation = lazy(() => import("./Pronunciation"));
@@ -36,8 +35,9 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
     if ((m === "mistakes" || m === "hard") && done.length) return t.nothingDue;
     return t.needLessons;
   };
-  const german = isGermanCourse(course);
-  const levels = useMemo(() => (german ? goetheLevels(course) : []), [course, german]);
+  // Practice exams: Goethe-style for German, TYS-style for Turkish (lib/goethe).
+  const exams = hasPracticeExams(course);
+  const levels = useMemo(() => (exams ? goetheLevels(course) : []), [course, exams]);
   // How many items each level's exam asks (the same for every attempt; only which items changes).
   const goetheCounts = useMemo(() => Object.fromEntries(levels.map((l) => [l, goetheItems(goetheExam(course, l, { speech: opts.speech, rand: () => 0.5 }))])), [course, levels]); // eslint-disable-line react-hooks/exhaustive-deps
   if (pron) return <Suspense fallback={<Loading />}><Pronunciation onBack={() => setPron(false)} /></Suspense>;
@@ -65,7 +65,7 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
         })}
       </div>
       <p className="hint-line"><Art name="bolt" className="art-lead" />{t.practiceXpNote} ({fd(Math.min(PRACTICE_SESSIONS_PER_DAY, s.daily?.date === today() ? s.daily.practice : 0))}/{fd(PRACTICE_SESSIONS_PER_DAY)})</p>
-      {german && <GoetheList levels={levels} completed={s.completed} counts={goetheCounts} onStart={onStart} />}
+      {exams && <GoetheList levels={levels} completed={s.completed} counts={goetheCounts} onStart={onStart} course={course.id} />}
       <h2 className="section-title"><Art name={t.modes.repeat[0]} className="art-lead" />{t.modes.repeat[1]}</h2>
       {done.length === 0 ? <p className="page-sub">{t.needLessons}</p> : (
         <div className="card repeat-list">

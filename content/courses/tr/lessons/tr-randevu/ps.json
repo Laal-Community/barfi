@@ -1,0 +1,112 @@
+{
+  "title": "وخت اخیستل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وخت اخیستل: Randevu almak istiyorum. «Müsait misiniz?» یعنې وخت لرئ؟ لغوه: iptal etmek؛ ځنډول: ertelemek. ټاکلی مفعول -i اخلي: randevuyu، randevumu.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "randevu",
+      "meaning": "د لیدو وخت"
+    },
+    {
+      "emoji": "🟢",
+      "term": "müsait",
+      "meaning": "وزګار"
+    },
+    {
+      "emoji": "❌",
+      "term": "iptal etmek",
+      "meaning": "لغوه کول"
+    },
+    {
+      "emoji": "⏩",
+      "term": "ertelemek",
+      "meaning": "ځنډول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Pazartesi için randevu almak istiyorum.",
+          "meaning": "د دوشنبې لپاره وخت اخیستل غواړم."
+        },
+        {
+          "text": "Salı günü müsait misiniz?",
+          "meaning": "د سه شنبې په ورځ وزګار یاست؟"
+        },
+        {
+          "text": "Randevumu iptal etmek istiyorum.",
+          "meaning": "غواړم خپل وخت لغوه کړم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«randevu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د لیدو وخت",
+      "وزګار",
+      "لغوه کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وزګار» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "iptal etmek",
+        "ertelemek",
+        "müsait"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ertelemek",
+      "options": [
+        "ځنډول",
+        "د لیدو وخت",
+        "وزګار"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pazartesi için randevu almak istiyorum.» یعنې «د سه شنبې په ورځ وزګار یاست؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Pazartesi için randevu almak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Randevumu iptal etmek istiyorum.» یعنې «غواړم خپل وخت لغوه کړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Randevumu iptal etmek istiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «لغوه کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "iptal etmek"
+      ]
+    }
+  ]
+}

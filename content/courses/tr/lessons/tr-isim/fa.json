@@ -1,0 +1,112 @@
+{
+  "title": "نام تو چیست؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Benim adım ... نامت را بگو و با Senin adın ne? نام دیگران را بپرس. ad یعنی «نام»؛ پسوند -ım یعنی «ـم» (adım = نامم) و -ın یعنی «ـت» (adın = نامت). در ترکی فعل «است» لازم نیست.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "ben",
+      "meaning": "من"
+    },
+    {
+      "emoji": "👉",
+      "term": "sen",
+      "meaning": "تو"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "ad",
+      "meaning": "نام"
+    },
+    {
+      "emoji": "❓",
+      "term": "ne",
+      "meaning": "چه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Benim adım Zahra.",
+          "meaning": "نام من زهرا است."
+        },
+        {
+          "text": "Senin adın ne?",
+          "meaning": "نام تو چیست؟"
+        },
+        {
+          "text": "Ben Saad.",
+          "meaning": "من سعد هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ben» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "من",
+      "تو",
+      "نام"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sen",
+        "ad",
+        "ne"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ne",
+      "options": [
+        "چه",
+        "من",
+        "تو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim adım Zahra.» یعنی «نام تو چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Benim adım Zahra.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben Saad.» یعنی «من سعد هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ben Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نام»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ad"
+      ]
+    }
+  ]
+}

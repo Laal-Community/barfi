@@ -1,0 +1,112 @@
+{
+  "title": "بس، ریل و تکسی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وسیله با -le/-la (با) گفته می‌شود: otobüsle، trenle. بعد از واکه -yle/-yla: taksiyle. پیاده = yürüyerek. ایستگاه = durak.",
+  "concept": [
+    {
+      "emoji": "🚌",
+      "term": "otobüs",
+      "meaning": "بس"
+    },
+    {
+      "emoji": "🚆",
+      "term": "tren",
+      "meaning": "ریل"
+    },
+    {
+      "emoji": "🚕",
+      "term": "taksi",
+      "meaning": "تکسی"
+    },
+    {
+      "emoji": "🚇",
+      "term": "metro",
+      "meaning": "مترو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Otobüsle işe gidiyorum.",
+          "meaning": "با بس به کار می‌روم."
+        },
+        {
+          "text": "Ankara'ya trenle gidiyoruz.",
+          "meaning": "با ریل به انقره می‌رویم."
+        },
+        {
+          "text": "Metro durağı nerede?",
+          "meaning": "ایستگاه مترو کجاست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«otobüs» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ریل",
+      "بس",
+      "تکسی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ریل» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "taksi",
+        "metro",
+        "tren"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "metro",
+      "options": [
+        "بس",
+        "مترو",
+        "ریل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Otobüsle işe gidiyorum.» یعنی «با ریل به انقره می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Otobüsle işe gidiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Metro durağı nerede?» یعنی «ایستگاه مترو کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Metro durağı nerede?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «تکسی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "taksi"
+      ]
+    }
+  ]
+}

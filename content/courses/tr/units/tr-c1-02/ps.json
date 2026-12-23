@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: پرمختللی ګرامر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "açılan",
+        "چې پرانیستل شو"
+      ],
+      [
+        "uygulanması",
+        "د هغه پلي کېدل"
+      ],
+      [
+        "dilekçe",
+        "عریضه، غوښتنلیک"
+      ],
+      [
+        "sevdiği",
+        "چې خوښوي یې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په درنښت هیله کوم چې اړین اقدام وشي.»",
+    "order": [
+      "Gereğini",
+      "saygılarımla",
+      "arz",
+      "ederim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sevdiği» څه مانا لري؟",
+      "speak": "sevdiği",
+      "options": [
+        "چې ترسره به شي",
+        "چې خوښوي یې",
+        "یاده شوې، تر بحث لاندې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یاده شوې، تر بحث لاندې» په ترکي کوم دی؟",
+      "options": [
+        "açılan",
+        "yapılacak",
+        "söz konusu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bakış açısı» څه مانا لري؟",
+      "speak": "bakış açısı",
+      "options": [
+        "کمښت",
+        "د لید زاویه",
+        "پوهه، درک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پوهه، درک» په ترکي کوم دی؟",
+      "options": [
+        "anlayış",
+        "uygulanması",
+        "azalma"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«arz ederim» څه مانا لري؟",
+      "speak": "arz ederim",
+      "options": [
+        "اړوند",
+        "عرض کوم",
+        "په اړه، په باب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په اړه، په باب» په ترکي کوم دی؟",
+      "options": [
+        "dilekçe",
+        "hususunda",
+        "ilgili"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başvurular ilgili birimde değerlendirilmektedir.» یعنې «غوښتنلیکونه په اړونده څانګه کې ارزول کېږي.».",
+      "speak": "Başvurular ilgili birimde değerlendirilmektedir.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen yıl açılan kütüphane çok kalabalık.» یعنې «یاده شوې پروژه به راتلونکې میاشت پیل شي.».",
+      "speak": "Geçen yıl açılan kütüphane çok kalabalık.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د هغه پلي کېدل»",
+      "answer": [
+        "uygulanması"
+      ]
+    }
+  ]
+}

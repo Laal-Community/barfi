@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: قونسلگری، حالت عاجل و بانک",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "konsolosluk",
+        "قونسلگری"
+      ],
+      [
+        "acil",
+        "عاجل"
+      ],
+      [
+        "hesap açmak",
+        "حساب باز کردن"
+      ],
+      [
+        "vize",
+        "ویزه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «می‌خواهم حساب بانکی باز کنم.»",
+    "order": [
+      "Banka",
+      "hesabı",
+      "açmak",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«vize» یعنی چه؟",
+      "speak": "vize",
+      "options": [
+        "ویزه",
+        "پاسپورت",
+        "درخواست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درخواست» به ترکی کدام است؟",
+      "options": [
+        "konsolosluk",
+        "pasaport",
+        "başvuru"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ambulans» یعنی چه؟",
+      "speak": "ambulans",
+      "options": [
+        "حادثه",
+        "امبولانس",
+        "آتش‌سوزی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آتش‌سوزی» به ترکی کدام است؟",
+      "options": [
+        "acil",
+        "yangın",
+        "kaza"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kart» یعنی چه؟",
+      "speak": "kart",
+      "options": [
+        "کارت",
+        "حواله",
+        "ماشین پول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماشین پول» به ترکی کدام است؟",
+      "options": [
+        "bankamatik",
+        "hesap açmak",
+        "havale"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«IBAN numaranızı verir misiniz?» یعنی «نمبر IBAN خود را می‌دهید؟».",
+      "speak": "IBAN numaranızı verir misiniz?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vize başvurusu yapmak istiyorum.» یعنی «قونسلگری ساعت چند باز می‌شود؟».",
+      "speak": "Vize başvurusu yapmak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «عاجل»",
+      "answer": [
+        "acil"
+      ]
+    }
+  ]
+}

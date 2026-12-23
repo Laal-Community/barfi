@@ -1,0 +1,112 @@
+{
+  "title": "اصطلاحات (deyimler)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "deyim مجازي مانا لري او کلمه په کلمه نه ژباړل کېږي. ډېری یې د بدن له غړو جوړېږي: göz atmak (چټکه کتنه)، kulak vermek (په دقت غوږ نیول)، ağzı kulaklarına varmak (له خوښۍ په جامو کې نه ځایېدل).",
+  "concept": [
+    {
+      "emoji": "👀",
+      "term": "göz atmak",
+      "meaning": "چټکه کتنه کول"
+    },
+    {
+      "emoji": "👂",
+      "term": "kulak vermek",
+      "meaning": "په دقت غوږ نیول"
+    },
+    {
+      "emoji": "😁",
+      "term": "ağzı kulaklarına varmak",
+      "meaning": "له خوښۍ په جامو کې نه ځایېدل"
+    },
+    {
+      "emoji": "🥶",
+      "term": "eli ayağı buz kesmek",
+      "meaning": "له وېرې کنګل کېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Rapora kısaca göz attım.",
+          "meaning": "راپور ته مې لنډه کتنه وکړه."
+        },
+        {
+          "text": "Haberi duyunca ağzı kulaklarına vardı.",
+          "meaning": "کله چې یې خبر واورېد، له خوښۍ په جامو کې نه ځایېده."
+        },
+        {
+          "text": "Lütfen söylediklerime kulak ver.",
+          "meaning": "مهرباني وکړه زما خبرو ته په دقت غوږ ونیسه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«göz atmak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چټکه کتنه کول",
+      "په دقت غوږ نیول",
+      "له خوښۍ په جامو کې نه ځایېدل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په دقت غوږ نیول» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ağzı kulaklarına varmak",
+        "kulak vermek",
+        "eli ayağı buz kesmek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "eli ayağı buz kesmek",
+      "options": [
+        "له وېرې کنګل کېدل",
+        "چټکه کتنه کول",
+        "په دقت غوږ نیول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rapora kısaca göz attım.» یعنې «کله چې یې خبر واورېد، له خوښۍ په جامو کې نه ځایېده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Rapora kısaca göz attım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lütfen söylediklerime kulak ver.» یعنې «مهرباني وکړه زما خبرو ته په دقت غوږ ونیسه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Lütfen söylediklerime kulak ver.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «له خوښۍ په جامو کې نه ځایېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ağzı kulaklarına varmak"
+      ]
+    }
+  ]
+}

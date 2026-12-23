@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "Kabil Herat'tan daha büyük.",
+      "meaning": {
+        "fa": "کابل از هرات بزرگ‌تر است.",
+        "ps": "کابل تر هرات لوی دی."
+      },
+      "wrong": [
+        "Kabil Herat'a daha büyük.",
+        "Kabil Herat'tan en büyük."
+      ]
+    },
+    {
+      "text": "İstanbul Türkiye'nin en büyük şehri.",
+      "meaning": {
+        "fa": "استانبول بزرگ‌ترین شهر ترکیه است.",
+        "ps": "استانبول د ترکیې تر ټولو لوی ښار دی."
+      },
+      "wrong": [
+        "İstanbul Türkiye'nin daha büyük şehri.",
+        "İstanbul Türkiye'nin en büyük şehir."
+      ]
+    },
+    {
+      "text": "Farid uzun boylu ve zayıf.",
+      "meaning": {
+        "fa": "فرید قدبلند و لاغر است.",
+        "ps": "فرید جګ او ډنګر دی."
+      },
+      "wrong": [
+        "Farid uzun boylı ve zayıf.",
+        "Farid uzun boyu ve zayıf."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz ve Aida kardeş.",
+      "Gulnaz Aida'dan iki yaş büyük.",
+      "Ama Aida ablasından daha uzun boylu.",
+      "Gulnaz'ın saçı kısa, Aida'nın saçı uzun.",
+      "Ailenin en neşeli kişisi Aida."
+    ],
+    "questions": [
+      {
+        "prompt": "Kim daha büyük?",
+        "options": [
+          "Gulnaz",
+          "Aida"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Kim daha uzun boylu?",
+        "options": [
+          "Gulnaz",
+          "Aida"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Kimin saçı kısa?",
+        "options": [
+          "Gulnaz'ın",
+          "Aida'nın"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

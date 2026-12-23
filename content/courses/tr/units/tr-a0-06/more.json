@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "text": "Merhaba, benim adım Farid.",
+      "meaning": {
+        "fa": "سلام، نام من فرید است.",
+        "ps": "سلام، زما نوم فرید دی."
+      },
+      "wrong": [
+        "Merhaba, benim adın Farid.",
+        "Merhaba, senin adım Farid."
+      ]
+    },
+    {
+      "text": "Ben iyiyim, teşekkürler.",
+      "meaning": {
+        "fa": "من خوبم، تشکر.",
+        "ps": "زه ښه یم، مننه."
+      },
+      "wrong": [
+        "Ben iyisin, teşekkürler.",
+        "Sen iyiyim, teşekkürler."
+      ]
+    },
+    {
+      "text": "Sizin adınız ne?",
+      "meaning": {
+        "fa": "نام شما چیست؟",
+        "ps": "ستاسو نوم څه دی؟"
+      },
+      "wrong": [
+        "Sizin adım ne?",
+        "Senin adınız ne?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Merhaba, benim adım Zahra.",
+      "Ben Kabil'de yaşıyorum.",
+      "Bu benim arkadaşım Aida.",
+      "Aida bugün çok iyi."
+    ],
+    "questions": [
+      {
+        "prompt": "Zahra nerede yaşıyor?",
+        "options": [
+          "Kabil'de",
+          "Herat'ta",
+          "İstanbul'da"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Zahra'nın arkadaşının adı ne?",
+        "options": [
+          "Gülnaz",
+          "Aida",
+          "Farid"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

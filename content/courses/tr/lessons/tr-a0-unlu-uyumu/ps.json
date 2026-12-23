@@ -1,0 +1,112 @@
+{
+  "title": "د غږونو همغږي: -lar / -ler",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي ۸ غږیز توري لري: a ı o u (شاتني) او e i ö ü (مخکیني). وروستاړي د کلمې له وروستي غږیز توري سره برابرېږي. جمع: له a ı o u وروسته -lar او له e i ö ü وروسته -ler: kitap ← kitaplar، ev ← evler. دې ته «د غږونو همغږي» (ünlü uyumu) وايي.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "kitaplar",
+      "meaning": "کتابونه"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "evler",
+      "meaning": "کورونه"
+    },
+    {
+      "emoji": "🍎",
+      "term": "elmalar",
+      "meaning": "مڼې"
+    },
+    {
+      "emoji": "🌹",
+      "term": "güller",
+      "meaning": "ګلونه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kitaplar masada.",
+          "meaning": "کتابونه پر مېز دي."
+        },
+        {
+          "text": "Evler çok büyük.",
+          "meaning": "کورونه ډېر لوی دي."
+        },
+        {
+          "text": "Bahçede güller var.",
+          "meaning": "په باغ کې ګلونه دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kitaplar» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کورونه",
+      "کتابونه",
+      "مڼې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کورونه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "evler",
+        "elmalar",
+        "güller"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "güller",
+      "options": [
+        "کتابونه",
+        "کورونه",
+        "ګلونه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitaplar masada.» یعنې «کورونه ډېر لوی دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitaplar masada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bahçede güller var.» یعنې «په باغ کې ګلونه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bahçede güller var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مڼې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "elmalar"
+      ]
+    }
+  ]
+}

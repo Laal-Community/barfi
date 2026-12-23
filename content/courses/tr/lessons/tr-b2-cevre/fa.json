@@ -1,0 +1,112 @@
+{
+  "title": "محیط زیست و اقلیم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای بحث: ... -mek zorundayız (مجبوریم ...). ... -meliyiz (باید ...). اسم‌سازی با -me: suyun korunması (حفاظت از آب). küresel ısınma = گرم شدن زمین.",
+  "concept": [
+    {
+      "emoji": "🌍",
+      "term": "çevre",
+      "meaning": "محیط زیست"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "küresel ısınma",
+      "meaning": "گرم شدن زمین"
+    },
+    {
+      "emoji": "♻️",
+      "term": "geri dönüşüm",
+      "meaning": "بازیافت"
+    },
+    {
+      "emoji": "🏭",
+      "term": "kirlilik",
+      "meaning": "آلودگی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Hava kirliliği Kabil'de büyük bir sorun.",
+          "meaning": "آلودگی هوا در کابل مشکل بزرگی است."
+        },
+        {
+          "text": "Suyu tasarruflu kullanmalıyız.",
+          "meaning": "باید آب را با صرفه‌جویی مصرف کنیم."
+        },
+        {
+          "text": "Plastik atıklar geri dönüşüme gitmeli.",
+          "meaning": "زباله‌های پلاستیکی باید بازیافت شوند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«çevre» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گرم شدن زمین",
+      "محیط زیست",
+      "بازیافت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گرم شدن زمین» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "geri dönüşüm",
+        "küresel ısınma",
+        "kirlilik"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kirlilik",
+      "options": [
+        "محیط زیست",
+        "آلودگی",
+        "گرم شدن زمین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hava kirliliği Kabil'de büyük bir sorun.» یعنی «باید آب را با صرفه‌جویی مصرف کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hava kirliliği Kabil'de büyük bir sorun.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Plastik atıklar geri dönüşüme gitmeli.» یعنی «زباله‌های پلاستیکی باید بازیافت شوند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Plastik atıklar geri dönüşüme gitmeli.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بازیافت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "geri dönüşüm"
+      ]
+    }
+  ]
+}

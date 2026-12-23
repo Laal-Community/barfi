@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Eve gelince annemi aradım.",
+      "meaning": {
+        "fa": "وقتی به خانه آمدم، به مادرم زنگ زدم.",
+        "ps": "کله چې کور ته راغلم، مور ته مې زنګ ووهه."
+      },
+      "wrong": [
+        "Eve gelse annemi aradım.",
+        "Evde gelince annemi aradım."
+      ]
+    },
+    {
+      "text": "Bu cami 1890'da yapıldı.",
+      "meaning": {
+        "fa": "این مسجد در ۱۸۹۰ ساخته شد.",
+        "ps": "دا جومات په ۱۸۹۰ کې جوړ شو."
+      },
+      "wrong": [
+        "Bu cami 1890'da yaptı.",
+        "Bu cami 1890'da yapıldım."
+      ]
+    },
+    {
+      "text": "Yağmur yağarsa evde kalırız.",
+      "meaning": {
+        "fa": "اگر باران ببارد، در خانه می‌مانیم.",
+        "ps": "که باران ووري، په کور کې پاتې کېږو."
+      },
+      "wrong": [
+        "Yağmur yağarsak evde kalırız.",
+        "Yağmur yağarsa evden kalırız."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Geçen kış Zahra ve Gulnaz Herat'tan Kabil'e otobüsle gidiyordu.",
+      "Yolda çok kar yağıyordu.",
+      "Bir köye gelince otobüs durdu, çünkü yol kapatılmıştı.",
+      "Köylüler yolculara sıcak çay ve ekmek getirdi.",
+      "Ertesi sabah yol açıldı ve yolculuk devam etti."
+    ],
+    "questions": [
+      {
+        "prompt": "Zahra ve Gulnaz nereye gidiyordu?",
+        "options": [
+          "Herat'a",
+          "Kabil'e",
+          "Bir köye"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Otobüs neden durdu?",
+        "options": [
+          "Yol kapatıldığı için",
+          "Benzin bittiği için",
+          "Şoför hasta olduğu için"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yol ne zaman açıldı?",
+        "options": [
+          "Aynı gece",
+          "Bir hafta sonra",
+          "Ertesi sabah"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

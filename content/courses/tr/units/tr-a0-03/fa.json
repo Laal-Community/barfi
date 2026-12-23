@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های O تا Ş",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "O – okul",
+        "O (اُ): مکتب"
+      ],
+      [
+        "P – para",
+        "P (پِه): پول"
+      ],
+      [
+        "S – su",
+        "S (سِه): آب"
+      ],
+      [
+        "O – oda",
+        "O (اُ): اتاق"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «آب خیلی سرد است.»",
+    "order": [
+      "Su",
+      "çok",
+      "soğuk."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«O – oda» یعنی چه؟",
+      "speak": "O – oda",
+      "options": [
+        "O (اُ): اتاق",
+        "Ö: معلم",
+        "Ö: مرغابی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ö: مرغابی» به ترکی کدام است؟",
+      "options": [
+        "Ö – ördek",
+        "O – okul",
+        "Ö – öğretmen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«P – pencere» یعنی چه؟",
+      "speak": "P – pencere",
+      "options": [
+        "R (رِه): عکس",
+        "P (پِه): کلکین",
+        "R (رِه): رادیو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R (رِه): رادیو» به ترکی کدام است؟",
+      "options": [
+        "P – para",
+        "R – radyo",
+        "R – resim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S – saat» یعنی چه؟",
+      "speak": "S – saat",
+      "options": [
+        "Ş (شِه): بوره",
+        "Ş (شِه): شهر",
+        "S (سِه): ساعت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ş (شِه): شهر» به ترکی کدام است؟",
+      "options": [
+        "Ş – şehir",
+        "S – su",
+        "Ş – şeker"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil büyük bir şehir.» یعنی «کابل یک شهر بزرگ است.».",
+      "speak": "Kabil büyük bir şehir.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Okul Kabil'de.» یعنی «این اتاق خیلی زیباست.».",
+      "speak": "Okul Kabil'de.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «P (پِه): پول»",
+      "answer": [
+        "p – para"
+      ]
+    }
+  ]
+}

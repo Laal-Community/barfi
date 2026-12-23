@@ -1,0 +1,112 @@
+{
+  "title": "زمان حال -iyor",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زمان حال: ریشه + -iyor + پسوند شخص: yaşıyorum، yaşıyorsun، yaşıyor، yaşıyoruz. -iyor با هماهنگی واکه‌ها -ıyor، -uyor، -üyor هم می‌شود. اگر ریشه به واکه ختم شود، آن واکه می‌افتد: yaşa → yaşıyor.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "yaşıyorum",
+      "meaning": "زندگی می‌کنم"
+    },
+    {
+      "emoji": "👉",
+      "term": "yaşıyorsun",
+      "meaning": "زندگی می‌کنی"
+    },
+    {
+      "emoji": "👤",
+      "term": "yaşıyor",
+      "meaning": "زندگی می‌کند"
+    },
+    {
+      "emoji": "👥",
+      "term": "yaşıyoruz",
+      "meaning": "زندگی می‌کنیم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kabil'de yaşıyorum.",
+          "meaning": "در کابل زندگی می‌کنم."
+        },
+        {
+          "text": "Nerede yaşıyorsun?",
+          "meaning": "کجا زندگی می‌کنی؟"
+        },
+        {
+          "text": "Farid İstanbul'da yaşıyor.",
+          "meaning": "فرید در استانبول زندگی می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yaşıyorum» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "زندگی می‌کنی",
+      "زندگی می‌کند",
+      "زندگی می‌کنم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زندگی می‌کنی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yaşıyor",
+        "yaşıyoruz",
+        "yaşıyorsun"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yaşıyoruz",
+      "options": [
+        "زندگی می‌کنیم",
+        "زندگی می‌کنم",
+        "زندگی می‌کنی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'de yaşıyorum.» یعنی «کجا زندگی می‌کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabil'de yaşıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid İstanbul'da yaşıyor.» یعنی «فرید در استانبول زندگی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Farid İstanbul'da yaşıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «زندگی می‌کند»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yaşıyor"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "تور، سپین، نسواري، خړ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "څلور نور رنګونه. ve یعنې «او»: siyah ve beyaz. kahverengi یعنې «د قهوې رنګ».",
+  "concept": [
+    {
+      "emoji": "⚫",
+      "term": "siyah",
+      "meaning": "تور"
+    },
+    {
+      "emoji": "⚪",
+      "term": "beyaz",
+      "meaning": "سپین"
+    },
+    {
+      "emoji": "🟤",
+      "term": "kahverengi",
+      "meaning": "نسواري"
+    },
+    {
+      "emoji": "🩶",
+      "term": "gri",
+      "meaning": "خړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kedi siyah.",
+          "meaning": "پیشو توره ده."
+        },
+        {
+          "text": "Kar beyaz.",
+          "meaning": "واوره سپینه ده."
+        },
+        {
+          "text": "Benim köpeğim kahverengi.",
+          "meaning": "زما سپی نسواري دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«siyah» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سپین",
+      "تور",
+      "نسواري"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "beyaz",
+        "kahverengi",
+        "gri"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gri",
+      "options": [
+        "خړ",
+        "تور",
+        "سپین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kedi siyah.» یعنې «واوره سپینه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kedi siyah.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim köpeğim kahverengi.» یعنې «زما سپی نسواري دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Benim köpeğim kahverengi.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نسواري»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kahverengi"
+      ]
+    }
+  ]
+}

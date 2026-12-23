@@ -1,0 +1,112 @@
+{
+  "title": "منفي: -mıyor، değil، yok",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "منفي فعل: رېښه + -me/-ma؛ له -iyor سره -miyor، -mıyor، -muyor، -müyor کېږي: gelmiyorum، içmiyorum. د نوم او صفت لپاره değil (pahalı değil). «نه لرم/نشته» = yok (arabam yok).",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "değil",
+      "meaning": "نه دی (د نوم او صفت لپاره)"
+    },
+    {
+      "emoji": "🈳",
+      "term": "yok",
+      "meaning": "نشته"
+    },
+    {
+      "emoji": "❌",
+      "term": "gelmiyorum",
+      "meaning": "نه راځم"
+    },
+    {
+      "emoji": "🙅",
+      "term": "hayır",
+      "meaning": "نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Arabam yok.",
+          "meaning": "زه موټر نه لرم."
+        },
+        {
+          "text": "Bu pahalı değil.",
+          "meaning": "دا ګران نه دی."
+        },
+        {
+          "text": "Hayır, kahve içmiyorum.",
+          "meaning": "نه، قهوه نه څښم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«değil» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه دی (د نوم او صفت لپاره)",
+      "نشته",
+      "نه راځم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نشته» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gelmiyorum",
+        "hayır",
+        "yok"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "hayır",
+      "options": [
+        "نه دی (د نوم او صفت لپاره)",
+        "نشته",
+        "نه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Arabam yok.» یعنې «دا ګران نه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Arabam yok.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hayır, kahve içmiyorum.» یعنې «نه، قهوه نه څښم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hayır, kahve içmiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نه راځم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gelmiyorum"
+      ]
+    }
+  ]
+}

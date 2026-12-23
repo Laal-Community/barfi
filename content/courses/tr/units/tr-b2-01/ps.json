@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: خیالي که‌ګانې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "olsa",
+        "که وای"
+      ],
+      [
+        "keşke",
+        "کاشکې"
+      ],
+      [
+        "kalksaydım",
+        "که پاڅېدلی وای"
+      ],
+      [
+        "alırdım",
+        "ما به اخیست"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «که مې پوهېدلی وای، زه به هم راتلم.»",
+    "order": [
+      "Bilseydim,",
+      "ben",
+      "de",
+      "gelirdim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«alırdım» څه مانا لري؟",
+      "speak": "alırdım",
+      "options": [
+        "که ستا پر ځای وای",
+        "ما به اخیست",
+        "کاشکې وای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کاشکې وای» په ترکي کوم دی؟",
+      "options": [
+        "olsa",
+        "yerinde olsam",
+        "keşke olsa"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«pişmanlık» څه مانا لري؟",
+      "speak": "pişmanlık",
+      "options": [
+        "هیله، دعا",
+        "کاشکې مې کار/زده کړه کړې وای",
+        "پښېماني"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کاشکې مې کار/زده کړه کړې وای» په ترکي کوم دی؟",
+      "options": [
+        "çalışsaydım",
+        "keşke",
+        "dilek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kaçırmazdım» څه مانا لري؟",
+      "speak": "kaçırmazdım",
+      "options": [
+        "که مې پوهېدلی وای",
+        "له لاسه به مې نه ورکاوه",
+        "زه به راتلم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زه به راتلم» په ترکي کوم دی؟",
+      "options": [
+        "kalksaydım",
+        "gelirdim",
+        "bilseydim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Erken kalksaydım, otobüsü kaçırmazdım.» یعنې «که وختي پاڅېدلی وای، له بس به نه پاتې کېدم.».",
+      "speak": "Erken kalksaydım, otobüsü kaçırmazdım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Param olsa, Herat'ta bir ev alırdım.» یعنې «که وخت مې درلود، مرسته به مې درسره کړې وای.».",
+      "speak": "Param olsa, Herat'ta bir ev alırdım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کاشکې»",
+      "answer": [
+        "keşke"
+      ]
+    }
+  ]
+}

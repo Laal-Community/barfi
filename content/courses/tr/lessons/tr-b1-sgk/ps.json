@@ -1,0 +1,112 @@
+{
+  "title": "روغتیايي بیمه او SGK",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "SGK (د ټولنیز تأمین اداره) روغتیايي بیمه اداره کوي. که کار کوې، کارګمارونکی دې بیمه کوي (sigortalı olmak). ځینې بهرنیان خصوصي بیمې (özel sağlık sigortası) ته اړتیا لري. katkı payı = د ناروغ برخه.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "sigorta",
+      "meaning": "بیمه"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "SGK",
+      "meaning": "د ټولنیز تأمین اداره"
+    },
+    {
+      "emoji": "✅",
+      "term": "sigortalı",
+      "meaning": "بیمه شوی"
+    },
+    {
+      "emoji": "💳",
+      "term": "katkı payı",
+      "meaning": "د ناروغ برخه پیسې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İşverenim beni sigortalı yaptı.",
+          "meaning": "زما کارګمارونکي زه بیمه کړم."
+        },
+        {
+          "text": "Özel sağlık sigortam var mı diye sordular.",
+          "meaning": "وپوښتل چې خصوصي روغتیايي بیمه لرم که نه."
+        },
+        {
+          "text": "Eczanede küçük bir katkı payı ödedim.",
+          "meaning": "په درملتون کې مې یوه کوچنۍ برخه پیسې ورکړې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sigorta» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د ټولنیز تأمین اداره",
+      "بیمه شوی",
+      "بیمه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ټولنیز تأمین اداره» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "SGK",
+        "sigortalı",
+        "katkı payı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "katkı payı",
+      "options": [
+        "بیمه",
+        "د ټولنیز تأمین اداره",
+        "د ناروغ برخه پیسې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İşverenim beni sigortalı yaptı.» یعنې «وپوښتل چې خصوصي روغتیايي بیمه لرم که نه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İşverenim beni sigortalı yaptı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eczanede küçük bir katkı payı ödedim.» یعنې «په درملتون کې مې یوه کوچنۍ برخه پیسې ورکړې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Eczanede küçük bir katkı payı ödedim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بیمه شوی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sigortalı"
+      ]
+    }
+  ]
+}

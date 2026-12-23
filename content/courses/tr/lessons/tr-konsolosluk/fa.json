@@ -1,0 +1,112 @@
+{
+  "title": "قونسلگری و ویزه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای ویزه به konsolosluk یا مرکز ویزه درخواست می‌دهی. سندها: pasaport، fotoğraf، başvuru formu. «vize başvurusu yapmak» یعنی درخواست ویزه دادن. «süresi bitti» یعنی مدتش تمام شد.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "konsolosluk",
+      "meaning": "قونسلگری"
+    },
+    {
+      "emoji": "🛂",
+      "term": "vize",
+      "meaning": "ویزه"
+    },
+    {
+      "emoji": "📘",
+      "term": "pasaport",
+      "meaning": "پاسپورت"
+    },
+    {
+      "emoji": "📨",
+      "term": "başvuru",
+      "meaning": "درخواست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Vize başvurusu yapmak istiyorum.",
+          "meaning": "می‌خواهم درخواست ویزه بدهم."
+        },
+        {
+          "text": "Pasaportumun süresi bitti.",
+          "meaning": "مدت پاسپورتم تمام شده."
+        },
+        {
+          "text": "Konsolosluk saat kaçta açılıyor?",
+          "meaning": "قونسلگری ساعت چند باز می‌شود؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«konsolosluk» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ویزه",
+      "قونسلگری",
+      "پاسپورت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ویزه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "pasaport",
+        "başvuru",
+        "vize"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "başvuru",
+      "options": [
+        "قونسلگری",
+        "درخواست",
+        "ویزه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vize başvurusu yapmak istiyorum.» یعنی «مدت پاسپورتم تمام شده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Vize başvurusu yapmak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Konsolosluk saat kaçta açılıyor?» یعنی «قونسلگری ساعت چند باز می‌شود؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Konsolosluk saat kaçta açılıyor?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پاسپورت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "pasaport"
+      ]
+    }
+  ]
+}

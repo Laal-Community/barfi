@@ -1,0 +1,112 @@
+{
+  "title": "در رستورانت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در lokanta: Menüyü alabilir miyim? سفارش: … istiyorum یا … alayım (… می‌گیرم). آخر: Hesap, lütfen! معمولاً کمی انعام (bahşiş) هم می‌دهند.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "menü",
+      "meaning": "منیو"
+    },
+    {
+      "emoji": "🧾",
+      "term": "hesap",
+      "meaning": "بل"
+    },
+    {
+      "emoji": "🤵",
+      "term": "garson",
+      "meaning": "گارسون"
+    },
+    {
+      "emoji": "🪙",
+      "term": "bahşiş",
+      "meaning": "بخشش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Menüyü alabilir miyim?",
+          "meaning": "می‌توانم منیو را بگیرم؟"
+        },
+        {
+          "text": "Ben bir mercimek çorbası alayım.",
+          "meaning": "من یک شوربای دال می‌گیرم."
+        },
+        {
+          "text": "Hesap, lütfen.",
+          "meaning": "لطفاً بل را بیاورید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«menü» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بل",
+      "منیو",
+      "گارسون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بل» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "garson",
+        "hesap",
+        "bahşiş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bahşiş",
+      "options": [
+        "منیو",
+        "بل",
+        "بخشش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Menüyü alabilir miyim?» یعنی «من یک شوربای دال می‌گیرم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Menüyü alabilir miyim?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hesap, lütfen.» یعنی «لطفاً بل را بیاورید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hesap, lütfen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گارسون»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "garson"
+      ]
+    }
+  ]
+}

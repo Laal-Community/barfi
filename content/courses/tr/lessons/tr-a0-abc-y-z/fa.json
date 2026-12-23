@@ -1,0 +1,112 @@
+{
+  "title": "Y و Z",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Y «یِه» مثل «ی» است و Z «زِه» مثل «ز». حالا همهٔ ۲۹ حرف را بلدی!",
+  "concept": [
+    {
+      "emoji": "🛣️",
+      "term": "Y – yol",
+      "meaning": "Y (یِه): سرک"
+    },
+    {
+      "emoji": "🥚",
+      "term": "Y – yumurta",
+      "meaning": "Y (یِه): تخم"
+    },
+    {
+      "emoji": "🫒",
+      "term": "Z – zeytin",
+      "meaning": "Z (زِه): زیتون"
+    },
+    {
+      "emoji": "🔔",
+      "term": "Z – zil",
+      "meaning": "Z (زِه): زنگ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Yol çok uzun.",
+          "meaning": "سرک خیلی دراز است."
+        },
+        {
+          "text": "Zeytin yeşil.",
+          "meaning": "زیتون سبز است."
+        },
+        {
+          "text": "Yumurta taze.",
+          "meaning": "تخم تازه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Y – yol» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "Y (یِه): تخم",
+      "Y (یِه): سرک",
+      "Z (زِه): زیتون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Y (یِه): تخم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Y – yumurta",
+        "Z – zeytin",
+        "Z – zil"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Z – zil",
+      "options": [
+        "Z (زِه): زنگ",
+        "Y (یِه): سرک",
+        "Y (یِه): تخم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yol çok uzun.» یعنی «زیتون سبز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yol çok uzun.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yumurta taze.» یعنی «تخم تازه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yumurta taze.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «Z (زِه): زیتون»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "z – zeytin"
+      ]
+    }
+  ]
+}

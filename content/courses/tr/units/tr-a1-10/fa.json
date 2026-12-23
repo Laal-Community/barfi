@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سبزی، وعده و بازار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "patates",
+        "کچالو"
+      ],
+      [
+        "kahvaltı",
+        "صبحانه"
+      ],
+      [
+        "istiyorum",
+        "می‌خواهم"
+      ],
+      [
+        "domates",
+        "بادنجان رومی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «یک کیلو سیب می‌خواهم.»",
+    "order": [
+      "Bir",
+      "kilo",
+      "elma",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«domates» یعنی چه؟",
+      "speak": "domates",
+      "options": [
+        "بادنجان رومی",
+        "سبزی",
+        "سلاته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سلاته» به ترکی کدام است؟",
+      "options": [
+        "salata",
+        "patates",
+        "sebze"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öğle yemeği» یعنی چه؟",
+      "speak": "öğle yemeği",
+      "options": [
+        "نان چاشت",
+        "نان شب",
+        "گرسنه شدم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گرسنه شدم» به ترکی کدام است؟",
+      "options": [
+        "kahvaltı",
+        "akşam yemeği",
+        "acıktım"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Kaç lira» یعنی چه؟",
+      "speak": "Kaç lira",
+      "options": [
+        "بازار",
+        "پول",
+        "چند لیره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پول» به ترکی کدام است؟",
+      "options": [
+        "istiyorum",
+        "pazar",
+        "para"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ekmek kaç lira?» یعنی «نان چند لیره است؟».",
+      "speak": "Ekmek kaç lira?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Patates ve domates alıyoruz.» یعنی «مادرم سلاته درست می‌کند.».",
+      "speak": "Patates ve domates alıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «صبحانه»",
+      "answer": [
+        "kahvaltı"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "text": "Ben ekmek yiyorum.",
+      "meaning": {
+        "fa": "من نان می‌خورم.",
+        "ps": "زه ډوډۍ خورم."
+      },
+      "wrong": [
+        "Ben ekmek içiyorum.",
+        "Ben ekmek yiyorsun."
+      ]
+    },
+    {
+      "text": "Ben çay içiyorum.",
+      "meaning": {
+        "fa": "من چای می‌نوشم.",
+        "ps": "زه چای څښم."
+      },
+      "wrong": [
+        "Ben çay yiyorum.",
+        "Sen çay içiyorum."
+      ]
+    },
+    {
+      "text": "Herat üzümü çok tatlı.",
+      "meaning": {
+        "fa": "انگور هرات خیلی شیرین است.",
+        "ps": "د هرات انګور ډېر خواږه دي."
+      },
+      "wrong": [
+        "Herat üzüm çok tatlı.",
+        "Herat üzümü çok tuzlu."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Sabah kahvaltı yapıyoruz.",
+      "Ekmek, peynir ve yumurta yiyoruz.",
+      "Babam çay içiyor.",
+      "Ben süt içiyorum."
+    ],
+    "questions": [
+      {
+        "prompt": "Baba ne içiyor?",
+        "options": [
+          "süt",
+          "çay",
+          "su"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Kahvaltıda ne yiyorlar?",
+        "options": [
+          "pilav ve et",
+          "ekmek, peynir ve yumurta",
+          "meyve"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

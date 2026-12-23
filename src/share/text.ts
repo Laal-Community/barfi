@@ -53,7 +53,7 @@ export function formatRange(start: string, end: string, lang: CardLang): string 
 }
 
 // Track (level) names in English: the app's content names courses and levels only in Dari and Pashto.
-const COURSE_EN: Record<string, string> = { code: "Python", en: "English", de: "German" };
+const COURSE_EN: Record<string, string> = { code: "Python", en: "English", de: "German", tr: "Turkish" };
 const LEVEL_EN: Record<string, string> = { "مقدماتی": "Basics", "متوسط": "Intermediate", "پیشرفته": "Advanced" };
 export const courseNameEn = (course: string) => COURSE_EN[course] ?? "Barfi";
 /** "Python Basics", "English A1", "German B1". `levelFa` is the level's Dari name (or a CEFR code). */
@@ -68,7 +68,7 @@ const T = {
     unitKicker: "بخش تمام شد!",
     unitSub: (course: string, n: string) => `${course} · بخش ${n}`,
     unitLine: (name: string) => (name ? `${name} این بخش را تمام کرد` : "این بخش را تمام کردم"),
-    tagline: "برنامه‌نویسی، انگلیسی و آلمانی به زبان خودت",
+    tagline: "برنامه‌نویسی، انگلیسی، آلمانی و ترکی به زبان خودت",
     adTitle: "اپ برفی را نصب کن", adCta: "دانلود رایگان · اندروید", certApp: "اپ برفی · اندروید",
     certTitle: "گواهی‌نامهٔ پایان دوره",
     certGiven: "این گواهی‌نامه تقدیم می‌شود به",
@@ -98,7 +98,7 @@ const T = {
     unitKicker: "برخه بشپړه شوه!",
     unitSub: (course: string, n: string) => `${course} · ${n} برخه`,
     unitLine: (name: string) => (name ? `${name} دا برخه بشپړه کړه` : "دا برخه مې بشپړه کړه"),
-    tagline: "پروګرام‌لیکنه، انګلیسي او الماني په خپله ژبه",
+    tagline: "پروګرام‌لیکنه، انګلیسي، الماني او ترکي په خپله ژبه",
     adTitle: "د برفي اپ نصب کړه", adCta: "وړیا ډاونلوډ · اندروید", certApp: "د برفي اپ · اندروید",
     certTitle: "د کورس د بشپړولو سند",
     certGiven: "دا سند ورکول کېږي",
@@ -127,7 +127,7 @@ const T = {
     unitKicker: "Unit complete!",
     unitSub: (course: string, n: string) => `${course} · Unit ${n}`,
     unitLine: (name: string) => (name ? `${name} finished this unit` : "I finished this unit"),
-    tagline: "Coding, English and German in your own language",
+    tagline: "Coding, English, German and Turkish in your own language",
     adTitle: "Get the Barfi app", adCta: "Free download · Android", certApp: "Barfi app · Android",
     certTitle: "Certificate of Completion",
     certGiven: "This certificate is proudly presented to",

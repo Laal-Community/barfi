@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: تېر وخت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "geldim",
+        "راغلم"
+      ],
+      [
+        "geldin mi?",
+        "راغلې؟"
+      ],
+      [
+        "önce",
+        "مخکې"
+      ],
+      [
+        "gittim",
+        "لاړم"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دوه کاله مخکې ترکیې ته راغلم.»",
+    "order": [
+      "İki",
+      "yıl",
+      "önce",
+      "Türkiye'ye",
+      "geldim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gittim» څه مانا لري؟",
+      "speak": "gittim",
+      "options": [
+        "لاړم",
+        "ومې اخیستل",
+        "ومې کړل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ومې کړل» په ترکي کوم دی؟",
+      "options": [
+        "yaptım",
+        "geldim",
+        "aldım"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gelmedim» څه مانا لري؟",
+      "speak": "gelmedim",
+      "options": [
+        "ولیدل دې؟",
+        "رانغلم",
+        "ونه مې لیدل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ونه مې لیدل» په ترکي کوم دی؟",
+      "options": [
+        "görmedim",
+        "geldin mi?",
+        "gördün mü?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«dün» څه مانا لري؟",
+      "speak": "dün",
+      "options": [
+        "تېره اونۍ",
+        "پرون",
+        "پر کال"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پر کال» په ترکي کوم دی؟",
+      "options": [
+        "önce",
+        "geçen yıl",
+        "geçen hafta"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen hafta Ankara'daydık.» یعنې «تېره اونۍ په انقره کې وو.».",
+      "speak": "Geçen hafta Ankara'daydık.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün markete gittim.» یعنې «ماښام دې څه وکړل؟».",
+      "speak": "Dün markete gittim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «راغلې؟»",
+      "answer": [
+        "geldin mi?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "وړکتون او ښوونځی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "kreş د کوچنیو ماشومانو لپاره دی او anaokulu د درې تر شپږ کلنو ماشومانو لپاره د ښوونځي مخکې. د زده کوونکي مور او پلار ته veli وايي او veli toplantısı یعنې د والدینو غونډه.",
+  "concept": [
+    {
+      "emoji": "🧸",
+      "term": "kreş",
+      "meaning": "وړکتون"
+    },
+    {
+      "emoji": "🎒",
+      "term": "anaokulu",
+      "meaning": "د ښوونځي مخکې ټولګی"
+    },
+    {
+      "emoji": "👩‍🍼",
+      "term": "bakıcı",
+      "meaning": "د ماشوم ساتونکې"
+    },
+    {
+      "emoji": "👪",
+      "term": "veli",
+      "meaning": "د زده کوونکي سرپرست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Oğlum her sabah kreşe gidiyor.",
+          "meaning": "زوی مې هر سهار وړکتون ته ځي."
+        },
+        {
+          "text": "Kızımı saat beşte alıyorum.",
+          "meaning": "خپله لور په پنځو بجو اخلم."
+        },
+        {
+          "text": "Yarın veli toplantısı var.",
+          "meaning": "سبا د والدینو غونډه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kreş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وړکتون",
+      "د ښوونځي مخکې ټولګی",
+      "د ماشوم ساتونکې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ښوونځي مخکې ټولګی» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "anaokulu",
+        "bakıcı",
+        "veli"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "veli",
+      "options": [
+        "د زده کوونکي سرپرست",
+        "وړکتون",
+        "د ښوونځي مخکې ټولګی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Oğlum her sabah kreşe gidiyor.» یعنې «خپله لور په پنځو بجو اخلم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Oğlum her sabah kreşe gidiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın veli toplantısı var.» یعنې «سبا د والدینو غونډه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yarın veli toplantısı var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د ماشوم ساتونکې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bakıcı"
+      ]
+    }
+  ]
+}

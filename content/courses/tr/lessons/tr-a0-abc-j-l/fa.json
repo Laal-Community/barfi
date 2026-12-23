@@ -1,0 +1,112 @@
+{
+  "title": "J، K، L",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "J «ژِه» مثل «ژ» خوانده می‌شود، نه «ج» (برای «ج» حرف C را داریم). K «کِه» و L «لِه». J در کلمه‌های ترکی کم است.",
+  "concept": [
+    {
+      "emoji": "🗾",
+      "term": "J – Japonya",
+      "meaning": "J (ژِه): جاپان"
+    },
+    {
+      "emoji": "🐱",
+      "term": "K – kedi",
+      "meaning": "K (کِه): پشک"
+    },
+    {
+      "emoji": "📕",
+      "term": "K – kitap",
+      "meaning": "K (کِه): کتاب"
+    },
+    {
+      "emoji": "🍋",
+      "term": "L – limon",
+      "meaning": "L (لِه): لیمو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kedi şimdi burada.",
+          "meaning": "پشک حالا این‌جاست."
+        },
+        {
+          "text": "Bu kitap yeni.",
+          "meaning": "این کتاب نو است."
+        },
+        {
+          "text": "Japonya çok uzak.",
+          "meaning": "جاپان خیلی دور است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«J – Japonya» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "K (کِه): پشک",
+      "K (کِه): کتاب",
+      "J (ژِه): جاپان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«K (کِه): پشک» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "K – kitap",
+        "L – limon",
+        "K – kedi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "L – limon",
+      "options": [
+        "J (ژِه): جاپان",
+        "L (لِه): لیمو",
+        "K (کِه): پشک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kedi şimdi burada.» یعنی «این کتاب نو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kedi şimdi burada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Japonya çok uzak.» یعنی «جاپان خیلی دور است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Japonya çok uzak.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «K (کِه): کتاب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "k – kitap"
+      ]
+    }
+  ]
+}

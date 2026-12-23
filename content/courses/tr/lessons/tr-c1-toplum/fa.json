@@ -1,0 +1,112 @@
+{
+  "title": "جامعه و اخلاق",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای بحث اجتماعی: eşitlik (برابری)، fırsat eşitliği، toplumsal (اجتماعی)، sorumluluk. ساختار: ... açısından bakıldığında (از نظر ... که نگاه شود) و ... -mesi tartışmalıdır (... محل بحث است).",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "eşitlik",
+      "meaning": "برابری"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "toplumsal",
+      "meaning": "اجتماعی"
+    },
+    {
+      "emoji": "🎒",
+      "term": "sorumluluk",
+      "meaning": "مسئولیت"
+    },
+    {
+      "emoji": "🗝️",
+      "term": "fırsat eşitliği",
+      "meaning": "برابری فرصت‌ها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kız çocuklarının eğitimi toplumsal bir sorumluluktur.",
+          "meaning": "آموزش دختران یک مسئولیت اجتماعی است."
+        },
+        {
+          "text": "Ekonomik açıdan bakıldığında durum farklı.",
+          "meaning": "اگر از نظر اقتصادی نگاه شود، وضع فرق می‌کند."
+        },
+        {
+          "text": "Herkese fırsat eşitliği sağlanmalı.",
+          "meaning": "برای همه باید برابری فرصت‌ها فراهم شود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eşitlik» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "برابری",
+      "اجتماعی",
+      "مسئولیت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجتماعی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sorumluluk",
+        "fırsat eşitliği",
+        "toplumsal"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "fırsat eşitliği",
+      "options": [
+        "برابری فرصت‌ها",
+        "برابری",
+        "اجتماعی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kız çocuklarının eğitimi toplumsal bir sorumluluktur.» یعنی «اگر از نظر اقتصادی نگاه شود، وضع فرق می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kız çocuklarının eğitimi toplumsal bir sorumluluktur.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herkese fırsat eşitliği sağlanmalı.» یعنی «برای همه باید برابری فرصت‌ها فراهم شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Herkese fırsat eşitliği sağlanmalı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مسئولیت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sorumluluk"
+      ]
+    }
+  ]
+}

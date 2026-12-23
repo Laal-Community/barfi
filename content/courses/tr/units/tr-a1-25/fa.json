@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: کمپیوتر و انترنت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "bilgisayar",
+        "کمپیوتر"
+      ],
+      [
+        "internet",
+        "انترنت"
+      ],
+      [
+        "şarj",
+        "شارژ"
+      ],
+      [
+        "ekran",
+        "صفحهٔ نمایش"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «شارژ تلفنم تمام شد.»",
+    "order": [
+      "Telefonumun",
+      "şarjı",
+      "bitti."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ekran» یعنی چه؟",
+      "speak": "ekran",
+      "options": [
+        "کیبورد",
+        "صفحهٔ نمایش",
+        "ماوس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماوس» به ترکی کدام است؟",
+      "options": [
+        "bilgisayar",
+        "fare",
+        "klavye"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«şifre» یعنی چه؟",
+      "speak": "şifre",
+      "options": [
+        "ایمیل",
+        "رمز",
+        "ویب‌سایت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویب‌سایت» به ترکی کدام است؟",
+      "options": [
+        "internet",
+        "e-posta",
+        "web sitesi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«uygulama» یعنی چه؟",
+      "speak": "uygulama",
+      "options": [
+        "دانلود کردن",
+        "عکس گرفتن",
+        "اپلیکیشن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عکس گرفتن» به ترکی کدام است؟",
+      "options": [
+        "şarj",
+        "indirmek",
+        "fotoğraf çekmek"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu uygulamayı dün indirdim.» یعنی «این اپلیکیشن را دیروز دانلود کردم.».",
+      "speak": "Bu uygulamayı dün indirdim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilgisayarı açabilir misin?» یعنی «کمپیوترم کار نمی‌کند.».",
+      "speak": "Bilgisayarı açabilir misin?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «انترنت»",
+      "answer": [
+        "internet"
+      ]
+    }
+  ]
+}

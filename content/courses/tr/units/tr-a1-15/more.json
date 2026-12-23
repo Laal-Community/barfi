@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ben kışın ceket giyiyorum.",
+      "meaning": {
+        "fa": "من در زمستان کرتی می‌پوشم.",
+        "ps": "زه په ژمي کې جاکټ اغوندم."
+      },
+      "wrong": [
+        "Ben kışın ceket takıyorum.",
+        "Ben kışın ceket giyiyor."
+      ]
+    },
+    {
+      "text": "Bugün yağmur yağıyor.",
+      "meaning": {
+        "fa": "امروز باران می‌بارد.",
+        "ps": "نن باران ورېږي."
+      },
+      "wrong": [
+        "Bugün yağmur yağıyorum.",
+        "Bugün yağmur yağıyorsun."
+      ]
+    },
+    {
+      "text": "Aida gözlük takıyor.",
+      "meaning": {
+        "fa": "آیدا عینک می‌زند.",
+        "ps": "آیدا عینکې پر سترګو کوي."
+      },
+      "wrong": [
+        "Aida gözlük giyiyor.",
+        "Aida gözlük takıyorum."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Bugün Kabil'de hava soğuk.",
+      "Sabah kar yağıyor.",
+      "Aida kalın bir ceket giyiyor.",
+      "Başına bir şapka takıyor.",
+      "Öğleden sonra hava güneşli."
+    ],
+    "questions": [
+      {
+        "prompt": "Kabil'de hava nasıl?",
+        "options": [
+          "Sıcak",
+          "Soğuk",
+          "Yağmurlu"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aida ne giyiyor?",
+        "options": [
+          "Kalın bir ceket",
+          "Beyaz bir gömlek",
+          "Yeni bir pantolon"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Öğleden sonra hava nasıl?",
+        "options": [
+          "Karlı",
+          "Güneşli",
+          "Yağmurlu"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

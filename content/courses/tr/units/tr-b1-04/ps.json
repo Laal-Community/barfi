@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: کله چې، که، کیسه او مجهول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "-ince",
+        "کله چې (وروسته له دې)"
+      ],
+      [
+        "bir varmış bir yokmuş",
+        "یو وو، یو نه وو"
+      ],
+      [
+        "yapıldı",
+        "جوړ شو"
+      ],
+      [
+        "-se",
+        "که"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا پل په ۱۹۹۰ کې جوړ شو.»",
+    "order": [
+      "Bu",
+      "köprü",
+      "1990'da",
+      "yapıldı."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«-se» څه مانا لري؟",
+      "speak": "-se",
+      "options": [
+        "هغه وخت چې",
+        "که",
+        "په ماشومتوب کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په ماشومتوب کې» په ترکي کوم دی؟",
+      "options": [
+        "çocukken",
+        "-ince",
+        "-dığında"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«geldi» څه مانا لري؟",
+      "speak": "geldi",
+      "options": [
+        "ولید",
+        "بیا، وروسته",
+        "راغی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیا، وروسته» په ترکي کوم دی؟",
+      "options": [
+        "sonra",
+        "bir varmış bir yokmuş",
+        "gördü"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«okundu» څه مانا لري؟",
+      "speak": "okundu",
+      "options": [
+        "له خوا",
+        "ولوستل شو",
+        "ویل کېږي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویل کېږي» په ترکي کوم دی؟",
+      "options": [
+        "yapıldı",
+        "konuşulur",
+        "tarafından"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Afganistan'da Dari ve Peştuca konuşulur.» یعنې «په افغانستان کې دري او پښتو ویل کېږي.».",
+      "speak": "Afganistan'da Dari ve Peştuca konuşulur.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'e varınca yağmur yağıyordu.» یعنې «په ماشومتوب کې په هرات کې اوسېدم.».",
+      "speak": "Kabil'e varınca yağmur yağıyordu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «یو وو، یو نه وو»",
+      "answer": [
+        "bir varmış bir yokmuş"
+      ]
+    }
+  ]
+}

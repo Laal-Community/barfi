@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: په ادارو کې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Göç İdaresi",
+        "د مهاجرت اداره"
+      ],
+      [
+        "Nüfus Müdürlüğü",
+        "د نفوسو د ثبت اداره"
+      ],
+      [
+        "e-Devlet",
+        "برېښنايي دولت"
+      ],
+      [
+        "ikamet izni",
+        "د اوسېدو اجازه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د e-Devlet پټنوم مې له PTT څخه واخیست.»",
+    "order": [
+      "e-Devlet",
+      "şifremi",
+      "PTT'den",
+      "aldım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ikamet izni» څه مانا لري؟",
+      "speak": "ikamet izni",
+      "options": [
+        "غځول",
+        "اسناد او مدارک",
+        "د اوسېدو اجازه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسناد او مدارک» په ترکي کوم دی؟",
+      "options": [
+        "Göç İdaresi",
+        "uzatmak",
+        "belgeler"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«adres kaydı» څه مانا لري؟",
+      "speak": "adres kaydı",
+      "options": [
+        "د اوسېدو سند",
+        "د سیمې مشر، ملک",
+        "د پتې ثبت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د سیمې مشر، ملک» په ترکي کوم دی؟",
+      "options": [
+        "muhtar",
+        "Nüfus Müdürlüğü",
+        "ikametgâh belgesi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«şifre» څه مانا لري؟",
+      "speak": "şifre",
+      "options": [
+        "پټنوم",
+        "سیستم ته ننوتل",
+        "پوښتنه کول، کتل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پوښتنه کول، کتل» په ترکي کوم دی؟",
+      "options": [
+        "e-Devlet",
+        "sorgulamak",
+        "giriş yapmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Önce sisteme giriş yapmanız lazım.» یعنې «لومړی باید سیستم ته ننوځئ.».",
+      "speak": "Önce sisteme giriş yapmanız lazım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«İkamet iznimin süresi mayısta bitiyor.» یعنې «کوم اسناد باید راوړم؟».",
+      "speak": "İkamet iznimin süresi mayısta bitiyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د نفوسو د ثبت اداره»",
+      "answer": [
+        "nüfus müdürlüğü"
+      ]
+    }
+  ]
+}

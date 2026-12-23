@@ -1,0 +1,112 @@
+{
+  "title": "شارژ، اپلیکیشن و عکس",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "«Şarjım bitti» یعنی شارژم تمام شد. uygulama indirmek = اپلیکیشن دانلود کردن. برای عکس: fotoğraf çekmek.",
+  "concept": [
+    {
+      "emoji": "🔋",
+      "term": "şarj",
+      "meaning": "شارژ"
+    },
+    {
+      "emoji": "📱",
+      "term": "uygulama",
+      "meaning": "اپلیکیشن"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "indirmek",
+      "meaning": "دانلود کردن"
+    },
+    {
+      "emoji": "📷",
+      "term": "fotoğraf çekmek",
+      "meaning": "عکس گرفتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Telefonumun şarjı bitti.",
+          "meaning": "شارژ تلفنم تمام شد."
+        },
+        {
+          "text": "Bu uygulamayı dün indirdim.",
+          "meaning": "این اپلیکیشن را دیروز دانلود کردم."
+        },
+        {
+          "text": "Bir fotoğraf çekebilir misiniz?",
+          "meaning": "می‌توانید یک عکس بگیرید؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«şarj» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شارژ",
+      "اپلیکیشن",
+      "دانلود کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اپلیکیشن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "uygulama",
+        "indirmek",
+        "fotoğraf çekmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "fotoğraf çekmek",
+      "options": [
+        "شارژ",
+        "اپلیکیشن",
+        "عکس گرفتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Telefonumun şarjı bitti.» یعنی «این اپلیکیشن را دیروز دانلود کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Telefonumun şarjı bitti.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir fotoğraf çekebilir misiniz?» یعنی «می‌توانید یک عکس بگیرید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir fotoğraf çekebilir misiniz?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دانلود کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "indirmek"
+      ]
+    }
+  ]
+}

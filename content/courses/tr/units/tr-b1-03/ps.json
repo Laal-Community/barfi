@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: کار او موخه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "başvuru",
+        "غوښتنلیک"
+      ],
+      [
+        "Sayın",
+        "درنه/درانه (په لیک کې)"
+      ],
+      [
+        "hedef",
+        "موخه"
+      ],
+      [
+        "özgeçmiş",
+        "ژوندلیک"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما موخه ډاکټر کېدل دي.»",
+    "order": [
+      "Hedefim",
+      "doktor",
+      "olmak."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«özgeçmiş» څه مانا لري؟",
+      "speak": "özgeçmiş",
+      "options": [
+        "د دندې مرکه",
+        "ژوندلیک",
+        "معاش"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«معاش» په ترکي کوم دی؟",
+      "options": [
+        "maaş",
+        "başvuru",
+        "iş görüşmesi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ekte» څه مانا لري؟",
+      "speak": "ekte",
+      "options": [
+        "په ضمیمه کې",
+        "هیله کوم",
+        "په درنښت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په درنښت» په ترکي کوم دی؟",
+      "options": [
+        "Sayın",
+        "rica ederim",
+        "Saygılarımla"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hayal» څه مانا لري؟",
+      "speak": "hayal",
+      "options": [
+        "اراده لرم، فکر کوم",
+        "کورس",
+        "خوب، ارمان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کورس» په ترکي کوم دی؟",
+      "options": [
+        "kurs",
+        "hedef",
+        "düşünüyorum"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkiye'de okumayı düşünüyorum.» یعنې «اراده لرم چې په ترکیه کې زده کړه وکړم.».",
+      "speak": "Türkiye'de okumayı düşünüyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Neden bizimle çalışmak istiyorsunuz?» یعنې «زما تر ټولو پیاوړې خوا په ټیم کې کار دی.».",
+      "speak": "Neden bizimle çalışmak istiyorsunuz?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «درنه/درانه (په لیک کې)»",
+      "answer": [
+        "sayın"
+      ]
+    }
+  ]
+}

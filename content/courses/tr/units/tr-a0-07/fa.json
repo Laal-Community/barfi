@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: آدم‌ها و خانواده",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "adam",
+        "مرد"
+      ],
+      [
+        "anne",
+        "مادر"
+      ],
+      [
+        "dede",
+        "پدرکلان"
+      ],
+      [
+        "kadın",
+        "زن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «مادرکلانم در هرات زندگی می‌کند.»",
+    "order": [
+      "Büyükannem",
+      "Herat'ta",
+      "yaşıyor."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kadın» یعنی چه؟",
+      "speak": "kadın",
+      "options": [
+        "زن",
+        "طفل",
+        "دوست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوست» به ترکی کدام است؟",
+      "options": [
+        "arkadaş",
+        "adam",
+        "çocuk"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«baba» یعنی چه؟",
+      "speak": "baba",
+      "options": [
+        "برادر",
+        "خواهر",
+        "پدر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خواهر» به ترکی کدام است؟",
+      "options": [
+        "anne",
+        "kız kardeş",
+        "erkek kardeş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«büyükanne» یعنی چه؟",
+      "speak": "büyükanne",
+      "options": [
+        "پسر (فرزند)",
+        "دختر",
+        "مادرکلان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دختر» به ترکی کدام است؟",
+      "options": [
+        "dede",
+        "oğul",
+        "kız"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dedem çok yaşlı.» یعنی «پدرکلانم خیلی پیر است.».",
+      "speak": "Dedem çok yaşlı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adam uzun boylu.» یعنی «زید دوست من است.».",
+      "speak": "Adam uzun boylu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مادر»",
+      "answer": [
+        "anne"
+      ]
+    }
+  ]
+}

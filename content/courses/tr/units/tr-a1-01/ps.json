@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: سلام او روغبړ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Merhaba",
+        "سلام"
+      ],
+      [
+        "ben",
+        "زه"
+      ],
+      [
+        "iyi",
+        "ښه"
+      ],
+      [
+        "Günaydın",
+        "سهار مو په خیر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ښه یم، مننه.»",
+    "order": [
+      "İyiyim,",
+      "teşekkür",
+      "ederim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Günaydın» څه مانا لري؟",
+      "speak": "Günaydın",
+      "options": [
+        "ماښام مو په خیر",
+        "سهار مو په خیر",
+        "په مخه دې ښه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په مخه دې ښه» په ترکي کوم دی؟",
+      "options": [
+        "Merhaba",
+        "Hoşça kal",
+        "İyi akşamlar"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sen» څه مانا لري؟",
+      "speak": "sen",
+      "options": [
+        "نوم",
+        "څه",
+        "ته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څه» په ترکي کوم دی؟",
+      "options": [
+        "ben",
+        "ad",
+        "ne"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«teşekkürler» څه مانا لري؟",
+      "speak": "teşekkürler",
+      "options": [
+        "بد نه دی",
+        "خراب",
+        "مننه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خراب» په ترکي کوم دی؟",
+      "options": [
+        "iyi",
+        "fena değil",
+        "kötü"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İyiyim, teşekkür ederim.» یعنې «ښه یم، مننه.».",
+      "speak": "İyiyim, teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Farid.» یعنې «په مخه دې ښه، سبا سره ګورو!».",
+      "speak": "Merhaba, ben Farid.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زه»",
+      "answer": [
+        "ben"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Bu ceket kaç lira?",
+      "meaning": {
+        "fa": "این کرتی چند لیره است؟",
+        "ps": "دا جاکټ څو لیرې دی؟"
+      },
+      "wrong": [
+        "Bu ceket kaçta lira?",
+        "Bu ceketi kaç lira?"
+      ]
+    },
+    {
+      "text": "Buraya imza atın, lütfen.",
+      "meaning": {
+        "fa": "لطفاً اینجا امضا کنید.",
+        "ps": "مهرباني وکړئ دلته لاسلیک وکړئ."
+      },
+      "wrong": [
+        "Buraya imza atıyor, lütfen.",
+        "Buraya imza atin, lütfen."
+      ]
+    },
+    {
+      "text": "Ben bir mercimek çorbası alayım.",
+      "meaning": {
+        "fa": "من یک شوربای دال می‌گیرم.",
+        "ps": "زه به د دالو یوه ښوروا واخلم."
+      },
+      "wrong": [
+        "Ben bir mercimek çorba alayım.",
+        "Ben bir mercimek çorbası alalım."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz bugün nüfus müdürlüğüne gitti.",
+      "Yeni adresini kaydettirdi.",
+      "Memur ona bir form verdi.",
+      "Gulnaz formu doldurdu ve imza attı.",
+      "Sonra bir lokantada mercimek çorbası içti.",
+      "Hesap yüz elli liraydı."
+    ],
+    "questions": [
+      {
+        "prompt": "Gulnaz nereye gitti?",
+        "options": [
+          "Bankaya",
+          "Nüfus müdürlüğüne",
+          "Hastaneye"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Memur ne verdi?",
+        "options": [
+          "Bir form",
+          "Bir kalem",
+          "Bir pasaport"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hesap ne kadardı?",
+        "options": [
+          "Elli lira",
+          "Yüz lira",
+          "Yüz elli lira"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

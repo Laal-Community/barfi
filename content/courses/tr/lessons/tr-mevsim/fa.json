@@ -1,0 +1,112 @@
+{
+  "title": "فصل‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فصل‌ها: ilkbahar، yaz، sonbahar، kış. «در زمستان» = kışın و «در تابستان» = yazın؛ برای بهار و خزان بگو ilkbaharda، sonbaharda.",
+  "concept": [
+    {
+      "emoji": "🌸",
+      "term": "ilkbahar",
+      "meaning": "بهار"
+    },
+    {
+      "emoji": "🏖️",
+      "term": "yaz",
+      "meaning": "تابستان"
+    },
+    {
+      "emoji": "🍂",
+      "term": "sonbahar",
+      "meaning": "خزان"
+    },
+    {
+      "emoji": "⛄",
+      "term": "kış",
+      "meaning": "زمستان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kışın Kabil çok soğuk.",
+          "meaning": "در زمستان کابل خیلی سرد است."
+        },
+        {
+          "text": "Yazın İzmir'e gidiyoruz.",
+          "meaning": "در تابستان به ازمیر می‌رویم."
+        },
+        {
+          "text": "En sevdiğim mevsim ilkbahar.",
+          "meaning": "فصل دلخواهم بهار است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ilkbahar» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تابستان",
+      "بهار",
+      "خزان"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تابستان» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sonbahar",
+        "yaz",
+        "kış"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kış",
+      "options": [
+        "بهار",
+        "تابستان",
+        "زمستان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kışın Kabil çok soğuk.» یعنی «در تابستان به ازمیر می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kışın Kabil çok soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«En sevdiğim mevsim ilkbahar.» یعنی «فصل دلخواهم بهار است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "En sevdiğim mevsim ilkbahar.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خزان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sonbahar"
+      ]
+    }
+  ]
+}

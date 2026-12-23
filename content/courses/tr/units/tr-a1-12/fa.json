@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: هر روز",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "yemek",
+        "خوردن"
+      ],
+      [
+        "yaşıyorum",
+        "زندگی می‌کنم"
+      ],
+      [
+        "kalkmak",
+        "برخاستن"
+      ],
+      [
+        "uyumak",
+        "خوابیدن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ساعت شش برمی‌خیزم.»",
+    "order": [
+      "Saat",
+      "altıda",
+      "kalkıyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«uyumak» یعنی چه؟",
+      "speak": "uyumak",
+      "options": [
+        "خوابیدن",
+        "رفتن",
+        "آموختن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آموختن» به ترکی کدام است؟",
+      "options": [
+        "öğrenmek",
+        "yemek",
+        "gitmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yaşıyorsun» یعنی چه؟",
+      "speak": "yaşıyorsun",
+      "options": [
+        "زندگی می‌کند",
+        "زندگی می‌کنیم",
+        "زندگی می‌کنی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زندگی می‌کنیم» به ترکی کدام است؟",
+      "options": [
+        "yaşıyorum",
+        "yaşıyor",
+        "yaşıyoruz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«diş fırçalamak» یعنی چه؟",
+      "speak": "diş fırçalamak",
+      "options": [
+        "دندان شستن",
+        "سوار بس شدن",
+        "به خانه برگشتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به خانه برگشتن» به ترکی کدام است؟",
+      "options": [
+        "kalkmak",
+        "eve dönmek",
+        "otobüse binmek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sonra dişlerimi fırçalıyorum.» یعنی «بعد دندان‌هایم را می‌شویم.».",
+      "speak": "Sonra dişlerimi fırçalıyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkçe öğreniyorum.» یعنی «کودک خواب است.».",
+      "speak": "Türkçe öğreniyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «زندگی می‌کنم»",
+      "answer": [
+        "yaşıyorum"
+      ]
+    }
+  ]
+}

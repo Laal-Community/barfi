@@ -1,0 +1,112 @@
+{
+  "title": "قصه‌گویی با -dı و -iyordu",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در قصه کارهای پشت سر هم با -dı می‌آیند (geldi، gördü، söyledi) و پس‌زمینه با -iyordu (yağmur yağıyordu). قصه‌های قدیمی با -mış: Bir varmış, bir yokmuş.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "bir varmış bir yokmuş",
+      "meaning": "یکی بود یکی نبود"
+    },
+    {
+      "emoji": "🚪",
+      "term": "geldi",
+      "meaning": "آمد"
+    },
+    {
+      "emoji": "👁️",
+      "term": "gördü",
+      "meaning": "دید"
+    },
+    {
+      "emoji": "⏩",
+      "term": "sonra",
+      "meaning": "بعد، سپس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bir varmış, bir yokmuş, yaşlı bir çiftçi varmış.",
+          "meaning": "یکی بود یکی نبود، دهقان پیری بود."
+        },
+        {
+          "text": "Kapıyı açtı ve Zahra'yı gördü.",
+          "meaning": "دروازه را باز کرد و زهرا را دید."
+        },
+        {
+          "text": "Biz yemek yerken telefon çaldı.",
+          "meaning": "وقتی غذا می‌خوردیم، تیلفون زنگ زد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bir varmış bir yokmuş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یکی بود یکی نبود",
+      "آمد",
+      "دید"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آمد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gördü",
+        "sonra",
+        "geldi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sonra",
+      "options": [
+        "یکی بود یکی نبود",
+        "آمد",
+        "بعد، سپس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir varmış, bir yokmuş, yaşlı bir çiftçi varmış.» یعنی «دروازه را باز کرد و زهرا را دید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir varmış, bir yokmuş, yaşlı bir çiftçi varmış.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Biz yemek yerken telefon çaldı.» یعنی «وقتی غذا می‌خوردیم، تیلفون زنگ زد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Biz yemek yerken telefon çaldı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دید»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gördü"
+      ]
+    }
+  ]
+}

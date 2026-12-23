@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: اگرهای خیالی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "olsa",
+        "اگر بود"
+      ],
+      [
+        "keşke",
+        "کاش"
+      ],
+      [
+        "kalksaydım",
+        "اگر بلند شده بودم"
+      ],
+      [
+        "alırdım",
+        "می‌خریدم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «اگر می‌دانستم، من هم می‌آمدم.»",
+    "order": [
+      "Bilseydim,",
+      "ben",
+      "de",
+      "gelirdim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«alırdım» یعنی چه؟",
+      "speak": "alırdım",
+      "options": [
+        "اگر جای تو بودم",
+        "می‌خریدم",
+        "کاش بود"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کاش بود» به ترکی کدام است؟",
+      "options": [
+        "olsa",
+        "yerinde olsam",
+        "keşke olsa"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«pişmanlık» یعنی چه؟",
+      "speak": "pişmanlık",
+      "options": [
+        "آرزو، دعا",
+        "کاش کار/درس کرده بودم",
+        "پشیمانی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کاش کار/درس کرده بودم» به ترکی کدام است؟",
+      "options": [
+        "çalışsaydım",
+        "keşke",
+        "dilek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kaçırmazdım» یعنی چه؟",
+      "speak": "kaçırmazdım",
+      "options": [
+        "اگر می‌دانستم",
+        "از دست نمی‌دادم",
+        "می‌آمدم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌آمدم» به ترکی کدام است؟",
+      "options": [
+        "kalksaydım",
+        "gelirdim",
+        "bilseydim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Erken kalksaydım, otobüsü kaçırmazdım.» یعنی «اگر زود بلند شده بودم، از بس نمی‌ماندم.».",
+      "speak": "Erken kalksaydım, otobüsü kaçırmazdım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Param olsa, Herat'ta bir ev alırdım.» یعنی «اگر وقت داشتم، کمکت می‌کردم.».",
+      "speak": "Param olsa, Herat'ta bir ev alırdım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کاش»",
+      "answer": [
+        "keşke"
+      ]
+    }
+  ]
+}

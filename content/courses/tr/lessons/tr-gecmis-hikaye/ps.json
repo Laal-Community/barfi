@@ -1,0 +1,112 @@
+{
+  "title": "د تېر وخت کیسه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هغه کیسه چې پخپله دې لیدلې له -dı سره ویل کېږي. -ken یعنې «کله چې»: çocukken (کله چې ماشوم وم). د ترتیب لپاره: önce، sonra، en sonunda.",
+  "concept": [
+    {
+      "emoji": "➡️",
+      "term": "sonra",
+      "meaning": "وروسته"
+    },
+    {
+      "emoji": "👶",
+      "term": "çocukken",
+      "meaning": "کله چې ماشوم وم"
+    },
+    {
+      "emoji": "📖",
+      "term": "bir gün",
+      "meaning": "یوه ورځ"
+    },
+    {
+      "emoji": "🏁",
+      "term": "en sonunda",
+      "meaning": "په پای کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Çocukken Herat'ta yaşadım.",
+          "meaning": "کله چې ماشوم وم په هرات کې اوسېدم."
+        },
+        {
+          "text": "Bir gün eski bir arkadaşımı gördüm.",
+          "meaning": "یوه ورځ مې یو زوړ ملګری ولید."
+        },
+        {
+          "text": "Sonra birlikte çay içtik.",
+          "meaning": "بیا مو یوځای چای وڅښه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sonra» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کله چې ماشوم وم",
+      "یوه ورځ",
+      "وروسته"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کله چې ماشوم وم» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "çocukken",
+        "bir gün",
+        "en sonunda"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "en sonunda",
+      "options": [
+        "وروسته",
+        "کله چې ماشوم وم",
+        "په پای کې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çocukken Herat'ta yaşadım.» یعنې «یوه ورځ مې یو زوړ ملګری ولید.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çocukken Herat'ta yaşadım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sonra birlikte çay içtik.» یعنې «بیا مو یوځای چای وڅښه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sonra birlikte çay içtik.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «یوه ورځ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bir gün"
+      ]
+    }
+  ]
+}

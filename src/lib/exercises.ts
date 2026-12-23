@@ -2,7 +2,8 @@
 // - Phrases of a language course (English, German: text + meaning) give word arrangement, listening and speaking.
 // - Concept lists (term + meaning) give match-the-pairs, in every course.
 import type { Lesson } from "../content/schema";
-import { hash, norm, foldGerman } from "./text";
+import { hash, normAnswer } from "./text";
+import { speechLang } from "./speech";
 import { levenshtein } from "./grading";
 
 export interface Phrase { text: string; meaning: string }
@@ -16,16 +17,17 @@ export const phrasesOf = (l: Lesson): Phrase[] => l.sections.flatMap((s) => s.ph
 export const wordsOf = (text: string) => text.trim().split(/\s+/).filter(Boolean);
 
 /** One sentence only: no sentence end (. ! ?) followed by more words, so a word-order item has exactly one answer. */
-// English and German abbreviations (Mr., Dr., z.B., usw.) end with a full stop but do not end the sentence.
-const ABBREV = /^(mr|mrs|ms|dr|st|vs|etc|e\.g|i\.e|z\.b|usw|bzw|nr|ca|u\.a|d\.h|hr|fr|str|evtl|ggf|inkl)\.$/i;
+// English, German and Turkish abbreviations (Mr., Dr., z.B., usw., vb., örn.) end with a full stop but do not end the sentence.
+const ABBREV = /^(mr|mrs|ms|dr|st|vs|etc|e\.g|i\.e|z\.b|usw|bzw|nr|ca|u\.a|d\.h|hr|fr|str|evtl|ggf|inkl|vb|örn|bkz|sn|prof|doç|mah|cad|sok|apt|yy|hz)\.$/i;
 export function oneSentence(text: string): boolean {
   const w = wordsOf(text);
   // Every word but the last must not end a sentence (abbreviations like "Mr." are fine).
   return w.slice(0, -1).every((x) => !/[.!?]["”’)]*$/.test(x) || ABBREV.test(x));
 }
 
-/** Compare spoken or typed English or German while ignoring case and punctuation (German ä ö ü ß also as ae oe ue ss). */
-export const plain = (s: string) => foldGerman(norm(s)).replace(/[.,!?;:"“”'’()\-–—…]/g, "").replace(/\s+/g, " ").trim();
+/** Compare spoken or typed English, German or Turkish while ignoring case and punctuation (German ä ö ü ß also as ae oe ue ss;
+ * Turkish İ/I lowered the Turkish way, ç ğ ı ö ş ü also as c g i o s u). */
+export const plain = (s: string) => normAnswer(s, speechLang()).replace(/[.,!?;:"“”'’()\-–—…]/g, "").replace(/\s+/g, " ").trim();
 
 /** Listening and speaking accept a small slip (one word sound-alike), like typed answers do. */
 export function sameSentence(said: string, target: string): { ok: boolean; almost: boolean } {

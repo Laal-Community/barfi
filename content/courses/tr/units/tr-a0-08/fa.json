@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: در خانه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "ev",
+        "خانه"
+      ],
+      [
+        "masa",
+        "میز"
+      ],
+      [
+        "bardak",
+        "گیلاس"
+      ],
+      [
+        "kapı",
+        "دروازه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من یک قاشق لازم دارم.»",
+    "order": [
+      "Bana",
+      "bir",
+      "kaşık",
+      "lazım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kapı» یعنی چه؟",
+      "speak": "kapı",
+      "options": [
+        "کلکین",
+        "اتاق",
+        "دروازه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اتاق» به ترکی کدام است؟",
+      "options": [
+        "ev",
+        "oda",
+        "pencere"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sandalye» یعنی چه؟",
+      "speak": "sandalye",
+      "options": [
+        "بستر",
+        "چراغ",
+        "چوکی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چراغ» به ترکی کدام است؟",
+      "options": [
+        "masa",
+        "yatak",
+        "lamba"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«tabak» یعنی چه؟",
+      "speak": "tabak",
+      "options": [
+        "بشقاب",
+        "قاشق",
+        "کارد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کارد» به ترکی کدام است؟",
+      "options": [
+        "bardak",
+        "bıçak",
+        "kaşık"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tabak mutfakta.» یعنی «بشقاب در آشپزخانه است.».",
+      "speak": "Tabak mutfakta.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim evim küçük.» یعنی «لطفاً کلکین را باز کن.».",
+      "speak": "Benim evim küçük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «میز»",
+      "answer": [
+        "masa"
+      ]
+    }
+  ]
+}

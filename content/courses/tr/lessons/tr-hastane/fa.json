@@ -1,0 +1,112 @@
+{
+  "title": "داکتر و دواخانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در ترکیه اول معمولاً پیش داکتر خانواده (aile hekimi) می‌روی. داکتر معاینه (muayene) می‌کند و نسخه (reçete) می‌نویسد؛ دوا را از eczane می‌گیری. وقت شفاخانه را می‌توانی با شمارهٔ 182 (MHRS) بگیری.",
+  "concept": [
+    {
+      "emoji": "🚑",
+      "term": "acil servis",
+      "meaning": "بخش عاجل"
+    },
+    {
+      "emoji": "🩺",
+      "term": "muayene",
+      "meaning": "معاینه"
+    },
+    {
+      "emoji": "📝",
+      "term": "reçete",
+      "meaning": "نسخه"
+    },
+    {
+      "emoji": "🏪",
+      "term": "eczane",
+      "meaning": "دواخانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Doktordan randevu almak istiyorum.",
+          "meaning": "می‌خواهم از داکتر وقت بگیرم."
+        },
+        {
+          "text": "Eczane gece açık mı?",
+          "meaning": "دواخانه شب باز است؟"
+        },
+        {
+          "text": "Doktor bana bir reçete yazdı.",
+          "meaning": "داکتر برایم یک نسخه نوشت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«acil servis» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "معاینه",
+      "نسخه",
+      "بخش عاجل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«معاینه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "reçete",
+        "eczane",
+        "muayene"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "eczane",
+      "options": [
+        "دواخانه",
+        "بخش عاجل",
+        "معاینه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Doktordan randevu almak istiyorum.» یعنی «دواخانه شب باز است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Doktordan randevu almak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Doktor bana bir reçete yazdı.» یعنی «داکتر برایم یک نسخه نوشت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Doktor bana bir reçete yazdı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نسخه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "reçete"
+      ]
+    }
+  ]
+}

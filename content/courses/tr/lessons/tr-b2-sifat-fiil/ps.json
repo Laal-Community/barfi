@@ -1,0 +1,112 @@
+{
+  "title": "فعلي صفت: -en او -diği",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي موصولي جمله (چې ...) نه لري؛ پر ځای یې فعلي صفت له نوم مخکې راځي. فاعل: -en/-an: kitap okuyan kız (هغه نجلۍ چې کتاب لولي). مفعول: -dik + ملکي: okuduğum kitap (هغه کتاب چې ما ولوست). راتلونکی: -ecek: gideceğimiz şehir.",
+  "concept": [
+    {
+      "emoji": "👧",
+      "term": "okuyan",
+      "meaning": "چې لولي"
+    },
+    {
+      "emoji": "📘",
+      "term": "okuduğum",
+      "meaning": "چې ما ولوست"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "gideceğimiz",
+      "meaning": "چې موږ به ورځو"
+    },
+    {
+      "emoji": "🧑‍🍳",
+      "term": "çalışan",
+      "meaning": "کارکوونکی، څوک چې کار کوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kitap okuyan kız Aida'dır.",
+          "meaning": "هغه نجلۍ چې کتاب لولي عایده ده."
+        },
+        {
+          "text": "Dün okuduğum kitap çok güzeldi.",
+          "meaning": "هغه کتاب چې پرون مې ولوست ډېر ښه و."
+        },
+        {
+          "text": "Gideceğimiz şehir İzmir.",
+          "meaning": "هغه ښار چې موږ به ورځو ازمیر دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okuyan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چې ما ولوست",
+      "چې لولي",
+      "چې موږ به ورځو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چې ما ولوست» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gideceğimiz",
+        "okuduğum",
+        "çalışan"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çalışan",
+      "options": [
+        "چې لولي",
+        "کارکوونکی، څوک چې کار کوي",
+        "چې ما ولوست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap okuyan kız Aida'dır.» یعنې «هغه کتاب چې پرون مې ولوست ډېر ښه و.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitap okuyan kız Aida'dır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gideceğimiz şehir İzmir.» یعنې «هغه ښار چې موږ به ورځو ازمیر دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gideceğimiz şehir İzmir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «چې موږ به ورځو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gideceğimiz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "این‌جا و آن‌جا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "burası یعنی «این‌جا (این مکان)» و orası «آن‌جا». با nerede (کجا) بپرس: Banyo nerede? جواب: Burada (این‌جا) یا Orada (آن‌جا).",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "burası",
+      "meaning": "این‌جا"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "orası",
+      "meaning": "آن‌جا"
+    },
+    {
+      "emoji": "❓",
+      "term": "nerede",
+      "meaning": "کجا"
+    },
+    {
+      "emoji": "🌳",
+      "term": "bahçe",
+      "meaning": "باغچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Burası benim odam.",
+          "meaning": "این‌جا اتاق من است."
+        },
+        {
+          "text": "Banyo nerede?",
+          "meaning": "تشناب کجاست؟"
+        },
+        {
+          "text": "Orası bahçe.",
+          "meaning": "آن‌جا باغچه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«burası» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آن‌جا",
+      "کجا",
+      "این‌جا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آن‌جا» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "nerede",
+        "bahçe",
+        "orası"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bahçe",
+      "options": [
+        "این‌جا",
+        "آن‌جا",
+        "باغچه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Burası benim odam.» یعنی «تشناب کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Burası benim odam.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Orası bahçe.» یعنی «آن‌جا باغچه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Orası bahçe.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کجا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "nerede"
+      ]
+    }
+  ]
+}

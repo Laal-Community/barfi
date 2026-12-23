@@ -1,0 +1,112 @@
+{
+  "title": "نوبت داکتر با MHRS",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای شفاخانهٔ دولتی نوبت را با MHRS (تیلفون ۱۸۲، ویب‌سایت یا اپ) می‌گیری. اول نزد داکتر فامیلی (aile hekimi) می‌روی. -dığı için برای دلیل: ateşim olduğu için (چون تب دارم).",
+  "concept": [
+    {
+      "emoji": "📲",
+      "term": "randevu",
+      "meaning": "نوبت، وقت ملاقات"
+    },
+    {
+      "emoji": "👨‍⚕️",
+      "term": "aile hekimi",
+      "meaning": "داکتر فامیلی"
+    },
+    {
+      "emoji": "🏥",
+      "term": "hastane",
+      "meaning": "شفاخانه"
+    },
+    {
+      "emoji": "💊",
+      "term": "reçete",
+      "meaning": "نسخه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "MHRS'den göz doktoruna randevu aldım.",
+          "meaning": "از MHRS برای داکتر چشم نوبت گرفتم."
+        },
+        {
+          "text": "Ateşim olduğu için aile hekimine gittim.",
+          "meaning": "چون تب داشتم، نزد داکتر فامیلی رفتم."
+        },
+        {
+          "text": "Doktor bana reçete yazdı.",
+          "meaning": "داکتر برایم نسخه نوشت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«randevu» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نوبت، وقت ملاقات",
+      "داکتر فامیلی",
+      "شفاخانه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داکتر فامیلی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "hastane",
+        "reçete",
+        "aile hekimi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "reçete",
+      "options": [
+        "نوبت، وقت ملاقات",
+        "داکتر فامیلی",
+        "نسخه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«MHRS'den göz doktoruna randevu aldım.» یعنی «چون تب داشتم، نزد داکتر فامیلی رفتم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "MHRS'den göz doktoruna randevu aldım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Doktor bana reçete yazdı.» یعنی «داکتر برایم نسخه نوشت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Doktor bana reçete yazdı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شفاخانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hastane"
+      ]
+    }
+  ]
+}

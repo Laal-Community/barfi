@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: رنګونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "kırmızı",
+        "سور"
+      ],
+      [
+        "siyah",
+        "تور"
+      ],
+      [
+        "turuncu",
+        "نارنجي"
+      ],
+      [
+        "mavi",
+        "آبي"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «موټر څه رنګ دی؟»",
+    "order": [
+      "Araba",
+      "ne",
+      "renk?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«mavi» څه مانا لري؟",
+      "speak": "mavi",
+      "options": [
+        "شین",
+        "آبي",
+        "ژېړ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژېړ» په ترکي کوم دی؟",
+      "options": [
+        "kırmızı",
+        "sarı",
+        "yeşil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«beyaz» څه مانا لري؟",
+      "speak": "beyaz",
+      "options": [
+        "سپین",
+        "نسواري",
+        "خړ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خړ» په ترکي کوم دی؟",
+      "options": [
+        "gri",
+        "siyah",
+        "kahverengi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«pembe» څه مانا لري؟",
+      "speak": "pembe",
+      "options": [
+        "بنفش",
+        "رنګارنګ",
+        "ګلابي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رنګارنګ» په ترکي کوم دی؟",
+      "options": [
+        "turuncu",
+        "mor",
+        "rengârenk"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araba turuncu.» یعنې «موټر نارنجي دی.».",
+      "speak": "Araba turuncu.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gökyüzü mavi.» یعنې «ونه شنه ده.».",
+      "speak": "Bugün gökyüzü mavi.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تور»",
+      "answer": [
+        "siyah"
+      ]
+    }
+  ]
+}

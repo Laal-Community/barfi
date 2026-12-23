@@ -1,0 +1,112 @@
+{
+  "title": "راتلونکی وخت له -ecek سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "راتلونکی: رېښه + -ecek/-acak + شخص: gideceğim، yapacağız. د غږیز لرونکي وروستاړي مخکې k → ğ کېږي: gideceğim، خو gidecek. «gelecek» پخپله یعنې «راتلونکی»: gelecek hafta.",
+  "concept": [
+    {
+      "emoji": "🌅",
+      "term": "yarın",
+      "meaning": "سبا"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "gelecek hafta",
+      "meaning": "راتلونکې اونۍ"
+    },
+    {
+      "emoji": "🧭",
+      "term": "gideceğim",
+      "meaning": "زه به لاړ شم"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "yapacağım",
+      "meaning": "زه به یې وکړم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Yarın İzmir'e gideceğim.",
+          "meaning": "سبا به ازمیر ته لاړ شم."
+        },
+        {
+          "text": "Gelecek hafta ne yapacaksın?",
+          "meaning": "راتلونکې اونۍ به څه کوې؟"
+        },
+        {
+          "text": "Zaid Türkçe öğrenecek.",
+          "meaning": "زید به ترکي زده کړي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yarın» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سبا",
+      "راتلونکې اونۍ",
+      "زه به لاړ شم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راتلونکې اونۍ» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gelecek hafta",
+        "gideceğim",
+        "yapacağım"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yapacağım",
+      "options": [
+        "سبا",
+        "راتلونکې اونۍ",
+        "زه به یې وکړم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın İzmir'e gideceğim.» یعنې «راتلونکې اونۍ به څه کوې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yarın İzmir'e gideceğim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid Türkçe öğrenecek.» یعنې «زید به ترکي زده کړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid Türkçe öğrenecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زه به لاړ شم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gideceğim"
+      ]
+    }
+  ]
+}

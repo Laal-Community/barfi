@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: مکتب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "kitap",
+        "کتاب"
+      ],
+      [
+        "öğretmen",
+        "معلم"
+      ],
+      [
+        "okumak",
+        "خواندن"
+      ],
+      [
+        "defter",
+        "کتابچه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من کتاب می‌خوانم.»",
+    "order": [
+      "Ben",
+      "kitap",
+      "okuyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«defter» یعنی چه؟",
+      "speak": "defter",
+      "options": [
+        "قلم",
+        "بکس",
+        "کتابچه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بکس» به ترکی کدام است؟",
+      "options": [
+        "çanta",
+        "kitap",
+        "kalem"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öğrenci» یعنی چه؟",
+      "speak": "öğrenci",
+      "options": [
+        "تخته",
+        "شاگرد",
+        "صنف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صنف» به ترکی کدام است؟",
+      "options": [
+        "öğretmen",
+        "tahta",
+        "sınıf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yazmak» یعنی چه؟",
+      "speak": "yazmak",
+      "options": [
+        "نوشتن",
+        "گوش دادن",
+        "گپ زدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گپ زدن» به ترکی کدام است؟",
+      "options": [
+        "okumak",
+        "konuşmak",
+        "dinlemek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adımı yazıyorum.» یعنی «نامم را می‌نویسم.».",
+      "speak": "Adımı yazıyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim defterim.» یعنی «کتاب در بکس است.».",
+      "speak": "Bu benim defterim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «معلم»",
+      "answer": [
+        "öğretmen"
+      ]
+    }
+  ]
+}

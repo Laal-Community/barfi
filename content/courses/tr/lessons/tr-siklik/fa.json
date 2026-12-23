@@ -1,0 +1,112 @@
+{
+  "title": "همیشه، گاهی، هرگز",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "قیدهای بسامد پیش از فعل می‌آیند: Her zaman kahvaltı yaparım. hiçbir zaman با فعل منفی می‌آید: Hiçbir zaman geç kalmam. «Haftada iki kez» یعنی هفته‌ای دو بار.",
+  "concept": [
+    {
+      "emoji": "♾️",
+      "term": "her zaman",
+      "meaning": "همیشه"
+    },
+    {
+      "emoji": "🔁",
+      "term": "sık sık",
+      "meaning": "اکثراً"
+    },
+    {
+      "emoji": "🌗",
+      "term": "bazen",
+      "meaning": "گاهی"
+    },
+    {
+      "emoji": "⛔",
+      "term": "hiçbir zaman",
+      "meaning": "هرگز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Haftada iki kez spor yaparım.",
+          "meaning": "هفته‌ای دو بار ورزش می‌کنم."
+        },
+        {
+          "text": "Bazen otobüsle işe gelirim.",
+          "meaning": "گاهی با بس به کار می‌آیم."
+        },
+        {
+          "text": "Hiçbir zaman geç kalmam.",
+          "meaning": "هرگز دیر نمی‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«her zaman» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اکثراً",
+      "گاهی",
+      "همیشه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اکثراً» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bazen",
+        "hiçbir zaman",
+        "sık sık"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "hiçbir zaman",
+      "options": [
+        "هرگز",
+        "همیشه",
+        "اکثراً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haftada iki kez spor yaparım.» یعنی «گاهی با بس به کار می‌آیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Haftada iki kez spor yaparım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hiçbir zaman geç kalmam.» یعنی «هرگز دیر نمی‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hiçbir zaman geç kalmam.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گاهی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bazen"
+      ]
+    }
+  ]
+}

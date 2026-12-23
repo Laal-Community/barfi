@@ -1,0 +1,112 @@
+{
+  "title": "حالت عاجل: ۱۱۲",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در ترکیه شمارهٔ عاجل یکی است: ۱۱۲ (امبولانس، پولیس، آتش‌نشانی). آرام بگو چه شده و آدرس دقیق را بده: Kaza oldu, adres … فعل امر مؤدب: gönderin، gelin.",
+  "concept": [
+    {
+      "emoji": "🆘",
+      "term": "acil",
+      "meaning": "عاجل"
+    },
+    {
+      "emoji": "🚑",
+      "term": "ambulans",
+      "meaning": "امبولانس"
+    },
+    {
+      "emoji": "💥",
+      "term": "kaza",
+      "meaning": "حادثه"
+    },
+    {
+      "emoji": "🔥",
+      "term": "yangın",
+      "meaning": "آتش‌سوزی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Hemen bir ambulans gönderin!",
+          "meaning": "فوراً یک امبولانس بفرستید!"
+        },
+        {
+          "text": "Burada bir kaza oldu.",
+          "meaning": "اینجا یک حادثه شد."
+        },
+        {
+          "text": "Adres Atatürk Caddesi, numara on iki.",
+          "meaning": "آدرس سرک آتاترک، نمبر دوازده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«acil» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "عاجل",
+      "امبولانس",
+      "حادثه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«امبولانس» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kaza",
+        "yangın",
+        "ambulans"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yangın",
+      "options": [
+        "عاجل",
+        "آتش‌سوزی",
+        "امبولانس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hemen bir ambulans gönderin!» یعنی «اینجا یک حادثه شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hemen bir ambulans gönderin!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adres Atatürk Caddesi, numara on iki.» یعنی «آدرس سرک آتاترک، نمبر دوازده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Adres Atatürk Caddesi, numara on iki.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «حادثه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kaza"
+      ]
+    }
+  ]
+}

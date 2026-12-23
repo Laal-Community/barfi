@@ -1,0 +1,112 @@
+{
+  "title": "S و Ş",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "S «سِه» همیشه مثل «س» است. Ş (با دُم کوچک زیرش) مثل «ش» است: şeker یعنی بوره.",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "S – su",
+      "meaning": "S (سِه): آب"
+    },
+    {
+      "emoji": "⌚",
+      "term": "S – saat",
+      "meaning": "S (سِه): ساعت"
+    },
+    {
+      "emoji": "🍬",
+      "term": "Ş – şeker",
+      "meaning": "Ş (شِه): بوره"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "Ş – şehir",
+      "meaning": "Ş (شِه): شهر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Su çok soğuk.",
+          "meaning": "آب خیلی سرد است."
+        },
+        {
+          "text": "Kabil büyük bir şehir.",
+          "meaning": "کابل یک شهر بزرگ است."
+        },
+        {
+          "text": "Çay şekerli.",
+          "meaning": "چای بوره دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«S – su» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "S (سِه): ساعت",
+      "S (سِه): آب",
+      "Ş (شِه): بوره"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«S (سِه): ساعت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ş – şeker",
+        "Ş – şehir",
+        "S – saat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ş – şehir",
+      "options": [
+        "Ş (شِه): شهر",
+        "S (سِه): آب",
+        "S (سِه): ساعت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Su çok soğuk.» یعنی «کابل یک شهر بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Su çok soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çay şekerli.» یعنی «چای بوره دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çay şekerli.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «Ş (شِه): بوره»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ş – şeker"
+      ]
+    }
+  ]
+}

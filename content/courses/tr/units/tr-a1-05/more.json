@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ben yirmi yaşındayım.",
+      "meaning": {
+        "fa": "من بیست ساله هستم.",
+        "ps": "زه شل کلن یم."
+      },
+      "wrong": [
+        "Ben yirmi yaşındasın.",
+        "Sen yirmi yaşındayım."
+      ]
+    },
+    {
+      "text": "Bu bir kitap.",
+      "meaning": {
+        "fa": "این یک کتاب است.",
+        "ps": "دا یو کتاب دی."
+      },
+      "wrong": [
+        "Bu bir kitaplar.",
+        "Bu biri kitap."
+      ]
+    },
+    {
+      "text": "Benim çantam kırmızı.",
+      "meaning": {
+        "fa": "بکس من سرخ است.",
+        "ps": "زما بکس سور دی."
+      },
+      "wrong": [
+        "Benim çantan kırmızı.",
+        "Senin çantam kırmızı."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Bu Gulnaz.",
+      "Gulnaz on iki yaşında.",
+      "Onun çantası mavi.",
+      "Kalemi kırmızı, defteri yeşil.",
+      "Kardeşi Barfi beş yaşında."
+    ],
+    "questions": [
+      {
+        "prompt": "Gulnaz kaç yaşında?",
+        "options": [
+          "On",
+          "On iki",
+          "Beş"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Çanta ne renk?",
+        "options": [
+          "Mavi",
+          "Kırmızı",
+          "Yeşil"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Barfi kaç yaşında?",
+        "options": [
+          "Beş",
+          "On",
+          "On iki"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

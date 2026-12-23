@@ -1,0 +1,112 @@
+{
+  "title": "میاشتې او کال",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ترکي میاشتو خپل نومونه دي: ocak (جنوري)، şubat، mart … temmuz (جولای). «په … کې» له -da/-de/-ta/-te سره: ocakta (په جنوري کې)، temmuzda.",
+  "concept": [
+    {
+      "emoji": "❄️",
+      "term": "ocak",
+      "meaning": "جنوري"
+    },
+    {
+      "emoji": "☀️",
+      "term": "temmuz",
+      "meaning": "جولای"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "ay",
+      "meaning": "میاشت"
+    },
+    {
+      "emoji": "📆",
+      "term": "yıl",
+      "meaning": "کال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ocakta hava soğuk.",
+          "meaning": "په جنوري کې هوا سړه ده."
+        },
+        {
+          "text": "Doğum günüm temmuzda.",
+          "meaning": "زما د زېږون ورځ په جولای کې ده."
+        },
+        {
+          "text": "Bir yılda on iki ay var.",
+          "meaning": "یو کال دولس میاشتې لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ocak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جولای",
+      "میاشت",
+      "جنوري"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جولای» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ay",
+        "temmuz",
+        "yıl"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yıl",
+      "options": [
+        "جنوري",
+        "جولای",
+        "کال"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ocakta hava soğuk.» یعنې «زما د زېږون ورځ په جولای کې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ocakta hava soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir yılda on iki ay var.» یعنې «یو کال دولس میاشتې لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir yılda on iki ay var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «میاشت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ay"
+      ]
+    }
+  ]
+}

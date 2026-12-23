@@ -1,0 +1,112 @@
+{
+  "title": "ډاکټر او درملتون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکیه کې اکثره لومړی د کورنۍ ډاکټر (aile hekimi) ته ځې. ډاکټر معاینه (muayene) کوي او نسخه (reçete) لیکي؛ درمل له eczane څخه اخلې. د روغتون وخت د 182 (MHRS) شمېرې له لارې اخیستلای شې.",
+  "concept": [
+    {
+      "emoji": "🚑",
+      "term": "acil servis",
+      "meaning": "بیړنۍ څانګه"
+    },
+    {
+      "emoji": "🩺",
+      "term": "muayene",
+      "meaning": "معاینه"
+    },
+    {
+      "emoji": "📝",
+      "term": "reçete",
+      "meaning": "نسخه"
+    },
+    {
+      "emoji": "🏪",
+      "term": "eczane",
+      "meaning": "درملتون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Doktordan randevu almak istiyorum.",
+          "meaning": "غواړم له ډاکټر څخه وخت واخلم."
+        },
+        {
+          "text": "Eczane gece açık mı?",
+          "meaning": "درملتون د شپې خلاص دی؟"
+        },
+        {
+          "text": "Doktor bana bir reçete yazdı.",
+          "meaning": "ډاکټر راته یوه نسخه ولیکله."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«acil servis» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "معاینه",
+      "نسخه",
+      "بیړنۍ څانګه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«معاینه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "reçete",
+        "eczane",
+        "muayene"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "eczane",
+      "options": [
+        "درملتون",
+        "بیړنۍ څانګه",
+        "معاینه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Doktordan randevu almak istiyorum.» یعنې «درملتون د شپې خلاص دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Doktordan randevu almak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Doktor bana bir reçete yazdı.» یعنې «ډاکټر راته یوه نسخه ولیکله.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Doktor bana bir reçete yazdı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نسخه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "reçete"
+      ]
+    }
+  ]
+}

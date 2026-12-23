@@ -9,16 +9,17 @@ import { Bidi } from "../components/Bidi";
 import { tier } from "../lib/haptics";
 import { isTyping, optionForKey } from "../lib/keys";
 import { DeText, useGerman } from "../components/DeText";
-import { UmlautKeys } from "../components/UmlautKeys";
+import { UmlautKeys, useLetterKeys } from "../components/UmlautKeys";
 import { hasRtl } from "../lib/bidi";
 import { useDe } from "../i18n/german";
 
-/** One letter (English, or German Ä Ö Ü ß), or one picture (an emoji). */
-export const BIG_CHOICE = /^(?:[A-Za-zÄÖÜäöüß]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
+/** One letter (English, German Ä Ö Ü ß, or Turkish Ç Ğ I İ Ö Ş Ü ç ğ ı ö ş ü), or one picture (an emoji). */
+export const BIG_CHOICE = /^(?:[A-Za-zÄÖÜäöüßÇĞİŞçğış]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
 
 export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: StepProps & { step: Extract<Step, { kind: "question" }> }) {
   const t = useT();
   const german = useGerman();
+  const letterKeys = useLetterKeys();
   const de = useDe();
   const q = step.q;
   const [value, setValue] = useState<string | null>(null);
@@ -56,7 +57,7 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("true"); }}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("false"); }}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
-  else control = <>{german && <UmlautKeys input={input} disabled={ok !== null} onInsert={setValue} />}<input ref={input} className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? speechLang().slice(0, 2) : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} onCompositionEnd={(e) => setValue(e.currentTarget.value)} /></>;
+  else control = <>{letterKeys && <UmlautKeys input={input} disabled={ok !== null} onInsert={setValue} />}<input ref={input} className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? speechLang().slice(0, 2) : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} onCompositionEnd={(e) => setValue(e.currentTarget.value)} /></>;
   return frame(
     <><p className="kicker">{heading}</p>
       {q.passage && <div className="passage" data-testid="passage">{q.passage.map((line, i) => <span key={i} dir="auto">{line} </span>)}</div>}

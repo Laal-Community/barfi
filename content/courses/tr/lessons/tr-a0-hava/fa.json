@@ -1,0 +1,112 @@
+{
+  "title": "آفتاب، باران، باد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "hava یعنی هوا. بپرس: Hava nasıl? (هوا چطور است؟). Yağmur yağıyor یعنی باران می‌بارد.",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "güneş",
+      "meaning": "آفتاب"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "yağmur",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "💨",
+      "term": "rüzgâr",
+      "meaning": "باد"
+    },
+    {
+      "emoji": "🥶",
+      "term": "soğuk",
+      "meaning": "سرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün hava güneşli.",
+          "meaning": "امروز هوا آفتابی است."
+        },
+        {
+          "text": "Kabil'de yağmur yağıyor.",
+          "meaning": "در کابل باران می‌بارد."
+        },
+        {
+          "text": "Rüzgâr soğuk.",
+          "meaning": "باد سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«güneş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باران",
+      "آفتاب",
+      "باد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باران» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "rüzgâr",
+        "yağmur",
+        "soğuk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "soğuk",
+      "options": [
+        "سرد",
+        "آفتاب",
+        "باران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün hava güneşli.» یعنی «در کابل باران می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün hava güneşli.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rüzgâr soğuk.» یعنی «باد سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rüzgâr soğuk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «باد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "rüzgâr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "دفتر، غونډه او مدیر",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په دفتر کې: toplantı (غونډه)، müdür (مدیر)، belge (سند). «var» یعنې شته او «yok» یعنې نشته: Bugün toplantı var. د «دی» منفي: değil.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "ofis",
+      "meaning": "دفتر"
+    },
+    {
+      "emoji": "👥",
+      "term": "toplantı",
+      "meaning": "غونډه"
+    },
+    {
+      "emoji": "👔",
+      "term": "müdür",
+      "meaning": "مدیر"
+    },
+    {
+      "emoji": "📄",
+      "term": "belge",
+      "meaning": "سند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün saat üçte toplantı var.",
+          "meaning": "نن په درې بجو غونډه ده."
+        },
+        {
+          "text": "Müdür ofiste değil.",
+          "meaning": "مدیر په دفتر کې نه دی."
+        },
+        {
+          "text": "Belgeler masada.",
+          "meaning": "سندونه پر مېز دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ofis» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دفتر",
+      "غونډه",
+      "مدیر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«غونډه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "müdür",
+        "belge",
+        "toplantı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "belge",
+      "options": [
+        "سند",
+        "دفتر",
+        "غونډه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün saat üçte toplantı var.» یعنې «مدیر په دفتر کې نه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün saat üçte toplantı var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Belgeler masada.» یعنې «سندونه پر مېز دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Belgeler masada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مدیر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "müdür"
+      ]
+    }
+  ]
+}

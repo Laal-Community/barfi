@@ -1,0 +1,112 @@
+{
+  "title": "-ince او -se: کله چې او که",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "-ince/-ınca/-unca/-ünce = کله چې (له هغه وروسته): eve gelince (کله چې کور ته راغلم). -dığında = هغه وخت چې. -se/-sa = که: zamanım olursa (که وخت ولرم). درې واړه وروستاړي له فعل سره نښلي او دا جمله لومړی راځي.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "-ince",
+      "meaning": "کله چې (وروسته له دې)"
+    },
+    {
+      "emoji": "🔁",
+      "term": "-se",
+      "meaning": "که"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "-dığında",
+      "meaning": "هغه وخت چې"
+    },
+    {
+      "emoji": "👶",
+      "term": "çocukken",
+      "meaning": "په ماشومتوب کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kabil'e varınca yağmur yağıyordu.",
+          "meaning": "کله چې کابل ته ورسېدم، باران اورېده."
+        },
+        {
+          "text": "Zamanım olursa kitap okurum.",
+          "meaning": "که وخت ولرم، کتاب لولم."
+        },
+        {
+          "text": "Çocukken Herat'ta yaşıyordum.",
+          "meaning": "په ماشومتوب کې په هرات کې اوسېدم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«-ince» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "که",
+      "کله چې (وروسته له دې)",
+      "هغه وخت چې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«که» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "-dığında",
+        "çocukken",
+        "-se"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çocukken",
+      "options": [
+        "په ماشومتوب کې",
+        "کله چې (وروسته له دې)",
+        "که"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'e varınca yağmur yağıyordu.» یعنې «که وخت ولرم، کتاب لولم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabil'e varınca yağmur yağıyordu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çocukken Herat'ta yaşıyordum.» یعنې «په ماشومتوب کې په هرات کې اوسېدم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çocukken Herat'ta yaşıyordum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هغه وخت چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "-dığında"
+      ]
+    }
+  ]
+}

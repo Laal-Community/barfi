@@ -1,0 +1,112 @@
+{
+  "title": "په رستورانت کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په lokanta کې: Menüyü alabilir miyim? فرمایش: … istiyorum یا … alayım (… اخلم). په پای کې: Hesap, lütfen! اکثره لږ انعام (bahşiş) هم ورکوي.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "menü",
+      "meaning": "مینو"
+    },
+    {
+      "emoji": "🧾",
+      "term": "hesap",
+      "meaning": "د خوړو بل"
+    },
+    {
+      "emoji": "🤵",
+      "term": "garson",
+      "meaning": "ګارسون"
+    },
+    {
+      "emoji": "🪙",
+      "term": "bahşiş",
+      "meaning": "انعام"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Menüyü alabilir miyim?",
+          "meaning": "مینو اخیستلای شم؟"
+        },
+        {
+          "text": "Ben bir mercimek çorbası alayım.",
+          "meaning": "زه به د دالو یوه ښوروا واخلم."
+        },
+        {
+          "text": "Hesap, lütfen.",
+          "meaning": "مهرباني وکړئ، بل راوړئ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«menü» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د خوړو بل",
+      "مینو",
+      "ګارسون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د خوړو بل» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "garson",
+        "hesap",
+        "bahşiş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bahşiş",
+      "options": [
+        "مینو",
+        "د خوړو بل",
+        "انعام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Menüyü alabilir miyim?» یعنې «زه به د دالو یوه ښوروا واخلم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Menüyü alabilir miyim?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hesap, lütfen.» یعنې «مهرباني وکړئ، بل راوړئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hesap, lütfen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ګارسون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "garson"
+      ]
+    }
+  ]
+}

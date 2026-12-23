@@ -1,0 +1,112 @@
+{
+  "title": "خرید",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در دکان بگو «… istiyorum» (… می‌خواهم) و قیمت را با «Kaç lira?» یا «Ne kadar?» بپرس. پول ترکیه لیره است.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "istiyorum",
+      "meaning": "می‌خواهم"
+    },
+    {
+      "emoji": "💵",
+      "term": "Kaç lira",
+      "meaning": "چند لیره"
+    },
+    {
+      "emoji": "🛒",
+      "term": "pazar",
+      "meaning": "بازار"
+    },
+    {
+      "emoji": "💰",
+      "term": "para",
+      "meaning": "پول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bir kilo elma istiyorum.",
+          "meaning": "یک کیلو سیب می‌خواهم."
+        },
+        {
+          "text": "Ekmek kaç lira?",
+          "meaning": "نان چند لیره است؟"
+        },
+        {
+          "text": "Bu on lira.",
+          "meaning": "این ده لیره است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«istiyorum» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چند لیره",
+      "بازار",
+      "می‌خواهم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چند لیره» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "pazar",
+        "para",
+        "Kaç lira"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "para",
+      "options": [
+        "پول",
+        "می‌خواهم",
+        "چند لیره"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir kilo elma istiyorum.» یعنی «نان چند لیره است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir kilo elma istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu on lira.» یعنی «این ده لیره است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu on lira.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بازار»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "pazar"
+      ]
+    }
+  ]
+}

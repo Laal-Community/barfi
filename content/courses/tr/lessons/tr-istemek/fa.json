@@ -1,0 +1,112 @@
+{
+  "title": "می‌خواهم: istemek",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "istemek = خواستن. با اسم: çay istiyorum. با فعل، مصدر کامل پیش از آن می‌آید: Türkçe öğrenmek istiyorum. فعل همیشه آخر جمله است.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "istiyorum",
+      "meaning": "می‌خواهم"
+    },
+    {
+      "emoji": "🙅",
+      "term": "istemiyorum",
+      "meaning": "نمی‌خواهم"
+    },
+    {
+      "emoji": "🚶",
+      "term": "gitmek istiyorum",
+      "meaning": "می‌خواهم بروم"
+    },
+    {
+      "emoji": "🛍️",
+      "term": "almak istiyorum",
+      "meaning": "می‌خواهم بخرم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bir bardak çay istiyorum.",
+          "meaning": "یک گیلاس چای می‌خواهم."
+        },
+        {
+          "text": "Aida İstanbul'a gitmek istiyor.",
+          "meaning": "آیدا می‌خواهد به استانبول برود."
+        },
+        {
+          "text": "Ne yemek istiyorsun?",
+          "meaning": "چه می‌خواهی بخوری؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«istiyorum» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "می‌خواهم",
+      "نمی‌خواهم",
+      "می‌خواهم بروم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نمی‌خواهم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gitmek istiyorum",
+        "istemiyorum",
+        "almak istiyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "almak istiyorum",
+      "options": [
+        "می‌خواهم بخرم",
+        "می‌خواهم",
+        "نمی‌خواهم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir bardak çay istiyorum.» یعنی «آیدا می‌خواهد به استانبول برود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir bardak çay istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ne yemek istiyorsun?» یعنی «چه می‌خواهی بخوری؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ne yemek istiyorsun?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «می‌خواهم بروم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gitmek istiyorum"
+      ]
+    }
+  ]
+}

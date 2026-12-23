@@ -1,0 +1,112 @@
+{
+  "title": "بدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اعضای بدن را با پسوند ملکی بگو: başım (سرم)، gözüm (چشمم)، elim (دستم). پسوند «ـم» با هماهنگی واکه‌ها -ım، -im، -um، -üm است.",
+  "concept": [
+    {
+      "emoji": "🙆",
+      "term": "baş",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👁️",
+      "term": "göz",
+      "meaning": "چشم"
+    },
+    {
+      "emoji": "✋",
+      "term": "el",
+      "meaning": "دست"
+    },
+    {
+      "emoji": "🫃",
+      "term": "karın",
+      "meaning": "شکم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Ellerimi yıkıyorum.",
+          "meaning": "دست‌هایم را می‌شویم."
+        },
+        {
+          "text": "Bebeğin gözleri büyük.",
+          "meaning": "چشم‌های کودک کلان است."
+        },
+        {
+          "text": "Zaid'in eli soğuk.",
+          "meaning": "دست زید سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«baş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چشم",
+      "دست",
+      "سر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چشم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "el",
+        "karın",
+        "göz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "karın",
+      "options": [
+        "سر",
+        "شکم",
+        "چشم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ellerimi yıkıyorum.» یعنی «چشم‌های کودک کلان است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ellerimi yıkıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid'in eli soğuk.» یعنی «دست زید سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid'in eli soğuk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دست»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "el"
+      ]
+    }
+  ]
+}

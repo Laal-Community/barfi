@@ -1,0 +1,112 @@
+{
+  "title": "H، I ı، İ i",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي دوه «ای» لري. İ i (ټکي لرونکی) د «ای» په شان دی. I ı (بې ټکي) لنډ او ګونګ غږ لري، لکه «اِ» چې ژبه یې شاته وي. د i لوی توری İ دی (ټکی پاتې کېږي) او د I کوچنی توری ı دی. H «هِه» د «ه» په شان دی.",
+  "concept": [
+    {
+      "emoji": "🏥",
+      "term": "H – hastane",
+      "meaning": "H (هِه): روغتون"
+    },
+    {
+      "emoji": "💡",
+      "term": "ı – ışık",
+      "meaning": "ı (بې ټکي): رڼا"
+    },
+    {
+      "emoji": "🐄",
+      "term": "i – inek",
+      "meaning": "i (ټکي لرونکی): غوا"
+    },
+    {
+      "emoji": "🌉",
+      "term": "İ – İstanbul",
+      "meaning": "İ (لوی ټکي لرونکی): استانبول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İstanbul çok güzel.",
+          "meaning": "استانبول ډېر ښکلی دی."
+        },
+        {
+          "text": "Işık açık.",
+          "meaning": "رڼا بله ده."
+        },
+        {
+          "text": "Hastane çok yakın.",
+          "meaning": "روغتون ډېر نږدې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«H – hastane» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "H (هِه): روغتون",
+      "ı (بې ټکي): رڼا",
+      "i (ټکي لرونکی): غوا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ı (بې ټکي): رڼا» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "i – inek",
+        "İ – İstanbul",
+        "ı – ışık"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İ – İstanbul",
+      "options": [
+        "İ (لوی ټکي لرونکی): استانبول",
+        "H (هِه): روغتون",
+        "ı (بې ټکي): رڼا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İstanbul çok güzel.» یعنې «رڼا بله ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İstanbul çok güzel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hastane çok yakın.» یعنې «روغتون ډېر نږدې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hastane çok yakın.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «i (ټکي لرونکی): غوا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "i – inek"
+      ]
+    }
+  ]
+}

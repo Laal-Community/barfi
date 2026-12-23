@@ -1,0 +1,112 @@
+{
+  "title": "سؤال با mi، منفی با değil",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای سؤال، mi/mı/mu/mü را جدا بعد از کلمه بنویس و پسوند شخص را به آن بچسبان: Öğrenci misin? (شاگردی؟). برای منفی değil بگو: Öğrenci değilim (شاگرد نیستم). جواب: evet یا hayır.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "evet",
+      "meaning": "بلی"
+    },
+    {
+      "emoji": "❌",
+      "term": "hayır",
+      "meaning": "نخیر"
+    },
+    {
+      "emoji": "🚫",
+      "term": "değil",
+      "meaning": "نیست"
+    },
+    {
+      "emoji": "❔",
+      "term": "mi",
+      "meaning": "آیا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Sen öğrenci misin?",
+          "meaning": "آیا تو شاگرد هستی؟"
+        },
+        {
+          "text": "Hayır, öğrenci değilim.",
+          "meaning": "نخیر، شاگرد نیستم."
+        },
+        {
+          "text": "Zaid doktor mu?",
+          "meaning": "آیا زید داکتر است؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«evet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نخیر",
+      "نیست",
+      "بلی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نخیر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "değil",
+        "hayır",
+        "mi"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "mi",
+      "options": [
+        "بلی",
+        "نخیر",
+        "آیا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sen öğrenci misin?» یعنی «نخیر، شاگرد نیستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sen öğrenci misin?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid doktor mu?» یعنی «آیا زید داکتر است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid doktor mu?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نیست»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "değil"
+      ]
+    }
+  ]
+}

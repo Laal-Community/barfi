@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: توانستن و خواستن",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "yapabilirim",
+        "می‌توانم انجام دهم"
+      ],
+      [
+        "istiyorum",
+        "می‌خواهم"
+      ],
+      [
+        "lütfen",
+        "لطفاً"
+      ],
+      [
+        "yapamam",
+        "نمی‌توانم انجام دهم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «می‌توانید دروازه را باز کنید؟»",
+    "order": [
+      "Kapıyı",
+      "açabilir",
+      "misiniz?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«yapamam» یعنی چه؟",
+      "speak": "yapamam",
+      "options": [
+        "می‌توانم حرف بزنم",
+        "می‌توانم شنا کنم",
+        "نمی‌توانم انجام دهم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌توانم شنا کنم» به ترکی کدام است؟",
+      "options": [
+        "yüzebilirim",
+        "yapabilirim",
+        "konuşabilirim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«istemiyorum» یعنی چه؟",
+      "speak": "istemiyorum",
+      "options": [
+        "نمی‌خواهم",
+        "می‌خواهم بروم",
+        "می‌خواهم بخرم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌خواهم بخرم» به ترکی کدام است؟",
+      "options": [
+        "istiyorum",
+        "almak istiyorum",
+        "gitmek istiyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«teşekkür ederim» یعنی چه؟",
+      "speak": "teşekkür ederim",
+      "options": [
+        "می‌توانید کمک کنید؟",
+        "تشکر",
+        "می‌توانید تکرار کنید؟"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌توانید تکرار کنید؟» به ترکی کدام است؟",
+      "options": [
+        "tekrar edebilir misiniz?",
+        "lütfen",
+        "yardım edebilir misiniz?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Daha yavaş konuşabilir misiniz, lütfen?» یعنی «لطفاً آهسته‌تر حرف زده می‌توانید؟».",
+      "speak": "Daha yavaş konuşabilir misiniz, lütfen?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkçe konuşabilirim.» یعنی «امروز نمی‌توانم بیایم.».",
+      "speak": "Türkçe konuşabilirim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «می‌خواهم»",
+      "answer": [
+        "istiyorum"
+      ]
+    }
+  ]
+}

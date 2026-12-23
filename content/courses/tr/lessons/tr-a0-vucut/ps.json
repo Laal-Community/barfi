@@ -1,0 +1,112 @@
+{
+  "title": "لاس، مټ، پښه، خېټه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "vücut یعنې بدن. el لاس دی او kol مټ؛ bacak پښه (پنډۍ) او ayak د پښې تلی.",
+  "concept": [
+    {
+      "emoji": "✋",
+      "term": "el",
+      "meaning": "لاس"
+    },
+    {
+      "emoji": "💪",
+      "term": "kol",
+      "meaning": "مټ"
+    },
+    {
+      "emoji": "🦵",
+      "term": "bacak",
+      "meaning": "پښه"
+    },
+    {
+      "emoji": "🫃",
+      "term": "karın",
+      "meaning": "خېټه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Karnım ağrıyor.",
+          "meaning": "خېټه مې درد کوي."
+        },
+        {
+          "text": "İki elim var.",
+          "meaning": "زه دوه لاسونه لرم."
+        },
+        {
+          "text": "Kolum çok güçlü.",
+          "meaning": "مټ مې ډېر پیاوړی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«el» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مټ",
+      "لاس",
+      "پښه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مټ» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bacak",
+        "karın",
+        "kol"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "karın",
+      "options": [
+        "لاس",
+        "خېټه",
+        "مټ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Karnım ağrıyor.» یعنې «زه دوه لاسونه لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Karnım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kolum çok güçlü.» یعنې «مټ مې ډېر پیاوړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kolum çok güçlü.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bacak"
+      ]
+    }
+  ]
+}

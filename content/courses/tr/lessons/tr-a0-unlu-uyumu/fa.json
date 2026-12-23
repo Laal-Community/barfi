@@ -1,0 +1,112 @@
+{
+  "title": "هماهنگی صداها: -lar / -ler",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ترکی ۸ حرف صدادار دارد: a ı o u (عقبی) و e i ö ü (پیشی). پسوندها با آخرین حرف صدادار کلمه هماهنگ می‌شوند. جمع: بعد از a ı o u پسوند -lar و بعد از e i ö ü پسوند -ler: kitap ← kitaplar، ev ← evler. به این «هماهنگی صداها» (ünlü uyumu) می‌گویند.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "kitaplar",
+      "meaning": "کتاب‌ها"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "evler",
+      "meaning": "خانه‌ها"
+    },
+    {
+      "emoji": "🍎",
+      "term": "elmalar",
+      "meaning": "سیب‌ها"
+    },
+    {
+      "emoji": "🌹",
+      "term": "güller",
+      "meaning": "گل‌ها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kitaplar masada.",
+          "meaning": "کتاب‌ها روی میز است."
+        },
+        {
+          "text": "Evler çok büyük.",
+          "meaning": "خانه‌ها خیلی بزرگ است."
+        },
+        {
+          "text": "Bahçede güller var.",
+          "meaning": "در باغ گل‌ها هست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kitaplar» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خانه‌ها",
+      "کتاب‌ها",
+      "سیب‌ها"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خانه‌ها» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "evler",
+        "elmalar",
+        "güller"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "güller",
+      "options": [
+        "کتاب‌ها",
+        "خانه‌ها",
+        "گل‌ها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitaplar masada.» یعنی «خانه‌ها خیلی بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitaplar masada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bahçede güller var.» یعنی «در باغ گل‌ها هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bahçede güller var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سیب‌ها»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "elmalar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "رسانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای نقد رسانه: kaynak (منبع)، güvenilir (قابل اعتماد)، yalan haber / dezenformasyon (خبر جعلی)، tarafsız (بی‌طرف). doğrulamak = تأیید کردن (درستی خبر). ... -diği iddia ediliyor = ادعا می‌شود که ...",
+  "concept": [
+    {
+      "emoji": "📡",
+      "term": "kaynak",
+      "meaning": "منبع"
+    },
+    {
+      "emoji": "✅",
+      "term": "güvenilir",
+      "meaning": "قابل اعتماد"
+    },
+    {
+      "emoji": "🚫",
+      "term": "yalan haber",
+      "meaning": "خبر جعلی"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "tarafsız",
+      "meaning": "بی‌طرف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Haberi paylaşmadan önce kaynağını kontrol et.",
+          "meaning": "پیش از نشر خبر، منبع آن را بررسی کن."
+        },
+        {
+          "text": "Yalan haberler sosyal medyada hızla yayılıyor.",
+          "meaning": "خبرهای جعلی در رسانه‌های اجتماعی به‌سرعت پخش می‌شوند."
+        },
+        {
+          "text": "Gazetecinin tarafsız olması gerekir.",
+          "meaning": "خبرنگار باید بی‌طرف باشد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kaynak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "قابل اعتماد",
+      "خبر جعلی",
+      "منبع"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قابل اعتماد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yalan haber",
+        "güvenilir",
+        "tarafsız"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "tarafsız",
+      "options": [
+        "منبع",
+        "بی‌طرف",
+        "قابل اعتماد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haberi paylaşmadan önce kaynağını kontrol et.» یعنی «خبرهای جعلی در رسانه‌های اجتماعی به‌سرعت پخش می‌شوند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Haberi paylaşmadan önce kaynağını kontrol et.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gazetecinin tarafsız olması gerekir.» یعنی «خبرنگار باید بی‌طرف باشد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gazetecinin tarafsız olması gerekir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خبر جعلی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yalan haber"
+      ]
+    }
+  ]
+}

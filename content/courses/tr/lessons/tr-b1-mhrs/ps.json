@@ -1,0 +1,112 @@
+{
+  "title": "د MHRS له لارې د ډاکټر وخت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د دولتي روغتون لپاره وخت د MHRS (ټیلیفون ۱۸۲، وېب‌سایټ یا اپ) له لارې اخلې. لومړی د کورنۍ ډاکټر (aile hekimi) ته ځې. د لامل لپاره -dığı için: ateşim olduğu için (ځکه چې تبه لرم).",
+  "concept": [
+    {
+      "emoji": "📲",
+      "term": "randevu",
+      "meaning": "وخت، ملاقات"
+    },
+    {
+      "emoji": "👨‍⚕️",
+      "term": "aile hekimi",
+      "meaning": "د کورنۍ ډاکټر"
+    },
+    {
+      "emoji": "🏥",
+      "term": "hastane",
+      "meaning": "روغتون"
+    },
+    {
+      "emoji": "💊",
+      "term": "reçete",
+      "meaning": "نسخه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "MHRS'den göz doktoruna randevu aldım.",
+          "meaning": "له MHRS څخه مې د سترګو ډاکټر ته وخت واخیست."
+        },
+        {
+          "text": "Ateşim olduğu için aile hekimine gittim.",
+          "meaning": "ځکه چې تبه مې درلوده، د کورنۍ ډاکټر ته ولاړم."
+        },
+        {
+          "text": "Doktor bana reçete yazdı.",
+          "meaning": "ډاکټر راته نسخه ولیکله."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«randevu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وخت، ملاقات",
+      "د کورنۍ ډاکټر",
+      "روغتون"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د کورنۍ ډاکټر» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "hastane",
+        "reçete",
+        "aile hekimi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "reçete",
+      "options": [
+        "وخت، ملاقات",
+        "د کورنۍ ډاکټر",
+        "نسخه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«MHRS'den göz doktoruna randevu aldım.» یعنې «ځکه چې تبه مې درلوده، د کورنۍ ډاکټر ته ولاړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "MHRS'den göz doktoruna randevu aldım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Doktor bana reçete yazdı.» یعنې «ډاکټر راته نسخه ولیکله.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Doktor bana reçete yazdı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «روغتون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hastane"
+      ]
+    }
+  ]
+}

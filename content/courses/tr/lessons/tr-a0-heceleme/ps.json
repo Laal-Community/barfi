@@ -1,0 +1,112 @@
+{
+  "title": "د نوم هجې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي هماغسې لیکې لکه څنګه چې یې اورې. خپل نوم توري په توري ووایه. که پوه نه شوې، په ادب ووایه «Efendim?». د املا پوښتلو لپاره ووایه «Nasıl yazılıyor?».",
+  "concept": [
+    {
+      "emoji": "📛",
+      "term": "ad",
+      "meaning": "نوم"
+    },
+    {
+      "emoji": "🔤",
+      "term": "harf",
+      "meaning": "توری"
+    },
+    {
+      "emoji": "❓",
+      "term": "Efendim?",
+      "meaning": "بښنه، څه مو وویل؟"
+    },
+    {
+      "emoji": "✏️",
+      "term": "yazmak",
+      "meaning": "لیکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Adınız nasıl yazılıyor?",
+          "meaning": "ستاسو نوم څنګه لیکل کېږي؟"
+        },
+        {
+          "text": "Benim adım Zahra.",
+          "meaning": "زما نوم زهرا دی."
+        },
+        {
+          "text": "Z – A – H – R – A.",
+          "meaning": "زِه – اَ – هِه – رِه – اَ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ad» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "توری",
+      "نوم",
+      "بښنه، څه مو وویل؟"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«توری» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Efendim?",
+        "yazmak",
+        "harf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yazmak",
+      "options": [
+        "لیکل",
+        "نوم",
+        "توری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adınız nasıl yazılıyor?» یعنې «زما نوم زهرا دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Adınız nasıl yazılıyor?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Z – A – H – R – A.» یعنې «زِه – اَ – هِه – رِه – اَ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Z – A – H – R – A.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بښنه، څه مو وویل؟»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "efendim?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: خانواده",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "anne",
+        "مادر"
+      ],
+      [
+        "var",
+        "هست"
+      ],
+      [
+        "annem",
+        "مادرم"
+      ],
+      [
+        "baba",
+        "پدر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «آیا پدرت داکتر است؟»",
+    "order": [
+      "Senin",
+      "baban",
+      "doktor",
+      "mu?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«baba» یعنی چه؟",
+      "speak": "baba",
+      "options": [
+        "برادر یا خواهر",
+        "خانواده",
+        "پدر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خانواده» به ترکی کدام است؟",
+      "options": [
+        "anne",
+        "kardeş",
+        "aile"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yok» یعنی چه؟",
+      "speak": "yok",
+      "options": [
+        "خواهر بزرگ",
+        "برادر بزرگ",
+        "نیست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برادر بزرگ» به ترکی کدام است؟",
+      "options": [
+        "var",
+        "ağabey",
+        "abla"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«baban» یعنی چه؟",
+      "speak": "baban",
+      "options": [
+        "مادرکلانِ او",
+        "پدرکلانِ ما",
+        "پدرت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پدرکلانِ ما» به ترکی کدام است؟",
+      "options": [
+        "annem",
+        "dedemiz",
+        "ninesi"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dedemiz Kabil'de yaşıyor.» یعنی «پدرکلان ما در کابل زندگی می‌کند.».",
+      "speak": "Dedemiz Kabil'de yaşıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim ailem.» یعنی «پدرم در هرات کار می‌کند.».",
+      "speak": "Bu benim ailem.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «هست»",
+      "answer": [
+        "var"
+      ]
+    }
+  ]
+}

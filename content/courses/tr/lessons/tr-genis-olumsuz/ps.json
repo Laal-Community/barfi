@@ -1,0 +1,112 @@
+{
+  "title": "نه یې کوم: -mez",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د پراخ وخت منفي: -mez/-maz: içmez، yapmaz. د «زه» او «موږ» لپاره z نه راځي: içmem، içmeyiz. پوښتنه: içer misin? همدا بڼه د تعارف لپاره هم ده: Çay içer misiniz?",
+  "concept": [
+    {
+      "emoji": "🙅",
+      "term": "içmem",
+      "meaning": "نه څښم"
+    },
+    {
+      "emoji": "🚭",
+      "term": "içmez",
+      "meaning": "نه څښي"
+    },
+    {
+      "emoji": "☕",
+      "term": "içer misin?",
+      "meaning": "څښې؟"
+    },
+    {
+      "emoji": "🥩",
+      "term": "yemez",
+      "meaning": "نه خوري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben sigara içmem.",
+          "meaning": "زه سګرټ نه څکوم."
+        },
+        {
+          "text": "Çay içer misiniz?",
+          "meaning": "چای څښئ؟"
+        },
+        {
+          "text": "Gulnaz et yemez.",
+          "meaning": "ګلناز غوښه نه خوري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«içmem» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه څښي",
+      "نه څښم",
+      "څښې؟"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه څښي» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "içer misin?",
+        "yemez",
+        "içmez"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yemez",
+      "options": [
+        "نه څښم",
+        "نه خوري",
+        "نه څښي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben sigara içmem.» یعنې «چای څښئ؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben sigara içmem.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz et yemez.» یعنې «ګلناز غوښه نه خوري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gulnaz et yemez.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «څښې؟»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "içer misin?"
+      ]
+    }
+  ]
+}

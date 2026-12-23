@@ -1,0 +1,112 @@
+{
+  "title": "فوټبال، لامبو او منډه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د توپ لوبو لپاره oynamak (لوبول) راځي: futbol oynamak. د لامبو لپاره: yüzmek یا yüzmeye gitmek. منډه: koşmak. د اونۍ ورځ له günü سره: cuma günü (د جمعې ورځ).",
+  "concept": [
+    {
+      "emoji": "⚽",
+      "term": "futbol",
+      "meaning": "فوټبال"
+    },
+    {
+      "emoji": "🏐",
+      "term": "voleybol",
+      "meaning": "والیبال"
+    },
+    {
+      "emoji": "🏊",
+      "term": "yüzme",
+      "meaning": "لامبو"
+    },
+    {
+      "emoji": "🏃",
+      "term": "koşu",
+      "meaning": "منډه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Cuma günü futbol oynuyoruz.",
+          "meaning": "د جمعې په ورځ فوټبال لوبوو."
+        },
+        {
+          "text": "Saad her sabah koşuyor.",
+          "meaning": "سعد هر سهار منډه وهي."
+        },
+        {
+          "text": "Voleybol oynuyor musun?",
+          "meaning": "والیبال لوبوې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«futbol» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "فوټبال",
+      "والیبال",
+      "لامبو"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«والیبال» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yüzme",
+        "voleybol",
+        "koşu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "koşu",
+      "options": [
+        "فوټبال",
+        "منډه",
+        "والیبال"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cuma günü futbol oynuyoruz.» یعنې «سعد هر سهار منډه وهي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cuma günü futbol oynuyoruz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Voleybol oynuyor musun?» یعنې «والیبال لوبوې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Voleybol oynuyor musun?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «لامبو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yüzme"
+      ]
+    }
+  ]
+}

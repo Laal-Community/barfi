@@ -1,0 +1,112 @@
+{
+  "title": "دفتر، جلسه و مدیر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در دفتر: toplantı (جلسه)، müdür (مدیر)، belge (سند). «var» یعنی هست و «yok» یعنی نیست: Bugün toplantı var. منفی «است»: değil.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "ofis",
+      "meaning": "دفتر"
+    },
+    {
+      "emoji": "👥",
+      "term": "toplantı",
+      "meaning": "جلسه"
+    },
+    {
+      "emoji": "👔",
+      "term": "müdür",
+      "meaning": "مدیر"
+    },
+    {
+      "emoji": "📄",
+      "term": "belge",
+      "meaning": "سند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün saat üçte toplantı var.",
+          "meaning": "امروز ساعت سه جلسه است."
+        },
+        {
+          "text": "Müdür ofiste değil.",
+          "meaning": "مدیر در دفتر نیست."
+        },
+        {
+          "text": "Belgeler masada.",
+          "meaning": "سندها روی میز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ofis» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دفتر",
+      "جلسه",
+      "مدیر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جلسه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "müdür",
+        "belge",
+        "toplantı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "belge",
+      "options": [
+        "سند",
+        "دفتر",
+        "جلسه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün saat üçte toplantı var.» یعنی «مدیر در دفتر نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün saat üçte toplantı var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Belgeler masada.» یعنی «سندها روی میز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Belgeler masada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مدیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "müdür"
+      ]
+    }
+  ]
+}

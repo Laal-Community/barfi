@@ -1,0 +1,112 @@
+{
+  "title": "P و R",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "P «پِه» و R «رِه». R در ترکی سبک و نرم است و آخر کلمه کمی صدای «ش» نرم می‌دهد: bir.",
+  "concept": [
+    {
+      "emoji": "💵",
+      "term": "P – para",
+      "meaning": "P (پِه): پول"
+    },
+    {
+      "emoji": "🪟",
+      "term": "P – pencere",
+      "meaning": "P (پِه): کلکین"
+    },
+    {
+      "emoji": "🖼️",
+      "term": "R – resim",
+      "meaning": "R (رِه): عکس"
+    },
+    {
+      "emoji": "📻",
+      "term": "R – radyo",
+      "meaning": "R (رِه): رادیو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Pencere açık.",
+          "meaning": "کلکین باز است."
+        },
+        {
+          "text": "Bu resim çok güzel.",
+          "meaning": "این عکس خیلی زیباست."
+        },
+        {
+          "text": "Radyo yeni.",
+          "meaning": "رادیو نو است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«P – para» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "P (پِه): کلکین",
+      "R (رِه): عکس",
+      "P (پِه): پول"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«P (پِه): کلکین» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "P – pencere",
+        "R – resim",
+        "R – radyo"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "R – radyo",
+      "options": [
+        "P (پِه): پول",
+        "P (پِه): کلکین",
+        "R (رِه): رادیو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pencere açık.» یعنی «این عکس خیلی زیباست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Pencere açık.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Radyo yeni.» یعنی «رادیو نو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Radyo yeni.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «R (رِه): عکس»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "r – resim"
+      ]
+    }
+  ]
+}

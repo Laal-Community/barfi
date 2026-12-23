@@ -1,0 +1,112 @@
+{
+  "title": "نیکه، انا، زوی او لور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "dede یعنې نیکه او büyükanne انا. ترکي هم زموږ په شان توپیر کوي: babaanne (د پلار مور) او anneanne (د مور مور). aile یعنې کورنۍ.",
+  "concept": [
+    {
+      "emoji": "👴",
+      "term": "dede",
+      "meaning": "نیکه"
+    },
+    {
+      "emoji": "👵",
+      "term": "büyükanne",
+      "meaning": "انا"
+    },
+    {
+      "emoji": "👶",
+      "term": "oğul",
+      "meaning": "زوی"
+    },
+    {
+      "emoji": "👧",
+      "term": "kız",
+      "meaning": "لور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Büyükannem Herat'ta yaşıyor.",
+          "meaning": "انا مې په هرات کې اوسېږي."
+        },
+        {
+          "text": "Dedem çok yaşlı.",
+          "meaning": "نیکه مې ډېر زوړ دی."
+        },
+        {
+          "text": "Ailem çok büyük.",
+          "meaning": "زما کورنۍ ډېره لویه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«dede» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "انا",
+      "زوی",
+      "نیکه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«انا» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "büyükanne",
+        "oğul",
+        "kız"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kız",
+      "options": [
+        "نیکه",
+        "لور",
+        "انا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Büyükannem Herat'ta yaşıyor.» یعنې «نیکه مې ډېر زوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Büyükannem Herat'ta yaşıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ailem çok büyük.» یعنې «زما کورنۍ ډېره لویه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ailem çok büyük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زوی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "oğul"
+      ]
+    }
+  ]
+}

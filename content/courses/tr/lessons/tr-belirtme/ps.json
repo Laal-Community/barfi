@@ -1,0 +1,112 @@
+{
+  "title": "ټاکلی مفعول: -ı",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ټاکلی مفعول (هماغه معلوم شی) -ı، -i، -u، -ü وروستاړی اخلي: Elmayı yiyorum (هغه مڼه خورم). له غږیز وروسته y راځي: elma → elmayı، su → suyu. ناټاکلی مفعول وروستاړی نه لري: Elma yiyorum. وروستی p په b بدلېږي: kitap → kitabı.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "elmayı",
+      "meaning": "هغه مڼه (ټاکلې)"
+    },
+    {
+      "emoji": "📕",
+      "term": "kitabı",
+      "meaning": "هغه کتاب (ټاکلی)"
+    },
+    {
+      "emoji": "💧",
+      "term": "suyu",
+      "meaning": "هغې اوبه (ټاکلې)"
+    },
+    {
+      "emoji": "🫵",
+      "term": "seni",
+      "meaning": "تا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Elmayı yiyorum.",
+          "meaning": "هغه مڼه خورم."
+        },
+        {
+          "text": "Kitabı masaya koyuyorum.",
+          "meaning": "کتاب په مېز ږدم."
+        },
+        {
+          "text": "Seni çok seviyorum.",
+          "meaning": "تا ډېر خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elmayı» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هغه کتاب (ټاکلی)",
+      "هغه مڼه (ټاکلې)",
+      "هغې اوبه (ټاکلې)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هغه کتاب (ټاکلی)» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "suyu",
+        "kitabı",
+        "seni"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "seni",
+      "options": [
+        "تا",
+        "هغه مڼه (ټاکلې)",
+        "هغه کتاب (ټاکلی)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elmayı yiyorum.» یعنې «کتاب په مېز ږدم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Elmayı yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Seni çok seviyorum.» یعنې «تا ډېر خوښوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Seni çok seviyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هغې اوبه (ټاکلې)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "suyu"
+      ]
+    }
+  ]
+}

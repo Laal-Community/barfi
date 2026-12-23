@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: ورځنی ژوند",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "randevu",
+        "وخت، ملاقات"
+      ],
+      [
+        "sigorta",
+        "بیمه"
+      ],
+      [
+        "okul kaydı",
+        "د ښوونځي نوم لیکنه"
+      ],
+      [
+        "aile hekimi",
+        "د کورنۍ ډاکټر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «غواړم خپله لور په ښوونځي کې نوم لیکنه کړم.»",
+    "order": [
+      "Kızımı",
+      "okula",
+      "kaydettirmek",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«aile hekimi» څه مانا لري؟",
+      "speak": "aile hekimi",
+      "options": [
+        "روغتون",
+        "نسخه",
+        "د کورنۍ ډاکټر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نسخه» په ترکي کوم دی؟",
+      "options": [
+        "reçete",
+        "randevu",
+        "hastane"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«SGK» څه مانا لري؟",
+      "speak": "SGK",
+      "options": [
+        "بیمه شوی",
+        "د ټولنیز تأمین اداره",
+        "د ناروغ برخه پیسې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ناروغ برخه پیسې» په ترکي کوم دی؟",
+      "options": [
+        "katkı payı",
+        "sigorta",
+        "sigortalı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«veli» څه مانا لري؟",
+      "speak": "veli",
+      "options": [
+        "سرپرست، ولي",
+        "چمتووالي ټولګی",
+        "ښوونکی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښوونکی» په ترکي کوم دی؟",
+      "options": [
+        "okul kaydı",
+        "öğretmen",
+        "ana sınıfı"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kayıt için kimlik ve adres belgesi gerekiyor.» یعنې «د نوم لیکنې لپاره تذکره او د پتې سند اړین دی.».",
+      "speak": "Kayıt için kimlik ve adres belgesi gerekiyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«MHRS'den göz doktoruna randevu aldım.» یعنې «ډاکټر راته نسخه ولیکله.».",
+      "speak": "MHRS'den göz doktoruna randevu aldım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بیمه»",
+      "answer": [
+        "sigorta"
+      ]
+    }
+  ]
+}

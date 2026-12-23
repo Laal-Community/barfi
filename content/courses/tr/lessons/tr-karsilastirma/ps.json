@@ -1,0 +1,112 @@
+{
+  "title": "لوی او ارزان (پرتله)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پرتله: دوهم شی + -den + daha + صفت: Kabil Herat'tan daha büyük (کابل تر هرات لوی دی). daha کله کله نه راځي. برابري له kadar سره: Zahra annesi kadar uzun.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "daha büyük",
+      "meaning": "تر … لوی"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "daha ucuz",
+      "meaning": "تر … ارزان"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "kadar",
+      "meaning": "هومره"
+    },
+    {
+      "emoji": "🟰",
+      "term": "aynı",
+      "meaning": "یو شان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kabil Herat'tan daha büyük.",
+          "meaning": "کابل تر هرات لوی دی."
+        },
+        {
+          "text": "Tren otobüsten daha hızlı.",
+          "meaning": "اورګاډی تر بس ګړندی دی."
+        },
+        {
+          "text": "Zahra annesi kadar uzun.",
+          "meaning": "زهرا د خپلې مور هومره جګه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«daha büyük» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر … لوی",
+      "تر … ارزان",
+      "هومره"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تر … ارزان» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kadar",
+        "daha ucuz",
+        "aynı"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "aynı",
+      "options": [
+        "تر … لوی",
+        "یو شان",
+        "تر … ارزان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil Herat'tan daha büyük.» یعنې «اورګاډی تر بس ګړندی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabil Herat'tan daha büyük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra annesi kadar uzun.» یعنې «زهرا د خپلې مور هومره جګه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra annesi kadar uzun.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هومره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kadar"
+      ]
+    }
+  ]
+}

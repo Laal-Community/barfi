@@ -7,7 +7,7 @@ import { isNative } from "./platform";
 export interface Voice { id: string; name: string; lang: string; local: boolean }
 
 /** The speech language of each course that is read aloud (the same as `speech` in its course.json). */
-export const SPEECH_LANGS: Record<string, string> = { en: "en-US", de: "de-DE" };
+export const SPEECH_LANGS: Record<string, string> = { en: "en-US", de: "de-DE", tr: "tr-TR" };
 /** The speech language for a course: English for every course that is not a language course (code is never read). */
 export const speechLangFor = (course: string | undefined | null) => SPEECH_LANGS[course ?? ""] ?? "en-US";
 let current = "en-US";

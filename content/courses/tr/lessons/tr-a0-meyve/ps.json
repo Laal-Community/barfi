@@ -1,0 +1,112 @@
+{
+  "title": "مېوې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "meyve یعنې مېوه. seviyorum یعنې خوښوم.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "elma",
+      "meaning": "مڼه"
+    },
+    {
+      "emoji": "🍌",
+      "term": "muz",
+      "meaning": "کېله"
+    },
+    {
+      "emoji": "🍐",
+      "term": "armut",
+      "meaning": "ناک"
+    },
+    {
+      "emoji": "🍊",
+      "term": "portakal",
+      "meaning": "مالټه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Elmayı çok seviyorum.",
+          "meaning": "مڼه ډېره خوښوم."
+        },
+        {
+          "text": "Herat'ın meyveleri çok güzel.",
+          "meaning": "د هرات مېوې ډېرې ښې دي."
+        },
+        {
+          "text": "Armut sarı.",
+          "meaning": "ناک ژېړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elma» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کېله",
+      "ناک",
+      "مڼه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کېله» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "armut",
+        "portakal",
+        "muz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "portakal",
+      "options": [
+        "مالټه",
+        "مڼه",
+        "کېله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elmayı çok seviyorum.» یعنې «د هرات مېوې ډېرې ښې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Elmayı çok seviyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Armut sarı.» یعنې «ناک ژېړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Armut sarı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ناک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "armut"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "خواړه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي آرتیکل او جنس نه لري: ekmek یعنې «ډوډۍ». فعل تل د جملې په پای کې راځي: Ekmek yiyorum (ډوډۍ خورم).",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "ekmek",
+      "meaning": "ډوډۍ"
+    },
+    {
+      "emoji": "🍚",
+      "term": "pilav",
+      "meaning": "پلاو"
+    },
+    {
+      "emoji": "🥩",
+      "term": "et",
+      "meaning": "غوښه"
+    },
+    {
+      "emoji": "🥚",
+      "term": "yumurta",
+      "meaning": "هګۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ekmek ve pilav yiyorum.",
+          "meaning": "زه ډوډۍ او پلاو خورم."
+        },
+        {
+          "text": "Et çok lezzetli.",
+          "meaning": "غوښه ډېره خوندوره ده."
+        },
+        {
+          "text": "Zahra bir yumurta yiyor.",
+          "meaning": "زهرا یوه هګۍ خوري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ekmek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلاو",
+      "ډوډۍ",
+      "غوښه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلاو» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pilav",
+        "et",
+        "yumurta"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yumurta",
+      "options": [
+        "ډوډۍ",
+        "هګۍ",
+        "پلاو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ekmek ve pilav yiyorum.» یعنې «غوښه ډېره خوندوره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ekmek ve pilav yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra bir yumurta yiyor.» یعنې «زهرا یوه هګۍ خوري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra bir yumurta yiyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غوښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "et"
+      ]
+    }
+  ]
+}

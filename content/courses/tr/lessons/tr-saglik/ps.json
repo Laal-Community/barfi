@@ -1,0 +1,112 @@
+{
+  "title": "ناروغي او درد",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د درد لپاره: غړی + د ملکیت وروستاړی + ağrıyor: başım ağrıyor (سر مې خوږېږي)، dişim ağrıyor. «Hastayım» یعنې ناروغ یم. ناروغ ته وايي: Geçmiş olsun!",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "başım ağrıyor",
+      "meaning": "سر مې خوږېږي"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "ateş",
+      "meaning": "تبه"
+    },
+    {
+      "emoji": "😷",
+      "term": "öksürük",
+      "meaning": "ټوخی"
+    },
+    {
+      "emoji": "💊",
+      "term": "ilaç",
+      "meaning": "درمل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Dünden beri başım ağrıyor.",
+          "meaning": "له پرون راهیسې سر مې خوږېږي."
+        },
+        {
+          "text": "Ateşim var ve öksürüyorum.",
+          "meaning": "تبه لرم او ټوخېږم."
+        },
+        {
+          "text": "Geçmiş olsun!",
+          "meaning": "خدای دې روغ کړي!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«başım ağrıyor» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سر مې خوږېږي",
+      "تبه",
+      "ټوخی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تبه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ateş",
+        "öksürük",
+        "ilaç"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ilaç",
+      "options": [
+        "سر مې خوږېږي",
+        "درمل",
+        "تبه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dünden beri başım ağrıyor.» یعنې «تبه لرم او ټوخېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dünden beri başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçmiş olsun!» یعنې «خدای دې روغ کړي!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Geçmiş olsun!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ټوخی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "öksürük"
+      ]
+    }
+  ]
+}

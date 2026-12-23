@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Başım çok ağrıyor.",
+      "meaning": {
+        "fa": "سرم خیلی درد می‌کند.",
+        "ps": "سر مې ډېر درد کوي."
+      },
+      "wrong": [
+        "Başım çok ağrıyorum.",
+        "Başım çok ağrıyorsun."
+      ]
+    },
+    {
+      "text": "Bugün çok yorgunum.",
+      "meaning": {
+        "fa": "امروز خیلی خسته‌ام.",
+        "ps": "نن ډېر ستړی یم."
+      },
+      "wrong": [
+        "Bugün çok yorgunım.",
+        "Bugün çok yorgunüm."
+      ]
+    },
+    {
+      "text": "Yarın doktora gidiyorum.",
+      "meaning": {
+        "fa": "فردا نزد داکتر می‌روم.",
+        "ps": "سبا ډاکټر ته ځم."
+      },
+      "wrong": [
+        "Yarın doktorda gidiyorum.",
+        "Yarın doktordan gidiyorum."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Saad bugün hasta.",
+      "Başı ağrıyor ve ateşi var.",
+      "Annesiyle doktora gidiyor.",
+      "Doktor ona ilaç veriyor.",
+      "Saad iki gün evde dinleniyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Saad'ın neresi ağrıyor?",
+        "options": [
+          "Başı",
+          "Eli",
+          "Karnı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Saad kiminle doktora gidiyor?",
+        "options": [
+          "Babasıyla",
+          "Annesiyle",
+          "Arkadaşıyla"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Saad kaç gün evde dinleniyor?",
+        "options": [
+          "Bir",
+          "İki",
+          "Üç"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

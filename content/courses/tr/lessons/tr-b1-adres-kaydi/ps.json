@@ -1,0 +1,112 @@
+{
+  "title": "د نفوسو او پتې ثبت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له کډې وروسته باید خپله پته په Nüfus Müdürlüğü کې یا د e-Devlet له لارې ثبت کړې (adres kaydı). له muhtar (د سیمې مشر) څخه د اوسېدو سند اخیستلی شې. -mek gerekiyor = اړینه ده چې ...",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "Nüfus Müdürlüğü",
+      "meaning": "د نفوسو د ثبت اداره"
+    },
+    {
+      "emoji": "📍",
+      "term": "adres kaydı",
+      "meaning": "د پتې ثبت"
+    },
+    {
+      "emoji": "🧾",
+      "term": "ikametgâh belgesi",
+      "meaning": "د اوسېدو سند"
+    },
+    {
+      "emoji": "🧔",
+      "term": "muhtar",
+      "meaning": "د سیمې مشر، ملک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Yeni adresimi kaydettirmem gerekiyor.",
+          "meaning": "اړینه ده چې خپله نوې پته ثبت کړم."
+        },
+        {
+          "text": "Muhtarlıktan bir belge aldım.",
+          "meaning": "د سیمې مشر له دفتر مې یو سند واخیست."
+        },
+        {
+          "text": "Online randevu aldım.",
+          "meaning": "آنلاین مې وخت واخیست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nüfus Müdürlüğü» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د پتې ثبت",
+      "د نفوسو د ثبت اداره",
+      "د اوسېدو سند"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د پتې ثبت» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ikametgâh belgesi",
+        "adres kaydı",
+        "muhtar"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "muhtar",
+      "options": [
+        "د نفوسو د ثبت اداره",
+        "د پتې ثبت",
+        "د سیمې مشر، ملک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yeni adresimi kaydettirmem gerekiyor.» یعنې «د سیمې مشر له دفتر مې یو سند واخیست.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yeni adresimi kaydettirmem gerekiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Online randevu aldım.» یعنې «آنلاین مې وخت واخیست.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Online randevu aldım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د اوسېدو سند»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ikametgâh belgesi"
+      ]
+    }
+  ]
+}

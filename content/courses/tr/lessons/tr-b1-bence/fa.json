@@ -1,0 +1,112 @@
+{
+  "title": "نظر دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای نظر: Bence ... / Bana göre ... / Bence de! برای موافقت: Katılıyorum. برای مخالفت مؤدبانه: Pek katılmıyorum. katılmak با -e می‌آید: Sana katılıyorum.",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "bence",
+      "meaning": "به نظر من"
+    },
+    {
+      "emoji": "👍",
+      "term": "katılıyorum",
+      "meaning": "موافقم"
+    },
+    {
+      "emoji": "👎",
+      "term": "katılmıyorum",
+      "meaning": "موافق نیستم"
+    },
+    {
+      "emoji": "🤔",
+      "term": "bana göre",
+      "meaning": "از دید من"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bence bu çok pahalı.",
+          "meaning": "به نظر من این خیلی گران است."
+        },
+        {
+          "text": "Bu konuda sana katılıyorum.",
+          "meaning": "در این مورد با تو موافقم."
+        },
+        {
+          "text": "Bana göre çocukların telefonu olmamalı.",
+          "meaning": "از دید من اطفال نباید موبایل داشته باشند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bence» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "موافقم",
+      "موافق نیستم",
+      "به نظر من"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«موافقم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "katılmıyorum",
+        "bana göre",
+        "katılıyorum"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bana göre",
+      "options": [
+        "از دید من",
+        "به نظر من",
+        "موافقم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bence bu çok pahalı.» یعنی «در این مورد با تو موافقم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bence bu çok pahalı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bana göre çocukların telefonu olmamalı.» یعنی «از دید من اطفال نباید موبایل داشته باشند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bana göre çocukların telefonu olmamalı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «موافق نیستم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "katılmıyorum"
+      ]
+    }
+  ]
+}

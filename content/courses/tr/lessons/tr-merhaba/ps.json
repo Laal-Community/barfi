@@ -1,0 +1,112 @@
+{
+  "title": "سلام او په مخه دې ښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Merhaba یعنې سلام. Günaydın د سهار لپاره او İyi akşamlar د ماښام لپاره دی. د تګ پر وخت، څوک چې ځي Hoşça kal وايي او څوک چې پاتې کېږي Güle güle.",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Merhaba",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Günaydın",
+      "meaning": "سهار مو په خیر"
+    },
+    {
+      "emoji": "🌆",
+      "term": "İyi akşamlar",
+      "meaning": "ماښام مو په خیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Hoşça kal",
+      "meaning": "په مخه دې ښه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Merhaba, ben Farid.",
+          "meaning": "سلام، زه فرید یم."
+        },
+        {
+          "text": "Günaydın, Zahra Hanım!",
+          "meaning": "سهار مو په خیر، زهرا خانمې!"
+        },
+        {
+          "text": "Hoşça kal, yarın görüşürüz!",
+          "meaning": "په مخه دې ښه، سبا سره ګورو!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Merhaba» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سهار مو په خیر",
+      "سلام",
+      "ماښام مو په خیر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سهار مو په خیر» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Günaydın",
+        "İyi akşamlar",
+        "Hoşça kal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hoşça kal",
+      "options": [
+        "په مخه دې ښه",
+        "سلام",
+        "سهار مو په خیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Farid.» یعنې «سهار مو په خیر، زهرا خانمې!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Merhaba, ben Farid.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hoşça kal, yarın görüşürüz!» یعنې «په مخه دې ښه، سبا سره ګورو!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hoşça kal, yarın görüşürüz!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ماښام مو په خیر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "iyi akşamlar"
+      ]
+    }
+  ]
+}

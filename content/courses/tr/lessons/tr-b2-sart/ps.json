@@ -1,0 +1,112 @@
+{
+  "title": "خیالي که: -se ... -irdi",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د اوسني خیالي حالت لپاره: په لومړۍ جمله کې -se/-sa او په دویمه کې -irdi/-ırdı (-r + -dı): Param olsa, ev alırdım (که پیسې مې درلودې، کور به مې اخیست). Yerinde olsam ... = که ستا پر ځای وای ...",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "olsa",
+      "meaning": "که وای"
+    },
+    {
+      "emoji": "🏠",
+      "term": "alırdım",
+      "meaning": "ما به اخیست"
+    },
+    {
+      "emoji": "🧭",
+      "term": "yerinde olsam",
+      "meaning": "که ستا پر ځای وای"
+    },
+    {
+      "emoji": "🤷",
+      "term": "keşke olsa",
+      "meaning": "کاشکې وای"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Param olsa, Herat'ta bir ev alırdım.",
+          "meaning": "که پیسې مې درلودې، په هرات کې به مې یو کور اخیست."
+        },
+        {
+          "text": "Yerinde olsam, o işi kabul ederdim.",
+          "meaning": "که ستا پر ځای وای، هغه دنده به مې منلې وای."
+        },
+        {
+          "text": "Vaktim olsa sana yardım ederdim.",
+          "meaning": "که وخت مې درلود، مرسته به مې درسره کړې وای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«olsa» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ما به اخیست",
+      "که ستا پر ځای وای",
+      "که وای"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ما به اخیست» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yerinde olsam",
+        "alırdım",
+        "keşke olsa"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "keşke olsa",
+      "options": [
+        "که وای",
+        "ما به اخیست",
+        "کاشکې وای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Param olsa, Herat'ta bir ev alırdım.» یعنې «که ستا پر ځای وای، هغه دنده به مې منلې وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Param olsa, Herat'ta bir ev alırdım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vaktim olsa sana yardım ederdim.» یعنې «که وخت مې درلود، مرسته به مې درسره کړې وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Vaktim olsa sana yardım ederdim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «که ستا پر ځای وای»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yerinde olsam"
+      ]
+    }
+  ]
+}

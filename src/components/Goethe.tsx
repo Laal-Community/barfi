@@ -1,21 +1,24 @@
 // The parts of a Goethe practice exam on screen (lib/goethe): the title card of each part (the first one also says
 // how the exam works, its pass mark and that it is practice, not the official exam), the clock in the session's
-// header, and the list of exams in the German course's practice hub.
+// header, and the list of exams in the practice hub of the German course (Goethe) and the Turkish course (TYS-style).
+// The words come from useDe, which follows the course (i18n/german, i18n/turkish).
 import { useEffect, useRef, useState } from "react";
 import { useDe } from "../i18n/german";
 import { fd } from "../lib/text";
 import { Art } from "./ui";
-import { GOETHE_MINUTES, GOETHE_PASS_PERCENT, goetheId, type GoetheLevel } from "../lib/goethe";
+import { GOETHE_MINUTES, GOETHE_PASS_PERCENT, practiceExamId, type GoetheLevel } from "../lib/goethe";
 import type { Step } from "../exercises/common";
+import { useStore } from "../store";
 import "../german.css";
 
 export function GoethePartCard({ step, level }: { step: Extract<Step, { kind: "part" }>; level: string }) {
   const d = useDe();
+  const course = useStore((s) => s.course);
   const [de, local] = d.parts[step.part];
   return (
     <div className="goethe-part" data-testid="goethe-part">
       <p className="kicker">{d.goetheLevel(level)} · {d.partOf(fd(step.index), fd(step.count))}</p>
-      <span className="goethe-part-name" lang="de">{de}</span>
+      <span className="goethe-part-name" lang={course === "tr" ? "tr" : "de"}>{de}</span>
       <strong>{local}</strong>
       {step.index === 1 && <>
         <p>{d.goetheIntro(level)}</p>
@@ -47,8 +50,10 @@ export function GoetheTimer({ deadline, onExpire }: { deadline: number; onExpire
 }
 
 /** The practice hub's list: one practice exam per level, with its time, and a tick once passed. */
-export function GoetheList({ levels, completed, counts, onStart }: {
+export function GoetheList({ levels, completed, counts, onStart, course = "de" }: {
   levels: readonly GoetheLevel[]; completed: readonly string[]; counts: Partial<Record<GoetheLevel, number>>; onStart(id: string): void;
+  /** The course whose exams these are ("de" Goethe, "tr" TYS-style): it gives their ids. */
+  course?: string;
 }) {
   const d = useDe();
   if (!levels.length) return null;
@@ -58,11 +63,11 @@ export function GoetheList({ levels, completed, counts, onStart }: {
       <p className="page-sub">{d.goetheSub}</p>
       <div className="card goethe-list">
         {levels.map((l) => (
-          <button key={l} className="cp-row goethe-row" onClick={() => onStart(goetheId(l))}>
+          <button key={l} className="cp-row goethe-row" onClick={() => onStart(practiceExamId(l, course))}>
             <span className="goethe-level">{l}</span>
             <span className="cp-main"><strong>{d.goetheLevel(l)}</strong>
               <small>{d.goetheMeta(fd(counts[l] ?? 0), fd(GOETHE_MINUTES[l]))} · {d.goetheRecommended(l)}</small></span>
-            {completed.includes(goetheId(l)) && <span className="goethe-done">✓ {d.goethePassed}</span>}
+            {completed.includes(practiceExamId(l, course)) && <span className="goethe-done">✓ {d.goethePassed}</span>}
           </button>
         ))}
       </div>

@@ -1,0 +1,112 @@
+{
+  "title": "Y او Z",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Y «یِه» د «ی» په شان دی او Z «زِه» د «ز» په شان. اوس ټول ۲۹ توري زده لرې!",
+  "concept": [
+    {
+      "emoji": "🛣️",
+      "term": "Y – yol",
+      "meaning": "Y (یِه): سړک"
+    },
+    {
+      "emoji": "🥚",
+      "term": "Y – yumurta",
+      "meaning": "Y (یِه): هګۍ"
+    },
+    {
+      "emoji": "🫒",
+      "term": "Z – zeytin",
+      "meaning": "Z (زِه): زیتون"
+    },
+    {
+      "emoji": "🔔",
+      "term": "Z – zil",
+      "meaning": "Z (زِه): زنګ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Yol çok uzun.",
+          "meaning": "سړک ډېر اوږد دی."
+        },
+        {
+          "text": "Zeytin yeşil.",
+          "meaning": "زیتون شین دی."
+        },
+        {
+          "text": "Yumurta taze.",
+          "meaning": "هګۍ تازه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Y – yol» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "Y (یِه): هګۍ",
+      "Y (یِه): سړک",
+      "Z (زِه): زیتون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Y (یِه): هګۍ» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Y – yumurta",
+        "Z – zeytin",
+        "Z – zil"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Z – zil",
+      "options": [
+        "Z (زِه): زنګ",
+        "Y (یِه): سړک",
+        "Y (یِه): هګۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yol çok uzun.» یعنې «زیتون شین دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yol çok uzun.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yumurta taze.» یعنې «هګۍ تازه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yumurta taze.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «Z (زِه): زیتون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "z – zeytin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "استدلال",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ترتیب دلایل: ilk olarak، ikinci olarak، son olarak. مقابله: öte yandan، bununla birlikte (با این حال). مثال: örneğin، söz gelimi. رد کردن نظر دیگر: Her ne kadar ... -se de ... (هرچند ... اما ...).",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "ilk olarak",
+      "meaning": "اولاً، نخست"
+    },
+    {
+      "emoji": "↔️",
+      "term": "öte yandan",
+      "meaning": "از سوی دیگر"
+    },
+    {
+      "emoji": "🧩",
+      "term": "bununla birlikte",
+      "meaning": "با این حال"
+    },
+    {
+      "emoji": "🔎",
+      "term": "örneğin",
+      "meaning": "مثلاً"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İlk olarak, eğitim herkesin hakkıdır.",
+          "meaning": "اولاً، آموزش حق همه است."
+        },
+        {
+          "text": "Her ne kadar pahalı olsa da bu yatırım gerekli.",
+          "meaning": "هرچند گران است، اما این سرمایه‌گذاری لازم است."
+        },
+        {
+          "text": "Öte yandan bazı riskler de var.",
+          "meaning": "از سوی دیگر بعضی خطرها هم هست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ilk olarak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "از سوی دیگر",
+      "اولاً، نخست",
+      "با این حال"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«از سوی دیگر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bununla birlikte",
+        "örneğin",
+        "öte yandan"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "örneğin",
+      "options": [
+        "مثلاً",
+        "اولاً، نخست",
+        "از سوی دیگر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İlk olarak, eğitim herkesin hakkıdır.» یعنی «هرچند گران است، اما این سرمایه‌گذاری لازم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İlk olarak, eğitim herkesin hakkıdır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öte yandan bazı riskler de var.» یعنی «از سوی دیگر بعضی خطرها هم هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Öte yandan bazı riskler de var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «با این حال»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bununla birlikte"
+      ]
+    }
+  ]
+}

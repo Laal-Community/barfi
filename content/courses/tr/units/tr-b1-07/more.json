@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "MHRS'den doktora randevu aldım.",
+      "meaning": {
+        "fa": "از MHRS برای داکتر نوبت گرفتم.",
+        "ps": "له MHRS څخه مې ډاکټر ته وخت واخیست."
+      },
+      "wrong": [
+        "MHRS'den doktordan randevu aldım.",
+        "MHRS'den doktora randevu alındım."
+      ]
+    },
+    {
+      "text": "Oğlumu okula kaydettirmek istiyorum.",
+      "meaning": {
+        "fa": "می‌خواهم پسرم را در مکتب ثبت‌نام کنم.",
+        "ps": "غواړم خپل زوی په ښوونځي کې نوم لیکنه کړم."
+      },
+      "wrong": [
+        "Oğlumu okulda kaydettirmek istiyorum.",
+        "Oğlum okula kaydettirmek istiyorum."
+      ]
+    },
+    {
+      "text": "Eczanede katkı payı ödedim.",
+      "meaning": {
+        "fa": "در دواخانه سهم بیمار را پرداختم.",
+        "ps": "په درملتون کې مې د ناروغ برخه ورکړه."
+      },
+      "wrong": [
+        "Eczaneye katkı payı ödedim.",
+        "Eczanede katkı payı ödendim."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz'ın kızı Zahra yedi yaşında.",
+      "Gulnaz onu evlerine yakın bir ilkokula kaydettirdi.",
+      "Kayıt için kimlik kartı ve adres belgesi istendi.",
+      "Geçen hafta Zahra hastalandı ve Gulnaz MHRS'den çocuk doktoruna randevu aldı.",
+      "Gulnaz sigortalı olduğu için muayeneye para ödemedi."
+    ],
+    "questions": [
+      {
+        "prompt": "Zahra kaç yaşında?",
+        "options": [
+          "Altı",
+          "Yedi",
+          "Sekiz"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Kayıt için ne istendi?",
+        "options": [
+          "Kimlik kartı ve adres belgesi",
+          "Pasaport ve fotoğraf",
+          "Diploma"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gulnaz neden muayeneye para ödemedi?",
+        "options": [
+          "Doktor arkadaşı olduğu için",
+          "Hastane kapalı olduğu için",
+          "Sigortalı olduğu için"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

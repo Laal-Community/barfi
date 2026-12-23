@@ -1,0 +1,112 @@
+{
+  "title": "çünkü، -diği için و -mesine rağmen",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دلیل: ... çünkü ... (جملهٔ کامل). یا با پسوند: hasta olduğum için (چون مریضم). با وجود: yağmur yağmasına rağmen (با وجودی که باران می‌بارد). در ترکی جملهٔ فرعی پیش از جملهٔ اصلی می‌آید و فعل آخر است.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "çünkü",
+      "meaning": "چون، زیرا"
+    },
+    {
+      "emoji": "🧩",
+      "term": "-diği için",
+      "meaning": "به خاطر اینکه (پسوند)"
+    },
+    {
+      "emoji": "🔀",
+      "term": "-mesine rağmen",
+      "meaning": "با وجود اینکه"
+    },
+    {
+      "emoji": "➡️",
+      "term": "bu yüzden",
+      "meaning": "به همین دلیل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün gelemem çünkü çalışıyorum.",
+          "meaning": "امروز نمی‌توانم بیایم، چون کار می‌کنم."
+        },
+        {
+          "text": "Hasta olduğum için evde kaldım.",
+          "meaning": "چون مریض بودم، در خانه ماندم."
+        },
+        {
+          "text": "Yağmur yağmasına rağmen yürüyüşe çıktık.",
+          "meaning": "با وجودی که باران می‌بارید، به قدم‌زدن رفتیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«çünkü» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "به خاطر اینکه (پسوند)",
+      "با وجود اینکه",
+      "چون، زیرا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به خاطر اینکه (پسوند)» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "-mesine rağmen",
+        "bu yüzden",
+        "-diği için"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bu yüzden",
+      "options": [
+        "چون، زیرا",
+        "به همین دلیل",
+        "به خاطر اینکه (پسوند)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gelemem çünkü çalışıyorum.» یعنی «چون مریض بودم، در خانه ماندم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün gelemem çünkü çalışıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yağmur yağmasına rağmen yürüyüşe çıktık.» یعنی «با وجودی که باران می‌بارید، به قدم‌زدن رفتیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yağmur yağmasına rağmen yürüyüşe çıktık.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «با وجود اینکه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "-mesine rağmen"
+      ]
+    }
+  ]
+}

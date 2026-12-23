@@ -1,0 +1,112 @@
+{
+  "title": "ثبت‌نام اطفال در مکتب",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "طفل را در مکتب نزدیک خانه (بر اساس آدرس ثبت‌شده) ثبت‌نام می‌کنی. veli = سرپرست طفل، ana sınıfı = صنف آمادگی، kayıt yaptırmak = ثبت‌نام کردن (کسی را). veli toplantısı = جلسهٔ والدین.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "okul kaydı",
+      "meaning": "ثبت‌نام مکتب"
+    },
+    {
+      "emoji": "👪",
+      "term": "veli",
+      "meaning": "سرپرست، ولی طفل"
+    },
+    {
+      "emoji": "🧸",
+      "term": "ana sınıfı",
+      "meaning": "صنف آمادگی"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "معلم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kızımı okula kaydettirmek istiyorum.",
+          "meaning": "می‌خواهم دخترم را در مکتب ثبت‌نام کنم."
+        },
+        {
+          "text": "Kayıt için kimlik ve adres belgesi gerekiyor.",
+          "meaning": "برای ثبت‌نام تذکره و سند آدرس لازم است."
+        },
+        {
+          "text": "Yarın veli toplantısı var.",
+          "meaning": "فردا جلسهٔ والدین است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okul kaydı» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سرپرست، ولی طفل",
+      "صنف آمادگی",
+      "ثبت‌نام مکتب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سرپرست، ولی طفل» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ana sınıfı",
+        "öğretmen",
+        "veli"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "öğretmen",
+      "options": [
+        "ثبت‌نام مکتب",
+        "معلم",
+        "سرپرست، ولی طفل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kızımı okula kaydettirmek istiyorum.» یعنی «برای ثبت‌نام تذکره و سند آدرس لازم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kızımı okula kaydettirmek istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın veli toplantısı var.» یعنی «فردا جلسهٔ والدین است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yarın veli toplantısı var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «صنف آمادگی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ana sınıfı"
+      ]
+    }
+  ]
+}

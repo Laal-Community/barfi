@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: کار و هدف",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "başvuru",
+        "درخواست"
+      ],
+      [
+        "Sayın",
+        "محترم (در نامه)"
+      ],
+      [
+        "hedef",
+        "هدف"
+      ],
+      [
+        "özgeçmiş",
+        "سوانح، رزومه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «هدفم داکتر شدن است.»",
+    "order": [
+      "Hedefim",
+      "doktor",
+      "olmak."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«özgeçmiş» یعنی چه؟",
+      "speak": "özgeçmiş",
+      "options": [
+        "مصاحبهٔ کاری",
+        "سوانح، رزومه",
+        "معاش"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«معاش» به ترکی کدام است؟",
+      "options": [
+        "maaş",
+        "başvuru",
+        "iş görüşmesi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ekte» یعنی چه؟",
+      "speak": "ekte",
+      "options": [
+        "در پیوست",
+        "خواهش می‌کنم",
+        "با احترام"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«با احترام» به ترکی کدام است؟",
+      "options": [
+        "Sayın",
+        "rica ederim",
+        "Saygılarımla"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hayal» یعنی چه؟",
+      "speak": "hayal",
+      "options": [
+        "قصد دارم، فکر می‌کنم",
+        "کورس، دوره",
+        "رویا، آرزو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کورس، دوره» به ترکی کدام است؟",
+      "options": [
+        "kurs",
+        "hedef",
+        "düşünüyorum"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkiye'de okumayı düşünüyorum.» یعنی «قصد دارم در ترکیه درس بخوانم.».",
+      "speak": "Türkiye'de okumayı düşünüyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Neden bizimle çalışmak istiyorsunuz?» یعنی «قوی‌ترین جنبهٔ من کار گروهی است.».",
+      "speak": "Neden bizimle çalışmak istiyorsunuz?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «محترم (در نامه)»",
+      "answer": [
+        "sayın"
+      ]
+    }
+  ]
+}

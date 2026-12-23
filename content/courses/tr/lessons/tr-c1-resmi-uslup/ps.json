@@ -1,0 +1,112 @@
+{
+  "title": "رسمي او اداري سبک",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په رسمي لیک او متن کې: arz ederim (عرض کوم)، gereğini rica ederim (هیله ده اړین اقدام وشي)، د -iyor پر ځای -mektedir (yapılmaktadır = ترسره کېږي)، ilgili (اړوند)، hususunda (په اړه).",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "dilekçe",
+      "meaning": "عریضه، غوښتنلیک"
+    },
+    {
+      "emoji": "🙇",
+      "term": "arz ederim",
+      "meaning": "عرض کوم"
+    },
+    {
+      "emoji": "📎",
+      "term": "ilgili",
+      "meaning": "اړوند"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "hususunda",
+      "meaning": "په اړه، په باب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Gereğini saygılarımla arz ederim.",
+          "meaning": "په درنښت هیله کوم چې اړین اقدام وشي."
+        },
+        {
+          "text": "Başvurular ilgili birimde değerlendirilmektedir.",
+          "meaning": "غوښتنلیکونه په اړونده څانګه کې ارزول کېږي."
+        },
+        {
+          "text": "Bu husustaki bilgiler ekte sunulmuştur.",
+          "meaning": "په دې اړه معلومات په ضمیمه کې وړاندې شوي دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«dilekçe» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "عرض کوم",
+      "عریضه، غوښتنلیک",
+      "اړوند"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«عرض کوم» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ilgili",
+        "arz ederim",
+        "hususunda"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "hususunda",
+      "options": [
+        "عریضه، غوښتنلیک",
+        "عرض کوم",
+        "په اړه، په باب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gereğini saygılarımla arz ederim.» یعنې «غوښتنلیکونه په اړونده څانګه کې ارزول کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gereğini saygılarımla arz ederim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu husustaki bilgiler ekte sunulmuştur.» یعنې «په دې اړه معلومات په ضمیمه کې وړاندې شوي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu husustaki bilgiler ekte sunulmuştur.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اړوند»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ilgili"
+      ]
+    }
+  ]
+}

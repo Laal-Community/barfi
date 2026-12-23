@@ -1,0 +1,112 @@
+{
+  "title": "جستجوی خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در اعلان‌ها خانه را با تعداد اتاق و سالون می‌نویسند: 2+1 = دو اتاق و یک سالون. eşyalı = با فرنیچر. emlakçı = رهنمای معاملات. صفت فعلی -en برای توضیح: bahçesi olan bir ev (خانه‌ای که حویلی دارد).",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "ilan",
+      "meaning": "اعلان"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "emlakçı",
+      "meaning": "رهنمای معاملات"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "eşyalı",
+      "meaning": "با فرنیچر"
+    },
+    {
+      "emoji": "🚪",
+      "term": "2+1",
+      "meaning": "دو اتاق و یک سالون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Eşyalı bir 2+1 daire arıyoruz.",
+          "meaning": "یک آپارتمان دو اتاقه با فرنیچر می‌جوییم."
+        },
+        {
+          "text": "Kira ne kadar, aidat dahil mi?",
+          "meaning": "کرایه چقدر است، پول آپارتمان هم شامل است؟"
+        },
+        {
+          "text": "Daireyi ne zaman görebilirim?",
+          "meaning": "کی می‌توانم آپارتمان را ببینم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ilan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رهنمای معاملات",
+      "با فرنیچر",
+      "اعلان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رهنمای معاملات» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "eşyalı",
+        "emlakçı",
+        "2+1"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "2+1",
+      "options": [
+        "دو اتاق و یک سالون",
+        "اعلان",
+        "رهنمای معاملات"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eşyalı bir 2+1 daire arıyoruz.» یعنی «کرایه چقدر است، پول آپارتمان هم شامل است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Eşyalı bir 2+1 daire arıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Daireyi ne zaman görebilirim?» یعنی «کی می‌توانم آپارتمان را ببینم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Daireyi ne zaman görebilirim?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «با فرنیچر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "eşyalı"
+      ]
+    }
+  ]
+}

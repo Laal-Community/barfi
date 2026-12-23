@@ -1,0 +1,112 @@
+{
+  "title": "طبیعت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای «در … هست» بگو اسم + -da/-de + var: Dağda kar var (در کوه برف هست). بعد از ç، f، h، k، p، s، ş، t پسوند -ta/-te می‌شود: ağaçta.",
+  "concept": [
+    {
+      "emoji": "⛰️",
+      "term": "dağ",
+      "meaning": "کوه"
+    },
+    {
+      "emoji": "🏞️",
+      "term": "nehir",
+      "meaning": "دریا"
+    },
+    {
+      "emoji": "🌳",
+      "term": "ağaç",
+      "meaning": "درخت"
+    },
+    {
+      "emoji": "🌼",
+      "term": "çiçek",
+      "meaning": "گل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Afganistan'da çok dağ var.",
+          "meaning": "در افغانستان کوه زیاد است."
+        },
+        {
+          "text": "Nehrin yanında ağaçlar var.",
+          "meaning": "کنار دریا درخت‌ها هست."
+        },
+        {
+          "text": "Bahçede güzel çiçekler var.",
+          "meaning": "در باغ گل‌های زیبا هست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«dağ» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دریا",
+      "کوه",
+      "درخت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دریا» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ağaç",
+        "çiçek",
+        "nehir"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çiçek",
+      "options": [
+        "کوه",
+        "گل",
+        "دریا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Afganistan'da çok dağ var.» یعنی «کنار دریا درخت‌ها هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Afganistan'da çok dağ var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bahçede güzel çiçekler var.» یعنی «در باغ گل‌های زیبا هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bahçede güzel çiçekler var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «درخت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ağaç"
+      ]
+    }
+  ]
+}

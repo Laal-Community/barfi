@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: پیوند، نقل و صفت فعلی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "buna rağmen",
+        "با این وجود"
+      ],
+      [
+        "-diğini söyledi",
+        "گفت که ..."
+      ],
+      [
+        "okuyan",
+        "که می‌خواند"
+      ],
+      [
+        "bu yüzden",
+        "بنابراین، به همین دلیل"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «دختری که کتاب می‌خواند آیدا است.»",
+    "order": [
+      "Kitap",
+      "okuyan",
+      "kız",
+      "Aida'dır."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«bu yüzden» یعنی چه؟",
+      "speak": "bu yüzden",
+      "options": [
+        "علاوه بر این",
+        "بنابراین، به همین دلیل",
+        "هر چه بیشتر ..."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هر چه بیشتر ...» به ترکی کدام است؟",
+      "options": [
+        "buna rağmen",
+        "ayrıca",
+        "-dikçe"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«-eceğini söyledi» یعنی چه؟",
+      "speak": "-eceğini söyledi",
+      "options": [
+        "پرسید که آیا ...",
+        "گفت که ... خواهد کرد",
+        "نقل کردن، رساندن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نقل کردن، رساندن» به ترکی کدام است؟",
+      "options": [
+        "-diğini söyledi",
+        "-ip -mediğini sordu",
+        "aktarmak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«okuduğum» یعنی چه؟",
+      "speak": "okuduğum",
+      "options": [
+        "که (من) خواندم",
+        "که (ما) خواهیم رفت",
+        "کارمند، کسی که کار می‌کند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کارمند، کسی که کار می‌کند» به ترکی کدام است؟",
+      "options": [
+        "okuyan",
+        "gideceğimiz",
+        "çalışan"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün okuduğum kitap çok güzeldi.» یعنی «کتابی که دیروز خواندم خیلی خوب بود.».",
+      "speak": "Dün okuduğum kitap çok güzeldi.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yorgundu, buna rağmen çalışmaya devam etti.» یعنی «بس نیامد، به همین دلیل پیاده رفتیم.».",
+      "speak": "Yorgundu, buna rağmen çalışmaya devam etti.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گفت که ...»",
+      "answer": [
+        "-diğini söyledi"
+      ]
+    }
+  ]
+}

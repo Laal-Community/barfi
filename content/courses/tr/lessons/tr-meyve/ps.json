@@ -1,0 +1,112 @@
+{
+  "title": "مېوې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "جمع له -ler یا -lar سره جوړېږي (د غږیزو توريو همغږي): که وروستی غږیز e، i، ö، ü وي -ler (üzümler) او که a، ı، o، u وي -lar (elmalar).",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "elma",
+      "meaning": "مڼه"
+    },
+    {
+      "emoji": "🍌",
+      "term": "muz",
+      "meaning": "کېله"
+    },
+    {
+      "emoji": "🍊",
+      "term": "portakal",
+      "meaning": "مالټه"
+    },
+    {
+      "emoji": "🍇",
+      "term": "üzüm",
+      "meaning": "انګور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Herat'ın üzümleri çok tatlı.",
+          "meaning": "د هرات انګور ډېر خواږه دي."
+        },
+        {
+          "text": "Elma kırmızı.",
+          "meaning": "مڼه سره ده."
+        },
+        {
+          "text": "Muzları çok seviyorum.",
+          "meaning": "کېلې ډېرې خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elma» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کېله",
+      "مالټه",
+      "مڼه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کېله» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "portakal",
+        "muz",
+        "üzüm"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "üzüm",
+      "options": [
+        "مڼه",
+        "کېله",
+        "انګور"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat'ın üzümleri çok tatlı.» یعنې «مڼه سره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Herat'ın üzümleri çok tatlı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Muzları çok seviyorum.» یعنې «کېلې ډېرې خوښوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Muzları çok seviyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مالټه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "portakal"
+      ]
+    }
+  ]
+}

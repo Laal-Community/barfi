@@ -1,0 +1,112 @@
+{
+  "title": "مهرباني وکړئ او په ادب غوښتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ادب غوښتنه: رېښه + -ebilir/-abilir + misiniz? لکه Yardım edebilir misiniz? (مرسته کولای شئ؟). mi پوښتنه جوړوي او جلا لیکل کېږي. siz تر sen ډېر مؤدب دی.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "lütfen",
+      "meaning": "مهرباني وکړئ"
+    },
+    {
+      "emoji": "💐",
+      "term": "teşekkür ederim",
+      "meaning": "مننه"
+    },
+    {
+      "emoji": "🤝",
+      "term": "yardım edebilir misiniz?",
+      "meaning": "مرسته کولای شئ؟"
+    },
+    {
+      "emoji": "🔁",
+      "term": "tekrar edebilir misiniz?",
+      "meaning": "بیا یې ویلای شئ؟"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kapıyı açabilir misiniz?",
+          "meaning": "دروازه پرانیستلای شئ؟"
+        },
+        {
+          "text": "Daha yavaş konuşabilir misiniz, lütfen?",
+          "meaning": "مهرباني وکړئ، ورو خبرې کولای شئ؟"
+        },
+        {
+          "text": "Çok teşekkür ederim.",
+          "meaning": "ډېره مننه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«lütfen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مننه",
+      "مرسته کولای شئ؟",
+      "مهرباني وکړئ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مننه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "teşekkür ederim",
+        "yardım edebilir misiniz?",
+        "tekrar edebilir misiniz?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "tekrar edebilir misiniz?",
+      "options": [
+        "مهرباني وکړئ",
+        "مننه",
+        "بیا یې ویلای شئ؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kapıyı açabilir misiniz?» یعنې «مهرباني وکړئ، ورو خبرې کولای شئ؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kapıyı açabilir misiniz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çok teşekkür ederim.» یعنې «ډېره مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çok teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مرسته کولای شئ؟»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yardım edebilir misiniz?"
+      ]
+    }
+  ]
+}

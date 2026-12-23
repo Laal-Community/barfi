@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌های روزانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مصدر ترکی به -mek یا -mak ختم می‌شود. اگر واکهٔ آخر ریشه e، i، ö، ü باشد -mek (gitmek) و اگر a، ı، o، u باشد -mak (uyumak).",
+  "concept": [
+    {
+      "emoji": "🍽️",
+      "term": "yemek",
+      "meaning": "خوردن"
+    },
+    {
+      "emoji": "😴",
+      "term": "uyumak",
+      "meaning": "خوابیدن"
+    },
+    {
+      "emoji": "🚶",
+      "term": "gitmek",
+      "meaning": "رفتن"
+    },
+    {
+      "emoji": "📖",
+      "term": "öğrenmek",
+      "meaning": "آموختن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Türkçe öğreniyorum.",
+          "meaning": "ترکی می‌آموزم."
+        },
+        {
+          "text": "Biz okula gidiyoruz.",
+          "meaning": "ما به مکتب می‌رویم."
+        },
+        {
+          "text": "Bebek uyuyor.",
+          "meaning": "کودک خواب است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yemek» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خوابیدن",
+      "خوردن",
+      "رفتن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوابیدن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "uyumak",
+        "gitmek",
+        "öğrenmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "öğrenmek",
+      "options": [
+        "آموختن",
+        "خوردن",
+        "خوابیدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkçe öğreniyorum.» یعنی «ما به مکتب می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Türkçe öğreniyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bebek uyuyor.» یعنی «کودک خواب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bebek uyuyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «رفتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gitmek"
+      ]
+    }
+  ]
+}

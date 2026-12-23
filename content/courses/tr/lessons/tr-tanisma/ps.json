@@ -1,0 +1,112 @@
+{
+  "title": "معرفي کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د چا د معرفي لپاره ووایه: Bu Saad (دا سعد دی). د پېژندنې ځواب: Memnun oldum (خوښ شوم). Ben de یعنې «زه هم».",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "memnun oldum",
+      "meaning": "خوښ شوم"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "arkadaş",
+      "meaning": "ملګری"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "ښوونکی"
+    },
+    {
+      "emoji": "🎒",
+      "term": "öğrenci",
+      "meaning": "زده‌کوونکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu benim arkadaşım Saad.",
+          "meaning": "دا زما ملګری سعد دی."
+        },
+        {
+          "text": "Tanıştığımıza memnun oldum.",
+          "meaning": "ستاسو په پېژندلو خوښ شوم."
+        },
+        {
+          "text": "Ben de memnun oldum.",
+          "meaning": "زه هم خوښ شوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«memnun oldum» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ملګری",
+      "خوښ شوم",
+      "ښوونکی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ملګری» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "arkadaş",
+        "öğretmen",
+        "öğrenci"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "öğrenci",
+      "options": [
+        "زده‌کوونکی",
+        "خوښ شوم",
+        "ملګری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim arkadaşım Saad.» یعنې «ستاسو په پېژندلو خوښ شوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu benim arkadaşım Saad.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben de memnun oldum.» یعنې «زه هم خوښ شوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben de memnun oldum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښوونکی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "öğretmen"
+      ]
+    }
+  ]
+}

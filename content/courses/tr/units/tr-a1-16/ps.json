@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: موسمونه، طبیعت او څاروي",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "ilkbahar",
+        "پسرلی"
+      ],
+      [
+        "dağ",
+        "غر"
+      ],
+      [
+        "köpek",
+        "سپی"
+      ],
+      [
+        "yaz",
+        "دوبی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زید یو سپی لري.»",
+    "order": [
+      "Zaid'in",
+      "bir",
+      "köpeği",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«yaz» څه مانا لري؟",
+      "speak": "yaz",
+      "options": [
+        "منی",
+        "دوبی",
+        "ژمی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژمی» په ترکي کوم دی؟",
+      "options": [
+        "ilkbahar",
+        "kış",
+        "sonbahar"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nehir» څه مانا لري؟",
+      "speak": "nehir",
+      "options": [
+        "سیند",
+        "ونه",
+        "ګل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګل» په ترکي کوم دی؟",
+      "options": [
+        "çiçek",
+        "dağ",
+        "ağaç"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kedi» څه مانا لري؟",
+      "speak": "kedi",
+      "options": [
+        "مرغۍ",
+        "پیشو",
+        "آس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آس» په ترکي کوم دی؟",
+      "options": [
+        "at",
+        "köpek",
+        "kuş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kuşlar ağaçta.» یعنې «مرغۍ په ونه کې دي.».",
+      "speak": "Kuşlar ağaçta.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kışın Kabil çok soğuk.» یعنې «زما تر ټولو خوښ موسم پسرلی دی.».",
+      "speak": "Kışın Kabil çok soğuk.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غر»",
+      "answer": [
+        "dağ"
+      ]
+    }
+  ]
+}

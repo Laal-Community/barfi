@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Kışın dağlarda kar var.",
+      "meaning": {
+        "fa": "در زمستان در کوه‌ها برف هست.",
+        "ps": "په ژمي کې په غرونو کې واوره وي."
+      },
+      "wrong": [
+        "Kışın dağlerde kar var.",
+        "Kışın dağlarta kar var."
+      ]
+    },
+    {
+      "text": "Bahçede iki kedi var.",
+      "meaning": {
+        "fa": "در باغ دو پشک هست.",
+        "ps": "په باغ کې دوه پیشوګانې دي."
+      },
+      "wrong": [
+        "Bahçede iki kediler var.",
+        "Bahçeda iki kedi var."
+      ]
+    },
+    {
+      "text": "Yazın İzmir'e gidiyoruz.",
+      "meaning": {
+        "fa": "در تابستان به ازمیر می‌رویم.",
+        "ps": "په دوبي کې ازمیر ته ځو."
+      },
+      "wrong": [
+        "Yazın İzmir'a gidiyoruz.",
+        "Yazın İzmir'de gidiyoruz."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid'in ailesi ilkbaharda Bamyan'a gidiyor.",
+      "İlkbaharda Bamyan çok güzel.",
+      "Dağlar yüksek ve nehirler temiz.",
+      "Ağaçlarda kuşlar var.",
+      "Farid bir köyde atları görüyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Aile nereye gidiyor?",
+        "options": [
+          "Herat'a",
+          "Bamyan'a",
+          "İstanbul'a"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Ağaçlarda ne var?",
+        "options": [
+          "Kediler",
+          "Kuşlar",
+          "Atlar"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Farid köyde ne görüyor?",
+        "options": [
+          "Atları",
+          "Köpekleri",
+          "Çiçekleri"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

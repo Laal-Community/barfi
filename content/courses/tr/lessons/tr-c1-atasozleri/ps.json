@@ -1,0 +1,112 @@
+{
+  "title": "متلونه (atasözleri)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "atasözü بشپړه او پندوره جمله ده، deyim یوازې عبارت. ډېری یې د دري او پښتو متلونو په څېر دي: Damlaya damlaya göl olur (څاڅکی څاڅکی سیند جوړېږي).",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "Damlaya damlaya göl olur.",
+      "meaning": "څاڅکی څاڅکی سیند جوړېږي."
+    },
+    {
+      "emoji": "🔨",
+      "term": "Demir tavında dövülür.",
+      "meaning": "اوسپنه تر ګرمۍ پورې ټکول کېږي."
+    },
+    {
+      "emoji": "🤝",
+      "term": "Bir elin nesi var, iki elin sesi var.",
+      "meaning": "په یوه لاس چکچکه نه کېږي."
+    },
+    {
+      "emoji": "📜",
+      "term": "atasözü",
+      "meaning": "متل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Her gün on kelime öğren; damlaya damlaya göl olur.",
+          "meaning": "هره ورځ لس کلمې زده کړه؛ څاڅکی څاڅکی سیند جوړېږي."
+        },
+        {
+          "text": "Fırsat varken başvur, demir tavında dövülür.",
+          "meaning": "تر څو فرصت شته غوښتنلیک ورکړه، اوسپنه تر ګرمۍ پورې ټکول کېږي."
+        },
+        {
+          "text": "Bu işi birlikte yapmalıyız.",
+          "meaning": "دا کار باید یو ځای وکړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Damlaya damlaya göl olur.» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اوسپنه تر ګرمۍ پورې ټکول کېږي.",
+      "په یوه لاس چکچکه نه کېږي.",
+      "څاڅکی څاڅکی سیند جوړېږي."
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اوسپنه تر ګرمۍ پورې ټکول کېږي.» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Bir elin nesi var, iki elin sesi var.",
+        "Demir tavında dövülür.",
+        "atasözü"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "atasözü",
+      "options": [
+        "متل",
+        "څاڅکی څاڅکی سیند جوړېږي.",
+        "اوسپنه تر ګرمۍ پورې ټکول کېږي."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her gün on kelime öğren; damlaya damlaya göl olur.» یعنې «تر څو فرصت شته غوښتنلیک ورکړه، اوسپنه تر ګرمۍ پورې ټکول کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Her gün on kelime öğren; damlaya damlaya göl olur.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu işi birlikte yapmalıyız.» یعنې «دا کار باید یو ځای وکړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu işi birlikte yapmalıyız.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «په یوه لاس چکچکه نه کېږي.»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bir elin nesi var, iki elin sesi var."
+      ]
+    }
+  ]
+}

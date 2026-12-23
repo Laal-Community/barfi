@@ -1,0 +1,112 @@
+{
+  "title": "پایله اخیستل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د پای لپاره: Sonuç olarak ... / Kısacası ... / Tüm bu nedenlerle ... د وروستي وړاندیز لپاره: -meli (باید) یا -mesi gerekir. په پایله کې خپل نظر بیا لنډ ووایه، نوی دلیل مه راوړه.",
+  "concept": [
+    {
+      "emoji": "🏁",
+      "term": "sonuç olarak",
+      "meaning": "په پایله کې"
+    },
+    {
+      "emoji": "✂️",
+      "term": "kısacası",
+      "meaning": "په لنډ ډول"
+    },
+    {
+      "emoji": "📚",
+      "term": "tüm bu nedenlerle",
+      "meaning": "د دې ټولو لاملونو له امله"
+    },
+    {
+      "emoji": "🧭",
+      "term": "-mesi gerekir",
+      "meaning": "اړینه ده چې ..."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Sonuç olarak, teknoloji akıllıca kullanılmalıdır.",
+          "meaning": "په پایله کې، ټکنالوژي باید په هوښیارۍ وکارول شي."
+        },
+        {
+          "text": "Kısacası, her iki tarafın da haklı yönleri var.",
+          "meaning": "په لنډ ډول، دواړه خواوې سم ټکي لري."
+        },
+        {
+          "text": "Devletin bu konuda adım atması gerekir.",
+          "meaning": "اړینه ده چې دولت په دې اړه ګام پورته کړي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sonuç olarak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په پایله کې",
+      "په لنډ ډول",
+      "د دې ټولو لاملونو له امله"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په لنډ ډول» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "tüm bu nedenlerle",
+        "-mesi gerekir",
+        "kısacası"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "-mesi gerekir",
+      "options": [
+        "په پایله کې",
+        "اړینه ده چې ...",
+        "په لنډ ډول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sonuç olarak, teknoloji akıllıca kullanılmalıdır.» یعنې «په لنډ ډول، دواړه خواوې سم ټکي لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sonuç olarak, teknoloji akıllıca kullanılmalıdır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Devletin bu konuda adım atması gerekir.» یعنې «اړینه ده چې دولت په دې اړه ګام پورته کړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Devletin bu konuda adım atması gerekir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د دې ټولو لاملونو له امله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tüm bu nedenlerle"
+      ]
+    }
+  ]
+}

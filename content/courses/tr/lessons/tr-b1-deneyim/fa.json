@@ -1,0 +1,112 @@
+{
+  "title": "تجربه‌ها با -dı و hiç",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "گذشتهٔ دیده‌شده با -dı/-di/-du/-dü (و بعد از ç f h k p s ş t: -tı/-ti/-tu/-tü) طبق هماهنگی واکه‌ها: gittim، okudum، çalıştım. برای پرسیدن تجربه: Hiç ... -dın mı? و جواب: Daha önce hiç ... -madım.",
+  "concept": [
+    {
+      "emoji": "✈️",
+      "term": "hiç",
+      "meaning": "هیچ وقت، تا حالا (در سؤال)"
+    },
+    {
+      "emoji": "🔙",
+      "term": "daha önce",
+      "meaning": "قبلاً، پیش از این"
+    },
+    {
+      "emoji": "🎓",
+      "term": "deneyim",
+      "meaning": "تجربه"
+    },
+    {
+      "emoji": "📦",
+      "term": "taşınmak",
+      "meaning": "کوچ کردن، خانه عوض کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Hiç İstanbul'a gittin mi?",
+          "meaning": "تا حالا به استانبول رفته‌ای؟"
+        },
+        {
+          "text": "Farid Herat'ta üniversite okudu.",
+          "meaning": "فرید در هرات پوهنتون خواند."
+        },
+        {
+          "text": "Geçen yıl Ankara'ya taşındık.",
+          "meaning": "سال گذشته به انقره کوچ کردیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hiç» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "قبلاً، پیش از این",
+      "تجربه",
+      "هیچ وقت، تا حالا (در سؤال)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قبلاً، پیش از این» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "deneyim",
+        "taşınmak",
+        "daha önce"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "taşınmak",
+      "options": [
+        "هیچ وقت، تا حالا (در سؤال)",
+        "کوچ کردن، خانه عوض کردن",
+        "قبلاً، پیش از این"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hiç İstanbul'a gittin mi?» یعنی «فرید در هرات پوهنتون خواند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hiç İstanbul'a gittin mi?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen yıl Ankara'ya taşındık.» یعنی «سال گذشته به انقره کوچ کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Geçen yıl Ankara'ya taşındık.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «تجربه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "deneyim"
+      ]
+    }
+  ]
+}

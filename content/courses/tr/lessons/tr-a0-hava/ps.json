@@ -1,0 +1,112 @@
+{
+  "title": "لمر، باران، باد",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "hava یعنې هوا. وپوښته: Hava nasıl? (هوا څنګه ده؟). Yağmur yağıyor یعنې باران وریږي.",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "güneş",
+      "meaning": "لمر"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "yağmur",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "💨",
+      "term": "rüzgâr",
+      "meaning": "باد"
+    },
+    {
+      "emoji": "🥶",
+      "term": "soğuk",
+      "meaning": "سوړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün hava güneşli.",
+          "meaning": "نن هوا لمرینه ده."
+        },
+        {
+          "text": "Kabil'de yağmur yağıyor.",
+          "meaning": "په کابل کې باران وریږي."
+        },
+        {
+          "text": "Rüzgâr soğuk.",
+          "meaning": "باد سوړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«güneş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "باران",
+      "لمر",
+      "باد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باران» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "rüzgâr",
+        "yağmur",
+        "soğuk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "soğuk",
+      "options": [
+        "سوړ",
+        "لمر",
+        "باران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün hava güneşli.» یعنې «په کابل کې باران وریږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün hava güneşli.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rüzgâr soğuk.» یعنې «باد سوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Rüzgâr soğuk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «باد»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "rüzgâr"
+      ]
+    }
+  ]
+}

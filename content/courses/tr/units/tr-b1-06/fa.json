@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: خانه و همسایه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "ilan",
+        "اعلان"
+      ],
+      [
+        "kira sözleşmesi",
+        "قرارداد کرایه"
+      ],
+      [
+        "apartman",
+        "ساختمان آپارتمانی"
+      ],
+      [
+        "emlakçı",
+        "رهنمای معاملات"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «لطفاً شب دیروقت سروصدا نکنید.»",
+    "order": [
+      "Gece",
+      "geç",
+      "saatte",
+      "gürültü",
+      "yapmayın",
+      "lütfen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«emlakçı» یعنی چه؟",
+      "speak": "emlakçı",
+      "options": [
+        "با فرنیچر",
+        "دو اتاق و یک سالون",
+        "رهنمای معاملات"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دو اتاق و یک سالون» به ترکی کدام است؟",
+      "options": [
+        "2+1",
+        "ilan",
+        "eşyalı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«depozito» یعنی چه؟",
+      "speak": "depozito",
+      "options": [
+        "پول مصارف آپارتمان",
+        "پول ضمانت",
+        "صاحب‌خانه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صاحب‌خانه» به ترکی کدام است؟",
+      "options": [
+        "ev sahibi",
+        "kira sözleşmesi",
+        "aidat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yönetici» یعنی چه؟",
+      "speak": "yönetici",
+      "options": [
+        "همسایه",
+        "سروصدا",
+        "مدیر ساختمان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سروصدا» به ترکی کدام است؟",
+      "options": [
+        "apartman",
+        "gürültü",
+        "komşu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çöpleri sabah dışarı çıkarabilir misiniz?» یعنی «می‌توانید زباله‌ها را صبح بیرون بگذارید؟».",
+      "speak": "Çöpleri sabah dışarı çıkarabilir misiniz?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eşyalı bir 2+1 daire arıyoruz.» یعنی «کی می‌توانم آپارتمان را ببینم؟».",
+      "speak": "Eşyalı bir 2+1 daire arıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قرارداد کرایه»",
+      "answer": [
+        "kira sözleşmesi"
+      ]
+    }
+  ]
+}

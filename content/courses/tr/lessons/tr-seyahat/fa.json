@@ -1,0 +1,112 @@
+{
+  "title": "تکت، بکس و طیاره",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای سفر: bilet almak (تکت گرفتن)، gidiş-dönüş (رفت و برگشت). «Saat kaçta?» یعنی ساعت چند؟ و «kalkmak» برای حرکت طیاره و بس هم می‌آید.",
+  "concept": [
+    {
+      "emoji": "🎫",
+      "term": "bilet",
+      "meaning": "تکت"
+    },
+    {
+      "emoji": "🧳",
+      "term": "bavul",
+      "meaning": "بکس سفری"
+    },
+    {
+      "emoji": "🛫",
+      "term": "havalimanı",
+      "meaning": "میدان هوایی"
+    },
+    {
+      "emoji": "✈️",
+      "term": "uçak",
+      "meaning": "طیاره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İzmir'e bir bilet istiyorum.",
+          "meaning": "یک تکت به ازمیر می‌خواهم."
+        },
+        {
+          "text": "Uçak saat kaçta kalkıyor?",
+          "meaning": "طیاره ساعت چند پرواز می‌کند؟"
+        },
+        {
+          "text": "Bavulum çok ağır.",
+          "meaning": "بکس سفری‌ام خیلی سنگین است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bilet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بکس سفری",
+      "میدان هوایی",
+      "تکت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بکس سفری» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "havalimanı",
+        "bavul",
+        "uçak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "uçak",
+      "options": [
+        "تکت",
+        "بکس سفری",
+        "طیاره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İzmir'e bir bilet istiyorum.» یعنی «طیاره ساعت چند پرواز می‌کند؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İzmir'e bir bilet istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bavulum çok ağır.» یعنی «بکس سفری‌ام خیلی سنگین است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bavulum çok ağır.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «میدان هوایی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "havalimanı"
+      ]
+    }
+  ]
+}

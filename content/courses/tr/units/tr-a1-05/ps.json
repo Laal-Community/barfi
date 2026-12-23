@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: عمر، رنګ، bu او şu او o",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "yaş",
+        "عمر"
+      ],
+      [
+        "kırmızı",
+        "سور"
+      ],
+      [
+        "bu",
+        "دا (نږدې)"
+      ],
+      [
+        "genç",
+        "ځوان"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا یو کتاب دی.»",
+    "order": [
+      "Bu",
+      "bir",
+      "kitap."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«genç» څه مانا لري؟",
+      "speak": "genç",
+      "options": [
+        "ځوان",
+        "زوړ",
+        "ماشوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماشوم» په ترکي کوم دی؟",
+      "options": [
+        "yaş",
+        "yaşlı",
+        "çocuk"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«mavi» څه مانا لري؟",
+      "speak": "mavi",
+      "options": [
+        "زرغون",
+        "شین",
+        "سپین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په ترکي کوم دی؟",
+      "options": [
+        "beyaz",
+        "kırmızı",
+        "yeşil"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«şu» څه مانا لري؟",
+      "speak": "şu",
+      "options": [
+        "هغه (لږ لرې)",
+        "هغه (ډېر لرې)",
+        "یو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یو» په ترکي کوم دی؟",
+      "options": [
+        "bu",
+        "bir",
+        "o"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu bir kitap.» یعنې «دا یو کتاب دی.».",
+      "speak": "Bu bir kitap.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kaç yaşındasın?» یعنې «ګلناز دولس کلنه ده.».",
+      "speak": "Kaç yaşındasın?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «سور»",
+      "answer": [
+        "kırmızı"
+      ]
+    }
+  ]
+}

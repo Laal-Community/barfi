@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: لباس و هوا",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "gömlek",
+        "پیراهن"
+      ],
+      [
+        "giymek",
+        "پوشیدن"
+      ],
+      [
+        "hava",
+        "هوا"
+      ],
+      [
+        "pantolon",
+        "پتلون"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز هوا آفتابی است.»",
+    "order": [
+      "Bugün",
+      "hava",
+      "güneşli."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«pantolon» یعنی چه؟",
+      "speak": "pantolon",
+      "options": [
+        "بوت",
+        "کرتی",
+        "پتلون"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کرتی» به ترکی کدام است؟",
+      "options": [
+        "ceket",
+        "gömlek",
+        "ayakkabı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«çıkarmak» یعنی چه؟",
+      "speak": "çıkarmak",
+      "options": [
+        "به سر یا چشم کردن (کلاه، عینک)",
+        "از تن کشیدن",
+        "سردی خوردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سردی خوردن» به ترکی کدام است؟",
+      "options": [
+        "giymek",
+        "takmak",
+        "üşümek"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«güneşli» یعنی چه؟",
+      "speak": "güneşli",
+      "options": [
+        "باران",
+        "آفتابی",
+        "برف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برف» به ترکی کدام است؟",
+      "options": [
+        "hava",
+        "kar",
+        "yağmur"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yağmur yağıyor.» یعنی «باران می‌بارد.».",
+      "speak": "Yağmur yağıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beyaz bir gömlek istiyorum.» یعنی «بوت‌هایم نو است.».",
+      "speak": "Beyaz bir gömlek istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پوشیدن»",
+      "answer": [
+        "giymek"
+      ]
+    }
+  ]
+}

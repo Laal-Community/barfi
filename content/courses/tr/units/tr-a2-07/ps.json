@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: وړکتون، زده کړه او بیمه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "kreş",
+        "وړکتون"
+      ],
+      [
+        "sınav",
+        "ازموینه"
+      ],
+      [
+        "sigorta",
+        "بیمه"
+      ],
+      [
+        "anaokulu",
+        "د ښوونځي مخکې ټولګی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «روغتیايي بیمه لرئ؟»",
+    "order": [
+      "Sağlık",
+      "sigortanız",
+      "var",
+      "mı?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«anaokulu» څه مانا لري؟",
+      "speak": "anaokulu",
+      "options": [
+        "د ماشوم ساتونکې",
+        "د ښوونځي مخکې ټولګی",
+        "د زده کوونکي سرپرست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د زده کوونکي سرپرست» په ترکي کوم دی؟",
+      "options": [
+        "veli",
+        "kreş",
+        "bakıcı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«üniversite» څه مانا لري؟",
+      "speak": "üniversite",
+      "options": [
+        "بورس",
+        "نمره",
+        "پوهنتون"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نمره» په ترکي کوم دی؟",
+      "options": [
+        "sınav",
+        "not",
+        "burs"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sağlık sigortası» څه مانا لري؟",
+      "speak": "sağlık sigortası",
+      "options": [
+        "د بیمې سند",
+        "میاشتنۍ ورکړه",
+        "روغتیايي بیمه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«میاشتنۍ ورکړه» په ترکي کوم دی؟",
+      "options": [
+        "sigorta",
+        "poliçe",
+        "aylık ödeme"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sigorta ayda ne kadar?» یعنې «بیمه په میاشت کې څومره ده؟».",
+      "speak": "Sigorta ayda ne kadar?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Oğlum her sabah kreşe gidiyor.» یعنې «سبا د والدینو غونډه ده.».",
+      "speak": "Oğlum her sabah kreşe gidiyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ازموینه»",
+      "answer": [
+        "sınav"
+      ]
+    }
+  ]
+}

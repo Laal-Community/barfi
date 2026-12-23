@@ -1,0 +1,112 @@
+{
+  "title": "Ç، D، E",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Ç (چې لاندې یې کوچنۍ لکۍ ده) د «چ» په شان دی: çay یعنې چای. D «دِه» او E «اِ». په ترکي کې کلمه هماغسې لولې لکه څنګه چې لیکل شوې.",
+  "concept": [
+    {
+      "emoji": "🍵",
+      "term": "Ç – çay",
+      "meaning": "Ç (چِه): چای"
+    },
+    {
+      "emoji": "👜",
+      "term": "Ç – çanta",
+      "meaning": "Ç (چِه): بکس"
+    },
+    {
+      "emoji": "📓",
+      "term": "D – defter",
+      "meaning": "D (دِه): کتابچه"
+    },
+    {
+      "emoji": "🏡",
+      "term": "E – ev",
+      "meaning": "E (اِ): کور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Çay çok sıcak.",
+          "meaning": "چای ډېره ګرمه ده."
+        },
+        {
+          "text": "Bu benim çantam.",
+          "meaning": "دا زما بکس دی."
+        },
+        {
+          "text": "Ev çok güzel.",
+          "meaning": "کور ډېر ښکلی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ç – çay» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "Ç (چِه): بکس",
+      "Ç (چِه): چای",
+      "D (دِه): کتابچه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Ç (چِه): بکس» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ç – çanta",
+        "D – defter",
+        "E – ev"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "E – ev",
+      "options": [
+        "E (اِ): کور",
+        "Ç (چِه): چای",
+        "Ç (چِه): بکس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çay çok sıcak.» یعنې «دا زما بکس دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çay çok sıcak.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ev çok güzel.» یعنې «کور ډېر ښکلی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ev çok güzel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «D (دِه): کتابچه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "d – defter"
+      ]
+    }
+  ]
+}

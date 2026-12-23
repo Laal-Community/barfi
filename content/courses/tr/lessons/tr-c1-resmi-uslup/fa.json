@@ -1,0 +1,112 @@
+{
+  "title": "سبک رسمی و اداری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در نامه و متن رسمی: arz ederim (عرض می‌کنم)، gereğini rica ederim (خواهشمندم اقدام لازم شود)، -mektedir به جای -iyor (yapılmaktadır = انجام می‌شود)، ilgili (مربوط)، hususunda (در مورد).",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "dilekçe",
+      "meaning": "عریضه، درخواست‌نامه"
+    },
+    {
+      "emoji": "🙇",
+      "term": "arz ederim",
+      "meaning": "عرض می‌کنم"
+    },
+    {
+      "emoji": "📎",
+      "term": "ilgili",
+      "meaning": "مربوط"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "hususunda",
+      "meaning": "در مورد، دربارهٔ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Gereğini saygılarımla arz ederim.",
+          "meaning": "با احترام خواهشمندم اقدام لازم شود."
+        },
+        {
+          "text": "Başvurular ilgili birimde değerlendirilmektedir.",
+          "meaning": "درخواست‌ها در بخش مربوط بررسی می‌شوند."
+        },
+        {
+          "text": "Bu husustaki bilgiler ekte sunulmuştur.",
+          "meaning": "معلومات در این مورد در پیوست تقدیم شده است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«dilekçe» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "عرض می‌کنم",
+      "عریضه، درخواست‌نامه",
+      "مربوط"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«عرض می‌کنم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ilgili",
+        "arz ederim",
+        "hususunda"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "hususunda",
+      "options": [
+        "عریضه، درخواست‌نامه",
+        "عرض می‌کنم",
+        "در مورد، دربارهٔ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gereğini saygılarımla arz ederim.» یعنی «درخواست‌ها در بخش مربوط بررسی می‌شوند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gereğini saygılarımla arz ederim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu husustaki bilgiler ekte sunulmuştur.» یعنی «معلومات در این مورد در پیوست تقدیم شده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu husustaki bilgiler ekte sunulmuştur.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مربوط»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ilgili"
+      ]
+    }
+  ]
+}

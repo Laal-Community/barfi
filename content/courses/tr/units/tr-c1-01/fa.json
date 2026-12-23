@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: نرم، دقیق و مؤدب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "bildiğim kadarıyla",
+        "تا جایی که می‌دانم"
+      ],
+      [
+        "asıl",
+        "اصلی، مهم‌ترین"
+      ],
+      [
+        "haklısınız, ancak",
+        "حق با شماست، اما"
+      ],
+      [
+        "görünüyor",
+        "به نظر می‌رسد"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «حق با شماست، اما باید هزینه را هم در نظر بگیریم.»",
+    "order": [
+      "Haklısınız,",
+      "ancak",
+      "maliyeti",
+      "de",
+      "düşünmeliyiz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«görünüyor» یعنی چه؟",
+      "speak": "görünüyor",
+      "options": [
+        "به نظر می‌رسد",
+        "ممکن است",
+        "باید چنین باشد (حدس)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باید چنین باشد (حدس)» به ترکی کدام است؟",
+      "options": [
+        "olsa gerek",
+        "bildiğim kadarıyla",
+        "olabilir"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«özellikle» یعنی چه؟",
+      "speak": "özellikle",
+      "options": [
+        "به‌ویژه، مخصوصاً",
+        "شخصاً",
+        "قطعاً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«قطعاً» به ترکی کدام است؟",
+      "options": [
+        "asıl",
+        "bizzat",
+        "kesinlikle"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öneride bulunmak» یعنی چه؟",
+      "speak": "öneride bulunmak",
+      "options": [
+        "پیشنهاد کردن (رسمی)",
+        "شاید هم",
+        "دوباره بررسی کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوباره بررسی کردن» به ترکی کدام است؟",
+      "options": [
+        "haklısınız, ancak",
+        "belki de",
+        "yeniden gözden geçirmek"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir öneride bulunabilir miyim?» یعنی «می‌توانم پیشنهادی بدهم؟».",
+      "speak": "Bir öneride bulunabilir miyim?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildiğim kadarıyla toplantı ertelendi.» یعنی «این تفاوت ممکن است از دلایل اقتصادی ناشی شود.».",
+      "speak": "Bildiğim kadarıyla toplantı ertelendi.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «اصلی، مهم‌ترین»",
+      "answer": [
+        "asıl"
+      ]
+    }
+  ]
+}

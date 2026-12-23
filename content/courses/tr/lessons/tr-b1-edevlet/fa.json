@@ -1,0 +1,112 @@
+{
+  "title": "e-Devlet: ادارهٔ آنلاین",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در e-Devlet بسیاری از کارهای اداری را آنلاین انجام می‌دهی. رمز (şifre) را از PTT با کارت شناسایی می‌گیری. giriş yapmak = وارد شدن، sorgulamak = جستجو و بررسی کردن.",
+  "concept": [
+    {
+      "emoji": "💻",
+      "term": "e-Devlet",
+      "meaning": "دولت الکترونیکی"
+    },
+    {
+      "emoji": "🔑",
+      "term": "şifre",
+      "meaning": "رمز"
+    },
+    {
+      "emoji": "🚪",
+      "term": "giriş yapmak",
+      "meaning": "وارد شدن (به سیستم)"
+    },
+    {
+      "emoji": "🔎",
+      "term": "sorgulamak",
+      "meaning": "استعلام کردن، بررسی کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "e-Devlet şifremi PTT'den aldım.",
+          "meaning": "رمز e-Devlet را از PTT گرفتم."
+        },
+        {
+          "text": "Önce sisteme giriş yapmanız lazım.",
+          "meaning": "اول باید وارد سیستم شوید."
+        },
+        {
+          "text": "Başvurumu internetten sorguladım.",
+          "meaning": "درخواستم را از انترنت بررسی کردم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«e-Devlet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رمز",
+      "وارد شدن (به سیستم)",
+      "دولت الکترونیکی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رمز» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "giriş yapmak",
+        "sorgulamak",
+        "şifre"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sorgulamak",
+      "options": [
+        "استعلام کردن، بررسی کردن",
+        "دولت الکترونیکی",
+        "رمز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«e-Devlet şifremi PTT'den aldım.» یعنی «اول باید وارد سیستم شوید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "e-Devlet şifremi PTT'den aldım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başvurumu internetten sorguladım.» یعنی «درخواستم را از انترنت بررسی کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Başvurumu internetten sorguladım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «وارد شدن (به سیستم)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "giriş yapmak"
+      ]
+    }
+  ]
+}

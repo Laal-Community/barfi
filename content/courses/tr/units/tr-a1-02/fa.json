@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: آشنایی با دیگران",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Afganistan",
+        "افغانستان"
+      ],
+      [
+        "sen",
+        "تو"
+      ],
+      [
+        "memnun oldum",
+        "خوشوقت شدم"
+      ],
+      [
+        "Türkiye",
+        "ترکیه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این دوستم سعد است.»",
+    "order": [
+      "Bu",
+      "benim",
+      "arkadaşım",
+      "Saad."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Türkiye» یعنی چه؟",
+      "speak": "Türkiye",
+      "options": [
+        "شهر",
+        "کشور",
+        "ترکیه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کشور» به ترکی کدام است؟",
+      "options": [
+        "ülke",
+        "Afganistan",
+        "şehir"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«siz» یعنی چه؟",
+      "speak": "siz",
+      "options": [
+        "شما (مؤدبانه)",
+        "آقا",
+        "خانم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خانم» به ترکی کدام است؟",
+      "options": [
+        "sen",
+        "Hanım",
+        "Bey"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«arkadaş» یعنی چه؟",
+      "speak": "arkadaş",
+      "options": [
+        "معلم",
+        "دوست",
+        "شاگرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شاگرد» به ترکی کدام است؟",
+      "options": [
+        "memnun oldum",
+        "öğrenci",
+        "öğretmen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tanıştığımıza memnun oldum.» یعنی «از آشنایی با شما خوشوقتم.».",
+      "speak": "Tanıştığımıza memnun oldum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nerelisin?» یعنی «فرید هراتی است، زهرا کابلی.».",
+      "speak": "Nerelisin?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «تو»",
+      "answer": [
+        "sen"
+      ]
+    }
+  ]
+}

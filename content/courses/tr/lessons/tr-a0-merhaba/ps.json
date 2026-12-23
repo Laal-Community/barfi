@@ -1,0 +1,112 @@
+{
+  "title": "سلام او په مخه دې ښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Merhaba د ټولو لپاره دی. Günaydın سهار ویل کېږي. څوک چې ځي وايي Hoşça kal او څوک چې پاتې کېږي ځواب ورکوي Güle güle.",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Merhaba",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Günaydın",
+      "meaning": "سهار مو په خیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Hoşça kal",
+      "meaning": "په مخه دې ښه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Teşekkürler",
+      "meaning": "مننه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Merhaba, ben Aida.",
+          "meaning": "سلام، زه عایده یم."
+        },
+        {
+          "text": "Günaydın, Zaid Bey!",
+          "meaning": "سهار مو په خیر، ښاغلی زید!"
+        },
+        {
+          "text": "Teşekkürler, hoşça kal!",
+          "meaning": "مننه، په مخه دې ښه!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Merhaba» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سهار مو په خیر",
+      "سلام",
+      "په مخه دې ښه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سهار مو په خیر» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Hoşça kal",
+        "Günaydın",
+        "Teşekkürler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Teşekkürler",
+      "options": [
+        "مننه",
+        "سلام",
+        "سهار مو په خیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Aida.» یعنې «سهار مو په خیر، ښاغلی زید!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Merhaba, ben Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Teşekkürler, hoşça kal!» یعنې «مننه، په مخه دې ښه!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Teşekkürler, hoşça kal!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «په مخه دې ښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hoşça kal"
+      ]
+    }
+  ]
+}

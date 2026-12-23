@@ -1,0 +1,112 @@
+{
+  "title": "د «یم، یې، دی» وروستاړي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«یم، یې، دی» په ترکي کې جلا فعل نه دی، وروستاړی دی او د جملې په پای کې راځي: öğrenci-yim (زده‌کوونکی یم)، doktor-sun (ډاکټر یې)، o doktor(dur). وروستاړی له وروستي غږ سره برابرېږي: -ım/-im/-um/-üm؛ له غږلرونکي وروسته y راځي: öğrenciyim. جمع: -(y)ız، -sınız، -ler.",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "öğrenci",
+      "meaning": "زده‌کوونکی"
+    },
+    {
+      "emoji": "🩺",
+      "term": "doktor",
+      "meaning": "ډاکټر"
+    },
+    {
+      "emoji": "😴",
+      "term": "yorgun",
+      "meaning": "ستړی"
+    },
+    {
+      "emoji": "😄",
+      "term": "mutlu",
+      "meaning": "خوشاله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben öğrenciyim.",
+          "meaning": "زه زده‌کوونکی یم."
+        },
+        {
+          "text": "Sen doktorsun.",
+          "meaning": "ته ډاکټر یې."
+        },
+        {
+          "text": "Biz bugün çok mutluyuz.",
+          "meaning": "موږ نن ډېر خوشاله یو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öğrenci» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زده‌کوونکی",
+      "ډاکټر",
+      "ستړی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ډاکټر» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yorgun",
+        "doktor",
+        "mutlu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "mutlu",
+      "options": [
+        "خوشاله",
+        "زده‌کوونکی",
+        "ډاکټر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben öğrenciyim.» یعنې «ته ډاکټر یې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben öğrenciyim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Biz bugün çok mutluyuz.» یعنې «موږ نن ډېر خوشاله یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Biz bugün çok mutluyuz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ستړی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yorgun"
+      ]
+    }
+  ]
+}

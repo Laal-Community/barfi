@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: زندگی روزمره",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "randevu",
+        "نوبت، وقت ملاقات"
+      ],
+      [
+        "sigorta",
+        "بیمه"
+      ],
+      [
+        "okul kaydı",
+        "ثبت‌نام مکتب"
+      ],
+      [
+        "aile hekimi",
+        "داکتر فامیلی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «می‌خواهم دخترم را در مکتب ثبت‌نام کنم.»",
+    "order": [
+      "Kızımı",
+      "okula",
+      "kaydettirmek",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«aile hekimi» یعنی چه؟",
+      "speak": "aile hekimi",
+      "options": [
+        "شفاخانه",
+        "نسخه",
+        "داکتر فامیلی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نسخه» به ترکی کدام است؟",
+      "options": [
+        "reçete",
+        "randevu",
+        "hastane"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«SGK» یعنی چه؟",
+      "speak": "SGK",
+      "options": [
+        "بیمه‌شده",
+        "ادارهٔ تأمین اجتماعی",
+        "سهم پرداخت بیمار"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سهم پرداخت بیمار» به ترکی کدام است؟",
+      "options": [
+        "katkı payı",
+        "sigorta",
+        "sigortalı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«veli» یعنی چه؟",
+      "speak": "veli",
+      "options": [
+        "سرپرست، ولی طفل",
+        "صنف آمادگی",
+        "معلم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«معلم» به ترکی کدام است؟",
+      "options": [
+        "okul kaydı",
+        "öğretmen",
+        "ana sınıfı"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kayıt için kimlik ve adres belgesi gerekiyor.» یعنی «برای ثبت‌نام تذکره و سند آدرس لازم است.».",
+      "speak": "Kayıt için kimlik ve adres belgesi gerekiyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«MHRS'den göz doktoruna randevu aldım.» یعنی «داکتر برایم نسخه نوشت.».",
+      "speak": "MHRS'den göz doktoruna randevu aldım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بیمه»",
+      "answer": [
+        "sigorta"
+      ]
+    }
+  ]
+}

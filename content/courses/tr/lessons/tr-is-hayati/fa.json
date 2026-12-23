@@ -1,0 +1,112 @@
+{
+  "title": "کار و آموزش من",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای گفتن سابقه: … yıl çalıştım، …-den mezun oldum. «… olarak» یعنی «به عنوان»: öğretmen olarak. «-den beri» یعنی از … تا حالا: 2020'den beri.",
+  "concept": [
+    {
+      "emoji": "🎓",
+      "term": "mezun olmak",
+      "meaning": "فارغ شدن"
+    },
+    {
+      "emoji": "📝",
+      "term": "iş başvurusu",
+      "meaning": "درخواست کار"
+    },
+    {
+      "emoji": "💵",
+      "term": "maaş",
+      "meaning": "معاش"
+    },
+    {
+      "emoji": "🧰",
+      "term": "deneyim",
+      "meaning": "تجربه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kabil Üniversitesinden mezun oldum.",
+          "meaning": "از پوهنتون کابل فارغ شدم."
+        },
+        {
+          "text": "Beş yıl öğretmen olarak çalıştım.",
+          "meaning": "پنج سال به عنوان معلم کار کردم."
+        },
+        {
+          "text": "Dün bir iş başvurusu yaptım.",
+          "meaning": "دیروز برای یک کار درخواست دادم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mezun olmak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "درخواست کار",
+      "معاش",
+      "فارغ شدن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«درخواست کار» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "maaş",
+        "deneyim",
+        "iş başvurusu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "deneyim",
+      "options": [
+        "فارغ شدن",
+        "درخواست کار",
+        "تجربه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil Üniversitesinden mezun oldum.» یعنی «پنج سال به عنوان معلم کار کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabil Üniversitesinden mezun oldum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün bir iş başvurusu yaptım.» یعنی «دیروز برای یک کار درخواست دادم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dün bir iş başvurusu yaptım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «معاش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "maaş"
+      ]
+    }
+  ]
+}

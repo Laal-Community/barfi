@@ -1,0 +1,112 @@
+{
+  "title": "T و U",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "T «تِه» و U «او». ترکی معمولاً اسم را اول و فعل را آخر جمله می‌گذارد.",
+  "concept": [
+    {
+      "emoji": "⚽",
+      "term": "T – top",
+      "meaning": "T (تِه): توپ"
+    },
+    {
+      "emoji": "🐔",
+      "term": "T – tavuk",
+      "meaning": "T (تِه): مرغ"
+    },
+    {
+      "emoji": "✈️",
+      "term": "U – uçak",
+      "meaning": "U (او): طیاره"
+    },
+    {
+      "emoji": "🌾",
+      "term": "U – un",
+      "meaning": "U (او): آرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Uçak çok büyük.",
+          "meaning": "طیاره خیلی بزرگ است."
+        },
+        {
+          "text": "Top kırmızı.",
+          "meaning": "توپ سرخ است."
+        },
+        {
+          "text": "Tavuk bahçede.",
+          "meaning": "مرغ در باغ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«T – top» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "T (تِه): مرغ",
+      "U (او): طیاره",
+      "T (تِه): توپ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«T (تِه): مرغ» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "T – tavuk",
+        "U – uçak",
+        "U – un"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "U – un",
+      "options": [
+        "T (تِه): توپ",
+        "U (او): آرد",
+        "T (تِه): مرغ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Uçak çok büyük.» یعنی «توپ سرخ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Uçak çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tavuk bahçede.» یعنی «مرغ در باغ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Tavuk bahçede.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «U (او): طیاره»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "u – uçak"
+      ]
+    }
+  ]
+}

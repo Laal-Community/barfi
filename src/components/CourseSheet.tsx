@@ -52,7 +52,7 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
         <header className="cs-head">
           <h2>{t.courses[id][1]}</h2>
           <p>{t.courses[id][2]}</p>
-          <div className="cs-totals">{course.sections.length > 1 && <span>{t.sectionsN(fd(course.sections.length))}</span>}<span>{t.unitsN(fd(course.groups.length))}</span><span>{t.chaptersN(fd(course.units.length))}</span><span>{t.lessonsN(fd(lessonCount))}</span></div>
+          <div className="cs-totals">{course.sections.length > 1 && <span>{t.sectionsN(fd(course.sections.length))}</span>}{course.hasGroups && <span>{t.unitsN(fd(course.groups.length))}</span>}<span>{t.chaptersN(fd(course.units.length))}</span><span>{t.lessonsN(fd(lessonCount))}</span></div>
           <AnimatedBar pct={lessonCount ? lessonsDone / lessonCount : 0} label={t.lessonsDoneOf(fd(lessonsDone), fd(lessonCount))} />
           <small>{t.lessonsDoneOf(fd(lessonsDone), fd(lessonCount))}</small>
         </header>

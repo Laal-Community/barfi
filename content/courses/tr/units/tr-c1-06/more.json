@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Haberi paylaşmadan önce kaynağını kontrol et.",
+      "meaning": {
+        "fa": "پیش از نشر خبر، منبع آن را بررسی کن.",
+        "ps": "د خبر له خپرولو مخکې یې سرچینه وګوره."
+      },
+      "wrong": [
+        "Haberi paylaştıktan önce kaynağını kontrol et.",
+        "Haberi paylaşmadan önce kaynağı kontrol et."
+      ]
+    },
+    {
+      "text": "Veriler iki yıl boyunca toplandı.",
+      "meaning": {
+        "fa": "داده‌ها در طول دو سال جمع‌آوری شد.",
+        "ps": "ډېټا د دوو کلونو په اوږدو کې راټوله شوه."
+      },
+      "wrong": [
+        "Veriler iki yıl boyunca topladı.",
+        "Veriler iki yıla boyunca toplandı."
+      ]
+    },
+    {
+      "text": "Herkese fırsat eşitliği sağlanmalı.",
+      "meaning": {
+        "fa": "برای همه باید برابری فرصت‌ها فراهم شود.",
+        "ps": "د ټولو لپاره باید د فرصتونو برابري برابره شي."
+      },
+      "wrong": [
+        "Herkese fırsat eşitliği sağlanmalıyız.",
+        "Herkesi fırsat eşitliği sağlanmalı."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Yeni bir araştırmaya göre gençlerin yüzde altmışı haberleri sosyal medyadan takip ediyor.",
+      "Araştırmada üç bin genç ile anket yöntemi kullanıldı.",
+      "Bulgular, gençlerin çoğunun haberin kaynağını kontrol etmediğini gösteriyor.",
+      "Uzmanlar okullarda medya okuryazarlığı derslerinin verilmesi gerektiğini düşünüyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Gençlerin yüzde kaçı haberleri sosyal medyadan takip ediyor?",
+        "options": [
+          "Yüzde otuzu",
+          "Yüzde altmışı",
+          "Yüzde doksanı"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Araştırmada hangi yöntem kullanıldı?",
+        "options": [
+          "Anket",
+          "Deney",
+          "Röportaj"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uzmanlar ne öneriyor?",
+        "options": [
+          "Sosyal medyanın yasaklanmasını",
+          "Daha çok gazete basılmasını",
+          "Okullarda medya okuryazarlığı dersleri"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "M و N",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "M «مِه» و N «نِه». ترکی حرف تعریف ندارد: masa هم «میز» است و هم «میزِ مشخص». برای «یک» می‌گویی bir: bir masa.",
+  "concept": [
+    {
+      "emoji": "🪵",
+      "term": "M – masa",
+      "meaning": "M (مِه): میز"
+    },
+    {
+      "emoji": "🍌",
+      "term": "M – muz",
+      "meaning": "M (مِه): کیله"
+    },
+    {
+      "emoji": "🍎",
+      "term": "N – nar",
+      "meaning": "N (نِه): انار"
+    },
+    {
+      "emoji": "🌿",
+      "term": "N – nane",
+      "meaning": "N (نِه): نعناع"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kandahar narı çok meşhur.",
+          "meaning": "انار کندهار خیلی مشهور است."
+        },
+        {
+          "text": "Masa çok büyük.",
+          "meaning": "میز خیلی بزرگ است."
+        },
+        {
+          "text": "Muz sarı.",
+          "meaning": "کیله زرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«M – masa» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "M (مِه): میز",
+      "M (مِه): کیله",
+      "N (نِه): انار"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«M (مِه): کیله» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "M – muz",
+        "N – nar",
+        "N – nane"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "N – nane",
+      "options": [
+        "N (نِه): نعناع",
+        "M (مِه): میز",
+        "M (مِه): کیله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kandahar narı çok meşhur.» یعنی «میز خیلی بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kandahar narı çok meşhur.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Muz sarı.» یعنی «کیله زرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Muz sarı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «N (نِه): انار»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "n – nar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "څنګه یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Nasılsın? یعنې «څنګه یې؟». ځواب ورکړه: İyiyim, teşekkürler! او وپوښته: Sen nasılsın? په iyiyim کې وروستاړی -ım د «یم» معنا لري.",
+  "concept": [
+    {
+      "emoji": "😊",
+      "term": "iyi",
+      "meaning": "ښه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "teşekkürler",
+      "meaning": "مننه"
+    },
+    {
+      "emoji": "😐",
+      "term": "fena değil",
+      "meaning": "بد نه دی"
+    },
+    {
+      "emoji": "😔",
+      "term": "kötü",
+      "meaning": "خراب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Nasılsın, Gulnaz?",
+          "meaning": "ګلنازې، څنګه یې؟"
+        },
+        {
+          "text": "İyiyim, teşekkür ederim.",
+          "meaning": "ښه یم، مننه."
+        },
+        {
+          "text": "Sen nasılsın?",
+          "meaning": "ته څنګه یې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«iyi» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مننه",
+      "ښه",
+      "بد نه دی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مننه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "fena değil",
+        "kötü",
+        "teşekkürler"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kötü",
+      "options": [
+        "ښه",
+        "مننه",
+        "خراب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nasılsın, Gulnaz?» یعنې «ښه یم، مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nasılsın, Gulnaz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sen nasılsın?» یعنې «ته څنګه یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sen nasılsın?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بد نه دی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fena değil"
+      ]
+    }
+  ]
+}

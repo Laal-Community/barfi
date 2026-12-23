@@ -1,8 +1,8 @@
-"""Checks one Turkish data file against scripts/tr_SPEC.md. Usage: python3 scripts/de_check.py scripts/tr_data_x.py"""
+"""Checks one Turkish data file against scripts/tr_SPEC.md. Usage: python3 scripts/tr_check.py scripts/tr_data_x.py"""
 import importlib.util, re, sys
 
 spec = importlib.util.spec_from_file_location("d", sys.argv[1]); d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
-ABBR = {"z.b.", "usw.", "bzw.", "dr.", "nr.", "ca.", "u.a.", "d.h."}
+ABBR = {"vb.", "vs.", "dr.", "örn.", "bkz.", "sn.", "prof.", "doç.", "mah.", "cad.", "sok.", "apt.", "yy.", "hz."}  # Turkish, as scripts/build_tr.py
 def one_sentence(t):
     w = t.split(); return all(not re.search(r'[.!?]["”’)]*$', x) or x.lower() in ABBR for x in w[:-1])
 err = []

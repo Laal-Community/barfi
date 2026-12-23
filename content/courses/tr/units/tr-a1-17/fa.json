@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: صفت‌ها و مفعول",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "büyük",
+        "کلان"
+      ],
+      [
+        "sıcak",
+        "گرم"
+      ],
+      [
+        "elmayı",
+        "سیب را (همان سیب)"
+      ],
+      [
+        "küçük",
+        "خورد"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «کتاب را روی میز می‌گذارم.»",
+    "order": [
+      "Kitabı",
+      "masaya",
+      "koyuyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«küçük» یعنی چه؟",
+      "speak": "küçük",
+      "options": [
+        "زیبا",
+        "گران",
+        "خورد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گران» به ترکی کدام است؟",
+      "options": [
+        "büyük",
+        "güzel",
+        "pahalı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«soğuk» یعنی چه؟",
+      "speak": "soğuk",
+      "options": [
+        "کهنه",
+        "نو",
+        "سرد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نو» به ترکی کدام است؟",
+      "options": [
+        "yeni",
+        "sıcak",
+        "eski"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kitabı» یعنی چه؟",
+      "speak": "kitabı",
+      "options": [
+        "آب را",
+        "کتاب را",
+        "تو را"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تو را» به ترکی کدام است؟",
+      "options": [
+        "seni",
+        "elmayı",
+        "suyu"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitabı masaya koyuyorum.» یعنی «کتاب را روی میز می‌گذارم.».",
+      "speak": "Kitabı masaya koyuyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Büyük bir evimiz var.» یعنی «هرات یک شهر زیباست.».",
+      "speak": "Büyük bir evimiz var.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گرم»",
+      "answer": [
+        "sıcak"
+      ]
+    }
+  ]
+}

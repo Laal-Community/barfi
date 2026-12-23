@@ -1,0 +1,112 @@
+{
+  "title": "اوسنی وخت -iyor",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "اوسنی وخت: رېښه + -iyor + د شخص وروستاړی: yaşıyorum، yaşıyorsun، yaşıyor، yaşıyoruz. -iyor د غږیزو همغږۍ له مخې -ıyor، -uyor، -üyor هم کېږي. که رېښه په غږیز پای ته ورسېږي، هغه غږیز لوېږي: yaşa → yaşıyor.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "yaşıyorum",
+      "meaning": "اوسېږم"
+    },
+    {
+      "emoji": "👉",
+      "term": "yaşıyorsun",
+      "meaning": "اوسېږې"
+    },
+    {
+      "emoji": "👤",
+      "term": "yaşıyor",
+      "meaning": "اوسېږي"
+    },
+    {
+      "emoji": "👥",
+      "term": "yaşıyoruz",
+      "meaning": "اوسېږو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kabil'de yaşıyorum.",
+          "meaning": "په کابل کې اوسېږم."
+        },
+        {
+          "text": "Nerede yaşıyorsun?",
+          "meaning": "چېرته اوسېږې؟"
+        },
+        {
+          "text": "Farid İstanbul'da yaşıyor.",
+          "meaning": "فرید په استانبول کې اوسېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yaşıyorum» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اوسېږې",
+      "اوسېږي",
+      "اوسېږم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اوسېږې» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yaşıyor",
+        "yaşıyoruz",
+        "yaşıyorsun"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yaşıyoruz",
+      "options": [
+        "اوسېږو",
+        "اوسېږم",
+        "اوسېږې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'de yaşıyorum.» یعنې «چېرته اوسېږې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabil'de yaşıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid İstanbul'da yaşıyor.» یعنې «فرید په استانبول کې اوسېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farid İstanbul'da yaşıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اوسېږي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yaşıyor"
+      ]
+    }
+  ]
+}

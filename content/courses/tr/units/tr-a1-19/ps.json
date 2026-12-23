@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: لار او سفر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "sağ",
+        "ښي"
+      ],
+      [
+        "otobüs",
+        "بس"
+      ],
+      [
+        "bilet",
+        "ټکټ"
+      ],
+      [
+        "sol",
+        "کیڼ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ازمیر ته یو ټکټ غواړم.»",
+    "order": [
+      "İzmir'e",
+      "bir",
+      "bilet",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sol» څه مانا لري؟",
+      "speak": "sol",
+      "options": [
+        "نېغ",
+        "کیڼ",
+        "کونج"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کونج» په ترکي کوم دی؟",
+      "options": [
+        "sağ",
+        "köşe",
+        "düz"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«tren» څه مانا لري؟",
+      "speak": "tren",
+      "options": [
+        "ټکسي",
+        "مترو",
+        "اورګاډی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مترو» په ترکي کوم دی؟",
+      "options": [
+        "otobüs",
+        "metro",
+        "taksi"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bavul» څه مانا لري؟",
+      "speak": "bavul",
+      "options": [
+        "هوايي ډګر",
+        "الوتکه",
+        "سفري بکس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«الوتکه» په ترکي کوم دی؟",
+      "options": [
+        "uçak",
+        "bilet",
+        "havalimanı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Uçak saat kaçta kalkıyor?» یعنې «الوتکه په څو بجو الوزي؟».",
+      "speak": "Uçak saat kaçta kalkıyor?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Affedersiniz, postane nerede?» یعنې «بانک په کونج کې دی.».",
+      "speak": "Affedersiniz, postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بس»",
+      "answer": [
+        "otobüs"
+      ]
+    }
+  ]
+}

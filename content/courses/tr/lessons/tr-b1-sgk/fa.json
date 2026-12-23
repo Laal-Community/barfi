@@ -1,0 +1,112 @@
+{
+  "title": "بیمهٔ صحی و SGK",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "SGK (ادارهٔ تأمین اجتماعی) بیمهٔ صحی را اداره می‌کند. اگر کار می‌کنی، کارفرما تو را بیمه می‌کند (sigortalı olmak). بعضی خارجی‌ها بیمهٔ خصوصی (özel sağlık sigortası) لازم دارند. katkı payı = سهم پرداخت بیمار.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "sigorta",
+      "meaning": "بیمه"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "SGK",
+      "meaning": "ادارهٔ تأمین اجتماعی"
+    },
+    {
+      "emoji": "✅",
+      "term": "sigortalı",
+      "meaning": "بیمه‌شده"
+    },
+    {
+      "emoji": "💳",
+      "term": "katkı payı",
+      "meaning": "سهم پرداخت بیمار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İşverenim beni sigortalı yaptı.",
+          "meaning": "کارفرمایم مرا بیمه کرد."
+        },
+        {
+          "text": "Özel sağlık sigortam var mı diye sordular.",
+          "meaning": "پرسیدند که بیمهٔ صحی خصوصی دارم یا نه."
+        },
+        {
+          "text": "Eczanede küçük bir katkı payı ödedim.",
+          "meaning": "در دواخانه یک سهم کوچک پرداختم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sigorta» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ادارهٔ تأمین اجتماعی",
+      "بیمه‌شده",
+      "بیمه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ادارهٔ تأمین اجتماعی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "SGK",
+        "sigortalı",
+        "katkı payı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "katkı payı",
+      "options": [
+        "بیمه",
+        "ادارهٔ تأمین اجتماعی",
+        "سهم پرداخت بیمار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İşverenim beni sigortalı yaptı.» یعنی «پرسیدند که بیمهٔ صحی خصوصی دارم یا نه.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İşverenim beni sigortalı yaptı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eczanede küçük bir katkı payı ödedim.» یعنی «در دواخانه یک سهم کوچک پرداختم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Eczanede küçük bir katkı payı ödedim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بیمه‌شده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sigortalı"
+      ]
+    }
+  ]
+}

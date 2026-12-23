@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ben her gün Türkçe öğreniyorum.",
+      "meaning": {
+        "fa": "من هر روز ترکی می‌آموزم.",
+        "ps": "زه هره ورځ ترکي زده کوم."
+      },
+      "wrong": [
+        "Ben her gün Türkçe öğreniyoruz.",
+        "Ben her gün Türkçe öğreniyor."
+      ]
+    },
+    {
+      "text": "Saad saat yedide kalkıyor.",
+      "meaning": {
+        "fa": "سعد ساعت هفت برمی‌خیزد.",
+        "ps": "سعد په اوو بجو پاڅېږي."
+      },
+      "wrong": [
+        "Saad saat yedide kalkıyorum.",
+        "Saad saat yedide kalkıyorsun."
+      ]
+    },
+    {
+      "text": "Biz okula gidiyoruz.",
+      "meaning": {
+        "fa": "ما به مکتب می‌رویم.",
+        "ps": "موږ ښوونځي ته ځو."
+      },
+      "wrong": [
+        "Biz okula gidiyorum.",
+        "Biz okula gidiyorsunuz."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz Kabil'de yaşıyor.",
+      "Her sabah saat altıda kalkıyor.",
+      "Dişlerini fırçalıyor ve kahvaltı yapıyor.",
+      "Sonra otobüsle işe gidiyor.",
+      "Akşam eve dönüyor ve kitap okuyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Gulnaz saat kaçta kalkıyor?",
+        "options": [
+          "Altıda",
+          "Sekizde",
+          "Onda"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gulnaz işe nasıl gidiyor?",
+        "options": [
+          "Arabayla",
+          "Otobüsle",
+          "Yürüyerek"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Gulnaz akşam ne yapıyor?",
+        "options": [
+          "Kitap okuyor",
+          "Televizyon izliyor",
+          "Uyuyor"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: کولای شم او غواړم",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "yapabilirim",
+        "کولای یې شم"
+      ],
+      [
+        "istiyorum",
+        "غواړم"
+      ],
+      [
+        "lütfen",
+        "مهرباني وکړئ"
+      ],
+      [
+        "yapamam",
+        "نه یې شم کولای"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دروازه پرانیستلای شئ؟»",
+    "order": [
+      "Kapıyı",
+      "açabilir",
+      "misiniz?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«yapamam» څه مانا لري؟",
+      "speak": "yapamam",
+      "options": [
+        "خبرې کولای شم",
+        "لامبو وهلای شم",
+        "نه یې شم کولای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لامبو وهلای شم» په ترکي کوم دی؟",
+      "options": [
+        "yüzebilirim",
+        "yapabilirim",
+        "konuşabilirim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«istemiyorum» څه مانا لري؟",
+      "speak": "istemiyorum",
+      "options": [
+        "نه غواړم",
+        "غواړم لاړ شم",
+        "غواړم واخلم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غواړم واخلم» په ترکي کوم دی؟",
+      "options": [
+        "istiyorum",
+        "almak istiyorum",
+        "gitmek istiyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«teşekkür ederim» څه مانا لري؟",
+      "speak": "teşekkür ederim",
+      "options": [
+        "مرسته کولای شئ؟",
+        "مننه",
+        "بیا یې ویلای شئ؟"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیا یې ویلای شئ؟» په ترکي کوم دی؟",
+      "options": [
+        "tekrar edebilir misiniz?",
+        "lütfen",
+        "yardım edebilir misiniz?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Daha yavaş konuşabilir misiniz, lütfen?» یعنې «مهرباني وکړئ، ورو خبرې کولای شئ؟».",
+      "speak": "Daha yavaş konuşabilir misiniz, lütfen?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkçe konuşabilirim.» یعنې «نن نه شم راتلای.».",
+      "speak": "Türkçe konuşabilirim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غواړم»",
+      "answer": [
+        "istiyorum"
+      ]
+    }
+  ]
+}

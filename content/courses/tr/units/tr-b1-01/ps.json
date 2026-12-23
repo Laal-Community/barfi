@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ژوند تجربې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "hiç",
+        "هېڅکله، تر اوسه (په پوښتنه کې)"
+      ],
+      [
+        "duydum ki",
+        "ما اورېدلي چې"
+      ],
+      [
+        "-den beri",
+        "له ... راهیسې"
+      ],
+      [
+        "daha önce",
+        "مخکې له دې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «درې میاشتې کېږي چې ترکي زده کوم.»",
+    "order": [
+      "Üç",
+      "aydır",
+      "Türkçe",
+      "öğreniyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«daha önce» څه مانا لري؟",
+      "speak": "daha önce",
+      "options": [
+        "تجربه",
+        "کډه کول",
+        "مخکې له دې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کډه کول» په ترکي کوم دی؟",
+      "options": [
+        "hiç",
+        "deneyim",
+        "taşınmak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«meğer» څه مانا لري؟",
+      "speak": "meğer",
+      "options": [
+        "(اورېدلي مې دي) تللی دی",
+        "ګومان کوم، ښايي",
+        "ښکاره شوه چې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګومان کوم، ښايي» په ترکي کوم دی؟",
+      "options": [
+        "galiba",
+        "duydum ki",
+        "gitmiş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«önce» څه مانا لري؟",
+      "speak": "önce",
+      "options": [
+        "... مخکې",
+        "درې کاله کېږي چې",
+        "له کومه وخته راهیسې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«له کومه وخته راهیسې» په ترکي کوم دی؟",
+      "options": [
+        "ne zamandan beri",
+        "-den beri",
+        "üç yıldır"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad bir hafta önce geldi.» یعنې «سعد یوه اونۍ مخکې راغی.».",
+      "speak": "Saad bir hafta önce geldi.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hiç İstanbul'a gittin mi?» یعنې «موږ تېر کال انقرې ته کډه وکړه.».",
+      "speak": "Hiç İstanbul'a gittin mi?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ما اورېدلي چې»",
+      "answer": [
+        "duydum ki"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "حساب بانکی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای باز کردن حساب در ترکیه معمولاً پاسپورت، نمبر مالیه (vergi numarası) یا نمبر هویت خارجی (با 99 شروع می‌شود) و آدرس لازم است. IBAN برای حواله است. bankamatik یعنی ماشین پول (ATM).",
+  "concept": [
+    {
+      "emoji": "🏦",
+      "term": "hesap açmak",
+      "meaning": "حساب باز کردن"
+    },
+    {
+      "emoji": "💳",
+      "term": "kart",
+      "meaning": "کارت"
+    },
+    {
+      "emoji": "🔄",
+      "term": "havale",
+      "meaning": "حواله"
+    },
+    {
+      "emoji": "🏧",
+      "term": "bankamatik",
+      "meaning": "ماشین پول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Banka hesabı açmak istiyorum.",
+          "meaning": "می‌خواهم حساب بانکی باز کنم."
+        },
+        {
+          "text": "IBAN numaranızı verir misiniz?",
+          "meaning": "نمبر IBAN خود را می‌دهید؟"
+        },
+        {
+          "text": "Kartım bankamatikte kaldı.",
+          "meaning": "کارتم در ماشین پول ماند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hesap açmak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کارت",
+      "حساب باز کردن",
+      "حواله"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کارت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kart",
+        "havale",
+        "bankamatik"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bankamatik",
+      "options": [
+        "ماشین پول",
+        "حساب باز کردن",
+        "کارت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banka hesabı açmak istiyorum.» یعنی «نمبر IBAN خود را می‌دهید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Banka hesabı açmak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kartım bankamatikte kaldı.» یعنی «کارتم در ماشین پول ماند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kartım bankamatikte kaldı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «حواله»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "havale"
+      ]
+    }
+  ]
+}

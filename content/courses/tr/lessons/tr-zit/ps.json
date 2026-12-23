@@ -1,0 +1,112 @@
+{
+  "title": "ضدونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "صفتونه جوړه جوړه زده کړه: sıcak ↔ soğuk، eski ↔ yeni. eski د شیانو لپاره دی؛ د انسان لپاره «زوړ» = yaşlı.",
+  "concept": [
+    {
+      "emoji": "🔥",
+      "term": "sıcak",
+      "meaning": "ګرم"
+    },
+    {
+      "emoji": "🧊",
+      "term": "soğuk",
+      "meaning": "سوړ"
+    },
+    {
+      "emoji": "📻",
+      "term": "eski",
+      "meaning": "زوړ"
+    },
+    {
+      "emoji": "✨",
+      "term": "yeni",
+      "meaning": "نوی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Çay sıcak, su soğuk.",
+          "meaning": "چای ګرم دی او اوبه سړې."
+        },
+        {
+          "text": "Telefonum eski.",
+          "meaning": "زما ټیلیفون زوړ دی."
+        },
+        {
+          "text": "Araba yeni, eski değil.",
+          "meaning": "موټر نوی دی، زوړ نه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sıcak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سوړ",
+      "ګرم",
+      "زوړ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوړ» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "soğuk",
+        "eski",
+        "yeni"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yeni",
+      "options": [
+        "نوی",
+        "ګرم",
+        "سوړ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çay sıcak, su soğuk.» یعنې «زما ټیلیفون زوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çay sıcak, su soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araba yeni, eski değil.» یعنې «موټر نوی دی، زوړ نه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Araba yeni, eski değil.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زوړ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "eski"
+      ]
+    }
+  ]
+}

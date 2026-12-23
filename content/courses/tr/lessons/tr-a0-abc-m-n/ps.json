@@ -1,0 +1,112 @@
+{
+  "title": "M او N",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "M «مِه» او N «نِه». ترکي حرف تعریف نه لري: masa هم «مېز» دی او هم «ټاکلی مېز». د «یو» لپاره bir وایې: bir masa.",
+  "concept": [
+    {
+      "emoji": "🪵",
+      "term": "M – masa",
+      "meaning": "M (مِه): مېز"
+    },
+    {
+      "emoji": "🍌",
+      "term": "M – muz",
+      "meaning": "M (مِه): کېله"
+    },
+    {
+      "emoji": "🍎",
+      "term": "N – nar",
+      "meaning": "N (نِه): انار"
+    },
+    {
+      "emoji": "🌿",
+      "term": "N – nane",
+      "meaning": "N (نِه): پودینه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kandahar narı çok meşhur.",
+          "meaning": "د کندهار انار ډېر مشهور دی."
+        },
+        {
+          "text": "Masa çok büyük.",
+          "meaning": "مېز ډېر لوی دی."
+        },
+        {
+          "text": "Muz sarı.",
+          "meaning": "کېله ژېړه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«M – masa» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "M (مِه): مېز",
+      "M (مِه): کېله",
+      "N (نِه): انار"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«M (مِه): کېله» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "M – muz",
+        "N – nar",
+        "N – nane"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "N – nane",
+      "options": [
+        "N (نِه): پودینه",
+        "M (مِه): مېز",
+        "M (مِه): کېله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kandahar narı çok meşhur.» یعنې «مېز ډېر لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kandahar narı çok meşhur.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Muz sarı.» یعنې «کېله ژېړه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Muz sarı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «N (نِه): انار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "n – nar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: بدن او شمېرې له ۱۱ تر ۲۰",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "baş",
+        "سر"
+      ],
+      [
+        "el",
+        "لاس"
+      ],
+      [
+        "on bir",
+        "یوولس"
+      ],
+      [
+        "göz",
+        "سترګه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه څوارلس کلن یم.»",
+    "order": [
+      "Ben",
+      "on",
+      "dört",
+      "yaşındayım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«göz» څه مانا لري؟",
+      "speak": "göz",
+      "options": [
+        "غوږ",
+        "سترګه",
+        "خوله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوله» په ترکي کوم دی؟",
+      "options": [
+        "baş",
+        "kulak",
+        "ağız"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kol» څه مانا لري؟",
+      "speak": "kol",
+      "options": [
+        "پښه",
+        "مټ",
+        "خېټه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خېټه» په ترکي کوم دی؟",
+      "options": [
+        "el",
+        "bacak",
+        "karın"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«on iki» څه مانا لري؟",
+      "speak": "on iki",
+      "options": [
+        "دولس",
+        "پنځلس",
+        "شل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شل» په ترکي کوم دی؟",
+      "options": [
+        "yirmi",
+        "on bir",
+        "on beş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfta yirmi öğrenci var.» یعنې «په ټولګي کې شل زده‌کوونکي دي.».",
+      "speak": "Sınıfta yirmi öğrenci var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başım ağrıyor.» یعنې «مهرباني وکړه خوله دې خلاصه کړه.».",
+      "speak": "Başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «لاس»",
+      "answer": [
+        "el"
+      ]
+    }
+  ]
+}

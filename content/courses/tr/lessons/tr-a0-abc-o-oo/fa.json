@@ -1,0 +1,112 @@
+{
+  "title": "O و Ö",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "O «اُ» است. برای Ö لب‌هایت را مثل «او» گرد کن و «اِ» بگو. این صدا در دری و پښتو نیست، پس چند بار تکرار کن: öğretmen.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "O – okul",
+      "meaning": "O (اُ): مکتب"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "O – oda",
+      "meaning": "O (اُ): اتاق"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "Ö – öğretmen",
+      "meaning": "Ö: معلم"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Ö – ördek",
+      "meaning": "Ö: مرغابی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Okul Kabil'de.",
+          "meaning": "مکتب در کابل است."
+        },
+        {
+          "text": "Öğretmen sınıfta.",
+          "meaning": "معلم در صنف است."
+        },
+        {
+          "text": "Bu oda çok güzel.",
+          "meaning": "این اتاق خیلی زیباست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«O – okul» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "O (اُ): اتاق",
+      "Ö: معلم",
+      "O (اُ): مکتب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«O (اُ): اتاق» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ö – öğretmen",
+        "Ö – ördek",
+        "O – oda"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ö – ördek",
+      "options": [
+        "Ö: مرغابی",
+        "O (اُ): مکتب",
+        "O (اُ): اتاق"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Okul Kabil'de.» یعنی «معلم در صنف است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Okul Kabil'de.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu oda çok güzel.» یعنی «این اتاق خیلی زیباست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu oda çok güzel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «Ö: معلم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ö – öğretmen"
+      ]
+    }
+  ]
+}

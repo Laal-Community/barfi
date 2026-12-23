@@ -1,0 +1,112 @@
+{
+  "title": "رنگ‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "رنگ مثل هر صفت پیش از اسم می‌آید: kırmızı elma (سیب سرخ). بپرس: Ne renk? (چه رنگ؟).",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "kırmızı",
+      "meaning": "سرخ"
+    },
+    {
+      "emoji": "🔵",
+      "term": "mavi",
+      "meaning": "آبی"
+    },
+    {
+      "emoji": "🟢",
+      "term": "yeşil",
+      "meaning": "سبز"
+    },
+    {
+      "emoji": "⚪",
+      "term": "beyaz",
+      "meaning": "سفید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Elma ne renk?",
+          "meaning": "سیب چه رنگ است؟"
+        },
+        {
+          "text": "Benim çantam mavi.",
+          "meaning": "بکس من آبی است."
+        },
+        {
+          "text": "Bu beyaz bir araba.",
+          "meaning": "این یک موتر سفید است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kırmızı» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آبی",
+      "سرخ",
+      "سبز"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آبی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yeşil",
+        "mavi",
+        "beyaz"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "beyaz",
+      "options": [
+        "سفید",
+        "سرخ",
+        "آبی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elma ne renk?» یعنی «بکس من آبی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Elma ne renk?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu beyaz bir araba.» یعنی «این یک موتر سفید است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu beyaz bir araba.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سبز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yeşil"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "اغوستل: giymek او takmak",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "giymek د جامو لپاره دی (ceket giyiyorum). د خولۍ، عینکو او ساعت لپاره takmak وایو (şapka takıyorum). «ایستل» = çıkarmak.",
+  "concept": [
+    {
+      "emoji": "🧥",
+      "term": "giymek",
+      "meaning": "اغوستل"
+    },
+    {
+      "emoji": "👟",
+      "term": "çıkarmak",
+      "meaning": "ایستل"
+    },
+    {
+      "emoji": "🧢",
+      "term": "takmak",
+      "meaning": "پر سر یا سترګو کول (خولۍ، عینکې)"
+    },
+    {
+      "emoji": "🥶",
+      "term": "üşümek",
+      "meaning": "یخ کېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kışın kalın ceket giyiyorum.",
+          "meaning": "په ژمي کې پنډ جاکټ اغوندم."
+        },
+        {
+          "text": "Lütfen ayakkabılarını çıkar.",
+          "meaning": "مهرباني وکړه، بوټان دې وباسه."
+        },
+        {
+          "text": "Saad şapka takıyor çünkü üşüyor.",
+          "meaning": "سعد خولۍ پر سر کوي ځکه چې یخ یې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«giymek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ایستل",
+      "اغوستل",
+      "پر سر یا سترګو کول (خولۍ، عینکې)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ایستل» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "takmak",
+        "çıkarmak",
+        "üşümek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "üşümek",
+      "options": [
+        "یخ کېدل",
+        "اغوستل",
+        "ایستل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kışın kalın ceket giyiyorum.» یعنې «مهرباني وکړه، بوټان دې وباسه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kışın kalın ceket giyiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad şapka takıyor çünkü üşüyor.» یعنې «سعد خولۍ پر سر کوي ځکه چې یخ یې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saad şapka takıyor çünkü üşüyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پر سر یا سترګو کول (خولۍ، عینکې)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "takmak"
+      ]
+    }
+  ]
+}

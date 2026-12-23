@@ -1,0 +1,112 @@
+{
+  "title": "آمدی؟ نیامدم.",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سؤال: بعد از فعل گذشته mi جدا می‌آید: Geldin mi? منفی: -me/-ma پیش از -dı: gelmedim (نیامدم)، almadım (نخریدم). جواب کوتاه: Evet / Hayır.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "geldin mi?",
+      "meaning": "آمدی؟"
+    },
+    {
+      "emoji": "🚫",
+      "term": "gelmedim",
+      "meaning": "نیامدم"
+    },
+    {
+      "emoji": "👀",
+      "term": "gördün mü?",
+      "meaning": "دیدی؟"
+    },
+    {
+      "emoji": "🙈",
+      "term": "görmedim",
+      "meaning": "ندیدم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kahvaltı yaptın mı?",
+          "meaning": "صبحانه خوردی؟"
+        },
+        {
+          "text": "Hayır, filmi görmedim.",
+          "meaning": "نه، فلم را ندیدم."
+        },
+        {
+          "text": "Zahra dün okula gitmedi.",
+          "meaning": "زهرا دیروز به مکتب نرفت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«geldin mi?» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نیامدم",
+      "دیدی؟",
+      "آمدی؟"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نیامدم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gördün mü?",
+        "görmedim",
+        "gelmedim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "görmedim",
+      "options": [
+        "ندیدم",
+        "آمدی؟",
+        "نیامدم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kahvaltı yaptın mı?» یعنی «نه، فلم را ندیدم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kahvaltı yaptın mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra dün okula gitmedi.» یعنی «زهرا دیروز به مکتب نرفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra dün okula gitmedi.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دیدی؟»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gördün mü?"
+      ]
+    }
+  ]
+}

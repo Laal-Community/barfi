@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: ترکی در کار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "gündem",
+        "دستور جلسه، اجندا"
+      ],
+      [
+        "teklif",
+        "پیشنهاد (قیمت)"
+      ],
+      [
+        "sunum",
+        "ارائه، پرزنتیشن"
+      ],
+      [
+        "söz almak",
+        "اجازهٔ صحبت گرفتن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز پروژهٔ جدید ما را برایتان شرح می‌دهم.»",
+    "order": [
+      "Bugün",
+      "size",
+      "yeni",
+      "projemizi",
+      "anlatacağım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«söz almak» یعنی چه؟",
+      "speak": "söz almak",
+      "options": [
+        "صورت‌جلسه",
+        "اگر خلاصه کنیم",
+        "اجازهٔ صحبت گرفتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اگر خلاصه کنیم» به ترکی کدام است؟",
+      "options": [
+        "özetlemek gerekirse",
+        "gündem",
+        "tutanak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«orta yol» یعنی چه؟",
+      "speak": "orta yol",
+      "options": [
+        "راه میانه",
+        "به توافق رسیدن",
+        "تخفیف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخفیف» به ترکی کدام است؟",
+      "options": [
+        "teklif",
+        "indirim",
+        "uzlaşmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«grafik» یعنی چه؟",
+      "speak": "grafik",
+      "options": [
+        "نمودار",
+        "همان‌طور که دیده می‌شود",
+        "به سؤال‌هایتان جواب می‌دهم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به سؤال‌هایتان جواب می‌دهم» به ترکی کدام است؟",
+      "options": [
+        "sunum",
+        "görüldüğü gibi",
+        "sorularınızı alabilirim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grafikte görüldüğü gibi satışlar arttı.» یعنی «همان‌طور که در نمودار دیده می‌شود، فروش زیاد شد.».",
+      "speak": "Grafikte görüldüğü gibi satışlar arttı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gündemin ilk maddesiyle başlayalım.» یعنی «اگر خلاصه کنیم، پروژه به‌موقع تمام می‌شود.».",
+      "speak": "Gündemin ilk maddesiyle başlayalım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پیشنهاد (قیمت)»",
+      "answer": [
+        "teklif"
+      ]
+    }
+  ]
+}

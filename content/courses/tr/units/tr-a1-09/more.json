@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ben her sabah çay içiyorum.",
+      "meaning": {
+        "fa": "من هر صبح چای می‌نوشم.",
+        "ps": "زه هر سهار چای څښم."
+      },
+      "wrong": [
+        "Ben her sabah çay içiyorsun.",
+        "Ben her sabah çay içiyor."
+      ]
+    },
+    {
+      "text": "Biz et ve pilav yiyoruz.",
+      "meaning": {
+        "fa": "ما گوشت و پلو می‌خوریم.",
+        "ps": "موږ غوښه او پلاو خورو."
+      },
+      "wrong": [
+        "Biz et ve pilav yiyorum.",
+        "Biz et ve pilav yiyorsun."
+      ]
+    },
+    {
+      "text": "Elmalar çok tatlı.",
+      "meaning": {
+        "fa": "سیب‌ها خیلی شیرین است.",
+        "ps": "مڼې ډېرې خوږې دي."
+      },
+      "wrong": [
+        "Elmaler çok tatlı.",
+        "Elmalır çok tatlı."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid Herat'ta yaşıyor.",
+      "Sabah ekmek ve bir yumurta yiyor.",
+      "Siyah çay içiyor.",
+      "Öğlen et ve pilav yiyor.",
+      "Sonra Herat'ın üzümlerini yiyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Farid sabah ne içiyor?",
+        "options": [
+          "Meyve suyu",
+          "Siyah çay",
+          "Su"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Farid öğlen ne yiyor?",
+        "options": [
+          "Ekmek ve yumurta",
+          "Et ve pilav",
+          "Muz"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Üzümler nereden?",
+        "options": [
+          "Kabil'den",
+          "Ankara'dan",
+          "Herat'tan"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "اتاق‌های خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ev (خانه)، oda (اتاق)، mutfak (آشپزخانه)، banyo (تشناب). اتاق خواب yatak odası و مهمان‌خانه salon است. Evde üç oda var یعنی «در خانه سه اتاق است».",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "ev",
+      "meaning": "خانه"
+    },
+    {
+      "emoji": "🚪",
+      "term": "oda",
+      "meaning": "اتاق"
+    },
+    {
+      "emoji": "🍳",
+      "term": "mutfak",
+      "meaning": "آشپزخانه"
+    },
+    {
+      "emoji": "🛁",
+      "term": "banyo",
+      "meaning": "تشناب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bizim evimiz küçük.",
+          "meaning": "خانهٔ ما کوچک است."
+        },
+        {
+          "text": "Evde üç oda var.",
+          "meaning": "در خانه سه اتاق است."
+        },
+        {
+          "text": "Mutfak çok temiz.",
+          "meaning": "آشپزخانه خیلی پاک است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ev» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اتاق",
+      "خانه",
+      "آشپزخانه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اتاق» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "oda",
+        "mutfak",
+        "banyo"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "banyo",
+      "options": [
+        "تشناب",
+        "خانه",
+        "اتاق"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bizim evimiz küçük.» یعنی «در خانه سه اتاق است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bizim evimiz küçük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mutfak çok temiz.» یعنی «آشپزخانه خیلی پاک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mutfak çok temiz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آشپزخانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "mutfak"
+      ]
+    }
+  ]
+}

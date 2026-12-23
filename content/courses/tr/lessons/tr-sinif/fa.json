@@ -1,0 +1,112 @@
+{
+  "title": "صنف",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در صنف: sınıf (صنف)، öğretmen (معلم)، kalem (قلم)، defter (کتابچه). معلم را با Hocam یا Öğretmenim صدا می‌زنند.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "sınıf",
+      "meaning": "صنف"
+    },
+    {
+      "emoji": "🧑‍🏫",
+      "term": "öğretmen",
+      "meaning": "معلم"
+    },
+    {
+      "emoji": "✏️",
+      "term": "kalem",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "📒",
+      "term": "defter",
+      "meaning": "کتابچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Sınıfımız çok büyük.",
+          "meaning": "صنف ما خیلی بزرگ است."
+        },
+        {
+          "text": "Öğretmenimiz Gulnaz Hanım.",
+          "meaning": "معلم ما گلناز خانم است."
+        },
+        {
+          "text": "Defterin nerede?",
+          "meaning": "کتابچه‌ات کجاست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sınıf» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "معلم",
+      "صنف",
+      "قلم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«معلم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kalem",
+        "defter",
+        "öğretmen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "defter",
+      "options": [
+        "کتابچه",
+        "صنف",
+        "معلم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfımız çok büyük.» یعنی «معلم ما گلناز خانم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sınıfımız çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Defterin nerede?» یعنی «کتابچه‌ات کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Defterin nerede?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قلم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kalem"
+      ]
+    }
+  ]
+}

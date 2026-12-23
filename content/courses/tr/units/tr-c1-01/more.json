@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Bildiğim kadarıyla toplantı ertelendi.",
+      "meaning": {
+        "fa": "تا جایی که می‌دانم، جلسه به تعویق افتاد.",
+        "ps": "تر کومه ځایه چې زه پوهېږم، غونډه وځنډول شوه."
+      },
+      "wrong": [
+        "Bildiğim kadar toplantı ertelendi.",
+        "Bildiğim kadarıyla toplantı erteledi."
+      ]
+    },
+    {
+      "text": "Asıl sorun zaman değil, para.",
+      "meaning": {
+        "fa": "مشکل اصلی وقت نیست، پول است.",
+        "ps": "اصلي ستونزه وخت نه، پیسې دي."
+      },
+      "wrong": [
+        "Asıl sorun zaman yok, para.",
+        "Asla sorun zaman değil, para."
+      ]
+    },
+    {
+      "text": "Haklısınız, ancak maliyeti de düşünmeliyiz.",
+      "meaning": {
+        "fa": "حق با شماست، اما باید هزینه را هم در نظر بگیریم.",
+        "ps": "تاسو سم وایئ، خو باید لګښت هم په پام کې ونیسو."
+      },
+      "wrong": [
+        "Haklısınız, çünkü maliyeti de düşünmeliyiz.",
+        "Haklısınız, ancak maliyetten de düşünmeliyiz."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Toplantıda yeni çalışma saatleri konuşuldu.",
+      "Müdür, sabah yedide başlamanın verimliliği artırabileceğini söyledi.",
+      "Saad nazikçe söz aldı: \"Haklısınız, ancak uzaktan gelen çalışanlar için bu zor olabilir.\"",
+      "Bunun üzerine müdür, planı bir kez daha gözden geçirmeyi önerdi."
+    ],
+    "questions": [
+      {
+        "prompt": "Toplantıda ne konuşuldu?",
+        "options": [
+          "Maaşlar",
+          "Çalışma saatleri",
+          "Tatil günleri"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Saad hangi çalışanlar için endişeli?",
+        "options": [
+          "Uzaktan gelenler",
+          "Yeni başlayanlar",
+          "Müdürler"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sonunda müdür ne önerdi?",
+        "options": [
+          "Planı hemen uygulamayı",
+          "Toplantıyı bitirmeyi",
+          "Planı yeniden gözden geçirmeyi"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

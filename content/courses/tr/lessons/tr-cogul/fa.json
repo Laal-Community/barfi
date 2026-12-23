@@ -1,0 +1,112 @@
+{
+  "title": "جمع با -ler و -lar",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جمع با -ler (بعد از e، i، ö، ü) یا -lar (بعد از a، ı، o، u) ساخته می‌شود: kitap → kitaplar، öğrenci → öğrenciler. بعد از عدد جمع نمی‌آید: yirmi öğrenci (نه yirmi öğrenciler).",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "kitaplar",
+      "meaning": "کتاب‌ها"
+    },
+    {
+      "emoji": "👧👦",
+      "term": "öğrenciler",
+      "meaning": "شاگردان"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "kalemler",
+      "meaning": "قلم‌ها"
+    },
+    {
+      "emoji": "🪑",
+      "term": "masalar",
+      "meaning": "میزها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kitaplar masada.",
+          "meaning": "کتاب‌ها روی میز است."
+        },
+        {
+          "text": "Sınıfta yirmi öğrenci var.",
+          "meaning": "در صنف بیست شاگرد است."
+        },
+        {
+          "text": "Kalemler çantada.",
+          "meaning": "قلم‌ها در بکس است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kitaplar» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتاب‌ها",
+      "شاگردان",
+      "قلم‌ها"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شاگردان» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kalemler",
+        "masalar",
+        "öğrenciler"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "masalar",
+      "options": [
+        "کتاب‌ها",
+        "میزها",
+        "شاگردان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitaplar masada.» یعنی «در صنف بیست شاگرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitaplar masada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kalemler çantada.» یعنی «قلم‌ها در بکس است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kalemler çantada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قلم‌ها»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kalemler"
+      ]
+    }
+  ]
+}

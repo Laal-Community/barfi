@@ -1,0 +1,112 @@
+{
+  "title": "نښلوونکي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "buna rağmen = سره له دې، bu yüzden = له همدې امله، ayrıca = سربېره پر دې. -dikçe = هر څومره چې ...: Okudukça öğreniyorsun (هر څومره چې لولې، هومره زده کوې). ne kadar ... o kadar ... هم همدا مانا لري.",
+  "concept": [
+    {
+      "emoji": "🔀",
+      "term": "buna rağmen",
+      "meaning": "سره له دې"
+    },
+    {
+      "emoji": "➡️",
+      "term": "bu yüzden",
+      "meaning": "نو، له همدې امله"
+    },
+    {
+      "emoji": "➕",
+      "term": "ayrıca",
+      "meaning": "سربېره پر دې"
+    },
+    {
+      "emoji": "📈",
+      "term": "-dikçe",
+      "meaning": "هر څومره چې ..."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Yorgundu, buna rağmen çalışmaya devam etti.",
+          "meaning": "ستړی و، سره له دې یې کار ته دوام ورکړ."
+        },
+        {
+          "text": "Okudukça daha çok şey öğreniyorsun.",
+          "meaning": "هر څومره چې ولولې، هومره ډېر زده کوې."
+        },
+        {
+          "text": "Otobüs gelmedi, bu yüzden yürüdük.",
+          "meaning": "بس رانه غی، له همدې امله پلي ولاړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«buna rağmen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سره له دې",
+      "نو، له همدې امله",
+      "سربېره پر دې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نو، له همدې امله» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ayrıca",
+        "bu yüzden",
+        "-dikçe"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "-dikçe",
+      "options": [
+        "هر څومره چې ...",
+        "سره له دې",
+        "نو، له همدې امله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yorgundu, buna rağmen çalışmaya devam etti.» یعنې «هر څومره چې ولولې، هومره ډېر زده کوې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yorgundu, buna rağmen çalışmaya devam etti.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Otobüs gelmedi, bu yüzden yürüdük.» یعنې «بس رانه غی، له همدې امله پلي ولاړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Otobüs gelmedi, bu yüzden yürüdük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «سربېره پر دې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ayrıca"
+      ]
+    }
+  ]
+}

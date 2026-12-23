@@ -1,0 +1,112 @@
+{
+  "title": "لطفاً و درخواست مؤدبانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "درخواست مؤدبانه: ریشه + -ebilir/-abilir + misiniz? مثل Yardım edebilir misiniz? (می‌توانید کمک کنید؟). mi سؤال می‌سازد و جدا نوشته می‌شود. siz از sen مؤدب‌تر است.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "lütfen",
+      "meaning": "لطفاً"
+    },
+    {
+      "emoji": "💐",
+      "term": "teşekkür ederim",
+      "meaning": "تشکر"
+    },
+    {
+      "emoji": "🤝",
+      "term": "yardım edebilir misiniz?",
+      "meaning": "می‌توانید کمک کنید؟"
+    },
+    {
+      "emoji": "🔁",
+      "term": "tekrar edebilir misiniz?",
+      "meaning": "می‌توانید تکرار کنید؟"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kapıyı açabilir misiniz?",
+          "meaning": "می‌توانید دروازه را باز کنید؟"
+        },
+        {
+          "text": "Daha yavaş konuşabilir misiniz, lütfen?",
+          "meaning": "لطفاً آهسته‌تر حرف زده می‌توانید؟"
+        },
+        {
+          "text": "Çok teşekkür ederim.",
+          "meaning": "خیلی تشکر."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«lütfen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تشکر",
+      "می‌توانید کمک کنید؟",
+      "لطفاً"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشکر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "teşekkür ederim",
+        "yardım edebilir misiniz?",
+        "tekrar edebilir misiniz?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "tekrar edebilir misiniz?",
+      "options": [
+        "لطفاً",
+        "تشکر",
+        "می‌توانید تکرار کنید؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kapıyı açabilir misiniz?» یعنی «لطفاً آهسته‌تر حرف زده می‌توانید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kapıyı açabilir misiniz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çok teşekkür ederim.» یعنی «خیلی تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çok teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «می‌توانید کمک کنید؟»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yardım edebilir misiniz?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "شنیده‌ام: -mış",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "-dı برای چیزی است که خودت دیدی؛ -mış (-miş، -muş، -müş) برای چیزی که شنیدی یا بعداً فهمیدی: Ali gelmiş (شنیدم علی آمده). Ali geldi = علی آمد (خودم دیدم). وقتی تازه متوجه شوی هم -mış: Anahtarı unutmuşum!",
+  "concept": [
+    {
+      "emoji": "👂",
+      "term": "gelmiş",
+      "meaning": "(شنیده‌ام) آمده"
+    },
+    {
+      "emoji": "💍",
+      "term": "evlenmiş",
+      "meaning": "(شنیده‌ام) عروسی کرده"
+    },
+    {
+      "emoji": "😳",
+      "term": "unutmuşum",
+      "meaning": "معلوم شد فراموش کرده‌ام"
+    },
+    {
+      "emoji": "📰",
+      "term": "duydum",
+      "meaning": "شنیدم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Farid İstanbul'a taşınmış.",
+          "meaning": "شنیده‌ام فرید به استانبول کوچ کرده."
+        },
+        {
+          "text": "Kardeşin evlenmiş, tebrikler!",
+          "meaning": "شنیدم برادرت عروسی کرده، مبارک!"
+        },
+        {
+          "text": "Eyvah, anahtarı evde unutmuşum.",
+          "meaning": "وای، کلید را در خانه جا گذاشته‌ام."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gelmiş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "(شنیده‌ام) عروسی کرده",
+      "معلوم شد فراموش کرده‌ام",
+      "(شنیده‌ام) آمده"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«(شنیده‌ام) عروسی کرده» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "evlenmiş",
+        "unutmuşum",
+        "duydum"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "duydum",
+      "options": [
+        "شنیدم",
+        "(شنیده‌ام) آمده",
+        "(شنیده‌ام) عروسی کرده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid İstanbul'a taşınmış.» یعنی «شنیدم برادرت عروسی کرده، مبارک!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Farid İstanbul'a taşınmış.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eyvah, anahtarı evde unutmuşum.» یعنی «وای، کلید را در خانه جا گذاشته‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Eyvah, anahtarı evde unutmuşum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «معلوم شد فراموش کرده‌ام»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "unutmuşum"
+      ]
+    }
+  ]
+}

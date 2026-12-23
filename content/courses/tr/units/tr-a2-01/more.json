@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Her sabah altıda kalkarım.",
+      "meaning": {
+        "fa": "هر صبح ساعت شش بیدار می‌شوم.",
+        "ps": "هر سهار په شپږو بجو پاڅېږم."
+      },
+      "wrong": [
+        "Her sabah altıda kalkırım.",
+        "Her sabah altıya kalkarım."
+      ]
+    },
+    {
+      "text": "Gulnaz et yemez.",
+      "meaning": {
+        "fa": "گلناز گوشت نمی‌خورد.",
+        "ps": "ګلناز غوښه نه خوري."
+      },
+      "wrong": [
+        "Gulnaz et yemaz.",
+        "Gulnaz et yemem."
+      ]
+    },
+    {
+      "text": "Bazen otobüsle işe gelirim.",
+      "meaning": {
+        "fa": "گاهی با بس به کار می‌آیم.",
+        "ps": "کله کله په بس کار ته راځم."
+      },
+      "wrong": [
+        "Bazen otobüsle işe gelerim.",
+        "Bazen otobüste işe gelirim."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Aida bir hastanede hemşire.",
+      "Her gün sabah yedide işe gider.",
+      "Genellikle otobüsle gider ama bazen yürür.",
+      "Öğlen arkadaşlarıyla çay içer.",
+      "Hafta sonu hiçbir zaman çalışmaz."
+    ],
+    "questions": [
+      {
+        "prompt": "Aida ne iş yapar?",
+        "options": [
+          "Öğretmen",
+          "Hemşire",
+          "Doktor"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aida öğlen ne yapar?",
+        "options": [
+          "Çay içer",
+          "Uyur",
+          "Yürür"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aida hafta sonu çalışır mı?",
+        "options": [
+          "Evet, her zaman",
+          "Bazen",
+          "Hayır, hiçbir zaman"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

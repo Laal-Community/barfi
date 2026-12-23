@@ -1,0 +1,112 @@
+{
+  "title": "سر و صورت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "baş، göz، kulak، ağız. ... ağrıyor یعنی ... درد می‌کند: Başım ağrıyor (سرم درد می‌کند).",
+  "concept": [
+    {
+      "emoji": "🙆",
+      "term": "baş",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👁️",
+      "term": "göz",
+      "meaning": "چشم"
+    },
+    {
+      "emoji": "👂",
+      "term": "kulak",
+      "meaning": "گوش"
+    },
+    {
+      "emoji": "👄",
+      "term": "ağız",
+      "meaning": "دهن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Başım ağrıyor.",
+          "meaning": "سرم درد می‌کند."
+        },
+        {
+          "text": "Zahra'nın gözleri kahverengi.",
+          "meaning": "چشم‌های زهرا قهوه‌ای است."
+        },
+        {
+          "text": "Lütfen ağzını aç.",
+          "meaning": "لطفاً دهنت را باز کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«baş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سر",
+      "چشم",
+      "گوش"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چشم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kulak",
+        "göz",
+        "ağız"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ağız",
+      "options": [
+        "سر",
+        "چشم",
+        "دهن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başım ağrıyor.» یعنی «چشم‌های زهرا قهوه‌ای است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lütfen ağzını aç.» یعنی «لطفاً دهنت را باز کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Lütfen ağzını aç.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گوش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kulak"
+      ]
+    }
+  ]
+}

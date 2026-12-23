@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: رنگ‌ها",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "kırmızı",
+        "سرخ"
+      ],
+      [
+        "siyah",
+        "سیاه"
+      ],
+      [
+        "turuncu",
+        "نارنجی"
+      ],
+      [
+        "mavi",
+        "آبی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «موتر چه رنگ است؟»",
+    "order": [
+      "Araba",
+      "ne",
+      "renk?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«mavi» یعنی چه؟",
+      "speak": "mavi",
+      "options": [
+        "سبز",
+        "آبی",
+        "زرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زرد» به ترکی کدام است؟",
+      "options": [
+        "kırmızı",
+        "sarı",
+        "yeşil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«beyaz» یعنی چه؟",
+      "speak": "beyaz",
+      "options": [
+        "سفید",
+        "قهوه‌ای",
+        "خاکستری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خاکستری» به ترکی کدام است؟",
+      "options": [
+        "gri",
+        "siyah",
+        "kahverengi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«pembe» یعنی چه؟",
+      "speak": "pembe",
+      "options": [
+        "بنفش",
+        "رنگارنگ",
+        "گلابی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رنگارنگ» به ترکی کدام است؟",
+      "options": [
+        "turuncu",
+        "mor",
+        "rengârenk"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araba turuncu.» یعنی «موتر نارنجی است.».",
+      "speak": "Araba turuncu.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gökyüzü mavi.» یعنی «درخت سبز است.».",
+      "speak": "Bugün gökyüzü mavi.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سیاه»",
+      "answer": [
+        "siyah"
+      ]
+    }
+  ]
+}

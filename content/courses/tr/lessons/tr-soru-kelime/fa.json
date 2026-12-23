@@ -1,0 +1,112 @@
+{
+  "title": "کلمه‌های سؤالی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمهٔ سؤالی معمولاً درست پیش از فعل می‌آید و فعل باز هم آخر است: Nerede yaşıyorsun? با کلمهٔ سؤالی دیگر mı لازم نیست.",
+  "concept": [
+    {
+      "emoji": "🤔",
+      "term": "ne",
+      "meaning": "چه"
+    },
+    {
+      "emoji": "📍",
+      "term": "nerede",
+      "meaning": "کجا"
+    },
+    {
+      "emoji": "⏳",
+      "term": "ne zaman",
+      "meaning": "چه وقت"
+    },
+    {
+      "emoji": "🧑",
+      "term": "kim",
+      "meaning": "کی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Adın ne?",
+          "meaning": "نامت چیست؟"
+        },
+        {
+          "text": "Ne zaman geliyorsun?",
+          "meaning": "چه وقت می‌آیی؟"
+        },
+        {
+          "text": "Kitap nerede?",
+          "meaning": "کتاب کجاست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ne» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چه",
+      "کجا",
+      "چه وقت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کجا» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ne zaman",
+        "nerede",
+        "kim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kim",
+      "options": [
+        "کی",
+        "چه",
+        "کجا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adın ne?» یعنی «چه وقت می‌آیی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Adın ne?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap nerede?» یعنی «کتاب کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitap nerede?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «چه وقت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ne zaman"
+      ]
+    }
+  ]
+}

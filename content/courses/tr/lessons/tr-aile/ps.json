@@ -1,0 +1,112 @@
+{
+  "title": "د کورنۍ غړي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "anne (مور)، baba (پلار). kardeş هم ورور دی او هم خور؛ مشر ورور ağabey او مشره خور abla ده. Bu benim ailem یعنې «دا زما کورنۍ ده».",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "anne",
+      "meaning": "مور"
+    },
+    {
+      "emoji": "👨",
+      "term": "baba",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "🧒",
+      "term": "kardeş",
+      "meaning": "ورور یا خور"
+    },
+    {
+      "emoji": "👨‍👩‍👧‍👦",
+      "term": "aile",
+      "meaning": "کورنۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu benim ailem.",
+          "meaning": "دا زما کورنۍ ده."
+        },
+        {
+          "text": "Annem öğretmen.",
+          "meaning": "مور مې ښوونکې ده."
+        },
+        {
+          "text": "Babam Herat'ta çalışıyor.",
+          "meaning": "پلار مې په هرات کې کار کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«anne» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مور",
+      "پلار",
+      "ورور یا خور"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلار» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kardeş",
+        "baba",
+        "aile"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "aile",
+      "options": [
+        "کورنۍ",
+        "مور",
+        "پلار"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim ailem.» یعنې «مور مې ښوونکې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu benim ailem.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Babam Herat'ta çalışıyor.» یعنې «پلار مې په هرات کې کار کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Babam Herat'ta çalışıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ورور یا خور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kardeş"
+      ]
+    }
+  ]
+}

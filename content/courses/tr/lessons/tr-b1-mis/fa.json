@@ -1,0 +1,112 @@
+{
+  "title": "گذشتهٔ نقلی با -mış",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "-mış/-miş/-muş/-müş برای چیزی است که خودت ندیده‌ای: شنیده‌ای یا بعداً فهمیده‌ای. Zahra gelmiş = (شنیده‌ام) زهرا آمده. -dı = خودم دیدم، -mış = شنیدم یا تازه فهمیدم.",
+  "concept": [
+    {
+      "emoji": "👂",
+      "term": "duydum ki",
+      "meaning": "شنیدم که"
+    },
+    {
+      "emoji": "😮",
+      "term": "meğer",
+      "meaning": "نگو، معلوم شد که"
+    },
+    {
+      "emoji": "🧳",
+      "term": "gitmiş",
+      "meaning": "(شنیده‌ام) رفته است"
+    },
+    {
+      "emoji": "🤷",
+      "term": "galiba",
+      "meaning": "گمانم، شاید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Duydum ki Saad evlenmiş.",
+          "meaning": "شنیدم که سعد عروسی کرده."
+        },
+        {
+          "text": "Meğer Gulnaz Türkçe biliyormuş!",
+          "meaning": "معلوم شد که گلناز ترکی می‌داند!"
+        },
+        {
+          "text": "Galiba otobüs gitmiş.",
+          "meaning": "گمانم بس رفته است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«duydum ki» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نگو، معلوم شد که",
+      "شنیدم که",
+      "(شنیده‌ام) رفته است"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نگو، معلوم شد که» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gitmiş",
+        "meğer",
+        "galiba"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "galiba",
+      "options": [
+        "گمانم، شاید",
+        "شنیدم که",
+        "نگو، معلوم شد که"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Duydum ki Saad evlenmiş.» یعنی «معلوم شد که گلناز ترکی می‌داند!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Duydum ki Saad evlenmiş.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Galiba otobüs gitmiş.» یعنی «گمانم بس رفته است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Galiba otobüs gitmiş.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «(شنیده‌ام) رفته است»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gitmiş"
+      ]
+    }
+  ]
+}

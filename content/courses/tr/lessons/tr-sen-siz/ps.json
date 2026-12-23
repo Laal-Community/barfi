@@ -1,0 +1,112 @@
+{
+  "title": "sen که siz؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sen د ملګري، کورنۍ او ماشوم لپاره دی. siz د درناوي لپاره دی (د مشرانو، ښوونکي او ناآشنا کس لپاره) او د «تاسو» جمع هم ده. Bey (ښاغلی) او Hanım (اغلې) له نوم وروسته راځي: Farid Bey، Aida Hanım.",
+  "concept": [
+    {
+      "emoji": "🧒",
+      "term": "sen",
+      "meaning": "ته"
+    },
+    {
+      "emoji": "🎩",
+      "term": "siz",
+      "meaning": "تاسو (په درناوي)"
+    },
+    {
+      "emoji": "👨",
+      "term": "Bey",
+      "meaning": "ښاغلی"
+    },
+    {
+      "emoji": "👩",
+      "term": "Hanım",
+      "meaning": "اغلې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Adınız ne?",
+          "meaning": "ستاسو نوم څه دی؟"
+        },
+        {
+          "text": "Nerelisiniz, Farid Bey?",
+          "meaning": "ښاغلي فرید، تاسو له کومه یاست؟"
+        },
+        {
+          "text": "Siz nasılsınız, Aida Hanım?",
+          "meaning": "اغلې آیدا، تاسو څنګه یاست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تاسو (په درناوي)",
+      "ښاغلی",
+      "ته"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تاسو (په درناوي)» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "siz",
+        "Bey",
+        "Hanım"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hanım",
+      "options": [
+        "ته",
+        "تاسو (په درناوي)",
+        "اغلې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adınız ne?» یعنې «ښاغلي فرید، تاسو له کومه یاست؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Adınız ne?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Siz nasılsınız, Aida Hanım?» یعنې «اغلې آیدا، تاسو څنګه یاست؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Siz nasılsınız, Aida Hanım?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښاغلی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bey"
+      ]
+    }
+  ]
+}

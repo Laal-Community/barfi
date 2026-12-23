@@ -1,0 +1,112 @@
+{
+  "title": "نام من ... است",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Benim adım ... یعنی نام من ... است. با دوست و طفل sen (تو) بگو، با بزرگ‌ترها و ناآشناها siz (شما). ترکی برای «او» فقط o دارد، هم برای مرد و هم برای زن.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "ben",
+      "meaning": "من"
+    },
+    {
+      "emoji": "👉",
+      "term": "sen",
+      "meaning": "تو"
+    },
+    {
+      "emoji": "🎩",
+      "term": "siz",
+      "meaning": "شما (رسمی)"
+    },
+    {
+      "emoji": "📛",
+      "term": "adım",
+      "meaning": "نام من"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Benim adım Gülnaz.",
+          "meaning": "نام من گلناز است."
+        },
+        {
+          "text": "Senin adın ne?",
+          "meaning": "نامت چیست؟"
+        },
+        {
+          "text": "Sizin adınız ne?",
+          "meaning": "نام شما چیست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ben» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "من",
+      "تو",
+      "شما (رسمی)"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "siz",
+        "adım",
+        "sen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "adım",
+      "options": [
+        "من",
+        "تو",
+        "نام من"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim adım Gülnaz.» یعنی «نامت چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Benim adım Gülnaz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sizin adınız ne?» یعنی «نام شما چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sizin adınız ne?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شما (رسمی)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "siz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "وړاندې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د وړاندې کولو جوړښت: Bugün size ... anlatacağım. / İlk bölümde ... / Grafikte görüldüğü gibi ... / Sorularınızı alabilirim. -diği gibi = لکه څنګه چې ...",
+  "concept": [
+    {
+      "emoji": "🎤",
+      "term": "sunum",
+      "meaning": "وړاندې کول، پرزنټېشن"
+    },
+    {
+      "emoji": "📊",
+      "term": "grafik",
+      "meaning": "ګراف"
+    },
+    {
+      "emoji": "👁️",
+      "term": "görüldüğü gibi",
+      "meaning": "لکه څنګه چې لیدل کېږي"
+    },
+    {
+      "emoji": "❔",
+      "term": "sorularınızı alabilirim",
+      "meaning": "ستاسو پوښتنې اخیستلی شم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün size yeni projemizi anlatacağım.",
+          "meaning": "نن به تاسو ته زموږ نوې پروژه بیان کړم."
+        },
+        {
+          "text": "Grafikte görüldüğü gibi satışlar arttı.",
+          "meaning": "لکه څنګه چې په ګراف کې لیدل کېږي، پلور زیات شو."
+        },
+        {
+          "text": "Şimdi sorularınızı alabilirim.",
+          "meaning": "اوس ستاسو پوښتنې اخیستلی شم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sunum» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ګراف",
+      "لکه څنګه چې لیدل کېږي",
+      "وړاندې کول، پرزنټېشن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ګراف» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "grafik",
+        "görüldüğü gibi",
+        "sorularınızı alabilirim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sorularınızı alabilirim",
+      "options": [
+        "وړاندې کول، پرزنټېشن",
+        "ستاسو پوښتنې اخیستلی شم",
+        "ګراف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün size yeni projemizi anlatacağım.» یعنې «لکه څنګه چې په ګراف کې لیدل کېږي، پلور زیات شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün size yeni projemizi anlatacağım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Şimdi sorularınızı alabilirim.» یعنې «اوس ستاسو پوښتنې اخیستلی شم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Şimdi sorularınızı alabilirim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «لکه څنګه چې لیدل کېږي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "görüldüğü gibi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: خلک او کورنۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "adam",
+        "سړی"
+      ],
+      [
+        "anne",
+        "مور"
+      ],
+      [
+        "dede",
+        "نیکه"
+      ],
+      [
+        "kadın",
+        "ښځه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «انا مې په هرات کې اوسېږي.»",
+    "order": [
+      "Büyükannem",
+      "Herat'ta",
+      "yaşıyor."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kadın» څه مانا لري؟",
+      "speak": "kadın",
+      "options": [
+        "ښځه",
+        "ماشوم",
+        "ملګری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ملګری» په ترکي کوم دی؟",
+      "options": [
+        "arkadaş",
+        "adam",
+        "çocuk"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«baba» څه مانا لري؟",
+      "speak": "baba",
+      "options": [
+        "ورور",
+        "خور",
+        "پلار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خور» په ترکي کوم دی؟",
+      "options": [
+        "anne",
+        "kız kardeş",
+        "erkek kardeş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«büyükanne» څه مانا لري؟",
+      "speak": "büyükanne",
+      "options": [
+        "زوی",
+        "لور",
+        "انا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لور» په ترکي کوم دی؟",
+      "options": [
+        "dede",
+        "oğul",
+        "kız"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dedem çok yaşlı.» یعنې «نیکه مې ډېر زوړ دی.».",
+      "speak": "Dedem çok yaşlı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adam uzun boylu.» یعنې «زید زما ملګری دی.».",
+      "speak": "Adam uzun boylu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مور»",
+      "answer": [
+        "anne"
+      ]
+    }
+  ]
+}

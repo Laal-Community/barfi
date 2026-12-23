@@ -1,0 +1,112 @@
+{
+  "title": "په کور کې: -de وروستاړی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ځای وروستاړی -de یعنې «کې» یا «پر»: masa → masada (پر مېز). بڼې: -de/-da، او له ç f h k p s ş t وروسته -te/-ta کېږي: mutfak → mutfakta. ترتیب: نوم + د ملکیت وروستاړی + -de: odamda (زما په کوټه کې).",
+  "concept": [
+    {
+      "emoji": "🪑",
+      "term": "sandalye",
+      "meaning": "چوکۍ"
+    },
+    {
+      "emoji": "🟫",
+      "term": "masa",
+      "meaning": "مېز"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "yatak",
+      "meaning": "بستره"
+    },
+    {
+      "emoji": "🗄️",
+      "term": "dolap",
+      "meaning": "المارۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kitap masada.",
+          "meaning": "کتاب پر مېز دی."
+        },
+        {
+          "text": "Odamda bir dolap var.",
+          "meaning": "زما په کوټه کې یوه المارۍ ده."
+        },
+        {
+          "text": "Annem mutfakta.",
+          "meaning": "مور مې په پخلنځي کې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sandalye» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مېز",
+      "چوکۍ",
+      "بستره"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مېز» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "masa",
+        "yatak",
+        "dolap"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "dolap",
+      "options": [
+        "چوکۍ",
+        "المارۍ",
+        "مېز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap masada.» یعنې «زما په کوټه کې یوه المارۍ ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitap masada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Annem mutfakta.» یعنې «مور مې په پخلنځي کې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Annem mutfakta.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بستره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yatak"
+      ]
+    }
+  ]
+}

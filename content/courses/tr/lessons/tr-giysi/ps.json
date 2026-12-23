@@ -1,0 +1,112 @@
+{
+  "title": "جامې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "صفت او رنګ له نوم مخکې راځي: beyaz gömlek (سپین کمیس). «یو سپین …» = beyaz bir gömlek؛ bir د صفت او نوم ترمنځ راځي.",
+  "concept": [
+    {
+      "emoji": "👔",
+      "term": "gömlek",
+      "meaning": "کمیس"
+    },
+    {
+      "emoji": "👖",
+      "term": "pantolon",
+      "meaning": "پتلون"
+    },
+    {
+      "emoji": "👞",
+      "term": "ayakkabı",
+      "meaning": "بوټ"
+    },
+    {
+      "emoji": "🧥",
+      "term": "ceket",
+      "meaning": "جاکټ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Beyaz bir gömlek istiyorum.",
+          "meaning": "یو سپین کمیس غواړم."
+        },
+        {
+          "text": "Bu pantolon çok güzel.",
+          "meaning": "دا پتلون ډېر ښکلی دی."
+        },
+        {
+          "text": "Ayakkabılarım yeni.",
+          "meaning": "زما بوټان نوي دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gömlek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پتلون",
+      "کمیس",
+      "بوټ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پتلون» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pantolon",
+        "ayakkabı",
+        "ceket"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ceket",
+      "options": [
+        "کمیس",
+        "پتلون",
+        "جاکټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beyaz bir gömlek istiyorum.» یعنې «دا پتلون ډېر ښکلی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Beyaz bir gömlek istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ayakkabılarım yeni.» یعنې «زما بوټان نوي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ayakkabılarım yeni.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بوټ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ayakkabı"
+      ]
+    }
+  ]
+}

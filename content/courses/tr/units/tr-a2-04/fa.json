@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: خانه، دعوت و وقت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "kira",
+        "کرایه"
+      ],
+      [
+        "davet etmek",
+        "دعوت کردن"
+      ],
+      [
+        "randevu",
+        "وقت ملاقات"
+      ],
+      [
+        "ev sahibi",
+        "صاحب خانه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «برای دوشنبه وقت می‌خواهم.»",
+    "order": [
+      "Pazartesi",
+      "için",
+      "randevu",
+      "almak",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ev sahibi» یعنی چه؟",
+      "speak": "ev sahibi",
+      "options": [
+        "آپارتمان",
+        "صاحب خانه",
+        "پول ضمانت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پول ضمانت» به ترکی کدام است؟",
+      "options": [
+        "depozito",
+        "kira",
+        "daire"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gelir misin?» یعنی چه؟",
+      "speak": "gelir misin?",
+      "options": [
+        "متأسفانه",
+        "می‌آیی؟",
+        "با کمال میل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«با کمال میل» به ترکی کدام است؟",
+      "options": [
+        "davet etmek",
+        "memnuniyetle",
+        "maalesef"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«müsait» یعنی چه؟",
+      "speak": "müsait",
+      "options": [
+        "لغو کردن",
+        "وقت آزاد",
+        "عقب انداختن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عقب انداختن» به ترکی کدام است؟",
+      "options": [
+        "randevu",
+        "ertelemek",
+        "iptal etmek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Salı günü müsait misiniz?» یعنی «روز سه‌شنبه وقت دارید؟».",
+      "speak": "Salı günü müsait misiniz?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kira ayda ne kadar?» یعنی «صاحب خانه آدم خیلی خوبی است.».",
+      "speak": "Kira ayda ne kadar?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دعوت کردن»",
+      "answer": [
+        "davet etmek"
+      ]
+    }
+  ]
+}

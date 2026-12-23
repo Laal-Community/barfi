@@ -1,0 +1,112 @@
+{
+  "title": "خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ev، kapı، pencere، oda. با -(i)m می‌گویی «مالِ من»: evim (خانه‌ام)، odam (اتاقم). جای «در» پسوند -da/-de است: evde (در خانه).",
+  "concept": [
+    {
+      "emoji": "🏡",
+      "term": "ev",
+      "meaning": "خانه"
+    },
+    {
+      "emoji": "🚪",
+      "term": "kapı",
+      "meaning": "دروازه"
+    },
+    {
+      "emoji": "🪟",
+      "term": "pencere",
+      "meaning": "کلکین"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "oda",
+      "meaning": "اتاق"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Benim evim küçük.",
+          "meaning": "خانهٔ من کوچک است."
+        },
+        {
+          "text": "Oda çok güzel.",
+          "meaning": "اتاق خیلی زیباست."
+        },
+        {
+          "text": "Lütfen pencereyi aç.",
+          "meaning": "لطفاً کلکین را باز کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ev» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دروازه",
+      "کلکین",
+      "خانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "pencere",
+        "kapı",
+        "oda"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "oda",
+      "options": [
+        "خانه",
+        "اتاق",
+        "دروازه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim evim küçük.» یعنی «اتاق خیلی زیباست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Benim evim küçük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lütfen pencereyi aç.» یعنی «لطفاً کلکین را باز کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Lütfen pencereyi aç.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کلکین»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "pencere"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: ښار او خدمتونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "postane",
+        "پوسته‌خانه"
+      ],
+      [
+        "okul",
+        "ښوونځی"
+      ],
+      [
+        "evde",
+        "په کور کې"
+      ],
+      [
+        "mektup",
+        "لیک"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «فرید اوس په ښوونځي کې دی.»",
+    "order": [
+      "Farid",
+      "şimdi",
+      "okulda."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«mektup» څه مانا لري؟",
+      "speak": "mektup",
+      "options": [
+        "لیک",
+        "بانک",
+        "پولیس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پولیس» په ترکي کوم دی؟",
+      "options": [
+        "postane",
+        "polis",
+        "banka"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«market» څه مانا لري؟",
+      "speak": "market",
+      "options": [
+        "روغتون",
+        "د بسونو تمځای",
+        "سوپرمارکېټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د بسونو تمځای» په ترکي کوم دی؟",
+      "options": [
+        "okul",
+        "hastane",
+        "otogar"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«evden» څه مانا لري؟",
+      "speak": "evden",
+      "options": [
+        "کور ته",
+        "له کوره",
+        "په پارک کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په پارک کې» په ترکي کوم دی؟",
+      "options": [
+        "evde",
+        "parkta",
+        "eve"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra İstanbul'dan geliyor.» یعنې «زهرا له استانبول څخه راځي.».",
+      "speak": "Zahra İstanbul'dan geliyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Postane nerede?» یعنې «کابل ته یو لیک لېږم.».",
+      "speak": "Postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښوونځی»",
+      "answer": [
+        "okul"
+      ]
+    }
+  ]
+}

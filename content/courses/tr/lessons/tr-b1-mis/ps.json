@@ -1,0 +1,112 @@
+{
+  "title": "نقلي تېر وخت په -mış",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "-mış/-miş/-muş/-müş د هغه څه لپاره دی چې پخپله دې نه دي لیدلي: اورېدلي دې یا وروسته پوه شوې. Zahra gelmiş = (اورېدلي مې دي) زهرا راغلې ده. -dı = ما پخپله ولیدل، -mış = واورېدل یا اوس پوه شوم.",
+  "concept": [
+    {
+      "emoji": "👂",
+      "term": "duydum ki",
+      "meaning": "ما اورېدلي چې"
+    },
+    {
+      "emoji": "😮",
+      "term": "meğer",
+      "meaning": "ښکاره شوه چې"
+    },
+    {
+      "emoji": "🧳",
+      "term": "gitmiş",
+      "meaning": "(اورېدلي مې دي) تللی دی"
+    },
+    {
+      "emoji": "🤷",
+      "term": "galiba",
+      "meaning": "ګومان کوم، ښايي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Duydum ki Saad evlenmiş.",
+          "meaning": "ما اورېدلي چې سعد واده کړی دی."
+        },
+        {
+          "text": "Meğer Gulnaz Türkçe biliyormuş!",
+          "meaning": "ښکاره شوه چې ګلناز ترکي پوهېږي!"
+        },
+        {
+          "text": "Galiba otobüs gitmiş.",
+          "meaning": "ګومان کوم بس تللی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«duydum ki» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښکاره شوه چې",
+      "ما اورېدلي چې",
+      "(اورېدلي مې دي) تللی دی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښکاره شوه چې» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gitmiş",
+        "meğer",
+        "galiba"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "galiba",
+      "options": [
+        "ګومان کوم، ښايي",
+        "ما اورېدلي چې",
+        "ښکاره شوه چې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Duydum ki Saad evlenmiş.» یعنې «ښکاره شوه چې ګلناز ترکي پوهېږي!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Duydum ki Saad evlenmiş.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Galiba otobüs gitmiş.» یعنې «ګومان کوم بس تللی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Galiba otobüs gitmiş.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «(اورېدلي مې دي) تللی دی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gitmiş"
+      ]
+    }
+  ]
+}

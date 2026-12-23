@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Param olsa yeni bir araba alırdım.",
+      "meaning": {
+        "fa": "اگر پول داشتم، موتر نو می‌خریدم.",
+        "ps": "که پیسې مې درلودې، نوی موټر به مې اخیست."
+      },
+      "wrong": [
+        "Param olsa yeni bir araba alacağım.",
+        "Param olur yeni bir araba alırdım."
+      ]
+    },
+    {
+      "text": "Keşke Türkçeyi daha erken öğrenseydim.",
+      "meaning": {
+        "fa": "کاش ترکی را زودتر یاد گرفته بودم.",
+        "ps": "کاشکې مې ترکي ژر زده کړې وای."
+      },
+      "wrong": [
+        "Keşke Türkçeyi daha erken öğrendim.",
+        "Keşke Türkçeyi daha erkene öğrenseydim."
+      ]
+    },
+    {
+      "text": "Bilseydim sana söylerdim.",
+      "meaning": {
+        "fa": "اگر می‌دانستم، به تو می‌گفتم.",
+        "ps": "که مې پوهېدلی وای، تاته به مې ویلي وای."
+      },
+      "wrong": [
+        "Bilseydim sana söyleyeceğim.",
+        "Biliyorum sana söylerdim."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid on yıl önce üniversiteyi bitirdi ve bir bankada çalışmaya başladı.",
+      "Aslında öğretmen olmak istiyordu.",
+      "Bazen \"Keşke öğretmenlik okusaydım\" diyor.",
+      "Ama banka sayesinde ailesine yardım edebildi.",
+      "Bugün zamanı olsa, hafta sonları çocuklara ücretsiz ders verirdi."
+    ],
+    "questions": [
+      {
+        "prompt": "Zaid aslında ne olmak istiyordu?",
+        "options": [
+          "Bankacı",
+          "Öğretmen",
+          "Doktor"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zaid neden bankada çalışmaktan memnun?",
+        "options": [
+          "Ailesine yardım edebildiği için",
+          "Çok tatil yaptığı için",
+          "Evine yakın olduğu için"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Zamanı olsa ne yapardı?",
+        "options": [
+          "Yeni bir banka açardı",
+          "Yurt dışına giderdi",
+          "Çocuklara ders verirdi"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

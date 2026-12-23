@@ -1,0 +1,112 @@
+{
+  "title": "بدن",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د بدن غړي له ملکي وروستاړي سره ووایه: başım (زما سر)، gözüm (زما سترګه)، elim (زما لاس). دا وروستاړی د غږیزو همغږۍ له مخې -ım، -im، -um، -üm دی.",
+  "concept": [
+    {
+      "emoji": "🙆",
+      "term": "baş",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👁️",
+      "term": "göz",
+      "meaning": "سترګه"
+    },
+    {
+      "emoji": "✋",
+      "term": "el",
+      "meaning": "لاس"
+    },
+    {
+      "emoji": "🫃",
+      "term": "karın",
+      "meaning": "خېټه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ellerimi yıkıyorum.",
+          "meaning": "خپل لاسونه مینځم."
+        },
+        {
+          "text": "Bebeğin gözleri büyük.",
+          "meaning": "د ماشوم سترګې لویې دي."
+        },
+        {
+          "text": "Zaid'in eli soğuk.",
+          "meaning": "د زید لاس سوړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«baş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سترګه",
+      "لاس",
+      "سر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سترګه» په ترکي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "el",
+        "karın",
+        "göz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "karın",
+      "options": [
+        "سر",
+        "خېټه",
+        "سترګه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ellerimi yıkıyorum.» یعنې «د ماشوم سترګې لویې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ellerimi yıkıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid'in eli soğuk.» یعنې «د زید لاس سوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid'in eli soğuk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «لاس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "el"
+      ]
+    }
+  ]
+}
