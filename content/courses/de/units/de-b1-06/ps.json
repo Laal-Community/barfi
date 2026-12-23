@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«اضافي لګښتونه (اوبه، برېښنا، تودوخه)» په الماني کوم دی؟",
+      "prompt": "«اضافي لګښتونه (اوبه، برېښنا، تودوخه)» ته په الماني کې څه وایي؟",
       "options": [
         "die Nebenkosten",
         "die Wohnungssuche",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د فسخ موده» په الماني کوم دی؟",
+      "prompt": "«د فسخ موده» ته په الماني کې څه وایي؟",
       "options": [
         "der Mietvertrag",
         "die Kündigungsfrist",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ګاونډی» په الماني کوم دی؟",
+      "prompt": "«ګاونډی» ته په الماني کې څه وایي؟",
       "options": [
         "die Hausordnung",
         "der Nachbar",

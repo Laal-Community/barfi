@@ -45,7 +45,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«زیاتېدونکی شمېر» په الماني کوم دی؟",
+      "prompt": "«زیاتېدونکی شمېر» ته په الماني کې څه وایي؟",
       "options": [
         "das erschienene Buch",
         "die wachsende Zahl",
@@ -66,7 +66,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«څېړنه» په الماني کوم دی؟",
+      "prompt": "«څېړنه» ته په الماني کې څه وایي؟",
       "options": [
         "die Untersuchung",
         "der Anstieg",
@@ -87,7 +87,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«(نقل) هغه ویلي دي» په الماني کوم دی؟",
+      "prompt": "«(نقل) هغه ویلي دي» ته په الماني کې څه وایي؟",
       "options": [
         "er habe gesagt",
         "behaupten",

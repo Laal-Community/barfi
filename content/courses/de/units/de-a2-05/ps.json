@@ -41,7 +41,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ارزان» په الماني کوم دی؟",
+      "prompt": "«ارزان» ته په الماني کې څه وایي؟",
       "options": [
         "Wie viel kostet ...?",
         "billig",
@@ -62,7 +62,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«تذکره» په الماني کوم دی؟",
+      "prompt": "«تذکره» ته په الماني کې څه وایي؟",
       "options": [
         "das Formular",
         "unterschreiben",
@@ -83,7 +83,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ګارسون» په الماني کوم دی؟",
+      "prompt": "«ګارسون» ته په الماني کې څه وایي؟",
       "options": [
         "die Speisekarte",
         "der Kellner",

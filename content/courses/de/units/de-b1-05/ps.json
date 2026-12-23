@@ -44,7 +44,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«اسناد او مدارک» په الماني کوم دی؟",
+      "prompt": "«اسناد او مدارک» ته په الماني کې څه وایي؟",
       "options": [
         "die Ausländerbehörde",
         "die Unterlagen",
@@ -65,7 +65,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د دوو اونیو په ترڅ کې» په الماني کوم دی؟",
+      "prompt": "«د دوو اونیو په ترڅ کې» ته په الماني کې څه وایي؟",
       "options": [
         "innerhalb von zwei Wochen",
         "das Bürgeramt",
@@ -86,7 +86,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د ادارې لیکلی ځواب» په الماني کوم دی؟",
+      "prompt": "«د ادارې لیکلی ځواب» ته په الماني کې څه وایي؟",
       "options": [
         "das Jobcenter",
         "einen Antrag stellen",

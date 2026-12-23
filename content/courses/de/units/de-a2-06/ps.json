@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«درملتون» په الماني کوم دی؟",
+      "prompt": "«درملتون» ته په الماني کې څه وایي؟",
       "options": [
         "die Apotheke",
         "die Kopfschmerzen",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«اړتیا نشته» په الماني کوم دی؟",
+      "prompt": "«اړتیا نشته» ته په الماني کې څه وایي؟",
       "options": [
         "müssen",
         "dürfen",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«سهارنی» په الماني کوم دی؟",
+      "prompt": "«سهارنی» ته په الماني کې څه وایي؟",
       "options": [
         "das Hotel",
         "das Frühstück",

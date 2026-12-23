@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ښوونکې» په الماني کوم دی؟",
+      "prompt": "«ښوونکې» ته په الماني کې څه وایي؟",
       "options": [
         "die Lehrerin",
         "das Buch",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ماشومان» په الماني کوم دی؟",
+      "prompt": "«ماشومان» ته په الماني کې څه وایي؟",
       "options": [
         "die Bücher",
         "die Häuser",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«جرمني ژبه» په الماني کوم دی؟",
+      "prompt": "«جرمني ژبه» ته په الماني کې څه وایي؟",
       "options": [
         "Deutsch",
         "Mathematik",

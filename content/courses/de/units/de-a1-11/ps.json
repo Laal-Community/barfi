@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«نن» په الماني کوم دی؟",
+      "prompt": "«نن» ته په الماني کې څه وایي؟",
       "options": [
         "der Montag",
         "das Wochenende",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«کال» په الماني کوم دی؟",
+      "prompt": "«کال» ته په الماني کې څه وایي؟",
       "options": [
         "das Jahr",
         "der Januar",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پاو» په الماني کوم دی؟",
+      "prompt": "«پاو» ته په الماني کې څه وایي؟",
       "options": [
         "Wie spät ist es",
         "das Viertel",
