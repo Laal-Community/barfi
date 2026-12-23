@@ -11,7 +11,8 @@
     {
       "emoji": "🍵",
       "term": "der Tee",
-      "meaning": "چای"
+      "meaning": "چای",
+      "plural": "die Tees"
     },
     {
       "emoji": "🥛",
@@ -21,7 +22,8 @@
     {
       "emoji": "🧃",
       "term": "der Saft",
-      "meaning": "د مېوو اوبه"
+      "meaning": "د مېوو اوبه",
+      "plural": "die Säfte"
     }
   ],
   "sections": [

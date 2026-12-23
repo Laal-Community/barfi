@@ -1,0 +1,112 @@
+{
+  "title": "ډاکټر او روغتیايي بیمه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لومړی der Hausarzt ته ورشه او die Versichertenkarte وښایه. د متخصص ډاکټر لپاره die Überweisung اخلې (دا کلمه په بانک کې د پیسو لېږد ته وایي) او د درملو لپاره das Rezept. کله چې ناروغ یې، ډاکټر درته krankschreiben کوي: Der Arzt hat mich krankgeschrieben.",
+  "concept": [
+    {
+      "emoji": "👨‍⚕️",
+      "term": "der Hausarzt",
+      "meaning": "د کورنۍ ډاکټر"
+    },
+    {
+      "emoji": "💳",
+      "term": "die Versichertenkarte",
+      "meaning": "د روغتیايي بیمې کارت"
+    },
+    {
+      "emoji": "📨",
+      "term": "die Überweisung",
+      "meaning": "متخصص ډاکټر ته معرفي لیک"
+    },
+    {
+      "emoji": "💊",
+      "term": "das Rezept",
+      "meaning": "نسخه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich hätte gern einen Termin beim Hausarzt.",
+          "meaning": "د کورنۍ ډاکټر سره یو وخت غواړم."
+        },
+        {
+          "text": "Haben Sie Ihre Versichertenkarte dabei?",
+          "meaning": "د بیمې کارت مو درسره دی؟"
+        },
+        {
+          "text": "Der Arzt hat mich drei Tage krankgeschrieben.",
+          "meaning": "ډاکټر راته درې ورځې د ناروغۍ رخصتي راکړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Hausarzt» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د روغتیايي بیمې کارت",
+      "د کورنۍ ډاکټر",
+      "متخصص ډاکټر ته معرفي لیک"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د روغتیايي بیمې کارت» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Überweisung",
+        "die Versichertenkarte",
+        "das Rezept"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Rezept",
+      "options": [
+        "د کورنۍ ډاکټر",
+        "د روغتیايي بیمې کارت",
+        "نسخه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich hätte gern einen Termin beim Hausarzt.» یعنې «د بیمې کارت مو درسره دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich hätte gern einen Termin beim Hausarzt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Arzt hat mich drei Tage krankgeschrieben.» یعنې «ډاکټر راته درې ورځې د ناروغۍ رخصتي راکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Arzt hat mich drei Tage krankgeschrieben.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «متخصص ډاکټر ته معرفي لیک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die überweisung"
+      ]
+    }
+  ]
+}

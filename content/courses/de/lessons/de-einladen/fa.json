@@ -11,12 +11,14 @@
     {
       "emoji": "🎉",
       "term": "die Party",
-      "meaning": "مهمانی"
+      "meaning": "مهمانی",
+      "plural": "die Partys"
     },
     {
       "emoji": "📨",
       "term": "die Einladung",
-      "meaning": "دعوت‌نامه"
+      "meaning": "دعوت‌نامه",
+      "plural": "die Einladungen"
     },
     {
       "emoji": "😕",

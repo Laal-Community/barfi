@@ -6,22 +6,26 @@
     {
       "emoji": "🍎",
       "term": "der Apfel",
-      "meaning": "سیب"
+      "meaning": "سیب",
+      "plural": "die Äpfel"
     },
     {
       "emoji": "🍌",
       "term": "die Banane",
-      "meaning": "کیله"
+      "meaning": "کیله",
+      "plural": "die Bananen"
     },
     {
       "emoji": "🍐",
       "term": "die Birne",
-      "meaning": "ناک"
+      "meaning": "ناک",
+      "plural": "die Birnen"
     },
     {
       "emoji": "🍊",
       "term": "die Orange",
-      "meaning": "مالته"
+      "meaning": "مالته",
+      "plural": "die Orangen"
     }
   ],
   "sections": [

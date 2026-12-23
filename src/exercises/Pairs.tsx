@@ -4,6 +4,7 @@ import { useT } from "../components/ui";
 import { fd, shuffle } from "../lib/text";
 import { Feedback, type StepProps } from "./common";
 import { solvablePairs } from "../lib/exercises";
+import { DeText } from "../components/DeText";
 
 export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft, frame, onAnswer, onNext, energy, outOfEnergy }: StepProps & {
   title: string; kicker?: string; pairs: [string, string][]; done?: string; ltrLeft?: boolean;
@@ -39,7 +40,7 @@ export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft
     const isWrong = wrong && wrong[side === "l" ? 0 : 1] === x.i;
     const isMatched = matched.includes(x.i);
     return <button key={x.i} dir={side === "l" && ltrLeft ? "ltr" : "auto"} disabled={isMatched || done} aria-pressed={sel[side] === x.i} onClick={() => choose(side, x.i)}
-      className={`choice tile ${sel[side] === x.i ? "selected" : ""} ${isMatched ? "right" : ""} ${justMatched === x.i ? "just" : ""} ${isWrong ? "wrong" : ""}`}>{x.text}</button>;
+      className={`choice tile ${sel[side] === x.i ? "selected" : ""} ${isMatched ? "right" : ""} ${justMatched === x.i ? "just" : ""} ${isWrong ? "wrong" : ""}`}>{side === "l" && ltrLeft ? <DeText text={x.text} /> : x.text}</button>;
   };
   return frame(
     <><p className="kicker">{kicker ?? t.pairsTitle}</p><h1 className="step-title">{title}</h1>

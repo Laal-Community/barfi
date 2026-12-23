@@ -16,12 +16,14 @@
     {
       "emoji": "🧥",
       "term": "der Mantel",
-      "meaning": "کوټ"
+      "meaning": "کوټ",
+      "plural": "die Mäntel"
     },
     {
       "emoji": "🧢",
       "term": "die Mütze",
-      "meaning": "خولۍ"
+      "meaning": "خولۍ",
+      "plural": "die Mützen"
     }
   ],
   "sections": [

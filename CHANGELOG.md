@@ -16,6 +16,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   learned, the words quest (now English and German), certificates ("German A1"), share cards and onboarding
   placement (from zero, or straight to A1) work as in English; the interface says «به آلمانی» / «په الماني» where
   English says «به انگلیسی» / «په انګلیسي».
+- **صدای آلمانی**: اگر روی دستگاه صدای آلمانی نصب نباشد، در اولین درس آلمانی برفی با مهربانی می‌گوید چرا لازم است؛ در اندروید دکمهٔ «نصب» صفحهٔ دانلود صدای خود گوشی را باز می‌کند و در وب راهنمای نصب را نشان می‌دهد. با «بعداً» حداکثر روزی یک بار دوباره می‌پرسد و وقتی صدا نصب شد دیگر هرگز نمی‌پرسد.
+- **German voice prompt**: on a German lesson, if the device has no German voice (Android: the text-to-speech engine
+  must support `de-DE` and list a German voice; web: `speechSynthesis.getVoices()`), a friendly prompt with Barfi in
+  3D explains why. On Android, Install calls `TextToSpeech.openInstall()` (the phone downloads its own voice pack);
+  the website shows where to add one. It re-checks on resume and focus and closes itself once the voice is there;
+  found once, it never shows again; after Later, at most once a day (`lib/germanVoice.ts`,
+  `components/GermanVoicePrompt.tsx`). Voice packs are part of the system: none is bundled in the APK, and Barfi
+  ships no speech engine.
+- **رنگ der/die/das**: در درس‌های آلمانی اسم‌ها به رنگ حرف تعریفشان دیده می‌شوند (der آبی، die سرخ، das سبز، جمع مثل die)، در کارت کلمه‌ها، جمله‌ها، مرورها و فلش‌کارت‌ها؛ برای کسانی که رنگ‌ها را از هم تشخیص نمی‌دهند کنار هر اسم یک حرف کوچک (r، e، s) هم هست. تمرین تازهٔ «کدام حرف تعریف؟» (der، die یا das) با اسم‌های هر درس در تمرین‌های درس آلمانی آمده است.
+- **der/die/das colours**: German nouns are coloured by their article (der blue, die red, das green, plurals like
+  die) in concept cards, lesson phrases, review match boards, questions and flashcards, with a small marker letter
+  (deR, diE, daS) so colour is never the only sign, and a colour key above a lesson's words. Sentences colour only
+  nouns the course teaches, by their gender, never by a case form of the article. A new "Which article?" drill
+  (der/die/das, built at runtime from each lesson's nouns: two per lesson at A0–A1, one later) is mixed into German
+  lesson practice and comes back in reviews and practice when missed (`lib/german.ts`, `components/DeText.tsx`).
+- **دکمه‌های ä ö ü ß**: بالای هر جواب تایپی در دورهٔ آلمانی یک ردیف دکمه برای ä ö ü ß (و Ä Ö Ü با دکمهٔ ⇧) هست که حرف را همان‌جا که مکان‌نما است می‌نویسد.
+- **Umlaut keys**: a row of ä ö ü ß (and Ä Ö Ü with ⇧) above typed answers and the listening answer in the German
+  course; a key types at the cursor (replacing a selection) without closing the keyboard (`components/UmlautKeys.tsx`).
+- **اسم با جمعش**: کارت کلمه‌ها و فلش‌کارت‌های آلمانی اسم را با جمعش نشان می‌دهند («der Tisch, die Tische»)؛ اگر جمع معلوم نباشد فقط مفرد.
+- **Nouns with their plural**: German concept cards and flashcards show «der Tisch, die Tische» from
+  `scripts/de_plurals.py` (singular only when no plural is listed). `scripts/build_de.py` writes `plural`,
+  `pluralOnly` and the article of bare nouns (`article`, from its `ARTICLES`) into each concept, and now also reads
+  `scripts/de_data_extra.py` (chapters join an existing section, or a new section is placed by CEFR level).
+- **امتحان آزمایشی گوته**: برای هر سطح A1، A2، B1، B2 و C1 یک امتحان آزمایشی با وقت معین و سه بخش Lesen، Hören و Schreiben، از امتحان‌ها، جمله‌ها و متن‌های همان سطح؛ برای قبولی ۶۰٪ لازم است، مثل گوته، و XP می‌دهد. امتحان رسمی نیست؛ فقط تمرین برای Goethe-Zertifikat است.
+- **Goethe practice exams**: in the German practice hub, one timed mock exam per level (A1, A2, B1, B2, C1; 15 to
+  30 minutes) with Lesen (a reading text, correct sentence, meaning), Hören (choose what the voice said, type what you
+  hear; left out where the device cannot speak) and Schreiben (write the sentence, type the word, build a sentence),
+  drawn fresh each attempt from the level's unit exams, lessons and more.json. Pass mark 60% like the
+  Goethe-Zertifikat; unanswered items count as wrong when time runs out. Pays exam XP (replay XP after the first
+  pass, no unit bonus), spends no energy, counts for quests and stats, and never touches the path, placement or
+  certificates. Labelled as practice for the Goethe-Zertifikat, never as the official exam (`lib/goethe.ts`).
 
 ### Removed
 - **دورهٔ علم داده حذف شد**؛ یادگیرنده‌های آن به دورهٔ برنامه‌نویسی منتقل می‌شوند و پیشرفت و تنظیماتشان بدون خطا باز می‌شود.

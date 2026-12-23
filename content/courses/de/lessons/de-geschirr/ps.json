@@ -6,22 +6,26 @@
     {
       "emoji": "☕",
       "term": "die Tasse",
-      "meaning": "پیاله"
+      "meaning": "پیاله",
+      "plural": "die Tassen"
     },
     {
       "emoji": "🍽️",
       "term": "der Teller",
-      "meaning": "پشقاب"
+      "meaning": "پشقاب",
+      "plural": "die Teller"
     },
     {
       "emoji": "🥄",
       "term": "der Löffel",
-      "meaning": "کاشوغه"
+      "meaning": "کاشوغه",
+      "plural": "die Löffel"
     },
     {
       "emoji": "🔪",
       "term": "das Messer",
-      "meaning": "چاکو"
+      "meaning": "چاکو",
+      "plural": "die Messer"
     }
   ],
   "sections": [

@@ -6,22 +6,26 @@
     {
       "emoji": "🍳",
       "term": "die Küche",
-      "meaning": "آشپزخانه"
+      "meaning": "آشپزخانه",
+      "plural": "die Küchen"
     },
     {
       "emoji": "🛁",
       "term": "das Bad",
-      "meaning": "تشناب"
+      "meaning": "تشناب",
+      "plural": "die Bäder"
     },
     {
       "emoji": "🛏️",
       "term": "das Schlafzimmer",
-      "meaning": "اتاق خواب"
+      "meaning": "اتاق خواب",
+      "plural": "die Schlafzimmer"
     },
     {
       "emoji": "🛋️",
       "term": "das Wohnzimmer",
-      "meaning": "اتاق نشیمن"
+      "meaning": "اتاق نشیمن",
+      "plural": "die Wohnzimmer"
     }
   ],
   "sections": [

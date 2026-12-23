@@ -6,22 +6,26 @@
     {
       "emoji": "📖",
       "term": "das erschienene Buch",
-      "meaning": "کتاب منتشرشده"
+      "meaning": "کتاب منتشرشده",
+      "plural": "die erschienenen Bücher"
     },
     {
       "emoji": "📈",
       "term": "die steigenden Preise",
-      "meaning": "قیمت‌های رو به افزایش"
+      "meaning": "قیمت‌های رو به افزایش",
+      "pluralOnly": true
     },
     {
       "emoji": "🏛️",
       "term": "die geplante Reform",
-      "meaning": "اصلاحات برنامه‌ریزی‌شده"
+      "meaning": "اصلاحات برنامه‌ریزی‌شده",
+      "plural": "die geplanten Reformen"
     },
     {
       "emoji": "👥",
       "term": "die wachsende Zahl",
-      "meaning": "تعداد رو به رشد"
+      "meaning": "تعداد رو به رشد",
+      "plural": "die wachsenden Zahlen"
     }
   ],
   "sections": [

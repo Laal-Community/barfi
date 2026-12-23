@@ -6,22 +6,26 @@
     {
       "emoji": "✋",
       "term": "die Hand",
-      "meaning": "لاس"
+      "meaning": "لاس",
+      "plural": "die Hände"
     },
     {
       "emoji": "💪",
       "term": "der Arm",
-      "meaning": "مټ"
+      "meaning": "مټ",
+      "plural": "die Arme"
     },
     {
       "emoji": "🦵",
       "term": "das Bein",
-      "meaning": "پښه"
+      "meaning": "پښه",
+      "plural": "die Beine"
     },
     {
       "emoji": "🫃",
       "term": "der Bauch",
-      "meaning": "خېټه"
+      "meaning": "خېټه",
+      "plural": "die Bäuche"
     }
   ],
   "sections": [

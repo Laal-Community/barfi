@@ -6,22 +6,26 @@
     {
       "emoji": "📖",
       "term": "das erschienene Buch",
-      "meaning": "چاپ شوی کتاب"
+      "meaning": "چاپ شوی کتاب",
+      "plural": "die erschienenen Bücher"
     },
     {
       "emoji": "📈",
       "term": "die steigenden Preise",
-      "meaning": "لوړېدونکې بیې"
+      "meaning": "لوړېدونکې بیې",
+      "pluralOnly": true
     },
     {
       "emoji": "🏛️",
       "term": "die geplante Reform",
-      "meaning": "پلان شوی اصلاح"
+      "meaning": "پلان شوی اصلاح",
+      "plural": "die geplanten Reformen"
     },
     {
       "emoji": "👥",
       "term": "die wachsende Zahl",
-      "meaning": "زیاتېدونکی شمېر"
+      "meaning": "زیاتېدونکی شمېر",
+      "plural": "die wachsenden Zahlen"
     }
   ],
   "sections": [

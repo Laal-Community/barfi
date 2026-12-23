@@ -6,22 +6,26 @@
     {
       "emoji": "👨‍🏫",
       "term": "der Lehrer",
-      "meaning": "ښوونکی"
+      "meaning": "ښوونکی",
+      "plural": "die Lehrer"
     },
     {
       "emoji": "👩‍🏫",
       "term": "die Lehrerin",
-      "meaning": "ښوونکې"
+      "meaning": "ښوونکې",
+      "plural": "die Lehrerinnen"
     },
     {
       "emoji": "🧑‍🎓",
       "term": "der Schüler",
-      "meaning": "زده‌کوونکی"
+      "meaning": "زده‌کوونکی",
+      "plural": "die Schüler"
     },
     {
       "emoji": "⬛",
       "term": "die Tafel",
-      "meaning": "تخته"
+      "meaning": "تخته",
+      "plural": "die Tafeln"
     }
   ],
   "sections": [

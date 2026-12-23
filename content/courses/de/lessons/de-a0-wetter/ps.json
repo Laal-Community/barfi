@@ -6,7 +6,8 @@
     {
       "emoji": "☀️",
       "term": "die Sonne",
-      "meaning": "لمر"
+      "meaning": "لمر",
+      "plural": "die Sonnen"
     },
     {
       "emoji": "🌧️",
@@ -16,7 +17,8 @@
     {
       "emoji": "💨",
       "term": "der Wind",
-      "meaning": "باد"
+      "meaning": "باد",
+      "plural": "die Winde"
     },
     {
       "emoji": "🥶",

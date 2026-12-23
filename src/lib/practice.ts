@@ -6,6 +6,7 @@ import { unitQuestions } from "./mistakes";
 import { dueCards, difficultCards, type Deck } from "./srs";
 import { phrasesOf, wordsOf, type Phrase } from "./exercises";
 import { shuffle } from "./text";
+import { isGermanCourse } from "./german";
 
 export type PracticeMode = "mistakes" | "hard" | "flashcards" | "quick" | "listening" | "speaking";
 export const PRACTICE_MODES: PracticeMode[] = ["mistakes", "hard", "flashcards", "quick", "listening", "speaking"];
@@ -66,7 +67,7 @@ export function buildPractice(mode: PracticeMode, course: Course, s: State, day:
       const due = new Set(dueCards(s.srs, day, 999));
       const fresh = all.filter((c) => !s.srs[cardId(course, c.term)]);
       const ordered = [...all.filter((c) => due.has(cardId(course, c.term))), ...shuffle(fresh)];
-      return ordered.slice(0, 10).map((c) => ({ kind: "flash", id: cardId(course, c.term), front: c.term, back: `${c.emoji} ${c.meaning}`, english: !!course.speech }));
+      return ordered.slice(0, 10).map((c) => ({ kind: "flash", id: cardId(course, c.term), front: c.term, back: `${c.emoji} ${c.meaning}`, english: !!course.speech, ...(isGermanCourse(course) ? { concept: c } : {}) }));
     }
     case "listening": return shuffle(phrases(course, s)).slice(0, 6).map((p, i) => ({ kind: "listen", id: `practice#listen${i}`, phrase: p }));
     case "speaking": return shuffle(phrases(course, s)).slice(0, 5).map((p, i) => ({ kind: "speak", id: `practice#speak${i}`, phrase: p }));

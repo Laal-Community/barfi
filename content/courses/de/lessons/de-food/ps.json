@@ -6,7 +6,8 @@
     {
       "emoji": "🍞",
       "term": "das Brot",
-      "meaning": "ډوډۍ"
+      "meaning": "ډوډۍ",
+      "plural": "die Brote"
     },
     {
       "emoji": "🍚",
@@ -21,7 +22,8 @@
     {
       "emoji": "🥚",
       "term": "das Ei",
-      "meaning": "هګۍ"
+      "meaning": "هګۍ",
+      "plural": "die Eier"
     }
   ],
   "sections": [

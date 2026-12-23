@@ -6,22 +6,26 @@
     {
       "emoji": "👨",
       "term": "der Vater",
-      "meaning": "پلار"
+      "meaning": "پلار",
+      "plural": "die Väter"
     },
     {
       "emoji": "👩",
       "term": "die Mutter",
-      "meaning": "مور"
+      "meaning": "مور",
+      "plural": "die Mütter"
     },
     {
       "emoji": "👦",
       "term": "der Bruder",
-      "meaning": "ورور"
+      "meaning": "ورور",
+      "plural": "die Brüder"
     },
     {
       "emoji": "👧",
       "term": "die Schwester",
-      "meaning": "خور"
+      "meaning": "خور",
+      "plural": "die Schwestern"
     }
   ],
   "sections": [

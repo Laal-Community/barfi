@@ -11,12 +11,14 @@
     {
       "emoji": "🍲",
       "term": "das Mittagessen",
-      "meaning": "نان چاشت"
+      "meaning": "نان چاشت",
+      "plural": "die Mittagessen"
     },
     {
       "emoji": "🌙",
       "term": "das Abendessen",
-      "meaning": "نان شب"
+      "meaning": "نان شب",
+      "plural": "die Abendessen"
     },
     {
       "emoji": "😋",

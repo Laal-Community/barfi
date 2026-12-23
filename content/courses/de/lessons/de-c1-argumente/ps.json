@@ -21,7 +21,8 @@
     {
       "emoji": "🙌",
       "term": "die Befürworter",
-      "meaning": "پلویان"
+      "meaning": "پلویان",
+      "pluralOnly": true
     }
   ],
   "sections": [

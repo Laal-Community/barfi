@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: در ادارات",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Ausländerbehörde",
+        "ادارهٔ امور خارجیان"
+      ],
+      [
+        "das Bürgeramt",
+        "ادارهٔ خدمات شهری"
+      ],
+      [
+        "das Jobcenter",
+        "جاب‌سنتر (ادارهٔ کمک کاری)"
+      ],
+      [
+        "der Aufenthaltstitel",
+        "اجازهٔ اقامت"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سه ماه است که بیکار هستم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "seit",
+      "drei",
+      "Monaten",
+      "arbeitslos."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Aufenthaltstitel» یعنی چه؟",
+      "speak": "der Aufenthaltstitel",
+      "options": [
+        "اجازهٔ اقامت",
+        "تمدید کردن",
+        "اسناد و مدارک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسناد و مدارک» به آلمانی کدام است؟",
+      "options": [
+        "die Ausländerbehörde",
+        "die Unterlagen",
+        "verlängern"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sich anmelden» یعنی چه؟",
+      "speak": "sich anmelden",
+      "options": [
+        "تصدیق‌نامهٔ ثبت آدرس",
+        "در ظرف دو هفته",
+        "ثبت آدرس کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در ظرف دو هفته» به آلمانی کدام است؟",
+      "options": [
+        "innerhalb von zwei Wochen",
+        "das Bürgeramt",
+        "die Meldebescheinigung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«arbeitslos» یعنی چه؟",
+      "speak": "arbeitslos",
+      "options": [
+        "درخواست دادن",
+        "بیکار",
+        "جواب کتبی اداره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جواب کتبی اداره» به آلمانی کدام است؟",
+      "options": [
+        "das Jobcenter",
+        "einen Antrag stellen",
+        "der Bescheid"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe beim Jobcenter einen Antrag gestellt.» یعنی «در جاب‌سنتر درخواست داده‌ام.».",
+      "speak": "Ich habe beim Jobcenter einen Antrag gestellt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Aufenthaltstitel läuft im Mai ab.» یعنی «کدام اسناد را باید با خود بیاورم؟».",
+      "speak": "Mein Aufenthaltstitel läuft im Mai ab.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ادارهٔ خدمات شهری»",
+      "answer": [
+        "das bürgeramt"
+      ]
+    }
+  ]
+}

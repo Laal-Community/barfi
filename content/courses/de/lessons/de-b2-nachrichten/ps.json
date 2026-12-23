@@ -6,7 +6,8 @@
     {
       "emoji": "📰",
       "term": "die Nachricht",
-      "meaning": "خبر"
+      "meaning": "خبر",
+      "plural": "die Nachrichten"
     },
     {
       "emoji": "📊",
@@ -16,12 +17,14 @@
     {
       "emoji": "🏛️",
       "term": "die Regierung",
-      "meaning": "حکومت"
+      "meaning": "حکومت",
+      "plural": "die Regierungen"
     },
     {
       "emoji": "🧐",
       "term": "die Quelle",
-      "meaning": "سرچینه"
+      "meaning": "سرچینه",
+      "plural": "die Quellen"
     }
   ],
   "sections": [

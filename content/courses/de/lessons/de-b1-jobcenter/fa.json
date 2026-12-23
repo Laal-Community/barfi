@@ -1,0 +1,112 @@
+{
+  "title": "جاب‌سنتر و کاریابی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Jobcenter به بیکاران پول و مشوره می‌دهد. درخواست دادن: einen Antrag stellen (Perfekt: gestellt). جواب کتبی اداره der Bescheid است. در نامه‌های رسمی Sie و Ihr با حرف بزرگ نوشته می‌شوند.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "das Jobcenter",
+      "meaning": "جاب‌سنتر (ادارهٔ کمک کاری)"
+    },
+    {
+      "emoji": "🙁",
+      "term": "arbeitslos",
+      "meaning": "بیکار"
+    },
+    {
+      "emoji": "📝",
+      "term": "einen Antrag stellen",
+      "meaning": "درخواست دادن"
+    },
+    {
+      "emoji": "📬",
+      "term": "der Bescheid",
+      "meaning": "جواب کتبی اداره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin seit drei Monaten arbeitslos.",
+          "meaning": "سه ماه است که بیکار هستم."
+        },
+        {
+          "text": "Ich habe beim Jobcenter einen Antrag gestellt.",
+          "meaning": "در جاب‌سنتر درخواست داده‌ام."
+        },
+        {
+          "text": "Mein Berater hilft mir bei der Stellensuche.",
+          "meaning": "مشاورم در پیدا کردن کار کمکم می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Jobcenter» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیکار",
+      "جاب‌سنتر (ادارهٔ کمک کاری)",
+      "درخواست دادن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیکار» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "einen Antrag stellen",
+        "der Bescheid",
+        "arbeitslos"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Bescheid",
+      "options": [
+        "جاب‌سنتر (ادارهٔ کمک کاری)",
+        "بیکار",
+        "جواب کتبی اداره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin seit drei Monaten arbeitslos.» یعنی «در جاب‌سنتر درخواست داده‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin seit drei Monaten arbeitslos.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Berater hilft mir bei der Stellensuche.» یعنی «مشاورم در پیدا کردن کار کمکم می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Berater hilft mir bei der Stellensuche.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «درخواست دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "einen antrag stellen"
+      ]
+    }
+  ]
+}

@@ -6,12 +6,14 @@
     {
       "emoji": "🍎",
       "term": "der Apfel",
-      "meaning": "مڼه"
+      "meaning": "مڼه",
+      "plural": "die Äpfel"
     },
     {
       "emoji": "🍌",
       "term": "die Banane",
-      "meaning": "کېله"
+      "meaning": "کېله",
+      "plural": "die Bananen"
     },
     {
       "emoji": "🧺",
@@ -21,7 +23,8 @@
     {
       "emoji": "🍊",
       "term": "die Orange",
-      "meaning": "مالټه"
+      "meaning": "مالټه",
+      "plural": "die Orangen"
     }
   ],
   "sections": [

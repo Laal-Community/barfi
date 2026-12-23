@@ -6,22 +6,26 @@
     {
       "emoji": "👨‍🏫",
       "term": "der Lehrer",
-      "meaning": "معلم (مرد)"
+      "meaning": "معلم (مرد)",
+      "plural": "die Lehrer"
     },
     {
       "emoji": "👩‍🏫",
       "term": "die Lehrerin",
-      "meaning": "معلم (زن)"
+      "meaning": "معلم (زن)",
+      "plural": "die Lehrerinnen"
     },
     {
       "emoji": "🧑‍🎓",
       "term": "der Schüler",
-      "meaning": "شاگرد"
+      "meaning": "شاگرد",
+      "plural": "die Schüler"
     },
     {
       "emoji": "⬛",
       "term": "die Tafel",
-      "meaning": "تخته"
+      "meaning": "تخته",
+      "plural": "die Tafeln"
     }
   ],
   "sections": [

@@ -6,22 +6,26 @@
     {
       "emoji": "📖",
       "term": "das Buch",
-      "meaning": "کتاب"
+      "meaning": "کتاب",
+      "plural": "die Bücher"
     },
     {
       "emoji": "🖊️",
       "term": "der Kugelschreiber",
-      "meaning": "قلم"
+      "meaning": "قلم",
+      "plural": "die Kugelschreiber"
     },
     {
       "emoji": "🪑",
       "term": "der Tisch",
-      "meaning": "مېز"
+      "meaning": "مېز",
+      "plural": "die Tische"
     },
     {
       "emoji": "👩‍🏫",
       "term": "die Lehrerin",
-      "meaning": "ښوونکې"
+      "meaning": "ښوونکې",
+      "plural": "die Lehrerinnen"
     }
   ],
   "sections": [

@@ -1,0 +1,46 @@
+/* German course: der/die/das colours (der blue, die red, das green, plural like die), each with its marker letter
+   (deR, diE, daS) so colour is never the only sign; the umlaut keys; the German voice prompt; Goethe practice exams. */
+:root { --de-m: #1f5fbf; --de-f: #c8255a; --de-n: #1d7f45; }
+:root[data-theme="dark"] { --de-m: #7fb2ff; --de-f: #ff8fb3; --de-n: #6fd69a; }
+.de-noun { color: var(--de-c); font-weight: 800; white-space: nowrap; }
+.de-noun.de-m { --de-c: var(--de-m); }
+.de-noun.de-f, .de-noun.de-pl { --de-c: var(--de-f); }
+.de-noun.de-n { --de-c: var(--de-n); }
+.de-mark { font-size: .62em; font-weight: 900; vertical-align: super; margin-inline-start: .08em; line-height: 0;
+  padding: 0 .18em; border: 1.5px solid currentColor; border-radius: .35em; }
+.de-plural { display: block; font-size: .78em; font-weight: 700; opacity: .95; margin-top: .1rem; }
+.de-legend { display: flex; flex-wrap: wrap; gap: .35rem .8rem; justify-content: center; margin: .25rem 0 .6rem; font-size: var(--fs-sm); }
+.de-legend .de-noun { font-weight: 800; }
+.de-legend-title { color: var(--muted); font-weight: 700; }
+/* Article drill: the three buttons keep their colour (and letter) in the same places. */
+.choice .de-noun { font-size: 1.15em; }
+
+/* ä ö ü ß above typed answers */
+.umlaut-keys { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin: 0 0 .5rem; direction: ltr; }
+.umlaut-keys button { min-width: 2.6rem; min-height: 2.6rem; padding: .2rem .5rem; font: inherit; font-size: var(--fs-md); font-weight: 800;
+  border: 2px solid var(--line); border-bottom-width: 4px; border-radius: .7rem; background: var(--card); color: var(--ink); cursor: pointer; }
+.umlaut-keys button:active { border-bottom-width: 2px; transform: translateY(2px); }
+.umlaut-keys button:disabled { opacity: .5; }
+.umlaut-keys .shift[aria-pressed="true"] { background: var(--blue-l); border-color: var(--blue); }
+
+/* German voice prompt */
+.de-voice .modal-card { display: grid; gap: .6rem; text-align: start; max-width: 26rem; }
+.de-voice .de-voice-art { width: 7.5rem; height: 7.5rem; margin: 0 auto; }
+.de-voice h3 { text-align: center; margin: 0; }
+.de-voice p { margin: 0; line-height: 1.8; }
+.de-voice ol { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .3rem; font-size: var(--fs-sm); }
+.de-voice ol li { direction: ltr; text-align: left; }
+.de-voice small { color: var(--muted); }
+
+/* Goethe practice exams */
+.goethe-list { display: grid; gap: .5rem; }
+.goethe-row { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: start; }
+.goethe-level { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .9rem; font-weight: 900;
+  background: var(--blue-l); color: var(--blue-d); direction: ltr; }
+.goethe-row .cp-main { flex: 1; }
+.goethe-row .goethe-done { color: var(--de-n); font-weight: 800; font-size: var(--fs-sm); }
+.goethe-note { color: var(--muted); font-size: var(--fs-sm); margin: .3rem 0 0; }
+.goethe-part { display: grid; gap: .6rem; justify-items: center; text-align: center; }
+.goethe-part .goethe-part-name { font-size: var(--fs-xl, 1.6rem); font-weight: 900; direction: ltr; }
+.exam-timer { font-variant-numeric: tabular-nums; font-weight: 900; direction: ltr; padding: .1rem .5rem; border-radius: .6rem; background: var(--blue-l); color: var(--blue-d); }
+.exam-timer.low { background: var(--red-l); color: var(--red-d); }

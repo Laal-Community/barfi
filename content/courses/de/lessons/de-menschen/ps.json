@@ -6,22 +6,26 @@
     {
       "emoji": "👨",
       "term": "der Mann",
-      "meaning": "سړی"
+      "meaning": "سړی",
+      "plural": "die Männer"
     },
     {
       "emoji": "👩",
       "term": "die Frau",
-      "meaning": "ښځه"
+      "meaning": "ښځه",
+      "plural": "die Frauen"
     },
     {
       "emoji": "🧒",
       "term": "das Kind",
-      "meaning": "ماشوم"
+      "meaning": "ماشوم",
+      "plural": "die Kinder"
     },
     {
       "emoji": "🧑‍🤝‍🧑",
       "term": "der Freund",
-      "meaning": "ملګری"
+      "meaning": "ملګری",
+      "plural": "die Freunde"
     }
   ],
   "sections": [

@@ -16,12 +16,16 @@
     {
       "emoji": "👨",
       "term": "Herr",
-      "meaning": "ښاغلی"
+      "meaning": "ښاغلی",
+      "plural": "die Herren",
+      "article": "der"
     },
     {
       "emoji": "👩",
       "term": "Frau",
-      "meaning": "اغلې"
+      "meaning": "اغلې",
+      "plural": "die Frauen",
+      "article": "die"
     }
   ],
   "sections": [

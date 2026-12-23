@@ -6,22 +6,26 @@
     {
       "emoji": "📚",
       "term": "die Bücher",
-      "meaning": "کتاب‌ها"
+      "meaning": "کتاب‌ها",
+      "pluralOnly": true
     },
     {
       "emoji": "🍎",
       "term": "die Äpfel",
-      "meaning": "سیب‌ها"
+      "meaning": "سیب‌ها",
+      "pluralOnly": true
     },
     {
       "emoji": "🏘️",
       "term": "die Häuser",
-      "meaning": "خانه‌ها"
+      "meaning": "خانه‌ها",
+      "pluralOnly": true
     },
     {
       "emoji": "🧒",
       "term": "die Kinder",
-      "meaning": "کودکان"
+      "meaning": "کودکان",
+      "pluralOnly": true
     }
   ],
   "sections": [

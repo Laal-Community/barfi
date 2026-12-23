@@ -6,7 +6,8 @@
     {
       "emoji": "🎉",
       "term": "das Wochenende",
-      "meaning": "آخر هفته"
+      "meaning": "آخر هفته",
+      "plural": "die Wochenenden"
     },
     {
       "emoji": "😴",
@@ -21,7 +22,8 @@
     {
       "emoji": "🌳",
       "term": "der Park",
-      "meaning": "پارک"
+      "meaning": "پارک",
+      "plural": "die Parks"
     }
   ],
   "sections": [

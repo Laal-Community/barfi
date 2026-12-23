@@ -1,0 +1,112 @@
+{
+  "title": "کودکستان و مکتب برای کودکان",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "die Kita برای کودکان زیر شش سال است؛ برای der Kita-Platz زود درخواست بده. در آلمان مکتب رفتن اجباری است (die Schulpflicht). هدف را با damit بگو و فعل را به آخر ببر: Ich gehe zum Elternabend, damit ich die Lehrerin kennenlerne.",
+  "concept": [
+    {
+      "emoji": "🧒",
+      "term": "die Kita",
+      "meaning": "کودکستان (کیتا)"
+    },
+    {
+      "emoji": "🪑",
+      "term": "der Kita-Platz",
+      "meaning": "جای در کودکستان"
+    },
+    {
+      "emoji": "🏫",
+      "term": "die Schulpflicht",
+      "meaning": "اجباری بودن مکتب"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "der Elternabend",
+      "meaning": "جلسهٔ والدین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wir suchen einen Kita-Platz für unseren Sohn.",
+          "meaning": "برای پسر ما دنبال جای در کودکستان هستیم."
+        },
+        {
+          "text": "In Deutschland gibt es eine Schulpflicht.",
+          "meaning": "در آلمان مکتب رفتن اجباری است."
+        },
+        {
+          "text": "Ich gehe zum Elternabend, damit ich die Lehrerin kennenlerne.",
+          "meaning": "به جلسهٔ والدین می‌روم تا با معلم آشنا شوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Kita» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "جای در کودکستان",
+      "اجباری بودن مکتب",
+      "کودکستان (کیتا)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جای در کودکستان» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Schulpflicht",
+        "der Elternabend",
+        "der Kita-Platz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Elternabend",
+      "options": [
+        "کودکستان (کیتا)",
+        "جای در کودکستان",
+        "جلسهٔ والدین"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir suchen einen Kita-Platz für unseren Sohn.» یعنی «در آلمان مکتب رفتن اجباری است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir suchen einen Kita-Platz für unseren Sohn.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich gehe zum Elternabend, damit ich die Lehrerin kennenlerne.» یعنی «به جلسهٔ والدین می‌روم تا با معلم آشنا شوم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich gehe zum Elternabend, damit ich die Lehrerin kennenlerne.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «اجباری بودن مکتب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die schulpflicht"
+      ]
+    }
+  ]
+}

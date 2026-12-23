@@ -6,7 +6,8 @@
     {
       "emoji": "📋",
       "term": "die Tagesordnung",
-      "meaning": "دستور جلسه"
+      "meaning": "دستور جلسه",
+      "plural": "die Tagesordnungen"
     },
     {
       "emoji": "✋",
@@ -16,7 +17,8 @@
     {
       "emoji": "📝",
       "term": "das Protokoll",
-      "meaning": "صورت‌جلسه"
+      "meaning": "صورت‌جلسه",
+      "plural": "die Protokolle"
     },
     {
       "emoji": "🔜",

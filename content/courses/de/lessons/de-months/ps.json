@@ -6,22 +6,26 @@
     {
       "emoji": "❄️",
       "term": "der Januar",
-      "meaning": "جنوري"
+      "meaning": "جنوري",
+      "plural": "die Januare"
     },
     {
       "emoji": "☀️",
       "term": "der Juli",
-      "meaning": "جولای"
+      "meaning": "جولای",
+      "plural": "die Julis"
     },
     {
       "emoji": "🗓️",
       "term": "der Monat",
-      "meaning": "میاشت"
+      "meaning": "میاشت",
+      "plural": "die Monate"
     },
     {
       "emoji": "📆",
       "term": "das Jahr",
-      "meaning": "کال"
+      "meaning": "کال",
+      "plural": "die Jahre"
     }
   ],
   "sections": [

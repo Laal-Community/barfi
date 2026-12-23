@@ -6,7 +6,8 @@
     {
       "emoji": "🤕",
       "term": "die Kopfschmerzen",
-      "meaning": "سردرد"
+      "meaning": "سردرد",
+      "pluralOnly": true
     },
     {
       "emoji": "🤒",
@@ -16,12 +17,14 @@
     {
       "emoji": "💊",
       "term": "die Tablette",
-      "meaning": "تابلیت"
+      "meaning": "تابلیت",
+      "plural": "die Tabletten"
     },
     {
       "emoji": "🏪",
       "term": "die Apotheke",
-      "meaning": "دواخانه"
+      "meaning": "دواخانه",
+      "plural": "die Apotheken"
     }
   ],
   "sections": [

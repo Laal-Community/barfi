@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Ich muss meinen Aufenthaltstitel verlängern lassen.",
+      "meaning": {
+        "fa": "باید اجازهٔ اقامتم را تمدید کنم.",
+        "ps": "باید د اوسېدو اجازه مې وغځول شي."
+      },
+      "wrong": [
+        "Ich muss meinen Aufenthaltstitel verlängert lassen.",
+        "Ich muss mein Aufenthaltstitel verlängern lassen."
+      ]
+    },
+    {
+      "text": "Nach dem Umzug muss man sich innerhalb von zwei Wochen anmelden.",
+      "meaning": {
+        "fa": "بعد از کوچ کردن باید در ظرف دو هفته آدرس را ثبت کرد.",
+        "ps": "له کډې وروسته باید د دوو اونیو په ترڅ کې پته ثبت شي."
+      },
+      "wrong": [
+        "Nach dem Umzug muss man sich innerhalb von zwei Wochen anmeldet.",
+        "Nach dem Umzug muss man mich innerhalb von zwei Wochen anmelden."
+      ]
+    },
+    {
+      "text": "Ich habe beim Jobcenter einen Antrag gestellt.",
+      "meaning": {
+        "fa": "در جاب‌سنتر درخواست داده‌ام.",
+        "ps": "ما جاب سنټر ته غوښتنلیک ورکړی دی."
+      },
+      "wrong": [
+        "Ich bin beim Jobcenter einen Antrag gestellt.",
+        "Ich habe beim Jobcenter einen Antrag gestellen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra ist mit ihrer Familie von Berlin nach Hamburg umgezogen.",
+      "Zuerst hat sie online einen Termin beim Bürgeramt gebucht.",
+      "Dort hat sie sich angemeldet und eine Meldebescheinigung bekommen.",
+      "Danach musste sie zur Ausländerbehörde, weil ihr Aufenthaltstitel bald abläuft.",
+      "Die Sachbearbeiterin wollte ihren Pass, die Meldebescheinigung und den Mietvertrag sehen.",
+      "Jetzt wartet Zahra auf einen Bescheid."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo hat sich Zahra angemeldet?",
+        "options": [
+          "Beim Jobcenter",
+          "Beim Bürgeramt",
+          "Bei der Bank"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Warum musste sie zur Ausländerbehörde?",
+        "options": [
+          "Ihr Aufenthaltstitel läuft bald ab.",
+          "Sie sucht Arbeit.",
+          "Sie hat ihren Pass verloren."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Worauf wartet Zahra jetzt?",
+        "options": [
+          "Auf eine Wohnung",
+          "Auf einen Bescheid",
+          "Auf einen Termin beim Arzt"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

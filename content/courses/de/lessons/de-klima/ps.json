@@ -6,12 +6,14 @@
     {
       "emoji": "🌡️",
       "term": "der Grad",
-      "meaning": "درجه"
+      "meaning": "درجه",
+      "plural": "die Grade"
     },
     {
       "emoji": "💨",
       "term": "der Wind",
-      "meaning": "باد"
+      "meaning": "باد",
+      "plural": "die Winde"
     },
     {
       "emoji": "🌤️",
@@ -21,7 +23,8 @@
     {
       "emoji": "☁️",
       "term": "die Wolke",
-      "meaning": "ورېځ"
+      "meaning": "ورېځ",
+      "plural": "die Wolken"
     }
   ],
   "sections": [

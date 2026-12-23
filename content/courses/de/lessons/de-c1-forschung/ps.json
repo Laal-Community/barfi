@@ -6,17 +6,20 @@
     {
       "emoji": "🔬",
       "term": "die Studie",
-      "meaning": "مطالعه"
+      "meaning": "مطالعه",
+      "plural": "die Studien"
     },
     {
       "emoji": "📏",
       "term": "die Ergebnisse",
-      "meaning": "پایلې"
+      "meaning": "پایلې",
+      "pluralOnly": true
     },
     {
       "emoji": "❓",
       "term": "die Hypothese",
-      "meaning": "فرضیه"
+      "meaning": "فرضیه",
+      "plural": "die Hypothesen"
     },
     {
       "emoji": "🧑‍🔬",

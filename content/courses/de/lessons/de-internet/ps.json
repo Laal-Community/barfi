@@ -11,12 +11,14 @@
     {
       "emoji": "📧",
       "term": "die E-Mail",
-      "meaning": "برېښنالیک"
+      "meaning": "برېښنالیک",
+      "plural": "die E-Mails"
     },
     {
       "emoji": "🔑",
       "term": "das Passwort",
-      "meaning": "پټنوم"
+      "meaning": "پټنوم",
+      "plural": "die Passwörter"
     },
     {
       "emoji": "📶",

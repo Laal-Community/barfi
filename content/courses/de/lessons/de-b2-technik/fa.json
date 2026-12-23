@@ -16,12 +16,14 @@
     {
       "emoji": "📱",
       "term": "die sozialen Medien",
-      "meaning": "رسانه‌های اجتماعی"
+      "meaning": "رسانه‌های اجتماعی",
+      "pluralOnly": true
     },
     {
       "emoji": "⚖️",
       "term": "der Nachteil",
-      "meaning": "عیب، ضرر"
+      "meaning": "عیب، ضرر",
+      "plural": "die Nachteile"
     }
   ],
   "sections": [

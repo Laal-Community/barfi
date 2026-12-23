@@ -6,22 +6,26 @@
     {
       "emoji": "✋",
       "term": "die Hand",
-      "meaning": "دست"
+      "meaning": "دست",
+      "plural": "die Hände"
     },
     {
       "emoji": "💪",
       "term": "der Arm",
-      "meaning": "بازو"
+      "meaning": "بازو",
+      "plural": "die Arme"
     },
     {
       "emoji": "🦵",
       "term": "das Bein",
-      "meaning": "پا"
+      "meaning": "پا",
+      "plural": "die Beine"
     },
     {
       "emoji": "🫃",
       "term": "der Bauch",
-      "meaning": "شکم"
+      "meaning": "شکم",
+      "plural": "die Bäuche"
     }
   ],
   "sections": [

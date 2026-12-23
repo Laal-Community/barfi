@@ -6,7 +6,8 @@
     {
       "emoji": "💻",
       "term": "der Computer",
-      "meaning": "کمپیوټر"
+      "meaning": "کمپیوټر",
+      "plural": "die Computer"
     },
     {
       "emoji": "🖨️",
@@ -16,12 +17,14 @@
     {
       "emoji": "📁",
       "term": "die Datei",
-      "meaning": "فایل"
+      "meaning": "فایل",
+      "plural": "die Dateien"
     },
     {
       "emoji": "🖥️",
       "term": "der Bildschirm",
-      "meaning": "سکرین"
+      "meaning": "سکرین",
+      "plural": "die Bildschirme"
     }
   ],
   "sections": [

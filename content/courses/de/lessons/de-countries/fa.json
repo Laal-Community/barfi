@@ -6,22 +6,26 @@
     {
       "emoji": "🇦🇫",
       "term": "Afghanistan",
-      "meaning": "افغانستان"
+      "meaning": "افغانستان",
+      "article": "das"
     },
     {
       "emoji": "🇩🇪",
       "term": "Deutschland",
-      "meaning": "آلمان"
+      "meaning": "آلمان",
+      "article": "das"
     },
     {
       "emoji": "🗣️",
       "term": "die Sprache",
-      "meaning": "زبان"
+      "meaning": "زبان",
+      "plural": "die Sprachen"
     },
     {
       "emoji": "🏙️",
       "term": "die Stadt",
-      "meaning": "شهر"
+      "meaning": "شهر",
+      "plural": "die Städte"
     }
   ],
   "sections": [

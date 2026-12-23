@@ -6,22 +6,30 @@
     {
       "emoji": "🍎",
       "term": "A – Apfel",
-      "meaning": "A (آ): سیب"
+      "meaning": "A (آ): سیب",
+      "plural": "die Äpfel",
+      "article": "der"
     },
     {
       "emoji": "⚽",
       "term": "B – Ball",
-      "meaning": "B (بې): توپ"
+      "meaning": "B (بې): توپ",
+      "plural": "die Bälle",
+      "article": "der"
     },
     {
       "emoji": "💻",
       "term": "C – Computer",
-      "meaning": "C (تسې): کمپیوتر"
+      "meaning": "C (تسې): کمپیوتر",
+      "plural": "die Computer",
+      "article": "der"
     },
     {
       "emoji": "🚗",
       "term": "A – Auto",
-      "meaning": "A (آ): موتر"
+      "meaning": "A (آ): موتر",
+      "plural": "die Autos",
+      "article": "das"
     }
   ],
   "sections": [

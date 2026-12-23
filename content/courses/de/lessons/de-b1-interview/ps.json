@@ -6,22 +6,26 @@
     {
       "emoji": "📄",
       "term": "die Bewerbung",
-      "meaning": "د دندې غوښتنلیک"
+      "meaning": "د دندې غوښتنلیک",
+      "plural": "die Bewerbungen"
     },
     {
       "emoji": "🗂️",
       "term": "der Lebenslauf",
-      "meaning": "ژوندلیک"
+      "meaning": "ژوندلیک",
+      "plural": "die Lebensläufe"
     },
     {
       "emoji": "🗣️",
       "term": "das Vorstellungsgespräch",
-      "meaning": "د دندې مرکه"
+      "meaning": "د دندې مرکه",
+      "plural": "die Vorstellungsgespräche"
     },
     {
       "emoji": "💶",
       "term": "das Gehalt",
-      "meaning": "معاش"
+      "meaning": "معاش",
+      "plural": "die Gehälter"
     }
   ],
   "sections": [

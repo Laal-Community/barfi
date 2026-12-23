@@ -6,22 +6,26 @@
     {
       "emoji": "👨",
       "term": "der Mann",
-      "meaning": "مرد"
+      "meaning": "مرد",
+      "plural": "die Männer"
     },
     {
       "emoji": "👩",
       "term": "die Frau",
-      "meaning": "زن"
+      "meaning": "زن",
+      "plural": "die Frauen"
     },
     {
       "emoji": "👶",
       "term": "das Kind",
-      "meaning": "کودک"
+      "meaning": "کودک",
+      "plural": "die Kinder"
     },
     {
       "emoji": "🍎",
       "term": "ein Apfel",
-      "meaning": "یک سیب"
+      "meaning": "یک سیب",
+      "plural": "die Äpfel"
     }
   ],
   "sections": [

@@ -1,0 +1,112 @@
+{
+  "title": "کودکستان و نگهداری کودک",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "der Kindergarten یعنی کودکستان. abholen (آوردن کسی) و aufpassen (مواظبت کردن) جدا می‌شوند: Ich hole meine Tochter ab. با Dativ می‌گویی: im Kindergarten (= in dem)، و برای جهت با Akkusativ: in den Kindergarten.",
+  "concept": [
+    {
+      "emoji": "🧸",
+      "term": "der Kindergarten",
+      "meaning": "کودکستان"
+    },
+    {
+      "emoji": "🍼",
+      "term": "der Babysitter",
+      "meaning": "پرستار کودک"
+    },
+    {
+      "emoji": "🚸",
+      "term": "abholen",
+      "meaning": "آوردن (کسی از جایی)"
+    },
+    {
+      "emoji": "👀",
+      "term": "aufpassen",
+      "meaning": "مواظبت کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Meine Tochter geht in den Kindergarten.",
+          "meaning": "دخترم به کودکستان می‌رود."
+        },
+        {
+          "text": "Ich hole sie um vier Uhr ab.",
+          "meaning": "ساعت چهار او را می‌آورم."
+        },
+        {
+          "text": "Der Babysitter passt heute Abend auf die Kinder auf.",
+          "meaning": "امشب پرستار کودک از بچه‌ها مواظبت می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Kindergarten» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پرستار کودک",
+      "کودکستان",
+      "آوردن (کسی از جایی)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پرستار کودک» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "abholen",
+        "aufpassen",
+        "der Babysitter"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "aufpassen",
+      "options": [
+        "مواظبت کردن",
+        "کودکستان",
+        "پرستار کودک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Tochter geht in den Kindergarten.» یعنی «ساعت چهار او را می‌آورم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Meine Tochter geht in den Kindergarten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Babysitter passt heute Abend auf die Kinder auf.» یعنی «امشب پرستار کودک از بچه‌ها مواظبت می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Babysitter passt heute Abend auf die Kinder auf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آوردن (کسی از جایی)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "abholen"
+      ]
+    }
+  ]
+}

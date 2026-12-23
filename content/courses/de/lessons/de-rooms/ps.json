@@ -6,22 +6,26 @@
     {
       "emoji": "🍳",
       "term": "die Küche",
-      "meaning": "پخلنځی"
+      "meaning": "پخلنځی",
+      "plural": "die Küchen"
     },
     {
       "emoji": "🛁",
       "term": "das Bad",
-      "meaning": "تشناب"
+      "meaning": "تشناب",
+      "plural": "die Bäder"
     },
     {
       "emoji": "🛏️",
       "term": "das Schlafzimmer",
-      "meaning": "د خوب کوټه"
+      "meaning": "د خوب کوټه",
+      "plural": "die Schlafzimmer"
     },
     {
       "emoji": "🛋️",
       "term": "das Wohnzimmer",
-      "meaning": "د ناستې کوټه"
+      "meaning": "د ناستې کوټه",
+      "plural": "die Wohnzimmer"
     }
   ],
   "sections": [

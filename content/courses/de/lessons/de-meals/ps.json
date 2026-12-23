@@ -11,12 +11,14 @@
     {
       "emoji": "🍲",
       "term": "das Mittagessen",
-      "meaning": "د غرمې ډوډۍ"
+      "meaning": "د غرمې ډوډۍ",
+      "plural": "die Mittagessen"
     },
     {
       "emoji": "🌙",
       "term": "das Abendessen",
-      "meaning": "د ماښام ډوډۍ"
+      "meaning": "د ماښام ډوډۍ",
+      "plural": "die Abendessen"
     },
     {
       "emoji": "😋",

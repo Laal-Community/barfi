@@ -6,12 +6,14 @@
     {
       "emoji": "🏨",
       "term": "das Hotel",
-      "meaning": "هوتل"
+      "meaning": "هوتل",
+      "plural": "die Hotels"
     },
     {
       "emoji": "🛏️",
       "term": "das Zimmer",
-      "meaning": "اتاق"
+      "meaning": "اتاق",
+      "plural": "die Zimmer"
     },
     {
       "emoji": "📝",

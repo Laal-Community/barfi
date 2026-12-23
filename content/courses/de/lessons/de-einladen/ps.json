@@ -11,12 +11,14 @@
     {
       "emoji": "🎉",
       "term": "die Party",
-      "meaning": "مېلمستیا"
+      "meaning": "مېلمستیا",
+      "plural": "die Partys"
     },
     {
       "emoji": "📨",
       "term": "die Einladung",
-      "meaning": "بلنلیک"
+      "meaning": "بلنلیک",
+      "plural": "die Einladungen"
     },
     {
       "emoji": "😕",

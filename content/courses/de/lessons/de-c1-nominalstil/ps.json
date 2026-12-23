@@ -6,12 +6,14 @@
     {
       "emoji": "📉",
       "term": "der Anstieg",
-      "meaning": "زیاتوالی"
+      "meaning": "زیاتوالی",
+      "plural": "die Anstiege"
     },
     {
       "emoji": "🧾",
       "term": "die Durchführung",
-      "meaning": "پلي کول"
+      "meaning": "پلي کول",
+      "plural": "die Durchführungen"
     },
     {
       "emoji": "⚙️",
@@ -21,7 +23,8 @@
     {
       "emoji": "🔬",
       "term": "die Untersuchung",
-      "meaning": "څېړنه"
+      "meaning": "څېړنه",
+      "plural": "die Untersuchungen"
     }
   ],
   "sections": [

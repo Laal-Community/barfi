@@ -6,22 +6,26 @@
     {
       "emoji": "📕",
       "term": "das Buch",
-      "meaning": "کتاب"
+      "meaning": "کتاب",
+      "plural": "die Bücher"
     },
     {
       "emoji": "📓",
       "term": "das Heft",
-      "meaning": "کتابچه"
+      "meaning": "کتابچه",
+      "plural": "die Hefte"
     },
     {
       "emoji": "🖊️",
       "term": "der Kugelschreiber",
-      "meaning": "قلم"
+      "meaning": "قلم",
+      "plural": "die Kugelschreiber"
     },
     {
       "emoji": "🎒",
       "term": "die Tasche",
-      "meaning": "بکس"
+      "meaning": "بکس",
+      "plural": "die Taschen"
     }
   ],
   "sections": [

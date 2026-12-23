@@ -47,7 +47,15 @@ export const SectionSchema = z.object({
 
 export const LessonSchema = z.object({
   title: text, duration: text, lead: text,
-  concept: z.array(z.object({ emoji: text, term: text, meaning: text })),
+  concept: z.array(z.object({
+    emoji: text, term: text, meaning: text,
+    /** German nouns: the plural with its article («die Tische»), from scripts/de_plurals.py. */
+    plural: text.optional(),
+    /** German nouns: the term is itself a plural («die Bücher»). */
+    pluralOnly: z.boolean().optional(),
+    /** German nouns shown without an article («A – Apfel»): their article, for the der/die/das colours. */
+    article: z.enum(["der", "die", "das"]).optional(),
+  })),
   sections: z.array(SectionSchema),
   demo: DemoSchema.optional(),
   challenge: McqSchema.optional(),

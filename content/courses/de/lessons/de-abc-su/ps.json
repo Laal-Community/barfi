@@ -6,22 +6,30 @@
     {
       "emoji": "☀️",
       "term": "S – Sonne",
-      "meaning": "S (اِس): لمر"
+      "meaning": "S (اِس): لمر",
+      "plural": "die Sonnen",
+      "article": "die"
     },
     {
       "emoji": "🍵",
       "term": "T – Tee",
-      "meaning": "T (تې): چای"
+      "meaning": "T (تې): چای",
+      "plural": "die Tees",
+      "article": "der"
     },
     {
       "emoji": "⌚",
       "term": "U – Uhr",
-      "meaning": "U (او): ساعت"
+      "meaning": "U (او): ساعت",
+      "plural": "die Uhren",
+      "article": "die"
     },
     {
       "emoji": "🧂",
       "term": "S – Salz",
-      "meaning": "S (اِس): مالګه"
+      "meaning": "S (اِس): مالګه",
+      "plural": "die Salze",
+      "article": "das"
     }
   ],
   "sections": [

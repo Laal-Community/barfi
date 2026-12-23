@@ -23,6 +23,8 @@ let preferred = "";
 export function setPreferredVoice(id: string) { preferred = id || ""; }
 
 let nativeVoices: { voiceURI: string; name: string; lang: string; localService?: boolean }[] | null = null;
+/** Read the phone's voices again next time (a voice pack may have been installed meanwhile). */
+export function forgetVoices() { nativeVoices = null; }
 async function loadNativeVoices() {
   if (nativeVoices) return nativeVoices;
   const { TextToSpeech } = await import("@capacitor-community/text-to-speech");

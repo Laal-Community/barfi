@@ -6,22 +6,29 @@
     {
       "emoji": "🧀",
       "term": "ä – Käse",
-      "meaning": "ä: پنیر"
+      "meaning": "ä: پنیر",
+      "article": "der"
     },
     {
       "emoji": "🫒",
       "term": "ö – Öl",
-      "meaning": "ö: تېل"
+      "meaning": "ö: تېل",
+      "plural": "die Öle",
+      "article": "das"
     },
     {
       "emoji": "🚪",
       "term": "ü – Tür",
-      "meaning": "ü: دروازه"
+      "meaning": "ü: دروازه",
+      "plural": "die Türen",
+      "article": "die"
     },
     {
       "emoji": "🛣️",
       "term": "ß – Straße",
-      "meaning": "ß: سړک"
+      "meaning": "ß: سړک",
+      "plural": "die Straßen",
+      "article": "die"
     }
   ],
   "sections": [

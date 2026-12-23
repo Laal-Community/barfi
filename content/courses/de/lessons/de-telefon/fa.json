@@ -6,7 +6,8 @@
     {
       "emoji": "📱",
       "term": "das Handy",
-      "meaning": "موبایل"
+      "meaning": "موبایل",
+      "plural": "die Handys"
     },
     {
       "emoji": "📞",
@@ -16,12 +17,14 @@
     {
       "emoji": "💬",
       "term": "die Nachricht",
-      "meaning": "پیام"
+      "meaning": "پیام",
+      "plural": "die Nachrichten"
     },
     {
       "emoji": "🔢",
       "term": "die Nummer",
-      "meaning": "شماره"
+      "meaning": "شماره",
+      "plural": "die Nummern"
     }
   ],
   "sections": [

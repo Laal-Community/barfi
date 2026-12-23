@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Ich möchte ein Visum für Deutschland beantragen.",
+      "meaning": {
+        "fa": "می‌خواهم برای ویزهٔ آلمان درخواست بدهم.",
+        "ps": "غواړم د آلمان د ویزې غوښتنه وکړم."
+      },
+      "wrong": [
+        "Ich möchte ein Visum für Deutschland beantragt.",
+        "Ich möchte einen Visum für Deutschland beantragen."
+      ]
+    },
+    {
+      "text": "Rufen Sie bitte sofort einen Krankenwagen!",
+      "meaning": {
+        "fa": "لطفاً فوراً امبولانس را خبر کنید!",
+        "ps": "مهرباني وکړئ سمدستي امبولانس راوغواړئ!"
+      },
+      "wrong": [
+        "Ruft Sie bitte sofort einen Krankenwagen!",
+        "Rufen Sie bitte sofort ein Krankenwagen!"
+      ]
+    },
+    {
+      "text": "Ich habe bei der Bank ein Konto eröffnet.",
+      "meaning": {
+        "fa": "در بانک یک حساب باز کرده‌ام.",
+        "ps": "ما په بانک کې یو حساب پرانیستی دی."
+      },
+      "wrong": [
+        "Ich bin bei der Bank ein Konto eröffnet.",
+        "Ich habe bei die Bank ein Konto eröffnet."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid wohnt seit zwei Monaten in Hamburg.",
+      "Heute geht er zur Bank und eröffnet ein Konto.",
+      "Auf dem Rückweg sieht er einen Unfall mit einem Fahrrad.",
+      "Eine Frau ist verletzt.",
+      "Farid ruft sofort die 112 an.",
+      "Nach fünf Minuten kommt der Krankenwagen."
+    ],
+    "questions": [
+      {
+        "prompt": "Warum geht Farid zur Bank?",
+        "options": [
+          "Er möchte ein Konto eröffnen.",
+          "Er möchte ein Visum beantragen.",
+          "Er arbeitet dort."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Welche Nummer ruft Farid an?",
+        "options": [
+          "110",
+          "112",
+          "911"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wann kommt der Krankenwagen?",
+        "options": [
+          "Nach fünf Minuten",
+          "Nach einer Stunde",
+          "Am nächsten Tag"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

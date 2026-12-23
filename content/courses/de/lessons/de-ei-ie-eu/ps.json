@@ -6,22 +6,29 @@
     {
       "emoji": "🍦",
       "term": "ei – Eis",
-      "meaning": "ei: آیسکریم"
+      "meaning": "ei: آیسکریم",
+      "article": "das"
     },
     {
       "emoji": "✉️",
       "term": "ie – Brief",
-      "meaning": "ie: لیک"
+      "meaning": "ie: لیک",
+      "plural": "die Briefe",
+      "article": "der"
     },
     {
       "emoji": "💶",
       "term": "eu – Euro",
-      "meaning": "eu: یورو"
+      "meaning": "eu: یورو",
+      "plural": "die Euros",
+      "article": "der"
     },
     {
       "emoji": "🏘️",
       "term": "äu – Häuser",
-      "meaning": "äu: کورونه"
+      "meaning": "äu: کورونه",
+      "plural": "die Häuser",
+      "article": "die"
     }
   ],
   "sections": [

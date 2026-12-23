@@ -6,22 +6,29 @@
     {
       "emoji": "🌳",
       "term": "G – Garten",
-      "meaning": "G (ګې): باغ"
+      "meaning": "G (ګې): باغ",
+      "plural": "die Gärten",
+      "article": "der"
     },
     {
       "emoji": "🏡",
       "term": "H – Haus",
-      "meaning": "H (ها): کور"
+      "meaning": "H (ها): کور",
+      "plural": "die Häuser",
+      "article": "das"
     },
     {
       "emoji": "🌐",
       "term": "I – Internet",
-      "meaning": "I (ای): انټرنېټ"
+      "meaning": "I (ای): انټرنېټ",
+      "article": "das"
     },
     {
       "emoji": "✋",
       "term": "H – Hand",
-      "meaning": "H (ها): لاس"
+      "meaning": "H (ها): لاس",
+      "plural": "die Hände",
+      "article": "die"
     }
   ],
   "sections": [

@@ -11,12 +11,14 @@
     {
       "emoji": "✉️",
       "term": "die Briefmarke",
-      "meaning": "تکت پستی"
+      "meaning": "تکت پستی",
+      "plural": "die Briefmarken"
     },
     {
       "emoji": "🏦",
       "term": "die Bank",
-      "meaning": "بانک"
+      "meaning": "بانک",
+      "plural": "die Banken"
     },
     {
       "emoji": "🚓",

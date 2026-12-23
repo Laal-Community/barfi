@@ -16,12 +16,14 @@
     {
       "emoji": "📱",
       "term": "die sozialen Medien",
-      "meaning": "ټولنیزې رسنۍ"
+      "meaning": "ټولنیزې رسنۍ",
+      "pluralOnly": true
     },
     {
       "emoji": "⚖️",
       "term": "der Nachteil",
-      "meaning": "زیان"
+      "meaning": "زیان",
+      "plural": "die Nachteile"
     }
   ],
   "sections": [

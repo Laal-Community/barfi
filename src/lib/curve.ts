@@ -8,6 +8,7 @@ import type { Step } from "../exercises/common";
 import { hash } from "./text";
 import { deriveExercises, oneSentence, phrasesOf, plain, wordsOf, type Phrase } from "./exercises";
 import { questionId } from "./mistakes";
+import { articleQuestions, isGermanCourse } from "./german";
 
 /** 0 words · 1 phrases · 2 sentences · 3 harder sentences · 4 sentences and paragraphs. */
 export type Tier = 0 | 1 | 2 | 3 | 4;
@@ -291,6 +292,8 @@ export function lessonExercises(course: Course, lessonId: string, unit: number, 
   if (lesson.challenge && kept[0] === own[0]) steps.push(kept.shift()!);
   const pairs = derived.find((d) => d.kind === "pairs");
   if (pairs && r.pairs) steps.push(pairs);
+  // German: "Which article?" for the lesson's nouns (two while words are the point, one later), right after the board.
+  if (isGermanCourse(course)) steps.push(...articleQuestions(lessonId, lesson, course.lang ?? "fa", tier <= 1 ? 2 : 1).map(({ id, q }): Step => ({ kind: "question", q, id })));
   const half = Math.ceil(kept.length / 2);
   const sentenceQ = genQ.filter((s) => s.kind === "question" && !s.q.passage);
   const readingQ = genQ.filter((s) => s.kind === "question" && !!s.q.passage);

@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Ich besuche einen Integrationskurs, damit ich besser Deutsch spreche.",
+      "meaning": {
+        "fa": "در کورس ادغام شرکت می‌کنم تا بهتر آلمانی حرف بزنم.",
+        "ps": "د ادغام کورس ته ځم چې ښه الماني خبرې وکړم."
+      },
+      "wrong": [
+        "Ich besuche einen Integrationskurs, damit ich besser Deutsch sprechen.",
+        "Ich besuche ein Integrationskurs, damit ich besser Deutsch spreche."
+      ]
+    },
+    {
+      "text": "Der Hausarzt hat mir eine Überweisung zum Facharzt gegeben.",
+      "meaning": {
+        "fa": "داکتر خانوادگی به من یک معرفی‌نامه به داکتر متخصص داد.",
+        "ps": "د کورنۍ ډاکټر ماته متخصص ډاکټر ته معرفي لیک راکړ."
+      },
+      "wrong": [
+        "Der Hausarzt hat mich eine Überweisung zum Facharzt gegeben.",
+        "Der Hausarzt hat mir eine Überweisung zum Facharzt gegebt."
+      ]
+    },
+    {
+      "text": "Unsere Tochter hat endlich einen Kita-Platz bekommen.",
+      "meaning": {
+        "fa": "دختر ما بالاخره در کودکستان جای گرفت.",
+        "ps": "زموږ لور په پای کې په وړکتون کې ځای ترلاسه کړ."
+      },
+      "wrong": [
+        "Unsere Tochter hat endlich einen Kita-Platz gekommen.",
+        "Unsere Tochter ist endlich einen Kita-Platz bekommen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz lebt seit einem Jahr in Hamburg.",
+      "Vormittags besucht sie einen Integrationskurs, während ihr Sohn in der Kita ist.",
+      "Im Orientierungskurs lernt sie viel über Demokratie, Wahlen und das Grundgesetz.",
+      "Letzte Woche hat sie den Test „Leben in Deutschland“ bestanden.",
+      "Ihre Tochter geht in die zweite Klasse, und heute Abend ist Elternabend.",
+      "Vorher hat Gulnaz noch einen Termin beim Hausarzt, denn sie braucht ein Rezept."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo ist ihr Sohn am Vormittag?",
+        "options": [
+          "In der Schule",
+          "In der Kita",
+          "Beim Arzt"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Welchen Test hat Gulnaz bestanden?",
+        "options": [
+          "Die Führerscheinprüfung",
+          "Leben in Deutschland",
+          "Eine Mathematikprüfung"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Warum geht sie zum Hausarzt?",
+        "options": [
+          "Sie braucht ein Rezept.",
+          "Sie hatte einen Unfall.",
+          "Ihre Tochter ist krank."
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

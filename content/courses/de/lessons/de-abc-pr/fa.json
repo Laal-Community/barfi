@@ -6,22 +6,29 @@
     {
       "emoji": "🛂",
       "term": "P – Pass",
-      "meaning": "P (پې): پاسپورت"
+      "meaning": "P (پې): پاسپورت",
+      "plural": "die Pässe",
+      "article": "der"
     },
     {
       "emoji": "✅",
       "term": "Q – Qualität",
-      "meaning": "Q (کو): کیفیت"
+      "meaning": "Q (کو): کیفیت",
+      "plural": "die Qualitäten",
+      "article": "die"
     },
     {
       "emoji": "🌹",
       "term": "R – Rose",
-      "meaning": "R (اِر): گل گلاب"
+      "meaning": "R (اِر): گل گلاب",
+      "plural": "die Rosen",
+      "article": "die"
     },
     {
       "emoji": "🌧️",
       "term": "R – Regen",
-      "meaning": "R (اِر): باران"
+      "meaning": "R (اِر): باران",
+      "article": "der"
     }
   ],
   "sections": [

@@ -6,7 +6,8 @@
     {
       "emoji": "🩺",
       "term": "der Arzt",
-      "meaning": "داکتر"
+      "meaning": "داکتر",
+      "plural": "die Ärzte"
     },
     {
       "emoji": "🤒",
@@ -21,7 +22,8 @@
     {
       "emoji": "💊",
       "term": "das Medikament",
-      "meaning": "دوا"
+      "meaning": "دوا",
+      "plural": "die Medikamente"
     }
   ],
   "sections": [

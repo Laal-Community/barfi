@@ -21,7 +21,8 @@
     {
       "emoji": "🙌",
       "term": "die Befürworter",
-      "meaning": "طرفداران"
+      "meaning": "طرفداران",
+      "pluralOnly": true
     }
   ],
   "sections": [

@@ -6,7 +6,8 @@
     {
       "emoji": "📄",
       "term": "das Formular",
-      "meaning": "فورمه"
+      "meaning": "فورمه",
+      "plural": "die Formulare"
     },
     {
       "emoji": "✍️",
@@ -21,7 +22,8 @@
     {
       "emoji": "🪪",
       "term": "der Ausweis",
-      "meaning": "تذکره"
+      "meaning": "تذکره",
+      "plural": "die Ausweise"
     }
   ],
   "sections": [

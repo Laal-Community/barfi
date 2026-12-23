@@ -6,7 +6,8 @@
     {
       "emoji": "⚽",
       "term": "der Fußball",
-      "meaning": "فوټبال"
+      "meaning": "فوټبال",
+      "plural": "die Fußbälle"
     },
     {
       "emoji": "🏅",
@@ -21,7 +22,8 @@
     {
       "emoji": "🎲",
       "term": "das Spiel",
-      "meaning": "لوبه"
+      "meaning": "لوبه",
+      "plural": "die Spiele"
     }
   ],
   "sections": [

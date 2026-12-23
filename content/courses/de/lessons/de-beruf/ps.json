@@ -6,22 +6,26 @@
     {
       "emoji": "🎓",
       "term": "die Ausbildung",
-      "meaning": "مسلکي زده کړه"
+      "meaning": "مسلکي زده کړه",
+      "plural": "die Ausbildungen"
     },
     {
       "emoji": "💼",
       "term": "die Stelle",
-      "meaning": "دنده"
+      "meaning": "دنده",
+      "plural": "die Stellen"
     },
     {
       "emoji": "💶",
       "term": "das Gehalt",
-      "meaning": "معاش"
+      "meaning": "معاش",
+      "plural": "die Gehälter"
     },
     {
       "emoji": "📄",
       "term": "die Bewerbung",
-      "meaning": "د کار غوښتنلیک"
+      "meaning": "د کار غوښتنلیک",
+      "plural": "die Bewerbungen"
     }
   ],
   "sections": [

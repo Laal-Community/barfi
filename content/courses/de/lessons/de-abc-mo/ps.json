@@ -6,22 +6,29 @@
     {
       "emoji": "🥛",
       "term": "M – Milch",
-      "meaning": "M (اِم): شیدې"
+      "meaning": "M (اِم): شیدې",
+      "article": "die"
     },
     {
       "emoji": "📛",
       "term": "N – Name",
-      "meaning": "N (اِن): نوم"
+      "meaning": "N (اِن): نوم",
+      "plural": "die Namen",
+      "article": "der"
     },
     {
       "emoji": "🍊",
       "term": "O – Orange",
-      "meaning": "O (اُ): مالټه"
+      "meaning": "O (اُ): مالټه",
+      "plural": "die Orangen",
+      "article": "die"
     },
     {
       "emoji": "👩",
       "term": "M – Mutter",
-      "meaning": "M (اِم): مور"
+      "meaning": "M (اِم): مور",
+      "plural": "die Mütter",
+      "article": "die"
     }
   ],
   "sections": [

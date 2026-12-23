@@ -6,22 +6,26 @@
     {
       "emoji": "🪵",
       "term": "der Tisch",
-      "meaning": "میز"
+      "meaning": "میز",
+      "plural": "die Tische"
     },
     {
       "emoji": "🪑",
       "term": "der Stuhl",
-      "meaning": "چوکی"
+      "meaning": "چوکی",
+      "plural": "die Stühle"
     },
     {
       "emoji": "🛏️",
       "term": "das Bett",
-      "meaning": "بستر"
+      "meaning": "بستر",
+      "plural": "die Betten"
     },
     {
       "emoji": "💡",
       "term": "die Lampe",
-      "meaning": "چراغ"
+      "meaning": "چراغ",
+      "plural": "die Lampen"
     }
   ],
   "sections": [

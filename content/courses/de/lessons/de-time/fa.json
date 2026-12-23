@@ -11,7 +11,8 @@
     {
       "emoji": "🕰️",
       "term": "die Uhr",
-      "meaning": "ساعت"
+      "meaning": "ساعت",
+      "plural": "die Uhren"
     },
     {
       "emoji": "🌓",
@@ -21,7 +22,8 @@
     {
       "emoji": "🕒",
       "term": "das Viertel",
-      "meaning": "ربع"
+      "meaning": "ربع",
+      "plural": "die Viertel"
     }
   ],
   "sections": [

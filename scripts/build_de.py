@@ -3,6 +3,10 @@ files, course.json (CEFR sections of three-lesson chapters), every chapter's rev
 
 The data comes from scripts/de_data_<part>.py (format: scripts/de_SPEC.md), read in this order:
 a0, a1a, a1b, a1c_a2, b1_c1. A part that does not exist yet is left out, so the course builds from whatever is there.
+scripts/de_data_extra.py (optional) adds chapters: a chapter whose section id already exists joins the end of that
+section; a new section is placed by its CEFR level (after the last section of the same or a lower level).
+scripts/de_plurals.py (optional) gives PLURALS ("der Tisch" -> "die Tische"); a concept whose term is listed gets its
+plural ("plural" in the lesson file), shown as «der Tisch, die Tische» in the app.
 
 Run from the repo root: python3 scripts/build_de.py
 """
@@ -16,6 +20,47 @@ for part in PARTS:
     m = importlib.import_module(f"de_data_{part}")
     SECTIONS += list(m.SECTIONS); LESSONS += list(m.LESSONS); MORE.update(getattr(m, "MORE", {}) or {})
     USED.append(part)
+SECTIONS = [list(s) for s in SECTIONS]
+LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
+def merge_sections(sections, extra):
+    """Chapters of a section id that exists join that section; a new section goes after the last one of its level or lower."""
+    for sec in extra:
+        sec = list(sec)
+        hit = next((s for s in sections if s[0] == sec[0]), None)
+        if hit:
+            hit[6] = list(hit[6]) + list(sec[6]); continue
+        rank = LEVELS.index(sec[1]) if sec[1] in LEVELS else len(LEVELS)
+        at = 0
+        for i, s in enumerate(sections):
+            if (LEVELS.index(s[1]) if s[1] in LEVELS else len(LEVELS)) <= rank: at = i + 1
+        sections.insert(at, sec)
+    return sections
+if os.path.exists(os.path.join(os.path.dirname(__file__), "de_data_extra.py")):
+    m = importlib.import_module("de_data_extra")
+    SECTIONS = merge_sections(SECTIONS, getattr(m, "SECTIONS", []) or [])
+    LESSONS += list(getattr(m, "LESSONS", []) or []); MORE.update(getattr(m, "MORE", {}) or {})
+    USED.append("extra")
+PLURALS, ARTICLES = {}, {}
+if os.path.exists(os.path.join(os.path.dirname(__file__), "de_plurals.py")):
+    _p = importlib.import_module("de_plurals")
+    PLURALS = dict(getattr(_p, "PLURALS", {}) or {}); ARTICLES = dict(getattr(_p, "ARTICLES", {}) or {})
+PLURAL_BY_TERM = {k.strip().lower(): (v or "").strip() for k, v in PLURALS.items()}
+ARTICLE_BY_TERM = {k.strip().lower(): v.strip().lower() for k, v in ARTICLES.items() if v and v.strip().lower() in ("der", "die", "das")}
+def plural_of(term):
+    """The plural of a noun with its article («die Tische»), or None when it has none listed (or is already plural)."""
+    p = PLURAL_BY_TERM.get(term.strip().lower())
+    if not p or p == "-" or p.lower() == term.strip().lower(): return None
+    assert p.lower().startswith("die "), f"{term}: a plural takes «die»: {p}"
+    return p
+def noun_extra(term):
+    """What the app needs to show a noun: its plural, the article of a bare noun («A – Apfel»: der), or that it is a plural."""
+    out = {}
+    p = plural_of(term)
+    if p: out["plural"] = p
+    elif PLURAL_BY_TERM.get(term.strip().lower(), "").lower() == term.strip().lower(): out["pluralOnly"] = True
+    a = ARTICLE_BY_TERM.get(term.strip().lower())
+    if a and not re.match(r"(?i)^(der|die|das)\s", term.strip()): out["article"] = a
+    return out
 if not SECTIONS: sys.exit("no German data: add scripts/de_data_<part>.py (see scripts/de_SPEC.md)")
 
 ROOT = "content/courses/de"
@@ -55,7 +100,7 @@ def mcq(prompt, options, answer_idx, seed, extra=None, feedback=None):
 def lesson_json(spec, lang):
     lid, tfa, tps, lfa, lps, concepts, phrases = spec
     t = T[lang]; i = 0 if lang == "fa" else 1
-    c = [{"emoji": e, "term": de, "meaning": (fa, ps)[i]} for e, de, fa, ps in concepts]
+    c = [{"emoji": e, "term": de, "meaning": (fa, ps)[i], **noun_extra(de)} for e, de, fa, ps in concepts]
     ph = [{"text": de, "meaning": (fa, ps)[i]} for de, fa, ps in phrases]
     meanings = [x["meaning"] for x in c]; terms = [x["term"] for x in c]
     assert len(c) == 4 and len(ph) == 3, f"{lid}: needs 4 concepts and 3 phrases"
@@ -160,4 +205,5 @@ for u in units:
         write(f"{ROOT}/units/{u['id']}/more.json", MORE[u["id"]])
 unknown = set(MORE) - {u["id"] for u in units}
 assert not unknown, f"more.json for chapters not in the course: {unknown}"
+print(f"nouns: {sum(1 for l in LESSONS for c in l[5] if plural_of(c[1]))} with a plural, {sum(1 for l in LESSONS for c in l[5] if 'article' in noun_extra(c[1]))} bare with an article")
 print(f"parts {', '.join(USED)}: {len(LESSONS)} lessons in {len(units)} chapters, {len(sections)} sections, {sum(1 for u in units if u['id'] in MORE)} with more.json")

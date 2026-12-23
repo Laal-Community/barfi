@@ -6,17 +6,20 @@
     {
       "emoji": "📛",
       "term": "der Vorname",
-      "meaning": "نوم"
+      "meaning": "نوم",
+      "plural": "die Vornamen"
     },
     {
       "emoji": "👪",
       "term": "der Familienname",
-      "meaning": "تخلص"
+      "meaning": "تخلص",
+      "plural": "die Familiennamen"
     },
     {
       "emoji": "🏠",
       "term": "die Adresse",
-      "meaning": "پته"
+      "meaning": "پته",
+      "plural": "die Adressen"
     },
     {
       "emoji": "🗣️",

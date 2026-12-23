@@ -6,17 +6,20 @@
     {
       "emoji": "🏢",
       "term": "die Wohnung",
-      "meaning": "اپارتمان"
+      "meaning": "اپارتمان",
+      "plural": "die Wohnungen"
     },
     {
       "emoji": "💶",
       "term": "die Miete",
-      "meaning": "کرایه"
+      "meaning": "کرایه",
+      "plural": "die Mieten"
     },
     {
       "emoji": "🔑",
       "term": "der Vermieter",
-      "meaning": "د کور خاوند"
+      "meaning": "د کور خاوند",
+      "plural": "die Vermieter"
     },
     {
       "emoji": "📦",

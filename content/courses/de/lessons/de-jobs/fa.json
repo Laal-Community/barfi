@@ -6,22 +6,26 @@
     {
       "emoji": "👨‍🏫",
       "term": "der Lehrer",
-      "meaning": "معلم"
+      "meaning": "معلم",
+      "plural": "die Lehrer"
     },
     {
       "emoji": "👩‍⚕️",
       "term": "die Ärztin",
-      "meaning": "داکتر (زن)"
+      "meaning": "داکتر (زن)",
+      "plural": "die Ärztinnen"
     },
     {
       "emoji": "👨‍🍳",
       "term": "der Koch",
-      "meaning": "آشپز"
+      "meaning": "آشپز",
+      "plural": "die Köche"
     },
     {
       "emoji": "🛍️",
       "term": "die Verkäuferin",
-      "meaning": "فروشنده (زن)"
+      "meaning": "فروشنده (زن)",
+      "plural": "die Verkäuferinnen"
     }
   ],
   "sections": [

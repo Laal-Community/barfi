@@ -6,22 +6,29 @@
     {
       "emoji": "🐦",
       "term": "V – Vogel",
-      "meaning": "V (فاو): پرنده"
+      "meaning": "V (فاو): پرنده",
+      "plural": "die Vögel",
+      "article": "der"
     },
     {
       "emoji": "👨",
       "term": "V – Vater",
-      "meaning": "V (فاو): پدر"
+      "meaning": "V (فاو): پدر",
+      "plural": "die Väter",
+      "article": "der"
     },
     {
       "emoji": "💧",
       "term": "W – Wasser",
-      "meaning": "W (وې): آب"
+      "meaning": "W (وې): آب",
+      "article": "das"
     },
     {
       "emoji": "☁️",
       "term": "W – Wolke",
-      "meaning": "W (وې): ابر"
+      "meaning": "W (وې): ابر",
+      "plural": "die Wolken",
+      "article": "die"
     }
   ],
   "sections": [

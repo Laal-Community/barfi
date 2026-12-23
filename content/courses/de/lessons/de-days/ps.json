@@ -6,17 +6,20 @@
     {
       "emoji": "1️⃣",
       "term": "der Montag",
-      "meaning": "دوشنبه"
+      "meaning": "دوشنبه",
+      "plural": "die Montage"
     },
     {
       "emoji": "🕌",
       "term": "der Freitag",
-      "meaning": "جمعه"
+      "meaning": "جمعه",
+      "plural": "die Freitage"
     },
     {
       "emoji": "🎉",
       "term": "das Wochenende",
-      "meaning": "د اونۍ پای"
+      "meaning": "د اونۍ پای",
+      "plural": "die Wochenenden"
     },
     {
       "emoji": "📅",

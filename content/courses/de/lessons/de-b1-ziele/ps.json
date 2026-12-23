@@ -6,12 +6,14 @@
     {
       "emoji": "🎯",
       "term": "das Ziel",
-      "meaning": "موخه"
+      "meaning": "موخه",
+      "plural": "die Ziele"
     },
     {
       "emoji": "🌠",
       "term": "der Traum",
-      "meaning": "ارمان"
+      "meaning": "ارمان",
+      "plural": "die Träume"
     },
     {
       "emoji": "🗓️",
@@ -21,7 +23,8 @@
     {
       "emoji": "📈",
       "term": "die Weiterbildung",
-      "meaning": "نوره زده کړه"
+      "meaning": "نوره زده کړه",
+      "plural": "die Weiterbildungen"
     }
   ],
   "sections": [

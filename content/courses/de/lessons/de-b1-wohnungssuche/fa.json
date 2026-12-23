@@ -1,0 +1,112 @@
+{
+  "title": "جستجوی خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "خانه را با جملهٔ موصولی (Relativsatz) توصیف کن: Ich suche eine Wohnung, die einen Balkon hat. ضمیر der/die/das با جنس اسم یکی است و فعل به آخر می‌رود. Kaltmiete = کرایه بدون مصارف، Warmmiete = کرایه با گرمی و آب.",
+  "concept": [
+    {
+      "emoji": "🔎",
+      "term": "die Wohnungssuche",
+      "meaning": "جستجوی خانه"
+    },
+    {
+      "emoji": "📰",
+      "term": "die Anzeige",
+      "meaning": "اعلان"
+    },
+    {
+      "emoji": "👀",
+      "term": "die Besichtigung",
+      "meaning": "دیدن خانه"
+    },
+    {
+      "emoji": "🔥",
+      "term": "die Nebenkosten",
+      "meaning": "مصارف اضافی (آب، برق، گرمی)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich suche eine Wohnung, die nicht so teuer ist.",
+          "meaning": "دنبال آپارتمانی هستم که خیلی قیمت نباشد."
+        },
+        {
+          "text": "Wann kann ich die Wohnung besichtigen?",
+          "meaning": "کی می‌توانم آپارتمان را ببینم؟"
+        },
+        {
+          "text": "Sind die Nebenkosten in der Miete enthalten?",
+          "meaning": "آیا مصارف اضافی در کرایه شامل است؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Wohnungssuche» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اعلان",
+      "دیدن خانه",
+      "جستجوی خانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اعلان» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Anzeige",
+        "die Besichtigung",
+        "die Nebenkosten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Nebenkosten",
+      "options": [
+        "جستجوی خانه",
+        "مصارف اضافی (آب، برق، گرمی)",
+        "اعلان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich suche eine Wohnung, die nicht so teuer ist.» یعنی «کی می‌توانم آپارتمان را ببینم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich suche eine Wohnung, die nicht so teuer ist.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sind die Nebenkosten in der Miete enthalten?» یعنی «آیا مصارف اضافی در کرایه شامل است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sind die Nebenkosten in der Miete enthalten?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دیدن خانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die besichtigung"
+      ]
+    }
+  ]
+}

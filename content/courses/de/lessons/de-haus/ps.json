@@ -6,22 +6,26 @@
     {
       "emoji": "🏡",
       "term": "das Haus",
-      "meaning": "کور"
+      "meaning": "کور",
+      "plural": "die Häuser"
     },
     {
       "emoji": "🚪",
       "term": "die Tür",
-      "meaning": "دروازه"
+      "meaning": "دروازه",
+      "plural": "die Türen"
     },
     {
       "emoji": "🪟",
       "term": "das Fenster",
-      "meaning": "کړکۍ"
+      "meaning": "کړکۍ",
+      "plural": "die Fenster"
     },
     {
       "emoji": "🛋️",
       "term": "das Zimmer",
-      "meaning": "کوټه"
+      "meaning": "کوټه",
+      "plural": "die Zimmer"
     }
   ],
   "sections": [

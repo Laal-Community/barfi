@@ -6,22 +6,26 @@
     {
       "emoji": "➕",
       "term": "Mathematik",
-      "meaning": "ریاضي"
+      "meaning": "ریاضي",
+      "article": "die"
     },
     {
       "emoji": "🔬",
       "term": "Biologie",
-      "meaning": "بیولوژي"
+      "meaning": "بیولوژي",
+      "article": "die"
     },
     {
       "emoji": "🇬🇧",
       "term": "Englisch",
-      "meaning": "انګلیسي ژبه"
+      "meaning": "انګلیسي ژبه",
+      "article": "das"
     },
     {
       "emoji": "🗣️",
       "term": "Deutsch",
-      "meaning": "جرمني ژبه"
+      "meaning": "جرمني ژبه",
+      "article": "das"
     }
   ],
   "sections": [

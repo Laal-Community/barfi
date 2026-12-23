@@ -6,22 +6,26 @@
     {
       "emoji": "🌸",
       "term": "der Frühling",
-      "meaning": "بهار"
+      "meaning": "بهار",
+      "plural": "die Frühlinge"
     },
     {
       "emoji": "🌞",
       "term": "der Sommer",
-      "meaning": "تابستان"
+      "meaning": "تابستان",
+      "plural": "die Sommer"
     },
     {
       "emoji": "🍂",
       "term": "der Herbst",
-      "meaning": "خزان"
+      "meaning": "خزان",
+      "plural": "die Herbste"
     },
     {
       "emoji": "⛄",
       "term": "der Winter",
-      "meaning": "زمستان"
+      "meaning": "زمستان",
+      "plural": "die Winter"
     }
   ],
   "sections": [

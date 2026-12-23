@@ -6,22 +6,30 @@
     {
       "emoji": "👦",
       "term": "J – Junge",
-      "meaning": "J (یوت): پسر"
+      "meaning": "J (یوت): پسر",
+      "plural": "die Jungen",
+      "article": "der"
     },
     {
       "emoji": "🐱",
       "term": "K – Katze",
-      "meaning": "K (کا): پشک"
+      "meaning": "K (کا): پشک",
+      "plural": "die Katzen",
+      "article": "die"
     },
     {
       "emoji": "💡",
       "term": "L – Lampe",
-      "meaning": "L (اِل): چراغ"
+      "meaning": "L (اِل): چراغ",
+      "plural": "die Lampen",
+      "article": "die"
     },
     {
       "emoji": "☕",
       "term": "K – Kaffee",
-      "meaning": "K (کا): قهوه"
+      "meaning": "K (کا): قهوه",
+      "plural": "die Kaffees",
+      "article": "der"
     }
   ],
   "sections": [

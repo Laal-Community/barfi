@@ -11,7 +11,8 @@
     {
       "emoji": "💇",
       "term": "die Haare",
-      "meaning": "وېښتان"
+      "meaning": "وېښتان",
+      "pluralOnly": true
     },
     {
       "emoji": "🌟",

@@ -45,7 +45,8 @@ describe("beginners stay easy (tiers 0 and 1)", { timeout: 60_000 }, () => {
       expect(easy.length).toBeGreaterThan(0);
       for (const o of [{ speech: true, speaking: true }, { speech: false, speaking: false }])
         for (const i of easy) c.units[i].lessons.forEach((l, k) => {
-          const now = lessonExercises(c, l, i, k, o);
+          // German lessons add their "Which article?" drill (lib/german, tested in german-nouns.test.ts); the rest is unchanged.
+          const now = lessonExercises(c, l, i, k, o).filter((s) => !(s.kind === "question" && s.id?.includes("#art-")));
           expect(now, `${id}/${l}`).toEqual(before(c, l, o));
           expect(now.filter(isGenerated), `${id}/${l}`).toEqual([]);
         });

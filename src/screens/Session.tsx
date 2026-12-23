@@ -39,12 +39,18 @@ import { useBack } from "../lib/back";
 import { isLanguageCourse, type Course } from "../content";
 import type { Lang } from "../content/schema";
 import { Bidi } from "../components/Bidi";
+import { ArticleLegend, ConceptTerm, DeText } from "../components/DeText";
+import { conceptGender, isGermanCourse } from "../lib/german";
 import { CodeBlock } from "../components/CodeBlock";
 import { hasRtl, isCodeExample } from "../lib/bidi";
 import { useWarmNext } from "../lib/preload";
 import { Barfi } from "../mascot";
 import { orderQuestions, seededRandom } from "../lib/questionOrder";
 import { now as clockNow } from "../lib/clock";
+import { goetheExam, goetheItem, goetheItems, isGoetheId, levelOfGoetheId, GOETHE_MINUTES, GOETHE_PASS_PERCENT, type GoetheLevel } from "../lib/goethe";
+import { GermanVoicePrompt } from "../components/GermanVoicePrompt";
+import { GoethePartCard, GoetheTimer } from "../components/Goethe";
+import { useDe } from "../i18n/german";
 
 export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
 
@@ -99,15 +105,23 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const items = useMemo(() => pathItems(course), [course]);
   const practice = run.type === "practice";
   // Resolved once: a jump exam's list of skipped items must not change while it runs.
-  const [it] = useState(() => run.type === "path" ? findItem(course, items, run.itemId, doneChecker(items, useStore.getState().completed)) : null);
+  const [it] = useState(() => run.type !== "path" ? null
+    : isGoetheId(run.itemId) ? goetheItem(course, levelOfGoetheId(run.itemId))
+    : findItem(course, items, run.itemId, doneChecker(items, useStore.getState().completed)));
+  // A Goethe practice exam (lib/goethe): timed, three parts, 60% to pass, no energy spent.
+  const goethe = it?.kind === "exam" && it.scope === "goethe" ? (levelOfGoetheId(it.id) as GoetheLevel) : null;
+  const de = useDe();
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
   const altText = { writeIntro: t.altWrite, chooseIntro: t.altChoose };
   const sessionId = useRef(newSessionId());
   const [steps, setSteps] = useState<Step[]>(() => {
     const s = useStore.getState();
-    const authored = run.type === "practice" ? buildPractice(run.mode, course, s, today()) : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
+    const authored = run.type === "practice" ? buildPractice(run.mode, course, s, today())
+      : goethe ? goetheExam(course, goethe, { speech: canSpeak(), rand: seededRandom(sessionId.current) })
+      : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
     // Questions in a fresh order every session, so true/false answers never follow the authored pattern (lib/questionOrder).
-    const built = orderQuestions(authored, seededRandom(sessionId.current));
+    // A Goethe exam keeps its parts in order (its questions are already drawn at random).
+    const built = goethe ? authored : orderQuestions(authored, seededRandom(sessionId.current));
     // "I can't listen now" was pressed a few minutes ago: ask listening steps another way.
     return listenOff() ? built.map((st) => (st.kind === "listen" ? alternativeFor(st, phrasePool(course, st.id), altText) : st)) : built;
   });
@@ -127,7 +141,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   // Read energy without a clock: the header counter ticks on its own (LiveEnergyCount), so the session and the
   // exercise on screen are not re-rendered every second.
   const storedEnergy = useStore((s) => s.energy);
-  const free = practice || plus;
+  const free = practice || plus || !!goethe;
   const energy = free ? Infinity : energyOf({ energy: storedEnergy });
   const [lostEnergy, setLostEnergy] = useState(0);
   const [phase, setPhase] = useState<"play" | "empty" | "end">("play");
@@ -136,10 +150,20 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   useBack(phase === "play", () => setQuitting((q) => !q));
   const [result, setResult] = useState<SessionResult | null>(null);
   const finished = useRef(false);
+  // The Goethe exam's clock: when it runs out, every item not answered yet counts as wrong and the exam ends.
+  const [deadline] = useState(() => (goethe ? Date.now() + GOETHE_MINUTES[goethe] * 60_000 : 0));
+  const timeUp = () => {
+    if (finished.current) return;
+    const missing = Math.max(0, goetheItems(steps) - stats.current.answered);
+    stats.current = { ...stats.current, answered: stats.current.answered + missing, mistakes: stats.current.mistakes + missing };
+    toast({ kind: "text", icon: "hourglass", text: de.timeUp });
+    finish();
+  };
   const wrongs = useRef<string[]>([]);
   const toast = useToasts((s) => s.push);
   const guide: GuideView = !it || it.kind === "review" ? reviewGuide(lang) : guideFor(course, it.chapter, lang);
   const speech = !!course.speech;
+  const german = isGermanCourse(course);
   // The next card's pictures and text are prepared in the background (one card ahead).
   useWarmNext(steps[pos + 1], [guide.image]);
   // Combo bonus XP counts only on a first completion of a path item (see lib/rewards.ts).
@@ -208,7 +232,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   // session opens; with no energy the out-of-energy screen comes first and the start is paid when energy is back.
   const startPaid = useRef(false);
   const payStart = () => {
-    if (startPaid.current || run.type !== "path" || !steps.length) return true;
+    if (startPaid.current || run.type !== "path" || goethe || !steps.length) return true;
     const st = useStore.getState();
     if (plusOf(st)) { startPaid.current = true; return true; }
     if (energyOf(st) < LESSON_START_COST) return false;
@@ -238,13 +262,14 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       passed: outcome.passed, correct: s.correct, answered: s.answered, mistakes: s.mistakes,
       maxCombo: combo.current.max, comboBonus: combo.current.bonus, extra: outcome.extra,
       words: it?.kind === "lesson" && isLanguageCourse(course.id) ? course.lessons[it.id]?.concept.length ?? 0 : 0,
-      unitComplete: it?.kind === "exam" && outcome.passed,
+      unitComplete: it?.kind === "exam" && it.scope !== "goethe" && outcome.passed,
     });
     if (outcome.passed) { sfx.win(); if (summary.goalHit) sfx.goal(); } else sfx.lose();
     if (summary.questsReady.length) setTimeout(() => toast({ kind: "quest" }), 1800);
     setResult({
       kind: it ? it.kind : "practice", passed: outcome.passed, accuracy: outcome.accuracy, secs: Math.round((Date.now() - s.started) / 1000),
       correct: s.correct, wrong: s.mistakes, answered: s.answered, energy: free ? null : energyOf(useStore.getState()), plus, maxCombo: combo.current.max, summary,
+      ...(goethe ? { goethe: { level: goethe, passPercent: GOETHE_PASS_PERCENT } } : {}),
       shares: summary.duplicate ? [] : runShareMoments({ course, passed: outcome.passed, streakBefore: summary.streakBefore, streakAfter: summary.streakAfter,
         item: it, firstTime: summary.firstTime, completedBefore, completedAfter: useStore.getState().completed }),
     });
@@ -272,6 +297,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
           <span style={{ transform: `scaleX(${Math.max(0.02, pos / steps.length)})` }} className={comboCount >= 5 ? "hot" : ""} />
         </div>
         <ComboMeter count={comboCount} broke={broke} />
+        {goethe && <GoetheTimer deadline={deadline} onExpire={timeUp} />}
         {exam ? <span className="exam-count">{fd(pos + 1)}/{fd(steps.length)}</span>
           : practice ? null : <LiveEnergyCount plus={plus} label={t.energyLabel} />}
       </header>
@@ -300,7 +326,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   };
 
   // The celebration sits outside the step, so moving to the next step never replays or cuts it.
-  return <>{stepView()}<ComboBlast blast={blast} /></>;
+  return <>{stepView()}<ComboBlast blast={blast} /><GermanVoicePrompt active={german && (it?.kind === "lesson" || !!goethe)} /></>;
   function stepView() {
   switch (step.kind) {
     case "intro":
@@ -308,9 +334,10 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         <Speech image={guide.image} moment="lessonStart"><strong>{guide.name}</strong><Bidi text={step.lesson.lead} /></Speech></>, cont);
     case "concept":
       return frame(<><p className="kicker">{t.newWords}</p><h1 className="step-title"><Bidi text={step.lesson.title} /></h1>
+        {german && step.lesson.concept.some((c) => conceptGender(c)) && <ArticleLegend />}
         <div className="concepts grid2">{step.lesson.concept.map((c, i) => (
           <div key={c.term} className={`concept${speech ? " say-card" : ""}`} {...(speech ? sayCard(c.term, t.tapToListen) : {})} style={{ "--d": `${i * 70}ms` } as React.CSSProperties}><span className="emoji">{c.emoji}</span>
-            <strong dir={speech ? "ltr" : undefined}>{speech ? c.term : <Bidi text={c.term} />}</strong><p><Bidi text={c.meaning} /></p></div>
+            <strong dir={speech ? "ltr" : undefined}>{speech ? <ConceptTerm c={c} german={german} /> : <Bidi text={c.term} />}</strong><p><Bidi text={c.meaning} /></p></div>
         ))}</div></>, cont);
     case "section": {
       const s = step.section;
@@ -323,10 +350,11 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
           <div className="example"><span className="label">{t.example}: <Bidi text={s.exampleTitle} /></span>
             <ol>
               {s.steps?.map((x) => <li key={x} dir={hasRtl(x) ? "rtl" : "ltr"}><Bidi text={x} /></li>)}
-              {s.phrases?.map((p) => <li key={p.text} className="en-line say-card" {...sayCard(p.text, t.tapToListen)}><span dir="ltr">{p.text}</span><small>{p.meaning}</small></li>)}
+              {s.phrases?.map((p) => <li key={p.text} className="en-line say-card" {...sayCard(p.text, t.tapToListen)}><span dir="ltr"><DeText text={p.text} /></span><small>{p.meaning}</small></li>)}
             </ol>
           </div>) : null}</>, cont);
     }
+    case "part": return frame(<GoethePartCard step={step} level={goethe ?? ""} />, <ContinueButton onClick={advance} disabled={quitting} label={step.index === 1 ? de.goetheStart : undefined} />);
     case "tryit": return frame(<><p className="kicker">{t.tryIt}</p><TryIt html={step.html} chapter={step.chapter} lang={lang} /></>, cont);
     case "question": if (step.q.type === "trace") return <TraceStep key={`${pos}-${round}`} step={step} {...common} />;
       return <QuestionStep key={`${pos}-${round}`} step={step} {...common} />;
@@ -341,7 +369,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} onCantListen={cantListen} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "code": return <CodeStep key={`${pos}-${round}`} {...common} ex={step.ex} />;
-    case "flash": return <FlashStep key={`${pos}-${round}`} {...common} id={step.id} front={step.front} back={step.back} english={step.english} onRate={onRate} index={flashIndex} total={flashTotal} />;
+    case "flash": return <FlashStep key={`${pos}-${round}`} {...common} id={step.id} front={step.front} back={step.back} english={step.english} concept={step.concept} onRate={onRate} index={flashIndex} total={flashTotal} />;
   }
   }
 }

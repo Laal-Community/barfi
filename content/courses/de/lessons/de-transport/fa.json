@@ -6,22 +6,26 @@
     {
       "emoji": "🚌",
       "term": "der Bus",
-      "meaning": "بس"
+      "meaning": "بس",
+      "plural": "die Busse"
     },
     {
       "emoji": "🚕",
       "term": "das Taxi",
-      "meaning": "تکسی"
+      "meaning": "تکسی",
+      "plural": "die Taxis"
     },
     {
       "emoji": "🚆",
       "term": "der Zug",
-      "meaning": "قطار"
+      "meaning": "قطار",
+      "plural": "die Züge"
     },
     {
       "emoji": "🚲",
       "term": "das Fahrrad",
-      "meaning": "بایسکل"
+      "meaning": "بایسکل",
+      "plural": "die Fahrräder"
     }
   ],
   "sections": [

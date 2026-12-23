@@ -6,7 +6,8 @@
     {
       "emoji": "📋",
       "term": "die Speisekarte",
-      "meaning": "مېنو"
+      "meaning": "مېنو",
+      "plural": "die Speisekarten"
     },
     {
       "emoji": "🛎️",
@@ -16,12 +17,14 @@
     {
       "emoji": "🧾",
       "term": "die Rechnung",
-      "meaning": "بل"
+      "meaning": "بل",
+      "plural": "die Rechnungen"
     },
     {
       "emoji": "🤵",
       "term": "der Kellner",
-      "meaning": "ګارسون"
+      "meaning": "ګارسون",
+      "plural": "die Kellner"
     }
   ],
   "sections": [

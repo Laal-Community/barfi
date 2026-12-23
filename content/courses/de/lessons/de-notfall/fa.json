@@ -1,0 +1,112 @@
+{
+  "title": "حادثه و ۱۱۲",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در آلمان شمارهٔ عاجل ۱۱۲ است (امبولانس و اطفائیه) و پولیس ۱۱۰. passieren در Perfekt با sein می‌آید: Was ist passiert? اول بگو کجا هستی و چه شده است.",
+  "concept": [
+    {
+      "emoji": "💥",
+      "term": "der Unfall",
+      "meaning": "حادثه"
+    },
+    {
+      "emoji": "🚑",
+      "term": "der Krankenwagen",
+      "meaning": "امبولانس"
+    },
+    {
+      "emoji": "🆘",
+      "term": "Hilfe!",
+      "meaning": "کمک!"
+    },
+    {
+      "emoji": "🩹",
+      "term": "verletzt",
+      "meaning": "زخمی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Rufen Sie bitte einen Krankenwagen!",
+          "meaning": "لطفاً امبولانس را خبر کنید!"
+        },
+        {
+          "text": "Ein Mann ist verletzt.",
+          "meaning": "یک مرد زخمی است."
+        },
+        {
+          "text": "Was ist passiert?",
+          "meaning": "چه شده است؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Unfall» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "حادثه",
+      "امبولانس",
+      "کمک!"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«امبولانس» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Hilfe!",
+        "verletzt",
+        "der Krankenwagen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "verletzt",
+      "options": [
+        "حادثه",
+        "زخمی",
+        "امبولانس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rufen Sie bitte einen Krankenwagen!» یعنی «یک مرد زخمی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rufen Sie bitte einen Krankenwagen!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was ist passiert?» یعنی «چه شده است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Was ist passiert?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کمک!»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hilfe!"
+      ]
+    }
+  ]
+}

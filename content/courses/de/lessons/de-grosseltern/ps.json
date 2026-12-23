@@ -6,22 +6,26 @@
     {
       "emoji": "👴",
       "term": "der Opa",
-      "meaning": "نیکه"
+      "meaning": "نیکه",
+      "plural": "die Opas"
     },
     {
       "emoji": "👵",
       "term": "die Oma",
-      "meaning": "انا"
+      "meaning": "انا",
+      "plural": "die Omas"
     },
     {
       "emoji": "👶",
       "term": "der Sohn",
-      "meaning": "زوی"
+      "meaning": "زوی",
+      "plural": "die Söhne"
     },
     {
       "emoji": "👧",
       "term": "die Tochter",
-      "meaning": "لور"
+      "meaning": "لور",
+      "plural": "die Töchter"
     }
   ],
   "sections": [

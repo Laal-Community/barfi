@@ -1,0 +1,112 @@
+{
+  "title": "د ادغام کورس او د «په آلمان کې ژوند» ازموینه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "der Integrationskurs د ژبې برخه او یو der Orientierungskurs لري چې د «Leben in Deutschland» په ازموینه پای ته رسي. د ازموینې مهمې کلمې: die Demokratie، das Grundgesetz، die Wahl، die Gleichberechtigung. هغه نومونه چې په -ung پای ته رسي تل die دي.",
+  "concept": [
+    {
+      "emoji": "🗳️",
+      "term": "die Wahl",
+      "meaning": "ټاکنې"
+    },
+    {
+      "emoji": "📕",
+      "term": "das Grundgesetz",
+      "meaning": "د آلمان اساسي قانون"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "die Gleichberechtigung",
+      "meaning": "د حقونو برابري"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "die Demokratie",
+      "meaning": "ولسواکي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich besuche einen Integrationskurs in Hamburg.",
+          "meaning": "په هامبورګ کې د ادغام کورس ته ځم."
+        },
+        {
+          "text": "Männer und Frauen sind gleichberechtigt.",
+          "meaning": "نارینه او ښځینه برابر حقونه لري."
+        },
+        {
+          "text": "In Deutschland gilt das Grundgesetz für alle.",
+          "meaning": "په آلمان کې اساسي قانون پر ټولو تطبیقېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Wahl» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د آلمان اساسي قانون",
+      "ټاکنې",
+      "د حقونو برابري"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د آلمان اساسي قانون» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Grundgesetz",
+        "die Gleichberechtigung",
+        "die Demokratie"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Demokratie",
+      "options": [
+        "ټاکنې",
+        "ولسواکي",
+        "د آلمان اساسي قانون"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich besuche einen Integrationskurs in Hamburg.» یعنې «نارینه او ښځینه برابر حقونه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich besuche einen Integrationskurs in Hamburg.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Deutschland gilt das Grundgesetz für alle.» یعنې «په آلمان کې اساسي قانون پر ټولو تطبیقېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "In Deutschland gilt das Grundgesetz für alle.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د حقونو برابري»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die gleichberechtigung"
+      ]
+    }
+  ]
+}

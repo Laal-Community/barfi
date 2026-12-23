@@ -6,7 +6,8 @@
     {
       "emoji": "📋",
       "term": "die Speisekarte",
-      "meaning": "مینو"
+      "meaning": "مینو",
+      "plural": "die Speisekarten"
     },
     {
       "emoji": "🛎️",
@@ -16,12 +17,14 @@
     {
       "emoji": "🧾",
       "term": "die Rechnung",
-      "meaning": "صورت‌حساب"
+      "meaning": "صورت‌حساب",
+      "plural": "die Rechnungen"
     },
     {
       "emoji": "🤵",
       "term": "der Kellner",
-      "meaning": "پیش‌خدمت"
+      "meaning": "پیش‌خدمت",
+      "plural": "die Kellner"
     }
   ],
   "sections": [

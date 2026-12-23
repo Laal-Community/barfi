@@ -6,22 +6,26 @@
     {
       "emoji": "✈️",
       "term": "der Flughafen",
-      "meaning": "هوايي ډګر"
+      "meaning": "هوايي ډګر",
+      "plural": "die Flughäfen"
     },
     {
       "emoji": "🎫",
       "term": "die Fahrkarte",
-      "meaning": "ټکټ"
+      "meaning": "ټکټ",
+      "plural": "die Fahrkarten"
     },
     {
       "emoji": "🧳",
       "term": "der Koffer",
-      "meaning": "د سفر بکس"
+      "meaning": "د سفر بکس",
+      "plural": "die Koffer"
     },
     {
       "emoji": "🛂",
       "term": "der Pass",
-      "meaning": "پاسپورټ"
+      "meaning": "پاسپورټ",
+      "plural": "die Pässe"
     }
   ],
   "sections": [

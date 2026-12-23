@@ -1,0 +1,112 @@
+{
+  "title": "ازموینه او پوهنتون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "die Prüfung یعنې ازموینه. «بریالی کېدل» په bestehen ویل کېږي او Perfekt یې نامنظم دی: Ich habe die Prüfung bestanden. studieren یعنې په پوهنتون کې زده کړه کول؛ په ښوونځي او کورس کې lernen وايي.",
+  "concept": [
+    {
+      "emoji": "📝",
+      "term": "die Prüfung",
+      "meaning": "ازموینه"
+    },
+    {
+      "emoji": "✅",
+      "term": "bestehen",
+      "meaning": "بریالی کېدل"
+    },
+    {
+      "emoji": "🎓",
+      "term": "studieren",
+      "meaning": "په پوهنتون کې لوستل"
+    },
+    {
+      "emoji": "💯",
+      "term": "die Note",
+      "meaning": "نومره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe die Prüfung bestanden!",
+          "meaning": "په ازموینه کې بریالی شوم!"
+        },
+        {
+          "text": "Zahra studiert Medizin an der Universität Berlin.",
+          "meaning": "زهرا د برلین په پوهنتون کې طب لولي."
+        },
+        {
+          "text": "Bei Prüfungen bin ich immer nervös.",
+          "meaning": "په ازموینو کې تل اندېښمن یم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Prüfung» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بریالی کېدل",
+      "ازموینه",
+      "په پوهنتون کې لوستل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بریالی کېدل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "studieren",
+        "die Note",
+        "bestehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Note",
+      "options": [
+        "ازموینه",
+        "بریالی کېدل",
+        "نومره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe die Prüfung bestanden!» یعنې «زهرا د برلین په پوهنتون کې طب لولي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe die Prüfung bestanden!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bei Prüfungen bin ich immer nervös.» یعنې «په ازموینو کې تل اندېښمن یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bei Prüfungen bin ich immer nervös.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «په پوهنتون کې لوستل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "studieren"
+      ]
+    }
+  ]
+}

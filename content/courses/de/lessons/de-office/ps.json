@@ -6,22 +6,26 @@
     {
       "emoji": "🏢",
       "term": "das Büro",
-      "meaning": "دفتر"
+      "meaning": "دفتر",
+      "plural": "die Büros"
     },
     {
       "emoji": "🖨️",
       "term": "der Drucker",
-      "meaning": "پرنټر"
+      "meaning": "پرنټر",
+      "plural": "die Drucker"
     },
     {
       "emoji": "🧑‍💼",
       "term": "der Kollege",
-      "meaning": "همکار"
+      "meaning": "همکار",
+      "plural": "die Kollegen"
     },
     {
       "emoji": "👔",
       "term": "der Chef",
-      "meaning": "مشر"
+      "meaning": "مشر",
+      "plural": "die Chefs"
     }
   ],
   "sections": [

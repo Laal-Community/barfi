@@ -6,22 +6,26 @@
     {
       "emoji": "📄",
       "term": "die Bewerbung",
-      "meaning": "درخواست کار"
+      "meaning": "درخواست کار",
+      "plural": "die Bewerbungen"
     },
     {
       "emoji": "🗂️",
       "term": "der Lebenslauf",
-      "meaning": "سوانح، رزومه"
+      "meaning": "سوانح، رزومه",
+      "plural": "die Lebensläufe"
     },
     {
       "emoji": "🗣️",
       "term": "das Vorstellungsgespräch",
-      "meaning": "مصاحبهٔ کاری"
+      "meaning": "مصاحبهٔ کاری",
+      "plural": "die Vorstellungsgespräche"
     },
     {
       "emoji": "💶",
       "term": "das Gehalt",
-      "meaning": "معاش"
+      "meaning": "معاش",
+      "plural": "die Gehälter"
     }
   ],
   "sections": [

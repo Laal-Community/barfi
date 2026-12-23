@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: قونسلگری، حادثه و بانک",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Konsulat",
+        "قونسلگری"
+      ],
+      [
+        "der Unfall",
+        "حادثه"
+      ],
+      [
+        "das Konto",
+        "حساب بانکی"
+      ],
+      [
+        "das Visum",
+        "ویزه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «می‌خواهم یک حساب باز کنم.»",
+    "order": [
+      "Ich",
+      "möchte",
+      "ein",
+      "Konto",
+      "eröffnen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Visum» یعنی چه؟",
+      "speak": "das Visum",
+      "options": [
+        "پاسپورت",
+        "ویزه",
+        "درخواست دادن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درخواست دادن» به آلمانی کدام است؟",
+      "options": [
+        "beantragen",
+        "das Konsulat",
+        "der Reisepass"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Krankenwagen» یعنی چه؟",
+      "speak": "der Krankenwagen",
+      "options": [
+        "امبولانس",
+        "کمک!",
+        "زخمی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زخمی» به آلمانی کدام است؟",
+      "options": [
+        "verletzt",
+        "der Unfall",
+        "Hilfe!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«eröffnen» یعنی چه؟",
+      "speak": "eröffnen",
+      "options": [
+        "ماشین پول (ATM)",
+        "انتقال دادن پول",
+        "باز کردن (حساب)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انتقال دادن پول» به آلمانی کدام است؟",
+      "options": [
+        "das Konto",
+        "der Geldautomat",
+        "überweisen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist der nächste Geldautomat?» یعنی «نزدیک‌ترین ماشین پول کجاست؟».",
+      "speak": "Wo ist der nächste Geldautomat?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte ein Visum beantragen.» یعنی «همهٔ اسناد را با خود دارید؟».",
+      "speak": "Ich möchte ein Visum beantragen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «حادثه»",
+      "answer": [
+        "der unfall"
+      ]
+    }
+  ]
+}

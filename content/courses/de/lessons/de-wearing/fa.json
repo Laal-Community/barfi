@@ -16,12 +16,14 @@
     {
       "emoji": "🧥",
       "term": "der Mantel",
-      "meaning": "بالاپوش"
+      "meaning": "بالاپوش",
+      "plural": "die Mäntel"
     },
     {
       "emoji": "🧢",
       "term": "die Mütze",
-      "meaning": "کلاه"
+      "meaning": "کلاه",
+      "plural": "die Mützen"
     }
   ],
   "sections": [

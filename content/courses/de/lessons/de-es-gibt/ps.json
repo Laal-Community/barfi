@@ -16,12 +16,14 @@
     {
       "emoji": "🌳",
       "term": "der Garten",
-      "meaning": "باغچه"
+      "meaning": "باغچه",
+      "plural": "die Gärten"
     },
     {
       "emoji": "🪟",
       "term": "das Fenster",
-      "meaning": "کړکۍ"
+      "meaning": "کړکۍ",
+      "plural": "die Fenster"
     }
   ],
   "sections": [

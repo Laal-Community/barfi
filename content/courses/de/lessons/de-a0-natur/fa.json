@@ -6,22 +6,26 @@
     {
       "emoji": "🐾",
       "term": "das Tier",
-      "meaning": "حیوان"
+      "meaning": "حیوان",
+      "plural": "die Tiere"
     },
     {
       "emoji": "🐴",
       "term": "das Pferd",
-      "meaning": "اسپ"
+      "meaning": "اسپ",
+      "plural": "die Pferde"
     },
     {
       "emoji": "🌳",
       "term": "der Baum",
-      "meaning": "درخت"
+      "meaning": "درخت",
+      "plural": "die Bäume"
     },
     {
       "emoji": "🌸",
       "term": "die Blume",
-      "meaning": "گل"
+      "meaning": "گل",
+      "plural": "die Blumen"
     }
   ],
   "sections": [

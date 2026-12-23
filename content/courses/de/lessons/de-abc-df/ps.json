@@ -6,22 +6,30 @@
     {
       "emoji": "🏘️",
       "term": "D – Dorf",
-      "meaning": "D (دې): کلی"
+      "meaning": "D (دې): کلی",
+      "plural": "die Dörfer",
+      "article": "das"
     },
     {
       "emoji": "🥚",
       "term": "E – Ei",
-      "meaning": "E (اې): هګۍ"
+      "meaning": "E (اې): هګۍ",
+      "plural": "die Eier",
+      "article": "das"
     },
     {
       "emoji": "🐟",
       "term": "F – Fisch",
-      "meaning": "F (اِف): کب"
+      "meaning": "F (اِف): کب",
+      "plural": "die Fische",
+      "article": "der"
     },
     {
       "emoji": "🪟",
       "term": "F – Fenster",
-      "meaning": "F (اِف): کړکۍ"
+      "meaning": "F (اِف): کړکۍ",
+      "plural": "die Fenster",
+      "article": "das"
     }
   ],
   "sections": [

@@ -6,22 +6,30 @@
     {
       "emoji": "🏫",
       "term": "sch – Schule",
-      "meaning": "sch: ښوونځی"
+      "meaning": "sch: ښوونځی",
+      "plural": "die Schulen",
+      "article": "die"
     },
     {
       "emoji": "📖",
       "term": "ch – Buch",
-      "meaning": "ch: کتاب"
+      "meaning": "ch: کتاب",
+      "plural": "die Bücher",
+      "article": "das"
     },
     {
       "emoji": "🎲",
       "term": "sp – Spiel",
-      "meaning": "sp: لوبه"
+      "meaning": "sp: لوبه",
+      "plural": "die Spiele",
+      "article": "das"
     },
     {
       "emoji": "🏙️",
       "term": "st – Stadt",
-      "meaning": "st: ښار"
+      "meaning": "st: ښار",
+      "plural": "die Städte",
+      "article": "die"
     }
   ],
   "sections": [

@@ -6,22 +6,29 @@
     {
       "emoji": "🎼",
       "term": "X – Xylofon",
-      "meaning": "X (ایکس): زایلوفون"
+      "meaning": "X (ایکس): زایلوفون",
+      "plural": "die Xylofone",
+      "article": "das"
     },
     {
       "emoji": "🧘",
       "term": "Y – Yoga",
-      "meaning": "Y (اوپسیلون): یوګا"
+      "meaning": "Y (اوپسیلون): یوګا",
+      "article": "das"
     },
     {
       "emoji": "🚆",
       "term": "Z – Zug",
-      "meaning": "Z (تسِت): اورګاډی"
+      "meaning": "Z (تسِت): اورګاډی",
+      "plural": "die Züge",
+      "article": "der"
     },
     {
       "emoji": "🦷",
       "term": "Z – Zahn",
-      "meaning": "Z (تسِت): غاښ"
+      "meaning": "Z (تسِت): غاښ",
+      "plural": "die Zähne",
+      "article": "der"
     }
   ],
   "sections": [

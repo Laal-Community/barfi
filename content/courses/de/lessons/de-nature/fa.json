@@ -6,22 +6,26 @@
     {
       "emoji": "⛰️",
       "term": "der Berg",
-      "meaning": "کوه"
+      "meaning": "کوه",
+      "plural": "die Berge"
     },
     {
       "emoji": "🏞️",
       "term": "der Fluss",
-      "meaning": "دریا"
+      "meaning": "دریا",
+      "plural": "die Flüsse"
     },
     {
       "emoji": "🌳",
       "term": "der Baum",
-      "meaning": "درخت"
+      "meaning": "درخت",
+      "plural": "die Bäume"
     },
     {
       "emoji": "🌷",
       "term": "die Blume",
-      "meaning": "گل"
+      "meaning": "گل",
+      "plural": "die Blumen"
     }
   ],
   "sections": [

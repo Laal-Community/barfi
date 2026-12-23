@@ -6,12 +6,14 @@
     {
       "emoji": "🤝",
       "term": "der Kompromiss",
-      "meaning": "سازش، توافق میانه"
+      "meaning": "سازش، توافق میانه",
+      "plural": "die Kompromisse"
     },
     {
       "emoji": "💶",
       "term": "das Angebot",
-      "meaning": "پیشنهاد (قیمت)"
+      "meaning": "پیشنهاد (قیمت)",
+      "plural": "die Angebote"
     },
     {
       "emoji": "🙌",
@@ -21,7 +23,8 @@
     {
       "emoji": "📜",
       "term": "die Bedingung",
-      "meaning": "شرط"
+      "meaning": "شرط",
+      "plural": "die Bedingungen"
     }
   ],
   "sections": [

@@ -6,7 +6,8 @@
     {
       "emoji": "📋",
       "term": "die Tagesordnung",
-      "meaning": "اجنډا"
+      "meaning": "اجنډا",
+      "plural": "die Tagesordnungen"
     },
     {
       "emoji": "✋",
@@ -16,7 +17,8 @@
     {
       "emoji": "📝",
       "term": "das Protokoll",
-      "meaning": "د غونډې یادښت"
+      "meaning": "د غونډې یادښت",
+      "plural": "die Protokolle"
     },
     {
       "emoji": "🔜",

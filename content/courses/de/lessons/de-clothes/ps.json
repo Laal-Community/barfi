@@ -6,22 +6,26 @@
     {
       "emoji": "👔",
       "term": "das Hemd",
-      "meaning": "کمیس"
+      "meaning": "کمیس",
+      "plural": "die Hemden"
     },
     {
       "emoji": "👖",
       "term": "die Hose",
-      "meaning": "پتلون"
+      "meaning": "پتلون",
+      "plural": "die Hosen"
     },
     {
       "emoji": "👟",
       "term": "die Schuhe",
-      "meaning": "بوټونه"
+      "meaning": "بوټونه",
+      "pluralOnly": true
     },
     {
       "emoji": "🧥",
       "term": "die Jacke",
-      "meaning": "جاکټ"
+      "meaning": "جاکټ",
+      "plural": "die Jacken"
     }
   ],
   "sections": [

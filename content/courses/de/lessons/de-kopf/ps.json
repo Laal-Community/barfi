@@ -6,22 +6,26 @@
     {
       "emoji": "🙆",
       "term": "der Kopf",
-      "meaning": "سر"
+      "meaning": "سر",
+      "plural": "die Köpfe"
     },
     {
       "emoji": "👁️",
       "term": "das Auge",
-      "meaning": "سترګه"
+      "meaning": "سترګه",
+      "plural": "die Augen"
     },
     {
       "emoji": "👂",
       "term": "das Ohr",
-      "meaning": "غوږ"
+      "meaning": "غوږ",
+      "plural": "die Ohren"
     },
     {
       "emoji": "👄",
       "term": "der Mund",
-      "meaning": "خوله"
+      "meaning": "خوله",
+      "plural": "die Münder"
     }
   ],
   "sections": [

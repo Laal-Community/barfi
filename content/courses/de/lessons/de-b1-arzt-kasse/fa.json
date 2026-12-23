@@ -1,0 +1,112 @@
+{
+  "title": "داکتر و بیمهٔ صحی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اول نزد der Hausarzt برو و die Versichertenkarte را نشان بده. برای داکتر متخصص die Überweisung می‌گیری (این کلمه در بانک یعنی انتقال پول) و برای دوا das Rezept. وقتی مریض هستی، داکتر تو را krankschreiben می‌کند: Der Arzt hat mich krankgeschrieben.",
+  "concept": [
+    {
+      "emoji": "👨‍⚕️",
+      "term": "der Hausarzt",
+      "meaning": "داکتر خانوادگی"
+    },
+    {
+      "emoji": "💳",
+      "term": "die Versichertenkarte",
+      "meaning": "کارت بیمهٔ صحی"
+    },
+    {
+      "emoji": "📨",
+      "term": "die Überweisung",
+      "meaning": "معرفی‌نامه به داکتر متخصص"
+    },
+    {
+      "emoji": "💊",
+      "term": "das Rezept",
+      "meaning": "نسخه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich hätte gern einen Termin beim Hausarzt.",
+          "meaning": "یک وقت نزد داکتر خانوادگی می‌خواستم."
+        },
+        {
+          "text": "Haben Sie Ihre Versichertenkarte dabei?",
+          "meaning": "کارت بیمهٔ تان را با خود دارید؟"
+        },
+        {
+          "text": "Der Arzt hat mich drei Tage krankgeschrieben.",
+          "meaning": "داکتر برایم سه روز رخصتی مریضی داد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Hausarzt» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کارت بیمهٔ صحی",
+      "داکتر خانوادگی",
+      "معرفی‌نامه به داکتر متخصص"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کارت بیمهٔ صحی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Überweisung",
+        "die Versichertenkarte",
+        "das Rezept"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Rezept",
+      "options": [
+        "داکتر خانوادگی",
+        "کارت بیمهٔ صحی",
+        "نسخه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich hätte gern einen Termin beim Hausarzt.» یعنی «کارت بیمهٔ تان را با خود دارید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich hätte gern einen Termin beim Hausarzt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Arzt hat mich drei Tage krankgeschrieben.» یعنی «داکتر برایم سه روز رخصتی مریضی داد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Arzt hat mich drei Tage krankgeschrieben.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «معرفی‌نامه به داکتر متخصص»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die überweisung"
+      ]
+    }
+  ]
+}

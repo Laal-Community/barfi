@@ -1,0 +1,112 @@
+{
+  "title": "امتحان و پوهنتون",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "die Prüfung یعنی امتحان. «کامیاب شدن» با bestehen گفته می‌شود و Perfekt آن بی‌قاعده است: Ich habe die Prüfung bestanden. studieren یعنی در پوهنتون درس خواندن؛ در مکتب و کورس lernen می‌گویند.",
+  "concept": [
+    {
+      "emoji": "📝",
+      "term": "die Prüfung",
+      "meaning": "امتحان"
+    },
+    {
+      "emoji": "✅",
+      "term": "bestehen",
+      "meaning": "کامیاب شدن"
+    },
+    {
+      "emoji": "🎓",
+      "term": "studieren",
+      "meaning": "در پوهنتون درس خواندن"
+    },
+    {
+      "emoji": "💯",
+      "term": "die Note",
+      "meaning": "نمره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe die Prüfung bestanden!",
+          "meaning": "در امتحان کامیاب شدم!"
+        },
+        {
+          "text": "Zahra studiert Medizin an der Universität Berlin.",
+          "meaning": "زهرا در پوهنتون برلین طب می‌خواند."
+        },
+        {
+          "text": "Bei Prüfungen bin ich immer nervös.",
+          "meaning": "در امتحان‌ها همیشه پریشان هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Prüfung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کامیاب شدن",
+      "امتحان",
+      "در پوهنتون درس خواندن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کامیاب شدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "studieren",
+        "die Note",
+        "bestehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Note",
+      "options": [
+        "امتحان",
+        "کامیاب شدن",
+        "نمره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe die Prüfung bestanden!» یعنی «زهرا در پوهنتون برلین طب می‌خواند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe die Prüfung bestanden!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bei Prüfungen bin ich immer nervös.» یعنی «در امتحان‌ها همیشه پریشان هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bei Prüfungen bin ich immer nervös.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «در پوهنتون درس خواندن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "studieren"
+      ]
+    }
+  ]
+}

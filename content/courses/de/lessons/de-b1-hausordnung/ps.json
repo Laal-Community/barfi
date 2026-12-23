@@ -1,0 +1,112 @@
+{
+  "title": "ګاونډیان او د ودانۍ مقررات",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "die Hausordnung د ودانۍ مقررات دي، لکه د آرامۍ وخت (die Ruhezeit) له ۲۲ بجو تر ۶ بجو. قانون له man او dürfen یا müssen سره ووایه: Man darf nach 22 Uhr keine laute Musik hören. Man muss den Müll trennen.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "die Hausordnung",
+      "meaning": "د ودانۍ مقررات"
+    },
+    {
+      "emoji": "🤫",
+      "term": "die Ruhezeit",
+      "meaning": "د آرامۍ وخت"
+    },
+    {
+      "emoji": "♻️",
+      "term": "den Müll trennen",
+      "meaning": "کثافات جلا کول"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "der Nachbar",
+      "meaning": "ګاونډی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Nach 22 Uhr ist Ruhezeit.",
+          "meaning": "له ۲۲ بجو وروسته د آرامۍ وخت دی."
+        },
+        {
+          "text": "Man muss den Müll trennen.",
+          "meaning": "باید کثافات جلا شي."
+        },
+        {
+          "text": "Entschuldigung, Ihre Musik ist leider zu laut.",
+          "meaning": "بښنه غواړم، بدبختانه ستاسو موسیقي ډېره لوړه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Hausordnung» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د آرامۍ وخت",
+      "د ودانۍ مقررات",
+      "کثافات جلا کول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د آرامۍ وخت» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "den Müll trennen",
+        "der Nachbar",
+        "die Ruhezeit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Nachbar",
+      "options": [
+        "د ودانۍ مقررات",
+        "د آرامۍ وخت",
+        "ګاونډی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nach 22 Uhr ist Ruhezeit.» یعنې «باید کثافات جلا شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nach 22 Uhr ist Ruhezeit.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Entschuldigung, Ihre Musik ist leider zu laut.» یعنې «بښنه غواړم، بدبختانه ستاسو موسیقي ډېره لوړه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Entschuldigung, Ihre Musik ist leider zu laut.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کثافات جلا کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "den müll trennen"
+      ]
+    }
+  ]
+}

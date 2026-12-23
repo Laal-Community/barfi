@@ -6,22 +6,26 @@
     {
       "emoji": "🐶",
       "term": "der Hund",
-      "meaning": "سگ"
+      "meaning": "سگ",
+      "plural": "die Hunde"
     },
     {
       "emoji": "🐱",
       "term": "die Katze",
-      "meaning": "پشک"
+      "meaning": "پشک",
+      "plural": "die Katzen"
     },
     {
       "emoji": "🐦",
       "term": "der Vogel",
-      "meaning": "پرنده"
+      "meaning": "پرنده",
+      "plural": "die Vögel"
     },
     {
       "emoji": "🐟",
       "term": "der Fisch",
-      "meaning": "ماهی"
+      "meaning": "ماهی",
+      "plural": "die Fische"
     }
   ],
   "sections": [

@@ -6,22 +6,26 @@
     {
       "emoji": "🏫",
       "term": "die Schule",
-      "meaning": "ښوونځی"
+      "meaning": "ښوونځی",
+      "plural": "die Schulen"
     },
     {
       "emoji": "🛒",
       "term": "der Supermarkt",
-      "meaning": "سوپرمارکېټ"
+      "meaning": "سوپرمارکېټ",
+      "plural": "die Supermärkte"
     },
     {
       "emoji": "🏥",
       "term": "das Krankenhaus",
-      "meaning": "روغتون"
+      "meaning": "روغتون",
+      "plural": "die Krankenhäuser"
     },
     {
       "emoji": "🚉",
       "term": "der Bahnhof",
-      "meaning": "د اورګاډي سټېشن"
+      "meaning": "د اورګاډي سټېشن",
+      "plural": "die Bahnhöfe"
     }
   ],
   "sections": [
