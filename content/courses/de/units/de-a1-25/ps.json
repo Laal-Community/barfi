@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«سکرین» ته په الماني کې څه وایي؟",
+      "prompt": "«سکرین» په الماني کوم دی؟",
       "options": [
         "der Computer",
         "die Datei",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«آنلاین» ته په الماني کې څه وایي؟",
+      "prompt": "«آنلاین» په الماني کوم دی؟",
       "options": [
         "das Internet",
         "das Passwort",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«انټرنېټي پاڼه» ته په الماني کې څه وایي؟",
+      "prompt": "«انټرنېټي پاڼه» په الماني کوم دی؟",
       "options": [
         "speichern",
         "suchen",

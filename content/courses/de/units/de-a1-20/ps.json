@@ -44,7 +44,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پلورونکې» ته په الماني کې څه وایي؟",
+      "prompt": "«پلورونکې» په الماني کوم دی؟",
       "options": [
         "der Lehrer",
         "die Verkäuferin",
@@ -65,7 +65,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«مرسته کول» ته په الماني کې څه وایي؟",
+      "prompt": "«مرسته کول» په الماني کوم دی؟",
       "options": [
         "helfen",
         "arbeiten",
@@ -86,7 +86,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«مشر» ته په الماني کې څه وایي؟",
+      "prompt": "«مشر» په الماني کوم دی؟",
       "options": [
         "das Büro",
         "der Chef",

@@ -25,6 +25,7 @@ def tr_lower(s):
 # Turkish abbreviations that end with a full stop but not a sentence («vb.» etc., «Dr.», «örn.» for example).
 ABBREV = {"vb.", "vs.", "dr.", "örn.", "bkz.", "sn.", "prof.", "doç.", "mah.", "cad.", "sok.", "apt.", "yy.", "hz."}
 T = prompts("ترکی", "ترکي", "جملهٔ ترکی", "ترکي جمله")
+T["ps"]["toDe"] = "«{}» ته په ترکي کې څه وایي؟"  # owner Pashto review, Dec 23 2026
 
 if __name__ == "__main__":
     out = build("tr", {"fa": "زبان ترکی", "ps": "ترکي ژبه"}, "tr-TR", T, abbrev=ABBREV, fill_answer=tr_lower, lower=tr_lower)

@@ -41,7 +41,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پاملرنه کول» ته په الماني کې څه وایي؟",
+      "prompt": "«پاملرنه کول» په الماني کوم دی؟",
       "options": [
         "der Kindergarten",
         "abholen",
@@ -62,7 +62,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«نومره» ته په الماني کې څه وایي؟",
+      "prompt": "«نومره» په الماني کوم دی؟",
       "options": [
         "die Prüfung",
         "die Note",
@@ -83,7 +83,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د موټر بیمه» ته په الماني کې څه وایي؟",
+      "prompt": "«د موټر بیمه» په الماني کوم دی؟",
       "options": [
         "die Versicherung",
         "versichert",

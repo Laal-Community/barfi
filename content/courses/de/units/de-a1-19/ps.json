@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«کونج» ته په الماني کې څه وایي؟",
+      "prompt": "«کونج» په الماني کوم دی؟",
       "options": [
         "rechts",
         "die Ecke",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«بایسکل» ته په الماني کې څه وایي؟",
+      "prompt": "«بایسکل» په الماني کوم دی؟",
       "options": [
         "das Fahrrad",
         "der Bus",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پاسپورټ» ته په الماني کې څه وایي؟",
+      "prompt": "«پاسپورټ» په الماني کوم دی؟",
       "options": [
         "der Pass",
         "der Flughafen",

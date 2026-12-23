@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«لس» ته په الماني کې څه وایي؟",
+      "prompt": "«لس» په الماني کوم دی؟",
       "options": [
         "eins",
         "drei",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«شل» ته په الماني کې څه وایي؟",
+      "prompt": "«شل» په الماني کوم دی؟",
       "options": [
         "zwanzig",
         "elf",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«سل» ته په الماني کې څه وایي؟",
+      "prompt": "«سل» په الماني کوم دی؟",
       "options": [
         "hundert",
         "einundzwanzig",

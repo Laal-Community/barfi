@@ -44,7 +44,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«له ډېرو جزییاتو اصل نه لیدل» ته په الماني کې څه وایي؟",
+      "prompt": "«له ډېرو جزییاتو اصل نه لیدل» په الماني کوم دی؟",
       "options": [
         "Schwein haben",
         "jemandem die Daumen drücken",
@@ -65,7 +65,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«نیوکه کول» ته په الماني کې څه وایي؟",
+      "prompt": "«نیوکه کول» په الماني کوم دی؟",
       "options": [
         "eine Entscheidung treffen",
         "Kritik üben",
@@ -86,7 +86,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«یوه موخه تعقیبول» ته په الماني کې څه وایي؟",
+      "prompt": "«یوه موخه تعقیبول» په الماني کوم دی؟",
       "options": [
         "ein Ziel verfolgen",
         "eine Frage stellen",

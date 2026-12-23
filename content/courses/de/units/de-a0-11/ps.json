@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«کب» ته په الماني کې څه وایي؟",
+      "prompt": "«کب» په الماني کوم دی؟",
       "options": [
         "der Hund",
         "der Vogel",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ګل» ته په الماني کې څه وایي؟",
+      "prompt": "«ګل» په الماني کوم دی؟",
       "options": [
         "das Tier",
         "die Blume",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«سوړ» ته په الماني کې څه وایي؟",
+      "prompt": "«سوړ» په الماني کوم دی؟",
       "options": [
         "kalt",
         "die Sonne",

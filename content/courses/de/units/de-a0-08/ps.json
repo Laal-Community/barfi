@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«کوټه» ته په الماني کې څه وایي؟",
+      "prompt": "«کوټه» په الماني کوم دی؟",
       "options": [
         "das Zimmer",
         "das Haus",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«څراغ» ته په الماني کې څه وایي؟",
+      "prompt": "«څراغ» په الماني کوم دی؟",
       "options": [
         "die Lampe",
         "der Tisch",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«چاکو» ته په الماني کې څه وایي؟",
+      "prompt": "«چاکو» په الماني کوم دی؟",
       "options": [
         "die Tasse",
         "der Löffel",

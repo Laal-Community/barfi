@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پارک» ته په الماني کې څه وایي؟",
+      "prompt": "«پارک» په الماني کوم دی؟",
       "options": [
         "das Wochenende",
         "der Park",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«شمېره» ته په الماني کې څه وایي؟",
+      "prompt": "«شمېره» په الماني کوم دی؟",
       "options": [
         "das Handy",
         "die Nummer",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«وروسته» ته په الماني کې څه وایي؟",
+      "prompt": "«وروسته» په الماني کوم دی؟",
       "options": [
         "morgen",
         "werden",

@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«کډه کول» ته په الماني کې څه وایي؟",
+      "prompt": "«کډه کول» په الماني کوم دی؟",
       "options": [
         "die Wohnung",
         "der Vermieter",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«بدبختانه» ته په الماني کې څه وایي؟",
+      "prompt": "«بدبختانه» په الماني کوم دی؟",
       "options": [
         "einladen",
         "die Einladung",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ځنډول» ته په الماني کې څه وایي؟",
+      "prompt": "«ځنډول» په الماني کوم دی؟",
       "options": [
         "der Termin",
         "passen",

@@ -45,7 +45,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«بلې موضوع ته» ته په الماني کې څه وایي؟",
+      "prompt": "«بلې موضوع ته» په الماني کوم دی؟",
       "options": [
         "die Tagesordnung",
         "das Protokoll",
@@ -66,7 +66,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«شرط» ته په الماني کې څه وایي؟",
+      "prompt": "«شرط» په الماني کوم دی؟",
       "options": [
         "der Kompromiss",
         "entgegenkommen",
@@ -87,7 +87,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پوښتنې شته؟» ته په الماني کې څه وایي؟",
+      "prompt": "«پوښتنې شته؟» په الماني کوم دی؟",
       "options": [
         "Gibt es Fragen?",
         "der Vortrag",
