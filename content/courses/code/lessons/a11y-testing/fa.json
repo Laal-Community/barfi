@@ -1,0 +1,88 @@
+{
+  "title": "آزمایش دسترسی‌پذیری",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "ابزار خودکار فقط بخشی از مشکلات را پیدا می‌کند. آزمایش خوب ابزار، صفحه‌کلید، صفحه‌خوان و کاربران واقعی را با هم به کار می‌برد.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "Lighthouse / axe",
+      "meaning": "ابزارهای خودکاری که مشکلاتی مثل کنتراست کم یا عکس بدون alt را پیدا می‌کنند"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "آزمون صفحه‌کلید",
+      "meaning": "کار با تمام صفحه فقط با Tab، Enter، Space و Esc"
+    },
+    {
+      "emoji": "👥",
+      "term": "آزمون با کاربران واقعی",
+      "meaning": "دیدن کار کسانی که واقعاً از صفحه‌خوان یا بزرگ‌نمایی استفاده می‌کنند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ابزارهای خودکار",
+      "text": "Lighthouse در Chrome DevTools هست و axe را می‌شود در آزمون‌های خودکار هم اجرا کرد. این ابزارها فقط بخشی از مشکلات را پیدا می‌کنند؛ نمرهٔ ۱۰۰ یعنی ابزار مشکلی پیدا نکرد، نه اینکه صفحه برای همه کامل است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "npx lighthouse https://example.com --only-categories=accessibility",
+        "import AxeBuilder from '@axe-core/playwright';",
+        "const results = await new AxeBuilder({ page }).analyze();",
+        "expect(results.violations).toEqual([]);"
+      ]
+    },
+    {
+      "title": "صفحه‌کلید، صفحه‌خوان و آدم‌ها",
+      "text": "ماوس را کنار بگذار و با Tab همهٔ صفحه را برو: آیا focus همیشه دیده می‌شود و هیچ جا گیر نمی‌کنی؟ بعد با NVDA در Windows یا TalkBack در Android گوش بده. در آخر از چند کاربر واقعی بخواه کاری را انجام دهند و ببین کجا برایشان سخت است.",
+      "exampleTitle": "آزمون صفحه‌کلید با کد",
+      "steps": [
+        "await page.keyboard.press('Tab');",
+        "const text = await page.evaluate(() => document.activeElement.textContent);",
+        "expect(text).toContain('Skip to content');",
+        "await page.keyboard.press('Escape');"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "نمرهٔ ۱۰۰ در Lighthouse یعنی چه؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "صفحه برای همه کاملاً دسترسی‌پذیر است",
+      "دیگر هیچ آزمونی لازم نیست",
+      "ابزار مشکلی پیدا نکرد، اما آزمون دستی هنوز لازم است"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ابزارهای خودکار همهٔ مشکلات دسترسی‌پذیری را پیدا می‌کنند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "در آزمون صفحه‌کلید چه چیزی را بررسی می‌کنیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "سرعت اینترنت",
+        "رنگ لوگو",
+        "اینکه focus همیشه دیده شود و جایی گیر نکند"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "نام صفحه‌خوان رایگان و مشهور Windows چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "NVDA"
+      ]
+    }
+  ]
+}

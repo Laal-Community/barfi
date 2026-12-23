@@ -1,0 +1,89 @@
+{
+  "title": "ښه alt متن",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "alt د هغه چا لپاره د انځور ځای نیسي چې هغه نه ویني یا یې انځور د ورو انټرنېټ له امله نه دی خلاص شوی. ووایه چې انځور څه وايي، نه یوازې دا چې څه ډول ښکاري.",
+  "concept": [
+    {
+      "emoji": "🖼️",
+      "term": "alt",
+      "meaning": "لنډ متن چې د انځور مانا او دنده د هغه پر ځای وايي"
+    },
+    {
+      "emoji": "✨",
+      "term": "alt=\"\"",
+      "meaning": "تش alt د ښکلا انځور لپاره، څو د پردې لوستونکی ترې تېر شي"
+    },
+    {
+      "emoji": "🎯",
+      "term": "په ځای پورې تړلی",
+      "meaning": "یو انځور په بېلابېلو ځایونو کې کېدای شي بېل alt وغواړي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ښه alt څه ډول وي؟",
+      "text": "alt لنډ او دقیق ولیکه او په «انځور د...» یې مه پیلوه، ځکه د پردې لوستونکی پخپله وايي چې انځور دی. که انځور لېنک وي، alt دې ووایي چې لېنک چېرته ځي.",
+      "exampleTitle": "بد او ښه",
+      "steps": [
+        "<img src=\"img_0042.jpg\">                        <!-- bad: no alt -->",
+        "<img src=\"chart.png\" alt=\"image\">                <!-- bad: says nothing -->",
+        "<img src=\"chart.png\" alt=\"Students rose from 200 to 450 in one year\">",
+        "<a href=\"/\"><img src=\"logo.png\" alt=\"Barfi home page\"></a>"
+      ]
+    },
+    {
+      "title": "د ښکلا انځور",
+      "text": "ځینې انځورونه یوازې د ښکلا لپاره دي، لکه د سرلیک تر څنګ د ګلانو یوه کرښه. دوی ته alt=\"\" کېږده؛ alt مه لرې کوه، ځکه بې له alt کېدای شي د پردې لوستونکی د فایل نوم ولولي. ښه دا ده چې د ښکلا انځورونه په CSS کې کېږدې.",
+      "exampleTitle": "د ښکلا درې لارې",
+      "steps": [
+        "<img src=\"flower-line.png\" alt=\"\">   <!-- skipped by screen readers -->",
+        "<img src=\"flower-line.png\">          <!-- wrong: may read \"flower-line.png\" -->",
+        ".title { background: url(flower-line.png) no-repeat; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د سرلیک پر سر د ښکلا یوې کرښې لپاره کوم یو سم دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "alt=\"\"",
+      "alt=\"decoration image\"",
+      "بې له alt"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د alt متن د «انځور» په کلمه پیل کړو، ځکه سکرین ریډر پخپله نه وايي چې دا انځور دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هغه لوګو لپاره چې د لومړۍ پاڼې لېنک دی، کوم alt ښه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "alt=\"logo.png\"",
+        "alt=\"image\"",
+        "alt=\"Barfi home page\""
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه انځور ته چې یوازې د ښکلا لپاره دی، alt څه ولیکو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "alt=\"\"",
+        "\"\"",
+        "تش"
+      ]
+    }
+  ]
+}

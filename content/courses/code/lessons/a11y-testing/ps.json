@@ -1,0 +1,88 @@
+{
+  "title": "د لاسرسي ازموینه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "خپلکاره وسیلې یوازې یوه برخه ستونزې مومي. ښه ازموینه وسیلې، کیبورډ، سکرین ریډر او ریښتیني کاروونکي سره یوځای کاروي.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "Lighthouse / axe",
+      "meaning": "خپلکاره وسیلې چې د کم کنټراسټ یا بې alt انځور په څېر ستونزې مومي"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "د کیبورډ ازموینه",
+      "meaning": "د ټولې پاڼې کارول یوازې په Tab، Enter، Space او Esc"
+    },
+    {
+      "emoji": "👥",
+      "term": "له ریښتینو کاروونکو سره ازموینه",
+      "meaning": "د هغو کسانو د کار لیدل چې په رښتیا سکرین ریډر یا لویول کاروي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "خپلکاره وسیلې",
+      "text": "Lighthouse په Chrome DevTools کې شته او axe په خپلکاره ازموینو کې هم چلېدای شي. دا وسیلې یوازې یوه برخه ستونزې مومي؛ د ۱۰۰ نمره دا مانا لري چې وسیلې ستونزه ونه موندله، نه دا چې پاڼه د ټولو لپاره بشپړه ده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "npx lighthouse https://example.com --only-categories=accessibility",
+        "import AxeBuilder from '@axe-core/playwright';",
+        "const results = await new AxeBuilder({ page }).analyze();",
+        "expect(results.violations).toEqual([]);"
+      ]
+    },
+    {
+      "title": "کیبورډ، سکرین ریډر او خلک",
+      "text": "موږک یو طرف ته کېږده او په Tab ټوله پاڼه تېره کړه: ایا focus تل ښکاري او هېڅ ځای نه بندېږې؟ بیا په Windows کې له NVDA یا په Android کې له TalkBack سره غوږ ونیسه. په پای کې له څو ریښتینو کاروونکو وغواړه چې یو کار وکړي او وګوره چې چېرته ورته ستونزمن دی.",
+      "exampleTitle": "د کیبورډ ازموینه په کوډ",
+      "steps": [
+        "await page.keyboard.press('Tab');",
+        "const text = await page.evaluate(() => document.activeElement.textContent);",
+        "expect(text).toContain('Skip to content');",
+        "await page.keyboard.press('Escape');"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په Lighthouse کې د ۱۰۰ نمره څه مانا لري؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "پاڼه د ټولو لپاره بشپړه د لاسرسي وړ ده",
+      "نوره هېڅ ازموینه اړینه نه ده",
+      "وسیلې ستونزه ونه موندله، خو لاسي ازموینه لا هم اړینه ده"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "خپلکاره وسیلې د لاسرسي ټولې ستونزې مومي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د کیبورډ په ازموینه کې څه ګورو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د انټرنېټ چټکتیا",
+        "د لوګو رنګ",
+        "دا چې focus تل ښکاره وي او چېرته بند پاتې نشي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د Windows وړیا او مشهور سکرین ریډر نوم څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "NVDA"
+      ]
+    }
+  ]
+}

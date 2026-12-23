@@ -1,0 +1,88 @@
+{
+  "title": "آیکن‌ها و تصویر متن",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "دکمه‌ای که فقط آیکن دارد برای صفحه‌خوان بی‌نام است. با aria-label به آن نام بده، و متن را هرگز به شکل عکس نگذار.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "aria-label",
+      "meaning": "نامی که صفحه‌خوان برای یک عنصر بی‌متن می‌خواند"
+    },
+    {
+      "emoji": "🙈",
+      "term": "aria-hidden=\"true\"",
+      "meaning": "آیکن تزئینی را از صفحه‌خوان پنهان می‌کند"
+    },
+    {
+      "emoji": "🔤",
+      "term": "تصویر متن",
+      "meaning": "عکسی که متن در آن نوشته شده و نه خوب بزرگ می‌شود، نه ترجمه می‌شود و نه جست‌وجو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "دکمهٔ آیکنی",
+      "text": "اگر دکمه فقط یک آیکن دارد، با aria-label به آن نام بده. اگر آیکن کنار متن است، آیکن را با aria-hidden پنهان کن تا صفحه‌خوان یک چیز را دو بار نخواند.",
+      "exampleTitle": "نام دادن به آیکن‌ها",
+      "steps": [
+        "<button aria-label=\"Search\">",
+        "  <svg aria-hidden=\"true\" focusable=\"false\">...</svg>",
+        "</button>",
+        "<button><span aria-hidden=\"true\">🗑️</span> Delete</button>",
+        "<button>🔍</button>   <!-- wrong: no name -->"
+      ]
+    },
+    {
+      "title": "متن را عکس نکن",
+      "text": "متن داخل عکس با زوم تار می‌شود، رنگش را نمی‌شود عوض کرد، صفحه‌خوان آن را نمی‌خواند و با انترنت کند دیر باز می‌شود. متن واقعی را بنویس و با CSS زیبایش کن.",
+      "exampleTitle": "به جای عکس متن",
+      "steps": [
+        "<img src=\"sale-banner.png\" alt=\"50% off all courses\">   <!-- avoid -->",
+        "<p class=\"banner\">50% off all courses</p>               <!-- better -->",
+        ".banner { font-size: 2rem; font-weight: bold; color: #ffffff; background: #b3261e; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "دکمه‌ای که فقط آیکن ذره‌بین دارد چطور نام بگیرد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "aria-hidden=\"true\"",
+      "aria-label=\"Search\"",
+      "class=\"search\""
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "صفحه‌خوان متن داخل عکس را مثل متن عادی می‌خواند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "آیکنی که کنار کلمهٔ Delete آمده چه چیزی لازم دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "aria-label=\"Delete\"",
+        "aria-hidden=\"true\"",
+        "alt=\"icon\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ویژگی به دکمهٔ بی‌متن نام می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "aria-label"
+      ]
+    }
+  ]
+}

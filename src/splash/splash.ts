@@ -45,6 +45,7 @@ export interface SplashEnv { webgl: boolean; reducedMotion: boolean; saveData: b
 export const wants3D = (e: SplashEnv) => e.webgl && !e.reducedMotion && !e.saveData;
 
 import { hasWebGL, isGlb, isLowEnd } from "../three/support";
+import { weakNet } from "../lib/weaknet";
 
 interface SceneHandle { start(offset: number): void; setRunning(on: boolean): void; dispose(): void }
 
@@ -73,8 +74,8 @@ const pageShownAt = () => {
 
 function env(): SplashEnv {
   const mm = (q: string) => typeof matchMedia === "function" && matchMedia(q).matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return { webgl: true, reducedMotion: mm("(prefers-reduced-motion: reduce)"), saveData: !!conn?.saveData };
+  // a weak network (data saver, 2G/3G, slow link) counts as data saver: the still splash, no 3D download to wait for
+  return { webgl: true, reducedMotion: mm("(prefers-reduced-motion: reduce)"), saveData: weakNet() };
 }
 
 /** Starts the splash's live part. Called once, as early as main.tsx runs. */

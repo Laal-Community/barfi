@@ -5,6 +5,7 @@
 import { SPLASH_GLB, afterSplashBarfi, wants3D } from "./splash";
 import type { SplashScene } from "./splashScene";
 import { hasWebGL, isGlb, isLowEnd } from "../three/support";
+import { weakNet } from "../lib/weaknet";
 
 /** Resolves once html.sp-gone is set (the splash started to fade) and its fade has finished. */
 function splashGone(): Promise<void> {
@@ -21,8 +22,7 @@ function splashGone(): Promise<void> {
  *  motion, data saver, a failed load), in which case the caller keeps the still portrait. */
 export async function mountGateBarfi(host: HTMLElement, isCancelled: () => boolean, onLost: () => void): Promise<SplashScene | null> {
   const mm = (q: string) => typeof matchMedia === "function" && matchMedia(q).matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (!wants3D({ webgl: true, reducedMotion: mm("(prefers-reduced-motion: reduce)"), saveData: !!conn?.saveData }) || !hasWebGL()) return null;
+  if (!wants3D({ webgl: true, reducedMotion: mm("(prefers-reduced-motion: reduce)"), saveData: weakNet() }) || !hasWebGL()) return null;
   await afterSplashBarfi();
   await splashGone();
   if (isCancelled()) return null;

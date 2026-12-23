@@ -1,0 +1,90 @@
+{
+  "title": "زیرنویس و متن گفتار",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "ویدیو بدون زیرنویس برای کسی که نمی‌شنود و کسی که در جای پرسروصداست نامفهوم است. پادکست هم متن گفتار (transcript) لازم دارد.",
+  "concept": [
+    {
+      "emoji": "💬",
+      "term": "زیرنویس (captions)",
+      "meaning": "متن گفت‌وگو و صداهای مهم که همزمان با ویدیو می‌آید"
+    },
+    {
+      "emoji": "📜",
+      "term": "متن گفتار (transcript)",
+      "meaning": "همهٔ گفته‌های یک صدا یا ویدیو به شکل متن کامل"
+    },
+    {
+      "emoji": "🎞️",
+      "term": "<track>",
+      "meaning": "تگی که فایل زیرنویس vtt را به ویدیو وصل می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "زیرنویس برای ویدیو",
+      "text": "زیرنویس فقط حرف‌ها نیست؛ صداهای مهم مثل [زنگ در] یا [خنده] را هم می‌نویسد. فایل زیرنویس از نوع vtt است و با track به ویدیو وصل می‌شود. ویدیو نباید خودبه‌خود با صدا شروع شود.",
+      "exampleTitle": "ویدیو با دو زیرنویس",
+      "steps": [
+        "<video controls src=\"lesson.mp4\">",
+        "  <track kind=\"captions\" src=\"lesson-fa.vtt\" srclang=\"fa\" label=\"Dari\" default>",
+        "  <track kind=\"captions\" src=\"lesson-ps.vtt\" srclang=\"ps\" label=\"Pashto\">",
+        "</video>"
+      ]
+    },
+    {
+      "title": "متن گفتار برای صدا",
+      "text": "برای پادکست و فایل صوتی، متن کامل گفته‌ها را زیر آن بگذار. متن گفتار به کسی که نمی‌شنود کمک می‌کند و برای کسی که انترنت کند دارد هم خوب است، چون می‌تواند به جای دانلود یک فایل بزرگ فقط متن را بخواند.",
+      "exampleTitle": "صدا با متن گفتار",
+      "steps": [
+        "<audio controls src=\"episode-3.mp3\"></audio>",
+        "<details>",
+        "  <summary>Transcript</summary>",
+        "  <p>Farid: Salam! Today we talk about alt text.</p>",
+        "</details>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "فایل زیرنویس چطور به ویدیو وصل می‌شود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "با تگ source که فایل ویدیو را می‌آورد",
+      "با تگ track داخل عنصر video",
+      "با تگ caption که مال جدول است"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "زیرنویس خوب صداهای مهم مثل [خنده] را هم می‌نویسد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "یک پادکست بدون تصویر برای دسترسی‌پذیری به چه چیزی نیاز دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "alt خالی",
+        "رنگ تیرهٔ پس‌زمینه",
+        "متن گفتار (transcript)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "در track، برای زیرنویس مقدار kind چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "captions",
+        "\"captions\""
+      ]
+    }
+  ]
+}

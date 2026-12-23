@@ -1,0 +1,89 @@
+{
+  "title": "ARIA: رول، حالت او ځانګړتیا",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ARIA سکرین ریډر ته وايي چې یوه برخه څه ده او په کوم حالت کې ده. خو د ARIA لومړی قانون دا دی: که چمتو HTML عنصر شته، هماغه وکاروه.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "د ARIA لومړی قانون",
+      "meaning": "که مناسب HTML عنصر شته، د ARIA پر ځای هغه وکاروه"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "aria-label / aria-labelledby",
+      "meaning": "هغه نوم چې سکرین ریډر یې د یوې برخې لپاره لولي"
+    },
+    {
+      "emoji": "🔽",
+      "term": "aria-expanded",
+      "meaning": "هغه حالت چې وايي یوه برخه پرانیستې (true) ده که تړلې (false)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لومړی HTML، بیا ARIA",
+      "text": "یو div له role=\"button\" سره پخپله focus نه اخلي او په Enter کار نه کوي؛ ټول باید پخپله جوړ کړې. د button عنصر دا ټول وړیا لري. ARIA یوازې هغه څه بدلوي چې سکرین ریډر یې اوري، نه چلند.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "<!-- needs tabindex plus Enter and Space handling -->",
+        "<div role=\"button\" tabindex=\"0\">Send</div>",
+        "<!-- better: all of that built in -->",
+        "<button type=\"submit\">Send</button>"
+      ]
+    },
+    {
+      "title": "نوم، حالت او پټول",
+      "text": "هغه تڼۍ چې یوازې آیکن لري په aria-label نوم اخلي. aria-labelledby نوم په پاڼه کې له بل متن نه اخلي. aria-expanded د مېنو حالت وايي او aria-hidden=\"true\" د ښکلا آیکن له سکرین ریډر نه پټوي.",
+      "exampleTitle": "نوم او حالت",
+      "steps": [
+        "<button aria-label=\"Close\"><svg aria-hidden=\"true\">…</svg></button>",
+        "<h2 id=\"t1\">Lesson list</h2>",
+        "<ul aria-labelledby=\"t1\">…</ul>",
+        "<button aria-expanded=\"false\" aria-controls=\"menu\">Menu</button>",
+        "btn.setAttribute('aria-expanded', 'true');"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د ARIA لومړی قانون څه وايي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "پر هر عنصر یو role کېږده",
+      "ARIA د کیبورډ چلند پخپله جوړوي",
+      "که مناسب HTML عنصر شته، هماغه وکاروه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "aria-hidden=\"true\" یوه برخه له سکرین ریډر نه پټوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هغې تڼۍ لپاره چې یوازې د ضرب (×) آیکن لري څه ولیکو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "aria-label=\"Close\"",
+        "aria-hidden=\"true\"",
+        "aria-expanded=\"true\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د ARIA کومه ځانګړتیا وايي چې مېنو پرانیستې ده که تړلې؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "aria-expanded"
+      ]
+    }
+  ]
+}

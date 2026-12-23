@@ -1,0 +1,86 @@
+{
+  "title": "ناحیه‌های زنده: aria-live و role=alert",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی چیزی در صفحه بدون باز شدن دوبارهٔ صفحه عوض می‌شود، کاربر صفحه‌خوان آن را نمی‌فهمد. ناحیهٔ زنده تغییر را برایش می‌خواند.",
+  "concept": [
+    {
+      "emoji": "📢",
+      "term": "ناحیهٔ زنده",
+      "meaning": "بخشی از صفحه که صفحه‌خوان تغییرهایش را خودکار می‌خواند"
+    },
+    {
+      "emoji": "🕊️",
+      "term": "aria-live=\"polite\"",
+      "meaning": "پیام را وقتی می‌خواند که صفحه‌خوان حرف فعلی‌اش را تمام کرده باشد"
+    },
+    {
+      "emoji": "🚨",
+      "term": "role=\"alert\"",
+      "meaning": "پیام مهم را فوراً و با قطع کردن حرف قبلی می‌خواند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "polite برای خبرهای عادی",
+      "text": "ناحیهٔ زنده باید از اول در صفحه باشد و بعد متنش عوض شود؛ اگر همراه متن ساخته شود، شاید خوانده نشود. برای «۳ نتیجه پیدا شد» یا «به سبد خرید اضافه شد» از polite استفاده کن.",
+      "exampleTitle": "کد",
+      "steps": [
+        "<div id=\"status\" aria-live=\"polite\"></div>",
+        "// later, when the search finishes:",
+        "document.getElementById('status').textContent = '3 results found';"
+      ]
+    },
+    {
+      "title": "alert برای خبرهای فوری",
+      "text": "role=\"alert\" مثل aria-live=\"assertive\" است و کاربر را وسط کار قطع می‌کند. فقط برای چیزهای فوری مثل قطع شدن اینترنت یا خطای ذخیره از آن استفاده کن، نه برای هر پیام کوچک.",
+      "exampleTitle": "پیام خطا",
+      "steps": [
+        "<div id=\"save-error\" role=\"alert\"></div>",
+        "saveError.textContent = 'Could not save. Check your connection.';",
+        "<!-- same as aria-live=\"assertive\" + aria-atomic=\"true\" -->"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای پیام «۳ نتیجه پیدا شد» کدام بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "role=\"alert\"",
+      "aria-hidden=\"true\"",
+      "aria-live=\"polite\""
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "role=\"alert\" برای هر پیام کوچک و عادی بهترین انتخاب است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "ناحیهٔ زنده از چه وقت باید در صفحه باشد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "فقط بعد از عوض شدن متن",
+        "هیچ وقت لازم نیست",
+        "از اول، پیش از عوض شدن متن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام مقدار aria-live پیام را مؤدبانه و بعد از حرف فعلی صفحه‌خوان می‌خواند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "polite"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "فرم‌های دسترسی‌پذیر",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "فرم جایی است که کاربر باید کاری انجام دهد. هر فیلد به نام روشن، نشانهٔ اجباری بودن و پیام خطای وصل‌شده نیاز دارد.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "<label for>",
+      "meaning": "نام دیدنی فیلد که با id به آن وصل می‌شود"
+    },
+    {
+      "emoji": "🔗",
+      "term": "aria-describedby",
+      "meaning": "متن راهنما یا خطا را به فیلد وصل می‌کند تا صفحه‌خوان آن را بخواند"
+    },
+    {
+      "emoji": "✍️",
+      "term": "autocomplete",
+      "meaning": "به مرورگر می‌گوید فیلد چیست تا خودکار پرش کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "label و required",
+      "text": "placeholder جای label را نمی‌گیرد، چون با تایپ کردن ناپدید می‌شود. با for و id، label را به فیلد وصل کن؛ با کلیک روی label هم فیلد focus می‌گیرد. required به مرورگر و صفحه‌خوان می‌گوید پر کردن فیلد لازم است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "<label for=\"name\">Full name</label>",
+        "<input id=\"name\" name=\"name\" required autocomplete=\"name\">",
+        "<label for=\"email\">Email</label>",
+        "<input id=\"email\" type=\"email\" required autocomplete=\"email\">"
+      ]
+    },
+    {
+      "title": "پیام خطای وصل‌شده",
+      "text": "وقتی فیلد اشتباه است، aria-invalid=\"true\" بگذار و پیام خطا را با aria-describedby به فیلد وصل کن. پیام باید بگوید چه باید کرد، نه فقط «خطا».",
+      "exampleTitle": "شمارهٔ تلفن اشتباه",
+      "steps": [
+        "<label for=\"phone\">Phone</label>",
+        "<input id=\"phone\" type=\"tel\" autocomplete=\"tel\"",
+        "       aria-invalid=\"true\" aria-describedby=\"phone-err\">",
+        "<p id=\"phone-err\">Enter 10 digits, for example 0791234567</p>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "پیام خطا را چطور به فیلد وصل کنیم تا صفحه‌خوان آن را بخواند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "aria-describedby",
+      "placeholder",
+      "tabindex"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "placeholder می‌تواند کاملاً جای label را بگیرد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "autocomplete=\"email\" چه کمکی می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "فیلد را اجباری می‌کند",
+        "مرورگر فیلد را خودکار با ایمیل کاربر پر می‌کند",
+        "فیلد را از صفحه‌خوان پنهان می‌کند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ویژگی HTML می‌گوید پر کردن یک فیلد لازم است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "required"
+      ]
+    }
+  ]
+}

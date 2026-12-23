@@ -7,7 +7,7 @@
 .track-head-body h2 { margin: 2px 0 6px; font-size: 1.25rem; line-height: 1.3; }
 .track-head .track-pct { margin-top: 4px; }
 .track-switch { flex: 0 0 auto; display: inline-flex; gap: 6px; align-items: center; }
-.track-switch svg { width: 16px; height: 16px; }
+.track-switch .icon { width: 16px; height: 16px; }
 
 .track-bar { display: block; width: 100%; height: 7px; border-radius: 99px; background: var(--soft); overflow: hidden; }
 .track-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3aa35a, #6ee07a); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
@@ -28,7 +28,8 @@
 .track-card-art { position: relative; display: block; width: 100%; }
 .track-card-art .art { width: 100%; height: auto; aspect-ratio: 64 / 52; object-fit: contain; display: block; }
 .track-badge { position: absolute; inset-inline-end: 2px; top: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--card); color: var(--muted); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
-.track-badge svg { width: 15px; height: 15px; }
+.track-badge .icon { width: 15px; height: 15px; }
+.track-badge .icon svg { display: block; }
 .track-card[data-state="done"] .track-badge { background: #3aa35a; color: #fff; }
 .track-card[data-state="locked"] .track-card-art .art { filter: grayscale(.85) opacity(.55); }
 .track-card[data-state="locked"] strong { color: var(--muted); }

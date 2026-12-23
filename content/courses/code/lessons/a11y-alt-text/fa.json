@@ -1,0 +1,89 @@
+{
+  "title": "متن alt خوب",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "alt جای تصویر را برای کسی می‌گیرد که آن را نمی‌بیند یا تصویرش با انترنت کند باز نشده است. بگو تصویر چه می‌گوید، نه فقط چه شکلی است.",
+  "concept": [
+    {
+      "emoji": "🖼️",
+      "term": "alt",
+      "meaning": "متنی کوتاه که معنی و کار تصویر را به جای آن می‌گوید"
+    },
+    {
+      "emoji": "✨",
+      "term": "alt=\"\"",
+      "meaning": "alt خالی برای تصویر تزئینی تا صفحه‌خوان از آن بگذرد"
+    },
+    {
+      "emoji": "🎯",
+      "term": "وابسته به جا",
+      "meaning": "یک تصویر در جاهای مختلف ممکن است alt مختلف بخواهد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "alt خوب چه شکلی است؟",
+      "text": "alt را کوتاه و دقیق بنویس و با «تصویرِ...» شروع نکن، چون صفحه‌خوان خودش می‌گوید که تصویر است. اگر تصویر پیوند است، alt بگوید پیوند به کجا می‌رود.",
+      "exampleTitle": "بد و خوب",
+      "steps": [
+        "<img src=\"img_0042.jpg\">                        <!-- bad: no alt -->",
+        "<img src=\"chart.png\" alt=\"image\">                <!-- bad: says nothing -->",
+        "<img src=\"chart.png\" alt=\"Students rose from 200 to 450 in one year\">",
+        "<a href=\"/\"><img src=\"logo.png\" alt=\"Barfi home page\"></a>"
+      ]
+    },
+    {
+      "title": "تصویر تزئینی",
+      "text": "بعضی تصویرها فقط برای زیبایی‌اند، مثل یک خط گل کنار عنوان. برای آن‌ها alt=\"\" بگذار؛ alt را حذف نکن، چون بدون alt صفحه‌خوان ممکن است نام فایل را بخواند. بهتر است تصویرهای تزئینی را در CSS بگذاری.",
+      "exampleTitle": "سه راه برای تزئین",
+      "steps": [
+        "<img src=\"flower-line.png\" alt=\"\">   <!-- skipped by screen readers -->",
+        "<img src=\"flower-line.png\">          <!-- wrong: may read \"flower-line.png\" -->",
+        ".title { background: url(flower-line.png) no-repeat; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای یک خط تزئینی بالای عنوان، کدام درست است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "alt=\"\"",
+      "alt=\"decoration image\"",
+      "بدون alt"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بهتر است متن alt را با کلمهٔ «تصویرِ» شروع کنیم، چون صفحه‌خوان خودش نمی‌گوید که این یک تصویر است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای لوگویی که پیوند صفحهٔ اول است، کدام alt بهتر است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "alt=\"logo.png\"",
+        "alt=\"image\"",
+        "alt=\"Barfi home page\""
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "برای تصویری که فقط تزئینی است، alt را چه بنویسیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "alt=\"\"",
+        "\"\"",
+        "خالی"
+      ]
+    }
+  ]
+}

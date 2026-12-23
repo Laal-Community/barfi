@@ -1,0 +1,90 @@
+{
+  "title": "تڼۍ، لېنک که div؟ او لړلیکونه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "لېنک انسان بل ځای ته وړي او تڼۍ یو کار کوي. div هېڅ یو نه دی. پرله‌پسې شیان هم په لړلیک کې کېږده.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "<a href>",
+      "meaning": "هغه لېنک چې بلې پاڼې یا برخې ته وړي او په Enter خلاصېږي"
+    },
+    {
+      "emoji": "🔘",
+      "term": "<button>",
+      "meaning": "هغه تڼۍ چې یو کار کوي او په Enter او Space کار کوي"
+    },
+    {
+      "emoji": "📋",
+      "term": "<ul> / <ol>",
+      "meaning": "بې‌ترتیبه او ترتیب شوی لړلیک چې د پردې لوستونکی یې د توکو شمېر وايي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ولې div تڼۍ نه ده",
+      "text": "div په کیبورډ focus نه اخلي، په Enter کار نه کوي او د پردې لوستونکی یې رول نه وايي. button دا ټول پخپله لري. که یو شی نوې پتې ته وړي، a له href سره ولیکه.",
+      "exampleTitle": "سم او ناسم",
+      "steps": [
+        "<div class=\"btn\" onclick=\"buy()\">Buy</div>          <!-- wrong -->",
+        "<button type=\"button\" onclick=\"buy()\">Buy</button>  <!-- right -->",
+        "<a href=\"/lessons/2\">Next lesson</a>                <!-- goes somewhere: link -->",
+        "<a href=\"#\" onclick=\"buy()\">Buy</a>                 <!-- wrong: an action needs a button -->"
+      ]
+    },
+    {
+      "title": "لړلیک د پرله‌پسې شیانو لپاره",
+      "text": "کله چې څو یو ډول شیان پرله‌پسې لرې، لکه د مینو لېنکونه یا د یوه کار ګامونه، ul یا ol وکاروه. د پردې لوستونکی وايي «لړلیک، ۳ توکي» او کاروونکی پوهېږي چې څومره پاتې دي.",
+      "exampleTitle": "مینو په لړلیک",
+      "steps": [
+        "<ul>",
+        "  <li><a href=\"/\">Home</a></li>",
+        "  <li><a href=\"/courses\">Courses</a></li>",
+        "  <li><a href=\"/profile\">Profile</a></li>",
+        "</ul>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د «فورمه لېږل» تڼۍ په کوم عنصر جوړه کړو؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "په div، ځکه چې هر بڼه ورکولای شو",
+      "په یوه a لېنک چې href یې # دی",
+      "په button، ځکه چې له کیبورډ او سکرین ریډر سره پخپله کار کوي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یو div له onclick سره پخپله په کیبورډ هم کار کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د «زموږ په اړه» پاڼې ته د تګ لپاره کوم یو سم دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوه a لېنک له href سره چې /about ته ځي",
+        "یوه button له onclick سره چې پاڼه بدلوي",
+        "یو div چې About متن لري"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د هغو ګامونو د لړلیک لپاره چې ترتیب یې مهم دی کوم ټګ لیکې؟ (پرته له < >)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "ol",
+        "<ol>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "title": "سرلیکونه او د پاڼې نښې (landmarks)",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د پردې لوستونکي کاروونکی له یوه سرلیک نه بل ته او له یوې برخې نه بلې ته ټوپ وهي. په h1 تر h6 او header، nav، main او footer یوه روښانه نقشه جوړه کړه.",
+  "concept": [
+    {
+      "emoji": "🔢",
+      "term": "د سرلیکونو ترتیب",
+      "meaning": "د اصلي موضوع لپاره یو h1، بیا h2 او h3، پرته له دې چې یوه کچه پرېښودل شي"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "نښې (landmarks)",
+      "meaning": "د پاڼې لویې برخې لکه header، nav، main او footer"
+    },
+    {
+      "emoji": "📍",
+      "term": "<main>",
+      "meaning": "د پاڼې اصلي منځپانګه چې یوازې یو ځل راځي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سرلیکونه په ترتیب",
+      "text": "سرلیک د متن د لویولو لپاره مه کاروه؛ د اندازې لپاره CSS وکاروه. له h2 وروسته یا بل h2 راځي یا h3، نه h4.",
+      "exampleTitle": "یو درس له سمو سرلیکونو سره",
+      "steps": [
+        "<h1>Learn HTML</h1>",
+        "  <h2>Lesson 1: Tags</h2>",
+        "    <h3>Opening and closing tags</h3>",
+        "  <h2>Lesson 2: Links</h2>",
+        "<!-- wrong: <h1> followed by <h4> -->"
+      ]
+    },
+    {
+      "title": "د landmarks په مرسته د پاڼې نقشه",
+      "text": "د پردې لوستونکي د landmarks یو لړلیک ښيي څو کاروونکی نېغ مینو یا اصلي منځپانګې ته لاړ شي. div دا کار نه کوي، خو header، nav، main او footer یې کوي.",
+      "exampleTitle": "د یوې پاڼې جوړښت",
+      "steps": [
+        "<header><h1>Barfi</h1></header>",
+        "<nav aria-label=\"Main\"><a href=\"/\">Home</a> <a href=\"/courses\">Courses</a></nav>",
+        "<main>",
+        "  <h2>Today's lesson</h2>",
+        "</main>",
+        "<footer>© 2026 Barfi</footer>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "له h2 وروسته، د هغه فرعي برخه کوم سرلیک اخلي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "فرعي برخه h4 اخلي او h3 پرېږدو",
+      "فرعي برخه بیا h1 اخلي",
+      "فرعي برخه h3 اخلي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یوه پاڼه باید یوازې یو main عنصر ولري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "د سایټ د اصلي لېنکونو مینو د nav عنصر کې ږدو چې سکرین ریډر یې وپېژني.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم عنصر د پاڼې اصلي منځپانګه رانغاړي؟ (پرته له < >)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "main",
+        "<main>"
+      ]
+    }
+  ]
+}

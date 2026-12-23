@@ -1,0 +1,91 @@
+{
+  "title": "د پاڼې سرلیک، ژبه او د ټوپ لېنک",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "title کاروونکي ته وايي چې چېرته دی، lang د پردې لوستونکي ته وايي چې په کومه ژبه ولولي، او skip link د کیبورډ کاروونکی له مینو نه نېغ منځپانګې ته وړي.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "<title>",
+      "meaning": "د پاڼې نوم چې د براوزر په ټب کې راځي او د پردې لوستونکی یې لومړی لولي"
+    },
+    {
+      "emoji": "🌐",
+      "term": "lang / dir",
+      "meaning": "د متن ژبه او د لیکلو لوری؛ لکه lang=\"ps\" dir=\"rtl\" د پښتو لپاره"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "د ټوپ لېنک (skip link)",
+      "meaning": "د پاڼې لومړی لېنک چې اصلي منځپانګې ته وړي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سمه ژبه او لوری",
+      "text": "که lang ونه لیکې، کېدای شي د پردې لوستونکی پښتو متن په انګرېزي تلفظ ولولي. dir=\"rtl\" متن له ښي نه کیڼ لوري ته ترتیبوي. که یوه ټوټه په بله ژبه وي، د همغې ټوټې lang بدل کړه.",
+      "exampleTitle": "دري پاڼه له یوې پښتو ټوټې سره",
+      "steps": [
+        "<html lang=\"fa\" dir=\"rtl\">",
+        "<head><title>Lesson 3: Links - Barfi</title></head>",
+        "<p lang=\"ps\">ښه راغلاست</p>",
+        "<p lang=\"en\" dir=\"ltr\">Hello</p>"
+      ]
+    },
+    {
+      "title": "د ټوپ لېنک",
+      "text": "د کیبورډ کاروونکی بې له skip link باید په هره پاڼه کې د مینو له ټولو لېنکونو په Tab تېر شي. د ټوپ لېنک لومړی شی دی چې په Tab پیدا کېږي او هغه main ته وړي.",
+      "exampleTitle": "د skip link جوړول",
+      "steps": [
+        "<a class=\"skip\" href=\"#content\">Skip to content</a>",
+        "<nav>...</nav>",
+        "<main id=\"content\">...</main>",
+        ".skip { position: absolute; left: -9999px; }",
+        ".skip:focus { left: 1rem; top: 1rem; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د یوې پښتو پاڼې لپاره html ټګ باید څنګه وي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "<html lang=\"en\" dir=\"ltr\">",
+      "<html dir=\"ps\">",
+      "<html lang=\"ps\" dir=\"rtl\">"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بې له lang، کېدای شي د پردې لوستونکی متن د بلې ژبې په تلفظ ولولي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د ټوپ لېنک (skip link) کاروونکی چېرته وړي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د پاڼې لاندې برخې ته",
+        "د سایټ لومړۍ پاڼې ته",
+        "د پاڼې اصلي منځپانګې ته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "له ښي نه کیڼ لوري ته د لیکلو لپاره د dir ارزښت څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "rtl",
+        "\"rtl\"",
+        "RTL"
+      ]
+    }
+  ]
+}

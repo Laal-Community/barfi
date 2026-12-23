@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: ARIA او فورمونه",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "د ARIA لومړی قانون",
+        "که مناسب HTML عنصر شته، د ARIA پر ځای هغه وکاروه"
+      ],
+      [
+        "ژوندۍ سیمه",
+        "د پاڼې هغه برخه چې سکرین ریډر یې بدلونونه پخپله لولي"
+      ],
+      [
+        "<label for>",
+        "د ساحې ښکاره نوم چې په id ورپورې تړل کېږي"
+      ],
+      [
+        "aria-label / aria-labelledby",
+        "هغه نوم چې سکرین ریډر یې د یوې برخې لپاره لولي"
+      ],
+      [
+        "aria-live=\"polite\"",
+        "پیغام هغه وخت لولي چې سکرین ریډر خپله اوسنۍ خبره پای ته رسولې وي"
+      ],
+      [
+        "aria-describedby",
+        "لارښود یا د تېروتنې متن له ساحې سره تړي چې سکرین ریډر یې ولولي"
+      ]
+    ],
+    "orderTitle": "د «label او required» ګامونه په ترتیب کېږده.",
+    "order": [
+      "<label for=\"name\">Full name</label>",
+      "<input id=\"name\" name=\"name\" required autocomplete=\"name\">",
+      "<label for=\"email\">Email</label>",
+      "<input id=\"email\" type=\"email\" required autocomplete=\"email\">"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د ARIA لومړی قانون څه وايي؟",
+      "options": [
+        "پر هر عنصر یو role کېږده",
+        "ARIA د کیبورډ چلند پخپله جوړوي",
+        "که مناسب HTML عنصر شته، هماغه وکاروه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "aria-hidden=\"true\" یوه برخه له سکرین ریډر نه پټوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هغې تڼۍ لپاره چې یوازې د ضرب (×) آیکن لري څه ولیکو؟",
+      "options": [
+        "aria-label=\"Close\"",
+        "aria-hidden=\"true\"",
+        "aria-expanded=\"true\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "د «۳ پایلې وموندل شوې» پیغام لپاره کوم یو غوره دی؟",
+      "options": [
+        "role=\"alert\"",
+        "aria-hidden=\"true\"",
+        "aria-live=\"polite\""
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "role=\"alert\" د هر کوچني او عادي پیغام لپاره تر ټولو غوره انتخاب دی.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "ژوندۍ سیمه باید له کله په پاڼه کې وي؟",
+      "options": [
+        "یوازې د متن له بدلون وروسته",
+        "هېڅکله اړینه نه ده",
+        "له پیله، د متن تر بدلون مخکې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "د تېروتنې پیغام څنګه له ساحې سره وتړو چې سکرین ریډر یې ولولي؟",
+      "options": [
+        "aria-describedby",
+        "placeholder",
+        "tabindex"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "placeholder کولای شي په بشپړه توګه د label ځای ونیسي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "autocomplete=\"email\" څه مرسته کوي؟",
+      "options": [
+        "ساحه اړینه کوي",
+        "براوزر ساحه پخپله د کاروونکي په برېښنالیک ډکوي",
+        "ساحه له سکرین ریډر نه پټوي"
+      ],
+      "answer": 1
+    }
+  ]
+}

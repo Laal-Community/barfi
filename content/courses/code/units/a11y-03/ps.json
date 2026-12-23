@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: انځور، رسنۍ او بدیل متن",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "alt",
+        "لنډ متن چې د انځور مانا او دنده د هغه پر ځای وايي"
+      ],
+      [
+        "aria-label",
+        "هغه نوم چې د پردې لوستونکی یې د یوه بې‌متنه عنصر لپاره لولي"
+      ],
+      [
+        "لاندې لیک (captions)",
+        "د خبرو او مهمو غږونو متن چې له ویډیو سره یو وخت راځي"
+      ],
+      [
+        "alt=\"\"",
+        "تش alt د ښکلا انځور لپاره، څو د پردې لوستونکی ترې تېر شي"
+      ],
+      [
+        "aria-hidden=\"true\"",
+        "د ښکلا آیکون د پردې له لوستونکي پټوي"
+      ],
+      [
+        "لیکلی متن (transcript)",
+        "د یوه غږ یا ویډیو ټولې خبرې د بشپړ متن په بڼه"
+      ]
+    ],
+    "orderTitle": "د «د ویډیو لپاره لاندې لیک» ګامونه په ترتیب کېږده.",
+    "order": [
+      "<video controls src=\"lesson.mp4\">",
+      "  <track kind=\"captions\" src=\"lesson-fa.vtt\" srclang=\"fa\" label=\"Dari\" default>",
+      "  <track kind=\"captions\" src=\"lesson-ps.vtt\" srclang=\"ps\" label=\"Pashto\">",
+      "</video>"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د سرلیک پر سر د ښکلا یوې کرښې لپاره کوم یو سم دی؟",
+      "options": [
+        "alt=\"\"",
+        "alt=\"decoration image\"",
+        "بې له alt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د alt متن د «انځور» په کلمه پیل کړو، ځکه سکرین ریډر پخپله نه وايي چې دا انځور دی.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هغه لوګو لپاره چې د لومړۍ پاڼې لېنک دی، کوم alt ښه دی؟",
+      "options": [
+        "alt=\"logo.png\"",
+        "alt=\"image\"",
+        "alt=\"Barfi home page\""
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه تڼۍ چې یوازې د لټون آیکون لري څنګه نوم واخلي؟",
+      "options": [
+        "aria-hidden=\"true\"",
+        "aria-label=\"Search\"",
+        "class=\"search\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "د پردې لوستونکی په انځور کې متن د عادي متن په څېر لولي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه آیکون چې د Delete کلمې تر څنګ راغلی څه ته اړتیا لري؟",
+      "options": [
+        "aria-label=\"Delete\"",
+        "aria-hidden=\"true\"",
+        "alt=\"icon\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "د لاندې لیک فایل څنګه له ویډیو سره نښلي؟",
+      "options": [
+        "د source ټګ په مرسته چې د ویډیو فایل راوړي",
+        "د video عنصر دننه د track ټګ په مرسته",
+        "د caption ټګ په مرسته چې د جدول لپاره دی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه لاندې لیک مهم غږونه لکه [خندا] هم لیکي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "یو بې‌انځوره پاډکاسټ د لاسرسي لپاره څه ته اړتیا لري؟",
+      "options": [
+        "تش alt",
+        "د شا تیاره رنګ",
+        "لیکلی متن (transcript)"
+      ],
+      "answer": 2
+    }
+  ]
+}

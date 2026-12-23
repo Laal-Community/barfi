@@ -120,10 +120,10 @@
   <link rel="preload" href="%BASE_URL%fonts/splash/splash-inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="%BASE_URL%fonts/splash/splash-inter-500.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face { font-family: "Barfi Splash Fa"; font-weight: 800; font-display: block; src: url("%BASE_URL%fonts/splash/splash-vazirmatn-800.woff2") format("woff2"); }
-    @font-face { font-family: "Barfi Splash Fa"; font-weight: 400; font-display: block; src: url("%BASE_URL%fonts/splash/splash-vazirmatn-400.woff2") format("woff2"); }
-    @font-face { font-family: "Barfi Splash Latin"; font-weight: 600; font-display: block; src: url("%BASE_URL%fonts/splash/splash-inter-600.woff2") format("woff2"); }
-    @font-face { font-family: "Barfi Splash Latin"; font-weight: 500; font-display: block; src: url("%BASE_URL%fonts/splash/splash-inter-500.woff2") format("woff2"); }
+    @font-face { font-family: "Barfi Splash Fa"; font-weight: 800; font-display: fallback; src: url("%BASE_URL%fonts/splash/splash-vazirmatn-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barfi Splash Fa"; font-weight: 400; font-display: fallback; src: url("%BASE_URL%fonts/splash/splash-vazirmatn-400.woff2") format("woff2"); }
+    @font-face { font-family: "Barfi Splash Latin"; font-weight: 600; font-display: fallback; src: url("%BASE_URL%fonts/splash/splash-inter-600.woff2") format("woff2"); }
+    @font-face { font-family: "Barfi Splash Latin"; font-weight: 500; font-display: fallback; src: url("%BASE_URL%fonts/splash/splash-inter-500.woff2") format("woff2"); }
     #splash { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
       background: radial-gradient(90% 55% at 50% 38%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #c9e0ff 0%, #e2eeff 38%, #f4f8ff 70%, #ffffff 100%);
       color: #3c4454; font-family: "Barfi Splash Fa", "Vazirmatn Variable", Tahoma, system-ui, sans-serif;

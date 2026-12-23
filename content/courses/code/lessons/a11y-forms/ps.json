@@ -1,0 +1,88 @@
+{
+  "title": "د لاسرسي وړ فورمونه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "فورم هغه ځای دی چې کاروونکی باید یو کار وکړي. هره ساحه روښانه نوم، د اړینوالي نښې او تړلي د تېروتنې پیغام ته اړتیا لري.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "<label for>",
+      "meaning": "د ساحې ښکاره نوم چې په id ورپورې تړل کېږي"
+    },
+    {
+      "emoji": "🔗",
+      "term": "aria-describedby",
+      "meaning": "لارښود یا د تېروتنې متن له ساحې سره تړي چې سکرین ریډر یې ولولي"
+    },
+    {
+      "emoji": "✍️",
+      "term": "autocomplete",
+      "meaning": "براوزر ته وايي چې ساحه څه ده چې پخپله یې ډکه کړي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "label او required",
+      "text": "placeholder د label ځای نه نیسي، ځکه د ټایپ په وخت ورکېږي. په for او id سره label له ساحې سره وتړه؛ پر label کلیک هم ساحې ته focus ورکوي. required براوزر او سکرین ریډر ته وايي چې د ساحې ډکول اړین دي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "<label for=\"name\">Full name</label>",
+        "<input id=\"name\" name=\"name\" required autocomplete=\"name\">",
+        "<label for=\"email\">Email</label>",
+        "<input id=\"email\" type=\"email\" required autocomplete=\"email\">"
+      ]
+    },
+    {
+      "title": "تړلی د تېروتنې پیغام",
+      "text": "کله چې ساحه ناسمه وي، aria-invalid=\"true\" کېږده او د تېروتنې پیغام په aria-describedby له ساحې سره وتړه. پیغام باید ووايي چې څه وشي، نه یوازې «تېروتنه».",
+      "exampleTitle": "ناسمه د تلیفون شمېره",
+      "steps": [
+        "<label for=\"phone\">Phone</label>",
+        "<input id=\"phone\" type=\"tel\" autocomplete=\"tel\"",
+        "       aria-invalid=\"true\" aria-describedby=\"phone-err\">",
+        "<p id=\"phone-err\">Enter 10 digits, for example 0791234567</p>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د تېروتنې پیغام څنګه له ساحې سره وتړو چې سکرین ریډر یې ولولي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "aria-describedby",
+      "placeholder",
+      "tabindex"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "placeholder کولای شي په بشپړه توګه د label ځای ونیسي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "autocomplete=\"email\" څه مرسته کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "ساحه اړینه کوي",
+        "براوزر ساحه پخپله د کاروونکي په برېښنالیک ډکوي",
+        "ساحه له سکرین ریډر نه پټوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د HTML کومه ځانګړتیا وايي چې د یوې ساحې ډکول اړین دي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "required"
+      ]
+    }
+  ]
+}

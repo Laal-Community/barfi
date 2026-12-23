@@ -1,0 +1,88 @@
+{
+  "title": "موبایل، لمس او ورو انټرنېټ",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ډېر کاروونکي په موبایل او ورو انټرنېټ راځي. لویه تڼۍ، له TalkBack سره سم کار او سپکه پاڼه پروګرام د ټولو لپاره اسانه کوي.",
+  "concept": [
+    {
+      "emoji": "👆",
+      "term": "د لمس هدف",
+      "meaning": "هغه ځای چې په ګوته وهل کېږي؛ غوره ده چې لږ تر لږه 44 تر 48px وي"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "TalkBack",
+      "meaning": "د Android سکرین ریډر چې د ګوتې په کشولو بله برخه لولي"
+    },
+    {
+      "emoji": "🐌",
+      "term": "سپکه پاڼه",
+      "meaning": "هغه پاڼه چې لږ انځورونه او کوډ لري او په ورو انټرنېټ هم ژر پرانیستل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د ګوتې لپاره لویې تڼۍ",
+      "text": "WCAG 2.2 په AA کچه کې تر ټولو لږه اندازه 24px ګڼي، خو د Apple لارښود 44pt او د Android لارښود 48dp وړاندیز کوي. د تڼیو ترمنځ هم واټن پرېږده چې کاروونکی په تېروتنه څنګ ته تڼۍ ونه وهي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        ".icon-btn {",
+        "  min-width: 48px; min-height: 48px;",
+        "  padding: 12px;",
+        "}",
+        ".toolbar { display: flex; gap: 8px; }"
+      ]
+    },
+    {
+      "title": "TalkBack او ورو انټرنېټ",
+      "text": "TalkBack چالان کړه او پروګرام وازمویه: هره تڼۍ باید سم نوم ولري او د لوستلو ترتیب منطقي وي. د ورو انټرنېټ لپاره، انځورونه کوچني او په loading=\"lazy\" پورته کړه او د ډېټا تر رارسېدو پورې د «پورته کېږي» پیغام وښیه.",
+      "exampleTitle": "سپک پورته کول",
+      "steps": [
+        "<img src=\"map-480.webp\" width=\"480\" height=\"320\" loading=\"lazy\" alt=\"Map of Herat\">",
+        "<p id=\"msg\" aria-live=\"polite\">Loading lessons…</p>",
+        "fetch('/api/lessons').then(r => r.json()).then(showLessons);"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د Android لارښود د لمس تڼۍ لپاره کومه اندازه وړاندیز کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "16dp",
+      "48dp",
+      "8dp"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "TalkBack د Android سیسټم سکرین ریډر دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "پر انځور loading=\"lazy\" څه کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "انځور لوی کوي",
+        "انځور هغه وخت پورته کوي چې د کاروونکي لید ته نږدې شي",
+        "انځور پټوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "په CSS کې په کومه ځانګړتیا د یوې تڼۍ تر ټولو لږ پلنوالی 48px کوو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "min-width"
+      ]
+    }
+  ]
+}

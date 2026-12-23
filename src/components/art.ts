@@ -117,6 +117,10 @@ const ART = {
     `<rect x="12" y="18" width="40" height="29" rx="4" fill="#fff" opacity=".18"/>` +
     `<rect x="16" y="35" width="5" height="9" rx="1.5" fill="#fff"/><rect x="24" y="30" width="5" height="14" rx="1.5" fill="#fff"/><rect x="32" y="33" width="5" height="11" rx="1.5" fill="#fff"/><rect x="40" y="25" width="5" height="19" rx="1.5" fill="#fff"/>` +
     line("M15 31l9-7 8 4 13-9", "#7dff8a", 2.6) + circle(15, 31, 2.2, "#7dff8a") + circle(24, 24, 2.2, "#7dff8a") + circle(32, 28, 2.2, "#7dff8a") + circle(45, 19, 2.2, "#7dff8a")),
+  // Accessibility: the universal access figure (a person with open arms) in a ring.
+  trackA11y: courseCard(["#5ee6d0", "#0f9e8a"], "#0a6b5e",
+    `<circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="3"/>` + circle(32, 22.5, 3, "#fff") +
+    line("M22 28.5c6.5 1.6 13.5 1.6 20 0M32 30v8M32 38l-5 8.5M32 38l5 8.5", "#fff", 3)),
   // The language courses wear their country's flag on the same glossy badge: English the United Kingdom's.
   courseEn: flagCard("#0a1747", UNION_JACK),
   // Three toy blocks with A, B and C (the children's alphabet course).

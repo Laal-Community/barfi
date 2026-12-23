@@ -1,0 +1,90 @@
+{
+  "title": "حرکت، انیمېشن او ځلېدل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ډېر انیمېشن ځینو ته سرګرځي راولي او ځلېدونکې رڼا کولای شي د مرګي حمله رامنځته کړي. د کاروونکي انتخاب ته درناوی وکړه.",
+  "concept": [
+    {
+      "emoji": "🐢",
+      "term": "prefers-reduced-motion",
+      "meaning": "د CSS پوښتنه چې وايي کاروونکي د وسیلې په تنظیماتو کې لږ حرکت غوښتی دی"
+    },
+    {
+      "emoji": "⚡",
+      "term": "د درې ځلېدو قانون",
+      "meaning": "هېڅ شی باید په یوه ثانیه کې له درې ځلو ډېر ونه ځلېږي"
+    },
+    {
+      "emoji": "⏸️",
+      "term": "د درولو تڼۍ",
+      "meaning": "هر خپلکاره حرکت چې له ۵ ثانیو ډېر دوام وکړي باید د درولو وړ وي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لږ حرکت ته درناوی",
+      "text": "کاروونکی کولای شي د Android یا iPhone په تنظیماتو کې حرکت کم کړي. په یوه media query پرې پوهېدای شو او لوی انیمېشنونه بندولای یا ورو کولای شو. په JavaScript کې هم matchMedia همدا پوښتي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "@media (prefers-reduced-motion: reduce) {",
+        "  * { animation-duration: 0.01ms !important; transition: none !important; }",
+        "}",
+        "const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;",
+        "if (!calm) startConfetti();"
+      ]
+    },
+    {
+      "title": "بې ځلېدو او له کنټرول سره",
+      "text": "چټک فلش، په ځانګړې توګه سور، تر ټولو خطرناک دی. خپلکاره سلایډر یا د شالید ویډیو باید د درولو تڼۍ ولري او غوره ده چې ویډیو پخپله له غږ سره پیل نشي.",
+      "exampleTitle": "د شالید ویډیو",
+      "steps": [
+        "<video id=\"bg\" src=\"intro.mp4\" muted loop playsinline autoplay></video>",
+        "<button id=\"pause\" aria-pressed=\"false\">Pause animation</button>",
+        "pause.onclick = () => { bg.pause(); pause.setAttribute('aria-pressed', 'true'); };"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د CSS کومه پوښتنه وايي چې کاروونکی لږ حرکت غواړي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "prefers-color-scheme",
+      "prefers-reduced-motion",
+      "max-width"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یو شی کولای شي بې خطره په یوه ثانیه کې لس ځله وځلېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه خپلکاره حرکت چې له ۵ ثانیو ډېر دوام کوي څه ته اړتیا لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "لوړ غږ",
+        "د درولو یا پټولو لاره",
+        "روښانه رنګ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "په یوه ثانیه کې تر ټولو ډېر څو ځلېدل روا دي؟ (شمېره)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "3",
+        "۳",
+        "درې"
+      ]
+    }
+  ]
+}

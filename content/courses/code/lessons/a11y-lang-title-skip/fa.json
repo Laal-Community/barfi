@@ -1,0 +1,91 @@
+{
+  "title": "عنوان صفحه، زبان و پیوند پرش",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "title به کاربر می‌گوید کجاست، lang به صفحه‌خوان می‌گوید با کدام زبان بخواند، و skip link کاربر کیبورد را از منو یک‌راست به محتوا می‌برد.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "<title>",
+      "meaning": "نام صفحه که در تب مرورگر می‌آید و صفحه‌خوان اول آن را می‌خواند"
+    },
+    {
+      "emoji": "🌐",
+      "term": "lang / dir",
+      "meaning": "زبان متن و جهت نوشتن؛ مثلاً lang=\"fa\" dir=\"rtl\" برای دری"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "پیوند پرش (skip link)",
+      "meaning": "اولین پیوند صفحه که به محتوای اصلی می‌برد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "زبان و جهت درست",
+      "text": "اگر lang را ننویسی، صفحه‌خوان ممکن است متن دری را با تلفظ انگلیسی بخواند. dir=\"rtl\" متن را از راست به چپ می‌چیند. اگر یک تکه به زبان دیگری است، lang همان تکه را عوض کن.",
+      "exampleTitle": "صفحهٔ دری با یک تکهٔ پښتو",
+      "steps": [
+        "<html lang=\"fa\" dir=\"rtl\">",
+        "<head><title>Lesson 3: Links - Barfi</title></head>",
+        "<p lang=\"ps\">ښه راغلاست</p>",
+        "<p lang=\"en\" dir=\"ltr\">Hello</p>"
+      ]
+    },
+    {
+      "title": "پیوند پرش",
+      "text": "کاربر کیبورد بدون skip link باید در هر صفحه از همهٔ پیوندهای منو با Tab بگذرد. پیوند پرش اولین چیزی است که با Tab پیدا می‌شود و او را به main می‌برد.",
+      "exampleTitle": "ساختن skip link",
+      "steps": [
+        "<a class=\"skip\" href=\"#content\">Skip to content</a>",
+        "<nav>...</nav>",
+        "<main id=\"content\">...</main>",
+        ".skip { position: absolute; left: -9999px; }",
+        ".skip:focus { left: 1rem; top: 1rem; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای یک صفحهٔ پښتو، تگ html چگونه باید باشد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "<html lang=\"en\" dir=\"ltr\">",
+      "<html dir=\"ps\">",
+      "<html lang=\"ps\" dir=\"rtl\">"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بدون lang، صفحه‌خوان ممکن است متن را با تلفظ زبان دیگری بخواند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیوند پرش (skip link) کاربر را به کجا می‌برد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "به پایین صفحه",
+        "به صفحهٔ اول سایت",
+        "به محتوای اصلی صفحه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "برای نوشتن از راست به چپ، مقدار dir چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "rtl",
+        "\"rtl\"",
+        "RTL"
+      ]
+    }
+  ]
+}

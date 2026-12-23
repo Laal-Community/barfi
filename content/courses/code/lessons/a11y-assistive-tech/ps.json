@@ -1,0 +1,91 @@
+{
+  "title": "مرستندویه وسیلې",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ځینې پاڼه د پردې لوستونکي په مرسته اوري، ځینې یې لویوي او ځینې په یوه سویچ کار کوي. زموږ کوډ باید له دې ټولو وسیلو سره کار وکړي.",
+  "concept": [
+    {
+      "emoji": "🔊",
+      "term": "د پردې لوستونکی (screen reader)",
+      "meaning": "هغه پروګرام چې د پاڼې متن په لوړ غږ لولي: TalkBack په Android، VoiceOver په iPhone او Mac، او NVDA په Windows کې"
+    },
+    {
+      "emoji": "🔍",
+      "term": "لویونکی (magnifier)",
+      "meaning": "هغه وسیله چې د پردې یوه برخه څو چنده لویه ښيي"
+    },
+    {
+      "emoji": "🔘",
+      "term": "د سویچ له لارې لاسرسی (switch access)",
+      "meaning": "د لمس یا موږک پر ځای له یوې یا دوو لویو تڼیو سره کار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د پردې لوستونکی څه وايي؟",
+      "text": "د پردې لوستونکی د هر شي نوم او رول وايي، د بېلګې په توګه «Save، تڼۍ». که د button پر ځای div وکاروې، د پردې لوستونکی نه پوهېږي چې دا یوه تڼۍ ده.",
+      "exampleTitle": "هغه څه چې TalkBack یا NVDA یې لولي",
+      "steps": [
+        "<button>Save</button>             <!-- \"Save, button\" -->",
+        "<a href=\"/help\">Help</a>          <!-- \"Help, link\" -->",
+        "<input type=\"checkbox\" id=\"news\">",
+        "<label for=\"news\">News</label>    <!-- \"News, checkbox, not checked\" -->",
+        "<div onclick=\"save()\">Save</div>  <!-- only \"Save\": no role -->"
+      ]
+    },
+    {
+      "title": "لویول او په کیبورډ خوځښت",
+      "text": "څوک چې لویونکی یا د براوزر زوم کاروي باید وکولای شي پاڼه لویه کړي، نو زوم مه قلفوه. څوک چې په کیبورډ یا سویچ کار کوي باید وویني چې تمرکز (focus) چېرته دی، نو د focus شاوخوا کرښه مه پاکوه.",
+      "exampleTitle": "خلاص زوم او ښکاره focus",
+      "steps": [
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "<!-- avoid: user-scalable=no, maximum-scale=1 -->",
+        "button:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }",
+        "/* avoid: *:focus { outline: none; } */"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د Android ګرځنده تلیفونونو دننه د پردې لوستونکی څه نومېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "VoiceOver",
+      "NVDA",
+      "TalkBack"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د user-scalable=no لیکل له هغو کسانو سره مرسته کوي چې پاڼه لویوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم د پردې لوستونکی د Windows لپاره وړیا دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "TalkBack",
+        "NVDA",
+        "VoiceOver"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د iPhone او Mac دننه د پردې لوستونکی څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "VoiceOver",
+        "voiceover",
+        "Voice Over"
+      ]
+    }
+  ]
+}

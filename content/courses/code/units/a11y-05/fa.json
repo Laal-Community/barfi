@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: ARIA و فرم‌ها",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "قانون اول ARIA",
+        "اگر عنصر HTML مناسب هست، به جای ARIA از آن استفاده کن"
+      ],
+      [
+        "ناحیهٔ زنده",
+        "بخشی از صفحه که صفحه‌خوان تغییرهایش را خودکار می‌خواند"
+      ],
+      [
+        "<label for>",
+        "نام دیدنی فیلد که با id به آن وصل می‌شود"
+      ],
+      [
+        "aria-label / aria-labelledby",
+        "نامی که صفحه‌خوان برای یک جزء می‌خواند"
+      ],
+      [
+        "aria-live=\"polite\"",
+        "پیام را وقتی می‌خواند که صفحه‌خوان حرف فعلی‌اش را تمام کرده باشد"
+      ],
+      [
+        "aria-describedby",
+        "متن راهنما یا خطا را به فیلد وصل می‌کند تا صفحه‌خوان آن را بخواند"
+      ]
+    ],
+    "orderTitle": "قدم‌های «label و required» را به ترتیب بچین.",
+    "order": [
+      "<label for=\"name\">Full name</label>",
+      "<input id=\"name\" name=\"name\" required autocomplete=\"name\">",
+      "<label for=\"email\">Email</label>",
+      "<input id=\"email\" type=\"email\" required autocomplete=\"email\">"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "قانون اول ARIA چه می‌گوید؟",
+      "options": [
+        "روی هر عنصر یک role بگذار",
+        "ARIA رفتار صفحه‌کلید را خودکار می‌سازد",
+        "اگر عنصر HTML مناسب هست، از همان استفاده کن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "aria-hidden=\"true\" یک جزء را از صفحه‌خوان پنهان می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای دکمه‌ای که فقط آیکن ضربدر (×) دارد چه بنویسیم؟",
+      "options": [
+        "aria-label=\"Close\"",
+        "aria-hidden=\"true\"",
+        "aria-expanded=\"true\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای پیام «۳ نتیجه پیدا شد» کدام بهتر است؟",
+      "options": [
+        "role=\"alert\"",
+        "aria-hidden=\"true\"",
+        "aria-live=\"polite\""
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "role=\"alert\" برای هر پیام کوچک و عادی بهترین انتخاب است.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "ناحیهٔ زنده از چه وقت باید در صفحه باشد؟",
+      "options": [
+        "فقط بعد از عوض شدن متن",
+        "هیچ وقت لازم نیست",
+        "از اول، پیش از عوض شدن متن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیام خطا را چطور به فیلد وصل کنیم تا صفحه‌خوان آن را بخواند؟",
+      "options": [
+        "aria-describedby",
+        "placeholder",
+        "tabindex"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "placeholder می‌تواند کاملاً جای label را بگیرد.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "autocomplete=\"email\" چه کمکی می‌کند؟",
+      "options": [
+        "فیلد را اجباری می‌کند",
+        "مرورگر فیلد را خودکار با ایمیل کاربر پر می‌کند",
+        "فیلد را از صفحه‌خوان پنهان می‌کند"
+      ],
+      "answer": 1
+    }
+  ]
+}

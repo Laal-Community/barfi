@@ -10,9 +10,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Software Engineering (was Programming) is made of six independent sub-courses, each with its own picture: Introduction, Web, Python, Data Structures, Algorithms and Data Science. Web, Python and Data Structures open after the Introduction, Algorithms after Data Structures, Data Science after Python; open sub-courses run side by side.
 - Python sub-course: 30 new lessons in 10 new chapters (strings, lists, tuples/sets/dicts, loops, functions, errors, files and JSON, the standard library, classes, generators and a project): 39 lessons in all.
 - Python IDE: write, give input to and run programs in real Python 3 (Pyodide, shipped with the app, no CDN), with syntax colours, line numbers, a symbol key row, files kept on the device and starter examples. Old WebViews fall back to Barfi's small interpreter.
+- Accessibility sub-course (6 chapters, 18 lessons, opens after Web): WCAG and POUR, assistive tech, semantic HTML and landmarks, lang/dir, alt text and captions, contrast and colour, keyboard and focus, ARIA, live regions, forms, motion, mobile and slow networks, testing.
 - Data Science is back, as a sub-course (13 chapters, 39 lessons); old data science progress counts again.
 
 ### Changed
+- Weak network (data saver, 2G/3G, a slow link, or a slow 3D download this session): 3D characters show their picture at once instead of an empty box, the splash and sign-in gate skip the 3D, and the offline pack waits; on any network a 3D moment shows its picture after 1.2 s if its model is still loading. Splash fonts no longer block text.
+- The sub-course tick and lock badges are centred.
 - Tab changes slide in from the tapped side; every tab's code preloads while idle.
 - Profile: space between the name card and the trophy shelf.
 

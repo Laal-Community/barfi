@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: تصویر، رسانه و متن جایگزین",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "alt",
+        "متنی کوتاه که معنی و کار تصویر را به جای آن می‌گوید"
+      ],
+      [
+        "aria-label",
+        "نامی که صفحه‌خوان برای یک عنصر بی‌متن می‌خواند"
+      ],
+      [
+        "زیرنویس (captions)",
+        "متن گفت‌وگو و صداهای مهم که همزمان با ویدیو می‌آید"
+      ],
+      [
+        "alt=\"\"",
+        "alt خالی برای تصویر تزئینی تا صفحه‌خوان از آن بگذرد"
+      ],
+      [
+        "aria-hidden=\"true\"",
+        "آیکن تزئینی را از صفحه‌خوان پنهان می‌کند"
+      ],
+      [
+        "متن گفتار (transcript)",
+        "همهٔ گفته‌های یک صدا یا ویدیو به شکل متن کامل"
+      ]
+    ],
+    "orderTitle": "قدم‌های «زیرنویس برای ویدیو» را به ترتیب بچین.",
+    "order": [
+      "<video controls src=\"lesson.mp4\">",
+      "  <track kind=\"captions\" src=\"lesson-fa.vtt\" srclang=\"fa\" label=\"Dari\" default>",
+      "  <track kind=\"captions\" src=\"lesson-ps.vtt\" srclang=\"ps\" label=\"Pashto\">",
+      "</video>"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "برای یک خط تزئینی بالای عنوان، کدام درست است؟",
+      "options": [
+        "alt=\"\"",
+        "alt=\"decoration image\"",
+        "بدون alt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است متن alt را با کلمهٔ «تصویرِ» شروع کنیم، چون صفحه‌خوان خودش نمی‌گوید که این یک تصویر است.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای لوگویی که پیوند صفحهٔ اول است، کدام alt بهتر است؟",
+      "options": [
+        "alt=\"logo.png\"",
+        "alt=\"image\"",
+        "alt=\"Barfi home page\""
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "دکمه‌ای که فقط آیکن ذره‌بین دارد چطور نام بگیرد؟",
+      "options": [
+        "aria-hidden=\"true\"",
+        "aria-label=\"Search\"",
+        "class=\"search\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "صفحه‌خوان متن داخل عکس را مثل متن عادی می‌خواند.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "آیکنی که کنار کلمهٔ Delete آمده چه چیزی لازم دارد؟",
+      "options": [
+        "aria-label=\"Delete\"",
+        "aria-hidden=\"true\"",
+        "alt=\"icon\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "فایل زیرنویس چطور به ویدیو وصل می‌شود؟",
+      "options": [
+        "با تگ source که فایل ویدیو را می‌آورد",
+        "با تگ track داخل عنصر video",
+        "با تگ caption که مال جدول است"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "زیرنویس خوب صداهای مهم مثل [خنده] را هم می‌نویسد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "یک پادکست بدون تصویر برای دسترسی‌پذیری به چه چیزی نیاز دارد؟",
+      "options": [
+        "alt خالی",
+        "رنگ تیرهٔ پس‌زمینه",
+        "متن گفتار (transcript)"
+      ],
+      "answer": 2
+    }
+  ]
+}

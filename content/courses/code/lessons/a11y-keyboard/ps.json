@@ -1,0 +1,90 @@
+{
+  "title": "د کیبورډ له لارې لاسرسی او focus",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ځینې کسان موږک نه لري یا یې نشي کارولای. په پاڼه کې هر کار باید په Tab، Enter، Space او Esc هم شوني وي.",
+  "concept": [
+    {
+      "emoji": "⇥",
+      "term": "د Tab ترتیب",
+      "meaning": "هغه ترتیب چې focus د Tab په وهلو له یوې برخې بلې ته ځي"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "tabindex=\"0\" / \"-1\"",
+      "meaning": "0 برخه د Tab ترتیب ته ورزیاتوي؛ ‎-1 یوازې په کوډ focus اخلي"
+    },
+    {
+      "emoji": "🪤",
+      "term": "د focus لومه",
+      "meaning": "د یوې پرانیستې کړکۍ دننه د focus ساتل تر هغه چې وتړل شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د Tab ترتیب او tabindex",
+      "text": "تڼۍ، لینک او ساحه پخپله د Tab له لارې د لاسرسي وړ دي. د Tab ترتیب د HTML له ترتیب نه راځي، نو د کوډ ترتیب او هغه ترتیب چې لیدل کېږي یو شان وساته. له 0 نه لوی tabindex ترتیب ګډوډوي؛ مه یې کاروه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "<button>Save</button>   <!-- focusable by default -->",
+        "<div tabindex=\"0\" role=\"button\">Menu</div>",
+        "<h2 id=\"results\" tabindex=\"-1\">Results</h2>",
+        "document.getElementById('results').focus();",
+        "<!-- avoid: tabindex=\"3\" -->"
+      ]
+    },
+    {
+      "title": "ښکاره focus او dialog کړکۍ",
+      "text": "outline: none بې له بدیل مه لیکه؛ کاروونکی باید وګوري چې چېرته دی. کله چې dialog پرانیستل کېږي، focus یې دننه یوسه، د Tab په وخت کې یې دننه وساته، په Esc یې وتړه او focus هغې تڼۍ ته ور وګرځوه چې پرانیستې یې وه.",
+      "exampleTitle": "CSS او dialog",
+      "steps": [
+        "button:focus-visible { outline: 3px solid #1a56db; outline-offset: 2px; }",
+        "const dlg = document.querySelector('dialog');",
+        "dlg.showModal();   // page behind becomes inert, Esc closes",
+        "dlg.addEventListener('close', () => openBtn.focus());"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "tabindex=\"-1\" څه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "برخه د Tab د ترتیب په سر کې ږدي",
+      "برخه له پاڼې پټوي",
+      "برخه یوازې په کوډ focus اخلي او د Tab په ترتیب کې نه ده"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د focus لپاره بې له بل سټایل outline: none لیکل سم کار دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کله چې dialog وتړل شو، focus باید چېرته لاړ شي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "هغې تڼۍ ته چې dialog یې پرانیستی و",
+        "د پاڼې سر ته",
+        "هېڅ ځای ته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کیلي معمولاً dialog تړي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Esc",
+        "Escape"
+      ]
+    }
+  ]
+}

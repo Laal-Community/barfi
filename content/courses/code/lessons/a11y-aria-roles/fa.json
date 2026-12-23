@@ -1,0 +1,89 @@
+{
+  "title": "ARIA: نقش، حالت و ویژگی",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "ARIA به صفحه‌خوان می‌گوید یک جزء چیست و در چه حالتی است. اما قانون اول ARIA این است: اگر عنصر آمادهٔ HTML هست، از همان استفاده کن.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "قانون اول ARIA",
+      "meaning": "اگر عنصر HTML مناسب هست، به جای ARIA از آن استفاده کن"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "aria-label / aria-labelledby",
+      "meaning": "نامی که صفحه‌خوان برای یک جزء می‌خواند"
+    },
+    {
+      "emoji": "🔽",
+      "term": "aria-expanded",
+      "meaning": "حالتی که می‌گوید یک بخش باز (true) است یا بسته (false)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "اول HTML، بعد ARIA",
+      "text": "یک div با role=\"button\" خودبه‌خود focus نمی‌گیرد و با Enter کار نمی‌کند؛ همه را باید خودت بسازی. عنصر button همهٔ این‌ها را رایگان دارد. ARIA فقط چیزی را که صفحه‌خوان می‌شنود عوض می‌کند، نه رفتار را.",
+      "exampleTitle": "کد",
+      "steps": [
+        "<!-- needs tabindex plus Enter and Space handling -->",
+        "<div role=\"button\" tabindex=\"0\">Send</div>",
+        "<!-- better: all of that built in -->",
+        "<button type=\"submit\">Send</button>"
+      ]
+    },
+    {
+      "title": "نام، حالت و پنهان کردن",
+      "text": "دکمه‌ای که فقط آیکن دارد با aria-label نام می‌گیرد. aria-labelledby نام را از متن دیگری در صفحه برمی‌دارد. aria-expanded حالت منو را می‌گوید و aria-hidden=\"true\" آیکن تزئینی را از صفحه‌خوان پنهان می‌کند.",
+      "exampleTitle": "نام و حالت",
+      "steps": [
+        "<button aria-label=\"Close\"><svg aria-hidden=\"true\">…</svg></button>",
+        "<h2 id=\"t1\">Lesson list</h2>",
+        "<ul aria-labelledby=\"t1\">…</ul>",
+        "<button aria-expanded=\"false\" aria-controls=\"menu\">Menu</button>",
+        "btn.setAttribute('aria-expanded', 'true');"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "قانون اول ARIA چه می‌گوید؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "روی هر عنصر یک role بگذار",
+      "ARIA رفتار صفحه‌کلید را خودکار می‌سازد",
+      "اگر عنصر HTML مناسب هست، از همان استفاده کن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "aria-hidden=\"true\" یک جزء را از صفحه‌خوان پنهان می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای دکمه‌ای که فقط آیکن ضربدر (×) دارد چه بنویسیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "aria-label=\"Close\"",
+        "aria-hidden=\"true\"",
+        "aria-expanded=\"true\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ویژگی ARIA می‌گوید یک منو باز است یا بسته؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "aria-expanded"
+      ]
+    }
+  ]
+}

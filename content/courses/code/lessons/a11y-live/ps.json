@@ -1,0 +1,86 @@
+{
+  "title": "ژوندۍ سیمې: aria-live او role=alert",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې په پاڼه کې یو څه د پاڼې له بیا پرانیستلو پرته بدلېږي، د سکرین ریډر کاروونکی پرې نه پوهېږي. ژوندۍ سیمه بدلون ورته لولي.",
+  "concept": [
+    {
+      "emoji": "📢",
+      "term": "ژوندۍ سیمه",
+      "meaning": "د پاڼې هغه برخه چې سکرین ریډر یې بدلونونه پخپله لولي"
+    },
+    {
+      "emoji": "🕊️",
+      "term": "aria-live=\"polite\"",
+      "meaning": "پیغام هغه وخت لولي چې سکرین ریډر خپله اوسنۍ خبره پای ته رسولې وي"
+    },
+    {
+      "emoji": "🚨",
+      "term": "role=\"alert\"",
+      "meaning": "مهم پیغام سمدستي او د مخکینۍ خبرې په پرې کولو لولي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "polite د عادي خبرونو لپاره",
+      "text": "ژوندۍ سیمه باید له پیله په پاڼه کې وي او بیا یې متن بدل شي؛ که له متن سره یوځای جوړه شي، کېدای شي ونه لوستل شي. د «۳ پایلې وموندل شوې» یا «ټوکرۍ ته ورزیات شو» لپاره polite وکاروه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "<div id=\"status\" aria-live=\"polite\"></div>",
+        "// later, when the search finishes:",
+        "document.getElementById('status').textContent = '3 results found';"
+      ]
+    },
+    {
+      "title": "alert د بیړنیو خبرونو لپاره",
+      "text": "role=\"alert\" د aria-live=\"assertive\" په څېر دی او کاروونکی د کار په منځ کې پرې کوي. یوازې د بیړنیو شیانو لپاره یې وکاروه، لکه د انټرنېټ پرې کېدل یا د خوندي کولو تېروتنه، نه د هر کوچني پیغام لپاره.",
+      "exampleTitle": "د تېروتنې پیغام",
+      "steps": [
+        "<div id=\"save-error\" role=\"alert\"></div>",
+        "saveError.textContent = 'Could not save. Check your connection.';",
+        "<!-- same as aria-live=\"assertive\" + aria-atomic=\"true\" -->"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د «۳ پایلې وموندل شوې» پیغام لپاره کوم یو غوره دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "role=\"alert\"",
+      "aria-hidden=\"true\"",
+      "aria-live=\"polite\""
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "role=\"alert\" د هر کوچني او عادي پیغام لپاره تر ټولو غوره انتخاب دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "ژوندۍ سیمه باید له کله په پاڼه کې وي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوازې د متن له بدلون وروسته",
+        "هېڅکله اړینه نه ده",
+        "له پیله، د متن تر بدلون مخکې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د aria-live کوم ارزښت پیغام په درناوي او د سکرین ریډر له اوسنۍ خبرې وروسته لولي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "polite"
+      ]
+    }
+  ]
+}

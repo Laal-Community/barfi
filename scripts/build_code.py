@@ -1,4 +1,4 @@
-"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms), chapters of exactly three lessons.
+"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms, data science, accessibility), chapters of exactly three lessons.
 
 New lessons come from code_more_data.py; the hand-written chapters keep their own reviews and exams.
 Run from the repo root: python3 scripts/build_code.py
@@ -17,14 +17,19 @@ try:
     import code_py_data_b as pyb
 except ImportError:
     pyb = None
+try:
+    import code_a11y_data_a as a11ya, code_a11y_data_b as a11yb  # accessibility (v0.18)
+    A11Y, A11Y_UNITS = a11ya.A11Y_A + a11yb.A11Y_B, {**a11ya.A11Y_A_UNITS, **a11yb.A11Y_B_UNITS}
+except ImportError:
+    A11Y, A11Y_UNITS = [], {}
 
 ROOT = "content/courses/code"
 old = read(f"{ROOT}/course.json")
 old_units = {u["id"]: u for u in old["units"]}
 PY_MORE = (pya.PY_A if pya else []) + (pyb.PY_B if pyb else [])
 PY_MORE_UNITS = {**(pya.PY_A_UNITS if pya else {}), **(pyb.PY_B_UNITS if pyb else {})}
-specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB + PY_MORE + ds1.L + ds2.L + ds3.L
-new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS, **PY_MORE_UNITS}  # unit id -> (title, description, lessons) for new chapters
+specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB + PY_MORE + A11Y + ds1.L + ds2.L + ds3.L
+new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS, **PY_MORE_UNITS, **A11Y_UNITS}  # unit id -> (title, description, lessons) for new chapters
 
 
 def chapter(uid, lessons=None):
@@ -37,7 +42,7 @@ def chapter(uid, lessons=None):
 BEGIN, MID, ADV = ("مقدماتی", "لومړنی"), ("متوسط", "منځنی"), ("پیشرفته", "پرمختللی")
 # Software engineering is made of sub-courses, each a part of its own (not one line like a language course). The
 # introduction comes first; Web, Python and Data structures each need it, Algorithms needs Data structures and Data
-# science needs Python. Sub-courses that are open can be taken side by side (Python and Algorithms at once).
+# science needs Python, Accessibility needs Web. Sub-courses that are open can be taken side by side (Python and Algorithms at once).
 # "aliases" are old section ids (the course was one straight line before): a learner who passed the old final of that
 # section and every chapter exam here counts as having finished this sub-course.
 by_sid = {sec[0]: sec for sec in web.WEB_SECTIONS + getattr(data, "PYTHON_SECTIONS", [])}
@@ -63,7 +68,10 @@ SECTIONS = [
    ("داده و نمودار، آمار و احتمال، NumPy و pandas، و مبانی یادگیری ماشین.", "ډېټا او ګراف، احصایه او احتمال، NumPy او pandas، او د ماشیني زده کړې بنسټونه."),
    ds1.UNITS_1 + [ds3.U10] + ds1.UNITS_2 + [ds3.U11] + ds2.UNITS_3 + [ds3.U12] + ds2.UNITS_4 + [ds3.U13],
    {"requires": ["python"]}),
-]
+] + ([("a11y", MID, ("دسترسی‌پذیری", "لاسرسی"),
+   ("ساختن برنامه و صفحه‌ای که همه بتوانند به کار ببرند: WCAG، HTML معنادار، متن جایگزین، رنگ و کیبورد، ARIA و فرم، حرکت، موبایل و آزمایش.",
+    "داسې پروګرام او پاڼه جوړول چې ټول یې وکاروي: WCAG، معنادار HTML، بدیل متن، رنګ او کیبورډ، ARIA او فورم، حرکت، موبایل او ازموینه."),
+   [chapter(u) for u in A11Y_UNITS], {"requires": ["web"]})] if A11Y else [])
 keep = set(old_units) - {"chapter-01"} - set(new_units)
 units, secs = build_course(ROOT, "code", ("مهندسی نرم‌افزار", "د سافټویر انجینري"), SECTIONS, specs, keep_units=keep | {"chapter-01"})
 

@@ -3,6 +3,7 @@
 // GLB exists, without WebGL, or if loading fails, the stage draws nothing (never the flat artwork moved by CSS).
 // Callers that need to know ahead of time ask characterReady() and leave the moment out when it says no.
 // three.js and the GLB load only when a stage mounts (their own chunk), never in the main bundle.
+import { noteDownload } from "../lib/weaknet";
 import { useEffect, useRef, useState } from "react";
 import type { KidId } from "../mascot";
 import { reducedMotion } from "../lib/fx";
@@ -45,7 +46,9 @@ export function characterState(who: CharacterId): Promise<CharacterState> {
       // the launch splash's own Barfi downloads first (a weak network shares its bandwidth with nothing else)
       await afterSplashBarfi();
       let glb: ArrayBuffer | null;
+      const t0 = performance.now();
       try { glb = await loadGlb(who); } catch { return "retry"; }
+      noteDownload(performance.now() - t0); // a slow model download marks the network weak (lib/net.ts)
       if (!glb) return "still";
       try {
         const { parseCharacter } = await import("./characterScene");

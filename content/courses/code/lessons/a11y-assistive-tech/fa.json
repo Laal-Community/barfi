@@ -1,0 +1,91 @@
+{
+  "title": "ابزارهای کمکی",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "بعضی‌ها صفحه را با صفحه‌خوان می‌شنوند، بعضی آن را بزرگ می‌کنند و بعضی با یک سویچ کار می‌کنند. کد ما باید با همهٔ این ابزارها کار کند.",
+  "concept": [
+    {
+      "emoji": "🔊",
+      "term": "صفحه‌خوان (screen reader)",
+      "meaning": "برنامه‌ای که متن صفحه را بلند می‌خواند: TalkBack در Android، VoiceOver در iPhone و Mac، NVDA در Windows"
+    },
+    {
+      "emoji": "🔍",
+      "term": "ذره‌بین (magnifier)",
+      "meaning": "ابزاری که بخشی از صفحه را چند برابر بزرگ نشان می‌دهد"
+    },
+    {
+      "emoji": "🔘",
+      "term": "دسترسی با سویچ (switch access)",
+      "meaning": "کار با یک یا دو دکمهٔ بزرگ به جای لمس یا موس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "صفحه‌خوان چه می‌گوید؟",
+      "text": "صفحه‌خوان برای هر چیز نام و نقش آن را می‌گوید، مثلاً «Save، دکمه». اگر به جای button از div استفاده کنی، صفحه‌خوان نمی‌فهمد که آن یک دکمه است.",
+      "exampleTitle": "آنچه TalkBack یا NVDA می‌خواند",
+      "steps": [
+        "<button>Save</button>             <!-- \"Save, button\" -->",
+        "<a href=\"/help\">Help</a>          <!-- \"Help, link\" -->",
+        "<input type=\"checkbox\" id=\"news\">",
+        "<label for=\"news\">News</label>    <!-- \"News, checkbox, not checked\" -->",
+        "<div onclick=\"save()\">Save</div>  <!-- only \"Save\": no role -->"
+      ]
+    },
+    {
+      "title": "بزرگ‌نمایی و حرکت با کیبورد",
+      "text": "کسی که ذره‌بین یا زوم مرورگر به کار می‌برد باید بتواند صفحه را بزرگ کند، پس زوم را قفل نکن. کسی که با کیبورد یا سویچ کار می‌کند باید ببیند تمرکز (focus) کجاست، پس خط دور focus را پاک نکن.",
+      "exampleTitle": "زوم آزاد و focus پیدا",
+      "steps": [
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "<!-- avoid: user-scalable=no, maximum-scale=1 -->",
+        "button:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }",
+        "/* avoid: *:focus { outline: none; } */"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "صفحه‌خوان داخلی گوشی‌های Android چه نام دارد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "VoiceOver",
+      "NVDA",
+      "TalkBack"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نوشتن user-scalable=no به کسانی که صفحه را بزرگ می‌کنند کمک می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام صفحه‌خوان رایگان برای Windows است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "TalkBack",
+        "NVDA",
+        "VoiceOver"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "صفحه‌خوان داخلی iPhone و Mac چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "VoiceOver",
+        "voiceover",
+        "Voice Over"
+      ]
+    }
+  ]
+}

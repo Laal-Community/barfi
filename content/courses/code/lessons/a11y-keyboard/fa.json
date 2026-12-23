@@ -1,0 +1,90 @@
+{
+  "title": "دسترسی با صفحه‌کلید و focus",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "بعضی‌ها ماوس ندارند یا نمی‌توانند از آن استفاده کنند. هر کاری در صفحه باید با Tab، Enter، Space و Esc هم شدنی باشد.",
+  "concept": [
+    {
+      "emoji": "⇥",
+      "term": "ترتیب Tab",
+      "meaning": "ترتیبی که focus با زدن Tab از یک جزء به جزء بعدی می‌رود"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "tabindex=\"0\" / \"-1\"",
+      "meaning": "0 جزء را به ترتیب Tab اضافه می‌کند؛ ‎-1 فقط با کد focus می‌گیرد"
+    },
+    {
+      "emoji": "🪤",
+      "term": "تلهٔ focus",
+      "meaning": "نگه داشتن focus داخل یک پنجرهٔ باز تا وقتی بسته شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ترتیب Tab و tabindex",
+      "text": "دکمه، لینک و فیلد خودشان با Tab در دسترس‌اند. ترتیب Tab از ترتیب HTML می‌آید، پس ترتیب کد را با ترتیبی که دیده می‌شود یکی نگه دار. tabindex بزرگ‌تر از 0 ترتیب را به هم می‌زند؛ از آن استفاده نکن.",
+      "exampleTitle": "کد",
+      "steps": [
+        "<button>Save</button>   <!-- focusable by default -->",
+        "<div tabindex=\"0\" role=\"button\">Menu</div>",
+        "<h2 id=\"results\" tabindex=\"-1\">Results</h2>",
+        "document.getElementById('results').focus();",
+        "<!-- avoid: tabindex=\"3\" -->"
+      ]
+    },
+    {
+      "title": "focus دیدنی و پنجرهٔ dialog",
+      "text": "outline: none را بدون جایگزین ننویس؛ کاربر باید ببیند کجاست. وقتی dialog باز می‌شود، focus را داخلش ببر، با Tab داخلش نگه دار، با Esc ببند و focus را به دکمه‌ای برگردان که آن را باز کرده بود.",
+      "exampleTitle": "CSS و dialog",
+      "steps": [
+        "button:focus-visible { outline: 3px solid #1a56db; outline-offset: 2px; }",
+        "const dlg = document.querySelector('dialog');",
+        "dlg.showModal();   // page behind becomes inert, Esc closes",
+        "dlg.addEventListener('close', () => openBtn.focus());"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "tabindex=\"-1\" چه می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "جزء را اول ترتیب Tab می‌گذارد",
+      "جزء را از صفحه پنهان می‌کند",
+      "جزء فقط با کد focus می‌گیرد و در ترتیب Tab نیست"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نوشتن outline: none بدون هیچ سبک دیگری برای focus کار درستی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "وقتی dialog بسته شد، focus باید کجا برود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "به دکمه‌ای که dialog را باز کرده بود",
+        "به اول صفحه",
+        "به هیچ جا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلید معمولاً یک dialog را می‌بندد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Esc",
+        "Escape"
+      ]
+    }
+  ]
+}

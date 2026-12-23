@@ -1,0 +1,89 @@
+{
+  "title": "WCAG او د POUR اصول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "WCAG د وېب د لاسرسي نړیوال لارښود دی. د POUR څلور اصول او درې کچې A، AA او AAA زده کړه.",
+  "concept": [
+    {
+      "emoji": "📘",
+      "term": "WCAG",
+      "meaning": "د وېب د منځپانګې د لاسرسي لارښوونې چې W3C لیکلې دي"
+    },
+    {
+      "emoji": "🧭",
+      "term": "POUR",
+      "meaning": "څلور اصول: د درک وړ، د کارولو وړ، د پوهېدو وړ او پیاوړی"
+    },
+    {
+      "emoji": "🥇",
+      "term": "د A، AA او AAA کچې",
+      "meaning": "A ترټولو ټیټه، AA معمول هدف او AAA ترټولو سخته کچه ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د POUR څلور اصول",
+      "text": "Perceivable یعنې هر څوک وکولای شي منځپانګه وویني یا واوري. Operable یعنې پاڼه په کیبورډ او هره بله وسیله کار وکړي. Understandable یعنې د پاڼې متن او چلند روښانه وي. Robust یعنې کوډ سم وي څو براوزرونه او مرستندویه وسیلې پرې پوه شي.",
+      "exampleTitle": "د هر اصل لپاره یوه بېلګه",
+      "steps": [
+        "<img src=\"chart.png\" alt=\"Sales rose 20% in 2026\">   <!-- Perceivable -->",
+        "<button onclick=\"save()\">Save</button>             <!-- Operable -->",
+        "<label for=\"phone\">Phone number</label>",
+        "<input id=\"phone\" type=\"tel\">                      <!-- Understandable -->",
+        "<ul><li>Valid, closed tags</li></ul>               <!-- Robust -->"
+      ]
+    },
+    {
+      "title": "کچې او د رنګ کنتراست",
+      "text": "د WCAG هره قاعده یوه کچه لري. ډېری قوانین او ادارې د AA کچه غواړي. د بېلګې په توګه، د AA په کچه د عادي متن کنتراست باید لږ تر لږه 4.5:1 وي او د AAA په کچه لږ تر لږه 7:1.",
+      "exampleTitle": "کنتراست په CSS",
+      "steps": [
+        ".note  { color: #767676; background: #ffffff; }  /* 4.5:1 -> AA */",
+        ".body  { color: #595959; background: #ffffff; }  /* 7:1 -> AAA */",
+        ".faint { color: #bbbbbb; background: #ffffff; }  /* too low: fails AA */"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "ډېری ادارې د WCAG کومه کچه خپل هدف ګڼي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "AA",
+      "A",
+      "AAA"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په POUR کې د O توری یعنې Operable: پاڼه باید په کیبورډ هم کار وکړي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د AA په کچه د عادي متن ترټولو لږ کنتراست څومره دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "4.5:1",
+        "7:1",
+        "2:1"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د وېب د لاسرسي د نړیوال لارښود لنډ نوم څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "WCAG",
+        "wcag"
+      ]
+    }
+  ]
+}

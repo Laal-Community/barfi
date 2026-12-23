@@ -1,0 +1,90 @@
+{
+  "title": "حرکت، انیمیشن و چشمک زدن",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "انیمیشن زیاد برای بعضی‌ها سرگیجه می‌آورد و نور چشمک‌زن می‌تواند حملهٔ صرع ایجاد کند. به انتخاب کاربر احترام بگذار.",
+  "concept": [
+    {
+      "emoji": "🐢",
+      "term": "prefers-reduced-motion",
+      "meaning": "پرسش CSS که می‌گوید کاربر در تنظیمات دستگاه حرکت کمتر خواسته است"
+    },
+    {
+      "emoji": "⚡",
+      "term": "قانون سه چشمک",
+      "meaning": "هیچ چیز نباید بیش از سه بار در یک ثانیه چشمک بزند"
+    },
+    {
+      "emoji": "⏸️",
+      "term": "دکمهٔ توقف",
+      "meaning": "هر حرکت خودکاری که بیش از ۵ ثانیه طول بکشد باید قابل توقف باشد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "احترام به حرکت کمتر",
+      "text": "کاربر می‌تواند در تنظیمات Android یا iPhone حرکت را کم کند. با یک media query می‌شود این را فهمید و انیمیشن‌های بزرگ را خاموش یا آرام کرد. در JavaScript هم matchMedia همین را می‌پرسد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "@media (prefers-reduced-motion: reduce) {",
+        "  * { animation-duration: 0.01ms !important; transition: none !important; }",
+        "}",
+        "const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;",
+        "if (!calm) startConfetti();"
+      ]
+    },
+    {
+      "title": "بدون چشمک و با کنترل",
+      "text": "فلش تند، به‌ویژه سرخ، خطرناک‌ترین است. اسلایدر خودکار یا ویدیوی پس‌زمینه باید دکمهٔ توقف داشته باشد و بهتر است ویدیو خودبه‌خود با صدا پخش نشود.",
+      "exampleTitle": "ویدیوی پس‌زمینه",
+      "steps": [
+        "<video id=\"bg\" src=\"intro.mp4\" muted loop playsinline autoplay></video>",
+        "<button id=\"pause\" aria-pressed=\"false\">Pause animation</button>",
+        "pause.onclick = () => { bg.pause(); pause.setAttribute('aria-pressed', 'true'); };"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام پرسش CSS می‌گوید کاربر حرکت کمتر می‌خواهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "prefers-color-scheme",
+      "prefers-reduced-motion",
+      "max-width"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یک چیز می‌تواند بی‌خطر ده بار در یک ثانیه چشمک بزند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرکت خودکاری که بیش از ۵ ثانیه ادامه دارد چه لازم دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "صدای بلندتر",
+        "راهی برای توقف یا پنهان کردن",
+        "رنگ روشن‌تر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "حداکثر چند چشمک در یک ثانیه مجاز است؟ (عدد)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "3",
+        "۳",
+        "سه"
+      ]
+    }
+  ]
+}

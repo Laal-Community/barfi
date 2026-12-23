@@ -1,0 +1,89 @@
+{
+  "title": "WCAG و اصل‌های POUR",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "WCAG رهنمود جهانی دسترسی‌پذیری وب است. چهار اصل POUR و سه سطح A، AA و AAA را یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "📘",
+      "term": "WCAG",
+      "meaning": "رهنمودهای دسترسی‌پذیری محتوای وب که W3C نوشته است"
+    },
+    {
+      "emoji": "🧭",
+      "term": "POUR",
+      "meaning": "چهار اصل: قابل درک، قابل استفاده، قابل فهم و استوار"
+    },
+    {
+      "emoji": "🥇",
+      "term": "سطح‌های A، AA و AAA",
+      "meaning": "A پایین‌ترین، AA هدف معمول و AAA سخت‌ترین سطح است"
+    }
+  ],
+  "sections": [
+    {
+      "title": "چهار اصل POUR",
+      "text": "Perceivable یعنی هر کس بتواند محتوا را ببیند یا بشنود. Operable یعنی صفحه با کیبورد و هر وسیلهٔ دیگر کار کند. Understandable یعنی متن و رفتار صفحه روشن باشد. Robust یعنی کد درست باشد تا مرورگرها و ابزارهای کمکی آن را بفهمند.",
+      "exampleTitle": "یک مثال برای هر اصل",
+      "steps": [
+        "<img src=\"chart.png\" alt=\"Sales rose 20% in 2026\">   <!-- Perceivable -->",
+        "<button onclick=\"save()\">Save</button>             <!-- Operable -->",
+        "<label for=\"phone\">Phone number</label>",
+        "<input id=\"phone\" type=\"tel\">                      <!-- Understandable -->",
+        "<ul><li>Valid, closed tags</li></ul>               <!-- Robust -->"
+      ]
+    },
+    {
+      "title": "سطح‌ها و کنتراست رنگ",
+      "text": "هر قاعدهٔ WCAG یک سطح دارد. بیشتر قانون‌ها و سازمان‌ها سطح AA را می‌خواهند. مثلاً در سطح AA کنتراست متن عادی باید دست‌کم 4.5:1 باشد و در سطح AAA دست‌کم 7:1.",
+      "exampleTitle": "کنتراست با CSS",
+      "steps": [
+        ".note  { color: #767676; background: #ffffff; }  /* 4.5:1 -> AA */",
+        ".body  { color: #595959; background: #ffffff; }  /* 7:1 -> AAA */",
+        ".faint { color: #bbbbbb; background: #ffffff; }  /* too low: fails AA */"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "بیشتر سازمان‌ها کدام سطح WCAG را هدف می‌گیرند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "AA",
+      "A",
+      "AAA"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در POUR حرف O یعنی Operable: صفحه باید با کیبورد هم کار کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کمترین کنتراست متن عادی در سطح AA چقدر است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "4.5:1",
+        "7:1",
+        "2:1"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "نام کوتاه رهنمود جهانی دسترسی‌پذیری وب چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "WCAG",
+        "wcag"
+      ]
+    }
+  ]
+}

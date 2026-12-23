@@ -1,0 +1,88 @@
+{
+  "title": "آیکونونه او د متن انځور",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "هغه تڼۍ چې یوازې آیکون لري د پردې لوستونکي لپاره بې‌نومه ده. په aria-label ورته نوم ورکړه، او متن هېڅکله د انځور په بڼه مه ږده.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "aria-label",
+      "meaning": "هغه نوم چې د پردې لوستونکی یې د یوه بې‌متنه عنصر لپاره لولي"
+    },
+    {
+      "emoji": "🙈",
+      "term": "aria-hidden=\"true\"",
+      "meaning": "د ښکلا آیکون د پردې له لوستونکي پټوي"
+    },
+    {
+      "emoji": "🔤",
+      "term": "د متن انځور",
+      "meaning": "هغه انځور چې متن پکې لیکل شوی او نه ښه لویېږي، نه ژباړل کېږي او نه لټول کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د آیکون تڼۍ",
+      "text": "که تڼۍ یوازې یو آیکون لري، په aria-label ورته نوم ورکړه. که آیکون د متن تر څنګ وي، آیکون په aria-hidden پټ کړه څو د پردې لوستونکی یو شی دوه ځله ونه لولي.",
+      "exampleTitle": "آیکونونو ته نوم ورکول",
+      "steps": [
+        "<button aria-label=\"Search\">",
+        "  <svg aria-hidden=\"true\" focusable=\"false\">...</svg>",
+        "</button>",
+        "<button><span aria-hidden=\"true\">🗑️</span> Delete</button>",
+        "<button>🔍</button>   <!-- wrong: no name -->"
+      ]
+    },
+    {
+      "title": "متن انځور مه کوه",
+      "text": "په انځور کې متن د زوم پر مهال تت کېږي، رنګ یې نه بدلېږي، د پردې لوستونکی یې نه لولي او په ورو انټرنېټ کې ناوخته خلاصېږي. اصلي متن ولیکه او په CSS یې ښکلی کړه.",
+      "exampleTitle": "د متن انځور پر ځای",
+      "steps": [
+        "<img src=\"sale-banner.png\" alt=\"50% off all courses\">   <!-- avoid -->",
+        "<p class=\"banner\">50% off all courses</p>               <!-- better -->",
+        ".banner { font-size: 2rem; font-weight: bold; color: #ffffff; background: #b3261e; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "هغه تڼۍ چې یوازې د لټون آیکون لري څنګه نوم واخلي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "aria-hidden=\"true\"",
+      "aria-label=\"Search\"",
+      "class=\"search\""
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د پردې لوستونکی په انځور کې متن د عادي متن په څېر لولي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه آیکون چې د Delete کلمې تر څنګ راغلی څه ته اړتیا لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "aria-label=\"Delete\"",
+        "aria-hidden=\"true\"",
+        "alt=\"icon\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه ځانګړنه بې‌متنه تڼۍ ته نوم ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "aria-label"
+      ]
+    }
+  ]
+}

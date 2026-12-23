@@ -1,7 +1,8 @@
 // <Live3D who="barfi" moment="lessonComplete" still={...} />: a character moment drawn in real 3D. The `still` picture
-// shows only where 3D truly can't run (reduced motion, no WebGL, no model, or the browser keeps taking WebGL away);
-// a slow or failed download, a busy moment (too many stages) or a lost context waits and tries again, with the box
-// kept empty meanwhile, so a slow phone network never leaves a character as a flat picture. Never a picture moved
+// stands in where 3D truly can't run (reduced motion, no WebGL, no model, or the browser keeps taking WebGL away);
+// a slow or failed download, a busy moment (too many stages) or a lost context waits and tries again. While it waits,
+// the character's picture shows (at once on a weak network, else after WAIT_STILL_MS), so nothing on screen is ever
+// held up by a download; the 3D takes over when it is ready. Never a picture moved
 // with CSS. three.js loads only when the 3D path is taken (CharacterStage's own chunk).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { reducedMotion } from "../lib/fx";
@@ -9,6 +10,10 @@ import { CharacterStage, characterState, type CharacterId, type StageFail } from
 import { MOMENT_MOOD, loops, type Moment } from "./moments";
 import type { Mood } from "./moods";
 import { modelName } from "./support";
+import { weakNet } from "../lib/weaknet";
+
+/** How long a 3D moment stays empty while its model loads before the picture stands in (a normal network). */
+export const WAIT_STILL_MS = 1200;
 
 export interface Live3DProps {
   who: CharacterId;
@@ -51,6 +56,13 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
   const [attempt, setAttempt] = useState(0);
   const tries = useRef(0), lost = useRef(0);
   const [near, setNear] = useState(true);
+  // waiting for the 3D: show the picture now on a weak network, or after a short pause on a normal one
+  const [waitStill, setWaitStill] = useState(weakNet);
+  useEffect(() => {
+    if (phase !== "wait" || waitStill) return;
+    const t = window.setTimeout(() => setWaitStill(true), WAIT_STILL_MS);
+    return () => window.clearTimeout(t);
+  }, [phase, waitStill]);
 
   // Only boxes on or near the screen hold a WebGL context (a long home path has a guide per chapter).
   useEffect(() => {
@@ -105,7 +117,8 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
   return (
     <span ref={box} className={`live3d ${on3d ? "is-3d" : phase === "still" ? "is-still" : "is-wait"} ${className}`} data-who={who} data-mood={m} aria-label={label} {...(label && !onTap ? { role: "img" } : {})} {...tap}>
       {on3d && near ? <CharacterStage key={attempt} who={who} mood={m} play={play} loop={loop ?? loops(m)} frame={frame} confetti={confetti} outfit={outfit} nod={nod} onFail={onFail} />
-        : on3d || phase === "wait" ? <span className="char-stage is-wait" aria-hidden="true" />
+        : (on3d || phase === "wait") && !waitStill ? <span className="char-stage is-wait" aria-hidden="true" />
+          : on3d || phase === "wait" ? (still ?? <StillArt src={portrait(who)} />)
           : still ?? (pending ? <StillArt src={portrait(who)} /> : null)}
     </span>
   );

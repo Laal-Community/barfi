@@ -2,6 +2,7 @@
 // they use) are saved on the device, so they still open after the connection drops, even if the browser has thrown
 // away its cache. In the Android app every lesson already ships inside the APK; the saved copy is the second safety net.
 import { create } from "zustand";
+import { weakNet } from "./weaknet";
 import type { CourseId, Lang, Lesson, UnitFile } from "../content/schema";
 import type { Course } from "../content";
 import { pathItems, doneChecker, currentItemId, type PathItem } from "./path";
@@ -126,8 +127,7 @@ export async function prepareOffline(courseId: CourseId, lang: Lang, completed: 
     useOffline.setState({ course: key(courseId, lang), items: pack.items });
     // Warm the website's caches with the guide pictures and the lesson sounds (the service worker keeps them).
     // Not in the Android app (they ship in the APK) and not when the phone asks to save data.
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (isNative() || conn?.saveData) return pack;
+    if (isNative() || weakNet()) return pack;
     const { SOUND_FILES, SFX_VERSION } = await import("./sound");
     const base = import.meta.env.BASE_URL;
     const images = [characters.mascot.images.wave, characters.mascot.images.celebrate, characters.mascot.images.think, ...characters.guides.map((g) => g.image)]

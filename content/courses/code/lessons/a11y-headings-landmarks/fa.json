@@ -1,0 +1,87 @@
+{
+  "title": "سرخط‌ها و نشانه‌های صفحه",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "کاربر صفحه‌خوان از سرخطی به سرخط دیگر و از بخشی به بخش دیگر می‌پرد. با h1 تا h6 و header، nav، main و footer یک نقشهٔ روشن بساز.",
+  "concept": [
+    {
+      "emoji": "🔢",
+      "term": "ترتیب سرخط‌ها",
+      "meaning": "یک h1 برای موضوع اصلی، بعد h2 و h3 بدون پریدن از یک سطح"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "نشانه‌ها (landmarks)",
+      "meaning": "بخش‌های بزرگ صفحه مثل header، nav، main و footer"
+    },
+    {
+      "emoji": "📍",
+      "term": "<main>",
+      "meaning": "محتوای اصلی صفحه که فقط یک بار می‌آید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سرخط‌ها به ترتیب",
+      "text": "سرخط را برای بزرگ کردن متن به کار نبر؛ برای اندازه از CSS استفاده کن. بعد از h2 یا h2 دیگری می‌آید یا h3، نه h4.",
+      "exampleTitle": "یک درس با سرخط‌های درست",
+      "steps": [
+        "<h1>Learn HTML</h1>",
+        "  <h2>Lesson 1: Tags</h2>",
+        "    <h3>Opening and closing tags</h3>",
+        "  <h2>Lesson 2: Links</h2>",
+        "<!-- wrong: <h1> followed by <h4> -->"
+      ]
+    },
+    {
+      "title": "نقشهٔ صفحه با landmarks",
+      "text": "صفحه‌خوان‌ها فهرستی از landmarks نشان می‌دهند تا کاربر یک‌راست به منو یا محتوای اصلی برود. div این کار را نمی‌کند، اما header، nav، main و footer می‌کنند.",
+      "exampleTitle": "جوړښت یک صفحه",
+      "steps": [
+        "<header><h1>Barfi</h1></header>",
+        "<nav aria-label=\"Main\"><a href=\"/\">Home</a> <a href=\"/courses\">Courses</a></nav>",
+        "<main>",
+        "  <h2>Today's lesson</h2>",
+        "</main>",
+        "<footer>© 2026 Barfi</footer>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "بعد از یک h2، زیربخش آن چه سرخطی می‌گیرد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "زیربخش یک h4 می‌گیرد و h3 را جا می‌اندازیم",
+      "زیربخش دوباره یک h1 می‌گیرد",
+      "زیربخش یک h3 می‌گیرد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یک صفحه باید فقط یک عنصر main داشته باشد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "منوی پیوندهای اصلی سایت را داخل عنصر nav می‌گذاریم تا صفحه‌خوان آن را بشناسد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام عنصر محتوای اصلی صفحه را دربر می‌گیرد؟ (بدون < >)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "main",
+        "<main>"
+      ]
+    }
+  ]
+}

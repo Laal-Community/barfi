@@ -10,7 +10,7 @@
 .ide-status.s-lite i { background: #9aa6ba; }
 @keyframes ide-pulse { 50% { opacity: .35; } }
 .ide-icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.ide-icon-btn svg { width: 18px; height: 18px; }
+.ide-icon-btn .icon { width: 18px; height: 18px; }
 .ide-chip { border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: var(--fs-sm, .85rem); cursor: pointer; }
 .ide-examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; animation: ide-drop .22s cubic-bezier(.2, .9, .3, 1.2) both; }
 .ide-examples button { text-align: start; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
@@ -22,7 +22,7 @@
 .ide-tab { flex: 0 0 auto; padding: 7px 12px; border-radius: 10px 10px 0 0; border: 0; background: var(--soft); color: var(--muted); font: 700 .8rem/1 ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
 .ide-tab.active { background: var(--ide-bg); color: #ffd43b; }
 .ide-tab.add, .ide-tab.del { font-size: 1rem; padding: 4px 12px; }
-.ide-tab.del svg { width: 12px; height: 12px; }
+.ide-tab.del .icon { width: 12px; height: 12px; }
 
 .ide-editor { display: flex; height: min(46vh, 380px); background: var(--ide-bg); border-radius: 0 14px 14px 14px; overflow: hidden; border: 1px solid var(--ide-line); }
 .ide-gutter { flex: 0 0 auto; padding: 12px 8px 12px 10px; overflow: hidden; text-align: right; color: #4c5b78; background: #0c1320; user-select: none; }
