@@ -41,7 +41,7 @@ describe("software engineering sub-courses", () => {
   });
   it("jumps to a sub-course over what it needs only", () => {
     const j = jumpItem(code, items, idx("algo"), doneChecker(items, all("intro")))!;
-    expect(new Set(j.covers)).toEqual(new Set(all("ds")));
+    expect(j.kind === "exam" && new Set(j.covers)).toEqual(new Set(all("ds")));
     expect(jumpItem(code, items, idx("web"), doneChecker(items, all("intro")))).toBeNull();
   });
 });
