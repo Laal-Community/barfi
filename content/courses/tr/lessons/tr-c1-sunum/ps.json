@@ -21,7 +21,7 @@
     {
       "emoji": "❔",
       "term": "sorularınızı alabilirim",
-      "meaning": "ستاسو پوښتنې اخیستلی شم"
+      "meaning": "ستاسو پوښتنو ته ځواب درکولی شم"
     }
   ],
   "sections": [
@@ -40,7 +40,7 @@
         },
         {
           "text": "Şimdi sorularınızı alabilirim.",
-          "meaning": "اوس ستاسو پوښتنې اخیستلی شم."
+          "meaning": "اوس کولای شم ستاسو پوښتنو ته ځواب ووایم."
         }
       ]
     }
@@ -60,7 +60,7 @@
   "practice": [
     {
       "type": "mcq",
-      "prompt": "«ګراف» په ترکي کوم دی؟",
+      "prompt": "«ګراف» ته په ترکي کې څه وایي؟",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "options": [
@@ -78,7 +78,7 @@
       "speak": "sorularınızı alabilirim",
       "options": [
         "وړاندې کول، پرزنټېشن",
-        "ستاسو پوښتنې اخیستلی شم",
+        "ستاسو پوښتنو ته ځواب درکولی شم",
         "ګراف"
       ],
       "answer": 1
@@ -93,7 +93,7 @@
     },
     {
       "type": "tf",
-      "prompt": "«Şimdi sorularınızı alabilirim.» یعنې «اوس ستاسو پوښتنې اخیستلی شم.».",
+      "prompt": "«Şimdi sorularınızı alabilirim.» یعنې «اوس کولای شم ستاسو پوښتنو ته ځواب ووایم.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "speak": "Şimdi sorularınızı alabilirim.",

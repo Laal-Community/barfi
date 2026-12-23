@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«له وېرې کنګل کېدل» په ترکي کوم دی؟",
+      "prompt": "«له وېرې کنګل کېدل» ته په ترکي کې څه وایي؟",
       "options": [
         "göz atmak",
         "eli ayağı buz kesmek",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«متل» په ترکي کوم دی؟",
+      "prompt": "«متل» ته په ترکي کې څه وایي؟",
       "options": [
         "atasözü",
         "Damlaya damlaya göl olur.",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پام راګرځول» په ترکي کوم دی؟",
+      "prompt": "«پام راګرځول» ته په ترکي کې څه وایي؟",
       "options": [
         "karar vermek",
         "dikkat çekmek",

@@ -41,7 +41,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«لامبو وهلای شم» په ترکي کوم دی؟",
+      "prompt": "«لامبو وهلای شم» ته په ترکي کې څه وایي؟",
       "options": [
         "yüzebilirim",
         "yapabilirim",
@@ -62,7 +62,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«غواړم واخلم» په ترکي کوم دی؟",
+      "prompt": "«غواړم واخلم» ته په ترکي کې څه وایي؟",
       "options": [
         "istiyorum",
         "almak istiyorum",
@@ -83,7 +83,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«بیا یې ویلای شئ؟» په ترکي کوم دی؟",
+      "prompt": "«بیا یې ویلای شئ؟» ته په ترکي کې څه وایي؟",
       "options": [
         "tekrar edebilir misiniz?",
         "lütfen",

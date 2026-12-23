@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«سلاته» په ترکي کوم دی؟",
+      "prompt": "«سلاته» ته په ترکي کې څه وایي؟",
       "options": [
         "salata",
         "patates",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«وږی شوم» په ترکي کوم دی؟",
+      "prompt": "«وږی شوم» ته په ترکي کې څه وایي؟",
       "options": [
         "kahvaltı",
         "akşam yemeği",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پیسې» په ترکي کوم دی؟",
+      "prompt": "«پیسې» ته په ترکي کې څه وایي؟",
       "options": [
         "istiyorum",
         "pazar",

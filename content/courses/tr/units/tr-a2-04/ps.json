@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د تضمین پیسې» په ترکي کوم دی؟",
+      "prompt": "«د تضمین پیسې» ته په ترکي کې څه وایي؟",
       "options": [
         "depozito",
         "kira",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«په خوښۍ سره» په ترکي کوم دی؟",
+      "prompt": "«په خوښۍ سره» ته په ترکي کې څه وایي؟",
       "options": [
         "davet etmek",
         "memnuniyetle",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ځنډول» په ترکي کوم دی؟",
+      "prompt": "«ځنډول» ته په ترکي کې څه وایي؟",
       "options": [
         "randevu",
         "ertelemek",

@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«درمل» په ترکي کوم دی؟",
+      "prompt": "«درمل» ته په ترکي کې څه وایي؟",
       "options": [
         "başım ağrıyor",
         "ilaç",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«اړین» په ترکي کوم دی؟",
+      "prompt": "«اړین» ته په ترکي کې څه وایي؟",
       "options": [
         "gitmeliyim",
         "gerek",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«درملتون» په ترکي کوم دی؟",
+      "prompt": "«درملتون» ته په ترکي کې څه وایي؟",
       "options": [
         "acil servis",
         "reçete",
