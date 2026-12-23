@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- پښتو: ۲۶ اصلاح د اصلي ویونکي له خوا د الماني کورس په متنونو کې (لکه «سهار مو په خیر»، «تفریح»).
+- Pashto: 26 native-speaker corrections in the German course (e.g. «سهار مو په خیر», «تفریح»).
+
 ## [0.17.8] - 2026-12-23
 
 ### Added
