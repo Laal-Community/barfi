@@ -44,7 +44,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«مسؤلیت» په الماني کوم دی؟",
+      "prompt": "«مسؤلیت» ته په الماني کې څه وایي؟",
       "options": [
         "die Gerechtigkeit",
         "ethisch vertretbar",
@@ -65,7 +65,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«په شواهدو ثابتول» په الماني کوم دی؟",
+      "prompt": "«په شواهدو ثابتول» ته په الماني کې څه وایي؟",
       "options": [
         "die Studie",
         "die Hypothese",
@@ -86,7 +86,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د بیان آزادي» په الماني کوم دی؟",
+      "prompt": "«د بیان آزادي» ته په الماني کې څه وایي؟",
       "options": [
         "die Berichterstattung",
         "die Medienkompetenz",

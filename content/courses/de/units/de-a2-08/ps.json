@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«غوښتنه کول» په الماني کوم دی؟",
+      "prompt": "«غوښتنه کول» ته په الماني کې څه وایي؟",
       "options": [
         "beantragen",
         "das Konsulat",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ټپي» په الماني کوم دی؟",
+      "prompt": "«ټپي» ته په الماني کې څه وایي؟",
       "options": [
         "verletzt",
         "der Unfall",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پیسې لېږدول» په الماني کوم دی؟",
+      "prompt": "«پیسې لېږدول» ته په الماني کې څه وایي؟",
       "options": [
         "das Konto",
         "der Geldautomat",

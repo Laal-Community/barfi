@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ژمی» په الماني کوم دی؟",
+      "prompt": "«ژمی» ته په الماني کې څه وایي؟",
       "options": [
         "der Frühling",
         "der Winter",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ګل» په الماني کوم دی؟",
+      "prompt": "«ګل» ته په الماني کې څه وایي؟",
       "options": [
         "der Berg",
         "die Blume",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ورېځ» په الماني کوم دی؟",
+      "prompt": "«ورېځ» ته په الماني کې څه وایي؟",
       "options": [
         "der Grad",
         "warm",

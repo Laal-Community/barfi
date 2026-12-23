@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«جاکټ» په الماني کوم دی؟",
+      "prompt": "«جاکټ» ته په الماني کې څه وایي؟",
       "options": [
         "die Jacke",
         "das Hemd",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«خولۍ» په الماني کوم دی؟",
+      "prompt": "«خولۍ» ته په الماني کې څه وایي؟",
       "options": [
         "tragen",
         "der Mantel",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«هوا» په الماني کوم دی؟",
+      "prompt": "«هوا» ته په الماني کې څه وایي؟",
       "options": [
         "die Sonne",
         "der Schnee",

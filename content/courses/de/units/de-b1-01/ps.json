@@ -44,7 +44,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«تجربه» په الماني کوم دی؟",
+      "prompt": "«تجربه» ته په الماني کې څه وایي؟",
       "options": [
         "die Erfahrung",
         "Ich bin gereist",
@@ -65,7 +65,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«مجبور و» په الماني کوم دی؟",
+      "prompt": "«مجبور و» ته په الماني کې څه وایي؟",
       "options": [
         "musste",
         "war",
@@ -86,7 +86,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«دوه اونۍ مخکې» په الماني کوم دی؟",
+      "prompt": "«دوه اونۍ مخکې» ته په الماني کې څه وایي؟",
       "options": [
         "seit",
         "vor zwei Wochen",
