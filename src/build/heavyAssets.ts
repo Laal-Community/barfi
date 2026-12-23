@@ -1,14 +1,12 @@
-// Which files the Android app does NOT ship inside the APK (to keep its download small) but downloads in the
-// background on first open and keeps on the phone (src/lib/assetStore.ts): the characters' 3D models and face
-// textures. Everything else ships in the APK, including all the launch splash needs to play offline on the very first
-// launch (its 3D Barfi, his splash faces, the splash fonts, three.js and the splash scene code) and the characters'
-// 2D pictures (img/char-*.webp, the mascot art), shown standing still until the 3D has arrived.
-// Paths are relative to the web root, with "/" separators: "3d/saad.glb", "3d/faces/saad-face-grin.jpg".
+// The characters' 3D models and face textures ("3d/saad.glb", "3d/faces/saad-face-grin.jpg"). Owner decision (Dec 23
+// 2026): the Android app ships ALL of them inside the APK, with the splash's own 3D, so every character is 3D from the
+// first open, offline, with no download after install. asset-manifest.json still lists them with size and SHA-256.
+// Paths are relative to the web root, with "/" separators.
 
 /** The splash's own 3D files: always in the APK. */
 export const SPLASH_3D = /^3d\/(splash\/|faces\/barfi-splash-face-)/;
 
-/** A file the Android app downloads after install instead of shipping it. */
+/** A character 3D file (not the splash's own); shipped in the APK like everything else. */
 export const isHeavyAsset = (rel: string): boolean => /^3d\//.test(rel) && !SPLASH_3D.test(rel);
 
 /** The file the app reads to know what to download: its path, size and SHA-256 (hex), per heavy file. */

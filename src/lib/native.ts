@@ -37,14 +37,10 @@ async function openUrl(url: string) {
 
 export async function startNative() {
   document.documentElement.classList.add("native");
-  // The characters' 3D is not in the APK: the phone's copy is read now and whatever is missing downloads in the
-  // background, signed in or not, without holding anything up (lib/assetStore.ts).
-  void import("./assetStore").then(async (a) => {
-    const env = await a.nativeAssetEnv();
-    await a.loadLocal(env);
-    void a.syncAssets(env);
-    for (const ev of ["online", "barfi:resume"]) window.addEventListener(ev, a.nudgeAssets);
-  }).catch(() => {});
+  // Every character's 3D now ships inside the APK (owner decision, Dec 23 2026). Versions 0.17.5/0.17.6 downloaded it
+  // after install into Directory.Data/barfi-assets: that copy is no longer used, so free the space once.
+  void import("@capacitor/filesystem").then(({ Filesystem, Directory }) =>
+    Filesystem.rmdir({ path: "barfi-assets", directory: Directory.Data, recursive: true })).catch(() => {});
   // Server-trusted time: the phone's monotonic counter (lib/nativeClock), read now and again on every resume.
   const clock = import("./nativeClock").then((m) => m.refreshNativeClock()).catch(() => false);
   App.addListener("backButton", () => {

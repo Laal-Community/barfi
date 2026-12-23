@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **همهٔ شخصیت‌های سه‌بعدی داخل برنامه** (تصمیم مالک): مدل‌ها و چهره‌های سه‌بعدی هر پنج شخصیت دوباره داخل APK هستند؛ دیگر چیزی پس از نصب دانلود نمی‌شود.
+- **Every character's 3D ships inside the APK** (owner decision): the 3D models and faces of all five characters are
+  bundled again (about 14 MB), so every character is 3D from the first open, offline. The background download after
+  install (`lib/assetStore.ts`) is removed, and the copy older versions downloaded is deleted once to free space.
+  `scripts/check-offline-assets.ts` now fails the APK build if any character's 3D is missing.
+
 ## [0.17.6] - 2026-12-23
 
 نسخهٔ اندروید 1706. نمای تازهٔ برفی به برنامه می‌آید: حالت تاریک سرمه‌ای، بازخورد نرم‌تر پاسخ‌ها، دوستان سه‌بعدی در صفحه‌های خالی و قفسهٔ جایزه‌ها در پروفایل.

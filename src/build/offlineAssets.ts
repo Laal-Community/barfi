@@ -1,7 +1,6 @@
 // Checks that a build can run the launch splash and show every character offline, from its own files only (the
 // Android app's bundle: scripts/check-offline-assets.ts after `npm run build:android`; the tests run the same checks
 // on the sources). Pure functions over file lists and text, so they need no build to test.
-import { isHeavyAsset } from "./heavyAssets.ts";
 
 /** An absolute URL (another site, a CDN, the website itself) pointing at an asset file. */
 export const REMOTE_ASSET = /(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}(?::\d+)?\/[^\s"'`)<>]*\.(?:glb|gltf|bin|jpe?g|png|webp|avif|ktx2|basis|mp3|ogg|wav|m4a|woff2?|ttf|otf|wasm)\b/gi;
@@ -21,6 +20,10 @@ export const SPLASH_REQUIRED = [
   ...["neutral", "blink", "surprised", "smile", "smile_blink", "grin", "grin_blink"].map((f) => `3d/faces/barfi-splash-face-${f}.jpg`),
   "img/splash-barfi.webp",
 ];
+/** Every character's 3D model and faces the Android app must carry inside the APK (owner decision, Dec 23 2026). */
+export const CHARACTERS_3D = ["barfi", "saad", "zaid", "gulnaz", "aida"];
+export const CHARACTER_FACES = ["neutral", "blink", "smile", "smile_blink", "grin", "grin_blink", "laugh", "sad", "sad_blink", "surprised"];
+export const CHARACTER_3D_REQUIRED = CHARACTERS_3D.flatMap((c) => [`3d/${c}.glb`, ...CHARACTER_FACES.map((f) => `3d/faces/${c}-face-${f}.jpg`)]);
 /** Chunk name prefixes (assets/<name>-<hash>.js) the splash's 3D needs. */
 export const SPLASH_CHUNKS = ["splashScene", "three.module", "faceController"];
 
@@ -28,7 +31,7 @@ export interface BundleProblem { file: string; problem: string }
 
 /**
  * Problems in a built bundle (`files`: every path relative to its root; `read` gives a text file's content): splash
- * files missing, a heavy file shipped when it should be downloaded (android), the character pictures missing, or a
+ * files missing, any character 3D missing from the APK (android), the character pictures missing, or a
  * remote asset URL in its HTML, JS or CSS.
  */
 export function checkBundle(files: string[], read: (rel: string) => string, opts: { android: boolean }): BundleProblem[] {
@@ -39,7 +42,11 @@ export function checkBundle(files: string[], read: (rel: string) => string, opts
   if (!files.some((f) => /^fonts\/splash\/.+\.woff2$/.test(f))) out.push({ file: "fonts/splash/*.woff2", problem: "splash fonts missing" });
   for (const who of ["barfi-wave", "char-saad", "char-zaid", "char-gulnaz", "char-aida"]) if (!has.has(`img/${who}.webp`)) out.push({ file: `img/${who}.webp`, problem: "character picture missing" });
   if (!has.has("asset-manifest.json")) out.push({ file: "asset-manifest.json", problem: "asset manifest missing" });
-  if (opts.android) for (const f of files) if (isHeavyAsset(f)) out.push({ file: f, problem: "heavy file shipped in the APK (it downloads after install)" });
+  if (opts.android) {
+    for (const f of CHARACTER_3D_REQUIRED) if (!has.has(f)) out.push({ file: f, problem: "character 3D missing from the APK" });
+    const m = files.includes("asset-manifest.json") ? (JSON.parse(read("asset-manifest.json")) as { files?: Record<string, unknown> }).files ?? {} : {};
+    for (const f of Object.keys(m)) if (!has.has(f)) out.push({ file: f, problem: "character 3D missing from the APK" });
+  }
   for (const f of files.filter((x) => /\.(html|js|css|json)$/.test(x) && x !== "asset-manifest.json" && !/^(privacy|terms)\//.test(x))) {
     for (const u of remoteAssetUrls(read(f))) out.push({ file: f, problem: `remote asset URL: ${u}` });
   }
