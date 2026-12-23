@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.6] - 2026-12-23
+
+نسخهٔ اندروید 1706. نمای تازهٔ برفی به برنامه می‌آید: حالت تاریک سرمه‌ای، بازخورد نرم‌تر پاسخ‌ها، دوستان سه‌بعدی در صفحه‌های خالی و قفسهٔ جایزه‌ها در پروفایل.
+Android versionCode 1706. Brings the visual refresh (#92) to the app.
+
+### Changed
+- **نمای تازه** (#92): نشانه‌های طراحی یکسان، حالت تاریک سرمه‌ای، بازخورد آرام‌تر پاسخ با سر تکان دادنِ سه‌بعدی، دوستان سه‌بعدی در صفحه‌های بارگذاری، خالی و خطا، قفسهٔ جایزه‌ها در پروفایل و بودجهٔ حرکت.
+- **Visual refresh** (#92): shared design tokens, a navy night dark mode, gentler answer feedback with a 3D nod, 3D
+  friends on loading, empty and error screens, a trophy shelf on Profile, and a motion budget.
+
 ## [0.17.5] - 2026-12-22
 
 نسخهٔ اندروید 1705. برنامهٔ کوچک‌تر که سه‌بعدیِ شخصیت‌ها را پس از نصب دانلود می‌کند، صفحهٔ ورود تازه با کوه‌های برفی، اصلاح متن‌های پشتو، زمانِ مطمئن از سرور و هفته‌ای که از شنبه آغاز می‌شود به برنامه می‌آید.
