@@ -28,9 +28,8 @@ export const liveStages = () => stages;
 /**
  * "3d": the character can be drawn (WebGL works, the model is there and parses). "still": it never can on this page
  * (no WebGL, or no model file). "retry": it could not be got ready just now (a download that failed on a slow network,
- * a parse that failed under memory pressure); ask again a little later. "pending": the Android app has not finished
- * downloading this character's 3D yet (lib/assetStore.ts): show its picture standing still; the next screen that asks
- * after the download draws it in 3D. Only "3d" and "still" are remembered.
+ * a parse that failed under memory pressure); ask again a little later. "pending": the model is not available yet (no longer
+ * happens: every character's 3D ships in the APK since Dec 23 2026); show its picture standing still. Only "3d" and "still" are remembered.
  */
 export type CharacterState = "3d" | "still" | "retry" | "pending";
 

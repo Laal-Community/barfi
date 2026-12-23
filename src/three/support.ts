@@ -1,9 +1,6 @@
 // What the 3D stages need to know before loading three.js: is WebGL there, is this a cheap phone, and does a
 // character's GLB exist yet. Nothing here imports three.js, so the main bundle stays small.
 
-import { isNative } from "../lib/platform";
-import { isHeavyAsset } from "../build/heavyAssets";
-import { localAssetUrl, modelReady } from "../lib/assetStore";
 
 let webgl: boolean | null = null;
 
@@ -38,15 +35,13 @@ export const modelName = (who: string) => MODEL_FILE[who] ?? who;
 
 /**
  * Where a file under public/ is loaded from ("3d/saad.glb"). On the website, and for everything the Android app ships
- * in its APK, the app's own copy (a relative path, never another site). The characters' 3D (src/build/heavyAssets.ts)
- * is not in the APK: there it is the phone's downloaded copy (lib/assetStore.ts), the same path while it is not.
+ * in its APK (all the characters' 3D included), the app's own copy: a relative path, never another site.
  */
 export function assetUrl(rel: string): string {
-  if (isNative() && isHeavyAsset(rel)) { const u = localAssetUrl(rel); if (u) return u; }
   return `${import.meta.env.BASE_URL ?? "/"}${rel}`;
 }
-/** Can this model be drawn now? Always on the website; in the Android app once its files have downloaded. */
-export const modelAvailable = (who: string): boolean => !isNative() || modelReady(modelName(who));
+/** Can this model be drawn now? Always: the website serves it and the Android app carries it in the APK. */
+export const modelAvailable = (_who: string): boolean => true;
 /** Where a character's rigged model lives: public/3d/<model>.glb (see MODEL_FILE). */
 export const glbUrl = (who: string) => assetUrl(`3d/${modelName(who)}.glb`);
 /** A face texture file in public/3d/faces/ ("barfi-face-grin.jpg"). */

@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   pull_request:
-    paths: ["android/**", "capacitor.config.ts", "package.json", "src/build/**", "src/lib/assetStore.ts", "scripts/check-offline-assets.ts", "vite.config.ts", ".github/workflows/android-debug.yml"]
+    paths: ["android/**", "capacitor.config.ts", "package.json", "src/build/**", "scripts/check-offline-assets.ts", "vite.config.ts", ".github/workflows/android-debug.yml"]
 
 jobs:
   apk:

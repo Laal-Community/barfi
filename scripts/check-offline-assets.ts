@@ -1,6 +1,6 @@
 // node scripts/check-offline-assets.ts [dir] [--android]
 // Fails when a built bundle (default: the Android app's, android/app/src/main/assets/public) is missing what the
-// launch splash needs offline, ships a character file that should download after install, or loads any asset from
+// launch splash needs offline, is missing any character's 3D (Android), or loads any asset from
 // another site or a CDN (src/build/offlineAssets.ts). Run by CI after `npm run build:android`.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -18,4 +18,4 @@ if (problems.length) {
   console.error(`${problems.length} problem(s) in ${dir} (${files.length} files, ${mb} MB)`);
   process.exit(1);
 }
-console.log(`✓ ${dir}: ${files.length} files, ${mb} MB; the splash plays offline, no remote asset URLs${android ? ", no character 3D in the bundle" : ""}`);
+console.log(`✓ ${dir}: ${files.length} files, ${mb} MB; the splash plays offline, no remote asset URLs${android ? ", every character's 3D inside" : ""}`);
