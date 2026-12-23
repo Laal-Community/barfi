@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.8] - 2026-12-23
+
 ### Added
 - **دورهٔ زبان آلمانی از صفر تا C1** به دری و پښتو: الفبا، اوملاوت‌ها و ß و کلمه‌های اول (A0)، بعد A1 تا C1 با همان درس‌ها، مرورها، امتحان‌ها، جمله‌ها و متن‌های خواندنی دورهٔ انگلیسی؛ تلفظ با صدای آلمانی دستگاه (de-DE)، تمرین شنیدن و گفتن، کلمه‌های یادگرفته، ماموریت‌ها، گواهی‌نامه‌ها و تعیین سطح در شروع (از صفر، یا از A1 برای کسی که کمی آلمانی بلد است).
 - **German course from zero to C1** in Dari and Pashto (`content/courses/de`, built by `scripts/build_de.py` from
