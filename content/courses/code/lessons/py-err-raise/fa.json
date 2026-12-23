@@ -1,0 +1,91 @@
+{
+  "title": "KeyError و ساختن خطا با raise",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "گاهی Python خطا می‌دهد و گاهی خودت باید خطا بدهی. با raise به کسی که تابعت را صدا می‌زند بگو ورودی درست نیست.",
+  "concept": [
+    {
+      "emoji": "🔑",
+      "term": "KeyError",
+      "meaning": "خطایی که وقتی کلیدی در dict نیست رخ می‌دهد"
+    },
+    {
+      "emoji": "🚨",
+      "term": "raise",
+      "meaning": "دستوری که خودت یک خطا را ایجاد می‌کند"
+    },
+    {
+      "emoji": "💬",
+      "term": "پیام خطا",
+      "meaning": "متنی که توضیح می‌دهد چه چیزی اشتباه است"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلیدی که نیست",
+      "text": "اگر کلیدی را بخواهی که در dict نیست، KeyError می‌گیری. می‌توانی آن را با except بگیری، یا با get یک مقدار جایگزین بدهی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "prices = {\"rice\": 120, \"tea\": 80}",
+        "try:",
+        "    print(prices[\"sugar\"])",
+        "except KeyError:",
+        "    print(\"No such item\")",
+        "prices.get(\"sugar\", 0)    # 0"
+      ]
+    },
+    {
+      "title": "خطای خودت",
+      "text": "وقتی تابع ورودی نادرست می‌گیرد، بهتر است با raise خطا بدهد تا اینکه جواب غلط برگرداند. پیامی که داخل قوس می‌نویسی در خط آخر خطا دیده می‌شود.",
+      "exampleTitle": "بررسی سن",
+      "steps": [
+        "def set_age(age):",
+        "    if age < 0:",
+        "        raise ValueError(\"age cannot be negative\")",
+        "    return age",
+        "set_age(-3)   # ValueError: age cannot be negative"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر prices = {\"rice\": 120} باشد، prices[\"tea\"] چه می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "خطای KeyError می‌دهد",
+      "عدد ۰ را برمی‌گرداند",
+      "None را برمی‌گرداند"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "prices.get(\"tea\", 0) وقتی کلید tea نباشد، ۰ برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه خودت یک خطا ایجاد می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "raise"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "در except ValueError as e، دستور print(e) چه چیزی چاپ می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "نام فایل",
+        "پیام خطا",
+        "شمارهٔ خط"
+      ],
+      "answer": 1
+    }
+  ]
+}

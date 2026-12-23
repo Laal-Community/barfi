@@ -1,0 +1,89 @@
+{
+  "title": "تاریخ و ساعت با datetime",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "چند روز تا امتحان مانده؟ ده روز بعد چه تاریخی است؟ datetime این حساب‌ها را بدون اشتباه انجام می‌دهد.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "date",
+      "meaning": "یک روز مشخص با سال، ماه و روز"
+    },
+    {
+      "emoji": "⏱️",
+      "term": "timedelta",
+      "meaning": "یک مدت زمان، مثل ۱۰ روز، که می‌شود به تاریخ اضافه کرد"
+    },
+    {
+      "emoji": "🖨️",
+      "term": "strftime()",
+      "meaning": "تاریخ را به متنی با شکل دلخواه تبدیل می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "حساب با تاریخ",
+      "text": "date به‌علاوهٔ timedelta یک date تازه می‌دهد و Python خودش ماه و سال را درست حساب می‌کند. تفریق دو date یک timedelta می‌دهد و days تعداد روزهایش است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "from datetime import date, timedelta",
+        "start = date(2026, 3, 21)",
+        "print(start + timedelta(days=10))   # 2026-03-31",
+        "(date(2026, 12, 31) - start).days    # 285"
+      ]
+    },
+    {
+      "title": "تاریخ و متن",
+      "text": "strftime تاریخ را به متن تبدیل می‌کند و strptime متن را دوباره تاریخ. %Y سال چهاررقمی، %m ماه و %d روز است.",
+      "exampleTitle": "شکل دادن",
+      "steps": [
+        "from datetime import datetime",
+        "d = datetime.strptime(\"2026-03-21\", \"%Y-%m-%d\")",
+        "d.year                    # 2026",
+        "d.strftime(\"%d/%m/%Y\")    # 21/03/2026",
+        "datetime.now()            # the time right now"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "date(2026, 1, 30) + timedelta(days=3) چه می‌شود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "2026-02-02",
+      "2026-01-33",
+      "2026-02-03"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "تفریق دو date یک timedelta می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "در strftime کدام رمز سال چهاررقمی را می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "%d",
+        "%Y",
+        "%m"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلاس datetime یک مدت زمان مثل ۱۰ روز را نشان می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "timedelta"
+      ]
+    }
+  ]
+}

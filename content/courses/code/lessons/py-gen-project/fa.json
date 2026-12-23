@@ -1,0 +1,105 @@
+{
+  "title": "پروژهٔ پایانی: دفتر نمره",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "یک برنامهٔ خط فرمان بساز که نمرهٔ شاگردان را بگیرد، نشان بدهد و در فایل نگه دارد؛ با همهٔ چیزهایی که یاد گرفتی.",
+  "concept": [
+    {
+      "emoji": "📒",
+      "term": "دفتر نمره",
+      "meaning": "یک dict که نام هر شاگرد را به نمره‌اش وصل می‌کند"
+    },
+    {
+      "emoji": "💾",
+      "term": "ذخیره در JSON",
+      "meaning": "نوشتن dict در فایل تا بعد از بستن برنامه بماند"
+    },
+    {
+      "emoji": "🧭",
+      "term": "منوی خط فرمان",
+      "meaning": "حلقه‌ای که دستور کاربر را می‌گیرد و کار مناسب را انجام می‌دهد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "طرح برنامه",
+      "text": "قبل از کد، قدم‌ها را به زبان ساده بنویس. هر قدم یکی از درس‌های قبلی است: فایل، json، try، حلقه و dict.",
+      "exampleTitle": "قدم‌ها",
+      "steps": [
+        "نمره‌ها را از grades.json بخوان؛ اگر فایل نبود با dict خالی شروع کن.",
+        "دستور کاربر را بگیر: add، list یا quit.",
+        "برای add نام و نمره بگیر و نمرهٔ غیرعددی را با try رد کن.",
+        "برای quit نمره‌ها را در فایل ذخیره کن و از حلقه بیرون برو."
+      ]
+    },
+    {
+      "title": "کد کامل",
+      "text": "FileNotFoundError را می‌گیریم تا اجرای اول بدون فایل هم کار کند. ValueError نمی‌گذارد یک اشتباه تایپی برنامه را بشکند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import json",
+        "try:",
+        "    with open(\"grades.json\", encoding=\"utf-8\") as f:",
+        "        grades = json.load(f)",
+        "except FileNotFoundError:",
+        "    grades = {}",
+        "while True:",
+        "    cmd = input(\"add/list/quit: \")",
+        "    if cmd == \"add\":",
+        "        name = input(\"Name: \")",
+        "        try:",
+        "            grades[name] = int(input(\"Score: \"))",
+        "        except ValueError:",
+        "            print(\"Score must be a number\")",
+        "    elif cmd == \"list\":",
+        "        for name, score in grades.items():",
+        "            print(f\"{name}: {score}\")",
+        "    elif cmd == \"quit\":",
+        "        with open(\"grades.json\", \"w\", encoding=\"utf-8\") as f:",
+        "            json.dump(grades, f, ensure_ascii=False)",
+        "        break"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر grades.json هنوز وجود نداشته باشد، open در حالت خواندن چه خطایی می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "KeyError",
+      "ZeroDivisionError",
+      "FileNotFoundError"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در این برنامه، اگر کاربر برای نمره «abc» بنویسد، برنامه می‌شکند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "چرا نمره‌ها در فایل JSON ذخیره می‌شوند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "تا بعد از بستن برنامه باقی بمانند",
+        "تا برنامه سریع‌تر شود",
+        "تا خطاها پنهان شوند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور بعد از ذخیره، حلقهٔ while True را تمام می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "break"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "ځانګړي مېتودونه او کپسول کول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "هغه مېتودونه چې په دوو زیرکرښو پیلېږي او پای ته رسېږي ستا کلاس ته ښيي چې څنګه چاپ شي او څنګه په == پرتله شي.",
+  "concept": [
+    {
+      "emoji": "🖨️",
+      "term": "__str__",
+      "meaning": "د کاروونکي لپاره د لوستلو وړ متن چې print او str() یې کاروي"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "__eq__",
+      "meaning": "ټاکي چې دوه شیان کله په == سره برابر وګڼل شي"
+    },
+    {
+      "emoji": "🔐",
+      "term": "_name",
+      "meaning": "د نوم په پیل کې یوه زیرکرښه مانا «دننی دی، له بهر لاس مه وهه»"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د Book کلاس",
+      "text": "__repr__ د پروګرامر لپاره دقیقه بڼه ورکوي او لړلیکونه او کمانډ لاین یې کاروي. !r متن د نقل قول له نښو سره ښيي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "class Book:",
+        "    def __init__(self, title, pages):",
+        "        self.title = title",
+        "        self._pages = pages",
+        "    def __str__(self):",
+        "        return f\"{self.title} ({self._pages} pages)\"",
+        "    def __repr__(self):",
+        "        return f\"Book({self.title!r}, {self._pages})\"",
+        "    def __eq__(self, other):",
+        "        return self.title == other.title"
+      ]
+    },
+    {
+      "title": "کارول",
+      "text": "بې له __eq__، دوه شیان یوازې هغه وخت برابر دي چې په رښتیا همغه یو شی وي. په _pages کې زیرکرښه دود دی: Python لاسرسی نه بندوي، خو نورو ته وايي چې له بهر یې بدل نه کړي.",
+      "exampleTitle": "پایلې",
+      "steps": [
+        "b1 = Book(\"Python\", 120)",
+        "print(b1)                  # Python (120 pages)",
+        "print([b1])                # [Book('Python', 120)]",
+        "b1 == Book(\"Python\", 200)  # True"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "print(b1) کوم ځانګړی مېتود غږوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "__eq__",
+      "__init__",
+      "__str__"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بې له __eq__، دوه بېل شیان د یو شان ډېټا سره په == برابر ګڼل کېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د یوې ځانګړنې د نوم په پیل کې زیرکرښه (لکه _pages) څه مانا لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "Python لاسرسی بشپړ قلفوي",
+        "ځانګړنه پاکوي",
+        "دود دی، مانا «دننی دی، له بهر لاس مه وهه»"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم ځانګړی مېتود د == چلند ټاکي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "__eq__"
+      ]
+    }
+  ]
+}

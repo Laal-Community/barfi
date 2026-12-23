@@ -1,0 +1,92 @@
+{
+  "title": "*args، **kwargs او د متغیر ساحه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "فنکشن کولای شي هر شمېر ارګومانونه واخلي. همدارنګه زده کړه چې د فنکشن دننه متغیر چېرته لیدل کېږي او چېرته نه.",
+  "concept": [
+    {
+      "emoji": "✳️",
+      "term": "*args",
+      "meaning": "ټول اضافي بې نومه ارګومانونه په یوه tuple کې راټولوي"
+    },
+    {
+      "emoji": "🗃️",
+      "term": "**kwargs",
+      "meaning": "ټول اضافي نومي ارګومانونه په یوه dict کې راټولوي"
+    },
+    {
+      "emoji": "🏠",
+      "term": "سیمه‌ییز متغیر",
+      "meaning": "هغه متغیر چې د فنکشن دننه جوړېږي او له هغه بهر نه لیدل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "هر شمېر ارګومانونه",
+      "text": "د args او kwargs نومونه یوازې دود دي؛ مهم شی * او ** دي. د فنکشن دننه، args یو tuple دی او kwargs یو dict.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "def total(*nums):",
+        "    return sum(nums)",
+        "total(1, 2, 3)     # 6",
+        "def profile(**info):",
+        "    return info",
+        "profile(name=\"Maryam\", age=20)   # {\"name\": \"Maryam\", \"age\": 20}"
+      ]
+    },
+    {
+      "title": "سیمه‌ییز او عمومي",
+      "text": "بې له global، د فنکشن دننه count += 1 کرښه د UnboundLocalError تېروتنه ورکوي، ځکه Python count سیمه‌ییز ګڼي. ښه دا ده چې فنکشن ارزښت return کړي نه دا چې عمومي متغیر بدل کړي.",
+      "exampleTitle": "د عمومي متغیر بدلول",
+      "steps": [
+        "count = 0",
+        "def bump():",
+        "    global count",
+        "    count += 1",
+        "bump()",
+        "print(count)    # 1"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که def f(*args): return len(args) وي، f(4, 5, 6) څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "15",
+      "3",
+      "(4, 5, 6)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د فنکشن دننه، *args یو tuple دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "**kwargs څه راټولوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "نومي ارګومانونه په یوه dict کې",
+        "بې نومه ارګومانونه په یوه لړلیک کې",
+        "یوازې شمېرې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه فنکشن ته اجازه ورکوي چې یو عمومي متغیر بدل کړي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "global"
+      ]
+    }
+  ]
+}

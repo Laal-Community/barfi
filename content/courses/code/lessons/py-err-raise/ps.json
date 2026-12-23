@@ -1,0 +1,91 @@
+{
+  "title": "KeyError او په raise د تېروتنې جوړول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله Python تېروتنه ورکوي او کله باید پخپله تېروتنه ورکړې. په raise هغه چا ته ووایه چې ستا فنکشن غږوي چې ننوت سم نه دی.",
+  "concept": [
+    {
+      "emoji": "🔑",
+      "term": "KeyError",
+      "meaning": "هغه تېروتنه چې کله یوه کیلي په dict کې نه وي پېښېږي"
+    },
+    {
+      "emoji": "🚨",
+      "term": "raise",
+      "meaning": "هغه لارښوونه چې پخپله یوه تېروتنه جوړوي"
+    },
+    {
+      "emoji": "💬",
+      "term": "د تېروتنې پیغام",
+      "meaning": "هغه متن چې څرګندوي څه شی ناسم دی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "هغه کیلي چې نشته",
+      "text": "که داسې کیلي وغواړې چې په dict کې نه وي، KeyError اخلې. کولای شې په except یې ونیسې، یا په get یو بدیل ارزښت ورکړې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "prices = {\"rice\": 120, \"tea\": 80}",
+        "try:",
+        "    print(prices[\"sugar\"])",
+        "except KeyError:",
+        "    print(\"No such item\")",
+        "prices.get(\"sugar\", 0)    # 0"
+      ]
+    },
+    {
+      "title": "خپله تېروتنه",
+      "text": "کله چې فنکشن ناسم ننوت واخلي، ښه دا ده چې په raise تېروتنه ورکړي نه دا چې غلط ځواب ورکړي. هغه پیغام چې په قوس کې یې لیکې د تېروتنې په وروستۍ کرښه کې ښکاري.",
+      "exampleTitle": "د عمر کتنه",
+      "steps": [
+        "def set_age(age):",
+        "    if age < 0:",
+        "        raise ValueError(\"age cannot be negative\")",
+        "    return age",
+        "set_age(-3)   # ValueError: age cannot be negative"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که prices = {\"rice\": 120} وي، prices[\"tea\"] څه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "د KeyError تېروتنه ورکوي",
+      "د ۰ شمېره ورکوي",
+      "None ورکوي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "prices.get(\"tea\", 0) کله چې د tea کیلي نه وي، ۰ ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه پخپله یوه تېروتنه جوړوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "raise"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "په except ValueError as e کې، print(e) څه شی چاپوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د فایل نوم",
+        "د تېروتنې پیغام",
+        "د کرښې شمېره"
+      ],
+      "answer": 1
+    }
+  ]
+}

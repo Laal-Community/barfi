@@ -1,0 +1,91 @@
+{
+  "title": "ترتیبول او دوه اړخیز لړلیک",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "sort او sorted لړلیک ترتیبوي، خو مهم توپیر لري. د لړلیک دننه لړلیک هم یو جدول جوړوي.",
+  "concept": [
+    {
+      "emoji": "🔃",
+      "term": "sort()",
+      "meaning": "پخپله لړلیک ترتیبوي او None ورکوي"
+    },
+    {
+      "emoji": "🆕",
+      "term": "sorted()",
+      "meaning": "یو نوی ترتیب شوی لړلیک ورکوي او اصلي لړلیک نه بدلوي"
+    },
+    {
+      "emoji": "🧮",
+      "term": "دوه اړخیز لړلیک",
+      "meaning": "هغه لړلیک چې خونې یې لړلیکونه دي، لکه د جدول کرښې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "sort که sorted؟",
+      "text": "reverse=True ترتیب له لوی نه کوچني ته اړوي. د reverse() مېتود یوازې اوسنی ترتیب سرچپه کوي او هېڅ نه ترتیبوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "scores = [70, 95, 82]",
+        "sorted(scores)       # [70, 82, 95]",
+        "scores               # [70, 95, 82]",
+        "scores.sort(reverse=True)",
+        "scores               # [95, 82, 70]"
+      ]
+    },
+    {
+      "title": "جدول په لړلیک",
+      "text": "په grid[r][c] کې لومړۍ شمېره کرښه ټاکي او دوهمه شمېره ستون. په یوه حلقه د کرښو پر سر هره کرښه بېله حسابېدای شي.",
+      "exampleTitle": "د هرې کرښې جمع",
+      "steps": [
+        "grid = [[1, 2, 3], [4, 5, 6]]",
+        "grid[1][2]       # 6",
+        "len(grid)        # 2",
+        "for row in grid:",
+        "    print(sum(row))   # 6, then 15"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که grid = [[1, 2, 3], [4, 5, 6]] وي، grid[0][1] څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "2",
+      "4",
+      "[1, 2, 3]"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "که x = scores.sort() ولیکې، x له None سره برابرېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "sorted([\"Omid\", \"Aziz\", \"Zahra\"]) څه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "[\"Aziz\", \"Omid\", \"Zahra\"]",
+        "[\"Zahra\", \"Omid\", \"Aziz\"]",
+        "[\"Omid\", \"Aziz\", \"Zahra\"]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن یو نوی ترتیب شوی لړلیک ورکوي او اصلي لړلیک نه بدلوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "sorted",
+        "sorted()"
+      ]
+    }
+  ]
+}

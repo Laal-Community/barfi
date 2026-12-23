@@ -1,0 +1,94 @@
+{
+  "title": "comprehension او د کوډ ازموینه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "dict او set په یوه کرښه جوړ کړه، او په خپلکاره ازموینه ډاډه شه چې ستا کوډ له هر بدلون وروسته لا هم سم کار کوي.",
+  "concept": [
+    {
+      "emoji": "🗂️",
+      "term": "dict comprehension",
+      "meaning": "په یوه کرښه کې د dict جوړول په {کیلي: ارزښت for ...}"
+    },
+    {
+      "emoji": "🔣",
+      "term": "set comprehension",
+      "meaning": "په یوه کرښه کې د set جوړول؛ تکراري پخپله لرې کېږي"
+    },
+    {
+      "emoji": "🧪",
+      "term": "unittest",
+      "meaning": "د Python معیاري ماډیول د ازموینو د لیکلو او اجرا لپاره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "په یوه کرښه جوړول",
+      "text": "comprehension له یوه iterable نه نوی dict یا set جوړوي او if هم لرلای شي. په set کې 4 یوازې یو ځل راځي، ځکه set تکراري نه ساتي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "names = [\"Zahra\", \"Omid\", \"Aziz\"]",
+        "{n: len(n) for n in names}   # {'Zahra': 5, 'Omid': 4, 'Aziz': 4}",
+        "{len(n) for n in names}      # {4, 5}",
+        "scores = {\"Laila\": 91, \"Ahmad\": 45}",
+        "{k: v for k, v in scores.items() if v >= 50}   # {'Laila': 91}"
+      ]
+    },
+    {
+      "title": "ازموینه د unittest سره",
+      "text": "ازموینه هغه کوډ دی چې ستا کوډ ګوري. د ازموینې د مېتودونو نومونه باید په test پیل شي. فایل د test_grade.py په څېر نوم خوندي کړه او په python -m unittest یې اجرا کړه.",
+      "exampleTitle": "test_grade.py",
+      "steps": [
+        "import unittest",
+        "def grade(score):",
+        "    return \"pass\" if score >= 50 else \"fail\"",
+        "class TestGrade(unittest.TestCase):",
+        "    def test_pass(self):",
+        "        self.assertEqual(grade(70), \"pass\")",
+        "    def test_fail(self):",
+        "        self.assertEqual(grade(30), \"fail\")"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "{n % 3 for n in range(6)} څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "{0, 1, 2, 0, 1, 2}",
+      "{0, 1, 2}",
+      "[0, 1, 2, 0, 1, 2]"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "{x: x * x for x in range(3)} څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "{1: 1, 2: 4, 3: 9}",
+        "[0, 1, 4]",
+        "{0: 0, 1: 1, 2: 4}"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "په unittest کې د ازموینې د مېتودونو نومونه باید په test پیل شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "د unittest کوم مېتود د دوو ارزښتونو برابري ګوري؟ self.____(a, b)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "assertEqual",
+        "self.assertEqual"
+      ]
+    }
+  ]
+}

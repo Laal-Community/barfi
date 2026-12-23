@@ -1,0 +1,92 @@
+{
+  "title": "*args، **kwargs و دامنهٔ متغیر",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "تابع می‌تواند هر تعداد آرگومان بگیرد. همچنین یاد بگیر متغیر داخل تابع کجا دیده می‌شود و کجا نه.",
+  "concept": [
+    {
+      "emoji": "✳️",
+      "term": "*args",
+      "meaning": "همهٔ آرگومان‌های بی‌نام اضافه را در یک tuple جمع می‌کند"
+    },
+    {
+      "emoji": "🗃️",
+      "term": "**kwargs",
+      "meaning": "همهٔ آرگومان‌های با نام اضافه را در یک dict جمع می‌کند"
+    },
+    {
+      "emoji": "🏠",
+      "term": "متغیر محلی",
+      "meaning": "متغیری که داخل تابع ساخته می‌شود و بیرون آن دیده نمی‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "هر تعداد آرگومان",
+      "text": "نام‌های args و kwargs قرارداد است؛ چیزی که مهم است * و ** است. داخل تابع، args یک tuple است و kwargs یک dict.",
+      "exampleTitle": "کد",
+      "steps": [
+        "def total(*nums):",
+        "    return sum(nums)",
+        "total(1, 2, 3)     # 6",
+        "def profile(**info):",
+        "    return info",
+        "profile(name=\"Maryam\", age=20)   # {\"name\": \"Maryam\", \"age\": 20}"
+      ]
+    },
+    {
+      "title": "محلی و سراسری",
+      "text": "بدون global، خط count += 1 داخل تابع خطای UnboundLocalError می‌دهد، چون Python count را محلی می‌داند. بهتر است تابع مقدار را return کند تا اینکه متغیر سراسری را عوض کند.",
+      "exampleTitle": "تغییر متغیر سراسری",
+      "steps": [
+        "count = 0",
+        "def bump():",
+        "    global count",
+        "    count += 1",
+        "bump()",
+        "print(count)    # 1"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر def f(*args): return len(args) باشد، f(4, 5, 6) چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "15",
+      "3",
+      "(4, 5, 6)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "داخل تابع، *args یک tuple است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "**kwargs چه چیزی را جمع می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "آرگومان‌های با نام را در یک dict",
+        "آرگومان‌های بی‌نام را در یک فهرست",
+        "فقط عددها را"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه به تابع اجازه می‌دهد یک متغیر سراسری را عوض کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "global"
+      ]
+    }
+  ]
+}

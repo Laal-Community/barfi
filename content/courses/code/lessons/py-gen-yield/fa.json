@@ -1,0 +1,87 @@
+{
+  "title": "iterator و generator",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "حلقهٔ for پشت پرده چطور کار می‌کند؟ با iter و next آشنا شو و با yield تابعی بساز که مقدارها را یکی‌یکی بدهد.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "قابل پیمایش (iterable)",
+      "meaning": "هر چیزی که با for می‌شود رویش گشت، مثل list و str"
+    },
+    {
+      "emoji": "👉",
+      "term": "پیمایشگر (iterator)",
+      "meaning": "شیئی که با next عضو بعدی را می‌دهد و جایش را به یاد دارد"
+    },
+    {
+      "emoji": "🌱",
+      "term": "yield",
+      "meaning": "یک مقدار می‌دهد و تابع را تا next بعدی نگه می‌دارد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "iter و next",
+      "text": "با iter از یک فهرست یک iterator می‌سازی. هر next یک عضو می‌دهد و وقتی عضوها تمام شوند StopIteration رخ می‌دهد. for همین کار را خودش انجام می‌دهد و StopIteration را هم می‌گیرد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "nums = [10, 20]",
+        "it = iter(nums)",
+        "next(it)   # 10",
+        "next(it)   # 20",
+        "next(it)   # StopIteration"
+      ]
+    },
+    {
+      "title": "تابع generator",
+      "text": "تابعی که yield دارد generator است. صدا زدنش کد را فوراً اجرا نمی‌کند، فقط یک شیء generator می‌دهد. هر مقدار وقتی ساخته می‌شود که لازم باشد، پس برای دادهٔ خیلی بزرگ حافظهٔ کمی مصرف می‌کند.",
+      "exampleTitle": "شمارش معکوس",
+      "steps": [
+        "def countdown(n):",
+        "    while n > 0:",
+        "        yield n",
+        "        n -= 1",
+        "for x in countdown(3):",
+        "    print(x)          # 3, 2, 1",
+        "list(countdown(2))    # [2, 1]"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "با تابع countdown بالا، list(countdown(4)) چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "[4, 3, 2, 1]",
+      "[1, 2, 3, 4]",
+      "[4, 3, 2, 1, 0]"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "وقتی همهٔ عضوهای یک iterator تمام شود، next خطای StopIteration می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "صدا زدن countdown(3) به تنهایی، فوراً عددها را چاپ می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه یک تابع را به generator تبدیل می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "yield"
+      ]
+    }
+  ]
+}

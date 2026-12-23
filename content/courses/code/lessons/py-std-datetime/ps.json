@@ -1,0 +1,89 @@
+{
+  "title": "نېټه او وخت د datetime سره",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "تر ازموینې څو ورځې پاتې دي؟ لس ورځې وروسته کومه نېټه ده؟ datetime دا حسابونه بې له غلطۍ کوي.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "date",
+      "meaning": "یوه ټاکلې ورځ له کال، میاشت او ورځې سره"
+    },
+    {
+      "emoji": "⏱️",
+      "term": "timedelta",
+      "meaning": "یوه موده، لکه ۱۰ ورځې، چې نېټې ته ورزیاتېدای شي"
+    },
+    {
+      "emoji": "🖨️",
+      "term": "strftime()",
+      "meaning": "نېټه د خوښې په بڼه متن اړوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له نېټې سره حساب",
+      "text": "date جمع timedelta یوه نوې date ورکوي او Python پخپله میاشت او کال سم حسابوي. د دوو date تفریق یو timedelta ورکوي او days یې د ورځو شمېر دی.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "from datetime import date, timedelta",
+        "start = date(2026, 3, 21)",
+        "print(start + timedelta(days=10))   # 2026-03-31",
+        "(date(2026, 12, 31) - start).days    # 285"
+      ]
+    },
+    {
+      "title": "نېټه او متن",
+      "text": "strftime نېټه په متن اړوي او strptime متن بېرته نېټه کوي. %Y څلور رقمي کال، %m میاشت او %d ورځ ده.",
+      "exampleTitle": "بڼه ورکول",
+      "steps": [
+        "from datetime import datetime",
+        "d = datetime.strptime(\"2026-03-21\", \"%Y-%m-%d\")",
+        "d.year                    # 2026",
+        "d.strftime(\"%d/%m/%Y\")    # 21/03/2026",
+        "datetime.now()            # the time right now"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "date(2026, 1, 30) + timedelta(days=3) څه کېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "2026-02-02",
+      "2026-01-33",
+      "2026-02-03"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د دوو date تفریق یو timedelta ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په strftime کې کوم کوډ څلور رقمي کال ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "%d",
+        "%Y",
+        "%m"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د datetime کوم کلاس یوه موده لکه ۱۰ ورځې ښيي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "timedelta"
+      ]
+    }
+  ]
+}

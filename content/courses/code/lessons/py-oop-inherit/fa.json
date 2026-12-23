@@ -1,0 +1,90 @@
+{
+  "title": "وراثت و super()",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی دو کلاس بیشتر کدشان یکی است، کلاس دوم را از اولی بساز و فقط چیزهای تازه را اضافه کن.",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "وراثت",
+      "meaning": "کلاس فرزند همهٔ ویژگی‌ها و متدهای کلاس پدر را می‌گیرد"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "super()",
+      "meaning": "راهی برای صدا زدن متدهای کلاس پدر از داخل کلاس فرزند"
+    },
+    {
+      "emoji": "🔄",
+      "term": "بازنویسی متد",
+      "meaning": "نوشتن دوبارهٔ یک متد پدر در فرزند با رفتار تازه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلاس پدر و فرزند",
+      "text": "Teacher(Person) یعنی Teacher از Person ارث می‌برد. super().__init__(name) کار __init__ پدر را انجام می‌دهد و بعد Teacher فقط subject را اضافه می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "    def hello(self):",
+        "        return f\"Salam, I am {self.name}\"",
+        "class Teacher(Person):",
+        "    def __init__(self, name, subject):",
+        "        super().__init__(name)",
+        "        self.subject = subject"
+      ]
+    },
+    {
+      "title": "بازنویسی و گسترش",
+      "text": "اگر Teacher متد hello خودش را داشته باشد، Python همان را اجرا می‌کند. با super().hello() جواب پدر را می‌گیری و به آن چیزی اضافه می‌کنی.",
+      "exampleTitle": "داخل Teacher",
+      "steps": [
+        "    def hello(self):",
+        "        return super().hello() + f\", I teach {self.subject}\"",
+        "t = Teacher(\"Maryam\", \"math\")",
+        "t.hello()   # Salam, I am Maryam, I teach math",
+        "isinstance(t, Person)   # True"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در class Teacher(Person):، کلاس Teacher از کدام کلاس ارث می‌برد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "Person",
+      "Teacher",
+      "str"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "super().__init__(name) متد __init__ کلاس پدر را صدا می‌زند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "برای یک شیء Teacher، isinstance(t, Person) مقدار False می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع از داخل کلاس فرزند به متدهای کلاس پدر دسترسی می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "super",
+        "super()"
+      ]
+    }
+  ]
+}

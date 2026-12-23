@@ -1,0 +1,91 @@
+{
+  "title": "متدهای dict و شمردن کلمه‌ها",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "dict فقط برای نگه داشتن نیست. با get بی‌خطر بخوان، با items دور بزن و با یک حلقه کلمه‌ها را بشمار.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "get()",
+      "meaning": "مقدار یک کلید را می‌دهد، یا پیش‌فرض اگر کلید نباشد"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "items()",
+      "meaning": "جفت‌های کلید و مقدار برای حلقه"
+    },
+    {
+      "emoji": "🧷",
+      "term": "setdefault()",
+      "meaning": "اگر کلید نباشد آن را با یک مقدار اضافه می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "خواندن بی‌خطر",
+      "text": "ages[\"Aziz\"] اگر کلید نباشد خطای KeyError می‌دهد، اما get فقط None یا مقدار پیش‌فرض را برمی‌گرداند. keys و values کلیدها و مقدارها را جدا می‌دهند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "ages = {\"Zahra\": 15, \"Omid\": 17}",
+        "ages.get(\"Aziz\")         # None",
+        "ages.get(\"Aziz\", 0)      # 0",
+        "ages.setdefault(\"Laila\", 16)   # adds \"Laila\": 16",
+        "list(ages.values())      # [15, 17, 16]"
+      ]
+    },
+    {
+      "title": "شمردن کلمه‌ها",
+      "text": "برای هر کلمه، شمارش فعلی‌اش را با get(word, 0) بگیر و یکی اضافه کن. بعد با for name, n in counts.items() همه را چاپ کن.",
+      "exampleTitle": "شمارندهٔ کلمه",
+      "steps": [
+        "text = \"the cat and the dog\"",
+        "counts = {}",
+        "for word in text.split():",
+        "    counts[word] = counts.get(word, 0) + 1",
+        "print(counts[\"the\"])     # 2"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر d = {\"a\": 1} باشد، d.get(\"b\", 5) چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "None",
+      "5",
+      "خطای KeyError"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "اگر کلید \"x\" در d نباشد، d[\"x\"] خطای KeyError می‌دهد اما d.get(\"x\") مقدار None را برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "در for k, v in d.items():، k و v چه هستند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "k مقدار و v کلید",
+        "هر دو کلید",
+        "k کلید و v مقدار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام متد dict جفت‌های کلید و مقدار را برای حلقه می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "items",
+        "items()"
+      ]
+    }
+  ]
+}

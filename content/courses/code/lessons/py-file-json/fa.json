@@ -1,0 +1,90 @@
+{
+  "title": "ذخیرهٔ داده با json",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "dict و list را نمی‌شود مستقیم در فایل متنی گذاشت. JSON آن‌ها را به متن تبدیل می‌کند و دوباره برمی‌گرداند.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "JSON",
+      "meaning": "شکل متنی رایج برای داده که تقریباً همهٔ زبان‌ها آن را می‌فهمند"
+    },
+    {
+      "emoji": "🔤",
+      "term": "dumps / loads",
+      "meaning": "تبدیل داده به متن JSON و برعکس"
+    },
+    {
+      "emoji": "💾",
+      "term": "dump / load",
+      "meaning": "نوشتن داده در فایل و خواندن آن از فایل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "داده به متن و برعکس",
+      "text": "s در آخر dumps و loads یعنی string. dumps داده را متن JSON می‌کند و loads متن را دوباره داده. True در JSON به true کوچک تبدیل می‌شود.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import json",
+        "data = {\"name\": \"Aziz\", \"scores\": [90, 85], \"active\": True}",
+        "text = json.dumps(data)",
+        "print(text)   # {\"name\": \"Aziz\", \"scores\": [90, 85], \"active\": true}",
+        "json.loads(text)[\"scores\"][0]   # 90"
+      ]
+    },
+    {
+      "title": "کار با فایل",
+      "text": "dump و load بدون s مستقیم با فایل باز کار می‌کنند. ensure_ascii=False حروف غیر انگلیسی را خوانا نگه می‌دارد و indent فایل را مرتب می‌کند.",
+      "exampleTitle": "ذخیره و بارگذاری",
+      "steps": [
+        "with open(\"data.json\", \"w\", encoding=\"utf-8\") as f:",
+        "    json.dump(data, f, ensure_ascii=False, indent=2)",
+        "with open(\"data.json\", encoding=\"utf-8\") as f:",
+        "    data = json.load(f)"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "json.loads چه کاری می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "داده را در یک فایل می‌نویسد",
+      "فایل را پاک می‌کند",
+      "متن JSON را به داده Python تبدیل می‌کند"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "json.dump داده را مستقیم در یک فایل باز می‌نویسد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "json.dumps({\"ok\": True}) چه متنی می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "{ok: True}",
+        "{\"ok\": true}",
+        "['ok', True]"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع json داده را از یک فایل باز می‌خواند؟ json.____(f)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "load",
+        "json.load"
+      ]
+    }
+  ]
+}

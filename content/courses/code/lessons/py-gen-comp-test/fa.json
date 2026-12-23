@@ -1,0 +1,94 @@
+{
+  "title": "comprehension و آزمایش کد",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "dict و set را در یک خط بساز، و با آزمایش خودکار مطمئن شو کدت بعد از هر تغییر هنوز درست کار می‌کند.",
+  "concept": [
+    {
+      "emoji": "🗂️",
+      "term": "dict comprehension",
+      "meaning": "ساختن dict در یک خط با {کلید: مقدار for ...}"
+    },
+    {
+      "emoji": "🔣",
+      "term": "set comprehension",
+      "meaning": "ساختن set در یک خط؛ تکراری‌ها خودکار حذف می‌شوند"
+    },
+    {
+      "emoji": "🧪",
+      "term": "unittest",
+      "meaning": "ماژول استاندارد Python برای نوشتن و اجرای آزمایش‌ها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ساختن در یک خط",
+      "text": "comprehension از یک iterable یک dict یا set تازه می‌سازد و می‌تواند if هم داشته باشد. در set عدد 4 فقط یک بار می‌آید، چون set تکراری نگه نمی‌دارد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "names = [\"Zahra\", \"Omid\", \"Aziz\"]",
+        "{n: len(n) for n in names}   # {'Zahra': 5, 'Omid': 4, 'Aziz': 4}",
+        "{len(n) for n in names}      # {4, 5}",
+        "scores = {\"Laila\": 91, \"Ahmad\": 45}",
+        "{k: v for k, v in scores.items() if v >= 50}   # {'Laila': 91}"
+      ]
+    },
+    {
+      "title": "آزمایش با unittest",
+      "text": "آزمایش کدی است که کد تو را بررسی می‌کند. نام متدهای آزمایش باید با test شروع شود. فایل را با نامی مثل test_grade.py ذخیره کن و با python -m unittest اجرا کن.",
+      "exampleTitle": "test_grade.py",
+      "steps": [
+        "import unittest",
+        "def grade(score):",
+        "    return \"pass\" if score >= 50 else \"fail\"",
+        "class TestGrade(unittest.TestCase):",
+        "    def test_pass(self):",
+        "        self.assertEqual(grade(70), \"pass\")",
+        "    def test_fail(self):",
+        "        self.assertEqual(grade(30), \"fail\")"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "{n % 3 for n in range(6)} چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "{0, 1, 2, 0, 1, 2}",
+      "{0, 1, 2}",
+      "[0, 1, 2, 0, 1, 2]"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "{x: x * x for x in range(3)} چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "{1: 1, 2: 4, 3: 9}",
+        "[0, 1, 4]",
+        "{0: 0, 1: 1, 2: 4}"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "در unittest نام متدهای آزمایش باید با test شروع شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام متد unittest برابر بودن دو مقدار را بررسی می‌کند؟ self.____(a, b)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "assertEqual",
+        "self.assertEqual"
+      ]
+    }
+  ]
+}

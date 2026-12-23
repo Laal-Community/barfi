@@ -1,0 +1,113 @@
+{
+  "review": {
+    "title": "بیاکتنه: تېروتنې او د تېروتنو لټول",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "else",
+        "هغه برخه چې یوازې هغه وخت اجرا کېږي چې په try کې تېروتنه پېښه نه شي"
+      ],
+      [
+        "KeyError",
+        "هغه تېروتنه چې کله یوه کیلي په dict کې نه وي پېښېږي"
+      ],
+      [
+        "Traceback",
+        "هغه راپور چې ښيي تېروتنه په کوم فایل او کومه کرښه کې پېښه شوې"
+      ],
+      [
+        "finally",
+        "هغه برخه چې تل اجرا کېږي، تېروتنه وي که نه وي"
+      ],
+      [
+        "raise",
+        "هغه لارښوونه چې پخپله یوه تېروتنه جوړوي"
+      ],
+      [
+        "assert",
+        "د یوه شرط کتنه چې که ناسم وي AssertionError ورکوي"
+      ]
+    ],
+    "orderTitle": "د «له لاندې یې ولوله» ګامونه په ترتیب کېږده.",
+    "order": [
+      "Traceback (most recent call last):",
+      "  File \"shop.py\", line 3, in <module>",
+      "    total = price * count",
+      "NameError: name 'count' is not defined"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "که په try کې هېڅ تېروتنه پېښه نه شي، کومې برخې اجرا کېږي؟",
+      "options": [
+        "try، except او finally",
+        "try، else او finally",
+        "یوازې try"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "finally یوازې هغه وخت اجرا کېږي چې تېروتنه پېښه شي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د 10 / 0 اجرا کومه تېروتنه ورکوي؟",
+      "options": [
+        "ValueError",
+        "ZeroDivisionError",
+        "KeyError"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "که prices = {\"rice\": 120} وي، prices[\"tea\"] څه کوي؟",
+      "options": [
+        "د KeyError تېروتنه ورکوي",
+        "د ۰ شمېره ورکوي",
+        "None ورکوي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "prices.get(\"tea\", 0) کله چې د tea کیلي نه وي، ۰ ورکوي.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه پخپله یوه تېروتنه جوړوي؟",
+      "answer": [
+        "raise"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "په یوه traceback کې، د تېروتنې ډول او پیغام چېرته مومې؟",
+      "options": [
+        "په لومړۍ کرښه کې",
+        "هېڅ ځای نه لیکل کېږي",
+        "په وروستۍ کرښه کې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "assert 2 + 2 == 5 د AssertionError تېروتنه ورکوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "NameError: name 'count' is not defined څه مانا لري؟",
+      "options": [
+        "د count ارزښت صفر دی",
+        "د count فایل ونه موندل شو",
+        "count متغیر لا نه دی تعریف شوی"
+      ],
+      "answer": 2
+    }
+  ]
+}

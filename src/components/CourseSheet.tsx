@@ -58,14 +58,14 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
         </header>
         <div className="cs-groups">
           {course.sections.map((sec, si) => (<div key={sec.id} className="cs-section">
-          {course.sections.length > 1 && <h3 className="cs-section-head"><span className="section-level">{sec.level}</span><span>{t.sectionN(fd(si + 1))} · {sec.title}</span></h3>}
+          {course.sections.length > 1 && <h3 className="cs-section-head"><span className="section-level">{sec.level}</span><span>{sec.requires ? sec.title : <>{t.sectionN(fd(si + 1))} · {sec.title}</>}</span></h3>}
           {sec.groups.map((gi) => {
             const g = course.groups[gi];
             const units = g.units.map((u) => course.units[u]);
             const n = units.reduce((a, u) => a + u.lessons.length, 0);
             return (
               <article key={g.id} className="cs-group">
-                <div className="cs-group-head"><span className="cs-num">{fd(gi + 1)}</span><div><strong>{g.title}</strong><small>{t.chaptersN(fd(units.length))} · {t.lessonsN(fd(n))}</small></div></div>
+                <div className="cs-group-head"><span className="cs-num">{fd(sec.requires ? sec.groups.indexOf(gi) + 1 : gi + 1)}</span><div><strong>{g.title}</strong><small>{t.chaptersN(fd(units.length))} · {t.lessonsN(fd(n))}</small></div></div>
                 <p>{g.description}</p>
                 <ul>{units.map((u) => {
                   const d = u.lessons.filter((l) => done.has(l)).length;

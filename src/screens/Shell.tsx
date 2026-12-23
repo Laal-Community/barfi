@@ -9,7 +9,7 @@ import { levelOf } from "../lib/levels";
 import { pathItems, currentItemId, isUnlocked, doneChecker, sectionUnlocked, JUMP_PREFIX, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
 import { groupOf, hasTracks, type Course } from "../content";
-import { TrackPicker, trackText, needsList } from "../components/TrackPicker";
+import { TrackHeader, trackText, needsList, TRACK_ART } from "../components/TrackPicker";
 import { useTrack, setTrack } from "../lib/track";
 import { Avatar } from "../components/Avatar";
 import { Character } from "../components/Character";
@@ -39,6 +39,7 @@ import { now as clockNow } from "../lib/clock";
 const loaders = {
   practice: () => import("./Practice"), league: () => import("./Leaderboard"), teacher: () => import("./Teacher"), profile: () => import("./Profile"),
   shop: () => import("./Shop"), quests: () => import("./Quests"), feed: () => import("./Feed"), people: () => import("./People"),
+  ide: () => import("../ide/PythonIDE"),
 };
 const Practice = lazy(loaders.practice);
 const Leaderboard = lazy(loaders.league);
@@ -48,6 +49,7 @@ const Shop = lazy(loaders.shop);
 const Quests = lazy(loaders.quests);
 const Feed = lazy(loaders.feed);
 const People = lazy(loaders.people);
+const PythonIDE = lazy(loaders.ide);
 /** Fetch every tab's code while the app sits idle, so switching tabs never waits on a download (no loading flash). */
 function usePreloadTabs() {
   useEffect(() => {
@@ -62,12 +64,12 @@ function usePreloadTabs() {
 // ?view=league, ?view=feed and anything else that opens them still lands on the right half.
 export type Tab = "learn" | "practice" | "community" | "teacher" | "profile";
 export type CommunitySegment = "league" | "feed";
-export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "friends" | "badges" | "certificates" | "settings" | "admin" | "people";
+export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "ide" | "friends" | "badges" | "certificates" | "settings" | "admin" | "people";
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "community", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
 const TAB_IDS = TABS.map((x) => x.id);
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" || v === "ide" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
 const SEGMENT_KEY = "barfi-community-segment";
 /** The half of the community tab the learner chose last (the league the first time). */
 export function lastSegment(): CommunitySegment {
@@ -148,7 +150,8 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
       ))}
     </div>
   );
-  const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} onStreak={() => go("profile")} />
+  const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} onStreak={() => go("profile")} onIde={() => go("ide")} />
+    : view === "ide" ? <PythonIDE onBack={() => go("learn")} />
     : view === "practice" ? <Practice onPractice={onPractice} onStart={onStart} />
     : view === "league" ? <Leaderboard onLearner={(id) => people({ kind: "learner", id })} />
     : view === "feed" ? <Feed onPeople={people} />
@@ -276,7 +279,7 @@ function PremiumSoon() {
 }
 
 // The course's lessons load on demand; show Barfi thinking until they arrive.
-function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQuests(): void; onStreak(): void }) {
+function Learn({ onStart, onQuests, onStreak, onIde }: { onStart(id: string): void; onQuests(): void; onStreak(): void; onIde?(): void }) {
   const { course, failed, retry } = useCourse();
   // Every hook before the early return: a hook after it crashes React (#310) once the course loads (white page).
   const t = useT();
@@ -286,12 +289,12 @@ function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQ
     cloudEnabled ? import("../lib/sync").then((m) => m.syncNow()) : Promise.resolve(),
     cloudEnabled ? import("../lib/social").then((m) => m.refreshUnseen()) : Promise.resolve(),
   ]).then(() => useStore.getState().ensureQuests());
-  return <PullToRefresh onRefresh={refresh} label={t.refresh}><PathView course={course} onStart={onStart} onQuests={onQuests} onStreak={onStreak} /></PullToRefresh>;
+  return <PullToRefresh onRefresh={refresh} label={t.refresh}><PathView course={course} onStart={onStart} onQuests={onQuests} onStreak={onStreak} onIde={onIde} /></PullToRefresh>;
 }
 
 const LAST_CURRENT = "barfi-last-current";
 
-function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onStart(id: string): void; onQuests(): void; onStreak(): void }) {
+function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Course; onStart(id: string): void; onQuests(): void; onStreak(): void; onIde?(): void }) {
   const t = useT(), lang = useLang(), s = useStore();
   const { items, done, current } = usePath(course);
   const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect; roomBelow?: number } | null>(null);
@@ -339,14 +342,21 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
         <MissionPill onAll={onQuests} className="mobile-quests-pill" />
       </div>
       <WeeklyRecapSlot course={course} />
-      {tracks && <TrackPicker course={course} items={items} done={done} active={active} onPick={(si) => setTrack(course.id, course.sections[si].id)} />}
+      {tracks && <TrackHeader course={course} items={items} done={done} active={active} onPick={(si) => { setTrack(course.id, course.sections[si].id); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+      {tracks && course.sections[active]?.id === "python" && onIde && (
+        <button type="button" className="ide-card" onClick={onIde}>
+          <span className="ide-card-ic">&gt;_</span>
+          <span><strong>{tx.ide}</strong><small>{tx.ideSub}</small></span>
+          <span className="ide-go" aria-hidden="true">‹</span>
+        </button>
+      )}
       {course.sections.map((sec, si) => {
         if (tracks && si !== active) return null;
         const secItems = items.filter((it) => it.section === si);
         const secDone = secItems.filter((it) => done(it.id)).length;
         const open = sectionUnlocked(items, si, done);
         const next = course.sections[si + 1];
-        const head = multi && (
+        const head = multi && !tracks && (
           <header className={`section-head ${open ? "" : "locked"} ${secDone === secItems.length ? "complete" : ""}`}>
             <span className="section-level">{sec.level}</span>
             <div><small>{tracks ? t.unitProgress(fd(secDone), fd(secItems.length)) : <>{t.sectionN(fd(si + 1))} · {t.unitProgress(fd(secDone), fd(secItems.length))}</>}</small><h2>{sec.title}</h2>
@@ -360,7 +370,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
         if (!open && tracks) return (
           <section key={sec.id} className="section locked track-view" aria-label={sec.title}>
             <div className="card track-locked">
-              <span className="track-lock-ic"><Icon name="lock" /></span>
+              <Art name={TRACK_ART[sec.id] ?? "courseCode"} className="track-lock-art" />
               <h3>{sec.title}</h3>
               <p>{sec.description}<br /><strong>{tx.needs(needsList(course, si, lang))}</strong></p>
               {(sec.requires ?? []).map((r) => (
@@ -396,7 +406,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
         return (
           <section key={group.id} className={`unit ${doneCount === groupItems.length ? "complete" : ""}`} style={{ "--unit": UNIT_COLORS[g % 8], "--unit-shade": UNIT_SHADES[g % 8] } as React.CSSProperties}>
             <header className="unit-banner">
-              <div><small>{t.unit} {fd(g + 1)} <span className="unit-count">{t.unitProgress(fd(doneCount), fd(groupItems.length))}</span></small><h2>{group.title}</h2><p>{group.description}</p>
+              <div><small>{t.unit} {fd(tracks ? sec.groups.indexOf(g) + 1 : g + 1)} <span className="unit-count">{t.unitProgress(fd(doneCount), fd(groupItems.length))}</span></small><h2>{group.title}</h2><p>{group.description}</p>
                 <AnimatedBar pct={doneCount / groupItems.length} className="unit-bar" label={t.unitProgress(fd(doneCount), fd(groupItems.length))} /></div>
               {(() => { const guide = guideFor(course, first.id, lang); return <img src={guide.image} alt={guide.name} title={`${guide.name} · ${guide.home}`} loading="lazy" />; })()}
             </header>

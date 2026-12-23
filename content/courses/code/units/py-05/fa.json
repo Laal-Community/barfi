@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: فهرست‌ها به شکل عمیق",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "insert(i, x)",
+        "x را در جای i می‌گذارد و بقیه را یک خانه عقب می‌برد"
+      ],
+      [
+        "sort()",
+        "خود فهرست را مرتب می‌کند و None برمی‌گرداند"
+      ],
+      [
+        "list comprehension",
+        "ساختن فهرست تازه در یک خط با for و در صورت نیاز if"
+      ],
+      [
+        "remove(x)",
+        "اولین خانه‌ای را که برابر x است حذف می‌کند"
+      ],
+      [
+        "sorted()",
+        "یک فهرست تازهٔ مرتب می‌دهد و فهرست اصلی را دست نمی‌زند"
+      ],
+      [
+        "نام دوم (aliasing)",
+        "دو متغیر که به یک فهرست اشاره می‌کنند"
+      ]
+    ],
+    "orderTitle": "قدم‌های «فهرست در یک خط» را به ترتیب بچین.",
+    "order": [
+      "squares = [n * n for n in range(5)]       # [0, 1, 4, 9, 16]",
+      "evens = [n for n in range(10) if n % 2 == 0]   # [0, 2, 4, 6, 8]",
+      "names = [\"zahra\", \"omid\"]",
+      "[name.title() for name in names]          # [\"Zahra\", \"Omid\"]"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "اگر nums = [5, 8, 2] باشد، nums.pop() چه برمی‌گرداند؟",
+      "options": [
+        "5",
+        "8",
+        "2"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "remove(x) اولین خانه‌ای را که برابر x است حذف می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر a = [1, 2, 3] باشد، بعد از a.insert(0, 9) فهرست a چیست؟",
+      "options": [
+        "[1, 2, 3, 9]",
+        "[9, 2, 3]",
+        "[9, 1, 2, 3]"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر grid = [[1, 2, 3], [4, 5, 6]] باشد، grid[0][1] چیست؟",
+      "options": [
+        "2",
+        "4",
+        "[1, 2, 3]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "اگر x = scores.sort() بنویسی، x برابر None می‌شود.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "sorted([\"Omid\", \"Aziz\", \"Zahra\"]) چه می‌دهد؟",
+      "options": [
+        "[\"Aziz\", \"Omid\", \"Zahra\"]",
+        "[\"Zahra\", \"Omid\", \"Aziz\"]",
+        "[\"Omid\", \"Aziz\", \"Zahra\"]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "[x * 2 for x in [1, 2, 3] if x > 1] چه می‌دهد؟",
+      "options": [
+        "[2, 4, 6]",
+        "[2, 3]",
+        "[4, 6]"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "بعد از b = a، اگر b.append(5) بنویسی، فهرست a هم تغییر می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک کپی جدا از فهرست a می‌سازد؟",
+      "options": [
+        "b = a.copy()",
+        "b = a",
+        "b.append(a)"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,33 +1,57 @@
-/* Sub-courses (TrackPicker): a row of cards over the home path. Swipe sideways on a phone, wraps on a wide screen. */
-.track-picker { margin: 0 0 var(--sp-4); }
-.track-row { display: flex; gap: var(--sp-2); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin: 0 -2px; scrollbar-width: none; }
-.track-row::-webkit-scrollbar { display: none; }
-.track-card { --tc: var(--blue); flex: 0 0 auto; width: 138px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start;
-  padding: 10px 12px 12px; border-radius: 18px; background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; color: var(--ink); cursor: pointer;
-  transition: transform .18s cubic-bezier(.2, .9, .3, 1.3), border-color .18s ease, background .18s ease, box-shadow .18s ease;
-  animation: track-in .36s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--i) * 45ms); }
-.track-card:nth-child(5n + 2) { --tc: #2f9c95; } .track-card:nth-child(5n + 3) { --tc: #d99a2b; } .track-card:nth-child(5n + 4) { --tc: #7a5bd6; } .track-card:nth-child(5n + 5) { --tc: #d2545f; }
+/* Software engineering sub-courses: a header card for the one shown, and a sheet of them all (TrackPicker). */
+.track-head { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-4); padding: 12px 14px; border-radius: 22px; background: var(--card);
+  border: 2px solid var(--line); border-bottom-width: 4px; animation: track-in .4s cubic-bezier(.2, .9, .3, 1.2) both; }
+.track-head-art { width: 74px; height: 74px; flex: 0 0 auto; filter: drop-shadow(0 6px 10px rgba(20, 40, 80, .18)); }
+.track-head-body { flex: 1; min-width: 0; }
+.track-head-body small { display: block; font-size: var(--fs-xs); font-weight: 800; color: var(--faint); }
+.track-head-body h2 { margin: 2px 0 6px; font-size: 1.25rem; line-height: 1.3; }
+.track-head .track-pct { margin-top: 4px; }
+.track-switch { flex: 0 0 auto; display: inline-flex; gap: 6px; align-items: center; }
+.track-switch svg { width: 16px; height: 16px; }
+
+.track-bar { display: block; width: 100%; height: 7px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.track-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3aa35a, #6ee07a); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+[dir="rtl"] .track-bar i { background: linear-gradient(270deg, #3aa35a, #6ee07a); margin-inline-start: 0; }
+
+.track-sheet { max-height: 88vh; overflow-y: auto; }
+.track-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.track-sheet-head h2 { margin: 0; }
+.track-hint { margin: 4px 2px var(--sp-3); font-size: var(--fs-sm, .85rem); color: var(--muted); font-weight: 700; line-height: 1.8; }
+.track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); padding-bottom: var(--sp-4); }
+@media (min-width: 700px) { .track-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.track-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: start; padding: 12px; border-radius: 20px; background: var(--card);
+  border: 2px solid var(--line); border-bottom-width: 4px; color: var(--ink); cursor: pointer; min-width: 0;
+  transition: transform .18s cubic-bezier(.2, .9, .3, 1.3), border-color .18s ease, background .18s ease;
+  animation: track-in .38s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--i) * 45ms); }
 .track-card:active { transform: translateY(2px) scale(.98); border-bottom-width: 2px; }
-.track-card.active { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 10%, var(--card)); box-shadow: 0 8px 20px -12px var(--tc); }
-.track-card[data-state="locked"] { color: var(--muted); }
-.track-card[data-state="locked"] .track-ic { background: var(--soft); color: var(--faint); }
-.track-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--tc); color: #fff; margin-bottom: 4px; }
-.track-ic svg { width: 18px; height: 18px; }
-.track-card[data-state="done"] .track-ic { background: #3aa35a; }
+.track-card.active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 8%, var(--card)); }
+.track-card-art { position: relative; display: block; width: 100%; }
+.track-card-art .art { width: 100%; height: auto; aspect-ratio: 64 / 52; object-fit: contain; display: block; }
+.track-badge { position: absolute; inset-inline-end: 2px; top: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--card); color: var(--muted); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.track-badge svg { width: 15px; height: 15px; }
+.track-card[data-state="done"] .track-badge { background: #3aa35a; color: #fff; }
+.track-card[data-state="locked"] .track-card-art .art { filter: grayscale(.85) opacity(.55); }
+.track-card[data-state="locked"] strong { color: var(--muted); }
 .track-level { font-size: var(--fs-xs); font-weight: 800; color: var(--faint); }
-.track-card strong { font-size: .95rem; line-height: 1.35; font-weight: 900; }
-.track-meta { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); line-height: 1.5; min-height: 1.5em; }
-.track-bar { display: block; width: 100%; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 6px; }
-.track-bar i { display: block; height: 100%; border-radius: inherit; background: var(--tc); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
-.track-hint { margin: 2px 4px 0; font-size: var(--fs-xs); color: var(--faint); font-weight: 700; }
-@media (min-width: 700px) { .track-row { flex-wrap: wrap; overflow: visible; } .track-card { width: calc((100% - 2 * var(--sp-2)) / 3); } }
-@keyframes track-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.track-card strong { font-size: 1rem; line-height: 1.35; font-weight: 900; }
+.track-desc { font-size: var(--fs-xs); color: var(--muted); line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.track-meta { font-size: var(--fs-xs); font-weight: 800; color: var(--muted); line-height: 1.6; margin-top: 2px; }
+.track-card .track-bar { margin-top: 6px; height: 6px; }
+@keyframes track-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 
 /* A locked sub-course: what it needs, then the jump exam. */
 .track-locked { text-align: center; padding: var(--sp-5) var(--sp-4); }
-.track-locked .track-lock-ic { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 22px; background: var(--soft); color: var(--faint); margin-bottom: var(--sp-3); }
-.track-locked .track-lock-ic svg { width: 30px; height: 30px; }
+.track-locked .art.track-lock-art { width: 120px; height: auto; margin: 0 auto var(--sp-3); display: block; filter: grayscale(.8) opacity(.6); }
 .track-locked h3 { margin: 0 0 var(--sp-2); }
 .track-locked p { color: var(--muted); margin: 0 0 var(--sp-4); line-height: 1.9; }
 .track-locked .btn { margin: 0 var(--sp-1) var(--sp-2); }
-@media (prefers-reduced-motion: reduce) { .track-card { animation: none; transition: none; } .track-bar i { transition: none; } }
+
+/* The Python IDE card on the Python sub-course. */
+.ide-card { display: flex; align-items: center; gap: var(--sp-3); width: 100%; margin: 0 0 var(--sp-4); padding: 12px 14px; border-radius: 20px; border: 0; cursor: pointer; text-align: start;
+  color: #e8f0ff; background: linear-gradient(135deg, #1d2b4f, #2f5fd0); box-shadow: 0 10px 24px -14px #2f5fd0; transition: transform .18s cubic-bezier(.2, .9, .3, 1.3); }
+.ide-card:active { transform: scale(.98); }
+.ide-card .ide-card-ic { flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .12); font: 900 1rem/1 ui-monospace, Menlo, monospace; color: #ffd43b; direction: ltr; }
+.ide-card strong { display: block; font-size: 1rem; }
+.ide-card small { display: block; opacity: .8; font-size: var(--fs-xs); line-height: 1.7; }
+.ide-card .ide-go { margin-inline-start: auto; font-size: 1.3rem; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .track-card, .track-head { animation: none; transition: none; } .track-bar i { transition: none; } }

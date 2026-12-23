@@ -1,0 +1,93 @@
+{
+  "title": "د شي ځانګړنه او د کلاس ځانګړنه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "هر شی خپله ډېټا لري، خو ځینې شیان د یوه کلاس د ټولو شیانو ترمنځ ګډ دي. د دې دواړو توپیر وپېژنه.",
+  "concept": [
+    {
+      "emoji": "👤",
+      "term": "د شي ځانګړنه",
+      "meaning": "هغه ارزښت چې په self.x جوړېږي او یوازې د همغه شي دی"
+    },
+    {
+      "emoji": "👥",
+      "term": "د کلاس ځانګړنه",
+      "meaning": "هغه ارزښت چې نېغ د کلاس دننه لیکل کېږي او د ټولو شیانو ترمنځ ګډ دی"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "مېتود",
+      "meaning": "د کلاس دننه فنکشن چې لومړی پارامتر یې self دی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د بانکي حساب کلاس",
+      "text": "bank یو ځل په کلاس کې تعریف شوی. owner او balance په __init__ کې د self په مرسته جوړېږي، نو هر حساب خپله نسخه لري.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "class Account:",
+        "    bank = \"Barfi Bank\"            # class attribute",
+        "    def __init__(self, owner, balance=0):",
+        "        self.owner = owner         # instance attribute",
+        "        self.balance = balance",
+        "    def deposit(self, amount):",
+        "        self.balance += amount",
+        "        return self.balance"
+      ]
+    },
+    {
+      "title": "جوړول او کارول",
+      "text": "د Zahra حساب ته پیسې اچول د Omid حساب نه بدلوي، ځکه د هر شي balance بېل دی. خو bank دواړه له کلاس نه ویني.",
+      "exampleTitle": "دوه حسابونه",
+      "steps": [
+        "a = Account(\"Zahra\")",
+        "b = Account(\"Omid\", 100)",
+        "a.deposit(50)      # 50",
+        "b.balance          # 100",
+        "a.bank, b.bank     # ('Barfi Bank', 'Barfi Bank')"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "له Account.bank = \"New Bank\" وروسته، د a.bank ارزښت څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "Barfi Bank",
+      "New Bank",
+      "AttributeError"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په __init__ کې self.balance د شي ځانګړنه ده او هر شی خپله نسخه لري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "a = Account(\"Laila\", 20) او بیا a.deposit(30) څه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "50",
+        "30",
+        "20"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د کلاس د هر عادي مېتود لومړی پارامتر، د دود له مخې، څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "self"
+      ]
+    }
+  ]
+}

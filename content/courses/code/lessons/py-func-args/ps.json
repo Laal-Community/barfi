@@ -1,0 +1,91 @@
+{
+  "title": "نومي ارګومان او اصلي ارزښت",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ارګومان په نوم لېږل کېدای شي چې ترتیب مهم نه وي. اصلي ارزښت کار اسانوي، خو یوه مشهوره لومه لري.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "نومي ارګومان",
+      "meaning": "د پارامتر په نوم د ارزښت لېږل، لکه city=\"Herat\""
+    },
+    {
+      "emoji": "⚙️",
+      "term": "اصلي پارامتر",
+      "meaning": "هغه پارامتر چې که ونه لېږل شي چمتو ارزښت لري"
+    },
+    {
+      "emoji": "🪤",
+      "term": "د بدلېدونکي اصلي ارزښت لومه",
+      "meaning": "اصلي [] یو ځل جوړېږي او د ټولو غږونو ترمنځ ګډ دی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "په نوم یې ولېږه",
+      "text": "نومي ارګومانونه په هر ترتیب لیکل کېدای شي، خو بې نومه ارګومانونه باید لومړی راشي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "def intro(name, city=\"Kabul\"):",
+        "    return f\"{name} from {city}\"",
+        "intro(\"Zahra\")                    # Zahra from Kabul",
+        "intro(\"Omid\", city=\"Herat\")       # Omid from Herat",
+        "intro(city=\"Mazar\", name=\"Aziz\")  # Aziz from Mazar"
+      ]
+    },
+    {
+      "title": "د اصلي لړلیک لومه",
+      "text": "اصلي ارزښت یوازې یو ځل، د فنکشن د تعریف پر وخت، جوړېږي. نو اصلي لړلیک د غږونو ترمنځ ډکېږي. سمه لار: bag=None او د فنکشن دننه if bag is None: bag = [].",
+      "exampleTitle": "ناڅاپي پایله",
+      "steps": [
+        "def add(item, bag=[]):",
+        "    bag.append(item)",
+        "    return bag",
+        "add(\"pen\")     # [\"pen\"]",
+        "add(\"book\")    # [\"pen\", \"book\"]  surprise!"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که def f(a, b=2): return a * b وي، f(b=5, a=2) څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "4",
+      "10",
+      "تېروتنه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د پارامتر اصلي ارزښت یوازې یو ځل، د فنکشن د تعریف پر وخت، جوړېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هغه پارامتر لپاره چې باید لړلیک وي، کوم اصلي ارزښت خوندي دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "[]",
+        "None",
+        "[0]"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "که def greet(name, msg=\"Salam\"): return f\"{msg} {name}\" وي، greet(\"Laila\") څه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Salam Laila",
+        "\"Salam Laila\""
+      ]
+    }
+  ]
+}

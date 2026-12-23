@@ -1,0 +1,93 @@
+{
+  "title": "حساب و شانس: math و random",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "برای گرد کردن، جذر و عدد تصادفی لازم نیست خودت کد بنویسی؛ math و random آماده‌اند.",
+  "concept": [
+    {
+      "emoji": "⬇️",
+      "term": "math.floor()",
+      "meaning": "عدد را به عدد صحیح پایین‌تر گرد می‌کند"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "math.ceil()",
+      "meaning": "عدد را به عدد صحیح بالاتر گرد می‌کند"
+    },
+    {
+      "emoji": "🎲",
+      "term": "random.randint()",
+      "meaning": "عدد صحیح تصادفی می‌دهد که هر دو سر بازه را هم شامل می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ماژول math",
+      "text": "floor همیشه به پایین و ceil همیشه به بالا گرد می‌کند. sqrt جواب را اعشاری (float) می‌دهد، حتی اگر جذر کامل باشد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import math",
+        "math.sqrt(49)       # 7.0",
+        "math.floor(3.7)     # 3",
+        "math.ceil(3.2)      # 4",
+        "round(math.pi, 2)   # 3.14"
+      ]
+    },
+    {
+      "title": "ماژول random",
+      "text": "choice یک عضو تصادفی انتخاب می‌کند. shuffle خود فهرست را به هم می‌زند و None برمی‌گرداند. با seed هر بار همان دنبالهٔ عددها را می‌گیری که برای آزمایش کد مفید است.",
+      "exampleTitle": "قرعه‌کشی",
+      "steps": [
+        "import random",
+        "names = [\"Zahra\", \"Omid\", \"Laila\"]",
+        "random.choice(names)    # one of the three",
+        "random.shuffle(names)   # changes names itself",
+        "random.randint(1, 6)    # 1, 2, 3, 4, 5 or 6"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "math.ceil(4.1) چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "4",
+      "4.1",
+      "5"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "random.randint(1, 6) ممکن است عدد ۶ را هم بدهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "math.floor(-2.5) چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "-3",
+        "-2",
+        "-2.5"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع random یک عضو تصادفی از فهرست انتخاب می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "choice",
+        "random.choice",
+        "choice()",
+        "random.choice()"
+      ]
+    }
+  ]
+}

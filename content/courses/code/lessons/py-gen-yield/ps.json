@@ -1,0 +1,87 @@
+{
+  "title": "iterator او generator",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د for حلقه تر پردې شا څنګه کار کوي؟ له iter او next سره بلد شه او په yield داسې فنکشن جوړ کړه چې ارزښتونه یو یو ورکړي.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "د تګ وړ (iterable)",
+      "meaning": "هر هغه څه چې په for پرې تېرېدای شې، لکه list او str"
+    },
+    {
+      "emoji": "👉",
+      "term": "تګوونکی (iterator)",
+      "meaning": "هغه شی چې په next راتلونکی غړی ورکوي او خپل ځای یې په یاد وي"
+    },
+    {
+      "emoji": "🌱",
+      "term": "yield",
+      "meaning": "یو ارزښت ورکوي او فنکشن تر راتلونکي next پورې ساتي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "iter او next",
+      "text": "په iter له یوه لړلیک نه iterator جوړوې. هر next یو غړی ورکوي او کله چې غړي خلاص شي StopIteration پېښېږي. for همدا کار پخپله کوي او StopIteration هم نیسي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "nums = [10, 20]",
+        "it = iter(nums)",
+        "next(it)   # 10",
+        "next(it)   # 20",
+        "next(it)   # StopIteration"
+      ]
+    },
+    {
+      "title": "generator فنکشن",
+      "text": "هغه فنکشن چې yield لري generator دی. غږول یې کوډ سمدلاسه نه اجرا کوي، یوازې یو generator شی ورکوي. هر ارزښت هغه وخت جوړېږي چې اړتیا ورته وي، نو د ډېرې لویې ډېټا لپاره لږ حافظه لګوي.",
+      "exampleTitle": "شاته شمېرنه",
+      "steps": [
+        "def countdown(n):",
+        "    while n > 0:",
+        "        yield n",
+        "        n -= 1",
+        "for x in countdown(3):",
+        "    print(x)          # 3, 2, 1",
+        "list(countdown(2))    # [2, 1]"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د پورتني countdown فنکشن سره، list(countdown(4)) څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "[4, 3, 2, 1]",
+      "[1, 2, 3, 4]",
+      "[4, 3, 2, 1, 0]"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کله چې د یوه iterator ټول غړي خلاص شي، next د StopIteration تېروتنه ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "یوازې د countdown(3) غږول سمدلاسه شمېرې چاپوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه یو فنکشن په generator اړوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "yield"
+      ]
+    }
+  ]
+}

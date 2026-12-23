@@ -1,0 +1,90 @@
+{
+  "title": "د لړلیک چټک جوړول او کاپي",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په یوه کرښه نوی لړلیک جوړ کړه، او زده کړه چې ولې b = a لړلیک نه کاپي کوي.",
+  "concept": [
+    {
+      "emoji": "⚡",
+      "term": "list comprehension",
+      "meaning": "په یوه کرښه کې د نوي لړلیک جوړول له for او د اړتیا پر وخت if سره"
+    },
+    {
+      "emoji": "🔗",
+      "term": "دوهم نوم (aliasing)",
+      "meaning": "دوه متغیرونه چې یوه لړلیک ته اشاره کوي"
+    },
+    {
+      "emoji": "📑",
+      "term": "copy()",
+      "meaning": "له همغو خونو سره یو نوی لړلیک جوړوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لړلیک په یوه کرښه",
+      "text": "بڼه یې دا ده: [کار for متغیر in څه if شرط]. if اختیاري دی او یوازې هغه خونې ساتي چې شرط ورته سم وي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "squares = [n * n for n in range(5)]       # [0, 1, 4, 9, 16]",
+        "evens = [n for n in range(10) if n % 2 == 0]   # [0, 2, 4, 6, 8]",
+        "names = [\"zahra\", \"omid\"]",
+        "[name.title() for name in names]          # [\"Zahra\", \"Omid\"]"
+      ]
+    },
+    {
+      "title": "کاپي که همغه لړلیک؟",
+      "text": "b = a نوی لړلیک نه جوړوي؛ یوازې د همغه لړلیک لپاره دوهم نوم دی. د بېل لړلیک لپاره copy() یا a[:] وکاروه.",
+      "exampleTitle": "دوه نومونه، یو لړلیک",
+      "steps": [
+        "a = [1, 2]",
+        "b = a",
+        "b.append(3)      # a is now [1, 2, 3] too",
+        "c = a.copy()",
+        "c.append(4)      # a stays [1, 2, 3]"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "[x * 2 for x in [1, 2, 3] if x > 1] څه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "[2, 4, 6]",
+      "[2, 3]",
+      "[4, 6]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "له b = a وروسته، که b.append(5) ولیکې، a لړلیک هم بدلېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو د a لړلیک بېله کاپي جوړوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "b = a.copy()",
+        "b = a",
+        "b.append(a)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "[n for n in range(6) if n % 3 == 0] څه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "[0, 3]",
+        "[0,3]"
+      ]
+    }
+  ]
+}

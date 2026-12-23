@@ -1,0 +1,90 @@
+{
+  "title": "په json د ډېټا ساتل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "dict او list نېغ په متني فایل کې نه شي ایښودل کېدای. JSON یې په متن اړوي او بېرته یې راګرځوي.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "JSON",
+      "meaning": "د ډېټا عامه متني بڼه چې نږدې ټولې ژبې یې پېژني"
+    },
+    {
+      "emoji": "🔤",
+      "term": "dumps / loads",
+      "meaning": "د ډېټا اړول په JSON متن او برعکس"
+    },
+    {
+      "emoji": "💾",
+      "term": "dump / load",
+      "meaning": "په فایل کې د ډېټا لیکل او له فایل نه یې لوستل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ډېټا په متن او برعکس",
+      "text": "د dumps او loads په پای کې s د string مانا لري. dumps ډېټا په JSON متن اړوي او loads متن بېرته ډېټا کوي. True په JSON کې په کوچني true اوړي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import json",
+        "data = {\"name\": \"Aziz\", \"scores\": [90, 85], \"active\": True}",
+        "text = json.dumps(data)",
+        "print(text)   # {\"name\": \"Aziz\", \"scores\": [90, 85], \"active\": true}",
+        "json.loads(text)[\"scores\"][0]   # 90"
+      ]
+    },
+    {
+      "title": "له فایل سره کار",
+      "text": "dump او load بې له s نېغ له پرانیستي فایل سره کار کوي. ensure_ascii=False غیر انګلیسي توري د لوستلو وړ ساتي او indent فایل منظموي.",
+      "exampleTitle": "ساتل او راوړل",
+      "steps": [
+        "with open(\"data.json\", \"w\", encoding=\"utf-8\") as f:",
+        "    json.dump(data, f, ensure_ascii=False, indent=2)",
+        "with open(\"data.json\", encoding=\"utf-8\") as f:",
+        "    data = json.load(f)"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "json.loads څه کار کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "ډېټا په یوه فایل کې لیکي",
+      "فایل پاکوي",
+      "JSON متن د Python په ډېټا اړوي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "json.dump ډېټا نېغ په یوه پرانیستي فایل کې لیکي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "json.dumps({\"ok\": True}) کوم متن ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "{ok: True}",
+        "{\"ok\": true}",
+        "['ok', True]"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د json کوم فنکشن ډېټا له یوه پرانیستي فایل لولي؟ json.____(f)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "load",
+        "json.load"
+      ]
+    }
+  ]
+}

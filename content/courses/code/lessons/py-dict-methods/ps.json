@@ -1,0 +1,91 @@
+{
+  "title": "د dict مېتودونه او د کلیمو شمېرل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "dict یوازې د ساتلو لپاره نه دی. په get بې له تېروتنې ولوله، په items پرې وګرځه او په یوه حلقه کلیمې وشمېره.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "get()",
+      "meaning": "د یوې کیلي ارزښت ورکوي، یا اصلي ارزښت که کیلي نه وي"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "items()",
+      "meaning": "د حلقې لپاره د کیلي او ارزښت جوړې"
+    },
+    {
+      "emoji": "🧷",
+      "term": "setdefault()",
+      "meaning": "که کیلي نه وي، له یوه ارزښت سره یې ورزیاتوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "بې تېروتنې لوستل",
+      "text": "ages[\"Aziz\"] که کیلي نه وي د KeyError تېروتنه ورکوي، خو get یوازې None یا اصلي ارزښت ورکوي. keys او values کیلي او ارزښتونه بېل ورکوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "ages = {\"Zahra\": 15, \"Omid\": 17}",
+        "ages.get(\"Aziz\")         # None",
+        "ages.get(\"Aziz\", 0)      # 0",
+        "ages.setdefault(\"Laila\", 16)   # adds \"Laila\": 16",
+        "list(ages.values())      # [15, 17, 16]"
+      ]
+    },
+    {
+      "title": "د کلیمو شمېرل",
+      "text": "د هرې کلیمې لپاره، اوسنی شمېر یې په get(word, 0) واخله او یو ورزیات کړه. بیا په for name, n in counts.items() ټول چاپ کړه.",
+      "exampleTitle": "د کلیمو شمېرونکی",
+      "steps": [
+        "text = \"the cat and the dog\"",
+        "counts = {}",
+        "for word in text.split():",
+        "    counts[word] = counts.get(word, 0) + 1",
+        "print(counts[\"the\"])     # 2"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که d = {\"a\": 1} وي، d.get(\"b\", 5) څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "None",
+      "5",
+      "د KeyError تېروتنه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "که \"x\" کیلي په d کې نه وي، d[\"x\"] د KeyError تېروتنه ورکوي خو d.get(\"x\") د None ارزښت ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په for k, v in d.items(): کې، k او v څه دي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "k ارزښت او v کیلي",
+        "دواړه کیلي",
+        "k کیلي او v ارزښت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د dict کوم مېتود د حلقې لپاره د کیلي او ارزښت جوړې ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "items",
+        "items()"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "title": "try، except، else و finally",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "try فقط شروع کار است. با else کار موفق را ادامه بده و با finally کاری بکن که همیشه باید انجام شود.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "else",
+      "meaning": "بخشی که فقط وقتی اجرا می‌شود که در try خطایی رخ ندهد"
+    },
+    {
+      "emoji": "🧹",
+      "term": "finally",
+      "meaning": "بخشی که همیشه اجرا می‌شود، خطا باشد یا نباشد"
+    },
+    {
+      "emoji": "🎯",
+      "term": "خطای مشخص",
+      "meaning": "نام دقیق خطا بعد از except، مثل ValueError"
+    }
+  ],
+  "sections": [
+    {
+      "title": "چهار بخش با هم",
+      "text": "Python اول try را اجرا می‌کند. اگر خطا رخ بدهد به except می‌رود و اگر نه به else. finally در هر دو حالت در آخر اجرا می‌شود.",
+      "exampleTitle": "کد",
+      "steps": [
+        "try:",
+        "    n = int(input(\"Number? \"))",
+        "except ValueError:",
+        "    print(\"Not a number\")",
+        "else:",
+        "    print(f\"Double: {n * 2}\")",
+        "finally:",
+        "    print(\"Done\")"
+      ]
+    },
+    {
+      "title": "هر خطا جای خودش",
+      "text": "یک try می‌تواند چند except داشته باشد و Python اولین except مناسب را اجرا می‌کند. except خالی بدون نام خطا همه چیز را پنهان می‌کند؛ از آن دوری کن.",
+      "exampleTitle": "تقسیم امن",
+      "steps": [
+        "text = input(\"Divide 10 by? \")",
+        "try:",
+        "    print(10 / int(text))",
+        "except ValueError:",
+        "    print(\"Not a number\")",
+        "except ZeroDivisionError:",
+        "    print(\"Cannot divide by zero\")"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر در try هیچ خطایی رخ ندهد، کدام بخش‌ها اجرا می‌شوند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "try، except و finally",
+      "try، else و finally",
+      "فقط try"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "finally فقط وقتی اجرا می‌شود که خطا رخ بدهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "اجرای 10 / 0 چه خطایی می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "ValueError",
+        "ZeroDivisionError",
+        "KeyError"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه پیام خطا را در یک متغیر می‌گذارد؟ except ValueError ___ e:",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "as"
+      ]
+    }
+  ]
+}

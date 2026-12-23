@@ -11,6 +11,7 @@ import { inviteConfig } from "./src/build/inviteConfig.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
 import { splashPreload } from "./src/build/splashPreload.ts";
 import { assetManifest } from "./src/build/assetManifest.ts";
+import { pyodideAssets } from "./src/build/pyodideAssets.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
@@ -29,6 +30,8 @@ export default defineConfig(({ mode }) => ({
   define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
   plugins: [
     react(),
+    // Python for the Python IDE, from the app's own files (src/build/pyodideAssets.ts).
+    pyodideAssets(),
     // Plain colour fallbacks in front of color-mix() for browsers and WebViews that do not know it (all builds).
     cssFallbacks(),
     // The splash scene and three.js start downloading with the page (src/build/splashPreload.ts).
@@ -79,7 +82,7 @@ export default defineConfig(({ mode }) => ({
         // them with ?v=SFX_VERSION (src/lib/sound.ts), so changed sounds get new URLs and never come stale from this cache.
         // + the launch splash's 3D model and its face textures, so a repeat visit has Barfi at once (and offline).
         globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}", "3d/splash/*.glb", "3d/faces/barfi-splash-face-*.jpg"],
-        globIgnores: ["**/*.woff"],
+        globIgnores: ["**/*.woff", "pyodide/**"],
         runtimeCaching: [
           {
             // The 3D characters (public/3d: meshopt GLBs ~1.3 MB each and their face textures) are not precached, so
@@ -93,6 +96,12 @@ export default defineConfig(({ mode }) => ({
               cacheableResponse: { statuses: [200] },
               expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 60 },
             },
+          },
+          {
+            // Python for the IDE (public/pyodide, ~12 MB): cached the first time the IDE starts, then it runs offline.
+            urlPattern: new RegExp(`${reEscape(base)}pyodide/[^?#]+(?:[?#]|$)`),
+            handler: "CacheFirst",
+            options: { cacheName: "barfi-pyodide", cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 12 } },
           },
           {
             urlPattern: new RegExp(`${reEscape(base)}sfx/[^?#]+\\.mp3(?:[?#]|$)`),
@@ -115,6 +124,8 @@ export default defineConfig(({ mode }) => ({
   // Lessons load per course and language as separate chunks; the service worker precaches them all for offline use.
   // Android: the modern chunks go to WebViews that pass the legacy plugin's modern check (Chrome 64+), so they are
   // lowered to ES2018 for those; older WebViews get the legacy chunks.
+  // The IDE's Python runs in a module worker (src/ide/py.worker.ts).
+  worker: { format: "es" },
   build: { chunkSizeWarningLimit: 500, ...(android ? { target: ["chrome64"], cssTarget: ["chrome60"] } : {}) },
   test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
 }));

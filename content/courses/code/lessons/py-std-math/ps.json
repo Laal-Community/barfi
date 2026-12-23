@@ -1,0 +1,93 @@
+{
+  "title": "حساب او بخت: math او random",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د ګردولو، جذر او تصادفي شمېرې لپاره اړتیا نشته پخپله کوډ ولیکې؛ math او random چمتو دي.",
+  "concept": [
+    {
+      "emoji": "⬇️",
+      "term": "math.floor()",
+      "meaning": "شمېره ښکته بشپړې شمېرې ته ګردوي"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "math.ceil()",
+      "meaning": "شمېره پورته بشپړې شمېرې ته ګردوي"
+    },
+    {
+      "emoji": "🎲",
+      "term": "random.randint()",
+      "meaning": "تصادفي بشپړه شمېره ورکوي چې د واټن دواړه سرونه هم پکې شامل دي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د math ماډیول",
+      "text": "floor تل ښکته او ceil تل پورته ګردوي. sqrt ځواب اعشاري (float) ورکوي، که څه هم جذر بشپړ وي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import math",
+        "math.sqrt(49)       # 7.0",
+        "math.floor(3.7)     # 3",
+        "math.ceil(3.2)      # 4",
+        "round(math.pi, 2)   # 3.14"
+      ]
+    },
+    {
+      "title": "د random ماډیول",
+      "text": "choice یو تصادفي غړی ټاکي. shuffle پخپله لړلیک ګډوډوي او None ورکوي. په seed هر ځل همغه د شمېرو لړۍ اخلې چې د کوډ د ازموینې لپاره ګټوره ده.",
+      "exampleTitle": "پچه اچول",
+      "steps": [
+        "import random",
+        "names = [\"Zahra\", \"Omid\", \"Laila\"]",
+        "random.choice(names)    # one of the three",
+        "random.shuffle(names)   # changes names itself",
+        "random.randint(1, 6)    # 1, 2, 3, 4, 5 or 6"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "math.ceil(4.1) څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "4",
+      "4.1",
+      "5"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "random.randint(1, 6) کېدای شي د ۶ شمېره هم ورکړي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "math.floor(-2.5) څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "-3",
+        "-2",
+        "-2.5"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د random کوم فنکشن له لړلیک نه یو تصادفي غړی ټاکي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "choice",
+        "random.choice",
+        "choice()",
+        "random.choice()"
+      ]
+    }
+  ]
+}

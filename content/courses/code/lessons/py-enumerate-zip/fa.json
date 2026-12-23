@@ -1,0 +1,93 @@
+{
+  "title": "enumerate و zip",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "به جای شمردن دستی با range(len(...))، از enumerate برای شماره و از zip برای دور زدن هم‌زمان روی دو فهرست استفاده کن.",
+  "concept": [
+    {
+      "emoji": "🔢",
+      "term": "enumerate()",
+      "meaning": "هر خانه را همراه شماره‌اش در حلقه می‌دهد"
+    },
+    {
+      "emoji": "🤐",
+      "term": "zip()",
+      "meaning": "خانه‌های چند فهرست را جفت‌جفت کنار هم می‌گذارد"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "start=1",
+      "meaning": "شمارهٔ enumerate را از ۱ به جای ۰ شروع می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "شماره و نام",
+      "text": "enumerate در هر دور یک جفت (شماره، خانه) می‌دهد و ما آن را در دو متغیر باز می‌کنیم.",
+      "exampleTitle": "کد",
+      "steps": [
+        "names = [\"Zahra\", \"Omid\", \"Aziz\"]",
+        "for i, name in enumerate(names, start=1):",
+        "    print(i, name)",
+        "# 1 Zahra",
+        "# 2 Omid",
+        "# 3 Aziz"
+      ]
+    },
+    {
+      "title": "دو فهرست با هم",
+      "text": "zip خانهٔ اول هر فهرست را با هم می‌دهد، بعد خانهٔ دوم و همین‌طور. وقتی کوتاه‌ترین فهرست تمام شود، zip هم می‌ایستد.",
+      "exampleTitle": "نام و نمره",
+      "steps": [
+        "scores = [90, 75, 88]",
+        "for name, score in zip(names, scores):",
+        "    print(f\"{name}: {score}\")",
+        "# Zahra: 90",
+        "# Omid: 75",
+        "# Aziz: 88"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "list(enumerate([\"a\", \"b\"])) چه می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "[(1, 'a'), (2, 'b')]",
+      "['a', 'b']",
+      "[(0, 'a'), (1, 'b')]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "وقتی کوتاه‌ترین فهرست تمام شود، zip هم تمام می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "list(zip([1, 2, 3], [\"x\", \"y\"])) چند جفت دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "3",
+        "5",
+        "2"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع در حلقه هر خانه را همراه شماره‌اش می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "enumerate",
+        "enumerate()"
+      ]
+    }
+  ]
+}

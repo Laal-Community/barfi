@@ -1,0 +1,91 @@
+{
+  "title": "آرگومان با نام و مقدار پیش‌فرض",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "آرگومان را می‌شود با نام فرستاد تا ترتیب مهم نباشد. مقدار پیش‌فرض کار را آسان می‌کند، اما یک دام معروف دارد.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "آرگومان با نام",
+      "meaning": "فرستادن مقدار با نام پارامتر، مثل city=\"Herat\""
+    },
+    {
+      "emoji": "⚙️",
+      "term": "پارامتر پیش‌فرض",
+      "meaning": "پارامتری که اگر فرستاده نشود مقدار آماده دارد"
+    },
+    {
+      "emoji": "🪤",
+      "term": "دام پیش‌فرض تغییرپذیر",
+      "meaning": "پیش‌فرض [] یک بار ساخته می‌شود و بین همهٔ صدا زدن‌ها مشترک است"
+    }
+  ],
+  "sections": [
+    {
+      "title": "با نام بفرست",
+      "text": "آرگومان‌های با نام را به هر ترتیبی می‌شود نوشت، اما آرگومان‌های بی‌نام باید اول بیایند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "def intro(name, city=\"Kabul\"):",
+        "    return f\"{name} from {city}\"",
+        "intro(\"Zahra\")                    # Zahra from Kabul",
+        "intro(\"Omid\", city=\"Herat\")       # Omid from Herat",
+        "intro(city=\"Mazar\", name=\"Aziz\")  # Aziz from Mazar"
+      ]
+    },
+    {
+      "title": "دام فهرست پیش‌فرض",
+      "text": "مقدار پیش‌فرض فقط یک بار، هنگام تعریف تابع، ساخته می‌شود. پس فهرست پیش‌فرض بین صدا زدن‌ها پر می‌شود. راه درست: bag=None و داخل تابع if bag is None: bag = [].",
+      "exampleTitle": "نتیجهٔ غیرمنتظره",
+      "steps": [
+        "def add(item, bag=[]):",
+        "    bag.append(item)",
+        "    return bag",
+        "add(\"pen\")     # [\"pen\"]",
+        "add(\"book\")    # [\"pen\", \"book\"]  surprise!"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر def f(a, b=2): return a * b باشد، f(b=5, a=2) چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "4",
+      "10",
+      "خطا"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "مقدار پیش‌فرض یک پارامتر فقط یک بار، هنگام تعریف تابع، ساخته می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای پارامتری که قرار است فهرست باشد، کدام پیش‌فرض امن است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "[]",
+        "None",
+        "[0]"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "اگر def greet(name, msg=\"Salam\"): return f\"{msg} {name}\" باشد، greet(\"Laila\") چه برمی‌گرداند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Salam Laila",
+        "\"Salam Laila\""
+      ]
+    }
+  ]
+}

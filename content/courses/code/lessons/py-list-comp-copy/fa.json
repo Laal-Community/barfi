@@ -1,0 +1,90 @@
+{
+  "title": "ساخت سریع فهرست و کپی",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با یک خط فهرست تازه بساز، و یاد بگیر چرا b = a فهرست را کپی نمی‌کند.",
+  "concept": [
+    {
+      "emoji": "⚡",
+      "term": "list comprehension",
+      "meaning": "ساختن فهرست تازه در یک خط با for و در صورت نیاز if"
+    },
+    {
+      "emoji": "🔗",
+      "term": "نام دوم (aliasing)",
+      "meaning": "دو متغیر که به یک فهرست اشاره می‌کنند"
+    },
+    {
+      "emoji": "📑",
+      "term": "copy()",
+      "meaning": "یک فهرست تازه با همان خانه‌ها می‌سازد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "فهرست در یک خط",
+      "text": "شکلش این است: [کار for متغیر in چیزی if شرط]. if اختیاری است و فقط خانه‌هایی را نگه می‌دارد که شرط برایشان درست است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "squares = [n * n for n in range(5)]       # [0, 1, 4, 9, 16]",
+        "evens = [n for n in range(10) if n % 2 == 0]   # [0, 2, 4, 6, 8]",
+        "names = [\"zahra\", \"omid\"]",
+        "[name.title() for name in names]          # [\"Zahra\", \"Omid\"]"
+      ]
+    },
+    {
+      "title": "کپی یا همان فهرست؟",
+      "text": "b = a فهرست تازه نمی‌سازد؛ فقط یک نام دوم برای همان فهرست است. برای فهرست جدا از copy() یا a[:] استفاده کن.",
+      "exampleTitle": "دو نام، یک فهرست",
+      "steps": [
+        "a = [1, 2]",
+        "b = a",
+        "b.append(3)      # a is now [1, 2, 3] too",
+        "c = a.copy()",
+        "c.append(4)      # a stays [1, 2, 3]"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "[x * 2 for x in [1, 2, 3] if x > 1] چه می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "[2, 4, 6]",
+      "[2, 3]",
+      "[4, 6]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بعد از b = a، اگر b.append(5) بنویسی، فهرست a هم تغییر می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک کپی جدا از فهرست a می‌سازد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "b = a.copy()",
+        "b = a",
+        "b.append(a)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "[n for n in range(6) if n % 3 == 0] چه می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "[0, 3]",
+        "[0,3]"
+      ]
+    }
+  ]
+}

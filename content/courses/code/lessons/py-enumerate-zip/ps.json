@@ -1,0 +1,93 @@
+{
+  "title": "enumerate او zip",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د range(len(...)) سره د لاسي شمېرنې پر ځای، د شمېرې لپاره enumerate او په یو وخت د دوو لړلیکونو پر سر د ګرځېدو لپاره zip وکاروه.",
+  "concept": [
+    {
+      "emoji": "🔢",
+      "term": "enumerate()",
+      "meaning": "په حلقه کې هره خونه له خپلې شمېرې سره ورکوي"
+    },
+    {
+      "emoji": "🤐",
+      "term": "zip()",
+      "meaning": "د څو لړلیکونو خونې جوړه جوړه یو بل ته څنګ ته ږدي"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "start=1",
+      "meaning": "د enumerate شمېره د ۰ پر ځای له ۱ پیلوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "شمېره او نوم",
+      "text": "enumerate په هر ځل کې یوه جوړه (شمېره، خونه) ورکوي او موږ یې په دوو متغیرونو کې خلاصوو.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "names = [\"Zahra\", \"Omid\", \"Aziz\"]",
+        "for i, name in enumerate(names, start=1):",
+        "    print(i, name)",
+        "# 1 Zahra",
+        "# 2 Omid",
+        "# 3 Aziz"
+      ]
+    },
+    {
+      "title": "دوه لړلیکونه یو ځای",
+      "text": "zip د هر لړلیک لومړۍ خونې یو ځای ورکوي، بیا دوهمې او همداسې. کله چې لنډ لړلیک پای ته ورسي، zip هم درېږي.",
+      "exampleTitle": "نوم او نمره",
+      "steps": [
+        "scores = [90, 75, 88]",
+        "for name, score in zip(names, scores):",
+        "    print(f\"{name}: {score}\")",
+        "# Zahra: 90",
+        "# Omid: 75",
+        "# Aziz: 88"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "list(enumerate([\"a\", \"b\"])) څه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "[(1, 'a'), (2, 'b')]",
+      "['a', 'b']",
+      "[(0, 'a'), (1, 'b')]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کله چې لنډ لړلیک پای ته ورسي، zip هم پای ته رسېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "list(zip([1, 2, 3], [\"x\", \"y\"])) څو جوړې لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "3",
+        "5",
+        "2"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن په حلقه کې هره خونه له خپلې شمېرې سره ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "enumerate",
+        "enumerate()"
+      ]
+    }
+  ]
+}

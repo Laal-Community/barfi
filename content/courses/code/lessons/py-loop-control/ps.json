@@ -1,0 +1,92 @@
+{
+  "title": "په حلقه کې break، continue او else",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله کله باید حلقه ژر پای ته ورسوې یا یو ځل پرېږدې. Python د حلقې لپاره یو else هم لري چې لږ کسان یې پېژني.",
+  "concept": [
+    {
+      "emoji": "🛑",
+      "term": "break",
+      "meaning": "حلقه همغه شېبه بشپړه پای ته رسوي"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "continue",
+      "meaning": "د دې ځل پاتې برخه پرېږدي او بل ځل ته ځي"
+    },
+    {
+      "emoji": "🧾",
+      "term": "په حلقه کې else",
+      "meaning": "هغه وخت اجرا کېږي چې حلقه بې له break پای ته ورسي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "موندل په break او else",
+      "text": "که جفته شمېره پیدا شي، break حلقه پای ته رسوي او else نه اجرا کېږي. که هېڅ جفته شمېره نه وي، حلقه تر پایه ځي او else اجرا کېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "for n in [3, 7, 4, 9]:",
+        "    if n % 2 == 0:",
+        "        print(\"even:\", n)    # even: 4",
+        "        break",
+        "else:",
+        "    print(\"no even number\")"
+      ]
+    },
+    {
+      "title": "د درېدو ارزښت سره حلقه",
+      "text": "کله چې نه پوهېږو کاروونکی به څو شمېرې ورکړي، یو ځانګړی ارزښت (لکه ۰) د پای نښه ټاکو. while True تر هغه ارزښت پورې دوام کوي.",
+      "exampleTitle": "تر صفر پورې جمع",
+      "steps": [
+        "total = 0",
+        "while True:",
+        "    n = int(input(\"Number, 0 to stop: \"))",
+        "    if n == 0:",
+        "        break",
+        "    total += n"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "دا کوډ څه چاپوي؟ for n in range(5): if n == 2: continue; print(n)",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "0 1",
+      "2",
+      "0 1 3 4"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د حلقې else هغه وخت اجرا کېږي چې حلقه په break پای ته ورسي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د «تر صفر پورې جمع» په حلقه کې، ۰ شمېره څه رول لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د جمع لومړۍ شمېره ده",
+        "د ننوت د پای نښه ده",
+        "تېروتنه جوړوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه د حلقې د دې ځل پاتې برخه پرېږدي او بل ځل ته ځي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "continue"
+      ]
+    }
+  ]
+}

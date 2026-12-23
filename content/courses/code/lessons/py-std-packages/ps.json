@@ -1,0 +1,93 @@
+{
+  "title": "خپل ماډیول، pip او مجازي چاپېریال",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "خپل کوډ په څو فایلونو ووېشه، د import بڼې وپېژنه او بهرني پاکټونه په pip په بېل چاپېریال کې نصب کړه.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "import ... as",
+      "meaning": "ماډیول په یوه لنډ نوم راوړي"
+    },
+    {
+      "emoji": "📥",
+      "term": "pip",
+      "meaning": "هغه وسیله چې بهرني پاکټونه له انټرنېټ نه نصبوي"
+    },
+    {
+      "emoji": "🧪",
+      "term": "مجازي چاپېریال",
+      "meaning": "د هرې پروژې د پاکټونو لپاره بېله فولډر چې په python -m venv جوړېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "خپل ماډیول",
+      "text": "هر .py فایل یو ماډیول دی. که tools.py د main.py تر څنګ وي، په import یې راوړې. د if __name__ == \"__main__\" لاندې کوډ یوازې هغه وخت اجرا کېږي چې پخپله فایل اجرا کړې، نه کله چې import شي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "# tools.py",
+        "def tax(amount):",
+        "    return amount * 0.1",
+        "if __name__ == \"__main__\":",
+        "    print(tax(200))   # 20.0",
+        "# main.py",
+        "import tools as t",
+        "print(t.tax(500))     # 50.0"
+      ]
+    },
+    {
+      "title": "بهرني پاکټونه",
+      "text": "معیاري کتابتون له Python سره راځي، خو پاکټونه لکه requests باید په pip نصب کړې. مجازي چاپېریال د هرې پروژې پاکټونه بېل ساتي چې د پروژو نسخې سره ګډې نه شي.",
+      "exampleTitle": "په ټرمینل کې",
+      "steps": [
+        "python -m venv .venv",
+        "source .venv/bin/activate     # Windows: .venv\\Scripts\\activate",
+        "pip install requests",
+        "pip freeze > requirements.txt"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "له import datetime as dt وروسته، د date کلاس څنګه لیکې؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "datetime.date",
+      "as.date",
+      "dt.date"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د if __name__ == \"__main__\": لاندې کوډ هغه وخت هم اجرا کېږي چې هغه فایل import شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه لارښوونه یو بهرنی پاکټ نصبوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "import requests",
+        "pip install requests",
+        "python requests"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه وسیله د Python پاکټونه نصبوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "pip",
+        "pip3"
+      ]
+    }
+  ]
+}

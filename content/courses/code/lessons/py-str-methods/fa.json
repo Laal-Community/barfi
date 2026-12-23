@@ -1,0 +1,90 @@
+{
+  "title": "متدهای متن",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "متن در Python ابزارهای زیادی دارد: بزرگ و کوچک کردن حروف، پاک کردن فاصله، جدا کردن، چسباندن و جست‌وجو.",
+  "concept": [
+    {
+      "emoji": "🔠",
+      "term": "upper() / lower()",
+      "meaning": "همهٔ حروف را بزرگ یا کوچک می‌کند"
+    },
+    {
+      "emoji": "🧹",
+      "term": "strip()",
+      "meaning": "فاصله‌های اول و آخر متن را پاک می‌کند"
+    },
+    {
+      "emoji": "🔍",
+      "term": "find()",
+      "meaning": "جای یک تکه را در متن می‌دهد، یا ‎-1 اگر پیدا نشود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پاک و مرتب کردن",
+      "text": "متدهای متن متن اصلی را تغییر نمی‌دهند؛ همیشه یک متن تازه برمی‌گردانند. برای نگه داشتن نتیجه، آن را در متغیر بگذار.",
+      "exampleTitle": "کد",
+      "steps": [
+        "name = \"  Zahra Ahmadi  \"",
+        "name.strip()           # \"Zahra Ahmadi\"",
+        "name.strip().upper()   # \"ZAHRA AHMADI\"",
+        "\"KABUL\".lower()        # \"kabul\""
+      ]
+    },
+    {
+      "title": "جدا کردن، چسباندن و عوض کردن",
+      "text": "split متن را به فهرست تکه‌ها می‌شکند و join برعکس، تکه‌ها را با یک جداکننده به هم می‌چسباند. replace یک تکه را با تکهٔ دیگر عوض می‌کند.",
+      "exampleTitle": "یک خط از فایل",
+      "steps": [
+        "line = \"apple,grape,melon\"",
+        "parts = line.split(\",\")   # [\"apple\", \"grape\", \"melon\"]",
+        "\" - \".join(parts)         # \"apple - grape - melon\"",
+        "line.replace(\",\", \";\")    # \"apple;grape;melon\"",
+        "line.find(\"grape\")        # 6"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "\"a-b-c\".split(\"-\") چه برمی‌گرداند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "\"abc\"",
+      "[\"a-b-c\"]",
+      "[\"a\", \"b\", \"c\"]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "\"Salam\".find(\"z\") عدد ‎-1 را برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "\"-\".join([\"1\", \"2\", \"3\"]) چه می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "\"1-2-3\"",
+        "\"123\"",
+        "[\"1-2-3\"]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام متد فاصله‌های اول و آخر یک متن را پاک می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "strip",
+        "strip()"
+      ]
+    }
+  ]
+}

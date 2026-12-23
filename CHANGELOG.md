@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Software Engineering (was Programming) is made of six independent sub-courses, each with its own picture: Introduction, Web, Python, Data Structures, Algorithms and Data Science. Web, Python and Data Structures open after the Introduction, Algorithms after Data Structures, Data Science after Python; open sub-courses run side by side.
+- Python sub-course: 30 new lessons in 10 new chapters (strings, lists, tuples/sets/dicts, loops, functions, errors, files and JSON, the standard library, classes, generators and a project): 39 lessons in all.
+- Python IDE: write, give input to and run programs in real Python 3 (Pyodide, shipped with the app, no CDN), with syntax colours, line numbers, a symbol key row, files kept on the device and starter examples. Old WebViews fall back to Barfi's small interpreter.
+- Data Science is back, as a sub-course (13 chapters, 39 lessons); old data science progress counts again.
+
+### Changed
+- Tab changes slide in from the tapped side; every tab's code preloads while idle.
+- Profile: space between the name card and the trophy shelf.
+
 ## [0.17.9] - 2026-12-23
 
 نسخهٔ اندروید ۰.۱۷.۹: دورهٔ ترکی از صفر تا C1، پرچم کشورها برای دوره‌های زبان، و اصلاح‌های پښتو.

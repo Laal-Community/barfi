@@ -1,0 +1,90 @@
+{
+  "title": "وراثت او super()",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې د دوو کلاسونو ډېری کوډ یو شان وي، دویم کلاس له لومړي نه جوړ کړه او یوازې نوي شیان ورزیات کړه.",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "وراثت",
+      "meaning": "زوی کلاس د پلار کلاس ټولې ځانګړنې او مېتودونه اخلي"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "super()",
+      "meaning": "د زوی کلاس له دننه د پلار کلاس د مېتودونو د غږولو لاره"
+    },
+    {
+      "emoji": "🔄",
+      "term": "د مېتود بیا لیکل (override)",
+      "meaning": "په زوی کلاس کې د پلار د یوه مېتود بیا لیکل د نوي چلند سره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پلار او زوی کلاس",
+      "text": "Teacher(Person) مانا دا چې Teacher له Person نه میراث وړي. super().__init__(name) د پلار د __init__ کار کوي او بیا Teacher یوازې subject ورزیاتوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "    def hello(self):",
+        "        return f\"Salam, I am {self.name}\"",
+        "class Teacher(Person):",
+        "    def __init__(self, name, subject):",
+        "        super().__init__(name)",
+        "        self.subject = subject"
+      ]
+    },
+    {
+      "title": "بیا لیکل او پراخول",
+      "text": "که Teacher خپل hello مېتود ولري، Python همغه اجرا کوي. په super().hello() د پلار ځواب اخلې او څه ورته ورزیاتوې.",
+      "exampleTitle": "د Teacher دننه",
+      "steps": [
+        "    def hello(self):",
+        "        return super().hello() + f\", I teach {self.subject}\"",
+        "t = Teacher(\"Maryam\", \"math\")",
+        "t.hello()   # Salam, I am Maryam, I teach math",
+        "isinstance(t, Person)   # True"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په class Teacher(Person): کې، د Teacher کلاس له کوم کلاس نه میراث وړي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "Person",
+      "Teacher",
+      "str"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "super().__init__(name) د پلار کلاس __init__ مېتود غږوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "د Teacher د یوه شي لپاره، isinstance(t, Person) د False ارزښت ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن د زوی کلاس له دننه د پلار کلاس مېتودونو ته لاسرسی ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "super",
+        "super()"
+      ]
+    }
+  ]
+}

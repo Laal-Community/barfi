@@ -1,0 +1,89 @@
+{
+  "title": "د traceback لوستل او assert",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د تېروتنې پیغام دښمن نه دی؛ د غلطۍ د موندلو نقشه ده. زده کړه چې ویې لولې او په assert خپل فرضونه وګورې.",
+  "concept": [
+    {
+      "emoji": "🗺️",
+      "term": "Traceback",
+      "meaning": "هغه راپور چې ښيي تېروتنه په کوم فایل او کومه کرښه کې پېښه شوې"
+    },
+    {
+      "emoji": "🧐",
+      "term": "assert",
+      "meaning": "د یوه شرط کتنه چې که ناسم وي AssertionError ورکوي"
+    },
+    {
+      "emoji": "🐞",
+      "term": "د تېروتنو لټول (debugging)",
+      "meaning": "په کوډ کې د غلطۍ موندل او سمول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له لاندې یې ولوله",
+      "text": "traceback له لاندې پورته ولوله. وروستۍ کرښه د تېروتنې ډول او پیغام وايي او پورته کرښې ښيي چې په کوم فایل او کومه کرښه کې پېښه شوې.",
+      "exampleTitle": "یو traceback",
+      "steps": [
+        "Traceback (most recent call last):",
+        "  File \"shop.py\", line 3, in <module>",
+        "    total = price * count",
+        "NameError: name 'count' is not defined"
+      ]
+    },
+    {
+      "title": "په assert د فرض کتنه",
+      "text": "assert هغه فرض ګوري چې باید تل سم وي. که ناسم وي پروګرام په AssertionError درېږي. assert د پروګرامر د غلطۍ د موندلو لپاره دی، نه د کاروونکي د ننوت د کتنې لپاره.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "def average(nums):",
+        "    assert len(nums) > 0, \"list is empty\"",
+        "    return sum(nums) / len(nums)",
+        "average([4, 6])   # 5.0",
+        "average([])       # AssertionError: list is empty"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په یوه traceback کې، د تېروتنې ډول او پیغام چېرته مومې؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "په لومړۍ کرښه کې",
+      "هېڅ ځای نه لیکل کېږي",
+      "په وروستۍ کرښه کې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "assert 2 + 2 == 5 د AssertionError تېروتنه ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "NameError: name 'count' is not defined څه مانا لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د count ارزښت صفر دی",
+        "د count فایل ونه موندل شو",
+        "count متغیر لا نه دی تعریف شوی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه یو شرط ګوري او که ناسم و تېروتنه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "assert"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "ویژگی شیء و ویژگی کلاس",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "هر شیء دادهٔ خودش را دارد، اما بعضی چیزها بین همهٔ شیءهای یک کلاس مشترک است. فرق این دو را بشناس.",
+  "concept": [
+    {
+      "emoji": "👤",
+      "term": "ویژگی شیء",
+      "meaning": "مقداری که با self.x ساخته می‌شود و مال همان یک شیء است"
+    },
+    {
+      "emoji": "👥",
+      "term": "ویژگی کلاس",
+      "meaning": "مقداری که مستقیم داخل کلاس نوشته می‌شود و بین همهٔ شیءها مشترک است"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "متد",
+      "meaning": "تابع داخل کلاس که اولین پارامترش self است"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کلاس حساب بانکی",
+      "text": "bank یک بار در کلاس تعریف شده است. owner و balance در __init__ با self ساخته می‌شوند، پس هر حساب نسخهٔ خودش را دارد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "class Account:",
+        "    bank = \"Barfi Bank\"            # class attribute",
+        "    def __init__(self, owner, balance=0):",
+        "        self.owner = owner         # instance attribute",
+        "        self.balance = balance",
+        "    def deposit(self, amount):",
+        "        self.balance += amount",
+        "        return self.balance"
+      ]
+    },
+    {
+      "title": "ساختن و استفاده",
+      "text": "واریز به حساب Zahra حساب Omid را تغییر نمی‌دهد، چون balance هر شیء جداست. اما bank را هر دو از کلاس می‌بینند.",
+      "exampleTitle": "دو حساب",
+      "steps": [
+        "a = Account(\"Zahra\")",
+        "b = Account(\"Omid\", 100)",
+        "a.deposit(50)      # 50",
+        "b.balance          # 100",
+        "a.bank, b.bank     # ('Barfi Bank', 'Barfi Bank')"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "بعد از Account.bank = \"New Bank\"، مقدار a.bank چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "Barfi Bank",
+      "New Bank",
+      "AttributeError"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "self.balance در __init__ یک ویژگی شیء است و هر شیء نسخهٔ خودش را دارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "a = Account(\"Laila\", 20) و بعد a.deposit(30) چه برمی‌گرداند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "50",
+        "30",
+        "20"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "اولین پارامتر هر متد معمولی در کلاس، طبق قرارداد، چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "self"
+      ]
+    }
+  ]
+}

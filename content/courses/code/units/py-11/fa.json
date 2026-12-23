@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: کتابخانهٔ استاندارد",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "math.floor()",
+        "عدد را به عدد صحیح پایین‌تر گرد می‌کند"
+      ],
+      [
+        "date",
+        "یک روز مشخص با سال، ماه و روز"
+      ],
+      [
+        "import ... as",
+        "ماژول را با یک نام کوتاه‌تر وارد می‌کند"
+      ],
+      [
+        "math.ceil()",
+        "عدد را به عدد صحیح بالاتر گرد می‌کند"
+      ],
+      [
+        "timedelta",
+        "یک مدت زمان، مثل ۱۰ روز، که می‌شود به تاریخ اضافه کرد"
+      ],
+      [
+        "pip",
+        "ابزاری که بسته‌های خارجی را از اینترنت نصب می‌کند"
+      ]
+    ],
+    "orderTitle": "قدم‌های «بسته‌های خارجی» را به ترتیب بچین.",
+    "order": [
+      "python -m venv .venv",
+      "source .venv/bin/activate     # Windows: .venv\\Scripts\\activate",
+      "pip install requests",
+      "pip freeze > requirements.txt"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "math.ceil(4.1) چیست؟",
+      "options": [
+        "4",
+        "4.1",
+        "5"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "random.randint(1, 6) ممکن است عدد ۶ را هم بدهد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "math.floor(-2.5) چیست؟",
+      "options": [
+        "-3",
+        "-2",
+        "-2.5"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "date(2026, 1, 30) + timedelta(days=3) چه می‌شود؟",
+      "options": [
+        "2026-02-02",
+        "2026-01-33",
+        "2026-02-03"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "تفریق دو date یک timedelta می‌دهد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "در strftime کدام رمز سال چهاررقمی را می‌دهد؟",
+      "options": [
+        "%d",
+        "%Y",
+        "%m"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از import datetime as dt، کلاس date را چطور می‌نویسی؟",
+      "options": [
+        "datetime.date",
+        "as.date",
+        "dt.date"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "کد زیر if __name__ == \"__main__\": وقتی آن فایل import شود هم اجرا می‌شود.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور یک بستهٔ خارجی را نصب می‌کند؟",
+      "options": [
+        "import requests",
+        "pip install requests",
+        "python requests"
+      ],
+      "answer": 1
+    }
+  ]
+}

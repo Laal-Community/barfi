@@ -1,0 +1,90 @@
+{
+  "title": "جدول د csv ماډیول سره",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "CSV د جدول ترټولو ساده بڼه ده او Excel یې هم پرانیستلای شي. د csv ماډیول په مرسته قطارونه ولیکه او ولوله.",
+  "concept": [
+    {
+      "emoji": "🧾",
+      "term": "CSV",
+      "meaning": "هغه متني فایل چې هره کرښه یې یو قطار دی او ستنې په کامه بېلېږي"
+    },
+    {
+      "emoji": "✍️",
+      "term": "csv.writer",
+      "meaning": "هر لړلیک په فایل کې په یوه قطار اړوي"
+    },
+    {
+      "emoji": "📇",
+      "term": "csv.DictReader",
+      "meaning": "هر قطار یو dict ورکوي چې کیلي یې د ستنو نومونه دي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د قطارونو لیکل",
+      "text": "لومړی قطار معمولاً د ستنو نومونه وي. newline=\"\" کېږده چې په Windows کې د قطارونو ترمنځ تشه کرښه رانه شي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import csv",
+        "rows = [[\"name\", \"score\"], [\"Maryam\", 92], [\"Ahmad\", 78]]",
+        "with open(\"grades.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:",
+        "    csv.writer(f).writerows(rows)"
+      ]
+    },
+    {
+      "title": "د ستنې په نوم لوستل",
+      "text": "DictReader لومړۍ کرښه د ستنو نومونه ګڼي. ټول هغه ارزښتونه چې لولي یې متن دي؛ د حساب لپاره یې په int واړوه.",
+      "exampleTitle": "نمرې",
+      "steps": [
+        "with open(\"grades.csv\", newline=\"\", encoding=\"utf-8\") as f:",
+        "    for row in csv.DictReader(f):",
+        "        print(row[\"name\"], int(row[\"score\"]) + 5)",
+        "# Maryam 97",
+        "# Ahmad 83"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "csv.DictReader هر قطار په کومه بڼه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "یوه شمېره",
+      "یو dict د ستنو له نومونو سره",
+      "ټول فایل په یوه متن کې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هغه ارزښتونه چې د csv ماډیول له فایل لولي تل متن (str) دي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په CSV فایل کې ستنې معمولاً په څه بېلېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "ټکی (.)",
+        "نوې کرښه",
+        "کامه (,)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د Python کوم ماډیول CSV فایلونه لولي او لیکي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "csv",
+        "import csv"
+      ]
+    }
+  ]
+}

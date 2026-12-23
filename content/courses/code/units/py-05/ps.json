@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: لړلیکونه په ژوره توګه",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "insert(i, x)",
+        "x د i په ځای کې ږدي او نور یوه خونه وروسته وړي"
+      ],
+      [
+        "sort()",
+        "پخپله لړلیک ترتیبوي او None ورکوي"
+      ],
+      [
+        "list comprehension",
+        "په یوه کرښه کې د نوي لړلیک جوړول له for او د اړتیا پر وخت if سره"
+      ],
+      [
+        "remove(x)",
+        "لومړۍ هغه خونه لرې کوي چې له x سره برابره ده"
+      ],
+      [
+        "sorted()",
+        "یو نوی ترتیب شوی لړلیک ورکوي او اصلي لړلیک نه بدلوي"
+      ],
+      [
+        "دوهم نوم (aliasing)",
+        "دوه متغیرونه چې یوه لړلیک ته اشاره کوي"
+      ]
+    ],
+    "orderTitle": "د «لړلیک په یوه کرښه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "squares = [n * n for n in range(5)]       # [0, 1, 4, 9, 16]",
+      "evens = [n for n in range(10) if n % 2 == 0]   # [0, 2, 4, 6, 8]",
+      "names = [\"zahra\", \"omid\"]",
+      "[name.title() for name in names]          # [\"Zahra\", \"Omid\"]"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "که nums = [5, 8, 2] وي، nums.pop() څه ورکوي؟",
+      "options": [
+        "5",
+        "8",
+        "2"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "remove(x) لومړۍ هغه خونه لرې کوي چې له x سره برابره ده.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "که a = [1, 2, 3] وي، له a.insert(0, 9) وروسته a لړلیک څه دی؟",
+      "options": [
+        "[1, 2, 3, 9]",
+        "[9, 2, 3]",
+        "[9, 1, 2, 3]"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "که grid = [[1, 2, 3], [4, 5, 6]] وي، grid[0][1] څه دی؟",
+      "options": [
+        "2",
+        "4",
+        "[1, 2, 3]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "که x = scores.sort() ولیکې، x له None سره برابرېږي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "sorted([\"Omid\", \"Aziz\", \"Zahra\"]) څه ورکوي؟",
+      "options": [
+        "[\"Aziz\", \"Omid\", \"Zahra\"]",
+        "[\"Zahra\", \"Omid\", \"Aziz\"]",
+        "[\"Omid\", \"Aziz\", \"Zahra\"]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "[x * 2 for x in [1, 2, 3] if x > 1] څه ورکوي؟",
+      "options": [
+        "[2, 4, 6]",
+        "[2, 3]",
+        "[4, 6]"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "له b = a وروسته، که b.append(5) ولیکې، a لړلیک هم بدلېږي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو د a لړلیک بېله کاپي جوړوي؟",
+      "options": [
+        "b = a.copy()",
+        "b = a",
+        "b.append(a)"
+      ],
+      "answer": 0
+    }
+  ]
+}

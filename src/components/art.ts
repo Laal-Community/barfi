@@ -88,6 +88,35 @@ const ART = {
   courseCode: courseCard(["#a07bff", "#5b34d6"], "#3d1f9e",
     `<path d="M19 26l-7 6.5 7 6.5M45 26l7 6.5-7 6.5" fill="none" stroke="#2a1470" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)" opacity=".35"/>` +
     line("M19 26l-7 6.5 7 6.5M45 26l7 6.5-7 6.5", "#fff", 5) + line("M36 22l-8 21", "#7dff8a", 5)),
+  // Software engineering's sub-courses, each on the same glossy course card with its own colour and picture.
+  trackIntro: courseCard(["#ffd36b", "#ff9f1a"], "#c46a00",
+    `<path d="M32 15a11 11 0 00-6.5 19.9c1.3 1 2 2.3 2 3.6V40h9v-1.5c0-1.3.7-2.6 2-3.6A11 11 0 0032 15z" fill="#8a4a00" opacity=".3" transform="translate(0 2.5)"/>` +
+    `<path d="M32 15a11 11 0 00-6.5 19.9c1.3 1 2 2.3 2 3.6V40h9v-1.5c0-1.3.7-2.6 2-3.6A11 11 0 0032 15z" fill="#fff8d6"/>` +
+    `<rect x="27.5" y="41" width="9" height="3" rx="1.5" fill="#fff"/><rect x="28.5" y="45.5" width="7" height="3" rx="1.5" fill="#fff"/>` +
+    line("M28.5 25l-2.5 2.5 2.5 2.5M35.5 25l2.5 2.5-2.5 2.5", "#e07a00", 2.4) +
+    line("M14 22l-3-2M50 22l3-2M13 31h-4M51 31h4", "#fff", 2.6)),
+  trackWeb: courseCard(["#5fe0d3", "#1f8f8a"], "#11615d",
+    `<rect x="13" y="18" width="38" height="29" rx="4.5" fill="#0b4744" opacity=".3" transform="translate(0 2.5)"/><rect x="13" y="18" width="38" height="29" rx="4.5" fill="#fff"/>` +
+    `<path d="M13 22.5a4.5 4.5 0 014.5-4.5h29a4.5 4.5 0 014.5 4.5V25H13z" fill="#c9f3ee"/>` +
+    circle(18, 21.5, 1.4, "#e5534b") + circle(22, 21.5, 1.4, "#f5b82e") + circle(26, 21.5, 1.4, "#3cb043") +
+    circle(32, 36, 7.5, "none", ' stroke="#1f8f8a" stroke-width="2.2"') + line("M24.5 36h15M32 28.5c-3 2.2-3 12.8 0 15M32 28.5c3 2.2 3 12.8 0 15", "#1f8f8a", 1.8)),
+  trackPython: courseCard(["#6aa8ff", "#2f5fd0"], "#1d3c8f",
+    `<g transform="translate(0 2.5)" opacity=".3" fill="#0d2466"><rect x="20" y="16" width="14" height="15" rx="4.5"/><rect x="14" y="23" width="19" height="12" rx="4.5"/><rect x="30" y="33" width="14" height="15" rx="4.5"/><rect x="31" y="29" width="19" height="12" rx="4.5"/></g>` +
+    `<rect x="20" y="16" width="14" height="15" rx="4.5" fill="#fff"/><rect x="14" y="23" width="19" height="12" rx="4.5" fill="#fff"/>` +
+    `<rect x="30" y="33" width="14" height="15" rx="4.5" fill="#ffd43b"/><rect x="31" y="29" width="19" height="12" rx="4.5" fill="#ffd43b"/>` +
+    circle(24.5, 20.5, 1.7, "#2f5fd0") + circle(39.5, 43.5, 1.7, "#2f5fd0")),
+  trackDsa: courseCard(["#76e283", "#2f9c4a"], "#1e6b31",
+    line("M32 21L21 33M32 21l11 12M21 33l-6 11M21 33l6 11M43 33l6 11", "#0f4a1f", 2.6, ' opacity=".35" transform="translate(0 2.5)"') +
+    line("M32 21L21 33M32 21l11 12M21 33l-6 11M21 33l6 11M43 33l6 11", "#fff", 2.6) +
+    circle(32, 20, 5, "#fff") + circle(21, 33, 4.5, "#d7ffd9") + circle(43, 33, 4.5, "#d7ffd9") + circle(15, 44.5, 3.8, "#ffd43b") + circle(27, 44.5, 3.8, "#ffd43b") + circle(49, 44.5, 3.8, "#ffd43b")),
+  trackAlgo: courseCard(["#ff9a85", "#e0453f"], "#9c2420",
+    `<g fill="#6b1210" opacity=".3" transform="translate(0 2.5)"><rect x="13" y="38" width="6.5" height="9" rx="2"/><rect x="22" y="33" width="6.5" height="14" rx="2"/><rect x="31" y="28" width="6.5" height="19" rx="2"/><rect x="40" y="22" width="6.5" height="25" rx="2"/></g>` +
+    `<rect x="13" y="38" width="6.5" height="9" rx="2" fill="#fff"/><rect x="22" y="33" width="6.5" height="14" rx="2" fill="#fff"/><rect x="31" y="28" width="6.5" height="19" rx="2" fill="#fff"/><rect x="40" y="22" width="6.5" height="25" rx="2" fill="#ffd43b"/>` +
+    line("M14 30c6-10 18-14 30-13", "#fff", 2.4) + line("M40 14l5 3-4 4", "#fff", 2.4)),
+  trackDatasci: courseCard(["#c993ff", "#7b3fe0"], "#4b1f9e",
+    `<rect x="12" y="18" width="40" height="29" rx="4" fill="#fff" opacity=".18"/>` +
+    `<rect x="16" y="35" width="5" height="9" rx="1.5" fill="#fff"/><rect x="24" y="30" width="5" height="14" rx="1.5" fill="#fff"/><rect x="32" y="33" width="5" height="11" rx="1.5" fill="#fff"/><rect x="40" y="25" width="5" height="19" rx="1.5" fill="#fff"/>` +
+    line("M15 31l9-7 8 4 13-9", "#7dff8a", 2.6) + circle(15, 31, 2.2, "#7dff8a") + circle(24, 24, 2.2, "#7dff8a") + circle(32, 28, 2.2, "#7dff8a") + circle(45, 19, 2.2, "#7dff8a")),
   // The language courses wear their country's flag on the same glossy badge: English the United Kingdom's.
   courseEn: flagCard("#0a1747", UNION_JACK),
   // Three toy blocks with A, B and C (the children's alphabet course).

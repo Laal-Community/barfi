@@ -1,0 +1,90 @@
+{
+  "title": "د متن مېتودونه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "متن په Python کې ډېرې وسیلې لري: د تورو لویول او کوچنی کول، د تشو پاکول، بېلول، نښلول او لټون.",
+  "concept": [
+    {
+      "emoji": "🔠",
+      "term": "upper() / lower()",
+      "meaning": "ټول توري لوی یا کوچني کوي"
+    },
+    {
+      "emoji": "🧹",
+      "term": "strip()",
+      "meaning": "د متن د پیل او پای تشې پاکوي"
+    },
+    {
+      "emoji": "🔍",
+      "term": "find()",
+      "meaning": "په متن کې د یوې ټوټې ځای ورکوي، یا ‎-1 که ونه موندل شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پاکول او سمول",
+      "text": "د متن مېتودونه اصلي متن نه بدلوي؛ تل یو نوی متن ورکوي. د پایلې د ساتلو لپاره، په متغیر کې یې کېږده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "name = \"  Zahra Ahmadi  \"",
+        "name.strip()           # \"Zahra Ahmadi\"",
+        "name.strip().upper()   # \"ZAHRA AHMADI\"",
+        "\"KABUL\".lower()        # \"kabul\""
+      ]
+    },
+    {
+      "title": "بېلول، نښلول او بدلول",
+      "text": "split متن د ټوټو په لړلیک ماتوي او join برعکس، ټوټې د یوه بېلوونکي په مرسته نښلوي. replace یوه ټوټه په بله ټوټه بدلوي.",
+      "exampleTitle": "د فایل یوه کرښه",
+      "steps": [
+        "line = \"apple,grape,melon\"",
+        "parts = line.split(\",\")   # [\"apple\", \"grape\", \"melon\"]",
+        "\" - \".join(parts)         # \"apple - grape - melon\"",
+        "line.replace(\",\", \";\")    # \"apple;grape;melon\"",
+        "line.find(\"grape\")        # 6"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "\"a-b-c\".split(\"-\") څه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "\"abc\"",
+      "[\"a-b-c\"]",
+      "[\"a\", \"b\", \"c\"]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "\"Salam\".find(\"z\") د ‎-1 شمېره ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "\"-\".join([\"1\", \"2\", \"3\"]) څه کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "\"1-2-3\"",
+        "\"123\"",
+        "[\"1-2-3\"]"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم مېتود د یوه متن د پیل او پای تشې پاکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "strip",
+        "strip()"
+      ]
+    }
+  ]
+}

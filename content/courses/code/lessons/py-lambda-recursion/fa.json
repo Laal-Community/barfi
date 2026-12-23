@@ -1,0 +1,91 @@
+{
+  "title": "lambda، بازگشت و docstring",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "lambda یک تابع کوچک یک‌خطی است، بازگشت یعنی تابعی که خودش را صدا می‌زند، و docstring توضیح تابع را کنار خودش نگه می‌دارد.",
+  "concept": [
+    {
+      "emoji": "λ",
+      "term": "lambda",
+      "meaning": "تابع کوچک بی‌نام در یک خط، مثل lambda x: x * x"
+    },
+    {
+      "emoji": "🔁",
+      "term": "بازگشت (recursion)",
+      "meaning": "تابعی که برای حل مسئلهٔ کوچک‌تر خودش را صدا می‌زند"
+    },
+    {
+      "emoji": "📝",
+      "term": "docstring",
+      "meaning": "متن داخل سه نقل‌قول درست زیر def که کار تابع را توضیح می‌دهد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مرتب کردن با key",
+      "text": "sorted با key هر خانه را به lambda می‌دهد و بر اساس جواب آن مرتب می‌کند. این‌جا s[1] یعنی نمرهٔ هر شاگرد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "students = [(\"Zahra\", 92), (\"Omid\", 78), (\"Aziz\", 85)]",
+        "sorted(students, key=lambda s: s[1])",
+        "# [(\"Omid\", 78), (\"Aziz\", 85), (\"Zahra\", 92)]",
+        "square = lambda x: x * x",
+        "square(4)    # 16"
+      ]
+    },
+    {
+      "title": "تابعی که خودش را صدا می‌زند",
+      "text": "هر تابع بازگشتی یک حالت پایه لازم دارد که دیگر خودش را صدا نزند؛ بدون آن خطای RecursionError می‌گیری. help(factorial) همان docstring را نشان می‌دهد.",
+      "exampleTitle": "فاکتوریل",
+      "steps": [
+        "def factorial(n):",
+        "    \"\"\"Return n! for n >= 0.\"\"\"",
+        "    if n <= 1:",
+        "        return 1",
+        "    return n * factorial(n - 1)",
+        "factorial(4)    # 24"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "sorted([\"Laila\", \"Aziz\", \"Omid\"], key=len) چه می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "[\"Laila\", \"Aziz\", \"Omid\"]",
+      "[\"Omid\", \"Aziz\", \"Laila\"]",
+      "[\"Aziz\", \"Omid\", \"Laila\"]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "تابع بازگشتی بدون حالت پایه در آخر خطای RecursionError می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "با همان تابع factorial، factorial(3) چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "6",
+        "3",
+        "9"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "متن داخل سه نقل‌قول که درست زیر خط def می‌آید و کار تابع را توضیح می‌دهد چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "docstring"
+      ]
+    }
+  ]
+}

@@ -8,25 +8,25 @@ const idx = (id: string) => code.sections.findIndex((s) => s.id === id);
 const all = (sec: string) => items.filter((it) => it.section === idx(sec)).map((it) => it.id);
 
 describe("software engineering sub-courses", () => {
-  it("is five sub-courses with what each needs", () => {
+  it("is six independent sub-courses with what each needs", () => {
     expect(hasTracks(code)).toBe(true);
-    expect(code.sections.map((s) => s.id)).toEqual(["intro", "web", "python", "ds", "algo"]);
-    expect(code.sections.map((s) => (s.requires ?? []).map((r) => code.sections[r].id))).toEqual([[], ["intro"], ["intro"], ["intro"], ["ds"]]);
+    expect(code.sections.map((s) => s.id)).toEqual(["intro", "web", "python", "dsa", "algo", "datasci"]);
+    expect(code.sections.map((s) => (s.requires ?? []).map((r) => code.sections[r].id))).toEqual([[], ["intro"], ["intro"], ["intro"], ["dsa"], ["python"]]);
   });
   it("keeps everything but the introduction locked until it is finished", () => {
     const done = doneChecker(items, []);
-    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, false, false, false, false]);
+    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, false, false, false, false, false]);
     expect(currentItemId(items, done)).toBe(items[0].id);
   });
   it("opens web, Python and data structures together after the introduction, algorithms after data structures", () => {
     const done = doneChecker(items, all("intro"));
-    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, true, true, true, false]);
-    const both = doneChecker(items, [...all("intro"), ...all("ds")]);
+    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, true, true, true, false, false]);
+    const both = doneChecker(items, [...all("intro"), ...all("dsa")]);
     expect(sectionUnlocked(items, idx("algo"), both)).toBe(true);
   });
   it("lets Python and algorithms run side by side without one finishing the other", () => {
     const py = all("python"), algo = all("algo");
-    const done = doneChecker(items, [...all("intro"), ...all("ds"), py[0], algo[0], algo[1]]);
+    const done = doneChecker(items, [...all("intro"), ...all("dsa"), py[0], algo[0], algo[1]]);
     expect(done(py[1])).toBe(false); // a later algorithm lesson does not mark Python lessons done
     expect(isUnlocked(items, py[1], done)).toBe(true);
     expect(isUnlocked(items, algo[2], done)).toBe(true);
@@ -41,7 +41,7 @@ describe("software engineering sub-courses", () => {
   });
   it("jumps to a sub-course over what it needs only", () => {
     const j = jumpItem(code, items, idx("algo"), doneChecker(items, all("intro")))!;
-    expect(j.kind === "exam" && new Set(j.covers)).toEqual(new Set(all("ds")));
+    expect(j.kind === "exam" && new Set(j.covers)).toEqual(new Set(all("dsa")));
     expect(jumpItem(code, items, idx("web"), doneChecker(items, all("intro")))).toBeNull();
   });
 });

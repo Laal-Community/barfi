@@ -1,0 +1,90 @@
+{
+  "title": "د متني فایل لوستل او لیکل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "هغه ډېټا چې په متغیر کې وي د پروګرام په تړلو له منځه ځي. په فایل کې یې ولیکه چې پاتې شي.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "\"r\"",
+      "meaning": "د لوستلو حالت؛ که هېڅ حالت ونه لیکې همدا دی"
+    },
+    {
+      "emoji": "📝",
+      "term": "\"w\"",
+      "meaning": "د لیکلو حالت؛ د فایل پخوانی محتوا پاکوي"
+    },
+    {
+      "emoji": "➕",
+      "term": "\"a\"",
+      "meaning": "د زیاتولو حالت؛ د فایل پای ته ورزیاتوي او هېڅ نه پاکوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لیکل او زیاتول",
+      "text": "write پخپله نوې کرښه نه جوړوي؛ \\n پخپله ولیکه. د غیر انګلیسي تورو لپاره encoding=\"utf-8\" مه هېروه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "with open(\"names.txt\", \"w\", encoding=\"utf-8\") as f:",
+        "    f.write(\"Zahra\\n\")",
+        "    f.write(\"Omid\\n\")",
+        "with open(\"names.txt\", \"a\", encoding=\"utf-8\") as f:",
+        "    f.write(\"Laila\\n\")"
+      ]
+    },
+    {
+      "title": "لوستل",
+      "text": "read ټول فایل یو متن ورکوي او splitlines یې د کرښو په لړلیک بې له \\n اړوي. د ډېر لوی فایل لپاره، په for کرښه په کرښه یې ولوله.",
+      "exampleTitle": "ټولې کرښې",
+      "steps": [
+        "with open(\"names.txt\", encoding=\"utf-8\") as f:",
+        "    names = f.read().splitlines()",
+        "print(names)   # ['Zahra', 'Omid', 'Laila']"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د open کوم حالت د فایل پخوانی محتوا پاکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "\"a\"",
+      "\"r\"",
+      "\"w\""
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "f.write(\"Salam\") پخپله په پای کې نوې کرښه زیاتوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د فایل پای ته د یوې کرښې د زیاتولو لپاره، بې له پاکولو، کوم حالت مناسب دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "\"w\"",
+        "\"a\"",
+        "\"r\""
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "که د open لپاره هېڅ حالت ونه لیکې، فایل په کوم حالت پرانیستل کېږي؟ (یو توری)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "r",
+        "\"r\"",
+        "'r'"
+      ]
+    }
+  ]
+}

@@ -164,3 +164,6 @@ artifacts/
 *.jks.b64
 keystore.properties
 *.idsig
+
+# Python for the IDE, copied from node_modules/pyodide at build time (src/build/pyodideAssets.ts)
+public/pyodide/

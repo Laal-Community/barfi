@@ -1,0 +1,91 @@
+{
+  "title": "lambda، بیا راګرځېدنه او docstring",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "lambda یو کوچنی یو کرښیز فنکشن دی، بیا راګرځېدنه یعنې هغه فنکشن چې ځان غږوي، او docstring د فنکشن تشریح له ځان سره ساتي.",
+  "concept": [
+    {
+      "emoji": "λ",
+      "term": "lambda",
+      "meaning": "په یوه کرښه کې کوچنی بې نومه فنکشن، لکه lambda x: x * x"
+    },
+    {
+      "emoji": "🔁",
+      "term": "بیا راګرځېدنه (recursion)",
+      "meaning": "هغه فنکشن چې د کوچنۍ ستونزې د حل لپاره ځان غږوي"
+    },
+    {
+      "emoji": "📝",
+      "term": "docstring",
+      "meaning": "د def لاندې د درېیو نقل قولونو دننه متن چې د فنکشن کار تشریح کوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "په key ترتیبول",
+      "text": "sorted له key سره هره خونه lambda ته ورکوي او د هغې د ځواب له مخې ترتیبوي. دلته s[1] یعنې د هر زده‌کوونکي نمره.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "students = [(\"Zahra\", 92), (\"Omid\", 78), (\"Aziz\", 85)]",
+        "sorted(students, key=lambda s: s[1])",
+        "# [(\"Omid\", 78), (\"Aziz\", 85), (\"Zahra\", 92)]",
+        "square = lambda x: x * x",
+        "square(4)    # 16"
+      ]
+    },
+    {
+      "title": "هغه فنکشن چې ځان غږوي",
+      "text": "هر بیا راګرځېدونکی فنکشن یو بنسټیز حالت ته اړتیا لري چې نور ځان ونه غږوي؛ بې له هغه د RecursionError تېروتنه اخلې. help(factorial) همغه docstring ښيي.",
+      "exampleTitle": "فکتوریل",
+      "steps": [
+        "def factorial(n):",
+        "    \"\"\"Return n! for n >= 0.\"\"\"",
+        "    if n <= 1:",
+        "        return 1",
+        "    return n * factorial(n - 1)",
+        "factorial(4)    # 24"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "sorted([\"Laila\", \"Aziz\", \"Omid\"], key=len) څه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "[\"Laila\", \"Aziz\", \"Omid\"]",
+      "[\"Omid\", \"Aziz\", \"Laila\"]",
+      "[\"Aziz\", \"Omid\", \"Laila\"]"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بیا راګرځېدونکی فنکشن بې له بنسټیز حالت په پای کې د RecursionError تېروتنه ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د همغه factorial فنکشن سره، factorial(3) څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "6",
+        "3",
+        "9"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د درېیو نقل قولونو دننه هغه متن چې د def کرښې لاندې راځي او د فنکشن کار تشریح کوي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "docstring"
+      ]
+    }
+  ]
+}

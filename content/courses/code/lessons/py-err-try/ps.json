@@ -1,0 +1,95 @@
+{
+  "title": "try، except، else او finally",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "try یوازې د کار پیل دی. په else بریالی کار پسې یوسه او په finally هغه کار وکړه چې تل باید ترسره شي.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "else",
+      "meaning": "هغه برخه چې یوازې هغه وخت اجرا کېږي چې په try کې تېروتنه پېښه نه شي"
+    },
+    {
+      "emoji": "🧹",
+      "term": "finally",
+      "meaning": "هغه برخه چې تل اجرا کېږي، تېروتنه وي که نه وي"
+    },
+    {
+      "emoji": "🎯",
+      "term": "ټاکلې تېروتنه",
+      "meaning": "له except وروسته د تېروتنې دقیق نوم، لکه ValueError"
+    }
+  ],
+  "sections": [
+    {
+      "title": "څلور برخې یو ځای",
+      "text": "Python لومړی try اجرا کوي. که تېروتنه پېښه شي except ته ځي او که نه else ته. finally په دواړو حالتونو کې په پای کې اجرا کېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "try:",
+        "    n = int(input(\"Number? \"))",
+        "except ValueError:",
+        "    print(\"Not a number\")",
+        "else:",
+        "    print(f\"Double: {n * 2}\")",
+        "finally:",
+        "    print(\"Done\")"
+      ]
+    },
+    {
+      "title": "هره تېروتنه خپل ځای",
+      "text": "یو try کولای شي څو except ولري او Python لومړی مناسب except اجرا کوي. خالي except بې د تېروتنې له نوم ټول څه پټوي؛ ځان ترې وساته.",
+      "exampleTitle": "خوندي وېش",
+      "steps": [
+        "text = input(\"Divide 10 by? \")",
+        "try:",
+        "    print(10 / int(text))",
+        "except ValueError:",
+        "    print(\"Not a number\")",
+        "except ZeroDivisionError:",
+        "    print(\"Cannot divide by zero\")"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که په try کې هېڅ تېروتنه پېښه نه شي، کومې برخې اجرا کېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "try، except او finally",
+      "try، else او finally",
+      "یوازې try"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "finally یوازې هغه وخت اجرا کېږي چې تېروتنه پېښه شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د 10 / 0 اجرا کومه تېروتنه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "ValueError",
+        "ZeroDivisionError",
+        "KeyError"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه د تېروتنې پیغام په یوه متغیر کې ږدي؟ except ValueError ___ e:",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "as"
+      ]
+    }
+  ]
+}

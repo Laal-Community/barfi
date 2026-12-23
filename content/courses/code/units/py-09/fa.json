@@ -1,0 +1,113 @@
+{
+  "review": {
+    "title": "مرور: خطا و اشکال‌زدایی",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "else",
+        "بخشی که فقط وقتی اجرا می‌شود که در try خطایی رخ ندهد"
+      ],
+      [
+        "KeyError",
+        "خطایی که وقتی کلیدی در dict نیست رخ می‌دهد"
+      ],
+      [
+        "Traceback",
+        "گزارشی که نشان می‌دهد خطا در کدام فایل و کدام خط رخ داده است"
+      ],
+      [
+        "finally",
+        "بخشی که همیشه اجرا می‌شود، خطا باشد یا نباشد"
+      ],
+      [
+        "raise",
+        "دستوری که خودت یک خطا را ایجاد می‌کند"
+      ],
+      [
+        "assert",
+        "بررسی یک شرط که اگر نادرست باشد AssertionError می‌دهد"
+      ]
+    ],
+    "orderTitle": "قدم‌های «از پایین بخوان» را به ترتیب بچین.",
+    "order": [
+      "Traceback (most recent call last):",
+      "  File \"shop.py\", line 3, in <module>",
+      "    total = price * count",
+      "NameError: name 'count' is not defined"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "اگر در try هیچ خطایی رخ ندهد، کدام بخش‌ها اجرا می‌شوند؟",
+      "options": [
+        "try، except و finally",
+        "try، else و finally",
+        "فقط try"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "finally فقط وقتی اجرا می‌شود که خطا رخ بدهد.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "اجرای 10 / 0 چه خطایی می‌دهد؟",
+      "options": [
+        "ValueError",
+        "ZeroDivisionError",
+        "KeyError"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر prices = {\"rice\": 120} باشد، prices[\"tea\"] چه می‌کند؟",
+      "options": [
+        "خطای KeyError می‌دهد",
+        "عدد ۰ را برمی‌گرداند",
+        "None را برمی‌گرداند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "prices.get(\"tea\", 0) وقتی کلید tea نباشد، ۰ برمی‌گرداند.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه خودت یک خطا ایجاد می‌کند؟",
+      "answer": [
+        "raise"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "در یک traceback، نوع خطا و پیام آن را کجا پیدا می‌کنی؟",
+      "options": [
+        "در خط اول",
+        "هیچ جا نوشته نمی‌شود",
+        "در خط آخر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "assert 2 + 2 == 5 خطای AssertionError می‌دهد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "NameError: name 'count' is not defined یعنی چه؟",
+      "options": [
+        "مقدار count صفر است",
+        "فایل count پیدا نشد",
+        "متغیر count هنوز تعریف نشده است"
+      ],
+      "answer": 2
+    }
+  ]
+}

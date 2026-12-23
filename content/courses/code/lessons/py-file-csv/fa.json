@@ -1,0 +1,90 @@
+{
+  "title": "جدول با ماژول csv",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "CSV ساده‌ترین شکل جدول است و Excel هم آن را باز می‌کند. با ماژول csv ردیف‌ها را بنویس و بخوان.",
+  "concept": [
+    {
+      "emoji": "🧾",
+      "term": "CSV",
+      "meaning": "فایل متنی که هر خطش یک ردیف است و ستون‌ها با ویرگول جدا می‌شوند"
+    },
+    {
+      "emoji": "✍️",
+      "term": "csv.writer",
+      "meaning": "هر فهرست را به یک ردیف در فایل تبدیل می‌کند"
+    },
+    {
+      "emoji": "📇",
+      "term": "csv.DictReader",
+      "meaning": "هر ردیف را یک dict می‌دهد که کلیدهایش نام ستون‌ها هستند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "نوشتن ردیف‌ها",
+      "text": "ردیف اول معمولاً نام ستون‌هاست. newline=\"\" را بگذار تا در Windows بین ردیف‌ها خط خالی نیاید.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import csv",
+        "rows = [[\"name\", \"score\"], [\"Maryam\", 92], [\"Ahmad\", 78]]",
+        "with open(\"grades.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:",
+        "    csv.writer(f).writerows(rows)"
+      ]
+    },
+    {
+      "title": "خواندن با نام ستون",
+      "text": "DictReader خط اول را نام ستون‌ها می‌گیرد. همهٔ مقدارهایی که می‌خواند متن هستند؛ برای حساب کردن با int تبدیلشان کن.",
+      "exampleTitle": "نمره‌ها",
+      "steps": [
+        "with open(\"grades.csv\", newline=\"\", encoding=\"utf-8\") as f:",
+        "    for row in csv.DictReader(f):",
+        "        print(row[\"name\"], int(row[\"score\"]) + 5)",
+        "# Maryam 97",
+        "# Ahmad 83"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "csv.DictReader هر ردیف را به چه شکلی می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "یک عدد",
+      "یک dict با نام ستون‌ها",
+      "کل فایل در یک متن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "مقدارهایی که ماژول csv از فایل می‌خواند همیشه متن (str) هستند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "در یک فایل CSV ستون‌ها معمولاً با چه چیزی جدا می‌شوند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "نقطه (.)",
+        "خط جدید",
+        "ویرگول (,)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ماژول Python فایل‌های CSV را می‌خواند و می‌نویسد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "csv",
+        "import csv"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "ماژول خودت، pip و محیط مجازی",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "کدت را در چند فایل تقسیم کن، شکل‌های import را بشناس و بسته‌های خارجی را با pip در محیطی جدا نصب کن.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "import ... as",
+      "meaning": "ماژول را با یک نام کوتاه‌تر وارد می‌کند"
+    },
+    {
+      "emoji": "📥",
+      "term": "pip",
+      "meaning": "ابزاری که بسته‌های خارجی را از اینترنت نصب می‌کند"
+    },
+    {
+      "emoji": "🧪",
+      "term": "محیط مجازی",
+      "meaning": "پوشه‌ای جدا برای بسته‌های هر پروژه که با python -m venv ساخته می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ماژول خودت",
+      "text": "هر فایل .py یک ماژول است. اگر tools.py کنار main.py باشد، با import می‌آوری‌اش. کد زیر if __name__ == \"__main__\" فقط وقتی اجرا می‌شود که خود فایل را اجرا کنی، نه وقتی import شود.",
+      "exampleTitle": "کد",
+      "steps": [
+        "# tools.py",
+        "def tax(amount):",
+        "    return amount * 0.1",
+        "if __name__ == \"__main__\":",
+        "    print(tax(200))   # 20.0",
+        "# main.py",
+        "import tools as t",
+        "print(t.tax(500))     # 50.0"
+      ]
+    },
+    {
+      "title": "بسته‌های خارجی",
+      "text": "کتابخانهٔ استاندارد همراه Python می‌آید، اما بسته‌هایی مثل requests را باید با pip نصب کنی. محیط مجازی بسته‌های هر پروژه را جدا نگه می‌دارد تا نسخه‌های پروژه‌ها با هم قاطی نشوند.",
+      "exampleTitle": "در ترمینال",
+      "steps": [
+        "python -m venv .venv",
+        "source .venv/bin/activate     # Windows: .venv\\Scripts\\activate",
+        "pip install requests",
+        "pip freeze > requirements.txt"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "بعد از import datetime as dt، کلاس date را چطور می‌نویسی؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "datetime.date",
+      "as.date",
+      "dt.date"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کد زیر if __name__ == \"__main__\": وقتی آن فایل import شود هم اجرا می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور یک بستهٔ خارجی را نصب می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "import requests",
+        "pip install requests",
+        "python requests"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ابزار بسته‌های Python را نصب می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "pip",
+        "pip3"
+      ]
+    }
+  ]
+}

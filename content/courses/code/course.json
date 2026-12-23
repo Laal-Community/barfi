@@ -41,8 +41,8 @@
         "ps": "لومړنی"
       },
       "title": {
-        "fa": "ساختن صفحهٔ وب",
-        "ps": "د وېب پاڼې جوړول"
+        "fa": "وب",
+        "ps": "وېب"
       },
       "description": {
         "fa": "HTML برای محتوا، CSS برای ظاهر و JavaScript برای رفتار؛ با یک پروژهٔ کوچک.",
@@ -65,24 +65,34 @@
         "ps": "منځنی"
       },
       "title": {
-        "fa": "Python در عمل",
-        "ps": "Python په عمل کې"
+        "fa": "Python",
+        "ps": "Python"
       },
       "description": {
-        "fa": "با Python برنامهٔ واقعی بنویس: ورودی، list و dict، تابع، فایل، ماژول و کلاس.",
-        "ps": "په Python ریښتیني پروګرام ولیکه: ننوت، list او dict، فنکشن، فایل، ماډیول او کلاس."
+        "fa": "از اولین print تا رشته، فهرست، dict، حلقه، تابع، خطا، فایل، کتابخانه‌ها، کلاس و جنریتور؛ با پروژه.",
+        "ps": "له لومړي print نه تر متن، لړلیک، dict، حلقې، فنکشن، تېروتنې، فایل، کتابتونونو، کلاس او جنریټر پورې؛ له پروژې سره."
       },
       "units": [
         "py-01",
         "py-02",
-        "py-03"
+        "py-03",
+        "py-04",
+        "py-05",
+        "py-06",
+        "py-07",
+        "py-08",
+        "py-09",
+        "py-10",
+        "py-11",
+        "py-12",
+        "py-13"
       ],
       "requires": [
         "intro"
       ]
     },
     {
-      "id": "ds",
+      "id": "dsa",
       "level": {
         "fa": "متوسط",
         "ps": "منځنی"
@@ -138,10 +148,43 @@
         "dsa-17"
       ],
       "requires": [
-        "ds"
+        "dsa"
       ],
       "aliases": [
         "dsa-3"
+      ]
+    },
+    {
+      "id": "datasci",
+      "level": {
+        "fa": "متوسط",
+        "ps": "منځنی"
+      },
+      "title": {
+        "fa": "علم داده",
+        "ps": "د ډېټا علم"
+      },
+      "description": {
+        "fa": "داده و نمودار، آمار و احتمال، NumPy و pandas، و مبانی یادگیری ماشین.",
+        "ps": "ډېټا او ګراف، احصایه او احتمال، NumPy او pandas، او د ماشیني زده کړې بنسټونه."
+      },
+      "units": [
+        "ds-01",
+        "ds-02",
+        "ds-10",
+        "ds-03",
+        "ds-04",
+        "ds-11",
+        "ds-05",
+        "ds-06",
+        "ds-07",
+        "ds-12",
+        "ds-08",
+        "ds-09",
+        "ds-13"
+      ],
+      "requires": [
+        "python"
       ]
     }
   ],
@@ -384,6 +427,166 @@
         "py-modules",
         "py-classes",
         "py-project"
+      ]
+    },
+    {
+      "id": "py-04",
+      "title": {
+        "fa": "کار حرفه‌ای با متن",
+        "ps": "له متن سره مسلکي کار"
+      },
+      "description": {
+        "fa": "متدهای متن، اندیس و برش، و قالب‌بندی با f-string.",
+        "ps": "د متن مېتودونه، شاخص او ټوټه کول، او په f-string بڼه ورکول."
+      },
+      "lessons": [
+        "py-str-methods",
+        "py-str-slicing",
+        "py-str-format"
+      ]
+    },
+    {
+      "id": "py-05",
+      "title": {
+        "fa": "فهرست‌ها به شکل عمیق",
+        "ps": "لړلیکونه په ژوره توګه"
+      },
+      "description": {
+        "fa": "اضافه و حذف و برش، مرتب کردن و جدول، و ساخت سریع فهرست و کپی.",
+        "ps": "ورزیاتول، لرې کول او ټوټه کول، ترتیبول او جدول، او د لړلیک چټک جوړول او کاپي."
+      },
+      "lessons": [
+        "py-list-methods",
+        "py-list-sort-2d",
+        "py-list-comp-copy"
+      ]
+    },
+    {
+      "id": "py-06",
+      "title": {
+        "fa": "tuple، set و dict",
+        "ps": "tuple، set او dict"
+      },
+      "description": {
+        "fa": "باز کردن tuple، عملیات set، و متدهای dict با شمردن کلمه‌ها.",
+        "ps": "د tuple خلاصول، د set عملیات، او د dict مېتودونه د کلیمو له شمېرلو سره."
+      },
+      "lessons": [
+        "py-tuples",
+        "py-sets",
+        "py-dict-methods"
+      ]
+    },
+    {
+      "id": "py-07",
+      "title": {
+        "fa": "حلقه‌ها مثل حرفه‌ای‌ها",
+        "ps": "حلقې د ماهرانو په څېر"
+      },
+      "description": {
+        "fa": "enumerate و zip، کنترل حلقه با break و continue، و الگوریتم‌های دستی.",
+        "ps": "enumerate او zip، په break او continue د حلقې کنټرول، او لاسي الګوریتمونه."
+      },
+      "lessons": [
+        "py-enumerate-zip",
+        "py-loop-control",
+        "py-loop-algorithms"
+      ]
+    },
+    {
+      "id": "py-08",
+      "title": {
+        "fa": "تابع به شکل عمیق",
+        "ps": "فنکشن په ژوره توګه"
+      },
+      "description": {
+        "fa": "آرگومان با نام و پیش‌فرض، *args و دامنه، و lambda و بازگشت.",
+        "ps": "نومي او اصلي ارګومانونه، *args او ساحه، او lambda او بیا راګرځېدنه."
+      },
+      "lessons": [
+        "py-func-args",
+        "py-args-scope",
+        "py-lambda-recursion"
+      ]
+    },
+    {
+      "id": "py-09",
+      "title": {
+        "fa": "خطا و اشکال‌زدایی",
+        "ps": "تېروتنې او د تېروتنو لټول"
+      },
+      "description": {
+        "fa": "try تا finally، KeyError و raise، و خواندن traceback با assert.",
+        "ps": "له try تر finally، KeyError او raise، او د traceback لوستل له assert سره."
+      },
+      "lessons": [
+        "py-err-try",
+        "py-err-raise",
+        "py-err-debug"
+      ]
+    },
+    {
+      "id": "py-10",
+      "title": {
+        "fa": "فایل و داده",
+        "ps": "فایل او ډېټا"
+      },
+      "description": {
+        "fa": "فایل متنی، جدول CSV و ذخیرهٔ داده با JSON.",
+        "ps": "متني فایل، CSV جدول او په JSON د ډېټا ساتل."
+      },
+      "lessons": [
+        "py-file-text",
+        "py-file-csv",
+        "py-file-json"
+      ]
+    },
+    {
+      "id": "py-11",
+      "title": {
+        "fa": "کتابخانهٔ استاندارد",
+        "ps": "معیاري کتابتون"
+      },
+      "description": {
+        "fa": "math و random، تاریخ با datetime، ماژول خودت و pip.",
+        "ps": "math او random، نېټه د datetime سره، خپل ماډیول او pip."
+      },
+      "lessons": [
+        "py-std-math",
+        "py-std-datetime",
+        "py-std-packages"
+      ]
+    },
+    {
+      "id": "py-12",
+      "title": {
+        "fa": "برنامه‌نویسی شیءگرا",
+        "ps": "شي‌محوره پروګرام‌لیکنه"
+      },
+      "description": {
+        "fa": "ویژگی شیء و کلاس، وراثت با super، و متدهای ویژه.",
+        "ps": "د شي او کلاس ځانګړنې، وراثت د super سره، او ځانګړي مېتودونه."
+      },
+      "lessons": [
+        "py-oop-attrs",
+        "py-oop-inherit",
+        "py-oop-dunder"
+      ]
+    },
+    {
+      "id": "py-13",
+      "title": {
+        "fa": "generator، آزمایش و پروژه",
+        "ps": "generator، ازموینه او پروژه"
+      },
+      "description": {
+        "fa": "iterator و yield، comprehension و unittest، و یک دفتر نمرهٔ کامل.",
+        "ps": "iterator او yield، comprehension او unittest، او د نمرو بشپړه کتابچه."
+      },
+      "lessons": [
+        "py-gen-yield",
+        "py-gen-comp-test",
+        "py-gen-project"
       ]
     },
     {
@@ -656,6 +859,214 @@
         "dsa-bits",
         "dsa-choose-structure",
         "dsa-interview-steps"
+      ]
+    },
+    {
+      "id": "ds-01",
+      "title": {
+        "fa": "داده چیست؟",
+        "ps": "ډېټا څه ده؟"
+      },
+      "description": {
+        "fa": "علم داده، نوع داده‌ها و جدول داده.",
+        "ps": "د ډېټا علم، د ډېټا ډولونه او د ډېټا جدول."
+      },
+      "lessons": [
+        "ds-what",
+        "ds-data-types",
+        "ds-tables"
+      ]
+    },
+    {
+      "id": "ds-02",
+      "title": {
+        "fa": "چرخهٔ کار با داده",
+        "ps": "له ډېټا سره د کار پړاوونه"
+      },
+      "description": {
+        "fa": "سؤال خوب، پاک‌سازی و نمودار.",
+        "ps": "ښه پوښتنه، پاکول او ګراف."
+      },
+      "lessons": [
+        "ds-questions",
+        "ds-cleaning",
+        "ds-charts"
+      ]
+    },
+    {
+      "id": "ds-10",
+      "title": {
+        "fa": "خواندن و ساختن نمودار",
+        "ps": "د ګراف لوستل او جوړول"
+      },
+      "description": {
+        "fa": "هیستوگرام، نمودار گمراه‌کننده و قصه گفتن با داده.",
+        "ps": "هیسټوګرام، غولوونکی ګراف او په ډېټا کیسه کول."
+      },
+      "lessons": [
+        "ds-histogram",
+        "ds-viz-mislead",
+        "ds-data-story"
+      ]
+    },
+    {
+      "id": "ds-03",
+      "title": {
+        "fa": "خلاصه کردن داده",
+        "ps": "د ډېټا لنډول"
+      },
+      "description": {
+        "fa": "میانگین، میانه، پراکندگی و توزیع.",
+        "ps": "اوسط، منځنی ارزښت، خپرېدنه او وېش."
+      },
+      "lessons": [
+        "ds-center",
+        "ds-spread",
+        "ds-distribution"
+      ]
+    },
+    {
+      "id": "ds-04",
+      "title": {
+        "fa": "احتمال و نمونه",
+        "ps": "احتمال او نمونه"
+      },
+      "description": {
+        "fa": "احتمال، نمونه‌گیری و همبستگی.",
+        "ps": "احتمال، نمونه اخیستل او همبستګي."
+      },
+      "lessons": [
+        "ds-probability",
+        "ds-sampling",
+        "ds-correlation"
+      ]
+    },
+    {
+      "id": "ds-11",
+      "title": {
+        "fa": "احتمال بیشتر",
+        "ps": "نور احتمال"
+      },
+      "description": {
+        "fa": "قانون‌های احتمال، احتمال شرطی و امید ریاضی.",
+        "ps": "د احتمال قاعدې، شرطي احتمال او تمه شوی ارزښت."
+      },
+      "lessons": [
+        "ds-prob-rules",
+        "ds-conditional",
+        "ds-expected"
+      ]
+    },
+    {
+      "id": "ds-05",
+      "title": {
+        "fa": "NumPy",
+        "ps": "NumPy"
+      },
+      "description": {
+        "fa": "آرایه، حساب برداری و شکل آرایه.",
+        "ps": "ارې، برداري حساب او د ارې بڼه."
+      },
+      "lessons": [
+        "ds-numpy-arrays",
+        "ds-numpy-math",
+        "ds-numpy-shape"
+      ]
+    },
+    {
+      "id": "ds-06",
+      "title": {
+        "fa": "pandas",
+        "ps": "pandas"
+      },
+      "description": {
+        "fa": "DataFrame، انتخاب و فیلتر، و groupby.",
+        "ps": "DataFrame، ټاکل او چاڼ، او groupby."
+      },
+      "lessons": [
+        "ds-pandas-df",
+        "ds-pandas-select",
+        "ds-pandas-group"
+      ]
+    },
+    {
+      "id": "ds-07",
+      "title": {
+        "fa": "پاک‌سازی و نمودار در Python",
+        "ps": "په Python کې پاکول او ګراف"
+      },
+      "description": {
+        "fa": "مقدار گم‌شده، مرتب کردن و یکجا کردن، و رسم نمودار.",
+        "ps": "ورک ارزښت، ترتیبول او یو ځای کول، او د ګراف جوړول."
+      },
+      "lessons": [
+        "ds-missing",
+        "ds-sort-merge",
+        "ds-plotting"
+      ]
+    },
+    {
+      "id": "ds-12",
+      "title": {
+        "fa": "pandas بیشتر",
+        "ps": "نور pandas"
+      },
+      "description": {
+        "fa": "ستون تازه، تاریخ و جدول محوری.",
+        "ps": "نوې ستن، نېټه او محوري جدول."
+      },
+      "lessons": [
+        "ds-pandas-newcols",
+        "ds-pandas-dates",
+        "ds-pandas-pivot"
+      ]
+    },
+    {
+      "id": "ds-08",
+      "title": {
+        "fa": "یادگیری ماشین چیست؟",
+        "ps": "ماشیني زده کړه څه ده؟"
+      },
+      "description": {
+        "fa": "مدل، دادهٔ آموزش و آزمون، و رگرسیون.",
+        "ps": "ماډل، د روزنې او ازموینې ډېټا، او رګرېشن."
+      },
+      "lessons": [
+        "ds-ml-what",
+        "ds-train-test",
+        "ds-regression"
+      ]
+    },
+    {
+      "id": "ds-09",
+      "title": {
+        "fa": "دسته‌بندی و ارزیابی",
+        "ps": "ډلبندي او ارزونه"
+      },
+      "description": {
+        "fa": "دسته‌بندی، بیش‌برازش و سنجش مدل.",
+        "ps": "ډلبندي، ډېر برابرېدل او د ماډل ارزونه."
+      },
+      "lessons": [
+        "ds-classification",
+        "ds-overfitting",
+        "ds-metrics"
+      ]
+    },
+    {
+      "id": "ds-13",
+      "title": {
+        "fa": "سنجش درست مدل",
+        "ps": "د ماډل سمه ارزونه"
+      },
+      "description": {
+        "fa": "precision و recall، اعتبارسنجی، مدل پایه و نشت داده.",
+        "ps": "precision او recall، اعتبار، بنسټیز ماډل او د ډېټا څڅېدل."
+      },
+      "lessons": [
+        "ds-precision-recall",
+        "ds-validation",
+        "ds-baseline-leakage"
       ]
     }
   ]

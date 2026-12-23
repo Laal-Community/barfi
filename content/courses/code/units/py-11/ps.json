@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: معیاري کتابتون",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "math.floor()",
+        "شمېره ښکته بشپړې شمېرې ته ګردوي"
+      ],
+      [
+        "date",
+        "یوه ټاکلې ورځ له کال، میاشت او ورځې سره"
+      ],
+      [
+        "import ... as",
+        "ماډیول په یوه لنډ نوم راوړي"
+      ],
+      [
+        "math.ceil()",
+        "شمېره پورته بشپړې شمېرې ته ګردوي"
+      ],
+      [
+        "timedelta",
+        "یوه موده، لکه ۱۰ ورځې، چې نېټې ته ورزیاتېدای شي"
+      ],
+      [
+        "pip",
+        "هغه وسیله چې بهرني پاکټونه له انټرنېټ نه نصبوي"
+      ]
+    ],
+    "orderTitle": "د «بهرني پاکټونه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "python -m venv .venv",
+      "source .venv/bin/activate     # Windows: .venv\\Scripts\\activate",
+      "pip install requests",
+      "pip freeze > requirements.txt"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "math.ceil(4.1) څه دی؟",
+      "options": [
+        "4",
+        "4.1",
+        "5"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "random.randint(1, 6) کېدای شي د ۶ شمېره هم ورکړي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "math.floor(-2.5) څه دی؟",
+      "options": [
+        "-3",
+        "-2",
+        "-2.5"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "date(2026, 1, 30) + timedelta(days=3) څه کېږي؟",
+      "options": [
+        "2026-02-02",
+        "2026-01-33",
+        "2026-02-03"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "د دوو date تفریق یو timedelta ورکوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په strftime کې کوم کوډ څلور رقمي کال ورکوي؟",
+      "options": [
+        "%d",
+        "%Y",
+        "%m"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له import datetime as dt وروسته، د date کلاس څنګه لیکې؟",
+      "options": [
+        "datetime.date",
+        "as.date",
+        "dt.date"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "د if __name__ == \"__main__\": لاندې کوډ هغه وخت هم اجرا کېږي چې هغه فایل import شي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه لارښوونه یو بهرنی پاکټ نصبوي؟",
+      "options": [
+        "import requests",
+        "pip install requests",
+        "python requests"
+      ],
+      "answer": 1
+    }
+  ]
+}

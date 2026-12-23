@@ -1,0 +1,105 @@
+{
+  "title": "وروستۍ پروژه: د نمرو کتابچه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د کمانډ لاین یو پروګرام جوړ کړه چې د زده‌کوونکو نمرې واخلي، وې ښيي او په فایل کې یې وساتي؛ له ټولو هغو شیانو سره چې زده دې کړل.",
+  "concept": [
+    {
+      "emoji": "📒",
+      "term": "د نمرو کتابچه",
+      "meaning": "یو dict چې د هر زده‌کوونکي نوم له نمرې سره نښلوي"
+    },
+    {
+      "emoji": "💾",
+      "term": "په JSON کې ساتل",
+      "meaning": "په فایل کې د dict لیکل چې د پروګرام له تړلو وروسته پاتې شي"
+    },
+    {
+      "emoji": "🧭",
+      "term": "د کمانډ لاین مېنو",
+      "meaning": "هغه حلقه چې د کاروونکي امر اخلي او مناسب کار کوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د پروګرام طرح",
+      "text": "له کوډ مخکې، ګامونه په ساده ژبه ولیکه. هر ګام د مخکنیو درسونو یو دی: فایل، json، try، حلقه او dict.",
+      "exampleTitle": "ګامونه",
+      "steps": [
+        "نمرې له grades.json نه ولوله؛ که فایل نه و له خالي dict نه پیل وکړه.",
+        "د کاروونکي امر واخله: add، list یا quit.",
+        "د add لپاره نوم او نمره واخله او غیر شمېریزه نمره په try رد کړه.",
+        "د quit لپاره نمرې په فایل کې وساته او له حلقې ووځه."
+      ]
+    },
+    {
+      "title": "بشپړ کوډ",
+      "text": "FileNotFoundError نیسو چې لومړی اجرا بې له فایل هم کار وکړي. ValueError نه پرېږدي چې یوه ټایپي غلطي پروګرام مات کړي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import json",
+        "try:",
+        "    with open(\"grades.json\", encoding=\"utf-8\") as f:",
+        "        grades = json.load(f)",
+        "except FileNotFoundError:",
+        "    grades = {}",
+        "while True:",
+        "    cmd = input(\"add/list/quit: \")",
+        "    if cmd == \"add\":",
+        "        name = input(\"Name: \")",
+        "        try:",
+        "            grades[name] = int(input(\"Score: \"))",
+        "        except ValueError:",
+        "            print(\"Score must be a number\")",
+        "    elif cmd == \"list\":",
+        "        for name, score in grades.items():",
+        "            print(f\"{name}: {score}\")",
+        "    elif cmd == \"quit\":",
+        "        with open(\"grades.json\", \"w\", encoding=\"utf-8\") as f:",
+        "            json.dump(grades, f, ensure_ascii=False)",
+        "        break"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که grades.json لا نه وي، open د لوستلو په حالت کې کومه تېروتنه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "KeyError",
+      "ZeroDivisionError",
+      "FileNotFoundError"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په دې پروګرام کې، که کاروونکی د نمرې لپاره «abc» ولیکي، پروګرام ماتېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "ولې نمرې په JSON فایل کې ساتل کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "چې د پروګرام له تړلو وروسته پاتې شي",
+        "چې پروګرام چټک شي",
+        "چې تېروتنې پټې شي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه لارښوونه له ساتلو وروسته د while True حلقه پای ته رسوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "break"
+      ]
+    }
+  ]
+}
