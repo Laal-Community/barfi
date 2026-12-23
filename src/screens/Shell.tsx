@@ -1,6 +1,5 @@
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Live3D, StillArt } from "../three/Live3D";
-import { LanternGlyph } from "../three/Scenery";
 import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf, energyOf, plusOf } from "../store";
 import { MAX_ENERGY, msToNext, formatCountdown } from "../lib/energy";
 import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName, Art } from "../components/ui";
@@ -13,7 +12,7 @@ import { groupOf, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
 import { Character } from "../components/Character";
 import { InstallButton } from "../components/Install";
-import { AnimatedBar, CountUp } from "../components/motion";
+import { AnimatedBar, CountUp, Flame } from "../components/motion";
 import { QuestList } from "../components/QuestList";
 import { burst } from "../lib/fx";
 import type { PracticeMode } from "../lib/practice";
@@ -168,7 +167,7 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
     <div className={`stats ${className}`}>
       <CoursePick />
       <button className={`stat fire ${streak ? "on" : ""}`} onClick={() => go("profile")} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
-        <LanternGlyph lit={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" role="img" aria-label={t.freezeReady}><Art name="shield" /></span>}
+        <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" role="img" aria-label={t.freezeReady}><Art name="shield" /></span>}
       </button>
       <EnergyStat go={go} />
       <button className="stat gem" onClick={() => go("shop")} title={t.gems}><Icon name="gem" /><span className="sr-only">{t.gems}: </span><CountUp value={gemsOf(s)} /></button>

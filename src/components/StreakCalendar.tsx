@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore, streakNow } from "../store";
 import { useT, useLang, Art } from "./ui";
-import { StreakLantern } from "../three/Scenery";
+import { Flame } from "./motion";
 import { addDays, fd, today, weekStart } from "../lib/text";
 import { MAX_FREEZES } from "../lib/streak";
 import { HEAT, type HeatText } from "../i18n/heatmap";
@@ -73,7 +73,7 @@ export function StreakCalendar() {
   return (
     <div className="card calendar heatmap">
       <div className="cal-head">
-        <span className="cal-lantern"><StreakLantern streak={streak} learnedToday={(s.history?.[d] ?? 0) > 0} /></span>
+        <Flame on={streak > 0} size={44} big />
         <div><strong>{t.streakDays(fd(streak))}</strong><small>{t.freeze}: {fd(s.freezes)}/{fd(MAX_FREEZES)} <Art name="shield" /></small></div>
       </div>
 

@@ -1,4 +1,4 @@
-// One shared WebGL renderer for the scenery scenes (the streak lantern and the profile shelf).
+// One shared WebGL renderer for the scenery scenes (today the profile trophy shelf).
 // Each scene keeps a plain 2D canvas in the page; the shared renderer draws a scene off screen and copies the frame
 // into that canvas. So the app holds ONE extra WebGL context however many scenes are mounted, and the budget
 // (budget.ts) lets only the scene most on screen animate; the others keep their last frame, standing still, and draw

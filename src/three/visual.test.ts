@@ -1,20 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { lanternLook } from "./sky";
 import { pickActive } from "./budget";
 import { nodAngle, NOD_SECONDS } from "./nod";
 import { VISUAL } from "../i18n/visual";
 import { CAST } from "../components/CastMoment";
 import { modelName } from "./support";
-
-describe("streak scenery", () => {
-  it("keeps the lantern dark at 0 and brighter with the streak", () => {
-    expect(lanternLook(0).lit).toBe(false);
-    expect(lanternLook(1).lit).toBe(true);
-    expect(lanternLook(30).glow).toBeGreaterThan(lanternLook(3).glow);
-    expect(lanternLook(400).glow).toBeLessThanOrEqual(1);
-    expect(lanternLook(10, false).glow).toBeLessThan(lanternLook(10, true).glow);
-  });
-});
 
 describe("one moving scene at a time", () => {
   it("animates only the scene most on screen, weighted by priority", () => {

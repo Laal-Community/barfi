@@ -1,4 +1,4 @@
-// The heavy-scene budget (pure, no three.js): of the scenery scenes on screen (the streak lantern, the profile shelf)
+// The heavy-scene budget (pure, no three.js): of the scenery scenes on screen (today the profile trophy shelf)
 // only ONE animates at a time. The others keep the last frame they drew,
 // standing still, until they become the one on screen most. Low-end phones (a Galaxy A15) then only ever pay for one
 // moving WebGL scene, drawn by one shared renderer (three/hub.ts).

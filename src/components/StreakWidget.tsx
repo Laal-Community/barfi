@@ -3,8 +3,7 @@
 import { useEffect } from "react";
 import { useStore, streakNow } from "../store";
 import { useT } from "./ui";
-import { CountUp } from "./motion";
-import { StreakLantern } from "../three/Scenery";
+import { Flame, CountUp } from "./motion";
 import { addDays, fd, today, weekStart } from "../lib/text";
 
 export function useStreakBadge() {
@@ -24,21 +23,16 @@ export function StreakWidget({ onOpen }: { onOpen?(): void }) {
   const days = Array.from({ length: 7 }, (_, i) => addDays(w, i));
   return (
     <button className={`streak-widget ${learnedToday ? "safe" : streak ? "at-risk" : "cold"}`} onClick={onOpen} aria-label={`${t.streakWidget}: ${t.streakDays(fd(streak))}`}>
-      <span className="sw-top">
-        <span className="sw-flame"><StreakLantern streak={streak} learnedToday={learnedToday} /></span>
-        <span className="sw-count">
-          <strong><CountUp value={streak} /> <small>{t.streakDays("").trim()}</small></strong>
-          <span className="sw-note">{learnedToday ? t.streakSafe : t.streakKeep}</span>
-        </span>
-      </span>
-      {/* the week, Saturday to Friday, lit under the lantern: each day kept glows */}
+      <span className="sw-flame"><Flame on={streak > 0} size={52} big /></span>
       <span className="sw-main">
+        <strong><CountUp value={streak} /> <small>{t.streakDays("").trim()}</small></strong>
         <span className="sw-week" aria-hidden="true">
           {days.map((x, i) => {
             const st = x > d ? "future" : (s.history?.[x] ?? 0) > 0 ? "on" : shields.has(x) ? "shield" : "off";
             return <span key={x} className={`sw-day ${st} ${x === d ? "today" : ""}`}><i>{st === "on" ? "✓" : st === "shield" ? "🛡" : ""}</i><em>{t.weekdays[i]}</em></span>;
           })}
         </span>
+        <span className="sw-note">{learnedToday ? t.streakSafe : t.streakKeep}</span>
       </span>
     </button>
   );
