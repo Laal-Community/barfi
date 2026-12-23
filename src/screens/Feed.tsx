@@ -1,6 +1,7 @@
 // The feed: achievements of the people the learner follows (and their own, so friends can congratulate them), and
 // the community's most notable achievements of the week. Without an account it explains why and shows the learner's
 // own recent achievements from this device. Loaded on demand.
+import { CastMoment } from "../components/CastMoment";
 import { useCallback, useEffect, useState } from "react";
 import { useStore, avatarOf } from "../store";
 import { useT, Loading, Art } from "../components/ui";
@@ -12,7 +13,6 @@ import { ReactorsSheet, problemText } from "../components/SocialBits";
 import { AccountSheet } from "../components/Account";
 import { fd } from "../lib/text";
 import type { FeedPost, SocialProblem } from "../lib/social";
-import { Barfi } from "../mascot";
 
 type FeedTab = "following" | "highlights";
 type State = { status: "loading" } | { status: "ok"; posts: FeedPost[]; more: boolean } | { status: SocialProblem };
@@ -94,7 +94,7 @@ export default function Feed({ onPeople }: { onPeople(p: PeoplePage): void }) {
         {state.status === "loading" ? <Loading /> : state.status !== "ok" ? (
           <>
             <div className="card empty-state">
-              <Barfi state={state.status === "signedout" ? "wave" : state.status === "offline" ? "sleepy" : "think"} />
+              <CastMoment kind={state.status === "signedout" ? "signedout" : state.status === "offline" ? "offline" : state.status === "nocloud" || state.status === "notready" ? "soon" : "error"} />
               <p>{problemText(t, state.status)}</p>
               {state.status === "signedout" && <button className="btn primary" onClick={() => setSignIn(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>}
               {(state.status === "error" || state.status === "notready" || state.status === "offline") && <button className="btn ghost" onClick={() => void load(tab)}>{t.refresh}</button>}
@@ -103,7 +103,7 @@ export default function Feed({ onPeople }: { onPeople(p: PeoplePage): void }) {
           </>
         ) : state.posts.length === 0 ? (
           <div className="card empty-state">
-            <Barfi state={tab === "following" ? "searching" : "curious"} />
+            <CastMoment kind={tab === "following" ? "search" : "empty"} />
             <p>{tab === "following" ? t.social.emptyFollowing : t.social.emptyHighlights}</p>
             {tab === "following" && <button className="btn primary" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>}
           </div>

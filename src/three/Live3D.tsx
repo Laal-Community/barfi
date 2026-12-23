@@ -28,6 +28,8 @@ export interface Live3DProps {
   label?: string;
   /** Barfi only: the shop outfit to wear (mascot accessory ids). */
   outfit?: readonly string[];
+  /** Change it (a counter) to nod (a right answer). */
+  nod?: number;
 }
 
 /** Waits before trying 3D again after a passing failure (ms): quick at first, then every half minute at most. */
@@ -39,7 +41,7 @@ const NEAR = "300px";
 
 type Phase = "wait" | "3d" | "still";
 
-export function Live3D({ who, moment, mood, play, loop, frame, confetti, className = "", still = null, onTap, label, outfit }: Live3DProps) {
+export function Live3D({ who, moment, mood, play, loop, frame, confetti, className = "", still = null, onTap, label, outfit, nod }: Live3DProps) {
   const m = mood ?? (moment ? MOMENT_MOOD[moment] : "idle");
   const box = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<Phase>("wait");
@@ -102,7 +104,7 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
   const on3d = phase === "3d";
   return (
     <span ref={box} className={`live3d ${on3d ? "is-3d" : phase === "still" ? "is-still" : "is-wait"} ${className}`} data-who={who} data-mood={m} aria-label={label} {...(label && !onTap ? { role: "img" } : {})} {...tap}>
-      {on3d && near ? <CharacterStage key={attempt} who={who} mood={m} play={play} loop={loop ?? loops(m)} frame={frame} confetti={confetti} outfit={outfit} onFail={onFail} />
+      {on3d && near ? <CharacterStage key={attempt} who={who} mood={m} play={play} loop={loop ?? loops(m)} frame={frame} confetti={confetti} outfit={outfit} nod={nod} onFail={onFail} />
         : on3d || phase === "wait" ? <span className="char-stage is-wait" aria-hidden="true" />
           : still ?? (pending ? <StillArt src={portrait(who)} /> : null)}
     </span>

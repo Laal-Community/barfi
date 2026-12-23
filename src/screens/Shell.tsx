@@ -140,7 +140,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
       </nav>
       <main className="main">
         <Stats className="mobile-only" go={go} />
-        <div className={`content view-${view}`}>{segments}{segments ? <div id="community-panel" role="tabpanel" aria-labelledby={`seg-${view}`}><Suspense fallback={<Loading screen />}>{screen}</Suspense></div> : <Suspense fallback={<Loading screen />}>{screen}</Suspense>}</div>
+        <div key={view} className={`content view-${view}`}>{segments}{segments ? <div id="community-panel" role="tabpanel" aria-labelledby={`seg-${view}`}><Suspense fallback={<Loading screen />}>{screen}</Suspense></div> : <Suspense fallback={<Loading screen />}>{screen}</Suspense>}</div>
       </main>
       <aside className="rail">
         <Stats go={go} />

@@ -16,12 +16,12 @@
   display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .5rem 0 0; padding: .6rem 1rem;
   border-radius: var(--radius); background: color-mix(in srgb, var(--gold) 14%, var(--card)); color: var(--gold-d); font-weight: 900; animation: pop-in .35s ease-out;
 }
-.congrats-banner span { font-size: 1.3rem; }
+.congrats-banner span { font-size: var(--fs-xl); }
 .find-link { margin-top: .75rem; }
 
 .feed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: 1rem 0 .75rem; padding: .3rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--soft); }
 .feed-tab {
-  border: 2px solid transparent; border-radius: 12px; background: none; padding: .55rem .4rem; font: inherit; font-weight: 800; font-size: .92rem;
+  border: 2px solid transparent; border-radius: var(--radius); background: none; padding: .55rem .4rem; font: inherit; font-weight: 800; font-size: var(--fs-sm);
   color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
 .feed-tab.active { background: var(--card); color: var(--blue-d); border-color: var(--line); border-bottom-width: 4px; }
@@ -38,80 +38,80 @@
 .fc-meta { display: grid; min-width: 0; }
 .fc-name { border: 0; background: none; padding: 0; font: inherit; font-weight: 900; color: var(--ink); text-align: start; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 strong.fc-name { cursor: default; }
-.fc-meta small { color: var(--muted); font-weight: 700; font-size: .8rem; }
-.fc-body { display: flex; align-items: center; gap: .9rem; padding: .7rem .8rem; border-radius: 14px; background: var(--soft); }
+.fc-meta small { color: var(--muted); font-weight: 700; font-size: var(--fs-xs); }
+.fc-body { display: flex; align-items: center; gap: .9rem; padding: .7rem .8rem; border-radius: var(--radius); background: var(--soft); }
 .fc-art { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
 .fc-art .art { width: 36px; height: 36px; vertical-align: middle; }
 .fc-headline { margin: 0; font-weight: 800; line-height: 1.8; }
 .feed-card.highlight .fc-body { flex-direction: column; text-align: center; padding: 1rem; background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 14%, var(--card)), var(--soft)); }
 .feed-card.highlight .fc-art { width: 84px; height: 84px; border-radius: 50%; animation: pop-in .4s ease-out backwards; animation-delay: calc(var(--d, 0ms) + 120ms); }
 .feed-card.highlight .fc-art .art { width: 58px; height: 58px; }
-.feed-card.highlight .fc-headline { font-size: 1.08rem; }
+.feed-card.highlight .fc-headline { font-size: var(--fs-lg); }
 .fk-streak .fc-art { border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); }
 .fk-course .fc-art, .fk-section .fc-art { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
 .fk-league-up .fc-art, .fk-league-top .fc-art { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
 
 /* The congratulations bar */
 .fc-bar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.4rem; }
-.fc-count { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; padding: .2rem; font: inherit; font-size: .85rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+.fc-count { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; padding: .2rem; font: inherit; font-size: var(--fs-sm); font-weight: 800; color: var(--muted); cursor: pointer; }
 .fc-count:disabled { cursor: default; }
 .fc-count:not(:disabled):hover span:last-child { text-decoration: underline; }
 .fc-emojis { display: inline-flex; }
-.fc-emojis span { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-size: .85rem; margin-inline-end: -.45rem; }
+.fc-emojis span { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-size: var(--fs-sm); margin-inline-end: -.45rem; }
 .fc-emojis span:last-child { margin-inline-end: 0; }
 .fc-react { position: relative; margin-inline-start: auto; }
 .fc-congrats { min-height: 40px; gap: .35rem; }
 .fc-congrats.on { --c: color-mix(in srgb, var(--gold) 16%, var(--card)); --s: var(--gold); --t: var(--gold-d); }
-.fc-emoji { font-size: 1.1rem; line-height: 1; }
+.fc-emoji { font-size: var(--fs-lg); line-height: 1; }
 .fc-picker {
   position: absolute; bottom: calc(100% + .5rem); inset-inline-end: 0; z-index: 10; display: flex; gap: .2rem; padding: .35rem;
   background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.14); animation: pop-in .18s ease-out;
 }
 .fc-picker button {
   width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 2px solid transparent; border-radius: 50%; background: none;
-  font-size: 1.45rem; line-height: 1; cursor: pointer; transition: transform .12s; animation: pop-in .25s ease-out backwards; animation-delay: var(--d, 0ms);
+  font-size: var(--fs-xl); line-height: 1; cursor: pointer; transition: transform .12s; animation: pop-in .25s ease-out backwards; animation-delay: var(--d, 0ms);
 }
 .fc-picker button:hover, .fc-picker button:focus-visible { transform: scale(1.22) translateY(-3px); outline: none; background: var(--soft); }
 .fc-picker button.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
-.fc-picker .fc-undo { font-size: 1rem; color: var(--muted); }
+.fc-picker .fc-undo { font-size: var(--fs-md); color: var(--muted); }
 .fc-picker .fc-undo .icon { width: 1rem; height: 1rem; }
 
 /* Learners */
 .learner-list { list-style: none; margin: 0; padding: .4rem; display: grid; gap: .2rem; }
 .modal-card .learner-list { padding: 0; text-align: start; max-height: 60vh; overflow-y: auto; }
-.learner-item { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: 14px; animation: rise-in .3s ease-out backwards; animation-delay: var(--d, 0ms); }
+.learner-item { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: var(--radius); animation: rise-in .3s ease-out backwards; animation-delay: var(--d, 0ms); }
 .li-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; }
 .li-text { display: grid; min-width: 0; }
 .li-text strong { font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.li-text small { color: var(--muted); font-weight: 700; font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.friend-tag { display: inline-block; margin-inline-start: .4rem; padding: 0 .5rem; border-radius: 999px; background: var(--blue-l); color: var(--blue-d); font-style: normal; font-size: .72rem; font-weight: 900; vertical-align: middle; }
+.li-text small { color: var(--muted); font-weight: 700; font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friend-tag { display: inline-block; margin-inline-start: .4rem; padding: 0 .5rem; border-radius: 999px; background: var(--blue-l); color: var(--blue-d); font-style: normal; font-size: var(--fs-2xs); font-weight: 900; vertical-align: middle; }
 .follow-btn { flex: none; min-height: 40px; gap: .35rem; }
 .follow-btn .icon { width: 1.1rem; height: 1.1rem; }
 .follow-btn.on { --t: var(--muted); }
-.reactor-emoji { font-size: 1.5rem; }
+.reactor-emoji { font-size: var(--fs-xl); }
 .reactors-sheet { position: relative; }
 .people-search { display: flex; gap: .5rem; margin: 1rem 0 .5rem; }
-.people-search .answer-input { min-height: 0; padding: .55rem .8rem; font-size: 1rem; }
+.people-search .answer-input { min-height: 0; padding: .55rem .8rem; font-size: var(--fs-md); }
 .username-card { display: grid; gap: .4rem; margin-top: .5rem; }
 .uc-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; }
 .uc-row span { display: grid; }
 .uc-row small, .username-card > small { color: var(--muted); font-weight: 700; }
-.uc-row strong { font-size: 1.1rem; }
+.uc-row strong { font-size: var(--fs-lg); }
 .username-card .answer-input { min-height: 0; }
 
 /* A learner's public profile */
 .learner-hero { display: flex; gap: 1.1rem; align-items: center; background: linear-gradient(135deg, #3b78c2, #2f9c95); color: #fff; border: 0; }
 .learner-hero .avatar, .learner-hero .lt-avatar-ph { flex: none; border: 4px solid rgba(255,255,255,.7); border-radius: 50%; }
 .lh-info { display: grid; gap: .3rem; min-width: 0; }
-.lh-info h1 { margin: 0; font-size: 1.4rem; font-weight: 900; overflow-wrap: anywhere; }
+.lh-info h1 { margin: 0; font-size: var(--fs-xl); font-weight: 900; overflow-wrap: anywhere; }
 .lh-info small { opacity: .9; font-weight: 700; }
 .lh-counts { display: flex; gap: .5rem; margin: .2rem 0; }
 .lh-counts button, .follow-card > button:not(.btn) {
-  display: grid; justify-items: center; gap: 0; border: 0; border-radius: 12px; padding: .3rem .8rem; font: inherit; cursor: pointer;
+  display: grid; justify-items: center; gap: 0; border: 0; border-radius: var(--radius); padding: .3rem .8rem; font: inherit; cursor: pointer;
 }
 .lh-counts button { background: rgba(255,255,255,.18); color: #fff; }
-.lh-counts strong, .follow-card strong { font-size: 1.15rem; font-weight: 900; }
-.lh-counts span { font-size: .78rem; font-weight: 700; }
+.lh-counts strong, .follow-card strong { font-size: var(--fs-lg); font-weight: 900; }
+.lh-counts span { font-size: var(--fs-xs); font-weight: 700; }
 .learner-hero .follow-btn { justify-self: start; }
 .learner-hero .follow-btn.on { --c: rgba(255,255,255,.18); --s: rgba(255,255,255,.35); --t: #fff; }
 .learner-hero .follow-btn.primary { --c: #fff; --s: rgba(0,0,0,.15); --t: var(--green); }
@@ -122,7 +122,7 @@ strong.fc-name { cursor: default; }
 /* Followers / following on the learner's own profile */
 .follow-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: .5rem; margin-top: 1rem; }
 .follow-card > button:not(.btn) { background: var(--soft); color: var(--ink); }
-.follow-card > button:not(.btn) span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.follow-card > button:not(.btn) span { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
 
 /* League table names open the learner's profile */
 .lt-open { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: inherit; text-align: start; cursor: pointer; }
@@ -143,15 +143,15 @@ strong.fc-name { cursor: default; }
 .fs-row:last-child { border-bottom: 0; }
 .fs-who { display: flex; align-items: center; gap: .5rem; flex: 1 1 8rem; min-width: 0; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .fs-name { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fs-count { display: inline-flex; align-items: center; gap: .2rem; font-weight: 900; font-size: 1.25rem; color: var(--muted); }
+.fs-count { display: inline-flex; align-items: center; gap: .2rem; font-weight: 900; font-size: var(--fs-xl); color: var(--muted); }
 .fs-count.on { color: var(--orange); }
 .fs-count svg, .fs-count img { width: 1.4em; height: 1.4em; }
-.fs-today { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); }
+.fs-today { display: flex; flex-direction: column; font-size: var(--fs-xs); color: var(--muted); }
 .fs-today .ok { color: var(--green-d); font-weight: 700; }
-.fs-end { font-size: .8rem; color: var(--muted); }
+.fs-end { font-size: var(--fs-xs); color: var(--muted); }
 .fs-invite { display: flex; flex-direction: column; gap: .35rem; flex-basis: 100%; }
 .fs-actions { display: flex; gap: .5rem; }
-.fs-wait { font-size: .85rem; }
+.fs-wait { font-size: var(--fs-sm); }
 .fs-start { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin-top: .5rem; }
 .fs-has { display: flex; align-items: center; justify-content: center; }
 
@@ -163,23 +163,23 @@ strong.fc-name { cursor: default; }
 .install-prompt-x svg { width: 20px; height: 20px; }
 .install-prompt-hero { position: relative; display: inline-block; }
 .install-prompt-card .install-prompt-hero > img { width: 88px; height: 88px; object-fit: contain; }
-.install-prompt-badge { position: absolute; inset-block-end: -2px; inset-inline-end: -10px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--card); color: var(--blue); box-shadow: 0 2px 0 var(--line-d), 0 0 0 2px var(--line); }
+.install-prompt-badge { position: absolute; inset-block-end: -2px; inset-inline-end: -10px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius); background: var(--card); color: var(--blue); box-shadow: 0 2px 0 var(--line-d), 0 0 0 2px var(--line); }
 .install-prompt-card .install-prompt-badge svg, .install-prompt-card .install-prompt-badge .art { width: 24px; height: 24px; }
 .install-prompt-card a.btn { text-decoration: none; display: flex; align-items: center; justify-content: center; }
 .install-prompt-apk { display: inline-flex; align-items: center; gap: .35rem; color: var(--blue-d); font-weight: 800; text-decoration: none; padding: .25rem .5rem; }
 .install-prompt-apk svg { width: 20px; height: 20px; }
-.install-prompt-hint { color: var(--muted); font-size: .8rem; line-height: 1.6; margin-top: -.35rem; }
+.install-prompt-hint { color: var(--muted); font-size: var(--fs-xs); line-height: 1.6; margin-top: -.35rem; }
 .install-prompt-steps { list-style: none; margin: 0 0 .4rem; padding: 0; width: 100%; display: flex; flex-direction: column; gap: .5rem; text-align: start; }
-.install-prompt-steps li { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 2px solid var(--line); border-radius: 14px; background: var(--card); line-height: 1.7; font-size: .92rem; }
-.install-prompt-num { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--blue-l); color: var(--blue-d); font-weight: 900; font-size: .8rem; }
-.install-prompt-icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--soft); color: #0a84ff; }
+.install-prompt-steps li { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); line-height: 1.7; font-size: var(--fs-sm); }
+.install-prompt-num { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--blue-l); color: var(--blue-d); font-weight: 900; font-size: var(--fs-xs); }
+.install-prompt-icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius); background: var(--soft); color: #0a84ff; }
 .install-prompt-icon svg { width: 24px; height: 24px; }
 /* Button names as iOS shows them (English), kept on one line and in their own direction inside Dari/Pashto text. */
 .install-prompt-term { unicode-bidi: isolate; white-space: nowrap; font-weight: 800; }
 .install-prompt-add { font: 700 .95rem -apple-system, system-ui, sans-serif; color: #0a84ff; direction: ltr; }
-.install-prompt-lead { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .7rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); text-align: start; }
+.install-prompt-lead { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .7rem; border-radius: var(--radius); background: var(--blue-l); color: var(--blue-d); text-align: start; }
 .install-prompt-lead > svg { flex: none; width: 28px; height: 28px; color: #0a84ff; }
-.install-prompt-lead p { flex: 1 1 12rem; margin: 0; color: inherit; font-size: .88rem; line-height: 1.7; }
+.install-prompt-lead p { flex: 1 1 12rem; margin: 0; color: inherit; font-size: var(--fs-sm); line-height: 1.7; }
 .install-prompt-lead .btn { margin-inline-start: auto; }
 @keyframes install-prompt-fade { from { opacity: 0; } }
 @keyframes install-prompt-up { from { transform: translateY(24px); opacity: 0; } }

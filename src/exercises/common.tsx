@@ -7,7 +7,6 @@ import type { Lesson, Question, UnitFile } from "../content/schema";
 import type { Phrase } from "../lib/exercises";
 import { noticesBreak } from "../lib/combo";
 import { Bidi } from "../components/Bidi";
-import { MascotReaction } from "../components/MascotReaction";
 import { Live3D } from "../three/Live3D";
 import type { CodeEx } from "../lib/codeExercises";
 import { tier } from "../lib/haptics";
@@ -56,23 +55,44 @@ export function ContinueButton({ onClick, disabled, danger = false, label }: { o
 /** Energy the last wrong answer cost (0 when none, e.g. practice or Barfi Super), so the feedback can say why. */
 export const EnergyLost = createContext(0);
 
+/**
+ * The answer's feedback footer, with weight but no alarm. Right: a soft green glow, Barfi gives a small 3D nod and a
+ * crisp sound plays (Session). Wrong: a gentle shake, and Barfi shows the right answer in his own bubble with a gentle
+ * face; no red wall, and Continue stays the normal button. Sound and haptics follow the learner's settings (Session).
+ */
 export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok: boolean; message?: ReactNode; hint?: string; almost?: string; broke?: number; onNext(): void }) {
   const t = useT();
   const [praise] = useState(() => pick(t.correct));
   const lost = useContext(EnergyLost);
+  const text = (m: ReactNode) => (typeof m === "string" ? <Bidi text={m} /> : m);
   return (
     <div className={`session-foot-inner ${ok ? "good" : "bad"}`}>
-      <div className="fb" role="status" aria-live="polite">
-        <span className={`fb-ic ${ok ? "pop-in" : "wobble"}`}><Icon name={ok ? "check" : "close"} /></span>
-        <div><strong>{ok ? (almost ? t.almostTitle : praise) : t.wrongTitle}</strong>
-          {ok && almost && <p className="almost">{t.almostHint} <b><Bidi text={almost} /></b></p>}
-          {ok ? (message ? <p>{typeof message === "string" ? <Bidi text={message} /> : message}</p> : null) : <><p className="ans">{typeof message === "string" ? <Bidi text={message} /> : message}</p><p>{hint ? <Bidi text={hint} /> : t.wrongHint}</p></>}
-          {!ok && lost > 0 && <p className="energy-lost"><span className="energy-lost-ic"><Icon name="bolt" /></span><span aria-hidden="true">−{fd(lost)} </span>{t.energyLost(fd(lost))} {t.energyHint}</p>}
-          {!ok && noticesBreak(broke) && <p className="combo-broke"><Art name="flame-out" className="art-lead" /><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
+      {ok ? (
+        <div className="fb" role="status" aria-live="polite">
+          <span className="fb-ic pop-in"><Icon name="check" /></span>
+          <div><strong>{almost ? t.almostTitle : praise}</strong>
+            {almost && <p className="almost">{t.almostHint} <b><Bidi text={almost} /></b></p>}
+            {message ? <p>{text(message)}</p> : null}
+          </div>
+          <Live3D who="barfi" mood="idle" nod={1} confetti={false} className="fb-mascot" />
         </div>
-        {ok ? <MascotReaction kind="correct" className="fb-mascot" /> : <Live3D who="barfi" moment="wrong" confetti={false} className="fb-mascot" />}
-      </div>
-      <ContinueButton onClick={onNext} danger={!ok} />
+      ) : (
+        <div className="fb fb-wrong" role="status" aria-live="polite">
+          <Live3D who="barfi" moment="wrong" confetti={false} className="fb-mascot fb-teacher" />
+          <div className="fb-say">
+            <strong>{t.wrongTitle}</strong>
+            {message ? <p className="fb-right"><span className="ans">{text(message)}</span></p> : null}
+            <p className="fb-hint">{hint ? <Bidi text={hint} /> : t.wrongHint}</p>
+          </div>
+        </div>
+      )}
+      {!ok && (lost > 0 || noticesBreak(broke)) && (
+        <div className="fb-extra">
+            {lost > 0 && <p className="energy-lost"><span className="energy-lost-ic"><Icon name="bolt" /></span><span aria-hidden="true">−{fd(lost)} </span>{t.energyLost(fd(lost))} {t.energyHint}</p>}
+            {noticesBreak(broke) && <p className="combo-broke"><Art name="flame-out" className="art-lead" /><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
+        </div>
+      )}
+      <ContinueButton onClick={onNext} />
     </div>
   );
 }

@@ -4,10 +4,10 @@
 .ic-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin: 0; }
 .ic-row > span:first-child { display: grid; }
 .ic-row small { color: var(--muted); font-weight: 700; }
-.ic-code { font-size: 1.5rem; font-weight: 900; letter-spacing: .18em; color: var(--green-d); font-variant-numeric: tabular-nums; }
+.ic-code { font-size: var(--fs-xl); font-weight: 900; letter-spacing: .18em; color: var(--green-d); font-variant-numeric: tabular-nums; }
 .ic-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
-.ic-link { margin: 0; font-size: .8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
-.ic-prize { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .55rem .7rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); }
+.ic-link { margin: 0; font-size: var(--fs-xs); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.ic-prize { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .55rem .7rem; border-radius: var(--radius); background: var(--blue-l); color: var(--blue-d); }
 .ic-prize > span { display: grid; }
 .ic-prize small { color: var(--muted); font-weight: 600; }
 .ic-prize svg, .ic-prize img { width: 1.6em; height: 1.6em; flex: none; }
@@ -21,8 +21,8 @@
 .buddy-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .buddy-name small { display: inline-flex; align-items: center; gap: .2rem; color: var(--orange); font-weight: 800; }
 .buddy-name small svg, .buddy-name small img { width: 1.1em; height: 1.1em; }
-.buddy-done { font-size: .8rem; font-weight: 800; color: var(--green-d); white-space: nowrap; }
-.buddy-sent { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.buddy-done { font-size: var(--fs-xs); font-weight: 800; color: var(--green-d); white-space: nowrap; }
+.buddy-sent { font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
 .buddy-nudge { --c: var(--gold); --s: var(--gold-d); --t: #fff; white-space: nowrap; }
 .sheet-modal .buddy-sheet { position: relative; width: min(520px, 100%); margin: 0; border-radius: 26px 26px 0 0; padding: 1.4rem 1.1rem calc(1.2rem + var(--safe-bottom)); text-align: start; display: grid; gap: .7rem; animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
 .buddy-sheet h3 { margin: 0; padding-inline-end: 2rem; }
@@ -37,14 +37,14 @@
 .nudge-inbox { position: fixed; z-index: 60; inset-inline: .75rem; bottom: calc(6.6rem + var(--safe-bottom)); max-width: 520px; margin-inline: auto; display: flex; align-items: center; gap: .6rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
 .ni-text { display: grid; flex: 1; min-width: 0; }
 .ni-text small { color: var(--muted); }
-.cohort-note { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; padding: .55rem .8rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); font-size: .88rem; }
+.cohort-note { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; padding: .55rem .8rem; border-radius: var(--radius); background: var(--blue-l); color: var(--blue-d); font-size: var(--fs-sm); }
 .cohort-note strong { white-space: nowrap; }
 
 /* Invite friends card on the profile (StudyBuddies.tsx InviteEntry) */
 .invite-entry { display: flex; align-items: center; gap: .75rem; width: 100%; margin: .75rem 0; padding: .8rem 1rem; text-align: start; font: inherit; color: inherit; cursor: pointer; }
-.invite-entry .ie-art { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: 14px; background: var(--blue-l); }
+.invite-entry .ie-art { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: var(--radius); background: var(--blue-l); }
 .invite-entry .ie-art svg, .invite-entry .ie-art img { width: 1.6rem; height: 1.6rem; }
 .invite-entry .ie-text { display: grid; flex: 1; min-width: 0; }
 .invite-entry .ie-text small { color: var(--muted); font-weight: 600; }
-.invite-entry .ie-go { color: var(--muted); font-size: 1.4rem; line-height: 1; }
+.invite-entry .ie-go { color: var(--muted); font-size: var(--fs-xl); line-height: 1; }
 :root[dir="ltr"] .invite-entry .ie-go, [dir="ltr"] .invite-entry .ie-go { transform: scaleX(-1); }

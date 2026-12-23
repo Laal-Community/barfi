@@ -1,5 +1,6 @@
 // Barfi AI Teacher: explains English and programming in Persian or Pashto, hints before full answers.
 // Talks to api/teacher.ts; when that is unavailable the screen says so instead of pretending.
+import { CastMoment } from "../components/CastMoment";
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useStore } from "../store";
 import { Icon, useT, useLang, Art } from "../components/ui";
@@ -64,7 +65,7 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
       {status === "checking" && <p className="hint-line" role="status">{t.checking}</p>}
       {(status === "unavailable" || status === "unconfigured" || status === "offline") && (
         <div className="card empty-state" role="status">
-          <Barfi state="curious" />
+          <CastMoment kind={status === "offline" ? "offline" : "soon"} />
           <p>{status === "unavailable" ? t.teacherUnavailable : status === "unconfigured" ? t.teacherNotConfigured : t.teacherOffline}</p>
           <button className="btn ghost small" onClick={() => { setStatus("checking"); void teacherStatus().then(setStatus); }}>{t.refresh}</button>
         </div>

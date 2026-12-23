@@ -1,0 +1,75 @@
+/* Visual refresh: the trophy shelf, answer feedback and
+   the characters on empty, loading and error screens. Tokens come from tokens.css. Motion stays under 300 ms for
+   screen changes and stops entirely with prefers-reduced-motion. */
+
+/* ---------- shared: scenes drawn by the shared renderer (three/hub.ts) ---------- */
+.hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* ---------- 9. profile: the trophy shelf ---------- */
+.trophy-shelf { position: relative; margin: 0 0 var(--sp-4); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--line);
+  background: linear-gradient(180deg, #fbf6ef 0%, #f1e6d6 100%); }
+:root[data-theme="dark"] .trophy-shelf { background: radial-gradient(90% 70% at 50% 0%, rgba(255, 210, 140, .10), transparent 70%), linear-gradient(180deg, #17223a, #101a2e); }
+.ts-stage { position: relative; height: 150px; }
+.trophy-shelf.is-off .ts-stage { background: linear-gradient(180deg, transparent 72%, #9a6a3f 72%, #8a5a33 80%, transparent 80%); }
+.ts-zones { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.ts-zone { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0; min-height: 44px; padding: 0 var(--sp-1) var(--sp-2);
+  border: 0; background: none; color: var(--ink); font: inherit; text-align: center; cursor: pointer; border-radius: 0; }
+.ts-zone + .ts-zone { border-inline-start: 1px dashed color-mix(in srgb, var(--line-d) 60%, transparent); }
+.ts-zone:focus-visible { outline: 3px solid var(--blue-d); outline-offset: -4px; }
+.ts-zone:active { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.ts-zone strong { font-size: var(--fs-sm); font-weight: 900; line-height: 1.5; }
+.ts-zone small { font-size: var(--fs-xs); font-weight: 800; color: #6b5a45; line-height: 1.4; }
+:root[data-theme="dark"] .ts-zone small { color: var(--muted); }
+.trophy-shelf { min-height: 200px; }
+.trophy-shelf .ts-stage { height: 142px; }
+
+/* ---------- 5. answer feedback with weight, without alarm ---------- */
+:root { --good-tint: color-mix(in srgb, #2eb478 13%, var(--card)); --good-ink: #1d6f49; }
+:root[data-theme="dark"] { --good-tint: color-mix(in srgb, #5cd6a0 14%, var(--card)); --good-ink: #a6ecca; }
+.session-foot:has(> .good) { background: var(--good-tint); color: var(--good-ink); border-color: transparent;
+  box-shadow: 0 -14px 34px -10px var(--glow-good); transition: background var(--t-screen) ease, box-shadow var(--t-screen) ease; }
+.session-foot:has(> .bad) { background: var(--card); color: var(--ink); border-top: 2px solid var(--line); box-shadow: 0 -10px 24px -14px rgba(10, 18, 32, .25); }
+.session-foot .good .fb-ic { background: #2eb478; color: #fff; box-shadow: 0 0 0 6px var(--glow-good); }
+.fb-mascot.live3d { width: 68px; }
+.fb-wrong { align-items: flex-end; }
+.fb-wrong .fb-teacher.live3d { width: 96px; flex: none; }
+.fb-say { position: relative; flex: 1; min-width: 0; background: var(--soft); border: 2px solid var(--line); border-radius: var(--radius); padding: var(--sp-2) var(--sp-3); }
+.fb-say::before { content: ""; position: absolute; bottom: 18px; inset-inline-start: -11px; border: 9px solid transparent; border-inline-end-color: var(--line); }
+.fb-extra { font-size: var(--fs-sm); color: var(--muted); line-height: var(--lh-text); }
+.fb-extra p { margin: 0; }
+.fb-say strong { font-size: var(--fs-lg); font-weight: 900; }
+.fb-right { display: grid; gap: 0; margin: var(--sp-1) 0 0; }
+.fb-right small { font-size: var(--fs-xs); font-weight: 800; color: var(--muted); }
+.fb-right .ans { font-weight: 900; color: var(--good-ink); font-size: var(--fs-md); }
+.fb-hint { color: var(--muted); font-size: var(--fs-sm); }
+.session-foot.bad .fb, .session-foot:has(> .bad) .fb { animation: fb-nudge .32s ease-in-out; }
+@keyframes fb-nudge { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-1.5px); } }
+/* the answer chosen: right glows softly green; wrong is set aside gently (no red wall) */
+.choice.right, .answer-input.right, .cx-blank.right, .pron-choice.right { border-color: #6fcf9f; background: var(--good-tint); color: var(--good-ink); box-shadow: 0 0 0 4px var(--glow-good); }
+.choice.wrong, .answer-input.wrong, .cx-blank.wrong, .pron-choice.wrong { border-color: var(--line-d); border-style: dashed; background: var(--soft); color: var(--muted); animation: fb-nudge .32s ease-in-out; }
+.cx-drop.wrong { border-color: var(--line-d); }
+@media (prefers-reduced-motion: reduce) { .choice.wrong, .session-foot:has(> .bad) .fb, .answer-input.wrong, .cx-blank.wrong, .pron-choice.wrong { animation: none; } }
+
+/* ---------- 6. friends on the quiet screens (components/CastMoment.tsx) ---------- */
+.cast-moment.live3d { width: 120px; margin-inline: auto; }
+.cast-moment .char-stage { aspect-ratio: 4 / 5; }
+.cast-moment .char-still { aspect-ratio: 4 / 5; object-fit: contain; }
+.empty-state .cast-moment.live3d { width: 128px; }
+.loading .loading-stage { width: 150px; height: auto; display: block; }
+.loading .loading-stage .cast-moment.live3d { width: 150px; }
+.loading.is-screen .loading-stage, .loading.is-screen .loading-stage .cast-moment.live3d { width: min(56vw, 240px); }
+.crash-cast.live3d { width: 140px; margin: 0 auto var(--sp-3); }
+
+/* ---------- 4. one card style: flat 2px line for content, a raised bottom edge only on things you tap ---------- */
+.section-head, .concept, .jump-card { border-radius: var(--radius); }
+.section-head, .concept { border-bottom-width: 2px; }
+.card { border-radius: var(--radius); }
+.page-title { font-size: var(--fs-2xl); line-height: var(--lh-title); }
+.section-title { font-size: var(--fs-lg); }
+
+/* ---------- 10. motion budget: screen changes under 300 ms, entrances short, nothing with reduced motion ---------- */
+.content { animation: view-in var(--t-screen) ease-out both; }
+@keyframes view-in { from { opacity: 0; } }
+.stat-box, .badge, .practice-card, .lt-row, .bg-badge, .concept, .choices .choice { animation-duration: .24s; }
+.btn { transition: filter var(--t-fast), transform 50ms; }
+@media (prefers-reduced-motion: reduce) { .content { animation: none; } }

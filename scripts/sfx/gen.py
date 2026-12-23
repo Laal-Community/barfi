@@ -377,10 +377,11 @@ def s_tick():
 
 
 def s_correct():
-    x = buf(0.6)
-    add(x, chime(note(D5), 0.22, 0.85, decay=0.07), 0)
-    add(x, chime(note(G5), 0.45, 1.0, decay=0.15), 0.09)
-    add(x, chime(note(G6), 0.3, 0.12, decay=0.08, bright=0.3, body=0), 0.1)  # a little octave sparkle
+    # crisp (visual refresh, Dec 2026): a quicker, brighter strike with a short high glint and less tail
+    x = buf(0.5)
+    add(x, chime(note(D5), 0.18, 0.85, decay=0.05, bright=1.4, attack=0.002), 0)
+    add(x, chime(note(G5), 0.36, 1.0, decay=0.11, bright=1.4, attack=0.002), 0.075)
+    add(x, chime(note(G6), 0.2, 0.2, decay=0.04, bright=0.8, body=0, attack=0.001), 0.08)  # the glint
     return x
 
 
@@ -517,7 +518,7 @@ SOUNDS = {
     "tap":     (s_tap, -20, 0.0, 3400),
     "select":  (s_select, -19, 0.0, 3600),
     "tick":    (s_tick, -25, 0.0, 3000),
-    "correct": (s_correct, -15, 0.06, 3800),
+    "correct": (s_correct, -15, 0.02, 5200),
     "wrong":   (s_wrong, -17, 0.0, 2400),
     "match":   (s_match, -16, 0.05, 3800),
     "break":   (s_break, -18, 0.05, 3000),
