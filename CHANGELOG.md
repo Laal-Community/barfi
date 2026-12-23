@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.17.7] - 2026-12-23
+
+نسخهٔ اندروید 1707. همهٔ شخصیت‌های سه‌بعدی داخل برنامه هستند و از اولین باز شدن بدون اینترنت کار می‌کنند.
+Android versionCode 1707. Every character's 3D ships inside the APK again (#94); nothing downloads after install.
+
 ### Changed
 - **همهٔ شخصیت‌های سه‌بعدی داخل برنامه** (تصمیم مالک): مدل‌ها و چهره‌های سه‌بعدی هر پنج شخصیت دوباره داخل APK هستند؛ دیگر چیزی پس از نصب دانلود نمی‌شود.
 - **Every character's 3D ships inside the APK** (owner decision): the 3D models and faces of all five characters are
