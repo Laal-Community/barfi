@@ -1,0 +1,112 @@
+{
+  "title": "پیاله، پشقاب، کاشوغه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د پخلنځي لوښي. die Küche یعنې پخلنځی.",
+  "concept": [
+    {
+      "emoji": "☕",
+      "term": "die Tasse",
+      "meaning": "پیاله"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "der Teller",
+      "meaning": "پشقاب"
+    },
+    {
+      "emoji": "🥄",
+      "term": "der Löffel",
+      "meaning": "کاشوغه"
+    },
+    {
+      "emoji": "🔪",
+      "term": "das Messer",
+      "meaning": "چاکو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Tasse ist voll.",
+          "meaning": "پیاله ډکه ده."
+        },
+        {
+          "text": "Der Teller ist in der Küche.",
+          "meaning": "پشقاب په پخلنځي کې دی."
+        },
+        {
+          "text": "Ich brauche einen Löffel.",
+          "meaning": "ما ته یوه کاشوغه پکار ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Tasse» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پشقاب",
+      "پیاله",
+      "کاشوغه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پشقاب» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Löffel",
+        "das Messer",
+        "der Teller"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Messer",
+      "options": [
+        "پیاله",
+        "پشقاب",
+        "چاکو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Tasse ist voll.» یعنې «پشقاب په پخلنځي کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Tasse ist voll.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche einen Löffel.» یعنې «ما ته یوه کاشوغه پکار ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich brauche einen Löffel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کاشوغه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der löffel"
+      ]
+    }
+  ]
+}

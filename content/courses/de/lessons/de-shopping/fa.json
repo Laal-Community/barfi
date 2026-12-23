@@ -1,0 +1,112 @@
+{
+  "title": "خرید",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در دکان مؤدبانه بگو Ich möchte... (می‌خواهم) و قیمت را با Was kostet...? بپرس.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "Ich möchte",
+      "meaning": "من می‌خواهم (مؤدبانه)"
+    },
+    {
+      "emoji": "💶",
+      "term": "Was kostet",
+      "meaning": "قیمتش چند است"
+    },
+    {
+      "emoji": "🛒",
+      "term": "der Markt",
+      "meaning": "بازار"
+    },
+    {
+      "emoji": "💰",
+      "term": "das Geld",
+      "meaning": "پول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich möchte ein Kilo Äpfel.",
+          "meaning": "من یک کیلو سیب می‌خواهم."
+        },
+        {
+          "text": "Was kostet das Brot?",
+          "meaning": "نان چند است؟"
+        },
+        {
+          "text": "Das kostet zwei Euro.",
+          "meaning": "این دو یورو است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ich möchte» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "من می‌خواهم (مؤدبانه)",
+      "قیمتش چند است",
+      "بازار"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قیمتش چند است» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Markt",
+        "Was kostet",
+        "das Geld"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Geld",
+      "options": [
+        "پول",
+        "من می‌خواهم (مؤدبانه)",
+        "قیمتش چند است"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte ein Kilo Äpfel.» یعنی «نان چند است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich möchte ein Kilo Äpfel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das kostet zwei Euro.» یعنی «این دو یورو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das kostet zwei Euro.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بازار»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der markt"
+      ]
+    }
+  ]
+}

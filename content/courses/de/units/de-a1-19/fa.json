@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: راه و سفر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "rechts",
+        "راست"
+      ],
+      [
+        "der Bus",
+        "بس"
+      ],
+      [
+        "der Flughafen",
+        "میدان هوایی"
+      ],
+      [
+        "links",
+        "چپ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من به برلین پرواز می‌کنم.»",
+    "order": [
+      "Ich",
+      "fliege",
+      "nach",
+      "Berlin."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«links» یعنی چه؟",
+      "speak": "links",
+      "options": [
+        "چپ",
+        "مستقیم",
+        "کنج"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کنج» به آلمانی کدام است؟",
+      "options": [
+        "rechts",
+        "die Ecke",
+        "geradeaus"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Taxi» یعنی چه؟",
+      "speak": "das Taxi",
+      "options": [
+        "قطار",
+        "تکسی",
+        "بایسکل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بایسکل» به آلمانی کدام است؟",
+      "options": [
+        "das Fahrrad",
+        "der Bus",
+        "der Zug"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Fahrkarte» یعنی چه؟",
+      "speak": "die Fahrkarte",
+      "options": [
+        "بکس سفری",
+        "پاسپورت",
+        "تکت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاسپورت» به آلمانی کدام است؟",
+      "options": [
+        "der Pass",
+        "der Flughafen",
+        "der Koffer"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist mein Pass?» یعنی «پاسپورتم کجاست؟».",
+      "speak": "Wo ist mein Pass?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gehen Sie bitte geradeaus.» یعنی «دواخانه سر کنج است.».",
+      "speak": "Gehen Sie bitte geradeaus.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بس»",
+      "answer": [
+        "der bus"
+      ]
+    }
+  ]
+}

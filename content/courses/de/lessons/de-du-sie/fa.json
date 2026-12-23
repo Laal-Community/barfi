@@ -1,0 +1,112 @@
+{
+  "title": "du یا Sie؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "du برای دوست، خانواده و کودک است. Sie (با S بزرگ) مؤدبانه است: برای بزرگان، معلم و آدم ناآشنا. Herr یعنی آقا و Frau یعنی خانم.",
+  "concept": [
+    {
+      "emoji": "🧒",
+      "term": "du",
+      "meaning": "تو"
+    },
+    {
+      "emoji": "🎩",
+      "term": "Sie",
+      "meaning": "شما (مؤدبانه)"
+    },
+    {
+      "emoji": "👨",
+      "term": "Herr",
+      "meaning": "آقا"
+    },
+    {
+      "emoji": "👩",
+      "term": "Frau",
+      "meaning": "خانم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wie heißen Sie?",
+          "meaning": "نام شما چیست؟"
+        },
+        {
+          "text": "Freut mich, Herr Karimi.",
+          "meaning": "خوشحال شدم، آقای کریمی."
+        },
+        {
+          "text": "Kommen Sie aus Herat?",
+          "meaning": "آیا شما از هرات هستید؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«du» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شما (مؤدبانه)",
+      "آقا",
+      "تو"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شما (مؤدبانه)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Sie",
+        "Herr",
+        "Frau"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Frau",
+      "options": [
+        "خانم",
+        "تو",
+        "شما (مؤدبانه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie heißen Sie?» یعنی «خوشحال شدم، آقای کریمی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie heißen Sie?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kommen Sie aus Herat?» یعنی «آیا شما از هرات هستید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kommen Sie aus Herat?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آقا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "herr"
+      ]
+    }
+  ]
+}

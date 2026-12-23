@@ -1,0 +1,112 @@
+{
+  "title": "S، T، U",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "S «اِس» د غږیز توري مخکې د «ز» په شان دی (Sonne). T «تې» او U «او».",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "S – Sonne",
+      "meaning": "S (اِس): لمر"
+    },
+    {
+      "emoji": "🍵",
+      "term": "T – Tee",
+      "meaning": "T (تې): چای"
+    },
+    {
+      "emoji": "⌚",
+      "term": "U – Uhr",
+      "meaning": "U (او): ساعت"
+    },
+    {
+      "emoji": "🧂",
+      "term": "S – Salz",
+      "meaning": "S (اِس): مالګه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "S wie Sonne.",
+          "meaning": "S لکه Sonne (لمر)."
+        },
+        {
+          "text": "Die Sonne ist warm.",
+          "meaning": "لمر تود دی."
+        },
+        {
+          "text": "Der Tee ist heiß.",
+          "meaning": "چای ګرمه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«S – Sonne» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "S (اِس): لمر",
+      "T (تې): چای",
+      "U (او): ساعت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«T (تې): چای» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "T – Tee",
+        "U – Uhr",
+        "S – Salz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "S – Salz",
+      "options": [
+        "S (اِس): لمر",
+        "S (اِس): مالګه",
+        "T (تې): چای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«S wie Sonne.» یعنې «لمر تود دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "S wie Sonne.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Tee ist heiß.» یعنې «چای ګرمه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Tee ist heiß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «U (او): ساعت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "u – uhr"
+      ]
+    }
+  ]
+}

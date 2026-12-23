@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: آلمانی در کار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Tagesordnung",
+        "دستور جلسه"
+      ],
+      [
+        "der Kompromiss",
+        "سازش، توافق میانه"
+      ],
+      [
+        "der Vortrag",
+        "سخنرانی، ارائه"
+      ],
+      [
+        "Darf ich kurz einhaken?",
+        "اجازه است کوتاه چیزی اضافه کنم؟"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ارائهٔ من سه بخش دارد.»",
+    "order": [
+      "Mein",
+      "Vortrag",
+      "gliedert",
+      "sich",
+      "in",
+      "drei",
+      "Teile."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Darf ich kurz einhaken?» یعنی چه؟",
+      "speak": "Darf ich kurz einhaken?",
+      "options": [
+        "صورت‌جلسه",
+        "اجازه است کوتاه چیزی اضافه کنم؟",
+        "برویم سر موضوع بعدی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برویم سر موضوع بعدی» به آلمانی کدام است؟",
+      "options": [
+        "die Tagesordnung",
+        "das Protokoll",
+        "Zum nächsten Punkt"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Angebot» یعنی چه؟",
+      "speak": "das Angebot",
+      "options": [
+        "پیشنهاد (قیمت)",
+        "کوتاه آمدن، راه آمدن",
+        "شرط"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شرط» به آلمانی کدام است؟",
+      "options": [
+        "der Kompromiss",
+        "entgegenkommen",
+        "die Bedingung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Grafik zeigt» یعنی چه؟",
+      "speak": "die Grafik zeigt",
+      "options": [
+        "بخش‌بندی کردن",
+        "نمودار نشان می‌دهد",
+        "سؤالی هست؟"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سؤالی هست؟» به آلمانی کدام است؟",
+      "options": [
+        "Gibt es Fragen?",
+        "der Vortrag",
+        "gliedern"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Grafik zeigt einen deutlichen Anstieg.» یعنی «نمودار افزایش آشکاری نشان می‌دهد.».",
+      "speak": "Die Grafik zeigt einen deutlichen Anstieg.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was steht heute auf der Tagesordnung?» یعنی «امروز چه کسی صورت‌جلسه می‌نویسد؟».",
+      "speak": "Was steht heute auf der Tagesordnung?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سازش، توافق میانه»",
+      "answer": [
+        "der kompromiss"
+      ]
+    }
+  ]
+}

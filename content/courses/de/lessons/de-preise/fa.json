@@ -1,0 +1,112 @@
+{
+  "title": "قیمت چند است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "قیمت را بپرس: Wie viel kostet ...? برای جمع kosten می‌گویند: Die Äpfel kosten zwei Euro.",
+  "concept": [
+    {
+      "emoji": "💶",
+      "term": "Wie viel kostet ...?",
+      "meaning": "... چند است؟"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "der Preis",
+      "meaning": "قیمت"
+    },
+    {
+      "emoji": "💎",
+      "term": "teuer",
+      "meaning": "قیمت (گران)"
+    },
+    {
+      "emoji": "🪙",
+      "term": "billig",
+      "meaning": "ارزان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wie viel kostet das Hemd?",
+          "meaning": "این پیراهن چند است؟"
+        },
+        {
+          "text": "Das ist zu teuer.",
+          "meaning": "این خیلی قیمت است."
+        },
+        {
+          "text": "Die Äpfel kosten zwei Euro.",
+          "meaning": "سیب‌ها دو یورو است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Wie viel kostet ...?» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "... چند است؟",
+      "قیمت",
+      "قیمت (گران)"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قیمت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "teuer",
+        "billig",
+        "der Preis"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "billig",
+      "options": [
+        "ارزان",
+        "... چند است؟",
+        "قیمت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie viel kostet das Hemd?» یعنی «این خیلی قیمت است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie viel kostet das Hemd?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Äpfel kosten zwei Euro.» یعنی «سیب‌ها دو یورو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Äpfel kosten zwei Euro.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قیمت (گران)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "teuer"
+      ]
+    }
+  ]
+}

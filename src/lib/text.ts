@@ -12,6 +12,10 @@ export const norm = (v: unknown) => String(v ?? "").normalize("NFKC").replace(/[
   .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u064B-\u0652]/g, "")
   .replace(/[\u200c\s]+/g, " ");
 
+/** German letters as they are typed on a keyboard without them: ä → ae, ö → oe, ü → ue, ß → ss (on lower-case text,
+ * after norm). Both sides of a comparison are folded, so "Straße", "strasse" and "STRASSE" are the same answer. */
+export const foldGerman = (v: string) => v.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+
 export function shuffle<T>(a: readonly T[]): T[] {
   const r = [...a];
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }

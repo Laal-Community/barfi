@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: رنګونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "rot",
+        "سور"
+      ],
+      [
+        "schwarz",
+        "تور"
+      ],
+      [
+        "orange",
+        "نارنجي"
+      ],
+      [
+        "blau",
+        "آبي"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «موټر څه رنګ دی؟»",
+    "order": [
+      "Welche",
+      "Farbe",
+      "hat",
+      "das",
+      "Auto?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«blau» څه مانا لري؟",
+      "speak": "blau",
+      "options": [
+        "زرغون",
+        "آبي",
+        "ژېړ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژېړ» په الماني کوم دی؟",
+      "options": [
+        "gelb",
+        "rot",
+        "grün"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«weiß» څه مانا لري؟",
+      "speak": "weiß",
+      "options": [
+        "سپین",
+        "نسواري",
+        "خړ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خړ» په الماني کوم دی؟",
+      "options": [
+        "schwarz",
+        "braun",
+        "grau"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«rosa» څه مانا لري؟",
+      "speak": "rosa",
+      "options": [
+        "بنفش",
+        "رنګارنګ",
+        "ګلابي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رنګارنګ» په الماني کوم دی؟",
+      "options": [
+        "bunt",
+        "orange",
+        "lila"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Auto ist orange.» یعنې «موټر نارنجي دی.».",
+      "speak": "Das Auto ist orange.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Himmel ist blau.» یعنې «ونه زرغونه ده.».",
+      "speak": "Der Himmel ist blau.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «تور»",
+      "answer": [
+        "schwarz"
+      ]
+    }
+  ]
+}

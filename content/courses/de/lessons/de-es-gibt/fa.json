@@ -1,0 +1,112 @@
+{
+  "title": "es gibt: هست",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "es gibt یعنی «هست، وجود دارد» و بعد از آن Akkusativ می‌آید: Es gibt einen Garten. برای منفی kein را به کار ببر: Es gibt keinen Garten.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "es gibt",
+      "meaning": "هست، وجود دارد"
+    },
+    {
+      "emoji": "❌",
+      "term": "kein",
+      "meaning": "هیچ ... نیست"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Garten",
+      "meaning": "باغچه"
+    },
+    {
+      "emoji": "🪟",
+      "term": "das Fenster",
+      "meaning": "کلکین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Es gibt einen Garten.",
+          "meaning": "یک باغچه هست."
+        },
+        {
+          "text": "Es gibt zwei Fenster.",
+          "meaning": "دو کلکین هست."
+        },
+        {
+          "text": "Hier gibt es kein Bad.",
+          "meaning": "این‌جا تشناب نیست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«es gibt» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هیچ ... نیست",
+      "باغچه",
+      "هست، وجود دارد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هیچ ... نیست» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Garten",
+        "kein",
+        "das Fenster"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Fenster",
+      "options": [
+        "هست، وجود دارد",
+        "هیچ ... نیست",
+        "کلکین"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es gibt einen Garten.» یعنی «دو کلکین هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Es gibt einen Garten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hier gibt es kein Bad.» یعنی «این‌جا تشناب نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hier gibt es kein Bad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «باغچه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der garten"
+      ]
+    }
+  ]
+}

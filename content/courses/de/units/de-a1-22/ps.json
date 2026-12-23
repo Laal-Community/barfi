@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: سرګرمۍ او ورزش",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "mögen",
+        "خوښول"
+      ],
+      [
+        "lesen",
+        "لوستل"
+      ],
+      [
+        "der Fußball",
+        "فوټبال"
+      ],
+      [
+        "gern",
+        "په خوښۍ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «موږ د جمعې په ورځ فوټبال لوبه کوو.»",
+    "order": [
+      "Wir",
+      "spielen",
+      "am",
+      "Freitag",
+      "Fußball."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gern» څه مانا لري؟",
+      "speak": "gern",
+      "options": [
+        "په خوښۍ",
+        "غوره",
+        "په ناخوښۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په ناخوښۍ» په الماني کوم دی؟",
+      "options": [
+        "mögen",
+        "lieber",
+        "nicht gern"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«malen» څه مانا لري؟",
+      "speak": "malen",
+      "options": [
+        "موسیقي",
+        "پخلی کول",
+        "انځور کښل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پخلی کول» په الماني کوم دی؟",
+      "options": [
+        "lesen",
+        "kochen",
+        "die Musik"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Sport» څه مانا لري؟",
+      "speak": "der Sport",
+      "options": [
+        "منډې وهل",
+        "ورزش",
+        "لوبه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لوبه» په الماني کوم دی؟",
+      "options": [
+        "der Fußball",
+        "das Spiel",
+        "laufen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kricket ist in Afghanistan beliebt.» یعنې «کرکټ په افغانستان کې ډېر خوښېږي.».",
+      "speak": "Kricket ist in Afghanistan beliebt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich mag Mantu.» یعنې «زه چای ډېره خوښوم.».",
+      "speak": "Ich mag Mantu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لوستل»",
+      "answer": [
+        "lesen"
+      ]
+    }
+  ]
+}

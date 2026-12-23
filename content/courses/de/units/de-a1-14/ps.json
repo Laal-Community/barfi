@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: بدن او احساس",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Kopf",
+        "سر"
+      ],
+      [
+        "glücklich",
+        "خوشاله"
+      ],
+      [
+        "der Arzt",
+        "ډاکټر"
+      ],
+      [
+        "die Hand",
+        "لاس"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه ناروغ یم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "krank."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Hand» څه مانا لري؟",
+      "speak": "die Hand",
+      "options": [
+        "سترګه",
+        "لاس",
+        "خېټه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خېټه» په الماني کوم دی؟",
+      "options": [
+        "der Kopf",
+        "der Bauch",
+        "das Auge"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«traurig» څه مانا لري؟",
+      "speak": "traurig",
+      "options": [
+        "خفه",
+        "ستړی",
+        "په غوسه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په غوسه» په الماني کوم دی؟",
+      "options": [
+        "glücklich",
+        "müde",
+        "böse"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«krank» څه مانا لري؟",
+      "speak": "krank",
+      "options": [
+        "ناروغ",
+        "تبه",
+        "درمل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درمل» په الماني کوم دی؟",
+      "options": [
+        "der Arzt",
+        "das Fieber",
+        "das Medikament"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Fieber und Husten.» یعنې «تبه او ټوخی لرم.».",
+      "speak": "Ich habe Fieber und Husten.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Hände.» یعنې «عایده نسواري سترګې لري.».",
+      "speak": "Ich habe zwei Hände.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «خوشاله»",
+      "answer": [
+        "glücklich"
+      ]
+    }
+  ]
+}

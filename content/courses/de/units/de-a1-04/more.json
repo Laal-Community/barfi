@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Ich bin Schüler.",
+      "meaning": {
+        "fa": "من شاگرد هستم.",
+        "ps": "زه زده‌کوونکی یم."
+      },
+      "wrong": [
+        "Ich bist Schüler.",
+        "Ich ist Schüler."
+      ]
+    },
+    {
+      "text": "Wir sind in Kabul.",
+      "meaning": {
+        "fa": "ما در کابل هستیم.",
+        "ps": "موږ په کابل کې یو."
+      },
+      "wrong": [
+        "Wir seid in Kabul.",
+        "Wir bin in Kabul."
+      ]
+    },
+    {
+      "text": "Ich bin nicht müde.",
+      "meaning": {
+        "fa": "من خسته نیستم.",
+        "ps": "زه ستړی نه یم."
+      },
+      "wrong": [
+        "Ich bin kein müde.",
+        "Ich bin nein müde."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Das ist Aida.",
+      "Sie ist aus Herat.",
+      "Aida ist Lehrerin.",
+      "Ihr Bruder Zaid ist in Hamburg.",
+      "Er ist nicht Lehrer, er ist Arzt."
+    ],
+    "questions": [
+      {
+        "prompt": "Woher ist Aida?",
+        "options": [
+          "Aus Kabul",
+          "Aus Herat",
+          "Aus Berlin"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wo ist Zaid?",
+        "options": [
+          "In Herat",
+          "In Berlin",
+          "In Hamburg"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Ist Zaid Lehrer?",
+        "options": [
+          "Ja, er ist Lehrer.",
+          "Nein, er ist Arzt."
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

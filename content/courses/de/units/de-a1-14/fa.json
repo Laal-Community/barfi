@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: بدن و احساس",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Kopf",
+        "سر"
+      ],
+      [
+        "glücklich",
+        "خوشحال"
+      ],
+      [
+        "der Arzt",
+        "داکتر"
+      ],
+      [
+        "die Hand",
+        "دست"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من مریض هستم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "krank."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Hand» یعنی چه؟",
+      "speak": "die Hand",
+      "options": [
+        "چشم",
+        "دست",
+        "شکم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شکم» به آلمانی کدام است؟",
+      "options": [
+        "der Kopf",
+        "der Bauch",
+        "das Auge"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«traurig» یعنی چه؟",
+      "speak": "traurig",
+      "options": [
+        "غمگین",
+        "خسته",
+        "قهر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«قهر» به آلمانی کدام است؟",
+      "options": [
+        "glücklich",
+        "müde",
+        "böse"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«krank» یعنی چه؟",
+      "speak": "krank",
+      "options": [
+        "مریض",
+        "تب",
+        "دوا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوا» به آلمانی کدام است؟",
+      "options": [
+        "der Arzt",
+        "das Fieber",
+        "das Medikament"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Fieber und Husten.» یعنی «تب و سرفه دارم.».",
+      "speak": "Ich habe Fieber und Husten.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Hände.» یعنی «آیدا چشمان قهوه‌ای دارد.».",
+      "speak": "Ich habe zwei Hände.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خوشحال»",
+      "answer": [
+        "glücklich"
+      ]
+    }
+  ]
+}

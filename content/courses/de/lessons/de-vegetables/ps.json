@@ -1,0 +1,112 @@
+{
+  "title": "سابه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د بازار سابه په الماني ووایه. ډېری وخت جمع وایو: Kartoffeln، Tomaten.",
+  "concept": [
+    {
+      "emoji": "🥔",
+      "term": "die Kartoffel",
+      "meaning": "کچالو"
+    },
+    {
+      "emoji": "🍅",
+      "term": "die Tomate",
+      "meaning": "رومي بانجان"
+    },
+    {
+      "emoji": "🥦",
+      "term": "das Gemüse",
+      "meaning": "سابه"
+    },
+    {
+      "emoji": "🥗",
+      "term": "der Salat",
+      "meaning": "سلاته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wir kaufen Kartoffeln und Gemüse.",
+          "meaning": "موږ کچالو او سابه اخلو."
+        },
+        {
+          "text": "Die Tomaten sind frisch.",
+          "meaning": "رومي بانجان تازه دي."
+        },
+        {
+          "text": "Mama macht einen Salat.",
+          "meaning": "مور سلاته جوړوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Kartoffel» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "رومي بانجان",
+      "کچالو",
+      "سابه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رومي بانجان» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Gemüse",
+        "der Salat",
+        "die Tomate"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Salat",
+      "options": [
+        "کچالو",
+        "سلاته",
+        "رومي بانجان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir kaufen Kartoffeln und Gemüse.» یعنې «رومي بانجان تازه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir kaufen Kartoffeln und Gemüse.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mama macht einen Salat.» یعنې «مور سلاته جوړوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mama macht einen Salat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «سابه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das gemüse"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich bin noch nie in Herat gewesen.",
+      "meaning": {
+        "fa": "من هرگز در هرات نبوده‌ام.",
+        "ps": "زه هېڅکله په هرات کې نه یم تللی."
+      },
+      "wrong": [
+        "Ich habe noch nie in Herat gewesen.",
+        "Ich bin noch nie in Herat gewest."
+      ]
+    },
+    {
+      "text": "Sie wohnt seit 2018 in Kabul.",
+      "meaning": {
+        "fa": "او از ۲۰۱۸ در کابل زندگی می‌کند.",
+        "ps": "هغه له ۲۰۱۸ راهیسې په کابل کې اوسېږي."
+      },
+      "wrong": [
+        "Sie wohnt vor 2018 in Kabul.",
+        "Sie wohnte seit 2018 in Kabul."
+      ]
+    },
+    {
+      "text": "Gestern konnte ich nicht kommen.",
+      "meaning": {
+        "fa": "دیروز نتوانستم بیایم.",
+        "ps": "پرون رانه شوای تلای."
+      },
+      "wrong": [
+        "Gestern kann ich nicht kommen.",
+        "Gestern konnte ich nicht gekommen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Karim ist 1995 in Kandahar geboren.",
+      "Mit achtzehn ist er nach Kabul gezogen und hat dort Ingenieurwesen studiert.",
+      "Seit 2019 arbeitet er bei einer Baufirma.",
+      "Er hat schon viele Provinzen besucht, aber in Badachschan war er noch nie.",
+      "Nächsten Sommer möchte er dorthin reisen."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo ist Karim geboren?",
+        "options": [
+          "In Kabul",
+          "In Kandahar",
+          "In Badachschan"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Seit wann arbeitet er bei der Baufirma?",
+        "options": [
+          "Seit 2019",
+          "Seit 1995",
+          "Seit achtzehn Jahren"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Welche Provinz hat Karim noch nie besucht?",
+        "options": [
+          "Kandahar",
+          "Kabul",
+          "Badachschan"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

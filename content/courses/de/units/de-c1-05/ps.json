@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: په کار کې الماني",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Tagesordnung",
+        "اجنډا"
+      ],
+      [
+        "der Kompromiss",
+        "جوړجاړی"
+      ],
+      [
+        "der Vortrag",
+        "وینا"
+      ],
+      [
+        "Darf ich kurz einhaken?",
+        "اجازه ده لنډ څه ووایم؟"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما وینا په درې برخو وېشل شوې ده.»",
+    "order": [
+      "Mein",
+      "Vortrag",
+      "gliedert",
+      "sich",
+      "in",
+      "drei",
+      "Teile."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Darf ich kurz einhaken?» څه مانا لري؟",
+      "speak": "Darf ich kurz einhaken?",
+      "options": [
+        "د غونډې یادښت",
+        "اجازه ده لنډ څه ووایم؟",
+        "بلې موضوع ته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بلې موضوع ته» په الماني کوم دی؟",
+      "options": [
+        "die Tagesordnung",
+        "das Protokoll",
+        "Zum nächsten Punkt"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Angebot» څه مانا لري؟",
+      "speak": "das Angebot",
+      "options": [
+        "وړاندیز (بیه)",
+        "ورته ورنږدې کېدل",
+        "شرط"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شرط» په الماني کوم دی؟",
+      "options": [
+        "der Kompromiss",
+        "entgegenkommen",
+        "die Bedingung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Grafik zeigt» څه مانا لري؟",
+      "speak": "die Grafik zeigt",
+      "options": [
+        "برخو ته وېشل",
+        "ګراف ښيي",
+        "پوښتنې شته؟"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پوښتنې شته؟» په الماني کوم دی؟",
+      "options": [
+        "Gibt es Fragen?",
+        "der Vortrag",
+        "gliedern"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Grafik zeigt einen deutlichen Anstieg.» یعنې «ګراف یو ښکاره زیاتوالی ښيي.».",
+      "speak": "Die Grafik zeigt einen deutlichen Anstieg.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was steht heute auf der Tagesordnung?» یعنې «نن د غونډې یادښت څوک لیکي؟».",
+      "speak": "Was steht heute auf der Tagesordnung?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «جوړجاړی»",
+      "answer": [
+        "der kompromiss"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "خانهٔ نو و کرایه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای خانهٔ کرایی: die Miete یعنی کرایه و der Vermieter یعنی صاحب‌خانه. umziehen (کوچ کردن) جدا می‌شود و Perfekt آن با sein است: Wir sind umgezogen.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "die Wohnung",
+      "meaning": "آپارتمان"
+    },
+    {
+      "emoji": "💶",
+      "term": "die Miete",
+      "meaning": "کرایه"
+    },
+    {
+      "emoji": "🔑",
+      "term": "der Vermieter",
+      "meaning": "صاحب‌خانه"
+    },
+    {
+      "emoji": "📦",
+      "term": "umziehen",
+      "meaning": "کوچ کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wir suchen eine neue Wohnung.",
+          "meaning": "ما دنبال یک آپارتمان نو هستیم."
+        },
+        {
+          "text": "Die Miete ist 600 Euro im Monat.",
+          "meaning": "کرایه ماهانه ۶۰۰ یورو است."
+        },
+        {
+          "text": "Wir sind nach Hamburg umgezogen.",
+          "meaning": "ما به هامبورگ کوچ کردیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Wohnung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آپارتمان",
+      "کرایه",
+      "صاحب‌خانه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کرایه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Miete",
+        "der Vermieter",
+        "umziehen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "umziehen",
+      "options": [
+        "آپارتمان",
+        "کوچ کردن",
+        "کرایه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir suchen eine neue Wohnung.» یعنی «کرایه ماهانه ۶۰۰ یورو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir suchen eine neue Wohnung.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir sind nach Hamburg umgezogen.» یعنی «ما به هامبورگ کوچ کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir sind nach Hamburg umgezogen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «صاحب‌خانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der vermieter"
+      ]
+    }
+  ]
+}

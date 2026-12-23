@@ -1,0 +1,112 @@
+{
+  "title": "پیش: vor",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "«پیش» در آلمانی vor + Dativ است و قبل از زمان می‌آید: vor zwei Jahren. war یعنی «بودم/بود».",
+  "concept": [
+    {
+      "emoji": "⏮️",
+      "term": "vor einer Woche",
+      "meaning": "یک هفته پیش"
+    },
+    {
+      "emoji": "📆",
+      "term": "gestern",
+      "meaning": "دیروز"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "letztes Jahr",
+      "meaning": "سال گذشته"
+    },
+    {
+      "emoji": "🕒",
+      "term": "vor zwei Stunden",
+      "meaning": "دو ساعت پیش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich war vor einer Woche in Berlin.",
+          "meaning": "من یک هفته پیش در برلین بودم."
+        },
+        {
+          "text": "Gestern habe ich gearbeitet.",
+          "meaning": "دیروز کار کردم."
+        },
+        {
+          "text": "Er ist vor zwei Jahren gekommen.",
+          "meaning": "او دو سال پیش آمد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«vor einer Woche» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یک هفته پیش",
+      "دیروز",
+      "سال گذشته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دیروز» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "letztes Jahr",
+        "vor zwei Stunden",
+        "gestern"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "vor zwei Stunden",
+      "options": [
+        "یک هفته پیش",
+        "دیروز",
+        "دو ساعت پیش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich war vor einer Woche in Berlin.» یعنی «دیروز کار کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich war vor einer Woche in Berlin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er ist vor zwei Jahren gekommen.» یعنی «او دو سال پیش آمد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Er ist vor zwei Jahren gekommen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سال گذشته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "letztes jahr"
+      ]
+    }
+  ]
+}

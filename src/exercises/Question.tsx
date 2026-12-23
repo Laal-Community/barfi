@@ -3,14 +3,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon, Speech, useT, mascotImg, sayCard } from "../components/ui";
 import { fd } from "../lib/text";
 import { grade } from "../lib/grading";
-import { say } from "../lib/speech";
+import { say, speechLang } from "../lib/speech";
 import { Feedback, useEnter, type Step, type StepProps } from "./common";
 import { Bidi } from "../components/Bidi";
 import { tier } from "../lib/haptics";
 import { isTyping, optionForKey } from "../lib/keys";
 
-/** One English letter, or one picture (an emoji). */
-export const BIG_CHOICE = /^(?:[A-Za-z]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
+/** One letter (English, or German Ä Ö Ü ß), or one picture (an emoji). */
+export const BIG_CHOICE = /^(?:[A-Za-zÄÖÜäöüß]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
 
 export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: StepProps & { step: Extract<Step, { kind: "question" }> }) {
   const t = useT();
@@ -50,7 +50,7 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("true"); }}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("false"); }}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
-  else control = <input ref={input} className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? "en" : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} onCompositionEnd={(e) => setValue(e.currentTarget.value)} />;
+  else control = <input ref={input} className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? speechLang().slice(0, 2) : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} onCompositionEnd={(e) => setValue(e.currentTarget.value)} />;
   return frame(
     <><p className="kicker">{heading}</p>
       {q.passage && <div className="passage" data-testid="passage">{q.passage.map((line, i) => <span key={i} dir="auto">{line} </span>)}</div>}

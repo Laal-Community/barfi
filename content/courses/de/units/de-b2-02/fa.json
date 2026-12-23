@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: جامعه و جهان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Klimawandel",
+        "تغییر اقلیم"
+      ],
+      [
+        "die künstliche Intelligenz",
+        "هوش مصنوعی"
+      ],
+      [
+        "die Nachricht",
+        "خبر"
+      ],
+      [
+        "die Nachhaltigkeit",
+        "پایداری"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «خبر را از رادیو شنیدم.»",
+    "order": [
+      "Ich",
+      "habe",
+      "die",
+      "Nachricht",
+      "im",
+      "Radio",
+      "gehört."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Nachhaltigkeit» یعنی چه؟",
+      "speak": "die Nachhaltigkeit",
+      "options": [
+        "پایداری",
+        "آلودگی هوا",
+        "خشکسالی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خشکسالی» به آلمانی کدام است؟",
+      "options": [
+        "der Klimawandel",
+        "die Dürre",
+        "die Luftverschmutzung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Datenschutz» یعنی چه؟",
+      "speak": "der Datenschutz",
+      "options": [
+        "حفاظت از معلومات شخصی",
+        "رسانه‌های اجتماعی",
+        "عیب، ضرر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عیب، ضرر» به آلمانی کدام است؟",
+      "options": [
+        "der Nachteil",
+        "die künstliche Intelligenz",
+        "die sozialen Medien"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«laut einer Studie» یعنی چه؟",
+      "speak": "laut einer Studie",
+      "options": [
+        "طبق یک تحقیق",
+        "حکومت",
+        "منبع"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«منبع» به آلمانی کدام است؟",
+      "options": [
+        "die Quelle",
+        "die Nachricht",
+        "die Regierung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe die Nachricht im Radio gehört.» یعنی «خبر را از رادیو شنیدم.».",
+      "speak": "Ich habe die Nachricht im Radio gehört.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Winter ist die Luftverschmutzung in Kabul schlimm.» یعنی «به خاطر خشکسالی دهقانان آب ندارند.».",
+      "speak": "Im Winter ist die Luftverschmutzung in Kabul schlimm.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «هوش مصنوعی»",
+      "answer": [
+        "die künstliche intelligenz"
+      ]
+    }
+  ]
+}

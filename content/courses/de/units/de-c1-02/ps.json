@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: پرمختللی ګرامر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das erschienene Buch",
+        "چاپ شوی کتاب"
+      ],
+      [
+        "der Anstieg",
+        "زیاتوالی"
+      ],
+      [
+        "behaupten",
+        "ادعا کول"
+      ],
+      [
+        "die steigenden Preise",
+        "لوړېدونکې بیې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «لیکواله ټینګار کوي چې معلومات نیمګړي دي.»",
+    "order": [
+      "Die",
+      "Autorin",
+      "betont,",
+      "die",
+      "Daten",
+      "seien",
+      "unvollständig."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die steigenden Preise» څه مانا لري؟",
+      "speak": "die steigenden Preise",
+      "options": [
+        "پلان شوی اصلاح",
+        "لوړېدونکې بیې",
+        "زیاتېدونکی شمېر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زیاتېدونکی شمېر» په الماني کوم دی؟",
+      "options": [
+        "das erschienene Buch",
+        "die wachsende Zahl",
+        "die geplante Reform"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Durchführung» څه مانا لري؟",
+      "speak": "die Durchführung",
+      "options": [
+        "د ... له امله",
+        "پلي کول",
+        "څېړنه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څېړنه» په الماني کوم دی؟",
+      "options": [
+        "die Untersuchung",
+        "der Anstieg",
+        "aufgrund"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«betonen» څه مانا لري؟",
+      "speak": "betonen",
+      "options": [
+        "منل (په نازړه)",
+        "ټینګار کول",
+        "(نقل) هغه ویلي دي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«(نقل) هغه ویلي دي» په الماني کوم دی؟",
+      "options": [
+        "er habe gesagt",
+        "behaupten",
+        "einräumen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er räumte ein, er habe sich geirrt.» یعنې «هغه ومنله چې تېروتنه یې کړې ده.».",
+      "speak": "Er räumte ein, er habe sich geirrt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die steigenden Preise belasten viele Familien.» یعنې «هغه اصلاح چې حکومت پلان کړی، د شخړې وړ دی.».",
+      "speak": "Die steigenden Preise belasten viele Familien.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زیاتوالی»",
+      "answer": [
+        "der anstieg"
+      ]
+    }
+  ]
+}

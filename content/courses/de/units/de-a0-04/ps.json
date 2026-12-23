@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: اوملاوټونه او غږونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "ä – Käse",
+        "ä: پنیر"
+      ],
+      [
+        "ei – Eis",
+        "ei: آیسکریم"
+      ],
+      [
+        "sch – Schule",
+        "sch: ښوونځی"
+      ],
+      [
+        "ö – Öl",
+        "ö: تېل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ښوونځی په کابل کې دی.»",
+    "order": [
+      "Die",
+      "Schule",
+      "ist",
+      "in",
+      "Kabul."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ö – Öl» څه مانا لري؟",
+      "speak": "ö – Öl",
+      "options": [
+        "ü: دروازه",
+        "ö: تېل",
+        "ß: سړک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ß: سړک» په الماني کوم دی؟",
+      "options": [
+        "ß – Straße",
+        "ä – Käse",
+        "ü – Tür"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ie – Brief» څه مانا لري؟",
+      "speak": "ie – Brief",
+      "options": [
+        "eu: یورو",
+        "ie: لیک",
+        "äu: کورونه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«äu: کورونه» په الماني کوم دی؟",
+      "options": [
+        "äu – Häuser",
+        "ei – Eis",
+        "eu – Euro"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ch – Buch» څه مانا لري؟",
+      "speak": "ch – Buch",
+      "options": [
+        "sp: لوبه",
+        "st: ښار",
+        "ch: کتاب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«st: ښار» په الماني کوم دی؟",
+      "options": [
+        "st – Stadt",
+        "sch – Schule",
+        "sp – Spiel"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist gut.» یعنې «کتاب ښه دی.».",
+      "speak": "Das Buch ist gut.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Käse ist gut.» یعنې «سړک اوږد دی.».",
+      "speak": "Der Käse ist gut.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ei: آیسکریم»",
+      "answer": [
+        "ei – eis"
+      ]
+    }
+  ]
+}

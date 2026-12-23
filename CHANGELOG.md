@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **دورهٔ زبان آلمانی از صفر تا C1** به دری و پښتو: الفبا، اوملاوت‌ها و ß و کلمه‌های اول (A0)، بعد A1 تا C1 با همان درس‌ها، مرورها، امتحان‌ها، جمله‌ها و متن‌های خواندنی دورهٔ انگلیسی؛ تلفظ با صدای آلمانی دستگاه (de-DE)، تمرین شنیدن و گفتن، کلمه‌های یادگرفته، ماموریت‌ها، گواهی‌نامه‌ها و تعیین سطح در شروع (از صفر، یا از A1 برای کسی که کمی آلمانی بلد است).
+- **German course from zero to C1** in Dari and Pashto (`content/courses/de`, built by `scripts/build_de.py` from
+  `scripts/de_data_*.py`): the alphabet, umlauts and ß and first words (A0), then A1 to C1 with the same lessons,
+  reviews, exams, sentence and reading material as English. Read aloud and heard in German (`de-DE`): the device
+  voice, speech recognition and the voice picker follow the current course. Typed answers accept ä ö ü ß and also
+  ae oe ue ss; German words with umlauts stay left-to-right inside Dari and Pashto text. XP, streak, levels, words
+  learned, the words quest (now English and German), certificates ("German A1"), share cards and onboarding
+  placement (from zero, or straight to A1) work as in English; the interface says «به آلمانی» / «په الماني» where
+  English says «به انگلیسی» / «په انګلیسي».
+
+### Removed
+- **دورهٔ علم داده حذف شد**؛ یادگیرنده‌های آن به دورهٔ برنامه‌نویسی منتقل می‌شوند و پیشرفت و تنظیماتشان بدون خطا باز می‌شود.
+- **Data science course removed** (`content/courses/ds`, its packs, `scripts/build_ds.py`, `scripts/ds_data_*.py` and
+  its daily quests). Saved progress, settings and backups that point at it (`"ds"`) open the programming course;
+  a removed quest left in today's list is swapped for one that exists.
+
 ## [0.17.7] - 2026-12-23
 
 نسخهٔ اندروید 1707. همهٔ شخصیت‌های سه‌بعدی داخل برنامه هستند و از اولین باز شدن بدون اینترنت کار می‌کنند.

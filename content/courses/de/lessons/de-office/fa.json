@@ -1,0 +1,112 @@
+{
+  "title": "در دفتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمه‌های دفتر. Stock یعنی منزل ساختمان: im ersten Stock.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "das Büro",
+      "meaning": "دفتر"
+    },
+    {
+      "emoji": "🖨️",
+      "term": "der Drucker",
+      "meaning": "پرنتر"
+    },
+    {
+      "emoji": "🧑‍💼",
+      "term": "der Kollege",
+      "meaning": "همکار"
+    },
+    {
+      "emoji": "👔",
+      "term": "der Chef",
+      "meaning": "آمر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Büro ist im ersten Stock.",
+          "meaning": "دفتر در منزل اول است."
+        },
+        {
+          "text": "Mein Kollege kommt um neun.",
+          "meaning": "همکارم ساعت نه می‌آید."
+        },
+        {
+          "text": "Der Chef ist heute nicht da.",
+          "meaning": "آمر امروز این‌جا نیست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Büro» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پرنتر",
+      "دفتر",
+      "همکار"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پرنتر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Kollege",
+        "der Chef",
+        "der Drucker"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Chef",
+      "options": [
+        "دفتر",
+        "پرنتر",
+        "آمر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Büro ist im ersten Stock.» یعنی «همکارم ساعت نه می‌آید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Büro ist im ersten Stock.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Chef ist heute nicht da.» یعنی «آمر امروز این‌جا نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Chef ist heute nicht da.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «همکار»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der kollege"
+      ]
+    }
+  ]
+}

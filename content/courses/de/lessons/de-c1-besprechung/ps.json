@@ -1,0 +1,112 @@
+{
+  "title": "غونډه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په الماني غونډو کې پر وخت راتګ او نظم مهم دی: اجنډا، د غونډې یادښت او د خبرو وار. له نویو همکارانو سره Sie وايي، تر هغه چې پخپله du وړاندیز کړي.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "die Tagesordnung",
+      "meaning": "اجنډا"
+    },
+    {
+      "emoji": "✋",
+      "term": "Darf ich kurz einhaken?",
+      "meaning": "اجازه ده لنډ څه ووایم؟"
+    },
+    {
+      "emoji": "📝",
+      "term": "das Protokoll",
+      "meaning": "د غونډې یادښت"
+    },
+    {
+      "emoji": "🔜",
+      "term": "Zum nächsten Punkt",
+      "meaning": "بلې موضوع ته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Was steht heute auf der Tagesordnung?",
+          "meaning": "نن په اجنډا کې څه دي؟"
+        },
+        {
+          "text": "Darf ich kurz einhaken?",
+          "meaning": "اجازه ده لنډ څه ووایم؟"
+        },
+        {
+          "text": "Wer schreibt heute das Protokoll?",
+          "meaning": "نن د غونډې یادښت څوک لیکي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Tagesordnung» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اجنډا",
+      "اجازه ده لنډ څه ووایم؟",
+      "د غونډې یادښت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجازه ده لنډ څه ووایم؟» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Darf ich kurz einhaken?",
+        "das Protokoll",
+        "Zum nächsten Punkt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zum nächsten Punkt",
+      "options": [
+        "اجنډا",
+        "اجازه ده لنډ څه ووایم؟",
+        "بلې موضوع ته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was steht heute auf der Tagesordnung?» یعنې «اجازه ده لنډ څه ووایم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was steht heute auf der Tagesordnung?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wer schreibt heute das Protokoll?» یعنې «نن د غونډې یادښت څوک لیکي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wer schreibt heute das Protokoll?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د غونډې یادښت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das protokoll"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سلام و آشنایی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Hallo",
+        "سلام"
+      ],
+      [
+        "ich",
+        "من"
+      ],
+      [
+        "Wie geht's?",
+        "حالت چطور است؟"
+      ],
+      [
+        "Guten Morgen",
+        "صبح بخیر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «فرید، حالت چطور است؟»",
+    "order": [
+      "Wie",
+      "geht's",
+      "dir,",
+      "Farid?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Guten Morgen» یعنی چه؟",
+      "speak": "Guten Morgen",
+      "options": [
+        "خداحافظ",
+        "صبح بخیر",
+        "تشکر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تشکر» به آلمانی کدام است؟",
+      "options": [
+        "Hallo",
+        "Tschüss",
+        "Danke"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«du» یعنی چه؟",
+      "speak": "du",
+      "options": [
+        "تو",
+        "شما (رسمی)",
+        "نام داشتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نام داشتن» به آلمانی کدام است؟",
+      "options": [
+        "ich",
+        "Sie",
+        "heißen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gut» یعنی چه؟",
+      "speak": "gut",
+      "options": [
+        "بد",
+        "خوب",
+        "نه چندان خوب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه چندان خوب» به آلمانی کدام است؟",
+      "options": [
+        "nicht so gut",
+        "Wie geht's?",
+        "schlecht"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mir geht es gut, danke.» یعنی «من خوبم، تشکر.».",
+      "speak": "Mir geht es gut, danke.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Aida.» یعنی «تشکر و خداحافظ!».",
+      "speak": "Hallo, ich bin Aida.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «من»",
+      "answer": [
+        "ich"
+      ]
+    }
+  ]
+}

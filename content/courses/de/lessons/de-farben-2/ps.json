@@ -1,0 +1,112 @@
+{
+  "title": "تور، سپین، نسواري، خړ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "څلور نور رنګونه. «und» یعنې «او»: schwarz und weiß.",
+  "concept": [
+    {
+      "emoji": "⚫",
+      "term": "schwarz",
+      "meaning": "تور"
+    },
+    {
+      "emoji": "⚪",
+      "term": "weiß",
+      "meaning": "سپین"
+    },
+    {
+      "emoji": "🟤",
+      "term": "braun",
+      "meaning": "نسواري"
+    },
+    {
+      "emoji": "🩶",
+      "term": "grau",
+      "meaning": "خړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Katze ist schwarz.",
+          "meaning": "پیشو توره ده."
+        },
+        {
+          "text": "Der Schnee ist weiß.",
+          "meaning": "واوره سپینه ده."
+        },
+        {
+          "text": "Mein Hund ist braun.",
+          "meaning": "زما سپی نسواري دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«schwarz» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سپین",
+      "نسواري",
+      "تور"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "braun",
+        "grau",
+        "weiß"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "grau",
+      "options": [
+        "تور",
+        "خړ",
+        "سپین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Katze ist schwarz.» یعنې «واوره سپینه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Katze ist schwarz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Hund ist braun.» یعنې «زما سپی نسواري دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Hund ist braun.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نسواري»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "braun"
+      ]
+    }
+  ]
+}

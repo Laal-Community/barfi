@@ -28,28 +28,22 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 - MDN Web Docs, *HTML basics*, *CSS basics*, *The box model*, *Flexbox*, *Media queries*, *JavaScript first steps*,
   *Introduction to events* and *Manipulating documents (DOM)*: <https://developer.mozilla.org/en-US/docs/Learn_web_development/Core>
 
-## Data science
-- Kaggle Learn (Python, Pandas, Intro to Machine Learning, Data Visualization): <https://www.kaggle.com/learn>
-- pandas documentation, *Getting started* and *User Guide*: <https://pandas.pydata.org/docs/>
-- NumPy documentation, *NumPy: the absolute basics for beginners*: <https://numpy.org/doc/stable/user/absolute_beginners.html>
-- Google, *Machine Learning Crash Course*: <https://developers.google.com/machine-learning/crash-course>
-- Diez, Çetinkaya-Rundel and Barr, *OpenIntro Statistics* (free textbook): <https://www.openintro.org/book/os/>
-  (chapter 2 for histograms and box plots, chapter 3 for probability rules, conditional probability and expected value).
-- Kaggle Learn, *Data Visualization*: <https://www.kaggle.com/learn/data-visualization> and *Intermediate Machine Learning*
-  (data leakage, cross-validation): <https://www.kaggle.com/learn/intermediate-machine-learning>
-- pandas User Guide, *Time series / date functionality* and *Reshaping and pivot tables*:
-  <https://pandas.pydata.org/docs/user_guide/timeseries.html>, <https://pandas.pydata.org/docs/user_guide/reshaping.html>
-- Google Machine Learning Crash Course, *Classification: precision and recall, thresholds* and *Datasets: dividing the original dataset*:
-  <https://developers.google.com/machine-learning/crash-course/classification>
-- scikit-learn User Guide, *Cross-validation: evaluating estimator performance*: <https://scikit-learn.org/stable/modules/cross_validation.html>
+## German (sections by CEFR level, A0 to C1)
+- Council of Europe, *Common European Framework of Reference for Languages (CEFR)* and its *Companion Volume* (2020):
+  <https://www.coe.int/en/web/common-european-framework-reference-languages> (decides what each section asks the learner to do).
+- Goethe-Institut, exam descriptions and word lists for *Start Deutsch 1* (A1), *Goethe-Zertifikat A2* and *B1*:
+  <https://www.goethe.de/de/spr/kup/prf.html> (used to check that each word is taught at or near its level).
+- *Profile Deutsch* (Glaboniat, Müller, Rusch, Schmitz, Wertenschlag), the reference of CEFR-levelled German
+  vocabulary and grammar (topic and grammar order: articles, du/Sie, verb second, Akkusativ and Dativ, Perfekt,
+  separable verbs, subordinate clauses, Konjunktiv II, Passiv).
 
 ## How lessons are built
 - English lessons: `scripts/build_en.py` (course outline in `scripts/en_course.py`, lesson data in
   `scripts/en_a1_data.py`, `scripts/en_more_data.py` and `scripts/en_c1_data.py` for C1).
 - Programming: `scripts/build_code.py` with `scripts/code_more_data.py` and `scripts/code_web_data.py` (web section); hand-written chapters keep their own files.
-- Data science: `scripts/build_ds.py` with `scripts/ds_data_1.py` (data basics, statistics), `scripts/ds_data_2.py`
-  (NumPy, pandas, plots, machine learning basics) and `scripts/ds_data_3.py` (charts, more probability, more pandas,
-  model evaluation: one more chapter in every section); shared helpers in `scripts/lesson_kit.py`.
+- German: `scripts/build_de.py` with `scripts/de_data_a0.py`, `de_data_a1a.py`, `de_data_a1b.py`, `de_data_a1c_a2.py`
+  and `de_data_b1_c1.py` (format in `scripts/de_SPEC.md`, checked by `scripts/de_check.py`). Built the same way as
+  English: lessons, reviews, exams and each chapter's sentence and reading material (`more.json`).
 - English alphabet for children: `scripts/build_abc.py` with `scripts/abc_data.py` (one picture word per letter,
   look-alike letters, letter names that rhyme). Written for children under 6: one letter per lesson, letters and
   pictures only (nothing to read, type or translate), with finger tracing; the picture words are everyday objects

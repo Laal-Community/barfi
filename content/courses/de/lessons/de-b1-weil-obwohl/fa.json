@@ -1,0 +1,112 @@
+{
+  "title": "weil، obwohl و dass: فعل در آخر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در جملهٔ فرعی (Nebensatz) بعد از weil، obwohl و dass فعل صرف‌شده به آخر جمله می‌رود: ..., weil ich müde bin. اما بعد از denn فعل جای دوم می‌ماند.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "weil",
+      "meaning": "چون، زیرا"
+    },
+    {
+      "emoji": "🔀",
+      "term": "obwohl",
+      "meaning": "با وجودی که"
+    },
+    {
+      "emoji": "🔗",
+      "term": "dass",
+      "meaning": "که (حرف ربط)"
+    },
+    {
+      "emoji": "🧩",
+      "term": "denn",
+      "meaning": "زیرا (فعل جای دوم)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bleibe zu Hause, weil ich krank bin.",
+          "meaning": "در خانه می‌مانم، چون مریض هستم."
+        },
+        {
+          "text": "Obwohl es regnet, gehen wir spazieren.",
+          "meaning": "با وجودی که باران می‌بارد، قدم می‌زنیم."
+        },
+        {
+          "text": "Ich weiß, dass er morgen kommt.",
+          "meaning": "می‌دانم که او فردا می‌آید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«weil» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "با وجودی که",
+      "چون، زیرا",
+      "که (حرف ربط)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«با وجودی که» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "dass",
+        "obwohl",
+        "denn"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "denn",
+      "options": [
+        "زیرا (فعل جای دوم)",
+        "چون، زیرا",
+        "با وجودی که"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bleibe zu Hause, weil ich krank bin.» یعنی «با وجودی که باران می‌بارد، قدم می‌زنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bleibe zu Hause, weil ich krank bin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich weiß, dass er morgen kommt.» یعنی «می‌دانم که او فردا می‌آید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich weiß, dass er morgen kommt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «که (حرف ربط)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dass"
+      ]
+    }
+  ]
+}

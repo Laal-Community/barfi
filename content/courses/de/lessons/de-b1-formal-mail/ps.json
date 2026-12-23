@@ -1,0 +1,112 @@
+{
+  "title": "رسمي برېښنالیک",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پیل: Sehr geehrte Frau ... / Sehr geehrter Herr ... ؛ له کامې وروسته بله جمله په کوچني توري پیلېږي. پای: Mit freundlichen Grüßen. په رسمي برېښنالیک کې Sie او Ihr په لوی توري لیکل کېږي.",
+  "concept": [
+    {
+      "emoji": "✉️",
+      "term": "Sehr geehrte Damen und Herren",
+      "meaning": "درنو مېرمنو او ښاغلو"
+    },
+    {
+      "emoji": "📎",
+      "term": "im Anhang",
+      "meaning": "په ضمیمه کې"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Ich bitte um",
+      "meaning": "د ... غوښتنه کوم"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Mit freundlichen Grüßen",
+      "meaning": "په درنښت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Im Anhang finden Sie meinen Lebenslauf.",
+          "meaning": "زما ژوندلیک په ضمیمه کې پیدا کوئ."
+        },
+        {
+          "text": "Ich bitte um eine kurze Antwort.",
+          "meaning": "د یو لنډ ځواب غوښتنه کوم."
+        },
+        {
+          "text": "Vielen Dank für Ihre Hilfe.",
+          "meaning": "ستاسو له مرستې ډېره مننه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Sehr geehrte Damen und Herren» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په ضمیمه کې",
+      "درنو مېرمنو او ښاغلو",
+      "د ... غوښتنه کوم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په ضمیمه کې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "im Anhang",
+        "Ich bitte um",
+        "Mit freundlichen Grüßen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mit freundlichen Grüßen",
+      "options": [
+        "په درنښت",
+        "درنو مېرمنو او ښاغلو",
+        "په ضمیمه کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Anhang finden Sie meinen Lebenslauf.» یعنې «د یو لنډ ځواب غوښتنه کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Im Anhang finden Sie meinen Lebenslauf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vielen Dank für Ihre Hilfe.» یعنې «ستاسو له مرستې ډېره مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Vielen Dank für Ihre Hilfe.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د ... غوښتنه کوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ich bitte um"
+      ]
+    }
+  ]
+}

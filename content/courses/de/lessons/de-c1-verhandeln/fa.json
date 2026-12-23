@@ -1,0 +1,112 @@
+{
+  "title": "مذاکره",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در مذاکره پیشنهاد و شرط را مؤدبانه با Konjunktiv II بگو: Wir könnten Ihnen entgegenkommen, wenn ... . صفت و فعل را دقیق انتخاب کن.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "der Kompromiss",
+      "meaning": "سازش، توافق میانه"
+    },
+    {
+      "emoji": "💶",
+      "term": "das Angebot",
+      "meaning": "پیشنهاد (قیمت)"
+    },
+    {
+      "emoji": "🙌",
+      "term": "entgegenkommen",
+      "meaning": "کوتاه آمدن، راه آمدن"
+    },
+    {
+      "emoji": "📜",
+      "term": "die Bedingung",
+      "meaning": "شرط"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wir könnten Ihnen beim Preis entgegenkommen.",
+          "meaning": "می‌توانیم در قیمت با شما کوتاه بیاییم."
+        },
+        {
+          "text": "Unter einer Bedingung sind wir einverstanden.",
+          "meaning": "به یک شرط موافقیم."
+        },
+        {
+          "text": "Lassen Sie uns einen Kompromiss finden.",
+          "meaning": "بیایید یک توافق میانه پیدا کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Kompromiss» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیشنهاد (قیمت)",
+      "کوتاه آمدن، راه آمدن",
+      "سازش، توافق میانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیشنهاد (قیمت)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "entgegenkommen",
+        "das Angebot",
+        "die Bedingung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Bedingung",
+      "options": [
+        "شرط",
+        "سازش، توافق میانه",
+        "پیشنهاد (قیمت)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir könnten Ihnen beim Preis entgegenkommen.» یعنی «به یک شرط موافقیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir könnten Ihnen beim Preis entgegenkommen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lassen Sie uns einen Kompromiss finden.» یعنی «بیایید یک توافق میانه پیدا کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Lassen Sie uns einen Kompromiss finden.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کوتاه آمدن، راه آمدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "entgegenkommen"
+      ]
+    }
+  ]
+}

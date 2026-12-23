@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های A تا I",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "A – Apfel",
+        "A (آ): سیب"
+      ],
+      [
+        "D – Dorf",
+        "D (دې): قریه"
+      ],
+      [
+        "G – Garten",
+        "G (گې): باغ"
+      ],
+      [
+        "B – Ball",
+        "B (بې): توپ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «H مثل Haus (خانه).»",
+    "order": [
+      "H",
+      "wie",
+      "Haus."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«B – Ball» یعنی چه؟",
+      "speak": "B – Ball",
+      "options": [
+        "B (بې): توپ",
+        "C (تسې): کمپیوتر",
+        "A (آ): موتر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«A (آ): موتر» به آلمانی کدام است؟",
+      "options": [
+        "A – Apfel",
+        "A – Auto",
+        "C – Computer"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«E – Ei» یعنی چه؟",
+      "speak": "E – Ei",
+      "options": [
+        "F (اِف): ماهی",
+        "F (اِف): کلکین",
+        "E (اې): تخم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«F (اِف): کلکین» به آلمانی کدام است؟",
+      "options": [
+        "D – Dorf",
+        "F – Fenster",
+        "F – Fisch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«H – Haus» یعنی چه؟",
+      "speak": "H – Haus",
+      "options": [
+        "I (ای): انترنت",
+        "H (ها): خانه",
+        "H (ها): دست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«H (ها): دست» به آلمانی کدام است؟",
+      "options": [
+        "G – Garten",
+        "I – Internet",
+        "H – Hand"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Haus ist groß.» یعنی «خانه بزرگ است.».",
+      "speak": "Das Haus ist groß.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«A wie Apfel.» یعنی «کمپیوتر نو است.».",
+      "speak": "A wie Apfel.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «D (دې): قریه»",
+      "answer": [
+        "d – dorf"
+      ]
+    }
+  ]
+}

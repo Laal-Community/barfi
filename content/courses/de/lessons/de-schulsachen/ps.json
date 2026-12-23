@@ -1,0 +1,112 @@
+{
+  "title": "کتاب، کتابچه، قلم، بکس",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ښوونځي سامان. das ist یعنې دا ... دی، das sind یعنې دا ... دي.",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "das Buch",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "📓",
+      "term": "das Heft",
+      "meaning": "کتابچه"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "der Kugelschreiber",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "🎒",
+      "term": "die Tasche",
+      "meaning": "بکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das ist mein Heft.",
+          "meaning": "دا زما کتابچه ده."
+        },
+        {
+          "text": "Mein Kugelschreiber ist blau.",
+          "meaning": "زما قلم آبي دی."
+        },
+        {
+          "text": "Das Buch ist in der Tasche.",
+          "meaning": "کتاب په بکس کې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Buch» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کتابچه",
+      "قلم",
+      "کتاب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کتابچه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Kugelschreiber",
+        "das Heft",
+        "die Tasche"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Tasche",
+      "options": [
+        "بکس",
+        "کتاب",
+        "کتابچه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist mein Heft.» یعنې «زما قلم آبي دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das ist mein Heft.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist in der Tasche.» یعنې «کتاب په بکس کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Buch ist in der Tasche.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «قلم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der kugelschreiber"
+      ]
+    }
+  ]
+}

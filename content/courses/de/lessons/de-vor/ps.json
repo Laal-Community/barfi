@@ -1,0 +1,112 @@
+{
+  "title": "وړاندې: vor",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«وړاندې» په الماني کې vor + Dativ دی او له وخت مخکې راځي: vor zwei Jahren. war یعنې «وم/و».",
+  "concept": [
+    {
+      "emoji": "⏮️",
+      "term": "vor einer Woche",
+      "meaning": "یوه اونۍ وړاندې"
+    },
+    {
+      "emoji": "📆",
+      "term": "gestern",
+      "meaning": "پرون"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "letztes Jahr",
+      "meaning": "تېر کال"
+    },
+    {
+      "emoji": "🕒",
+      "term": "vor zwei Stunden",
+      "meaning": "دوه ساعته وړاندې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich war vor einer Woche in Berlin.",
+          "meaning": "زه یوه اونۍ وړاندې په برلین کې وم."
+        },
+        {
+          "text": "Gestern habe ich gearbeitet.",
+          "meaning": "پرون مې کار وکړ."
+        },
+        {
+          "text": "Er ist vor zwei Jahren gekommen.",
+          "meaning": "هغه دوه کاله وړاندې راغی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«vor einer Woche» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یوه اونۍ وړاندې",
+      "پرون",
+      "تېر کال"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پرون» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "letztes Jahr",
+        "vor zwei Stunden",
+        "gestern"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "vor zwei Stunden",
+      "options": [
+        "یوه اونۍ وړاندې",
+        "پرون",
+        "دوه ساعته وړاندې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich war vor einer Woche in Berlin.» یعنې «پرون مې کار وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich war vor einer Woche in Berlin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er ist vor zwei Jahren gekommen.» یعنې «هغه دوه کاله وړاندې راغی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Er ist vor zwei Jahren gekommen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «تېر کال»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "letztes jahr"
+      ]
+    }
+  ]
+}

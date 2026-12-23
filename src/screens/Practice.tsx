@@ -8,7 +8,7 @@ import { canRecognize, canSpeak } from "../lib/speech";
 import { pathItems } from "../lib/path";
 import { fd, today } from "../lib/text";
 import { PRACTICE_SESSIONS_PER_DAY } from "../lib/rewards";
-import { groupOf, type Course } from "../content";
+import { groupOf, isLanguageCourse, type Course } from "../content";
 import { Barfi } from "../mascot";
 import { PRON_TEXT } from "../lib/pronunciation";
 import "./pronunciation.css";
@@ -28,7 +28,7 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
   const counts = useMemo(() => practiceCounts(course, s, today(), opts), [course, s.completed, s.srs, s.mistakes]); // eslint-disable-line react-hooks/exhaustive-deps
   const done = pathItems(course).filter((it) => it.kind === "lesson" && s.completed.includes(it.id));
   const why = (m: PracticeMode) => {
-    if ((m === "listening" || m === "speaking") && !course.speech) return t.englishOnly;
+    if ((m === "listening" || m === "speaking") && !course.speech) return t.languageOnly;
     if (m === "speaking" && !opts.speaking) return t.speakingUnsupported;
     if ((m === "mistakes" || m === "hard") && done.length) return t.nothingDue;
     return t.needLessons;
@@ -38,8 +38,8 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
   return (
     <>
       <div className="page-hero"><Barfi state="think" /><div><h1 className="page-title">{t.practiceTitle} · {t.courses[course.id][1]}</h1><p className="page-sub">{t.practiceSub}</p></div></div>
-      {course.id === "en" && (s.wordsLearned ?? 0) > 0 && <p className="hint-line"><Art name="letters" className="art-lead" />{t.learnedWords(fd(s.wordsLearned))}</p>}
-      {!!course.speech && (
+      {isLanguageCourse(course.id) && (s.wordsLearned ?? 0) > 0 && <p className="hint-line"><Art name="letters" className="art-lead" />{t.learnedWords(fd(s.wordsLearned))}</p>}
+      {course.id === "en" && (
         <button type="button" className="card pron-entry" onClick={() => { setPron(true); window.scrollTo({ top: 0 }); }}>
           <span className="pron-entry-ic" aria-hidden="true"><Art name="speaker" /></span>
           <span><strong>{px.title}</strong><small>{px.cardSub}</small></span>

@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: څاروي او صفتونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Tier",
+        "څاروی"
+      ],
+      [
+        "groß",
+        "لوی"
+      ],
+      [
+        "heiß",
+        "ګرم"
+      ],
+      [
+        "der Hund",
+        "سپی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «چای ګرم دی او اوبه سړې.»",
+    "order": [
+      "Der",
+      "Tee",
+      "ist",
+      "heiß,",
+      "das",
+      "Wasser",
+      "kalt."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Hund» څه مانا لري؟",
+      "speak": "der Hund",
+      "options": [
+        "سپی",
+        "پیشو",
+        "آس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آس» په الماني کوم دی؟",
+      "options": [
+        "das Tier",
+        "das Pferd",
+        "die Katze"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«klein» څه مانا لري؟",
+      "speak": "klein",
+      "options": [
+        "ښکلی",
+        "کوچنی",
+        "ګړندی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګړندی» په الماني کوم دی؟",
+      "options": [
+        "schnell",
+        "groß",
+        "schön"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kalt» څه مانا لري؟",
+      "speak": "kalt",
+      "options": [
+        "زوړ",
+        "سوړ",
+        "نوی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوی» په الماني کوم دی؟",
+      "options": [
+        "heiß",
+        "neu",
+        "alt"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Handy ist alt.» یعنې «زما موبایل زوړ دی.».",
+      "speak": "Mein Handy ist alt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir haben einen Hund.» یعنې «آس ګړندی منډه وهي.».",
+      "speak": "Wir haben einen Hund.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لوی»",
+      "answer": [
+        "groß"
+      ]
+    }
+  ]
+}

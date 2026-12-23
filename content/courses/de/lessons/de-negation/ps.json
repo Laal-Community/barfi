@@ -1,0 +1,112 @@
+{
+  "title": "kein او nicht",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هغه نوم لپاره چې آرتیکل نه لري یا ein لري kein وکاروه (Ich habe kein Auto). د فعل او صفت لپاره nicht (Das ist nicht teuer).",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "kein",
+      "meaning": "هېڅ (د نوم لپاره)"
+    },
+    {
+      "emoji": "❌",
+      "term": "nicht",
+      "meaning": "نه (د فعل او صفت لپاره)"
+    },
+    {
+      "emoji": "✅",
+      "term": "ja",
+      "meaning": "هو"
+    },
+    {
+      "emoji": "🙅",
+      "term": "nein",
+      "meaning": "نه، نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe kein Auto.",
+          "meaning": "زه موټر نه لرم."
+        },
+        {
+          "text": "Das ist nicht teuer.",
+          "meaning": "دا ګران نه دی."
+        },
+        {
+          "text": "Nein, ich trinke keinen Kaffee.",
+          "meaning": "نه، زه قهوه نه څښم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kein» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه (د فعل او صفت لپاره)",
+      "هېڅ (د نوم لپاره)",
+      "هو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه (د فعل او صفت لپاره)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ja",
+        "nicht",
+        "nein"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "nein",
+      "options": [
+        "نه، نه",
+        "هېڅ (د نوم لپاره)",
+        "نه (د فعل او صفت لپاره)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe kein Auto.» یعنې «دا ګران نه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe kein Auto.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nein, ich trinke keinen Kaffee.» یعنې «نه، زه قهوه نه څښم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nein, ich trinke keinen Kaffee.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «هو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ja"
+      ]
+    }
+  ]
+}

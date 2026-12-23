@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: خلک او کورنۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Mann",
+        "سړی"
+      ],
+      [
+        "der Vater",
+        "پلار"
+      ],
+      [
+        "der Opa",
+        "نیکه"
+      ],
+      [
+        "die Frau",
+        "ښځه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «انا مې په هرات کې اوسېږي.»",
+    "order": [
+      "Meine",
+      "Oma",
+      "wohnt",
+      "in",
+      "Herat."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Frau» څه مانا لري؟",
+      "speak": "die Frau",
+      "options": [
+        "ښځه",
+        "ماشوم",
+        "ملګری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ملګری» په الماني کوم دی؟",
+      "options": [
+        "der Mann",
+        "das Kind",
+        "der Freund"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Mutter» څه مانا لري؟",
+      "speak": "die Mutter",
+      "options": [
+        "مور",
+        "ورور",
+        "خور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خور» په الماني کوم دی؟",
+      "options": [
+        "die Schwester",
+        "der Vater",
+        "der Bruder"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Oma» څه مانا لري؟",
+      "speak": "die Oma",
+      "options": [
+        "زوی",
+        "لور",
+        "انا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لور» په الماني کوم دی؟",
+      "options": [
+        "der Opa",
+        "der Sohn",
+        "die Tochter"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Opa ist alt.» یعنې «نیکه مې زوړ دی.».",
+      "speak": "Mein Opa ist alt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Mann ist groß.» یعنې «زید زما ملګری دی.».",
+      "speak": "Der Mann ist groß.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پلار»",
+      "answer": [
+        "der vater"
+      ]
+    }
+  ]
+}

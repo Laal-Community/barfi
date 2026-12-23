@@ -1,0 +1,112 @@
+{
+  "title": "لوستل، لیکل، اورېدل، خبرې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "الماني فعل له ich سره په -e پای ته رسېږي: lesen ← ich lese، schreiben ← ich schreibe.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "lesen",
+      "meaning": "لوستل"
+    },
+    {
+      "emoji": "✍️",
+      "term": "schreiben",
+      "meaning": "لیکل"
+    },
+    {
+      "emoji": "👂",
+      "term": "hören",
+      "meaning": "اورېدل"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "sprechen",
+      "meaning": "خبرې کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich lese ein Buch.",
+          "meaning": "زه یو کتاب لولم."
+        },
+        {
+          "text": "Ich schreibe meinen Namen.",
+          "meaning": "زه خپل نوم لیکم."
+        },
+        {
+          "text": "Ich spreche ein bisschen Deutsch.",
+          "meaning": "زه لږ الماني خبرې کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«lesen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لوستل",
+      "لیکل",
+      "اورېدل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لیکل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "schreiben",
+        "hören",
+        "sprechen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sprechen",
+      "options": [
+        "خبرې کول",
+        "لوستل",
+        "لیکل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lese ein Buch.» یعنې «زه خپل نوم لیکم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich lese ein Buch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich spreche ein bisschen Deutsch.» یعنې «زه لږ الماني خبرې کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich spreche ein bisschen Deutsch.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «اورېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hören"
+      ]
+    }
+  ]
+}

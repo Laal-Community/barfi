@@ -2,7 +2,7 @@
 import type { CourseId } from "../content/schema";
 import { hash } from "./text";
 
-export type Metric = "lessons" | "xp" | "correct" | "words" | "combo" | "code" | "ds" | "perfect" | "days";
+export type Metric = "lessons" | "xp" | "correct" | "words" | "combo" | "code" | "perfect" | "days";
 export interface Quest { id: string; metric: Metric; target: number; xp: number; gems: number; only?: CourseId[] }
 
 export const DAILY_POOL: readonly Quest[] = [
@@ -12,12 +12,10 @@ export const DAILY_POOL: readonly Quest[] = [
   { id: "d-xp100", metric: "xp", target: 100, xp: 15, gems: 10 },
   { id: "d-correct10", metric: "correct", target: 10, xp: 10, gems: 5 },
   { id: "d-correct20", metric: "correct", target: 20, xp: 15, gems: 8 },
-  { id: "d-words10", metric: "words", target: 10, xp: 10, gems: 6, only: ["en"] },
+  { id: "d-words10", metric: "words", target: 10, xp: 10, gems: 6, only: ["en", "de"] },
   { id: "d-combo5", metric: "combo", target: 5, xp: 10, gems: 6 },
   { id: "d-combo10", metric: "combo", target: 10, xp: 15, gems: 10 },
   { id: "d-code1", metric: "code", target: 1, xp: 10, gems: 5, only: ["code"] },
-  { id: "d-ds1", metric: "ds", target: 1, xp: 10, gems: 5, only: ["ds"] },
-  { id: "d-ds2", metric: "ds", target: 2, xp: 15, gems: 8, only: ["ds"] },
   { id: "d-perfect1", metric: "perfect", target: 1, xp: 10, gems: 6 },
 ];
 export const WEEKLY_POOL: readonly Quest[] = [
@@ -43,7 +41,8 @@ export function pickQuests(pool: readonly Quest[], key: string, course: CourseId
 /** Today's quests fit for this course: a quest only for another course (picked before the learner switched)
  *  is swapped for a fitting one, unless it was already claimed. */
 export function fitQuests(pool: readonly Quest[], ids: readonly string[], claimed: readonly string[], key: string, course: CourseId, n: number): string[] {
-  const wrong = (id: string) => { const q = questById(id); return !!q?.only && !q.only.includes(course) && !claimed.includes(id); };
+  // A quest that no longer exists (the removed data science quests) is replaced the same way.
+  const wrong = (id: string) => { const q = questById(id); return (!q || (!!q.only && !q.only.includes(course))) && !claimed.includes(id); };
   if (!ids.some(wrong)) return [...ids];
   const keep = ids.filter((id) => !wrong(id));
   const metrics = new Set(keep.map((id) => questById(id)?.metric));

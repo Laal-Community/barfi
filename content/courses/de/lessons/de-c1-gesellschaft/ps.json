@@ -1,0 +1,112 @@
+{
+  "title": "ټولنه او اخلاق",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټولنیز بحث لپاره انتزاعي نومونه اړین دي چې ډېر ځله په -ung، -heit او -keit جوړېږي او تل die وي: die Verantwortung، die Gerechtigkeit.",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "die Gerechtigkeit",
+      "meaning": "عدالت"
+    },
+    {
+      "emoji": "👵",
+      "term": "der demografische Wandel",
+      "meaning": "د نفوس د جوړښت بدلون"
+    },
+    {
+      "emoji": "🧭",
+      "term": "ethisch vertretbar",
+      "meaning": "له اخلاقي پلوه د دفاع وړ"
+    },
+    {
+      "emoji": "🌍",
+      "term": "die Verantwortung",
+      "meaning": "مسؤلیت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bildung ist eine Frage der Gerechtigkeit.",
+          "meaning": "زده کړه د عدالت پوښتنه ده."
+        },
+        {
+          "text": "Ist das ethisch vertretbar?",
+          "meaning": "ایا دا له اخلاقي پلوه د دفاع وړ دی؟"
+        },
+        {
+          "text": "Wir tragen Verantwortung für die nächste Generation.",
+          "meaning": "موږ د راتلونکي نسل په وړاندې مسؤلیت لرو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Gerechtigkeit» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د نفوس د جوړښت بدلون",
+      "عدالت",
+      "له اخلاقي پلوه د دفاع وړ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د نفوس د جوړښت بدلون» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ethisch vertretbar",
+        "die Verantwortung",
+        "der demografische Wandel"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Verantwortung",
+      "options": [
+        "عدالت",
+        "مسؤلیت",
+        "د نفوس د جوړښت بدلون"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildung ist eine Frage der Gerechtigkeit.» یعنې «ایا دا له اخلاقي پلوه د دفاع وړ دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bildung ist eine Frage der Gerechtigkeit.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir tragen Verantwortung für die nächste Generation.» یعنې «موږ د راتلونکي نسل په وړاندې مسؤلیت لرو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir tragen Verantwortung für die nächste Generation.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «له اخلاقي پلوه د دفاع وړ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ethisch vertretbar"
+      ]
+    }
+  ]
+}

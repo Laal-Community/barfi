@@ -285,20 +285,33 @@ describe("finishing a run in the store (anti-exploit)", () => {
     useStore.getState().checkAchievements();
     expect(gemsOf(useStore.getState())).toBe(g);
   });
-  it("counts a data science lesson toward the daily lesson quests and the data science quest", () => {
-    useStore.setState({ course: "ds" });
-    useStore.getState().finishRun(run({ sessionId: "ds1", itemId: "ds-what", course: "ds" }));
+  it("counts a German lesson toward the daily lesson quests and the words learned, like English", () => {
+    useStore.setState({ course: "de" });
+    const before = useStore.getState().wordsLearned ?? 0;
+    useStore.getState().finishRun(run({ sessionId: "de1", itemId: "de-hallo", course: "de", words: 4 }));
     const d = dailyOf(useStore.getState());
     expect(d.lessons).toBe(1);
-    expect(d.ds).toBe(1);
+    expect(d.words).toBe(4);
     expect(d.code).toBe(0);
-    expect(d.quests.every((id) => !questById(id)?.only || questById(id)!.only!.includes("ds"))).toBe(true);
+    expect(useStore.getState().wordsLearned).toBe(before + 4);
+    expect(d.quests.every((id) => !questById(id)?.only || questById(id)!.only!.includes("de"))).toBe(true);
+    expect(questById("d-words10")!.only).toEqual(["en", "de"]);
+  });
+  it("replaces a removed quest (the old data science ones) with one that exists", () => {
+    useStore.getState().ensureQuests();
+    const d = dailyOf(useStore.getState());
+    useStore.setState({ daily: { ...d, quests: ["d-ds1", "d-xp50", "d-combo5"] } });
+    useStore.getState().setCourse("code");
+    const q = dailyOf(useStore.getState()).quests;
+    expect(q).toHaveLength(3);
+    expect(q).not.toContain("d-ds1");
+    expect(q.every((id) => !!questById(id))).toBe(true);
   });
   it("swaps a quest for another course after a course switch, but keeps claimed ones", () => {
     useStore.getState().ensureQuests();
     const d = dailyOf(useStore.getState());
     useStore.setState({ daily: { ...d, quests: ["d-code1", "d-xp50", "d-combo5"] } });
-    useStore.getState().setCourse("ds");
+    useStore.getState().setCourse("de");
     const q = dailyOf(useStore.getState()).quests;
     expect(q).toHaveLength(3);
     expect(q).not.toContain("d-code1");

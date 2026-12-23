@@ -1,0 +1,73 @@
+{
+  "sentences": [
+    {
+      "text": "Ich habe keine Zeit.",
+      "meaning": {
+        "fa": "من وقت ندارم.",
+        "ps": "زه وخت نه لرم."
+      },
+      "wrong": [
+        "Ich habe nicht Zeit.",
+        "Ich habe kein Zeit."
+      ]
+    },
+    {
+      "text": "Wo wohnst du?",
+      "meaning": {
+        "fa": "تو کجا زندگی می‌کنی؟",
+        "ps": "ته چېرته اوسېږې؟"
+      },
+      "wrong": [
+        "Wer wohnst du?",
+        "Was wohnst du?"
+      ]
+    },
+    {
+      "text": "Hast du einen Bruder?",
+      "meaning": {
+        "fa": "آیا برادر داری؟",
+        "ps": "ایا ورور لرې؟"
+      },
+      "wrong": [
+        "Hat du einen Bruder?",
+        "Habt du einen Bruder?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Aida ist neu in der Klasse.",
+      "Sie kommt aus Kabul und wohnt jetzt in Hamburg.",
+      "Sie hat keine Geschwister.",
+      "Sie spricht nicht viel Deutsch, aber sie lernt schnell."
+    ],
+    "questions": [
+      {
+        "prompt": "Woher kommt Aida?",
+        "options": [
+          "Aus Hamburg",
+          "Aus Kabul",
+          "Aus Herat"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Hat Aida Geschwister?",
+        "options": [
+          "Ja, einen Bruder",
+          "Nein, sie hat keine Geschwister",
+          "Ja, zwei Schwestern"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Spricht Aida viel Deutsch?",
+        "options": [
+          "Ja, sehr viel",
+          "Nein, nicht viel"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

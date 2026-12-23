@@ -1,0 +1,112 @@
+{
+  "title": "پلار، مور، ورور، خور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "mein د der او das نومونو مخکې، او meine د die نومونو مخکې: mein Vater، meine Mutter.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "der Vater",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "👩",
+      "term": "die Mutter",
+      "meaning": "مور"
+    },
+    {
+      "emoji": "👦",
+      "term": "der Bruder",
+      "meaning": "ورور"
+    },
+    {
+      "emoji": "👧",
+      "term": "die Schwester",
+      "meaning": "خور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das ist meine Mutter.",
+          "meaning": "دا زما مور ده."
+        },
+        {
+          "text": "Mein Bruder heißt Saad.",
+          "meaning": "زما د ورور نوم سعد دی."
+        },
+        {
+          "text": "Ich habe eine Schwester.",
+          "meaning": "زه یوه خور لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vater» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلار",
+      "مور",
+      "ورور"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مور» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Mutter",
+        "der Bruder",
+        "die Schwester"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Schwester",
+      "options": [
+        "پلار",
+        "خور",
+        "مور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist meine Mutter.» یعنې «زما د ورور نوم سعد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das ist meine Mutter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe eine Schwester.» یعنې «زه یوه خور لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe eine Schwester.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ورور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der bruder"
+      ]
+    }
+  ]
+}

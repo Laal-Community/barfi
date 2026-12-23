@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Im Frühling ist es warm.",
+      "meaning": {
+        "fa": "در بهار هوا گرم است.",
+        "ps": "په پسرلي کې هوا توده وي."
+      },
+      "wrong": [
+        "Im Frühling bist es warm.",
+        "Am Frühling ist es warm."
+      ]
+    },
+    {
+      "text": "Der Berg ist sehr hoch.",
+      "meaning": {
+        "fa": "کوه خیلی بلند است.",
+        "ps": "غر ډېر لوړ دی."
+      },
+      "wrong": [
+        "Der Berg sind sehr hoch.",
+        "Die Berg ist sehr hoch."
+      ]
+    },
+    {
+      "text": "Der Wind ist sehr kalt.",
+      "meaning": {
+        "fa": "باد خیلی سرد است.",
+        "ps": "باد ډېر سوړ دی."
+      },
+      "wrong": [
+        "Der Wind sind sehr kalt.",
+        "Das Wind ist sehr kalt."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Im Sommer fährt Farids Familie in die Berge.",
+      "Dort gibt es einen Fluss und viele Bäume.",
+      "Am Morgen singen die Vögel.",
+      "In der Nacht ist es kalt, nur fünf Grad.",
+      "Farid liebt die Natur."
+    ],
+    "questions": [
+      {
+        "prompt": "Wann fährt die Familie in die Berge?",
+        "options": [
+          "Im Winter",
+          "Im Sommer",
+          "Im Herbst"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie ist es in der Nacht?",
+        "options": [
+          "Heiß",
+          "Kalt, nur fünf Grad",
+          "Warm, dreißig Grad"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was gibt es dort?",
+        "options": [
+          "Einen Fluss und viele Bäume",
+          "Einen Markt",
+          "Viele Autos"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

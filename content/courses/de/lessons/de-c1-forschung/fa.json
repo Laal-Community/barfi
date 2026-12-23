@@ -1,0 +1,112 @@
+{
+  "title": "پژوهش",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در متن علمی اغلب مجهول و فعل‌های دقیق می‌آید: belegen، bestätigen، untersuchen. «Die Hypothese wurde bestätigt» یعنی فرضیه تأیید شد.",
+  "concept": [
+    {
+      "emoji": "🔬",
+      "term": "die Studie",
+      "meaning": "تحقیق، مطالعه"
+    },
+    {
+      "emoji": "📏",
+      "term": "die Ergebnisse",
+      "meaning": "نتیجه‌ها"
+    },
+    {
+      "emoji": "❓",
+      "term": "die Hypothese",
+      "meaning": "فرضیه"
+    },
+    {
+      "emoji": "🧑‍🔬",
+      "term": "belegen",
+      "meaning": "ثابت کردن (با شواهد)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Ergebnisse belegen einen klaren Zusammenhang.",
+          "meaning": "نتیجه‌ها یک رابطهٔ روشن را ثابت می‌کنند."
+        },
+        {
+          "text": "Die Hypothese konnte nicht bestätigt werden.",
+          "meaning": "فرضیه تأیید نشد."
+        },
+        {
+          "text": "Laut der Studie schlafen Studierende zu wenig.",
+          "meaning": "طبق این تحقیق، محصلان خیلی کم می‌خوابند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Studie» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نتیجه‌ها",
+      "فرضیه",
+      "تحقیق، مطالعه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نتیجه‌ها» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Ergebnisse",
+        "die Hypothese",
+        "belegen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "belegen",
+      "options": [
+        "ثابت کردن (با شواهد)",
+        "تحقیق، مطالعه",
+        "نتیجه‌ها"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Ergebnisse belegen einen klaren Zusammenhang.» یعنی «فرضیه تأیید نشد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Ergebnisse belegen einen klaren Zusammenhang.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Laut der Studie schlafen Studierende zu wenig.» یعنی «طبق این تحقیق، محصلان خیلی کم می‌خوابند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Laut der Studie schlafen Studierende zu wenig.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «فرضیه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die hypothese"
+      ]
+    }
+  ]
+}

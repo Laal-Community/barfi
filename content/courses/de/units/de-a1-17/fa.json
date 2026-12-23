@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: حیوانات و صفت‌ها",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Tier",
+        "حیوان"
+      ],
+      [
+        "groß",
+        "کلان"
+      ],
+      [
+        "heiß",
+        "داغ"
+      ],
+      [
+        "der Hund",
+        "سگ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «چای داغ است و آب سرد.»",
+    "order": [
+      "Der",
+      "Tee",
+      "ist",
+      "heiß,",
+      "das",
+      "Wasser",
+      "kalt."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Hund» یعنی چه؟",
+      "speak": "der Hund",
+      "options": [
+        "سگ",
+        "پشک",
+        "اسپ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسپ» به آلمانی کدام است؟",
+      "options": [
+        "das Tier",
+        "das Pferd",
+        "die Katze"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«klein» یعنی چه؟",
+      "speak": "klein",
+      "options": [
+        "زیبا",
+        "خورد",
+        "تیز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تیز» به آلمانی کدام است؟",
+      "options": [
+        "schnell",
+        "groß",
+        "schön"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kalt» یعنی چه؟",
+      "speak": "kalt",
+      "options": [
+        "کهنه",
+        "سرد",
+        "نو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نو» به آلمانی کدام است؟",
+      "options": [
+        "heiß",
+        "neu",
+        "alt"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Handy ist alt.» یعنی «موبایلم کهنه است.».",
+      "speak": "Mein Handy ist alt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir haben einen Hund.» یعنی «اسپ تیز می‌دود.».",
+      "speak": "Wir haben einen Hund.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کلان»",
+      "answer": [
+        "groß"
+      ]
+    }
+  ]
+}

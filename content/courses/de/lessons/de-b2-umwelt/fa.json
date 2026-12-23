@@ -1,0 +1,112 @@
+{
+  "title": "محیط زیست و اقلیم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آلمانی اسم‌های ترکیبی زیاد دارد: der Klimawandel = das Klima + der Wandel. جنس ترکیب را همیشه کلمهٔ آخر تعیین می‌کند.",
+  "concept": [
+    {
+      "emoji": "🌡️",
+      "term": "der Klimawandel",
+      "meaning": "تغییر اقلیم"
+    },
+    {
+      "emoji": "♻️",
+      "term": "die Nachhaltigkeit",
+      "meaning": "پایداری"
+    },
+    {
+      "emoji": "🏭",
+      "term": "die Luftverschmutzung",
+      "meaning": "آلودگی هوا"
+    },
+    {
+      "emoji": "💧",
+      "term": "die Dürre",
+      "meaning": "خشکسالی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Im Winter ist die Luftverschmutzung in Kabul schlimm.",
+          "meaning": "در زمستان آلودگی هوا در کابل بد است."
+        },
+        {
+          "text": "Der Klimawandel betrifft uns alle.",
+          "meaning": "تغییر اقلیم همهٔ ما را متأثر می‌کند."
+        },
+        {
+          "text": "Wegen der Dürre fehlt den Bauern Wasser.",
+          "meaning": "به خاطر خشکسالی دهقانان آب ندارند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Klimawandel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تغییر اقلیم",
+      "پایداری",
+      "آلودگی هوا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پایداری» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Nachhaltigkeit",
+        "die Luftverschmutzung",
+        "die Dürre"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Dürre",
+      "options": [
+        "تغییر اقلیم",
+        "خشکسالی",
+        "پایداری"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Winter ist die Luftverschmutzung in Kabul schlimm.» یعنی «تغییر اقلیم همهٔ ما را متأثر می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Im Winter ist die Luftverschmutzung in Kabul schlimm.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wegen der Dürre fehlt den Bauern Wasser.» یعنی «به خاطر خشکسالی دهقانان آب ندارند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wegen der Dürre fehlt den Bauern Wasser.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آلودگی هوا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die luftverschmutzung"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 import type { Question } from "../content/schema";
-import { norm } from "./text";
+import { norm as baseNorm, foldGerman } from "./text";
+
+/** An answer for comparison: normalised (lib/text norm), with German ä ö ü ß also accepted as ae oe ue ss. */
+const norm = (v: unknown) => foldGerman(baseNorm(v));
 
 export interface Grade {
   correct: boolean;
@@ -42,7 +45,7 @@ export function grade(q: Question, value: string): Grade {
   if (q.type === "tf") return { correct: String(q.answer) === value, almost: false };
   // A traced letter is checked stroke by stroke while it is drawn (lib/trace); the step reports "done" when it is.
   if (q.type === "trace") return { correct: value === "done", almost: false };
-  // A typed answer that is plain words with only sentence punctuation (an English or Dari/Pashto sentence) is graded
+  // A typed answer that is plain words with only sentence punctuation (an English, German or Dari/Pashto sentence) is graded
   // as a sentence even when the question was not marked as one, so a missing full stop is never "wrong".
   if (q.sentence || (q.type === "fill" && q.answer.some(isProse))) {
     // A whole typed sentence: case and punctuation do not matter, and a slip of a few letters is accepted.

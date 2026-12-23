@@ -1,0 +1,112 @@
+{
+  "title": "فصل‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چهار فصل همه der هستند. «در فصل...» می‌شود im: im Sommer.",
+  "concept": [
+    {
+      "emoji": "🌸",
+      "term": "der Frühling",
+      "meaning": "بهار"
+    },
+    {
+      "emoji": "🌞",
+      "term": "der Sommer",
+      "meaning": "تابستان"
+    },
+    {
+      "emoji": "🍂",
+      "term": "der Herbst",
+      "meaning": "خزان"
+    },
+    {
+      "emoji": "⛄",
+      "term": "der Winter",
+      "meaning": "زمستان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Im Sommer ist es heiß.",
+          "meaning": "در تابستان هوا گرم است."
+        },
+        {
+          "text": "Der Winter in Kabul ist kalt.",
+          "meaning": "زمستان کابل سرد است."
+        },
+        {
+          "text": "Im Herbst fallen die Blätter.",
+          "meaning": "در خزان برگ‌ها می‌ریزند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Frühling» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تابستان",
+      "بهار",
+      "خزان"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تابستان» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Sommer",
+        "der Herbst",
+        "der Winter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Winter",
+      "options": [
+        "بهار",
+        "تابستان",
+        "زمستان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Sommer ist es heiß.» یعنی «زمستان کابل سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Im Sommer ist es heiß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Herbst fallen die Blätter.» یعنی «در خزان برگ‌ها می‌ریزند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Im Herbst fallen die Blätter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خزان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der herbst"
+      ]
+    }
+  ]
+}

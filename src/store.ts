@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import type { CourseId, Lang } from "./content/schema";
+import { isLanguageCourse } from "./content";
 import { today, weekStart, addDays } from "./lib/text";
 import { now as clockNow, stamp as clockStamp } from "./lib/clock";
 import { advanceStreak, streakOn, crossedMilestone, streakMilestoneGems, MAX_FREEZES } from "./lib/streak";
@@ -8,7 +9,7 @@ import { addMistake, removeMistake } from "./lib/mistakes";
 import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
 import { setSoundEnabled } from "./lib/sound";
 import { setHapticsEnabled } from "./lib/haptics";
-import { setPreferredVoice } from "./lib/speech";
+import { setPreferredVoice, setSpeechLang, speechLangFor } from "./lib/speech";
 import { XP } from "./lib/config";
 import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, MAX_ENERGY, ENERGY_BONUS_CAP, type EnergyState } from "./lib/energy";
 import { levelOf } from "./lib/levels";
@@ -37,7 +38,7 @@ export const START_FREEZES = 1;
 export interface Profile { name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig }
 export interface Daily {
   date: string; quests: string[]; claimed: string[];
-  lessons: number; correct: number; words: number; combo: number; code: number; ds?: number; perfect: number;
+  lessons: number; correct: number; words: number; combo: number; code: number; perfect: number;
   /** Items whose replay already paid XP today, and practice sessions that paid. */
   replays: string[]; practice: number;
 }
@@ -61,7 +62,7 @@ export interface SyncedProgress {
   gems: { earned: number; spent: number };
   bestCombo: number;
   perfectLessons: number;
-  /** English words met in finished lessons (each lesson counted once). */
+  /** Words met in finished English and German lessons (each lesson counted once). */
   wordsLearned: number;
   questsClaimed: number;
   /** XP earned per day (YYYY-MM-DD → XP), last HISTORY_DAYS days. */
@@ -103,7 +104,7 @@ export type ThemeMode = "system" | "light" | "dark";
 interface Device {
   sound: boolean;
   haptics: boolean;
-  /** The English reading voice chosen in settings (its voiceURI), or "" for the device default. Kept on this device. */
+  /** The reading voice chosen in settings (its voiceURI), or "" for the device default. Kept on this device. */
   voice?: string;
   themeMode: ThemeMode;
   reminders: boolean;
@@ -132,7 +133,7 @@ export interface RunResult {
   maxCombo: number; comboBonus: number;
   /** Lessons a clean review opens. */
   extra?: string[];
-  /** English words in this lesson (counted once, on the first completion). */
+  /** Words of the language taught (English, German) in this lesson (counted once, on the first completion). */
   words?: number;
   unitComplete?: boolean;
 }
@@ -214,7 +215,7 @@ interface Actions {
   reset(): void;
 }
 
-const freshDaily = (date = ""): Daily => ({ date, quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, ds: 0, perfect: 0, replays: [], practice: 0 });
+const freshDaily = (date = ""): Daily => ({ date, quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, perfect: 0, replays: [], practice: 0 });
 const freshWeekly = (start = ""): Weekly => ({ start, quests: [], claimed: [], lessons: 0, correct: 0, perfect: 0, combo: 0 });
 export const freshProgress = (): SyncedProgress => ({
   language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 },
@@ -301,7 +302,7 @@ export const activeDaysInWeek = (s: Pick<SyncedProgress, "history">, d = today()
 };
 export function dailyCounters(s: SyncedProgress, d = today()): Counters {
   const x = dailyOf(s, d);
-  return { lessons: x.lessons, xp: s.history?.[d] ?? 0, correct: x.correct, words: x.words, combo: x.combo, code: x.code, ds: x.ds ?? 0, perfect: x.perfect };
+  return { lessons: x.lessons, xp: s.history?.[d] ?? 0, correct: x.correct, words: x.words, combo: x.combo, code: x.code, perfect: x.perfect };
 }
 export function weeklyCounters(s: SyncedProgress, d = today()): Counters {
   const w = weeklyOf(s, d);
@@ -309,10 +310,11 @@ export function weeklyCounters(s: SyncedProgress, d = today()): Counters {
 }
 
 // The DSA course became part of the programming course, and the A0 English course ("abc") the start of English;
-// a save that still points at either opens the course it is part of now.
+// a save that still points at either opens the course it is part of now. The data science course ("ds") was removed:
+// its learners open programming.
 function withCourse<T extends { course?: unknown }>(s: T): T {
   const c = s.course as string;
-  return c === "dsa" ? { ...s, course: "code" } : c === "abc" ? { ...s, course: "en" } : s;
+  return c === "dsa" || c === "ds" ? { ...s, course: "code" } : c === "abc" ? { ...s, course: "en" } : s;
 }
 
 /** What the feed compares before and after a moment (see lib/feed). */
@@ -402,7 +404,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const st1 = streakOn(s1.streak, s1.freezes, d);
       const isCode = r.course === "code";
       const lessonLike = r.kind !== "practice";
-      const words = r.passed && firstTime && r.course === "en" ? r.words ?? 0 : 0;
+      const words = r.passed && firstTime && isLanguageCourse(r.course) ? r.words ?? 0 : 0;
       const perfect = r.passed && rewards.perfectRun && r.kind !== "practice" ? 1 : 0;
       const milestone = r.passed ? crossedMilestone(st0, st1) : null;
       const energyBefore = energyAt(s1.energy);
@@ -416,7 +418,6 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
         words: daily.words + words,
         combo: Math.max(daily.combo, r.maxCombo),
         code: daily.code + (r.passed && lessonLike && isCode ? 1 : 0),
-        ds: (daily.ds ?? 0) + (r.passed && lessonLike && r.course === "ds" ? 1 : 0),
         perfect: daily.perfect + perfect,
         replays: r.passed && !firstTime && r.itemId && rewards.base > 0 ? [...daily.replays, r.itemId] : daily.replays,
         practice: daily.practice + (r.kind === "practice" && rewards.base > 0 ? 1 : 0),
@@ -596,8 +597,12 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
   // Saves from before these fields existed simply get the defaults.
   merge: (persisted, current) => withCourse({ ...current, ...fresh(), energy: fullEnergy(), ...(persisted as Partial<Progress>) }),
   partialize: (s) => Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as Progress,
-  onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); setPreferredVoice(s.voice ?? ""); } },
+  onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); setPreferredVoice(s.voice ?? ""); setSpeechLang(speechLangFor(s.course)); } },
 }));
+
+// The device voice reads (and speech recognition listens in) the language of the course being taken.
+setSpeechLang(speechLangFor(useStore.getState().course));
+useStore.subscribe((s, prev) => { if (s.course !== prev.course) setSpeechLang(speechLangFor(s.course)); });
 
 export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;
 

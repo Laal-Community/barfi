@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: د اونۍ پای او پلان",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Wochenende",
+        "د اونۍ پای"
+      ],
+      [
+        "das Handy",
+        "موبایل"
+      ],
+      [
+        "morgen",
+        "سبا"
+      ],
+      [
+        "ausschlafen",
+        "تر ناوخته ویده کېدل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «سبا هرات ته ځم.»",
+    "order": [
+      "Morgen",
+      "fahre",
+      "ich",
+      "nach",
+      "Herat."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ausschlafen» څه مانا لري؟",
+      "speak": "ausschlafen",
+      "options": [
+        "تر ناوخته ویده کېدل",
+        "لیدو ته تلل",
+        "پارک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پارک» په الماني کوم دی؟",
+      "options": [
+        "das Wochenende",
+        "der Park",
+        "besuchen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«anrufen» څه مانا لري؟",
+      "speak": "anrufen",
+      "options": [
+        "پیغام",
+        "شمېره",
+        "زنګ وهل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شمېره» په الماني کوم دی؟",
+      "options": [
+        "das Handy",
+        "die Nummer",
+        "die Nachricht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nächste Woche» څه مانا لري؟",
+      "speak": "nächste Woche",
+      "options": [
+        "کېدل (د راتلونکي فعل)",
+        "وروسته",
+        "راتلونکې اونۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وروسته» په الماني کوم دی؟",
+      "options": [
+        "morgen",
+        "werden",
+        "später"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich werde Deutsch lernen.» یعنې «زه به الماني زده کړم.».",
+      "speak": "Ich werde Deutsch lernen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Wochenende besuche ich meine Oma.» یعنې «موږ پارک ته ځو.».",
+      "speak": "Am Wochenende besuche ich meine Oma.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «موبایل»",
+      "answer": [
+        "das handy"
+      ]
+    }
+  ]
+}

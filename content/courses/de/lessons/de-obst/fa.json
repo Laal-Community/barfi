@@ -1,0 +1,112 @@
+{
+  "title": "میوه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Obst یعنی میوه. ich mag یعنی دوست دارم.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "der Apfel",
+      "meaning": "سیب"
+    },
+    {
+      "emoji": "🍌",
+      "term": "die Banane",
+      "meaning": "کیله"
+    },
+    {
+      "emoji": "🍐",
+      "term": "die Birne",
+      "meaning": "ناک"
+    },
+    {
+      "emoji": "🍊",
+      "term": "die Orange",
+      "meaning": "مالته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich mag Äpfel.",
+          "meaning": "من سیب دوست دارم."
+        },
+        {
+          "text": "Das Obst aus Herat ist gut.",
+          "meaning": "میوهٔ هرات خوب است."
+        },
+        {
+          "text": "Die Birne ist gelb.",
+          "meaning": "ناک زرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Apfel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کیله",
+      "ناک",
+      "سیب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیله» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Birne",
+        "die Banane",
+        "die Orange"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Orange",
+      "options": [
+        "سیب",
+        "کیله",
+        "مالته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich mag Äpfel.» یعنی «میوهٔ هرات خوب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich mag Äpfel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Birne ist gelb.» یعنی «ناک زرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Birne ist gelb.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ناک»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die birne"
+      ]
+    }
+  ]
+}

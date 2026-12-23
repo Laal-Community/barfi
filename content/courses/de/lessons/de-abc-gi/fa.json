@@ -1,0 +1,112 @@
+{
+  "title": "G، H، I",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "G «گې» همیشه مثل «گ» است، H «ها» و I «ای». H بعد از حرف صدادار خوانده نمی‌شود و صدا را کشیده می‌کند.",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "G – Garten",
+      "meaning": "G (گې): باغ"
+    },
+    {
+      "emoji": "🏡",
+      "term": "H – Haus",
+      "meaning": "H (ها): خانه"
+    },
+    {
+      "emoji": "🌐",
+      "term": "I – Internet",
+      "meaning": "I (ای): انترنت"
+    },
+    {
+      "emoji": "✋",
+      "term": "H – Hand",
+      "meaning": "H (ها): دست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "H wie Haus.",
+          "meaning": "H مثل Haus (خانه)."
+        },
+        {
+          "text": "Das Haus ist groß.",
+          "meaning": "خانه بزرگ است."
+        },
+        {
+          "text": "Das Internet ist schnell.",
+          "meaning": "انترنت تیز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«G – Garten» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "H (ها): خانه",
+      "I (ای): انترنت",
+      "G (گې): باغ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«H (ها): خانه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "H – Haus",
+        "I – Internet",
+        "H – Hand"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "H – Hand",
+      "options": [
+        "G (گې): باغ",
+        "H (ها): خانه",
+        "H (ها): دست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«H wie Haus.» یعنی «خانه بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "H wie Haus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Internet ist schnell.» یعنی «انترنت تیز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Internet ist schnell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «I (ای): انترنت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "i – internet"
+      ]
+    }
+  ]
+}

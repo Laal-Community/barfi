@@ -1,0 +1,112 @@
+{
+  "title": "طبیعت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "غر، سیند، ونه او ګل. جمع: Berg ← Berge، Baum ← Bäume، Blume ← Blumen.",
+  "concept": [
+    {
+      "emoji": "⛰️",
+      "term": "der Berg",
+      "meaning": "غر"
+    },
+    {
+      "emoji": "🏞️",
+      "term": "der Fluss",
+      "meaning": "سیند"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Baum",
+      "meaning": "ونه"
+    },
+    {
+      "emoji": "🌷",
+      "term": "die Blume",
+      "meaning": "ګل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Afghanistan hat hohe Berge.",
+          "meaning": "افغانستان لوړ غرونه لري."
+        },
+        {
+          "text": "Der Fluss ist lang.",
+          "meaning": "سیند اوږد دی."
+        },
+        {
+          "text": "Im Garten sind viele Blumen.",
+          "meaning": "په باغ کې ډېر ګلونه دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Berg» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سیند",
+      "ونه",
+      "غر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سیند» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Baum",
+        "die Blume",
+        "der Fluss"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Blume",
+      "options": [
+        "غر",
+        "سیند",
+        "ګل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Afghanistan hat hohe Berge.» یعنې «سیند اوږد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Afghanistan hat hohe Berge.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Garten sind viele Blumen.» یعنې «په باغ کې ډېر ګلونه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Im Garten sind viele Blumen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der baum"
+      ]
+    }
+  ]
+}

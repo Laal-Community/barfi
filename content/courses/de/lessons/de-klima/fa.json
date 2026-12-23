@@ -1,0 +1,112 @@
+{
+  "title": "گرم و سرد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای هوا از es استفاده کن: Es ist warm. درجهٔ هوا را با Grad می‌گویند: Es sind 30 Grad. minus یعنی زیر صفر.",
+  "concept": [
+    {
+      "emoji": "🌡️",
+      "term": "der Grad",
+      "meaning": "درجه"
+    },
+    {
+      "emoji": "💨",
+      "term": "der Wind",
+      "meaning": "باد"
+    },
+    {
+      "emoji": "🌤️",
+      "term": "warm",
+      "meaning": "گرم"
+    },
+    {
+      "emoji": "☁️",
+      "term": "die Wolke",
+      "meaning": "ابر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Heute sind es 30 Grad.",
+          "meaning": "امروز ۳۰ درجه است."
+        },
+        {
+          "text": "In Kabul sind es minus fünf Grad.",
+          "meaning": "در کابل منفی پنج درجه است."
+        },
+        {
+          "text": "Der Wind ist heute stark.",
+          "meaning": "امروز باد تند است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Grad» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "درجه",
+      "باد",
+      "گرم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باد» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "warm",
+        "der Wind",
+        "die Wolke"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Wolke",
+      "options": [
+        "ابر",
+        "درجه",
+        "باد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute sind es 30 Grad.» یعنی «در کابل منفی پنج درجه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Heute sind es 30 Grad.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Wind ist heute stark.» یعنی «امروز باد تند است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Wind ist heute stark.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «گرم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "warm"
+      ]
+    }
+  ]
+}

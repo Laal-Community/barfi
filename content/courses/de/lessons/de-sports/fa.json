@@ -1,0 +1,112 @@
+{
+  "title": "ورزش",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با بازی‌های توپی فعل spielen می‌آید: Fußball spielen. روزها با am می‌آیند: am Freitag.",
+  "concept": [
+    {
+      "emoji": "⚽",
+      "term": "der Fußball",
+      "meaning": "فوتبال"
+    },
+    {
+      "emoji": "🏅",
+      "term": "der Sport",
+      "meaning": "ورزش"
+    },
+    {
+      "emoji": "🏃",
+      "term": "laufen",
+      "meaning": "دویدن"
+    },
+    {
+      "emoji": "🎲",
+      "term": "das Spiel",
+      "meaning": "بازی (مسابقه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wir spielen am Freitag Fußball.",
+          "meaning": "ما روز جمعه فوتبال بازی می‌کنیم."
+        },
+        {
+          "text": "Kricket ist in Afghanistan beliebt.",
+          "meaning": "کرکت در افغانستان محبوب است."
+        },
+        {
+          "text": "Ich laufe jeden Morgen.",
+          "meaning": "من هر صبح می‌دوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Fußball» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فوتبال",
+      "ورزش",
+      "دویدن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ورزش» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "laufen",
+        "das Spiel",
+        "der Sport"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Spiel",
+      "options": [
+        "فوتبال",
+        "ورزش",
+        "بازی (مسابقه)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir spielen am Freitag Fußball.» یعنی «کرکت در افغانستان محبوب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir spielen am Freitag Fußball.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich laufe jeden Morgen.» یعنی «من هر صبح می‌دوم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich laufe jeden Morgen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دویدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "laufen"
+      ]
+    }
+  ]
+}

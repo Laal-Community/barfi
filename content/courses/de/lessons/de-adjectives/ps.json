@@ -1,0 +1,112 @@
+{
+  "title": "صفتونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "صفت له sein وروسته پای نه اخلي: Das Haus ist groß. sehr یعنې «ډېر».",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "groß",
+      "meaning": "لوی"
+    },
+    {
+      "emoji": "🐭",
+      "term": "klein",
+      "meaning": "کوچنی"
+    },
+    {
+      "emoji": "🌹",
+      "term": "schön",
+      "meaning": "ښکلی"
+    },
+    {
+      "emoji": "⚡",
+      "term": "schnell",
+      "meaning": "ګړندی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Haus ist groß.",
+          "meaning": "کور لوی دی."
+        },
+        {
+          "text": "Mein Bruder ist klein.",
+          "meaning": "ورور مې کوچنی دی."
+        },
+        {
+          "text": "Herat ist sehr schön.",
+          "meaning": "هرات ډېر ښکلی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«groß» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کوچنی",
+      "ښکلی",
+      "لوی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوچنی» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "schön",
+        "klein",
+        "schnell"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "schnell",
+      "options": [
+        "لوی",
+        "ګړندی",
+        "کوچنی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Haus ist groß.» یعنې «ورور مې کوچنی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Haus ist groß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat ist sehr schön.» یعنې «هرات ډېر ښکلی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Herat ist sehr schön.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ښکلی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "schön"
+      ]
+    }
+  ]
+}

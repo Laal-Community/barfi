@@ -1,0 +1,112 @@
+{
+  "title": "مریض هستم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو چه دردی داری: Ich habe Kopfschmerzen. داکتر می‌پرسد: Was fehlt Ihnen? (چه مشکلی دارید؟)",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "die Kopfschmerzen",
+      "meaning": "سردرد"
+    },
+    {
+      "emoji": "🤒",
+      "term": "das Fieber",
+      "meaning": "تب"
+    },
+    {
+      "emoji": "💊",
+      "term": "die Tablette",
+      "meaning": "تابلیت"
+    },
+    {
+      "emoji": "🏪",
+      "term": "die Apotheke",
+      "meaning": "دواخانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe Kopfschmerzen.",
+          "meaning": "سرم درد می‌کند."
+        },
+        {
+          "text": "Mein Sohn hat seit gestern Fieber.",
+          "meaning": "پسرم از دیروز تب دارد."
+        },
+        {
+          "text": "Die Apotheke ist um die Ecke.",
+          "meaning": "دواخانه سر کوچه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Kopfschmerzen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تب",
+      "سردرد",
+      "تابلیت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تب» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Tablette",
+        "das Fieber",
+        "die Apotheke"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Apotheke",
+      "options": [
+        "دواخانه",
+        "سردرد",
+        "تب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Kopfschmerzen.» یعنی «پسرم از دیروز تب دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe Kopfschmerzen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Apotheke ist um die Ecke.» یعنی «دواخانه سر کوچه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Apotheke ist um die Ecke.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «تابلیت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die tablette"
+      ]
+    }
+  ]
+}

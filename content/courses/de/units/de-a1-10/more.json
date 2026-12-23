@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich möchte ein Kilo Tomaten.",
+      "meaning": {
+        "fa": "من یک کیلو بادنجان رومی می‌خواهم.",
+        "ps": "زه یو کیلو رومي بانجان غواړم."
+      },
+      "wrong": [
+        "Ich möchten ein Kilo Tomaten.",
+        "Ich möchtest ein Kilo Tomaten."
+      ]
+    },
+    {
+      "text": "Was kostet der Salat?",
+      "meaning": {
+        "fa": "سلاته چند است؟",
+        "ps": "سلاته په څو ده؟"
+      },
+      "wrong": [
+        "Wer kostet der Salat?",
+        "Wo kostet der Salat?"
+      ]
+    },
+    {
+      "text": "Zum Frühstück esse ich Brot.",
+      "meaning": {
+        "fa": "برای صبحانه نان می‌خورم.",
+        "ps": "د ناري لپاره ډوډۍ خورم."
+      },
+      "wrong": [
+        "Zum Frühstück essen ich Brot.",
+        "Zum Frühstück isst ich Brot."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra geht auf den Markt.",
+      "Sie möchte Kartoffeln und Tomaten.",
+      "Ein Kilo Kartoffeln kostet zwei Euro.",
+      "Die Tomaten kosten einen Euro.",
+      "Am Abend kocht Zahra Suppe für die Familie."
+    ],
+    "questions": [
+      {
+        "prompt": "Was möchte Zahra?",
+        "options": [
+          "Äpfel und Bananen",
+          "Kartoffeln und Tomaten",
+          "Reis und Fleisch"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was kostet ein Kilo Kartoffeln?",
+        "options": [
+          "Einen Euro",
+          "Zwei Euro",
+          "Fünf Euro"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was kocht Zahra am Abend?",
+        "options": [
+          "Suppe",
+          "Reis",
+          "Tee"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

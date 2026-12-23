@@ -1,0 +1,112 @@
+{
+  "title": "همځایي: هغه کلمې چې یو ځای راځي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په الماني کې وايي eine Frage stellen، نه eine Frage machen. دا جوړې یو ځای زده کړه: Rücksicht nehmen، einen Beitrag leisten.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "eine Frage stellen",
+      "meaning": "پوښتنه کول"
+    },
+    {
+      "emoji": "🫶",
+      "term": "Rücksicht nehmen auf",
+      "meaning": "د ... پام ساتل"
+    },
+    {
+      "emoji": "🧱",
+      "term": "einen Beitrag leisten",
+      "meaning": "ونډه اخیستل"
+    },
+    {
+      "emoji": "🎯",
+      "term": "ein Ziel verfolgen",
+      "meaning": "یوه موخه تعقیبول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Darf ich Ihnen eine Frage stellen?",
+          "meaning": "اجازه ده چې یوه پوښتنه درنه وکړم؟"
+        },
+        {
+          "text": "Jeder kann einen Beitrag leisten.",
+          "meaning": "هر څوک کولای شي ونډه واخلي."
+        },
+        {
+          "text": "Bitte nehmen Sie Rücksicht auf die Nachbarn.",
+          "meaning": "مهرباني وکړئ د ګاونډیانو پام وساتئ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eine Frage stellen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پوښتنه کول",
+      "د ... پام ساتل",
+      "ونډه اخیستل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ... پام ساتل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "einen Beitrag leisten",
+        "ein Ziel verfolgen",
+        "Rücksicht nehmen auf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ein Ziel verfolgen",
+      "options": [
+        "پوښتنه کول",
+        "یوه موخه تعقیبول",
+        "د ... پام ساتل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Darf ich Ihnen eine Frage stellen?» یعنې «هر څوک کولای شي ونډه واخلي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Darf ich Ihnen eine Frage stellen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bitte nehmen Sie Rücksicht auf die Nachbarn.» یعنې «مهرباني وکړئ د ګاونډیانو پام وساتئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bitte nehmen Sie Rücksicht auf die Nachbarn.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ونډه اخیستل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "einen beitrag leisten"
+      ]
+    }
+  ]
+}

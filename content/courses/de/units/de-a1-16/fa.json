@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: فصل‌ها و طبیعت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Frühling",
+        "بهار"
+      ],
+      [
+        "der Berg",
+        "کوه"
+      ],
+      [
+        "der Grad",
+        "درجه"
+      ],
+      [
+        "der Sommer",
+        "تابستان"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز ۳۰ درجه است.»",
+    "order": [
+      "Heute",
+      "sind",
+      "es",
+      "30",
+      "Grad."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Sommer» یعنی چه؟",
+      "speak": "der Sommer",
+      "options": [
+        "خزان",
+        "زمستان",
+        "تابستان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زمستان» به آلمانی کدام است؟",
+      "options": [
+        "der Frühling",
+        "der Winter",
+        "der Herbst"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Fluss» یعنی چه؟",
+      "speak": "der Fluss",
+      "options": [
+        "درخت",
+        "گل",
+        "دریا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گل» به آلمانی کدام است؟",
+      "options": [
+        "der Berg",
+        "die Blume",
+        "der Baum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Wind» یعنی چه؟",
+      "speak": "der Wind",
+      "options": [
+        "گرم",
+        "ابر",
+        "باد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ابر» به آلمانی کدام است؟",
+      "options": [
+        "der Grad",
+        "warm",
+        "die Wolke"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Kabul sind es minus fünf Grad.» یعنی «در کابل منفی پنج درجه است.».",
+      "speak": "In Kabul sind es minus fünf Grad.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Sommer ist es heiß.» یعنی «در خزان برگ‌ها می‌ریزند.».",
+      "speak": "Im Sommer ist es heiß.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کوه»",
+      "answer": [
+        "der berg"
+      ]
+    }
+  ]
+}

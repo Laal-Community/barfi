@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: روز و وقت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Montag",
+        "دوشنبه"
+      ],
+      [
+        "der Januar",
+        "جنوری"
+      ],
+      [
+        "Wie spät ist es",
+        "ساعت چند است"
+      ],
+      [
+        "der Freitag",
+        "جمعه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ساعت هشت است.»",
+    "order": [
+      "Es",
+      "ist",
+      "acht",
+      "Uhr."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Freitag» یعنی چه؟",
+      "speak": "der Freitag",
+      "options": [
+        "آخر هفته",
+        "جمعه",
+        "امروز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«امروز» به آلمانی کدام است؟",
+      "options": [
+        "der Montag",
+        "das Wochenende",
+        "heute"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Juli» یعنی چه؟",
+      "speak": "der Juli",
+      "options": [
+        "جولای",
+        "ماه",
+        "سال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سال» به آلمانی کدام است؟",
+      "options": [
+        "das Jahr",
+        "der Januar",
+        "der Monat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Uhr» یعنی چه؟",
+      "speak": "die Uhr",
+      "options": [
+        "نیم",
+        "ربع",
+        "ساعت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ربع» به آلمانی کدام است؟",
+      "options": [
+        "Wie spät ist es",
+        "das Viertel",
+        "halb"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es ist halb neun.» یعنی «ساعت هشت و نیم است.».",
+      "speak": "Es ist halb neun.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute ist Montag.» یعنی «آخر هفته چه کار می‌کنی؟».",
+      "speak": "Heute ist Montag.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «جنوری»",
+      "answer": [
+        "der januar"
+      ]
+    }
+  ]
+}

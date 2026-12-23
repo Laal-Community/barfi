@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: شمېرې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "eins",
+        "یو"
+      ],
+      [
+        "elf",
+        "یوولس"
+      ],
+      [
+        "einundzwanzig",
+        "یوویشت"
+      ],
+      [
+        "zwei",
+        "دوه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا دېرش یورو بیه لري.»",
+    "order": [
+      "Das",
+      "kostet",
+      "dreißig",
+      "Euro."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«zwei» څه مانا لري؟",
+      "speak": "zwei",
+      "options": [
+        "درې",
+        "لس",
+        "دوه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لس» په الماني کوم دی؟",
+      "options": [
+        "eins",
+        "drei",
+        "zehn"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zwölf» څه مانا لري؟",
+      "speak": "zwölf",
+      "options": [
+        "دولس",
+        "پنځلس",
+        "شل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شل» په الماني کوم دی؟",
+      "options": [
+        "zwanzig",
+        "elf",
+        "fünfzehn"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«dreißig» څه مانا لري؟",
+      "speak": "dreißig",
+      "options": [
+        "پنځوس",
+        "سل",
+        "دېرش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سل» په الماني کوم دی؟",
+      "options": [
+        "hundert",
+        "einundzwanzig",
+        "fünfzig"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Vater ist fünfzig Jahre alt.» یعنې «پلار مې پنځوس کلن دی.».",
+      "speak": "Mein Vater ist fünfzig Jahre alt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Brüder.» یعنې «لس منفي یو نهه کېږي.».",
+      "speak": "Ich habe zwei Brüder.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «یوولس»",
+      "answer": [
+        "elf"
+      ]
+    }
+  ]
+}

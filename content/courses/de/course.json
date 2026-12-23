@@ -1,0 +1,1168 @@
+{
+  "id": "de",
+  "name": {
+    "fa": "زبان آلمانی",
+    "ps": "الماني ژبه"
+  },
+  "speech": "de-DE",
+  "sections": [
+    {
+      "id": "de-a0-1",
+      "level": {
+        "fa": "A0",
+        "ps": "A0"
+      },
+      "title": {
+        "fa": "A0 · الفبای آلمانی",
+        "ps": "A0 · الماني الفبا"
+      },
+      "description": {
+        "fa": "حرف‌های آلمانی از A تا Z، اوملاوت‌ها و ß، صداهای مهم، هجی کردن و اعداد ۰ تا ۱۰.",
+        "ps": "الماني توري له A تر Z، اوملاوټونه او ß، مهم غږونه، هجې کول او شمېرې له ۰ تر ۱۰."
+      },
+      "units": [
+        "de-a0-01",
+        "de-a0-02",
+        "de-a0-03",
+        "de-a0-04",
+        "de-a0-05"
+      ]
+    },
+    {
+      "id": "de-a0-2",
+      "level": {
+        "fa": "A0",
+        "ps": "A0"
+      },
+      "title": {
+        "fa": "A0 · کلمه‌های اول",
+        "ps": "A0 · لومړۍ کلمې"
+      },
+      "description": {
+        "fa": "سلام، خانواده، خانه، رنگ‌ها، غذا، حیوانات و هوا، مکتب، بدن و اعداد ۱۱ تا ۲۰ با جمله‌های خیلی کوتاه.",
+        "ps": "سلام، کورنۍ، کور، رنګونه، خواړه، څاروي او هوا، ښوونځی، بدن او شمېرې له ۱۱ تر ۲۰ له ډېرو لنډو جملو سره."
+      },
+      "units": [
+        "de-a0-06",
+        "de-a0-07",
+        "de-a0-08",
+        "de-a0-09",
+        "de-a0-10",
+        "de-a0-11",
+        "de-a0-12",
+        "de-a0-13"
+      ]
+    },
+    {
+      "id": "de-a1-1",
+      "level": {
+        "fa": "A1",
+        "ps": "A1"
+      },
+      "title": {
+        "fa": "A1 · اولین قدم‌ها",
+        "ps": "A1 · لومړني ګامونه"
+      },
+      "description": {
+        "fa": "سلام و آشنایی، اعداد، sein، der و die و das، خانواده، خانه و مکتب.",
+        "ps": "سلام او پېژندنه، شمېرې، sein، der او die او das، کورنۍ، کور او ښوونځی."
+      },
+      "units": [
+        "de-a1-01",
+        "de-a1-02",
+        "de-a1-03",
+        "de-a1-04",
+        "de-a1-05",
+        "de-a1-06",
+        "de-a1-07",
+        "de-a1-08"
+      ]
+    },
+    {
+      "id": "de-a1-2",
+      "level": {
+        "fa": "A1",
+        "ps": "A1"
+      },
+      "title": {
+        "fa": "A1 · زندگی روزمره",
+        "ps": "A1 · ورځنی ژوند"
+      },
+      "description": {
+        "fa": "غذا و بازار، روز و ساعت، زمان حال، منفی و سؤال، بدن، لباس، هوا و طبیعت.",
+        "ps": "خواړه او بازار، ورځ او وخت، اوسنی وخت، منفي او پوښتنه، بدن، جامې، هوا او طبیعت."
+      },
+      "units": [
+        "de-a1-09",
+        "de-a1-10",
+        "de-a1-11",
+        "de-a1-12",
+        "de-a1-13",
+        "de-a1-14",
+        "de-a1-15",
+        "de-a1-16",
+        "de-a1-17"
+      ]
+    },
+    {
+      "id": "de-a1-3",
+      "level": {
+        "fa": "A1",
+        "ps": "A1"
+      },
+      "title": {
+        "fa": "A1 · دنیای اطراف",
+        "ps": "A1 · شاوخوا نړۍ"
+      },
+      "description": {
+        "fa": "شهر و سفر، کار، können و wollen، سرگرمی، Perfekt و کمپیوتر.",
+        "ps": "ښار او سفر، کار، können او wollen، سرګرمۍ، Perfekt او کمپیوټر."
+      },
+      "units": [
+        "de-a1-18",
+        "de-a1-19",
+        "de-a1-20",
+        "de-a1-21",
+        "de-a1-22",
+        "de-a1-23",
+        "de-a1-24",
+        "de-a1-25"
+      ]
+    },
+    {
+      "id": "de-a2-1",
+      "level": {
+        "fa": "A2",
+        "ps": "A2"
+      },
+      "title": {
+        "fa": "A2 · زندگی و تجربه‌ها",
+        "ps": "A2 · ژوند او تجربې"
+      },
+      "description": {
+        "fa": "فعل‌های جداشدنی، Perfekt و قصه، و مقایسه و توصیف.",
+        "ps": "جلا کېدونکي فعلونه، Perfekt او کیسه، او پرتله او بیانول."
+      },
+      "units": [
+        "de-a2-01",
+        "de-a2-02",
+        "de-a2-03"
+      ]
+    },
+    {
+      "id": "de-a2-2",
+      "level": {
+        "fa": "A2",
+        "ps": "A2"
+      },
+      "title": {
+        "fa": "A2 · بیرون از خانه",
+        "ps": "A2 · له کوره بهر"
+      },
+      "description": {
+        "fa": "خانه و دعوت، خرید و اداره، و سلامتی و سفر.",
+        "ps": "کور او بلنه، پېرل او اداره، او روغتیا او سفر."
+      },
+      "units": [
+        "de-a2-04",
+        "de-a2-05",
+        "de-a2-06"
+      ]
+    },
+    {
+      "id": "de-b1-1",
+      "level": {
+        "fa": "B1",
+        "ps": "B1"
+      },
+      "title": {
+        "fa": "B1 · روی پای خودت",
+        "ps": "B1 · پر خپلو پښو"
+      },
+      "description": {
+        "fa": "تجربه‌ها با Perfekt، نظر و دلیل، کار و ایمیل رسمی، wenn و als، قصه و مجهول.",
+        "ps": "تجربې په Perfekt، نظر او لامل، کار او رسمي برېښنالیک، wenn او als، کیسه او مجهول."
+      },
+      "units": [
+        "de-b1-01",
+        "de-b1-02",
+        "de-b1-03",
+        "de-b1-04"
+      ]
+    },
+    {
+      "id": "de-b2-1",
+      "level": {
+        "fa": "B2",
+        "ps": "B2"
+      },
+      "title": {
+        "fa": "B2 · با اطمینان",
+        "ps": "B2 · په ډاډ"
+      },
+      "description": {
+        "fa": "حالت خیالی با Konjunktiv II، آرزو و پشیمانی، محیط زیست و فناوری و خبر، پیوندها و نقل قول.",
+        "ps": "خیالي حالت په Konjunktiv II، هیله او پښېماني، چاپېریال، ټکنالوژي او خبر، نښلوونکي او نقل قول."
+      },
+      "units": [
+        "de-b2-01",
+        "de-b2-02",
+        "de-b2-03"
+      ]
+    },
+    {
+      "id": "de-c1-1",
+      "level": {
+        "fa": "C1",
+        "ps": "C1"
+      },
+      "title": {
+        "fa": "C1 · روان و انعطاف‌پذیر",
+        "ps": "C1 · روان او نرم"
+      },
+      "description": {
+        "fa": "با احتیاط و تأکید و دیپلوماتیک حرف بزن، ساختارهای علمی را به کار ببر و مثل اهل زبان کلمه‌ها را جفت کن.",
+        "ps": "په احتیاط، ټینګار او ډیپلوماتیک ډول خبرې وکړه، علمي جوړښتونه وکاروه او د ژبې د خاوندانو په څېر کلمې یو ځای کړه."
+      },
+      "units": [
+        "de-c1-01",
+        "de-c1-02",
+        "de-c1-03"
+      ]
+    },
+    {
+      "id": "de-c1-2",
+      "level": {
+        "fa": "C1",
+        "ps": "C1"
+      },
+      "title": {
+        "fa": "C1 · علمی و حرفه‌ای",
+        "ps": "C1 · علمي او مسلکي"
+      },
+      "description": {
+        "fa": "متن نظر منظم بنویس، در جلسه و مذاکره شرکت کن، ارائه بده و دربارهٔ جامعه، پژوهش و رسانه بحث کن.",
+        "ps": "منظم نظریز متن ولیکه، په غونډه او خبرو اترو کې برخه واخله، وړاندې کول وکړه او د ټولنې، څېړنې او رسنیو په اړه بحث وکړه."
+      },
+      "units": [
+        "de-c1-04",
+        "de-c1-05",
+        "de-c1-06"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "de-a0-01",
+      "title": {
+        "fa": "حرف‌های A تا I",
+        "ps": "توري له A تر I"
+      },
+      "description": {
+        "fa": "نُه حرف اول الفبا را با یک کلمهٔ تصویری یاد بگیر.",
+        "ps": "د الفبا لومړي نهه توري له یوې انځوریزې کلمې سره زده کړه."
+      },
+      "lessons": [
+        "de-abc-ac",
+        "de-abc-df",
+        "de-abc-gi"
+      ]
+    },
+    {
+      "id": "de-a0-02",
+      "title": {
+        "fa": "حرف‌های J تا R",
+        "ps": "توري له J تر R"
+      },
+      "description": {
+        "fa": "حرف‌های J تا R، و Qu که همیشه با هم می‌آیند.",
+        "ps": "له J تر R توري، او Qu چې تل یو ځای راځي."
+      },
+      "lessons": [
+        "de-abc-jl",
+        "de-abc-mo",
+        "de-abc-pr"
+      ]
+    },
+    {
+      "id": "de-a0-03",
+      "title": {
+        "fa": "حرف‌های S تا Z",
+        "ps": "توري له S تر Z"
+      },
+      "description": {
+        "fa": "حرف‌های آخر الفبا: V مثل «ف» و W مثل «و».",
+        "ps": "د الفبا وروستي توري: V د «ف» په شان او W د «و» په شان."
+      },
+      "lessons": [
+        "de-abc-su",
+        "de-abc-vw",
+        "de-abc-xz"
+      ]
+    },
+    {
+      "id": "de-a0-04",
+      "title": {
+        "fa": "اوملاوت‌ها و صداها",
+        "ps": "اوملاوټونه او غږونه"
+      },
+      "description": {
+        "fa": "ä ö ü و ß، و صداهای ei، ie، eu، sch، ch، sp و st.",
+        "ps": "ä ö ü او ß، او د ei، ie، eu، sch، ch، sp او st غږونه."
+      },
+      "lessons": [
+        "de-umlaute",
+        "de-ei-ie-eu",
+        "de-sch-ch-st"
+      ]
+    },
+    {
+      "id": "de-a0-05",
+      "title": {
+        "fa": "هجی و اعداد ۰ تا ۱۰",
+        "ps": "هجې او شمېرې له ۰ تر ۱۰"
+      },
+      "description": {
+        "fa": "نامت را هجی کن و از صفر تا ده بشمار.",
+        "ps": "خپل نوم هجې کړه او له صفر تر لسو وشمېره."
+      },
+      "lessons": [
+        "de-buchstabieren",
+        "de-zahlen-0-5",
+        "de-zahlen-6-10"
+      ]
+    },
+    {
+      "id": "de-a0-06",
+      "title": {
+        "fa": "سلام و آشنایی",
+        "ps": "سلام او پېژندنه"
+      },
+      "description": {
+        "fa": "سلام کن، نامت را بگو و احوال بپرس.",
+        "ps": "سلام وکړه، خپل نوم ووایه او روغبړ وکړه."
+      },
+      "lessons": [
+        "de-a0-hallo",
+        "de-ich-heisse",
+        "de-a0-wie-gehts"
+      ]
+    },
+    {
+      "id": "de-a0-07",
+      "title": {
+        "fa": "آدم‌ها و خانواده",
+        "ps": "خلک او کورنۍ"
+      },
+      "description": {
+        "fa": "مرد، زن، طفل و اعضای خانواده.",
+        "ps": "سړی، ښځه، ماشوم او د کورنۍ غړي."
+      },
+      "lessons": [
+        "de-menschen",
+        "de-eltern-geschwister",
+        "de-grosseltern"
+      ]
+    },
+    {
+      "id": "de-a0-08",
+      "title": {
+        "fa": "در خانه",
+        "ps": "په کور کې"
+      },
+      "description": {
+        "fa": "خانه، فرنیچر و ظرف‌ها با der، die و das.",
+        "ps": "کور، فرنیچر او لوښي له der، die او das سره."
+      },
+      "lessons": [
+        "de-haus",
+        "de-moebel",
+        "de-geschirr"
+      ]
+    },
+    {
+      "id": "de-a0-09",
+      "title": {
+        "fa": "رنگ‌ها",
+        "ps": "رنګونه"
+      },
+      "description": {
+        "fa": "رنگ‌ها را نام ببر و بپرس: چه رنگ است؟",
+        "ps": "رنګونه ونوموه او وپوښته: څه رنګ دی؟"
+      },
+      "lessons": [
+        "de-farben-1",
+        "de-farben-2",
+        "de-farben-3"
+      ]
+    },
+    {
+      "id": "de-a0-10",
+      "title": {
+        "fa": "غذا و نوشیدنی",
+        "ps": "خواړه او څښاک"
+      },
+      "description": {
+        "fa": "نان، میوه و نوشیدنی‌ها.",
+        "ps": "ډوډۍ، مېوې او څښاکونه."
+      },
+      "lessons": [
+        "de-essen-1",
+        "de-obst",
+        "de-getraenke"
+      ]
+    },
+    {
+      "id": "de-a0-11",
+      "title": {
+        "fa": "حیوانات، طبیعت و هوا",
+        "ps": "څاروي، طبیعت او هوا"
+      },
+      "description": {
+        "fa": "حیوانات خانگی، درخت و گل، و هوا.",
+        "ps": "کورني څاروي، ونې او ګلان، او هوا."
+      },
+      "lessons": [
+        "de-haustiere",
+        "de-a0-natur",
+        "de-a0-wetter"
+      ]
+    },
+    {
+      "id": "de-a0-12",
+      "title": {
+        "fa": "مکتب",
+        "ps": "ښوونځی"
+      },
+      "description": {
+        "fa": "وسایل مکتب، صنف و فعل‌های درس.",
+        "ps": "د ښوونځي سامان، ټولګی او د درس فعلونه."
+      },
+      "lessons": [
+        "de-schulsachen",
+        "de-klassenzimmer",
+        "de-schulverben"
+      ]
+    },
+    {
+      "id": "de-a0-13",
+      "title": {
+        "fa": "بدن و اعداد ۱۱ تا ۲۰",
+        "ps": "بدن او شمېرې له ۱۱ تر ۲۰"
+      },
+      "description": {
+        "fa": "سر و صورت، بدن و شمردن تا بیست.",
+        "ps": "سر او مخ، بدن او تر شلو پورې شمېرل."
+      },
+      "lessons": [
+        "de-kopf",
+        "de-koerper",
+        "de-zahlen-11-20"
+      ]
+    },
+    {
+      "id": "de-a1-01",
+      "title": {
+        "fa": "سلام و احوال‌پرسی",
+        "ps": "سلام او روغبړ"
+      },
+      "description": {
+        "fa": "سلام کن، نامت را بگو و احوال بپرس.",
+        "ps": "سلام وکړه، خپل نوم ووایه او روغبړ وکړه."
+      },
+      "lessons": [
+        "de-hallo",
+        "de-name",
+        "de-wie-gehts"
+      ]
+    },
+    {
+      "id": "de-a1-02",
+      "title": {
+        "fa": "آشنایی با دیگران",
+        "ps": "له نورو سره پېژندنه"
+      },
+      "description": {
+        "fa": "بگو از کجا هستی، نام و آدرست را بگو و فرق du و Sie را بدان.",
+        "ps": "ووایه له کومه یې، خپل نوم او پته ووایه او د du او Sie توپیر وپېژنه."
+      },
+      "lessons": [
+        "de-countries",
+        "de-spell",
+        "de-du-sie"
+      ]
+    },
+    {
+      "id": "de-a1-03",
+      "title": {
+        "fa": "اعداد",
+        "ps": "شمېرې"
+      },
+      "description": {
+        "fa": "از صفر تا صد به آلمانی بشمار.",
+        "ps": "له صفر تر سله په جرمني وشمېره."
+      },
+      "lessons": [
+        "de-numbers1",
+        "de-numbers2",
+        "de-numbers3"
+      ]
+    },
+    {
+      "id": "de-a1-04",
+      "title": {
+        "fa": "من هستم، تو هستی",
+        "ps": "زه یم، ته یې"
+      },
+      "description": {
+        "fa": "ضمیرها، فعل sein، سؤال و منفی با nicht.",
+        "ps": "ضمیرونه، sein فعل، پوښتنه او له nicht سره منفي."
+      },
+      "lessons": [
+        "de-pronouns",
+        "de-sein",
+        "de-sein-q"
+      ]
+    },
+    {
+      "id": "de-a1-05",
+      "title": {
+        "fa": "سن، رنگ، der و die و das",
+        "ps": "عمر، رنګ، der او die او das"
+      },
+      "description": {
+        "fa": "سنت را بگو، رنگ‌ها را نام ببر و der، die، das و ein، eine را بشناس.",
+        "ps": "خپل عمر ووایه، رنګونه ونوموه او der، die، das او ein، eine وپېژنه."
+      },
+      "lessons": [
+        "de-age",
+        "de-colors",
+        "de-articles"
+      ]
+    },
+    {
+      "id": "de-a1-06",
+      "title": {
+        "fa": "خانواده",
+        "ps": "کورنۍ"
+      },
+      "description": {
+        "fa": "اعضای خانواده، فعل haben و mein و dein.",
+        "ps": "د کورنۍ غړي، haben فعل او mein او dein."
+      },
+      "lessons": [
+        "de-family",
+        "de-haben",
+        "de-mein"
+      ]
+    },
+    {
+      "id": "de-a1-07",
+      "title": {
+        "fa": "خانهٔ من",
+        "ps": "زما کور"
+      },
+      "description": {
+        "fa": "اتاق‌ها، es gibt و این و آن.",
+        "ps": "کوټې، es gibt او دا او هغه."
+      },
+      "lessons": [
+        "de-rooms",
+        "de-es-gibt",
+        "de-dies-das"
+      ]
+    },
+    {
+      "id": "de-a1-08",
+      "title": {
+        "fa": "مکتب",
+        "ps": "ښوونځی"
+      },
+      "description": {
+        "fa": "صنف، جمع بستن و مضمون‌ها.",
+        "ps": "ټولګی، جمع جوړول او مضمونونه."
+      },
+      "lessons": [
+        "de-classroom",
+        "de-plurals",
+        "de-subjects"
+      ]
+    },
+    {
+      "id": "de-a1-09",
+      "title": {
+        "fa": "غذا و نوشیدنی",
+        "ps": "خواړه او څښاک"
+      },
+      "description": {
+        "fa": "غذا، نوشیدنی و میوه با der، die و das.",
+        "ps": "خواړه، څښاک او مېوې له der، die او das سره."
+      },
+      "lessons": [
+        "de-food",
+        "de-drinks",
+        "de-fruits"
+      ]
+    },
+    {
+      "id": "de-a1-10",
+      "title": {
+        "fa": "سبزی، وعده و بازار",
+        "ps": "سابه، خواړه او بازار"
+      },
+      "description": {
+        "fa": "سبزی‌ها، وعده‌های غذا و خرید با Ich möchte.",
+        "ps": "سابه، د ورځې خواړه او پېرل له Ich möchte سره."
+      },
+      "lessons": [
+        "de-vegetables",
+        "de-meals",
+        "de-shopping"
+      ]
+    },
+    {
+      "id": "de-a1-11",
+      "title": {
+        "fa": "روز و وقت",
+        "ps": "ورځ او وخت"
+      },
+      "description": {
+        "fa": "روزها، ماه‌ها و ساعت: Wie spät ist es?",
+        "ps": "ورځې، میاشتې او وخت: Wie spät ist es?"
+      },
+      "lessons": [
+        "de-days",
+        "de-months",
+        "de-time"
+      ]
+    },
+    {
+      "id": "de-a1-12",
+      "title": {
+        "fa": "هر روز",
+        "ps": "هره ورځ"
+      },
+      "description": {
+        "fa": "فعل‌های روزانه، صرف فعل در زمان حال و فعل در جای دوم.",
+        "ps": "ورځني فعلونه، په اوسني وخت کې د فعل ګردان او فعل په دویم ځای کې."
+      },
+      "lessons": [
+        "de-verbs",
+        "de-present",
+        "de-routine"
+      ]
+    },
+    {
+      "id": "de-a1-13",
+      "title": {
+        "fa": "منفی و سؤال",
+        "ps": "منفي او پوښتنه"
+      },
+      "description": {
+        "fa": "kein و nicht، سؤال بلی/نخیر و کلمه‌های W.",
+        "ps": "kein او nicht، هو/نه پوښتنې او W کلمې."
+      },
+      "lessons": [
+        "de-negation",
+        "de-yesno-q",
+        "de-wquestions"
+      ]
+    },
+    {
+      "id": "de-a1-14",
+      "title": {
+        "fa": "بدن و احساس",
+        "ps": "بدن او احساس"
+      },
+      "description": {
+        "fa": "اعضای بدن، احساس‌ها و نزد داکتر.",
+        "ps": "د بدن غړي، احساسات او ډاکټر ته تګ."
+      },
+      "lessons": [
+        "de-body",
+        "de-feelings",
+        "de-doctor"
+      ]
+    },
+    {
+      "id": "de-a1-15",
+      "title": {
+        "fa": "لباس و هوا",
+        "ps": "جامې او هوا"
+      },
+      "description": {
+        "fa": "لباس‌ها، tragen و anziehen، و هوای امروز.",
+        "ps": "جامې، tragen او anziehen، او د نن هوا."
+      },
+      "lessons": [
+        "de-clothes",
+        "de-wearing",
+        "de-weather"
+      ]
+    },
+    {
+      "id": "de-a1-16",
+      "title": {
+        "fa": "فصل‌ها و طبیعت",
+        "ps": "موسمونه او طبیعت"
+      },
+      "description": {
+        "fa": "فصل‌ها، طبیعت و گرمی و سردی هوا.",
+        "ps": "موسمونه، طبیعت او د هوا تودوخه او سړښت."
+      },
+      "lessons": [
+        "de-seasons",
+        "de-nature",
+        "de-klima"
+      ]
+    },
+    {
+      "id": "de-a1-17",
+      "title": {
+        "fa": "حیوانات و صفت‌ها",
+        "ps": "څاروي او صفتونه"
+      },
+      "description": {
+        "fa": "حیوانات، صفت‌ها و متضادها.",
+        "ps": "څاروي، صفتونه او ضدونه."
+      },
+      "lessons": [
+        "de-tiere",
+        "de-adjectives",
+        "de-opposites"
+      ]
+    },
+    {
+      "id": "de-a1-18",
+      "title": {
+        "fa": "شهر و خدمات",
+        "ps": "ښار او خدمتونه"
+      },
+      "description": {
+        "fa": "پسته‌خانه، بانک و پولیس، جاهای شهر و in و auf و unter با Dativ.",
+        "ps": "پوسته‌خانه، بانک او پولیس، د ښار ځایونه او in او auf او unter له Dativ سره."
+      },
+      "lessons": [
+        "de-post-bank",
+        "de-places",
+        "de-prepositions"
+      ]
+    },
+    {
+      "id": "de-a1-19",
+      "title": {
+        "fa": "راه و سفر",
+        "ps": "لار او سفر"
+      },
+      "description": {
+        "fa": "جهت‌ها، وسیله‌های رفت‌وآمد و سفر.",
+        "ps": "لوري، د تګ راتګ وسایل او سفر."
+      },
+      "lessons": [
+        "de-directions",
+        "de-transport",
+        "de-travel"
+      ]
+    },
+    {
+      "id": "de-a1-20",
+      "title": {
+        "fa": "کار و شغل",
+        "ps": "کار او دنده"
+      },
+      "description": {
+        "fa": "شغل‌ها، فعل‌های کاری و کلمه‌های دفتر.",
+        "ps": "دندې، د کار فعلونه او د دفتر کلمې."
+      },
+      "lessons": [
+        "de-jobs",
+        "de-workverbs",
+        "de-office"
+      ]
+    },
+    {
+      "id": "de-a1-21",
+      "title": {
+        "fa": "توانستن و خواستن",
+        "ps": "کولای شم او غواړم"
+      },
+      "description": {
+        "fa": "können، wollen، möchten و مؤدبانه حرف زدن.",
+        "ps": "können، wollen، möchten او په ادب خبرې کول."
+      },
+      "lessons": [
+        "de-koennen",
+        "de-wollen",
+        "de-polite"
+      ]
+    },
+    {
+      "id": "de-a1-22",
+      "title": {
+        "fa": "سرگرمی و ورزش",
+        "ps": "سرګرمۍ او ورزش"
+      },
+      "description": {
+        "fa": "mögen و gern، سرگرمی و ورزش.",
+        "ps": "mögen او gern، سرګرمۍ او ورزش."
+      },
+      "lessons": [
+        "de-moegen",
+        "de-hobbies",
+        "de-sports"
+      ]
+    },
+    {
+      "id": "de-a1-23",
+      "title": {
+        "fa": "گذشته",
+        "ps": "تېر وخت"
+      },
+      "description": {
+        "fa": "Perfekt با haben و sein، و vor برای «پیش».",
+        "ps": "Perfekt له haben او sein سره، او vor د «وړاندې» لپاره."
+      },
+      "lessons": [
+        "de-perfekt1",
+        "de-perfekt-sein",
+        "de-vor"
+      ]
+    },
+    {
+      "id": "de-a1-24",
+      "title": {
+        "fa": "آخر هفته و برنامه",
+        "ps": "د اونۍ پای او پلان"
+      },
+      "description": {
+        "fa": "آخر هفته، تلفن و برنامهٔ آینده.",
+        "ps": "د اونۍ پای، ټیلیفون او راتلونکی پلان."
+      },
+      "lessons": [
+        "de-wochenende",
+        "de-telefon",
+        "de-future"
+      ]
+    },
+    {
+      "id": "de-a1-25",
+      "title": {
+        "fa": "کمپیوتر و انترنت",
+        "ps": "کمپیوټر او انټرنېټ"
+      },
+      "description": {
+        "fa": "کمپیوتر، انترنت و کلمه‌های تکنالوژی.",
+        "ps": "کمپیوټر، انټرنېټ او د ټکنالوژۍ کلمې."
+      },
+      "lessons": [
+        "de-computer",
+        "de-internet",
+        "de-tech"
+      ]
+    },
+    {
+      "id": "de-a2-01",
+      "title": {
+        "fa": "هر روز و چند وقت یک بار",
+        "ps": "هره ورځ او څو ځله"
+      },
+      "description": {
+        "fa": "فعل‌های جداشدنی و immer، oft، manchmal، nie.",
+        "ps": "جلا کېدونکي فعلونه او immer، oft، manchmal، nie."
+      },
+      "lessons": [
+        "de-trennbar1",
+        "de-trennbar2",
+        "de-haeufigkeit"
+      ]
+    },
+    {
+      "id": "de-a2-02",
+      "title": {
+        "fa": "قصه‌های گذشته",
+        "ps": "د تېر وخت کیسې"
+      },
+      "description": {
+        "fa": "Perfekt فعل‌های باقاعده و بی‌قاعده، و قصهٔ کار و آموزش.",
+        "ps": "د منظمو او نامنظمو فعلونو Perfekt، او د کار او زده کړې کیسه."
+      },
+      "lessons": [
+        "de-perfekt2",
+        "de-perfekt3",
+        "de-beruf"
+      ]
+    },
+    {
+      "id": "de-a2-03",
+      "title": {
+        "fa": "مقایسه و توصیف",
+        "ps": "پرتله او بیانول"
+      },
+      "description": {
+        "fa": "größer، am größten و توصیف آدم‌ها.",
+        "ps": "größer، am größten او د خلکو بیانول."
+      },
+      "lessons": [
+        "de-komparativ",
+        "de-superlativ",
+        "de-describe"
+      ]
+    },
+    {
+      "id": "de-a2-04",
+      "title": {
+        "fa": "خانه، دعوت و وقت",
+        "ps": "کور، بلنه او وخت"
+      },
+      "description": {
+        "fa": "خانه و کرایه، دعوت کردن و وقت گرفتن.",
+        "ps": "کور او کرایه، بلنه ورکول او وخت ټاکل."
+      },
+      "lessons": [
+        "de-wohnung",
+        "de-einladen",
+        "de-termin"
+      ]
+    },
+    {
+      "id": "de-a2-05",
+      "title": {
+        "fa": "خرید، اداره و رستورانت",
+        "ps": "پېرل، اداره او رستورانت"
+      },
+      "description": {
+        "fa": "قیمت، فورمه و امضا در اداره، و رستورانت.",
+        "ps": "بیه، په اداره کې فورمه او لاسلیک، او رستورانت."
+      },
+      "lessons": [
+        "de-preise",
+        "de-amt",
+        "de-im-restaurant"
+      ]
+    },
+    {
+      "id": "de-a2-06",
+      "title": {
+        "fa": "سلامتی و سفر",
+        "ps": "روغتیا او سفر"
+      },
+      "description": {
+        "fa": "مریضی، sollen و müssen، و سفر و هوتل.",
+        "ps": "ناروغي، sollen او müssen، او سفر او هوټل."
+      },
+      "lessons": [
+        "de-gesundheit",
+        "de-sollen",
+        "de-hotel"
+      ]
+    },
+    {
+      "id": "de-b1-01",
+      "title": {
+        "fa": "تجربه‌های زندگی",
+        "ps": "د ژوند تجربې"
+      },
+      "description": {
+        "fa": "Perfekt، war و hatte، و seit و vor.",
+        "ps": "Perfekt، war او hatte، او seit او vor."
+      },
+      "lessons": [
+        "de-b1-perfekt",
+        "de-b1-praet-modal",
+        "de-b1-seit-vor"
+      ]
+    },
+    {
+      "id": "de-b1-02",
+      "title": {
+        "fa": "نظر، دلیل و پیشنهاد",
+        "ps": "نظر، لامل او وړاندیز"
+      },
+      "description": {
+        "fa": "نظر دادن، weil و obwohl و dass، و برنامه‌ریزی مشترک.",
+        "ps": "نظر ورکول، weil او obwohl او dass، او ګډ پلان."
+      },
+      "lessons": [
+        "de-b1-meinung",
+        "de-b1-weil-obwohl",
+        "de-b1-vorschlag"
+      ]
+    },
+    {
+      "id": "de-b1-03",
+      "title": {
+        "fa": "کار و هدف",
+        "ps": "کار او موخه"
+      },
+      "description": {
+        "fa": "مصاحبهٔ کاری، ایمیل رسمی و هدف‌ها.",
+        "ps": "د دندې مرکه، رسمي برېښنالیک او موخې."
+      },
+      "lessons": [
+        "de-b1-interview",
+        "de-b1-formal-mail",
+        "de-b1-ziele"
+      ]
+    },
+    {
+      "id": "de-b1-04",
+      "title": {
+        "fa": "وقتی، قصه و مجهول",
+        "ps": "کله چې، کیسه او مجهول"
+      },
+      "description": {
+        "fa": "wenn و als، قصه با Präteritum، و مجهول با werden.",
+        "ps": "wenn او als، کیسه په Präteritum، او مجهول په werden."
+      },
+      "lessons": [
+        "de-b1-wenn-als",
+        "de-b1-erzaehlen",
+        "de-b1-passiv"
+      ]
+    },
+    {
+      "id": "de-b2-01",
+      "title": {
+        "fa": "اگرهای خیالی",
+        "ps": "خیالي که‌ګانې"
+      },
+      "description": {
+        "fa": "wäre و hätte و würde، آرزوها و گذشتهٔ خیالی.",
+        "ps": "wäre، hätte او würde، هیلې او خیالي تېر وخت."
+      },
+      "lessons": [
+        "de-b2-konj2",
+        "de-b2-wuensche",
+        "de-b2-konj2-past"
+      ]
+    },
+    {
+      "id": "de-b2-02",
+      "title": {
+        "fa": "جامعه و جهان",
+        "ps": "ټولنه او نړۍ"
+      },
+      "description": {
+        "fa": "محیط زیست و اقلیم، فناوری و ارتباطات، و خبر.",
+        "ps": "چاپېریال او اقلیم، ټکنالوژي او اړیکې، او خبر."
+      },
+      "lessons": [
+        "de-b2-umwelt",
+        "de-b2-technik",
+        "de-b2-nachrichten"
+      ]
+    },
+    {
+      "id": "de-b2-03",
+      "title": {
+        "fa": "پیوند و نقل",
+        "ps": "نښلول او نقل"
+      },
+      "description": {
+        "fa": "trotzdem و deshalb و je ... desto، Konjunktiv I و فعل با حرف اضافه.",
+        "ps": "trotzdem، deshalb او je ... desto، Konjunktiv I او فعل له مختاړي سره."
+      },
+      "lessons": [
+        "de-b2-konnektoren",
+        "de-b2-konj1",
+        "de-b2-verb-praep"
+      ]
+    },
+    {
+      "id": "de-c1-01",
+      "title": {
+        "fa": "نرم، دقیق و مؤدب",
+        "ps": "نرم، دقیق او مؤدب"
+      },
+      "description": {
+        "fa": "احتیاط در نظر، تأکید و زبان دیپلوماتیک.",
+        "ps": "په نظر کې احتیاط، ټینګار او ډیپلوماتیکه ژبه."
+      },
+      "lessons": [
+        "de-c1-hedging",
+        "de-c1-emphase",
+        "de-c1-diplomatisch"
+      ]
+    },
+    {
+      "id": "de-c1-02",
+      "title": {
+        "fa": "دستور زبان پیشرفته",
+        "ps": "پرمختللی ګرامر"
+      },
+      "description": {
+        "fa": "صفت فعلی، سبک اسمی و نقل قول در متن علمی.",
+        "ps": "فعلي صفت، نومي سبک او په علمي متن کې نقل قول."
+      },
+      "lessons": [
+        "de-c1-partizip",
+        "de-c1-nominalstil",
+        "de-c1-redewiedergabe"
+      ]
+    },
+    {
+      "id": "de-c1-03",
+      "title": {
+        "fa": "مثل اهل زبان",
+        "ps": "د ژبې د خاوندانو په څېر"
+      },
+      "description": {
+        "fa": "اصطلاح‌ها، اسم+فعل ثابت و هم‌آیی‌ها.",
+        "ps": "اصطلاحات، نوم+فعل ثابتې جوړې او همځایي."
+      },
+      "lessons": [
+        "de-c1-redewendungen",
+        "de-c1-nvv",
+        "de-c1-kollokationen"
+      ]
+    },
+    {
+      "id": "de-c1-04",
+      "title": {
+        "fa": "نوشتن متن نظر",
+        "ps": "د نظر متن لیکل"
+      },
+      "description": {
+        "fa": "ساختار متن فورم، استدلال و نتیجه‌گیری.",
+        "ps": "د فورم د متن جوړښت، دلیل راوړل او پایله."
+      },
+      "lessons": [
+        "de-c1-forum",
+        "de-c1-argumente",
+        "de-c1-fazit"
+      ]
+    },
+    {
+      "id": "de-c1-05",
+      "title": {
+        "fa": "آلمانی در کار",
+        "ps": "په کار کې الماني"
+      },
+      "description": {
+        "fa": "جلسه، مذاکره و ارائه.",
+        "ps": "غونډه، خبرې اترې او وړاندې کول."
+      },
+      "lessons": [
+        "de-c1-besprechung",
+        "de-c1-verhandeln",
+        "de-c1-praesentieren"
+      ]
+    },
+    {
+      "id": "de-c1-06",
+      "title": {
+        "fa": "بحث دربارهٔ جهان",
+        "ps": "د نړۍ په اړه بحث"
+      },
+      "description": {
+        "fa": "جامعه و اخلاق، پژوهش و رسانه.",
+        "ps": "ټولنه او اخلاق، څېړنه او رسنۍ."
+      },
+      "lessons": [
+        "de-c1-gesellschaft",
+        "de-c1-forschung",
+        "de-c1-medien"
+      ]
+    }
+  ]
+}

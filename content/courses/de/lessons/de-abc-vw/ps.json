@@ -1,0 +1,112 @@
+{
+  "title": "V او W",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پام کوه: V «فاو» ډېری د «ف» په شان لوستل کېږي او W «وې» د «و» په شان.",
+  "concept": [
+    {
+      "emoji": "🐦",
+      "term": "V – Vogel",
+      "meaning": "V (فاو): مرغۍ"
+    },
+    {
+      "emoji": "👨",
+      "term": "V – Vater",
+      "meaning": "V (فاو): پلار"
+    },
+    {
+      "emoji": "💧",
+      "term": "W – Wasser",
+      "meaning": "W (وې): اوبه"
+    },
+    {
+      "emoji": "☁️",
+      "term": "W – Wolke",
+      "meaning": "W (وې): ورېځ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "V wie Vater.",
+          "meaning": "V لکه Vater (پلار)."
+        },
+        {
+          "text": "Der Vogel singt.",
+          "meaning": "مرغۍ سندره وايي."
+        },
+        {
+          "text": "Das Wasser ist kalt.",
+          "meaning": "اوبه سړې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«V – Vogel» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "V (فاو): پلار",
+      "V (فاو): مرغۍ",
+      "W (وې): اوبه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«V (فاو): پلار» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "W – Wasser",
+        "W – Wolke",
+        "V – Vater"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "W – Wolke",
+      "options": [
+        "V (فاو): مرغۍ",
+        "W (وې): ورېځ",
+        "V (فاو): پلار"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«V wie Vater.» یعنې «مرغۍ سندره وايي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "V wie Vater.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Wasser ist kalt.» یعنې «اوبه سړې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Wasser ist kalt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «W (وې): اوبه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "w – wasser"
+      ]
+    }
+  ]
+}

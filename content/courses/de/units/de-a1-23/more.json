@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Ich habe gestern Brot gekauft.",
+      "meaning": {
+        "fa": "دیروز نان خریدم.",
+        "ps": "پرون مې ډوډۍ واخیسته."
+      },
+      "wrong": [
+        "Ich bin gestern Brot gekauft.",
+        "Ich habe gestern Brot kaufen."
+      ]
+    },
+    {
+      "text": "Zahra ist nach Herat gefahren.",
+      "meaning": {
+        "fa": "زهرا به هرات رفت.",
+        "ps": "زهرا هرات ته لاړه."
+      },
+      "wrong": [
+        "Zahra hat nach Herat gefahren.",
+        "Zahra ist nach Herat gefahrt."
+      ]
+    },
+    {
+      "text": "Er ist vor zwei Jahren gekommen.",
+      "meaning": {
+        "fa": "او دو سال پیش آمد.",
+        "ps": "هغه دوه کاله وړاندې راغی."
+      },
+      "wrong": [
+        "Er ist vor zwei Jahre gekommen.",
+        "Er hat vor zwei Jahren gekommen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gestern war Freitag.",
+      "Am Morgen hat Zaid Brot gekauft.",
+      "Dann ist er zu seiner Oma gegangen.",
+      "Sie haben zusammen gekocht.",
+      "Am Abend hat Zaid Fußball gespielt."
+    ],
+    "questions": [
+      {
+        "prompt": "Was hat Zaid am Morgen gekauft?",
+        "options": [
+          "Brot",
+          "Obst",
+          "Tee"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wohin ist Zaid gegangen?",
+        "options": [
+          "Zur Schule",
+          "Zu seiner Oma",
+          "Ins Kino"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

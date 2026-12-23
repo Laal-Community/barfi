@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌های جداشدنی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در فعل‌هایی مثل aufstehen پیشوند جدا می‌شود و به آخر جمله می‌رود: Ich stehe um sechs Uhr auf. فعل اصلی جای دوم می‌ماند.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "aufstehen",
+      "meaning": "بیدار شدن (برخاستن)"
+    },
+    {
+      "emoji": "▶️",
+      "term": "anfangen",
+      "meaning": "شروع شدن"
+    },
+    {
+      "emoji": "🛒",
+      "term": "einkaufen",
+      "meaning": "خرید کردن"
+    },
+    {
+      "emoji": "📺",
+      "term": "fernsehen",
+      "meaning": "تلویزیون دیدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich stehe um sechs Uhr auf.",
+          "meaning": "من ساعت شش بیدار می‌شوم."
+        },
+        {
+          "text": "Der Unterricht fängt um acht an.",
+          "meaning": "درس ساعت هشت شروع می‌شود."
+        },
+        {
+          "text": "Am Samstag kaufe ich ein.",
+          "meaning": "روز شنبه خرید می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«aufstehen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیدار شدن (برخاستن)",
+      "شروع شدن",
+      "خرید کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شروع شدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "einkaufen",
+        "anfangen",
+        "fernsehen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "fernsehen",
+      "options": [
+        "بیدار شدن (برخاستن)",
+        "تلویزیون دیدن",
+        "شروع شدن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich stehe um sechs Uhr auf.» یعنی «درس ساعت هشت شروع می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich stehe um sechs Uhr auf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Samstag kaufe ich ein.» یعنی «روز شنبه خرید می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Am Samstag kaufe ich ein.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خرید کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "einkaufen"
+      ]
+    }
+  ]
+}

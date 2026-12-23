@@ -1,0 +1,112 @@
+{
+  "title": "der، die، das او ein، eine",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هر جرمني نوم جنس لري: der (نارینه)، die (ښځینه)، das (خنثی). نوم تل له خپل حرف تعریف سره زده کړه. «یو» د der او das لپاره ein او د die لپاره eine دی. ټول نومونه په لوی توري لیکل کېږي.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "der Mann",
+      "meaning": "سړی"
+    },
+    {
+      "emoji": "👩",
+      "term": "die Frau",
+      "meaning": "ښځه"
+    },
+    {
+      "emoji": "👶",
+      "term": "das Kind",
+      "meaning": "ماشوم"
+    },
+    {
+      "emoji": "🍎",
+      "term": "ein Apfel",
+      "meaning": "یوه مڼه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das ist ein Tisch.",
+          "meaning": "دا یو مېز دی."
+        },
+        {
+          "text": "Das ist eine Lampe.",
+          "meaning": "دا یو څراغ دی."
+        },
+        {
+          "text": "Das Kind ist klein.",
+          "meaning": "ماشوم کوچنی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Mann» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښځه",
+      "ماشوم",
+      "سړی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښځه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Frau",
+        "das Kind",
+        "ein Apfel"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ein Apfel",
+      "options": [
+        "سړی",
+        "یوه مڼه",
+        "ښځه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist ein Tisch.» یعنې «دا یو څراغ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das ist ein Tisch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Kind ist klein.» یعنې «ماشوم کوچنی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Kind ist klein.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ماشوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das kind"
+      ]
+    }
+  ]
+}

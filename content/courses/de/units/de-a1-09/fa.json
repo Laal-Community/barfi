@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: غذا و نوشیدنی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Brot",
+        "نان"
+      ],
+      [
+        "das Wasser",
+        "آب"
+      ],
+      [
+        "der Apfel",
+        "سیب"
+      ],
+      [
+        "der Reis",
+        "برنج"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «هرات میوهٔ خوب دارد.»",
+    "order": [
+      "Herat",
+      "hat",
+      "gutes",
+      "Obst."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Reis» یعنی چه؟",
+      "speak": "der Reis",
+      "options": [
+        "گوشت",
+        "برنج",
+        "تخم مرغ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخم مرغ» به آلمانی کدام است؟",
+      "options": [
+        "das Ei",
+        "das Brot",
+        "das Fleisch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Tee» یعنی چه؟",
+      "speak": "der Tee",
+      "options": [
+        "شیر",
+        "چای",
+        "آب میوه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آب میوه» به آلمانی کدام است؟",
+      "options": [
+        "der Saft",
+        "das Wasser",
+        "die Milch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Banane» یعنی چه؟",
+      "speak": "die Banane",
+      "options": [
+        "کیله",
+        "میوه",
+        "مالته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالته» به آلمانی کدام است؟",
+      "options": [
+        "die Orange",
+        "der Apfel",
+        "das Obst"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Apfel ist rot.» یعنی «سیب سرخ است.».",
+      "speak": "Der Apfel ist rot.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot und Reis.» یعنی «زهرا یک تخم مرغ می‌خورد.».",
+      "speak": "Ich esse Brot und Reis.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آب»",
+      "answer": [
+        "das wasser"
+      ]
+    }
+  ]
+}

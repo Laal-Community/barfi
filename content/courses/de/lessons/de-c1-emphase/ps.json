@@ -1,0 +1,112 @@
+{
+  "title": "ټینګار",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټینګار لپاره: ausgerechnet، gerade، in der Tat؛ یا جوړښت Es war ..., die/der ... ؛ او مهمه برخه له فعل مخکې لومړي ځای کې ږدي.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "ausgerechnet",
+      "meaning": "هم دا (د تمې پر خلاف)"
+    },
+    {
+      "emoji": "❗",
+      "term": "gerade",
+      "meaning": "په ځانګړي ډول"
+    },
+    {
+      "emoji": "💯",
+      "term": "in der Tat",
+      "meaning": "په رښتیا"
+    },
+    {
+      "emoji": "👉",
+      "term": "Es war ..., die",
+      "meaning": "... وه چې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ausgerechnet heute ist mein Auto kaputt.",
+          "meaning": "هم نن زما موټر خراب دی."
+        },
+        {
+          "text": "Es war Zahra, die das Problem gelöst hat.",
+          "meaning": "زهرا وه چې ستونزه یې حل کړه."
+        },
+        {
+          "text": "Gerade deshalb müssen wir jetzt handeln.",
+          "meaning": "په همدې دلیل باید اوس اقدام وکړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ausgerechnet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په ځانګړي ډول",
+      "په رښتیا",
+      "هم دا (د تمې پر خلاف)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په ځانګړي ډول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gerade",
+        "in der Tat",
+        "Es war ..., die"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Es war ..., die",
+      "options": [
+        "... وه چې",
+        "هم دا (د تمې پر خلاف)",
+        "په ځانګړي ډول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ausgerechnet heute ist mein Auto kaputt.» یعنې «زهرا وه چې ستونزه یې حل کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ausgerechnet heute ist mein Auto kaputt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gerade deshalb müssen wir jetzt handeln.» یعنې «په همدې دلیل باید اوس اقدام وکړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gerade deshalb müssen wir jetzt handeln.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «په رښتیا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "in der tat"
+      ]
+    }
+  ]
+}

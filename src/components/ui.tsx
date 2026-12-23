@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useStore, goalOf, xpToday } from "../store";
-import { UI } from "../i18n/ui";
+import { uiFor } from "../i18n/ui";
 import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
 import { kidForImage } from "../mascot";
@@ -59,7 +59,8 @@ export function GoalRing({ size = 44 }: { size?: number }) {
 }
 
 export function useLang() { return useStore((s) => s.language) ?? "fa"; }
-export function useT() { return UI[useLang()]; }
+/** The interface words in the learner's language, naming the language their course teaches (English or German). */
+export function useT() { const lang = useLang(), course = useStore((s) => s.course); return uiFor(lang, course); }
 /** The current course, or null while its lessons are still loading (with an error flag and a retry). */
 export function useCourse(): { course: Course | null; failed: boolean; retry(): void } {
   const lang = useLang(), id = useStore((s) => s.course);

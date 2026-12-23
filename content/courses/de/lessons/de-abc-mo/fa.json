@@ -1,0 +1,112 @@
+{
+  "title": "M، N، O",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "M «اِم»، N «اِن»، O «اُ». O گاهی کشیده است (Post کوتاه، Oma کشیده).",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "M – Milch",
+      "meaning": "M (اِم): شیر"
+    },
+    {
+      "emoji": "📛",
+      "term": "N – Name",
+      "meaning": "N (اِن): نام"
+    },
+    {
+      "emoji": "🍊",
+      "term": "O – Orange",
+      "meaning": "O (اُ): مالته"
+    },
+    {
+      "emoji": "👩",
+      "term": "M – Mutter",
+      "meaning": "M (اِم): مادر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "M wie Mutter.",
+          "meaning": "M مثل Mutter (مادر)."
+        },
+        {
+          "text": "Die Milch ist frisch.",
+          "meaning": "شیر تازه است."
+        },
+        {
+          "text": "Ich esse eine Orange.",
+          "meaning": "من یک مالته می‌خورم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«M – Milch» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "N (اِن): نام",
+      "O (اُ): مالته",
+      "M (اِم): شیر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«N (اِن): نام» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "O – Orange",
+        "N – Name",
+        "M – Mutter"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "M – Mutter",
+      "options": [
+        "M (اِم): مادر",
+        "M (اِم): شیر",
+        "N (اِن): نام"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«M wie Mutter.» یعنی «شیر تازه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "M wie Mutter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse eine Orange.» یعنی «من یک مالته می‌خورم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich esse eine Orange.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «O (اُ): مالته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "o – orange"
+      ]
+    }
+  ]
+}

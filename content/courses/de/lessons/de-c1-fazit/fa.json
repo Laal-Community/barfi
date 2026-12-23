@@ -1,0 +1,112 @@
+{
+  "title": "نتیجه‌گیری و موضع",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در پایان دلیل‌ها را می‌سنجی و موضع روشن می‌گیری: Meines Erachtens ... ، Alles in allem ... . بعد از Meines Erachtens هم فعل جای دوم است.",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "abwägen",
+      "meaning": "سنجیدن"
+    },
+    {
+      "emoji": "🧭",
+      "term": "Meines Erachtens",
+      "meaning": "به عقیدهٔ من"
+    },
+    {
+      "emoji": "🏁",
+      "term": "das Fazit",
+      "meaning": "نتیجه‌گیری"
+    },
+    {
+      "emoji": "🔭",
+      "term": "künftig",
+      "meaning": "در آینده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Meines Erachtens überwiegen die Vorteile.",
+          "meaning": "به عقیدهٔ من مزایا بیشتر است."
+        },
+        {
+          "text": "Alles in allem ist mein Fazit positiv.",
+          "meaning": "روی هم رفته نتیجه‌گیری من مثبت است."
+        },
+        {
+          "text": "Künftig sollten Schulen mehr in Technik investieren.",
+          "meaning": "در آینده مکتب‌ها باید بیشتر در فناوری سرمایه‌گذاری کنند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«abwägen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "به عقیدهٔ من",
+      "نتیجه‌گیری",
+      "سنجیدن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به عقیدهٔ من» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Fazit",
+        "Meines Erachtens",
+        "künftig"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "künftig",
+      "options": [
+        "در آینده",
+        "سنجیدن",
+        "به عقیدهٔ من"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meines Erachtens überwiegen die Vorteile.» یعنی «روی هم رفته نتیجه‌گیری من مثبت است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Meines Erachtens überwiegen die Vorteile.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Künftig sollten Schulen mehr in Technik investieren.» یعنی «در آینده مکتب‌ها باید بیشتر در فناوری سرمایه‌گذاری کنند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Künftig sollten Schulen mehr in Technik investieren.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «نتیجه‌گیری»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das fazit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "دندې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ښځو دنده معمولاً -in اخلي: Lehrer → Lehrerin. له دندې سره article نه راځي: Ich bin Lehrer.",
+  "concept": [
+    {
+      "emoji": "👨‍🏫",
+      "term": "der Lehrer",
+      "meaning": "ښوونکی"
+    },
+    {
+      "emoji": "👩‍⚕️",
+      "term": "die Ärztin",
+      "meaning": "ډاکټره"
+    },
+    {
+      "emoji": "👨‍🍳",
+      "term": "der Koch",
+      "meaning": "آشپز"
+    },
+    {
+      "emoji": "🛍️",
+      "term": "die Verkäuferin",
+      "meaning": "پلورونکې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Was sind Sie von Beruf?",
+          "meaning": "ستاسې دنده څه ده؟"
+        },
+        {
+          "text": "Ich bin Lehrer.",
+          "meaning": "زه ښوونکی یم."
+        },
+        {
+          "text": "Gulnaz ist Ärztin in Herat.",
+          "meaning": "ګلناز په هرات کې ډاکټره ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Lehrer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ډاکټره",
+      "آشپز",
+      "ښوونکی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ډاکټره» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Ärztin",
+        "der Koch",
+        "die Verkäuferin"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Verkäuferin",
+      "options": [
+        "پلورونکې",
+        "ښوونکی",
+        "ډاکټره"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was sind Sie von Beruf?» یعنې «زه ښوونکی یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was sind Sie von Beruf?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz ist Ärztin in Herat.» یعنې «ګلناز په هرات کې ډاکټره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gulnaz ist Ärztin in Herat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «آشپز»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der koch"
+      ]
+    }
+  ]
+}

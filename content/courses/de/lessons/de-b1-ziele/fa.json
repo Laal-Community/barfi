@@ -1,0 +1,112 @@
+{
+  "title": "هدف‌ها و آرزوها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای آینده: Ich möchte ... / Ich habe vor, ... zu + فعل / Mein Ziel ist es, ... zu + فعل. با zu فعل مصدر به آخر جمله می‌رود.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "das Ziel",
+      "meaning": "هدف"
+    },
+    {
+      "emoji": "🌠",
+      "term": "der Traum",
+      "meaning": "رویا، آرزو"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "vorhaben",
+      "meaning": "قصد داشتن"
+    },
+    {
+      "emoji": "📈",
+      "term": "die Weiterbildung",
+      "meaning": "آموزش تکمیلی، دورهٔ مهارت‌افزایی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mein Ziel ist es, Ärztin zu werden.",
+          "meaning": "هدفم این است که داکتر شوم."
+        },
+        {
+          "text": "Ich habe vor, in Deutschland zu studieren.",
+          "meaning": "قصد دارم در آلمان درس بخوانم."
+        },
+        {
+          "text": "Zaid möchte eine Weiterbildung machen.",
+          "meaning": "زید می‌خواهد یک دورهٔ مهارت‌افزایی بگذراند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Ziel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رویا، آرزو",
+      "هدف",
+      "قصد داشتن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رویا، آرزو» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "vorhaben",
+        "der Traum",
+        "die Weiterbildung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Weiterbildung",
+      "options": [
+        "هدف",
+        "رویا، آرزو",
+        "آموزش تکمیلی، دورهٔ مهارت‌افزایی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Ziel ist es, Ärztin zu werden.» یعنی «قصد دارم در آلمان درس بخوانم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Ziel ist es, Ärztin zu werden.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid möchte eine Weiterbildung machen.» یعنی «زید می‌خواهد یک دورهٔ مهارت‌افزایی بگذراند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid möchte eine Weiterbildung machen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قصد داشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "vorhaben"
+      ]
+    }
+  ]
+}

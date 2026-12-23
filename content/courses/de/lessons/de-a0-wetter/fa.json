@@ -1,0 +1,112 @@
+{
+  "title": "آفتاب، باران، باد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Wetter یعنی هوا (آب‌وهوا). برای هوا آلمانی‌ها es می‌گویند: Es regnet یعنی باران می‌بارد.",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "die Sonne",
+      "meaning": "آفتاب"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "der Regen",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "💨",
+      "term": "der Wind",
+      "meaning": "باد"
+    },
+    {
+      "emoji": "🥶",
+      "term": "kalt",
+      "meaning": "سرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Heute scheint die Sonne.",
+          "meaning": "امروز آفتاب است."
+        },
+        {
+          "text": "Es regnet in Kabul.",
+          "meaning": "در کابل باران می‌بارد."
+        },
+        {
+          "text": "Der Wind ist kalt.",
+          "meaning": "باد سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Sonne» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باران",
+      "باد",
+      "آفتاب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باران» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Wind",
+        "kalt",
+        "der Regen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kalt",
+      "options": [
+        "سرد",
+        "آفتاب",
+        "باران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute scheint die Sonne.» یعنی «در کابل باران می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Heute scheint die Sonne.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Wind ist kalt.» یعنی «باد سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Wind ist kalt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «باد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der wind"
+      ]
+    }
+  ]
+}

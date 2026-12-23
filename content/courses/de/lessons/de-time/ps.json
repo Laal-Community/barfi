@@ -1,0 +1,112 @@
+{
+  "title": "څو بجې دي؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته Wie spät ist es? پام کوه: halb neun یعنې اته نیمې (نیم ساعت نهو ته پاتې).",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Wie spät ist es",
+      "meaning": "څو بجې دي"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "die Uhr",
+      "meaning": "ساعت"
+    },
+    {
+      "emoji": "🌓",
+      "term": "halb",
+      "meaning": "نیم"
+    },
+    {
+      "emoji": "🕒",
+      "term": "das Viertel",
+      "meaning": "پاو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Es ist acht Uhr.",
+          "meaning": "اته بجې دي."
+        },
+        {
+          "text": "Es ist halb neun.",
+          "meaning": "اته نیمې بجې دي."
+        },
+        {
+          "text": "Wie spät ist es, bitte?",
+          "meaning": "مهرباني وکړئ، څو بجې دي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Wie spät ist es» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څو بجې دي",
+      "ساعت",
+      "نیم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساعت» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "halb",
+        "die Uhr",
+        "das Viertel"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Viertel",
+      "options": [
+        "پاو",
+        "څو بجې دي",
+        "ساعت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es ist acht Uhr.» یعنې «اته نیمې بجې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Es ist acht Uhr.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie spät ist es, bitte?» یعنې «مهرباني وکړئ، څو بجې دي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie spät ist es, bitte?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نیم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "halb"
+      ]
+    }
+  ]
+}

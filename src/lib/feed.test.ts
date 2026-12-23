@@ -51,7 +51,7 @@ describe("feed: which moments become posts", () => {
     expect(done[0].meta).toEqual({ course: "en" });
   });
   it("posts nothing when nothing changed", () => {
-    const s = snap({ streak: 40, level: 12, xp: 3000, achievements: ["xp100"], sections: ["code:0"], courses: ["ds"] });
+    const s = snap({ streak: 40, level: 12, xp: 3000, achievements: ["xp100"], sections: ["code:0"], courses: ["de"] });
     expect(feedEvents(s, s, DAY)).toEqual([]);
   });
 });

@@ -1,0 +1,112 @@
+{
+  "title": "جامعه و اخلاق",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای بحث اجتماعی اسم‌های انتزاعی لازم است که اغلب با -ung، -heit و -keit ساخته می‌شوند و همیشه die هستند: die Verantwortung، die Gerechtigkeit.",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "die Gerechtigkeit",
+      "meaning": "عدالت"
+    },
+    {
+      "emoji": "👵",
+      "term": "der demografische Wandel",
+      "meaning": "تغییر ترکیب جمعیت"
+    },
+    {
+      "emoji": "🧭",
+      "term": "ethisch vertretbar",
+      "meaning": "از نظر اخلاقی قابل دفاع"
+    },
+    {
+      "emoji": "🌍",
+      "term": "die Verantwortung",
+      "meaning": "مسئولیت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Bildung ist eine Frage der Gerechtigkeit.",
+          "meaning": "آموزش مسئلهٔ عدالت است."
+        },
+        {
+          "text": "Ist das ethisch vertretbar?",
+          "meaning": "آیا این از نظر اخلاقی قابل دفاع است؟"
+        },
+        {
+          "text": "Wir tragen Verantwortung für die nächste Generation.",
+          "meaning": "ما در برابر نسل بعدی مسئولیت داریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Gerechtigkeit» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تغییر ترکیب جمعیت",
+      "عدالت",
+      "از نظر اخلاقی قابل دفاع"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تغییر ترکیب جمعیت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ethisch vertretbar",
+        "die Verantwortung",
+        "der demografische Wandel"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Verantwortung",
+      "options": [
+        "عدالت",
+        "مسئولیت",
+        "تغییر ترکیب جمعیت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildung ist eine Frage der Gerechtigkeit.» یعنی «آیا این از نظر اخلاقی قابل دفاع است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bildung ist eine Frage der Gerechtigkeit.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir tragen Verantwortung für die nächste Generation.» یعنی «ما در برابر نسل بعدی مسئولیت داریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir tragen Verantwortung für die nächste Generation.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «از نظر اخلاقی قابل دفاع»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ethisch vertretbar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "هوا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای هوا فاعل es است: es regnet (باران می‌بارد)، es schneit (برف می‌بارد)، es ist kalt.",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "die Sonne",
+      "meaning": "آفتاب"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "der Regen",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "❄️",
+      "term": "der Schnee",
+      "meaning": "برف"
+    },
+    {
+      "emoji": "🌤️",
+      "term": "das Wetter",
+      "meaning": "هوا (آب و هوا)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wie ist das Wetter heute?",
+          "meaning": "امروز هوا چطور است؟"
+        },
+        {
+          "text": "Es regnet in Hamburg.",
+          "meaning": "در هامبورگ باران می‌بارد."
+        },
+        {
+          "text": "In Kabul schneit es.",
+          "meaning": "در کابل برف می‌بارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Sonne» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باران",
+      "آفتاب",
+      "برف"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باران» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Regen",
+        "der Schnee",
+        "das Wetter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Wetter",
+      "options": [
+        "هوا (آب و هوا)",
+        "آفتاب",
+        "باران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie ist das Wetter heute?» یعنی «در هامبورگ باران می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie ist das Wetter heute?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Kabul schneit es.» یعنی «در کابل برف می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In Kabul schneit es.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «برف»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der schnee"
+      ]
+    }
+  ]
+}

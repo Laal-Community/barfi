@@ -1,0 +1,112 @@
+{
+  "title": "کار او زده کړه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د خپل تېر کار او زده کړې په اړه په Perfekt خبرې وکړه: Ich habe eine Ausbildung gemacht. دنده له als سره راځي: Ich arbeite als Koch. die Stelle یعنې د کار ځای (دنده).",
+  "concept": [
+    {
+      "emoji": "🎓",
+      "term": "die Ausbildung",
+      "meaning": "مسلکي زده کړه"
+    },
+    {
+      "emoji": "💼",
+      "term": "die Stelle",
+      "meaning": "دنده"
+    },
+    {
+      "emoji": "💶",
+      "term": "das Gehalt",
+      "meaning": "معاش"
+    },
+    {
+      "emoji": "📄",
+      "term": "die Bewerbung",
+      "meaning": "د کار غوښتنلیک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe in Kabul eine Ausbildung gemacht.",
+          "meaning": "ما په کابل کې مسلکي زده کړه کړې ده."
+        },
+        {
+          "text": "Ich habe drei Jahre als Koch gearbeitet.",
+          "meaning": "ما درې کاله د آشپز په توګه کار کړی دی."
+        },
+        {
+          "text": "Ich suche eine neue Stelle.",
+          "meaning": "زه نوې دنده لټوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Ausbildung» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دنده",
+      "معاش",
+      "مسلکي زده کړه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دنده» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Stelle",
+        "das Gehalt",
+        "die Bewerbung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Bewerbung",
+      "options": [
+        "مسلکي زده کړه",
+        "دنده",
+        "د کار غوښتنلیک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe in Kabul eine Ausbildung gemacht.» یعنې «ما درې کاله د آشپز په توګه کار کړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe in Kabul eine Ausbildung gemacht.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich suche eine neue Stelle.» یعنې «زه نوې دنده لټوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich suche eine neue Stelle.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «معاش»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das gehalt"
+      ]
+    }
+  ]
+}

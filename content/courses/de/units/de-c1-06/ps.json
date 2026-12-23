@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: د نړۍ په اړه بحث",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Gerechtigkeit",
+        "عدالت"
+      ],
+      [
+        "die Studie",
+        "مطالعه"
+      ],
+      [
+        "die Berichterstattung",
+        "خبري پوښښ"
+      ],
+      [
+        "der demografische Wandel",
+        "د نفوس د جوړښت بدلون"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دروغجن خبرونه په انټرنېټ کې ژر خپرېږي.»",
+    "order": [
+      "Falschmeldungen",
+      "verbreiten",
+      "sich",
+      "schnell",
+      "im",
+      "Netz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der demografische Wandel» څه مانا لري؟",
+      "speak": "der demografische Wandel",
+      "options": [
+        "له اخلاقي پلوه د دفاع وړ",
+        "د نفوس د جوړښت بدلون",
+        "مسؤلیت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مسؤلیت» په الماني کوم دی؟",
+      "options": [
+        "die Gerechtigkeit",
+        "ethisch vertretbar",
+        "die Verantwortung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Ergebnisse» څه مانا لري؟",
+      "speak": "die Ergebnisse",
+      "options": [
+        "پایلې",
+        "فرضیه",
+        "په شواهدو ثابتول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په شواهدو ثابتول» په الماني کوم دی؟",
+      "options": [
+        "die Studie",
+        "die Hypothese",
+        "belegen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Falschmeldung» څه مانا لري؟",
+      "speak": "die Falschmeldung",
+      "options": [
+        "دروغجن خبر",
+        "رسنیز سواد",
+        "د بیان آزادي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د بیان آزادي» په الماني کوم دی؟",
+      "options": [
+        "die Berichterstattung",
+        "die Medienkompetenz",
+        "die Meinungsfreiheit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Medienkompetenz sollte in der Schule gelehrt werden.» یعنې «رسنیز سواد باید په ښوونځي کې وښودل شي.».",
+      "speak": "Medienkompetenz sollte in der Schule gelehrt werden.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildung ist eine Frage der Gerechtigkeit.» یعنې «موږ د راتلونکي نسل په وړاندې مسؤلیت لرو.».",
+      "speak": "Bildung ist eine Frage der Gerechtigkeit.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مطالعه»",
+      "answer": [
+        "die studie"
+      ]
+    }
+  ]
+}

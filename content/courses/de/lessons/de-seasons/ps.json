@@ -1,0 +1,112 @@
+{
+  "title": "موسمونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "څلور واړه موسمونه der دي. «په ... موسم کې» کېږي im: im Sommer.",
+  "concept": [
+    {
+      "emoji": "🌸",
+      "term": "der Frühling",
+      "meaning": "پسرلی"
+    },
+    {
+      "emoji": "🌞",
+      "term": "der Sommer",
+      "meaning": "اوړی"
+    },
+    {
+      "emoji": "🍂",
+      "term": "der Herbst",
+      "meaning": "منی"
+    },
+    {
+      "emoji": "⛄",
+      "term": "der Winter",
+      "meaning": "ژمی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Im Sommer ist es heiß.",
+          "meaning": "په اوړي کې ګرمي وي."
+        },
+        {
+          "text": "Der Winter in Kabul ist kalt.",
+          "meaning": "د کابل ژمی سوړ دی."
+        },
+        {
+          "text": "Im Herbst fallen die Blätter.",
+          "meaning": "په مني کې پاڼې رژېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Frühling» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اوړی",
+      "پسرلی",
+      "منی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اوړی» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Sommer",
+        "der Herbst",
+        "der Winter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Winter",
+      "options": [
+        "پسرلی",
+        "اوړی",
+        "ژمی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Sommer ist es heiß.» یعنې «د کابل ژمی سوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Im Sommer ist es heiß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Herbst fallen die Blätter.» یعنې «په مني کې پاڼې رژېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Im Herbst fallen die Blätter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «منی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der herbst"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "هیله او مشوره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هیله: Ich wünschte, ... / Wenn ... doch nur ...! له Konjunktiv II فعل سره. مشوره: Du solltest ... (د sollen Konjunktiv II).",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "Ich wünschte",
+      "meaning": "کاشکې"
+    },
+    {
+      "emoji": "✨",
+      "term": "wenn doch nur",
+      "meaning": "که یوازې ... وای"
+    },
+    {
+      "emoji": "👉",
+      "term": "Du solltest",
+      "meaning": "ته باید ... (مشوره)"
+    },
+    {
+      "emoji": "🫶",
+      "term": "Ich würde gern",
+      "meaning": "زړه مې غوښتل چې ..."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich wünschte, ich könnte besser schlafen.",
+          "meaning": "کاشکې ښه ویده کېدای شوای."
+        },
+        {
+          "text": "Wenn ich doch nur mehr Geld hätte!",
+          "meaning": "که یوازې ډېرې پیسې مې درلودای!"
+        },
+        {
+          "text": "Du solltest mehr Wasser trinken.",
+          "meaning": "ته باید ډېرې اوبه وڅښې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ich wünschte» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "که یوازې ... وای",
+      "ته باید ... (مشوره)",
+      "کاشکې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«که یوازې ... وای» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Du solltest",
+        "wenn doch nur",
+        "Ich würde gern"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich würde gern",
+      "options": [
+        "کاشکې",
+        "زړه مې غوښتل چې ...",
+        "که یوازې ... وای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich wünschte, ich könnte besser schlafen.» یعنې «که یوازې ډېرې پیسې مې درلودای!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich wünschte, ich könnte besser schlafen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Du solltest mehr Wasser trinken.» یعنې «ته باید ډېرې اوبه وڅښې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Du solltest mehr Wasser trinken.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ته باید ... (مشوره)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "du solltest"
+      ]
+    }
+  ]
+}

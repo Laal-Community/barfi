@@ -1,0 +1,112 @@
+{
+  "title": "در صنف",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "معلم مرد der Lehrer و معلم زن die Lehrerin است. بیشتر شغل‌ها برای زن -in می‌گیرند.",
+  "concept": [
+    {
+      "emoji": "👨‍🏫",
+      "term": "der Lehrer",
+      "meaning": "معلم (مرد)"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "die Lehrerin",
+      "meaning": "معلم (زن)"
+    },
+    {
+      "emoji": "🧑‍🎓",
+      "term": "der Schüler",
+      "meaning": "شاگرد"
+    },
+    {
+      "emoji": "⬛",
+      "term": "die Tafel",
+      "meaning": "تخته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Lehrerin heißt Frau Aida.",
+          "meaning": "نام معلم خانم آیدا است."
+        },
+        {
+          "text": "Ich bin Schüler.",
+          "meaning": "من شاگرد هستم."
+        },
+        {
+          "text": "Das Wort ist an der Tafel.",
+          "meaning": "کلمه روی تخته است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Lehrer» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "معلم (زن)",
+      "معلم (مرد)",
+      "شاگرد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«معلم (زن)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Schüler",
+        "die Lehrerin",
+        "die Tafel"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Tafel",
+      "options": [
+        "تخته",
+        "معلم (مرد)",
+        "معلم (زن)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Lehrerin heißt Frau Aida.» یعنی «من شاگرد هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Lehrerin heißt Frau Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Wort ist an der Tafel.» یعنی «کلمه روی تخته است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Wort ist an der Tafel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شاگرد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der schüler"
+      ]
+    }
+  ]
+}

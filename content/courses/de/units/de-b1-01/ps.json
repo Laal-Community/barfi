@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ژوند تجربې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Ich bin gereist",
+        "سفر مې کړی دی"
+      ],
+      [
+        "war",
+        "و"
+      ],
+      [
+        "seit",
+        "له ... راهیسې"
+      ],
+      [
+        "Ich habe gelernt",
+        "ما زده کړي دي"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «درې میاشتې کېږي چې الماني زده کوم.»",
+    "order": [
+      "Ich",
+      "lerne",
+      "seit",
+      "drei",
+      "Monaten",
+      "Deutsch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Ich habe gelernt» څه مانا لري؟",
+      "speak": "Ich habe gelernt",
+      "options": [
+        "کډه کول",
+        "ما زده کړي دي",
+        "تجربه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تجربه» په الماني کوم دی؟",
+      "options": [
+        "die Erfahrung",
+        "Ich bin gereist",
+        "umziehen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hatte» څه مانا لري؟",
+      "speak": "hatte",
+      "options": [
+        "درلود",
+        "وکړای شو",
+        "مجبور و"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مجبور و» په الماني کوم دی؟",
+      "options": [
+        "musste",
+        "war",
+        "konnte"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«vor» څه مانا لري؟",
+      "speak": "vor",
+      "options": [
+        "له یو کال راهیسې",
+        "... مخکې",
+        "دوه اونۍ مخکې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوه اونۍ مخکې» په الماني کوم دی؟",
+      "options": [
+        "seit",
+        "vor zwei Wochen",
+        "seit einem Jahr"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad ist vor einer Woche angekommen.» یعنې «سعد یوه اونۍ مخکې راورسېد.».",
+      "speak": "Saad ist vor einer Woche angekommen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin nach Berlin gefahren.» یعنې «موږ تېر کال کډه وکړه.».",
+      "speak": "Ich bin nach Berlin gefahren.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «و»",
+      "answer": [
+        "war"
+      ]
+    }
+  ]
+}

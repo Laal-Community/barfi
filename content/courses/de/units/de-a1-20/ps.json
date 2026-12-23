@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: کار او دنده",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Lehrer",
+        "ښوونکی"
+      ],
+      [
+        "arbeiten",
+        "کار کول"
+      ],
+      [
+        "das Büro",
+        "دفتر"
+      ],
+      [
+        "die Ärztin",
+        "ډاکټره"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دفتر په لومړي پوړ کې دی.»",
+    "order": [
+      "Das",
+      "Büro",
+      "ist",
+      "im",
+      "ersten",
+      "Stock."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Ärztin» څه مانا لري؟",
+      "speak": "die Ärztin",
+      "options": [
+        "ډاکټره",
+        "آشپز",
+        "پلورونکې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پلورونکې» په الماني کوم دی؟",
+      "options": [
+        "der Lehrer",
+        "die Verkäuferin",
+        "der Koch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«schreiben» څه مانا لري؟",
+      "speak": "schreiben",
+      "options": [
+        "لیکل",
+        "ټیلیفون کول",
+        "مرسته کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مرسته کول» په الماني کوم دی؟",
+      "options": [
+        "helfen",
+        "arbeiten",
+        "telefonieren"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Drucker» څه مانا لري؟",
+      "speak": "der Drucker",
+      "options": [
+        "همکار",
+        "مشر",
+        "پرنټر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مشر» په الماني کوم دی؟",
+      "options": [
+        "das Büro",
+        "der Chef",
+        "der Kollege"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Kollege kommt um neun.» یعنې «زما همکار په نهو بجو راځي.».",
+      "speak": "Mein Kollege kommt um neun.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was sind Sie von Beruf?» یعنې «ګلناز په هرات کې ډاکټره ده.».",
+      "speak": "Was sind Sie von Beruf?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کار کول»",
+      "answer": [
+        "arbeiten"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "Perfekt فعل‌های باقاعده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل باقاعده: ge + ریشه + t. در فعل جداشدنی ge وسط می‌آید: einkaufen → eingekauft. فعل‌های be- و ver- ge نمی‌گیرند: besuchen → besucht.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "gearbeitet",
+      "meaning": "کار کرده"
+    },
+    {
+      "emoji": "🛒",
+      "term": "eingekauft",
+      "meaning": "خرید کرده"
+    },
+    {
+      "emoji": "🧹",
+      "term": "aufgeräumt",
+      "meaning": "جمع و جور کرده"
+    },
+    {
+      "emoji": "👵",
+      "term": "besucht",
+      "meaning": "دیدن کرده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe gestern lange gearbeitet.",
+          "meaning": "دیروز تا دیر کار کردم."
+        },
+        {
+          "text": "Wir haben im Supermarkt eingekauft.",
+          "meaning": "ما از سوپرمارکیت خرید کردیم."
+        },
+        {
+          "text": "Hast du dein Zimmer aufgeräumt?",
+          "meaning": "اتاقت را جمع و جور کردی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gearbeitet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خرید کرده",
+      "کار کرده",
+      "جمع و جور کرده"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خرید کرده» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "aufgeräumt",
+        "besucht",
+        "eingekauft"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "besucht",
+      "options": [
+        "کار کرده",
+        "خرید کرده",
+        "دیدن کرده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe gestern lange gearbeitet.» یعنی «ما از سوپرمارکیت خرید کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe gestern lange gearbeitet.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hast du dein Zimmer aufgeräumt?» یعنی «اتاقت را جمع و جور کردی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hast du dein Zimmer aufgeräumt?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «جمع و جور کرده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "aufgeräumt"
+      ]
+    }
+  ]
+}

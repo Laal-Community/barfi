@@ -31,7 +31,7 @@ for (const course of readdirSync(join(root, "courses"))) {
           const r = UnitFileSchema.parse(read(join(root, "courses", course, "units", u.id, `${lang}.json`))).review;
           expect(r.orderTitle.trim(), `${u.id}/${lang}: missing prompt`).not.toBe("");
           expect(r.order.length).toBeGreaterThanOrEqual(2);
-          if (course === "en") expect(oneSentence(r.order.join(" ")), `${u.id}/${lang}: ${r.order.join(" ")}`).toBe(true);
+          if (course === "en" || course === "de") expect(oneSentence(r.order.join(" ")), `${u.id}/${lang}: ${r.order.join(" ")}`).toBe(true);
           else expect(new Set(r.order).size, `${u.id}/${lang}: repeated step makes two valid orders`).toBe(r.order.length);
         }
       });
@@ -54,5 +54,7 @@ describe("word-order guards", () => {
     expect(oneSentence("Dear Mr. Karimi,")).toBe(true);
     expect(oneSentence("Good morning, teacher.")).toBe(true);
     expect(oneSentence("Hi. Thank you.")).toBe(false);
+    expect(oneSentence("Ich mag Obst, z.B. Äpfel.")).toBe(true);
+    expect(oneSentence("Hallo. Wie geht's?")).toBe(false);
   });
 });

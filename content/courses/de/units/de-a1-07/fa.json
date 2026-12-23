@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: خانهٔ من",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Küche",
+        "آشپزخانه"
+      ],
+      [
+        "es gibt",
+        "هست، وجود دارد"
+      ],
+      [
+        "das ist",
+        "این است"
+      ],
+      [
+        "das Bad",
+        "تشناب"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این اتاق من است.»",
+    "order": [
+      "Das",
+      "ist",
+      "mein",
+      "Zimmer."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Bad» یعنی چه؟",
+      "speak": "das Bad",
+      "options": [
+        "اتاق خواب",
+        "اتاق نشیمن",
+        "تشناب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اتاق نشیمن» به آلمانی کدام است؟",
+      "options": [
+        "das Wohnzimmer",
+        "die Küche",
+        "das Schlafzimmer"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kein» یعنی چه؟",
+      "speak": "kein",
+      "options": [
+        "باغچه",
+        "کلکین",
+        "هیچ ... نیست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کلکین» به آلمانی کدام است؟",
+      "options": [
+        "es gibt",
+        "das Fenster",
+        "der Garten"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hier» یعنی چه؟",
+      "speak": "hier",
+      "options": [
+        "این‌جا",
+        "آن‌جا",
+        "این (مذکر)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«این (مذکر)» به آلمانی کدام است؟",
+      "options": [
+        "dieser",
+        "das ist",
+        "dort"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dieser Stuhl ist neu.» یعنی «این چوکی نو است.».",
+      "speak": "Dieser Stuhl ist neu.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mama ist in der Küche.» یعنی «اتاق نشیمن ما روشن است.».",
+      "speak": "Mama ist in der Küche.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «هست، وجود دارد»",
+      "answer": [
+        "es gibt"
+      ]
+    }
+  ]
+}

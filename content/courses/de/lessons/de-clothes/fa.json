@@ -1,0 +1,112 @@
+{
+  "title": "لباس‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "نام لباس‌ها را با آرتیکل یاد بگیر. die Schuhe جمع است.",
+  "concept": [
+    {
+      "emoji": "👔",
+      "term": "das Hemd",
+      "meaning": "پیراهن"
+    },
+    {
+      "emoji": "👖",
+      "term": "die Hose",
+      "meaning": "پتلون"
+    },
+    {
+      "emoji": "👟",
+      "term": "die Schuhe",
+      "meaning": "بوت‌ها"
+    },
+    {
+      "emoji": "🧥",
+      "term": "die Jacke",
+      "meaning": "جاکت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Hemd ist weiß.",
+          "meaning": "پیراهن سفید است."
+        },
+        {
+          "text": "Ich brauche neue Schuhe.",
+          "meaning": "من بوت نو لازم دارم."
+        },
+        {
+          "text": "Die Jacke ist zu groß.",
+          "meaning": "جاکت بسیار کلان است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Hemd» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پتلون",
+      "بوت‌ها",
+      "پیراهن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پتلون» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Hose",
+        "die Schuhe",
+        "die Jacke"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Jacke",
+      "options": [
+        "جاکت",
+        "پیراهن",
+        "پتلون"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Hemd ist weiß.» یعنی «من بوت نو لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Hemd ist weiß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Jacke ist zu groß.» یعنی «جاکت بسیار کلان است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Jacke ist zu groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بوت‌ها»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die schuhe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "سلام و خداحافظ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Hallo یعنی سلام. Guten Morgen برای صبح، Guten Tag برای روز و Tschüss برای خداحافظی دوستانه است.",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Hallo",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Guten Morgen",
+      "meaning": "صبح بخیر"
+    },
+    {
+      "emoji": "☀️",
+      "term": "Guten Tag",
+      "meaning": "روز بخیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Tschüss",
+      "meaning": "خداحافظ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Hallo, ich bin Farid.",
+          "meaning": "سلام، من فرید هستم."
+        },
+        {
+          "text": "Guten Morgen, Frau Ahmadi!",
+          "meaning": "صبح بخیر، خانم احمدی!"
+        },
+        {
+          "text": "Tschüss, bis morgen!",
+          "meaning": "خداحافظ، تا فردا!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hallo» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سلام",
+      "صبح بخیر",
+      "روز بخیر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صبح بخیر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Guten Tag",
+        "Guten Morgen",
+        "Tschüss"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Tschüss",
+      "options": [
+        "سلام",
+        "خداحافظ",
+        "صبح بخیر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Farid.» یعنی «صبح بخیر، خانم احمدی!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hallo, ich bin Farid.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tschüss, bis morgen!» یعنی «خداحافظ، تا فردا!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Tschüss, bis morgen!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «روز بخیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "guten tag"
+      ]
+    }
+  ]
+}

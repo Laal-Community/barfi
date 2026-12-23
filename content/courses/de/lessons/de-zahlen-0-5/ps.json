@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۰ تر ۵",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "null (۰)، eins (۱)، zwei (۲)، drei (۳)، vier (۴)، fünf (۵). کله چې د نوم مخکې راشي، eins په ein یا eine بدلېږي.",
+  "concept": [
+    {
+      "emoji": "0️⃣",
+      "term": "null",
+      "meaning": "صفر"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "eins",
+      "meaning": "یو"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "drei",
+      "meaning": "درې"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "fünf",
+      "meaning": "پنځه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe zwei Brüder.",
+          "meaning": "زه دوه وروڼه لرم."
+        },
+        {
+          "text": "Wir sind vier Kinder.",
+          "meaning": "موږ څلور ماشومان یو."
+        },
+        {
+          "text": "Eins, zwei, drei!",
+          "meaning": "یو، دوه، درې!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«null» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یو",
+      "صفر",
+      "درې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یو» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "drei",
+        "fünf",
+        "eins"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "fünf",
+      "options": [
+        "صفر",
+        "یو",
+        "پنځه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Brüder.» یعنې «موږ څلور ماشومان یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe zwei Brüder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eins, zwei, drei!» یعنې «یو، دوه، درې!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Eins, zwei, drei!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «درې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "drei"
+      ]
+    }
+  ]
+}

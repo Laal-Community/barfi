@@ -1,0 +1,112 @@
+{
+  "title": "ساختار متن نظر در فورم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در سطح C1 متن نظر برای یک فورم با لحن خنثی نوشته می‌شود: مقدمه (موضوع)، استدلال با مثال، جمع‌بندی. کلمهٔ پیوندی جای اول را می‌گیرد و فعل بعدش می‌آید.",
+  "concept": [
+    {
+      "emoji": "🚪",
+      "term": "Zunächst möchte ich",
+      "meaning": "نخست می‌خواهم"
+    },
+    {
+      "emoji": "➕",
+      "term": "Darüber hinaus",
+      "meaning": "علاوه بر این"
+    },
+    {
+      "emoji": "↔️",
+      "term": "Im Gegensatz dazu",
+      "meaning": "برخلاف آن"
+    },
+    {
+      "emoji": "🏁",
+      "term": "Zusammenfassend lässt sich sagen",
+      "meaning": "به طور خلاصه می‌توان گفت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Zunächst möchte ich das Problem kurz beschreiben.",
+          "meaning": "نخست می‌خواهم مشکل را کوتاه شرح دهم."
+        },
+        {
+          "text": "Darüber hinaus spielt die Familie eine wichtige Rolle.",
+          "meaning": "علاوه بر این، خانواده نقش مهمی دارد."
+        },
+        {
+          "text": "Zusammenfassend lässt sich sagen, dass beide Modelle Vorteile haben.",
+          "meaning": "به طور خلاصه می‌توان گفت که هر دو مدل مزیت دارند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Zunächst möchte ich» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "علاوه بر این",
+      "برخلاف آن",
+      "نخست می‌خواهم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«علاوه بر این» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Im Gegensatz dazu",
+        "Darüber hinaus",
+        "Zusammenfassend lässt sich sagen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zusammenfassend lässt sich sagen",
+      "options": [
+        "نخست می‌خواهم",
+        "علاوه بر این",
+        "به طور خلاصه می‌توان گفت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zunächst möchte ich das Problem kurz beschreiben.» یعنی «علاوه بر این، خانواده نقش مهمی دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zunächst möchte ich das Problem kurz beschreiben.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zusammenfassend lässt sich sagen, dass beide Modelle Vorteile haben.» یعنی «به طور خلاصه می‌توان گفت که هر دو مدل مزیت دارند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zusammenfassend lässt sich sagen, dass beide Modelle Vorteile haben.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «برخلاف آن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "im gegensatz dazu"
+      ]
+    }
+  ]
+}

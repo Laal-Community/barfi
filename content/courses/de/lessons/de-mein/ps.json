@@ -1,0 +1,112 @@
+{
+  "title": "زما، ستا",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "mein یعنې «زما» او dein یعنې «ستا». له die نوم او جمع سره e اخلي: mein Bruder، meine Schwester، meine Eltern.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "mein",
+      "meaning": "زما"
+    },
+    {
+      "emoji": "🙋‍♀️",
+      "term": "meine",
+      "meaning": "زما (له die سره)"
+    },
+    {
+      "emoji": "👉",
+      "term": "dein",
+      "meaning": "ستا"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "die Familie",
+      "meaning": "کورنۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Meine Familie ist groß.",
+          "meaning": "زما کورنۍ لویه ده."
+        },
+        {
+          "text": "Wo ist dein Vater?",
+          "meaning": "پلار دې چېرته دی؟"
+        },
+        {
+          "text": "Mein Onkel wohnt in Hamburg.",
+          "meaning": "تره مې په هامبورګ کې اوسېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mein» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زما",
+      "زما (له die سره)",
+      "ستا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زما (له die سره)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "meine",
+        "dein",
+        "die Familie"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Familie",
+      "options": [
+        "زما",
+        "زما (له die سره)",
+        "کورنۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Familie ist groß.» یعنې «پلار دې چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Familie ist groß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Onkel wohnt in Hamburg.» یعنې «تره مې په هامبورګ کې اوسېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Onkel wohnt in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ستا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "dein"
+      ]
+    }
+  ]
+}

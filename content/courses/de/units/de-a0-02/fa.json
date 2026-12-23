@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های J تا R",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "J – Junge",
+        "J (یوت): پسر"
+      ],
+      [
+        "M – Milch",
+        "M (اِم): شیر"
+      ],
+      [
+        "P – Pass",
+        "P (پې): پاسپورت"
+      ],
+      [
+        "K – Katze",
+        "K (کا): پشک"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «Q مثل Qualität (کیفیت).»",
+    "order": [
+      "Q",
+      "wie",
+      "Qualität."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«K – Katze» یعنی چه؟",
+      "speak": "K – Katze",
+      "options": [
+        "L (اِل): چراغ",
+        "K (کا): قهوه",
+        "K (کا): پشک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«K (کا): قهوه» به آلمانی کدام است؟",
+      "options": [
+        "J – Junge",
+        "K – Kaffee",
+        "L – Lampe"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N – Name» یعنی چه؟",
+      "speak": "N – Name",
+      "options": [
+        "N (اِن): نام",
+        "O (اُ): مالته",
+        "M (اِم): مادر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M (اِم): مادر» به آلمانی کدام است؟",
+      "options": [
+        "M – Mutter",
+        "M – Milch",
+        "O – Orange"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q – Qualität» یعنی چه؟",
+      "speak": "Q – Qualität",
+      "options": [
+        "R (اِر): گل گلاب",
+        "R (اِر): باران",
+        "Q (کو): کیفیت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R (اِر): باران» به آلمانی کدام است؟",
+      "options": [
+        "P – Pass",
+        "R – Rose",
+        "R – Regen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Rose ist rot.» یعنی «گل گلاب سرخ است.».",
+      "speak": "Die Rose ist rot.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«J wie Junge.» یعنی «پشک این‌جاست.».",
+      "speak": "J wie Junge.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «M (اِم): شیر»",
+      "answer": [
+        "m – milch"
+      ]
+    }
+  ]
+}

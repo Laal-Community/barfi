@@ -1,0 +1,112 @@
+{
+  "title": "sch، ch، sp او st",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sch د «ش» په شان دی. ch له a، o، u وروسته د «خ» په شان دی. د کلمې په سر کې sp د «شپ» او st د «شت» په شان لوستل کېږي.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "sch – Schule",
+      "meaning": "sch: ښوونځی"
+    },
+    {
+      "emoji": "📖",
+      "term": "ch – Buch",
+      "meaning": "ch: کتاب"
+    },
+    {
+      "emoji": "🎲",
+      "term": "sp – Spiel",
+      "meaning": "sp: لوبه"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "st – Stadt",
+      "meaning": "st: ښار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Schule ist in Kabul.",
+          "meaning": "ښوونځی په کابل کې دی."
+        },
+        {
+          "text": "Das Buch ist gut.",
+          "meaning": "کتاب ښه دی."
+        },
+        {
+          "text": "Die Stadt ist groß.",
+          "meaning": "ښار لوی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sch – Schule» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ch: کتاب",
+      "sp: لوبه",
+      "sch: ښوونځی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ch: کتاب» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sp – Spiel",
+        "ch – Buch",
+        "st – Stadt"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "st – Stadt",
+      "options": [
+        "sch: ښوونځی",
+        "ch: کتاب",
+        "st: ښار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Schule ist in Kabul.» یعنې «کتاب ښه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Schule ist in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Stadt ist groß.» یعنې «ښار لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Stadt ist groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «sp: لوبه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sp – spiel"
+      ]
+    }
+  ]
+}

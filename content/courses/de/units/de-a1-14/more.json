@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Mein Kopf tut weh.",
+      "meaning": {
+        "fa": "سرم درد می‌کند.",
+        "ps": "سر مې خوږېږي."
+      },
+      "wrong": [
+        "Mein Kopf tun weh.",
+        "Mein Kopf tust weh."
+      ]
+    },
+    {
+      "text": "Ich bin heute sehr müde.",
+      "meaning": {
+        "fa": "من امروز خیلی خسته هستم.",
+        "ps": "زه نن ډېر ستړی یم."
+      },
+      "wrong": [
+        "Ich ist heute sehr müde.",
+        "Ich bist heute sehr müde."
+      ]
+    },
+    {
+      "text": "Der Arzt gibt mir ein Medikament.",
+      "meaning": {
+        "fa": "داکتر به من دوا می‌دهد.",
+        "ps": "ډاکټر ما ته درمل راکوي."
+      },
+      "wrong": [
+        "Der Arzt gebe mir ein Medikament.",
+        "Der Arzt geben mir ein Medikament."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Barfi ist heute krank.",
+      "Er hat Fieber und sein Bauch tut weh.",
+      "Er geht mit seiner Mutter zum Arzt.",
+      "Der Arzt sagt: Trink viel Wasser und schlaf gut.",
+      "Morgen ist Barfi wieder glücklich."
+    ],
+    "questions": [
+      {
+        "prompt": "Was hat Barfi?",
+        "options": [
+          "Fieber",
+          "Hunger",
+          "Zeit"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Mit wem geht Barfi zum Arzt?",
+        "options": [
+          "Mit seinem Vater",
+          "Mit seiner Mutter",
+          "Mit Farid"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was sagt der Arzt?",
+        "options": [
+          "Iss viel Fleisch",
+          "Trink viel Wasser",
+          "Spiel Fußball"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

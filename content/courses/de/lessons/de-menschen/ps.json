@@ -1,0 +1,112 @@
+{
+  "title": "سړی، ښځه او ماشوم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هر الماني نوم یو حرف تعریف لري: der (نارینه)، die (ښځینه)، das (نه نارینه نه ښځینه). نوم تل له der، die یا das سره زده کړه.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "der Mann",
+      "meaning": "سړی"
+    },
+    {
+      "emoji": "👩",
+      "term": "die Frau",
+      "meaning": "ښځه"
+    },
+    {
+      "emoji": "🧒",
+      "term": "das Kind",
+      "meaning": "ماشوم"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "der Freund",
+      "meaning": "ملګری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Der Mann ist groß.",
+          "meaning": "سړی جګ دی."
+        },
+        {
+          "text": "Das Kind spielt.",
+          "meaning": "ماشوم لوبې کوي."
+        },
+        {
+          "text": "Zaid ist mein Freund.",
+          "meaning": "زید زما ملګری دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Mann» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سړی",
+      "ښځه",
+      "ماشوم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښځه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Frau",
+        "das Kind",
+        "der Freund"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Freund",
+      "options": [
+        "ملګری",
+        "سړی",
+        "ښځه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Mann ist groß.» یعنې «ماشوم لوبې کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Mann ist groß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid ist mein Freund.» یعنې «زید زما ملګری دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid ist mein Freund.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ماشوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das kind"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "بیه یې څو ده؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بیه وپوښته: Wie viel kostet ...? د جمع لپاره kosten وايي: Die Äpfel kosten zwei Euro.",
+  "concept": [
+    {
+      "emoji": "💶",
+      "term": "Wie viel kostet ...?",
+      "meaning": "... په څو دی؟"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "der Preis",
+      "meaning": "بیه"
+    },
+    {
+      "emoji": "💎",
+      "term": "teuer",
+      "meaning": "ګران"
+    },
+    {
+      "emoji": "🪙",
+      "term": "billig",
+      "meaning": "ارزان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wie viel kostet das Hemd?",
+          "meaning": "دا کمیس په څو دی؟"
+        },
+        {
+          "text": "Das ist zu teuer.",
+          "meaning": "دا ډېر ګران دی."
+        },
+        {
+          "text": "Die Äpfel kosten zwei Euro.",
+          "meaning": "مڼې دوه یورو دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Wie viel kostet ...?» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "... په څو دی؟",
+      "بیه",
+      "ګران"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "teuer",
+        "billig",
+        "der Preis"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "billig",
+      "options": [
+        "ارزان",
+        "... په څو دی؟",
+        "بیه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie viel kostet das Hemd?» یعنې «دا ډېر ګران دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie viel kostet das Hemd?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Äpfel kosten zwei Euro.» یعنې «مڼې دوه یورو دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Äpfel kosten zwei Euro.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ګران»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "teuer"
+      ]
+    }
+  ]
+}

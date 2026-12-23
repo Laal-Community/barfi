@@ -1,0 +1,112 @@
+{
+  "title": "پېرل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په دوکان کې په ادب ووایه Ich möchte... (غواړم) او بیه له Was kostet...? سره وپوښته.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "Ich möchte",
+      "meaning": "زه غواړم (په ادب)"
+    },
+    {
+      "emoji": "💶",
+      "term": "Was kostet",
+      "meaning": "بیه یې څو ده"
+    },
+    {
+      "emoji": "🛒",
+      "term": "der Markt",
+      "meaning": "بازار"
+    },
+    {
+      "emoji": "💰",
+      "term": "das Geld",
+      "meaning": "پیسې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich möchte ein Kilo Äpfel.",
+          "meaning": "زه یو کیلو مڼې غواړم."
+        },
+        {
+          "text": "Was kostet das Brot?",
+          "meaning": "ډوډۍ په څو ده؟"
+        },
+        {
+          "text": "Das kostet zwei Euro.",
+          "meaning": "دا دوه یورو کېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ich möchte» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زه غواړم (په ادب)",
+      "بیه یې څو ده",
+      "بازار"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیه یې څو ده» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Markt",
+        "Was kostet",
+        "das Geld"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Geld",
+      "options": [
+        "پیسې",
+        "زه غواړم (په ادب)",
+        "بیه یې څو ده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte ein Kilo Äpfel.» یعنې «ډوډۍ په څو ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich möchte ein Kilo Äpfel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das kostet zwei Euro.» یعنې «دا دوه یورو کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das kostet zwei Euro.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بازار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der markt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: بحث دربارهٔ جهان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Gerechtigkeit",
+        "عدالت"
+      ],
+      [
+        "die Studie",
+        "تحقیق، مطالعه"
+      ],
+      [
+        "die Berichterstattung",
+        "گزارش‌دهی رسانه‌ای"
+      ],
+      [
+        "der demografische Wandel",
+        "تغییر ترکیب جمعیت"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «خبرهای جعلی در انترنت زود پخش می‌شوند.»",
+    "order": [
+      "Falschmeldungen",
+      "verbreiten",
+      "sich",
+      "schnell",
+      "im",
+      "Netz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der demografische Wandel» یعنی چه؟",
+      "speak": "der demografische Wandel",
+      "options": [
+        "از نظر اخلاقی قابل دفاع",
+        "تغییر ترکیب جمعیت",
+        "مسئولیت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مسئولیت» به آلمانی کدام است؟",
+      "options": [
+        "die Gerechtigkeit",
+        "ethisch vertretbar",
+        "die Verantwortung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Ergebnisse» یعنی چه؟",
+      "speak": "die Ergebnisse",
+      "options": [
+        "نتیجه‌ها",
+        "فرضیه",
+        "ثابت کردن (با شواهد)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ثابت کردن (با شواهد)» به آلمانی کدام است؟",
+      "options": [
+        "die Studie",
+        "die Hypothese",
+        "belegen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Falschmeldung» یعنی چه؟",
+      "speak": "die Falschmeldung",
+      "options": [
+        "خبر جعلی",
+        "سواد رسانه‌ای",
+        "آزادی بیان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آزادی بیان» به آلمانی کدام است؟",
+      "options": [
+        "die Berichterstattung",
+        "die Medienkompetenz",
+        "die Meinungsfreiheit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Medienkompetenz sollte in der Schule gelehrt werden.» یعنی «سواد رسانه‌ای باید در مکتب درس داده شود.».",
+      "speak": "Medienkompetenz sollte in der Schule gelehrt werden.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildung ist eine Frage der Gerechtigkeit.» یعنی «ما در برابر نسل بعدی مسئولیت داریم.».",
+      "speak": "Bildung ist eine Frage der Gerechtigkeit.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «تحقیق، مطالعه»",
+      "answer": [
+        "die studie"
+      ]
+    }
+  ]
+}

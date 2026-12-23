@@ -1,0 +1,112 @@
+{
+  "title": "در رستورانت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در رستورانت با ich möchte مؤدبانه سفارش بده. برای پرداخت بگو: Die Rechnung, bitte.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "die Speisekarte",
+      "meaning": "مینو"
+    },
+    {
+      "emoji": "🛎️",
+      "term": "bestellen",
+      "meaning": "سفارش دادن"
+    },
+    {
+      "emoji": "🧾",
+      "term": "die Rechnung",
+      "meaning": "صورت‌حساب"
+    },
+    {
+      "emoji": "🤵",
+      "term": "der Kellner",
+      "meaning": "پیش‌خدمت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Speisekarte, bitte.",
+          "meaning": "مینو، لطفاً."
+        },
+        {
+          "text": "Ich möchte Kabuli Palau bestellen.",
+          "meaning": "می‌خواهم قابلی پلو سفارش بدهم."
+        },
+        {
+          "text": "Die Rechnung, bitte.",
+          "meaning": "صورت‌حساب، لطفاً."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Speisekarte» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سفارش دادن",
+      "صورت‌حساب",
+      "مینو"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سفارش دادن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Rechnung",
+        "der Kellner",
+        "bestellen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Kellner",
+      "options": [
+        "مینو",
+        "سفارش دادن",
+        "پیش‌خدمت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Speisekarte, bitte.» یعنی «می‌خواهم قابلی پلو سفارش بدهم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Speisekarte, bitte.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Rechnung, bitte.» یعنی «صورت‌حساب، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Rechnung, bitte.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «صورت‌حساب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die rechnung"
+      ]
+    }
+  ]
+}

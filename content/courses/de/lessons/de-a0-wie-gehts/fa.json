@@ -1,0 +1,112 @@
+{
+  "title": "حالت چطور است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Wie geht's? یعنی حالت چطور است. جواب بده: gut (خوب) یا nicht so gut (نه چندان خوب). Und dir? یعنی تو چطوری؟",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Wie geht's?",
+      "meaning": "حالت چطور است؟"
+    },
+    {
+      "emoji": "😊",
+      "term": "gut",
+      "meaning": "خوب"
+    },
+    {
+      "emoji": "😞",
+      "term": "schlecht",
+      "meaning": "بد"
+    },
+    {
+      "emoji": "😐",
+      "term": "nicht so gut",
+      "meaning": "نه چندان خوب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wie geht's dir, Farid?",
+          "meaning": "فرید، حالت چطور است؟"
+        },
+        {
+          "text": "Mir geht es gut, danke.",
+          "meaning": "من خوبم، تشکر."
+        },
+        {
+          "text": "Und dir?",
+          "meaning": "و تو؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Wie geht's?» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "حالت چطور است؟",
+      "خوب",
+      "بد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوب» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "schlecht",
+        "gut",
+        "nicht so gut"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "nicht so gut",
+      "options": [
+        "نه چندان خوب",
+        "حالت چطور است؟",
+        "خوب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie geht's dir, Farid?» یعنی «من خوبم، تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie geht's dir, Farid?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Und dir?» یعنی «و تو؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Und dir?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "schlecht"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "تېر وخت له sein سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هغه فعلونه چې له یو ځای بل ځای ته تګ ښيي Perfekt له sein سره جوړوي: Ich bin gegangen. ډېری یې نامنظم Partizip لري (-en).",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "gegangen",
+      "meaning": "تللی"
+    },
+    {
+      "emoji": "🚗",
+      "term": "gefahren",
+      "meaning": "په موټر تللی"
+    },
+    {
+      "emoji": "🏃",
+      "term": "gekommen",
+      "meaning": "راغلی"
+    },
+    {
+      "emoji": "✈️",
+      "term": "geflogen",
+      "meaning": "الوتلی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin nach Hause gegangen.",
+          "meaning": "زه کور ته لاړم."
+        },
+        {
+          "text": "Zahra ist nach Herat gefahren.",
+          "meaning": "زهرا هرات ته لاړه."
+        },
+        {
+          "text": "Wann bist du gekommen?",
+          "meaning": "کله راغلې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gegangen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په موټر تللی",
+      "تللی",
+      "راغلی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په موټر تللی» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gefahren",
+        "gekommen",
+        "geflogen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "geflogen",
+      "options": [
+        "تللی",
+        "الوتلی",
+        "په موټر تللی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin nach Hause gegangen.» یعنې «زهرا هرات ته لاړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin nach Hause gegangen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wann bist du gekommen?» یعنې «کله راغلې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wann bist du gekommen?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «راغلی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gekommen"
+      ]
+    }
+  ]
+}

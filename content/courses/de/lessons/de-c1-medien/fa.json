@@ -1,0 +1,112 @@
+{
+  "title": "رسانه و افکار عمومی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای بحث دربارهٔ رسانه کلمه‌های دقیق لازم است: die Berichterstattung (گزارش‌دهی)، die Falschmeldung (خبر جعلی). معنای ضمنی متن را هم بخوان: نویسنده چه نمی‌گوید؟",
+  "concept": [
+    {
+      "emoji": "📺",
+      "term": "die Berichterstattung",
+      "meaning": "گزارش‌دهی رسانه‌ای"
+    },
+    {
+      "emoji": "🕵️",
+      "term": "die Falschmeldung",
+      "meaning": "خبر جعلی"
+    },
+    {
+      "emoji": "🧠",
+      "term": "die Medienkompetenz",
+      "meaning": "سواد رسانه‌ای"
+    },
+    {
+      "emoji": "📢",
+      "term": "die Meinungsfreiheit",
+      "meaning": "آزادی بیان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Falschmeldungen verbreiten sich schnell im Netz.",
+          "meaning": "خبرهای جعلی در انترنت زود پخش می‌شوند."
+        },
+        {
+          "text": "Medienkompetenz sollte in der Schule gelehrt werden.",
+          "meaning": "سواد رسانه‌ای باید در مکتب درس داده شود."
+        },
+        {
+          "text": "Die Berichterstattung war sehr einseitig.",
+          "meaning": "گزارش‌دهی خیلی یک‌طرفه بود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Berichterstattung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خبر جعلی",
+      "گزارش‌دهی رسانه‌ای",
+      "سواد رسانه‌ای"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خبر جعلی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Falschmeldung",
+        "die Medienkompetenz",
+        "die Meinungsfreiheit"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Meinungsfreiheit",
+      "options": [
+        "آزادی بیان",
+        "گزارش‌دهی رسانه‌ای",
+        "خبر جعلی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Falschmeldungen verbreiten sich schnell im Netz.» یعنی «سواد رسانه‌ای باید در مکتب درس داده شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Falschmeldungen verbreiten sich schnell im Netz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Berichterstattung war sehr einseitig.» یعنی «گزارش‌دهی خیلی یک‌طرفه بود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Berichterstattung war sehr einseitig.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سواد رسانه‌ای»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die medienkompetenz"
+      ]
+    }
+  ]
+}

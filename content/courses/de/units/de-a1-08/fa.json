@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: مکتب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Buch",
+        "کتاب"
+      ],
+      [
+        "die Bücher",
+        "کتاب‌ها"
+      ],
+      [
+        "Mathematik",
+        "ریاضی"
+      ],
+      [
+        "der Kugelschreiber",
+        "قلم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من آلمانی را با علاقه یاد می‌گیرم.»",
+    "order": [
+      "Ich",
+      "lerne",
+      "gern",
+      "Deutsch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Kugelschreiber» یعنی چه؟",
+      "speak": "der Kugelschreiber",
+      "options": [
+        "میز",
+        "معلم (زن)",
+        "قلم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«معلم (زن)» به آلمانی کدام است؟",
+      "options": [
+        "die Lehrerin",
+        "das Buch",
+        "der Tisch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Äpfel» یعنی چه؟",
+      "speak": "die Äpfel",
+      "options": [
+        "سیب‌ها",
+        "خانه‌ها",
+        "کودکان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کودکان» به آلمانی کدام است؟",
+      "options": [
+        "die Bücher",
+        "die Häuser",
+        "die Kinder"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Biologie» یعنی چه؟",
+      "speak": "Biologie",
+      "options": [
+        "زبان انگلیسی",
+        "بیولوژی",
+        "زبان آلمانی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زبان آلمانی» به آلمانی کدام است؟",
+      "options": [
+        "Deutsch",
+        "Mathematik",
+        "Englisch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mathematik ist nicht schwer.» یعنی «ریاضی سخت نیست.».",
+      "speak": "Mathematik ist nicht schwer.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist auf dem Tisch.» یعنی «نام معلم ما خانم نظری است.».",
+      "speak": "Das Buch ist auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کتاب‌ها»",
+      "answer": [
+        "die bücher"
+      ]
+    }
+  ]
+}

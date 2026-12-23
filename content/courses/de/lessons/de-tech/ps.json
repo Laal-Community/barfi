@@ -1,0 +1,112 @@
+{
+  "title": "ساتل، ښکته کول، لټول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټکنالوژۍ فعلونه. herunterladen جلا کېږي: Ich lade die Datei herunter.",
+  "concept": [
+    {
+      "emoji": "💾",
+      "term": "speichern",
+      "meaning": "خوندي کول"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "herunterladen",
+      "meaning": "ښکته کول"
+    },
+    {
+      "emoji": "🔍",
+      "term": "suchen",
+      "meaning": "لټول"
+    },
+    {
+      "emoji": "🔗",
+      "term": "die Seite",
+      "meaning": "انټرنېټي پاڼه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich speichere die Datei.",
+          "meaning": "زه فایل خوندي کوم."
+        },
+        {
+          "text": "Die Seite ist auf Deutsch.",
+          "meaning": "دا پاڼه په الماني ده."
+        },
+        {
+          "text": "Ich lade die Datei herunter.",
+          "meaning": "زه فایل ښکته کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«speichern» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خوندي کول",
+      "ښکته کول",
+      "لټول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښکته کول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "suchen",
+        "herunterladen",
+        "die Seite"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Seite",
+      "options": [
+        "خوندي کول",
+        "انټرنېټي پاڼه",
+        "ښکته کول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich speichere die Datei.» یعنې «دا پاڼه په الماني ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich speichere die Datei.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lade die Datei herunter.» یعنې «زه فایل ښکته کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich lade die Datei herunter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لټول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "suchen"
+      ]
+    }
+  ]
+}

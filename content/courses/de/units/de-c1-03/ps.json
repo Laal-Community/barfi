@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ژبې د خاوندانو په څېر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Schwein haben",
+        "بختور کېدل"
+      ],
+      [
+        "eine Entscheidung treffen",
+        "پرېکړه کول"
+      ],
+      [
+        "eine Frage stellen",
+        "پوښتنه کول"
+      ],
+      [
+        "Tomaten auf den Augen haben",
+        "ښکاره شی نه لیدل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «اجازه ده چې یوه پوښتنه درنه وکړم؟»",
+    "order": [
+      "Darf",
+      "ich",
+      "Ihnen",
+      "eine",
+      "Frage",
+      "stellen?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Tomaten auf den Augen haben» څه مانا لري؟",
+      "speak": "Tomaten auf den Augen haben",
+      "options": [
+        "چاته د بریا هیله کول",
+        "له ډېرو جزییاتو اصل نه لیدل",
+        "ښکاره شی نه لیدل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«له ډېرو جزییاتو اصل نه لیدل» په الماني کوم دی؟",
+      "options": [
+        "Schwein haben",
+        "jemandem die Daumen drücken",
+        "den Wald vor lauter Bäumen nicht sehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«in Betracht ziehen» څه مانا لري؟",
+      "speak": "in Betracht ziehen",
+      "options": [
+        "په واک کې ورکول",
+        "نیوکه کول",
+        "په پام کې نیول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نیوکه کول» په الماني کوم دی؟",
+      "options": [
+        "eine Entscheidung treffen",
+        "Kritik üben",
+        "zur Verfügung stellen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Rücksicht nehmen auf» څه مانا لري؟",
+      "speak": "Rücksicht nehmen auf",
+      "options": [
+        "ونډه اخیستل",
+        "د ... پام ساتل",
+        "یوه موخه تعقیبول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یوه موخه تعقیبول» په الماني کوم دی؟",
+      "options": [
+        "ein Ziel verfolgen",
+        "eine Frage stellen",
+        "einen Beitrag leisten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Jeder kann einen Beitrag leisten.» یعنې «هر څوک کولای شي ونډه واخلي.».",
+      "speak": "Jeder kann einen Beitrag leisten.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mit dem Wetter hatten wir Schwein.» یعنې «د ازموینې لپاره دې د بریا هیله کوم!».",
+      "speak": "Mit dem Wetter hatten wir Schwein.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پرېکړه کول»",
+      "answer": [
+        "eine entscheidung treffen"
+      ]
+    }
+  ]
+}

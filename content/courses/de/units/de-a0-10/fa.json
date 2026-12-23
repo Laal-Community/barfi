@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: غذا و نوشیدنی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Brot",
+        "نان"
+      ],
+      [
+        "der Apfel",
+        "سیب"
+      ],
+      [
+        "das Wasser",
+        "آب"
+      ],
+      [
+        "der Reis",
+        "برنج"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من چای می‌نوشم.»",
+    "order": [
+      "Ich",
+      "trinke",
+      "Tee."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Reis» یعنی چه؟",
+      "speak": "der Reis",
+      "options": [
+        "برنج",
+        "گوشت",
+        "مسکه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مسکه» به آلمانی کدام است؟",
+      "options": [
+        "das Brot",
+        "die Butter",
+        "das Fleisch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Banane» یعنی چه؟",
+      "speak": "die Banane",
+      "options": [
+        "کیله",
+        "ناک",
+        "مالته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالته» به آلمانی کدام است؟",
+      "options": [
+        "die Orange",
+        "der Apfel",
+        "die Birne"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Tee» یعنی چه؟",
+      "speak": "der Tee",
+      "options": [
+        "شیر",
+        "چای",
+        "آب میوه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آب میوه» به آلمانی کدام است؟",
+      "options": [
+        "das Wasser",
+        "die Milch",
+        "der Saft"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wasser, bitte.» یعنی «آب، لطفاً.».",
+      "speak": "Wasser, bitte.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot.» یعنی «ما برنج با گوشت می‌خوریم.».",
+      "speak": "Ich esse Brot.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سیب»",
+      "answer": [
+        "der apfel"
+      ]
+    }
+  ]
+}

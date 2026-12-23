@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: خانه، دعوت و وقت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Wohnung",
+        "آپارتمان"
+      ],
+      [
+        "einladen",
+        "دعوت کردن"
+      ],
+      [
+        "der Termin",
+        "وقت ملاقات"
+      ],
+      [
+        "die Miete",
+        "کرایه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «دوشنبه ساعت ده برایت مناسب است؟»",
+    "order": [
+      "Passt",
+      "dir",
+      "Montag",
+      "um",
+      "zehn?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Miete» یعنی چه؟",
+      "speak": "die Miete",
+      "options": [
+        "صاحب‌خانه",
+        "کوچ کردن",
+        "کرایه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کوچ کردن» به آلمانی کدام است؟",
+      "options": [
+        "die Wohnung",
+        "der Vermieter",
+        "umziehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Party» یعنی چه؟",
+      "speak": "die Party",
+      "options": [
+        "مهمانی",
+        "دعوت‌نامه",
+        "متأسفانه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«متأسفانه» به آلمانی کدام است؟",
+      "options": [
+        "einladen",
+        "die Einladung",
+        "leider"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«um zehn Uhr» یعنی چه؟",
+      "speak": "um zehn Uhr",
+      "options": [
+        "مناسب بودن",
+        "ساعت ده",
+        "به تعویق انداختن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به تعویق انداختن» به آلمانی کدام است؟",
+      "options": [
+        "der Termin",
+        "passen",
+        "verschieben"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe einen Termin beim Arzt.» یعنی «نزد داکتر وقت دارم.».",
+      "speak": "Ich habe einen Termin beim Arzt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir suchen eine neue Wohnung.» یعنی «ما به هامبورگ کوچ کردیم.».",
+      "speak": "Wir suchen eine neue Wohnung.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دعوت کردن»",
+      "answer": [
+        "einladen"
+      ]
+    }
+  ]
+}

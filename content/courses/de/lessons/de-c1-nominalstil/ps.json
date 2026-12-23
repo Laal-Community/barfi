@@ -1,0 +1,112 @@
+{
+  "title": "نومي سبک (Nominalstil)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په رسمي لیکنه کې د فعلي جملې پر ځای نوم کاروي: weil die Preise steigen → aufgrund des Anstiegs der Preise. aufgrund او wegen له Genitiv سره راځي.",
+  "concept": [
+    {
+      "emoji": "📉",
+      "term": "der Anstieg",
+      "meaning": "زیاتوالی"
+    },
+    {
+      "emoji": "🧾",
+      "term": "die Durchführung",
+      "meaning": "پلي کول"
+    },
+    {
+      "emoji": "⚙️",
+      "term": "aufgrund",
+      "meaning": "د ... له امله"
+    },
+    {
+      "emoji": "🔬",
+      "term": "die Untersuchung",
+      "meaning": "څېړنه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Aufgrund des Regens fiel das Spiel aus.",
+          "meaning": "د باران له امله لوبه ونه شوه."
+        },
+        {
+          "text": "Nach Abschluss der Untersuchung folgt der Bericht.",
+          "meaning": "د څېړنې له پای ته رسېدو وروسته راپور راځي."
+        },
+        {
+          "text": "Die Durchführung des Projekts dauerte zwei Jahre.",
+          "meaning": "د پروژې پلي کول دوه کاله ونیول."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Anstieg» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلي کول",
+      "د ... له امله",
+      "زیاتوالی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلي کول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Durchführung",
+        "aufgrund",
+        "die Untersuchung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Untersuchung",
+      "options": [
+        "څېړنه",
+        "زیاتوالی",
+        "پلي کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aufgrund des Regens fiel das Spiel aus.» یعنې «د څېړنې له پای ته رسېدو وروسته راپور راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Aufgrund des Regens fiel das Spiel aus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Durchführung des Projekts dauerte zwei Jahre.» یعنې «د پروژې پلي کول دوه کاله ونیول.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Durchführung des Projekts dauerte zwei Jahre.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د ... له امله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "aufgrund"
+      ]
+    }
+  ]
+}

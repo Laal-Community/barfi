@@ -1,0 +1,112 @@
+{
+  "title": "اسپ، درخت، گل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Tier یعنی حیوان. هر اسم حرف تعریف خودش را دارد: der Baum، die Blume، das Pferd. حرف تعریف را همراه اسم یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "🐾",
+      "term": "das Tier",
+      "meaning": "حیوان"
+    },
+    {
+      "emoji": "🐴",
+      "term": "das Pferd",
+      "meaning": "اسپ"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Baum",
+      "meaning": "درخت"
+    },
+    {
+      "emoji": "🌸",
+      "term": "die Blume",
+      "meaning": "گل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Pferd ist schnell.",
+          "meaning": "اسپ تیز است."
+        },
+        {
+          "text": "Der Baum ist groß.",
+          "meaning": "درخت بزرگ است."
+        },
+        {
+          "text": "Die Blume ist für Mama.",
+          "meaning": "این گل برای مادر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Tier» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اسپ",
+      "حیوان",
+      "درخت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اسپ» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Baum",
+        "das Pferd",
+        "die Blume"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Blume",
+      "options": [
+        "حیوان",
+        "اسپ",
+        "گل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Pferd ist schnell.» یعنی «درخت بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Pferd ist schnell.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Blume ist für Mama.» یعنی «این گل برای مادر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Blume ist für Mama.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «درخت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der baum"
+      ]
+    }
+  ]
+}

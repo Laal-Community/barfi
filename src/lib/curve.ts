@@ -2,7 +2,7 @@
 // Early units teach and test words; later units move to phrases, then whole sentences, then short texts.
 // Everything here is built from the course's own content (lesson phrases and each unit's more.json), the same
 // way every time, so a retried lesson asks the same things and question ids stay stable for reviews.
-import type { Course, CourseOutline } from "../content";
+import { LANGUAGE_NAME, type Course, type CourseOutline } from "../content";
 import type { Lang, Question, UnitMoreText } from "../content/schema";
 import type { Step } from "../exercises/common";
 import { hash } from "./text";
@@ -118,12 +118,12 @@ export function sizeOfStep(s: Step): Size | null {
 
 const PROMPTS: Record<Lang, { meaning: string; write: string; correct: string; statement: string; gap: string; read: string; success: string; retry: string }> = {
   fa: {
-    meaning: "معنی این جمله کدام است؟", write: "این جمله را به انگلیسی بنویس:", correct: "کدام جمله درست است؟",
+    meaning: "معنی این جمله کدام است؟", write: "این جمله را به {L} بنویس:", correct: "کدام جمله درست است؟",
     statement: "کدام جمله درست است؟", gap: "کدام کلمه جای خالی را پر می‌کند؟", read: "متن را بخوان و جواب بده.",
     success: "آفرین!", retry: "یک بار دیگر جمله را با دقت بخوان.",
   },
   ps: {
-    meaning: "د دې جملې مانا کومه ده؟", write: "دا جمله په انګلیسي ولیکه:", correct: "کومه جمله سمه ده؟",
+    meaning: "د دې جملې مانا کومه ده؟", write: "دا جمله په {L} ولیکه:", correct: "کومه جمله سمه ده؟",
     statement: "کومه جمله سمه ده؟", gap: "کومه کلمه تش ځای ډکوي؟", read: "متن ولوله او ځواب ورکړه.",
     success: "شاباس!", retry: "یو ځل بیا جمله په دقت ولوله.",
   },
@@ -187,14 +187,16 @@ function build(course: Course, unit: number): Built {
   const tier = tierOf(course, unit), r = TIER_RULES[tier];
   const u = course.units[unit];
   const lang: Lang = course.lang ?? "fa";
-  const P = PROMPTS[lang];
+  // "Write this sentence in English / German": {L} is the language the course teaches.
+  const P = { ...PROMPTS[lang], write: PROMPTS[lang].write.replace("{L}", (LANGUAGE_NAME[course.id] ?? LANGUAGE_NAME.en!)[lang]) };
+  /** A language course (English, German): its sentences are read aloud and built word by word. */
   const english = !!course.speech;
   const more: UnitMoreText | undefined = course.more?.[u.id];
   const questions: GenQuestion[] = [], steps: GenStep[] = [];
   const add = (key: string, lesson: number, q: Question) => questions.push({ id: `${u.id}~${key}`, lesson, q, size: sizeOfQuestion(q) });
   const base = { success: P.success, retry: P.retry };
 
-  // 1. Translation from the lessons' own English sentences.
+  // 1. Translation from the lessons' own sentences (English or German).
   if (english && r.translateChoose > 0) {
     const perLesson = unitLessonPhrases(course, unit);
     const meanings = perLesson.flat().map((p) => p.meaning);

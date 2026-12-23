@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: آشنایی با دیگران",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Afghanistan",
+        "افغانستان"
+      ],
+      [
+        "der Vorname",
+        "نام"
+      ],
+      [
+        "du",
+        "تو"
+      ],
+      [
+        "Deutschland",
+        "آلمان"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «نام شما چیست؟»",
+    "order": [
+      "Wie",
+      "heißen",
+      "Sie?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Deutschland» یعنی چه؟",
+      "speak": "Deutschland",
+      "options": [
+        "زبان",
+        "شهر",
+        "آلمان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شهر» به آلمانی کدام است؟",
+      "options": [
+        "Afghanistan",
+        "die Stadt",
+        "die Sprache"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Familienname» یعنی چه؟",
+      "speak": "der Familienname",
+      "options": [
+        "تخلص",
+        "آدرس",
+        "هجی کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هجی کردن» به آلمانی کدام است؟",
+      "options": [
+        "buchstabieren",
+        "der Vorname",
+        "die Adresse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sie» یعنی چه؟",
+      "speak": "Sie",
+      "options": [
+        "شما (مؤدبانه)",
+        "آقا",
+        "خانم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خانم» به آلمانی کدام است؟",
+      "options": [
+        "Frau",
+        "du",
+        "Herr"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Freut mich, Herr Karimi.» یعنی «خوشحال شدم، آقای کریمی.».",
+      "speak": "Freut mich, Herr Karimi.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Woher kommst du?» یعنی «من در برلین زندگی می‌کنم.».",
+      "speak": "Woher kommst du?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «نام»",
+      "answer": [
+        "der vorname"
+      ]
+    }
+  ]
+}

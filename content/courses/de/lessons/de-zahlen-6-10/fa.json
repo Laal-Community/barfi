@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۶ تا ۱۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "sechs (۶)، sieben (۷)، acht (۸)، neun (۹)، zehn (۱۰). در sechs، chs مثل «کس» خوانده می‌شود.",
+  "concept": [
+    {
+      "emoji": "6️⃣",
+      "term": "sechs",
+      "meaning": "شش"
+    },
+    {
+      "emoji": "7️⃣",
+      "term": "sieben",
+      "meaning": "هفت"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "neun",
+      "meaning": "نُه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "zehn",
+      "meaning": "ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin zehn Jahre alt.",
+          "meaning": "من ده ساله هستم."
+        },
+        {
+          "text": "Die Schule beginnt um acht.",
+          "meaning": "مکتب ساعت هشت شروع می‌شود."
+        },
+        {
+          "text": "Saad hat sieben Bücher.",
+          "meaning": "سعد هفت کتاب دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sechs» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هفت",
+      "نُه",
+      "شش"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هفت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "neun",
+        "zehn",
+        "sieben"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "zehn",
+      "options": [
+        "ده",
+        "شش",
+        "هفت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin zehn Jahre alt.» یعنی «مکتب ساعت هشت شروع می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin zehn Jahre alt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad hat sieben Bücher.» یعنی «سعد هفت کتاب دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Saad hat sieben Bücher.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «نُه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "neun"
+      ]
+    }
+  ]
+}

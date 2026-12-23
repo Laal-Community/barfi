@@ -1,0 +1,112 @@
+{
+  "title": "D، E، F",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "D «دې»، E «اې»، F «اِف». په الماني کې نږدې هر توری هماغسې لوستل کېږي لکه څنګه چې لیکل شوی.",
+  "concept": [
+    {
+      "emoji": "🏘️",
+      "term": "D – Dorf",
+      "meaning": "D (دې): کلی"
+    },
+    {
+      "emoji": "🥚",
+      "term": "E – Ei",
+      "meaning": "E (اې): هګۍ"
+    },
+    {
+      "emoji": "🐟",
+      "term": "F – Fisch",
+      "meaning": "F (اِف): کب"
+    },
+    {
+      "emoji": "🪟",
+      "term": "F – Fenster",
+      "meaning": "F (اِف): کړکۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "E wie Ei.",
+          "meaning": "E لکه Ei (هګۍ)."
+        },
+        {
+          "text": "Das ist ein Fisch.",
+          "meaning": "دا یو کب دی."
+        },
+        {
+          "text": "Das Fenster ist offen.",
+          "meaning": "کړکۍ خلاصه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«D – Dorf» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "D (دې): کلی",
+      "E (اې): هګۍ",
+      "F (اِف): کب"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«E (اې): هګۍ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "F – Fisch",
+        "E – Ei",
+        "F – Fenster"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "F – Fenster",
+      "options": [
+        "F (اِف): کړکۍ",
+        "D (دې): کلی",
+        "E (اې): هګۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«E wie Ei.» یعنې «دا یو کب دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "E wie Ei.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Fenster ist offen.» یعنې «کړکۍ خلاصه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Fenster ist offen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «F (اِف): کب»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "f – fisch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "جلسه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در جلسه‌های آلمانی وقت‌شناسی و نظم مهم است: دستور جلسه، صورت‌جلسه و نوبت حرف زدن. با همکاران تازه Sie می‌گویند تا خودشان du پیشنهاد کنند.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "die Tagesordnung",
+      "meaning": "دستور جلسه"
+    },
+    {
+      "emoji": "✋",
+      "term": "Darf ich kurz einhaken?",
+      "meaning": "اجازه است کوتاه چیزی اضافه کنم؟"
+    },
+    {
+      "emoji": "📝",
+      "term": "das Protokoll",
+      "meaning": "صورت‌جلسه"
+    },
+    {
+      "emoji": "🔜",
+      "term": "Zum nächsten Punkt",
+      "meaning": "برویم سر موضوع بعدی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Was steht heute auf der Tagesordnung?",
+          "meaning": "امروز چه چیزی در دستور جلسه است؟"
+        },
+        {
+          "text": "Darf ich kurz einhaken?",
+          "meaning": "اجازه است کوتاه چیزی اضافه کنم؟"
+        },
+        {
+          "text": "Wer schreibt heute das Protokoll?",
+          "meaning": "امروز چه کسی صورت‌جلسه می‌نویسد؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Tagesordnung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دستور جلسه",
+      "اجازه است کوتاه چیزی اضافه کنم؟",
+      "صورت‌جلسه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجازه است کوتاه چیزی اضافه کنم؟» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Darf ich kurz einhaken?",
+        "das Protokoll",
+        "Zum nächsten Punkt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zum nächsten Punkt",
+      "options": [
+        "دستور جلسه",
+        "اجازه است کوتاه چیزی اضافه کنم؟",
+        "برویم سر موضوع بعدی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was steht heute auf der Tagesordnung?» یعنی «اجازه است کوتاه چیزی اضافه کنم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Was steht heute auf der Tagesordnung?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wer schreibt heute das Protokoll?» یعنی «امروز چه کسی صورت‌جلسه می‌نویسد؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wer schreibt heute das Protokoll?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «صورت‌جلسه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das protokoll"
+      ]
+    }
+  ]
+}

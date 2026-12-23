@@ -1,0 +1,112 @@
+{
+  "title": "زبان دیپلوماتیک",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مخالفت و خبر بد را با Konjunktiv II و کلمه‌های نرم بگو: Ich würde vorschlagen ... ، Wären Sie so freundlich ...? تا رابطه خراب نشود.",
+  "concept": [
+    {
+      "emoji": "😔",
+      "term": "leider",
+      "meaning": "متأسفانه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Wären Sie so freundlich ...?",
+      "meaning": "آیا لطف می‌کنید که ...؟"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Bei allem Respekt",
+      "meaning": "با کمال احترام"
+    },
+    {
+      "emoji": "💡",
+      "term": "Ich würde vorschlagen",
+      "meaning": "پیشنهاد می‌کنم (مؤدبانه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wären Sie so freundlich, das Fenster zu schließen?",
+          "meaning": "آیا لطف می‌کنید کلکین را ببندید؟"
+        },
+        {
+          "text": "Bei allem Respekt, ich sehe das anders.",
+          "meaning": "با کمال احترام، من طور دیگری می‌بینم."
+        },
+        {
+          "text": "Leider können wir Ihr Angebot nicht annehmen.",
+          "meaning": "متأسفانه نمی‌توانیم پیشنهاد شما را بپذیریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«leider» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آیا لطف می‌کنید که ...؟",
+      "متأسفانه",
+      "با کمال احترام"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آیا لطف می‌کنید که ...؟» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Wären Sie so freundlich ...?",
+        "Bei allem Respekt",
+        "Ich würde vorschlagen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich würde vorschlagen",
+      "options": [
+        "پیشنهاد می‌کنم (مؤدبانه)",
+        "متأسفانه",
+        "آیا لطف می‌کنید که ...؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wären Sie so freundlich, das Fenster zu schließen?» یعنی «با کمال احترام، من طور دیگری می‌بینم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wären Sie so freundlich, das Fenster zu schließen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leider können wir Ihr Angebot nicht annehmen.» یعنی «متأسفانه نمی‌توانیم پیشنهاد شما را بپذیریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Leider können wir Ihr Angebot nicht annehmen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «با کمال احترام»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bei allem respekt"
+      ]
+    }
+  ]
+}

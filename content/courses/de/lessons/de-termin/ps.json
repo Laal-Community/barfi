@@ -1,0 +1,112 @@
+{
+  "title": "د لیدو وخت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Termin یعنې ټاکل شوی وخت، لکه ډاکټر ته. د پوښتلو لپاره ووایه: Passt dir Montag? ساعت له um سره راځي: um zehn Uhr.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "der Termin",
+      "meaning": "د لیدو وخت"
+    },
+    {
+      "emoji": "🕙",
+      "term": "um zehn Uhr",
+      "meaning": "په لسو بجو"
+    },
+    {
+      "emoji": "👌",
+      "term": "passen",
+      "meaning": "برابرېدل"
+    },
+    {
+      "emoji": "⏩",
+      "term": "verschieben",
+      "meaning": "ځنډول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Passt dir Montag um zehn?",
+          "meaning": "دوشنبه په لسو بجو درته برابره ده؟"
+        },
+        {
+          "text": "Ich habe einen Termin beim Arzt.",
+          "meaning": "ډاکټر ته وخت لرم."
+        },
+        {
+          "text": "Können wir den Termin verschieben?",
+          "meaning": "کولای شو چې د لیدو وخت وځنډوو؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Termin» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په لسو بجو",
+      "برابرېدل",
+      "د لیدو وخت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په لسو بجو» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "passen",
+        "um zehn Uhr",
+        "verschieben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "verschieben",
+      "options": [
+        "د لیدو وخت",
+        "ځنډول",
+        "په لسو بجو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Passt dir Montag um zehn?» یعنې «ډاکټر ته وخت لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Passt dir Montag um zehn?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Können wir den Termin verschieben?» یعنې «کولای شو چې د لیدو وخت وځنډوو؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Können wir den Termin verschieben?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «برابرېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "passen"
+      ]
+    }
+  ]
+}

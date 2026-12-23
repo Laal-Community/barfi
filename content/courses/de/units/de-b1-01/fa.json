@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: تجربه‌های زندگی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Ich bin gereist",
+        "سفر کرده‌ام"
+      ],
+      [
+        "war",
+        "بود"
+      ],
+      [
+        "seit",
+        "از ... به این سو"
+      ],
+      [
+        "Ich habe gelernt",
+        "یاد گرفته‌ام"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سه ماه است که آلمانی یاد می‌گیرم.»",
+    "order": [
+      "Ich",
+      "lerne",
+      "seit",
+      "drei",
+      "Monaten",
+      "Deutsch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Ich habe gelernt» یعنی چه؟",
+      "speak": "Ich habe gelernt",
+      "options": [
+        "کوچ کردن، خانه عوض کردن",
+        "یاد گرفته‌ام",
+        "تجربه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تجربه» به آلمانی کدام است؟",
+      "options": [
+        "die Erfahrung",
+        "Ich bin gereist",
+        "umziehen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hatte» یعنی چه؟",
+      "speak": "hatte",
+      "options": [
+        "داشت",
+        "توانست",
+        "مجبور بود"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مجبور بود» به آلمانی کدام است؟",
+      "options": [
+        "musste",
+        "war",
+        "konnte"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«vor» یعنی چه؟",
+      "speak": "vor",
+      "options": [
+        "از یک سال به این طرف",
+        "... پیش",
+        "دو هفته پیش"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دو هفته پیش» به آلمانی کدام است؟",
+      "options": [
+        "seit",
+        "vor zwei Wochen",
+        "seit einem Jahr"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad ist vor einer Woche angekommen.» یعنی «سعد یک هفته پیش رسید.».",
+      "speak": "Saad ist vor einer Woche angekommen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin nach Berlin gefahren.» یعنی «ما سال گذشته کوچ کردیم.».",
+      "speak": "Ich bin nach Berlin gefahren.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بود»",
+      "answer": [
+        "war"
+      ]
+    }
+  ]
+}

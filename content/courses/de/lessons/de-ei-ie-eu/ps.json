@@ -1,0 +1,112 @@
+{
+  "title": "ei، ie، eu او äu",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ei د «آی» په شان لوستل کېږي، ie د اوږد «ای» په شان، او eu او äu دواړه د «اوی» په شان.",
+  "concept": [
+    {
+      "emoji": "🍦",
+      "term": "ei – Eis",
+      "meaning": "ei: آیسکریم"
+    },
+    {
+      "emoji": "✉️",
+      "term": "ie – Brief",
+      "meaning": "ie: لیک"
+    },
+    {
+      "emoji": "💶",
+      "term": "eu – Euro",
+      "meaning": "eu: یورو"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "äu – Häuser",
+      "meaning": "äu: کورونه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Eis ist kalt.",
+          "meaning": "آیسکریم سوړ دی."
+        },
+        {
+          "text": "Der Brief ist für dich.",
+          "meaning": "لیک ستا لپاره دی."
+        },
+        {
+          "text": "Das kostet zwei Euro.",
+          "meaning": "دا دوه یورو بیه لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ei – Eis» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ie: لیک",
+      "eu: یورو",
+      "ei: آیسکریم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ie: لیک» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ie – Brief",
+        "eu – Euro",
+        "äu – Häuser"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "äu – Häuser",
+      "options": [
+        "ei: آیسکریم",
+        "äu: کورونه",
+        "ie: لیک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Eis ist kalt.» یعنې «لیک ستا لپاره دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Eis ist kalt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das kostet zwei Euro.» یعنې «دا دوه یورو بیه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das kostet zwei Euro.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «eu: یورو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "eu – euro"
+      ]
+    }
+  ]
+}

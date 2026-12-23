@@ -1,0 +1,112 @@
+{
+  "title": "D، E، F",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "D «دې»، E «اې»، F «اِف». در آلمانی تقریباً هر حرف را همان‌طور که نوشته شده می‌خوانی.",
+  "concept": [
+    {
+      "emoji": "🏘️",
+      "term": "D – Dorf",
+      "meaning": "D (دې): قریه"
+    },
+    {
+      "emoji": "🥚",
+      "term": "E – Ei",
+      "meaning": "E (اې): تخم"
+    },
+    {
+      "emoji": "🐟",
+      "term": "F – Fisch",
+      "meaning": "F (اِف): ماهی"
+    },
+    {
+      "emoji": "🪟",
+      "term": "F – Fenster",
+      "meaning": "F (اِف): کلکین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "E wie Ei.",
+          "meaning": "E مثل Ei (تخم)."
+        },
+        {
+          "text": "Das ist ein Fisch.",
+          "meaning": "این یک ماهی است."
+        },
+        {
+          "text": "Das Fenster ist offen.",
+          "meaning": "کلکین باز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«D – Dorf» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "D (دې): قریه",
+      "E (اې): تخم",
+      "F (اِف): ماهی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«E (اې): تخم» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "F – Fisch",
+        "E – Ei",
+        "F – Fenster"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "F – Fenster",
+      "options": [
+        "F (اِف): کلکین",
+        "D (دې): قریه",
+        "E (اې): تخم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«E wie Ei.» یعنی «این یک ماهی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "E wie Ei.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Fenster ist offen.» یعنی «کلکین باز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Fenster ist offen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «F (اِف): ماهی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "f – fisch"
+      ]
+    }
+  ]
+}

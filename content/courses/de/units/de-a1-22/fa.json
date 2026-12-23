@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: سرگرمی و ورزش",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "mögen",
+        "دوست داشتن"
+      ],
+      [
+        "lesen",
+        "خواندن"
+      ],
+      [
+        "der Fußball",
+        "فوتبال"
+      ],
+      [
+        "gern",
+        "با علاقه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ما روز جمعه فوتبال بازی می‌کنیم.»",
+    "order": [
+      "Wir",
+      "spielen",
+      "am",
+      "Freitag",
+      "Fußball."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gern» یعنی چه؟",
+      "speak": "gern",
+      "options": [
+        "با علاقه",
+        "بیشتر (ترجیح)",
+        "بی‌علاقه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بی‌علاقه» به آلمانی کدام است؟",
+      "options": [
+        "mögen",
+        "lieber",
+        "nicht gern"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«malen» یعنی چه؟",
+      "speak": "malen",
+      "options": [
+        "موسیقی",
+        "آشپزی کردن",
+        "نقاشی کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آشپزی کردن» به آلمانی کدام است؟",
+      "options": [
+        "lesen",
+        "kochen",
+        "die Musik"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Sport» یعنی چه؟",
+      "speak": "der Sport",
+      "options": [
+        "دویدن",
+        "ورزش",
+        "بازی (مسابقه)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بازی (مسابقه)» به آلمانی کدام است؟",
+      "options": [
+        "der Fußball",
+        "das Spiel",
+        "laufen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kricket ist in Afghanistan beliebt.» یعنی «کرکت در افغانستان محبوب است.».",
+      "speak": "Kricket ist in Afghanistan beliebt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich mag Mantu.» یعنی «من چای را بیشتر دوست دارم.».",
+      "speak": "Ich mag Mantu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خواندن»",
+      "answer": [
+        "lesen"
+      ]
+    }
+  ]
+}

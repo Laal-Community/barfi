@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: خانواده",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Mutter",
+        "مادر"
+      ],
+      [
+        "habe",
+        "دارم"
+      ],
+      [
+        "mein",
+        "مال من"
+      ],
+      [
+        "der Vater",
+        "پدر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «خانوادهٔ من بزرگ است.»",
+    "order": [
+      "Meine",
+      "Familie",
+      "ist",
+      "groß."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Vater» یعنی چه؟",
+      "speak": "der Vater",
+      "options": [
+        "برادر",
+        "پدر",
+        "خواهر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خواهر» به آلمانی کدام است؟",
+      "options": [
+        "die Mutter",
+        "der Bruder",
+        "die Schwester"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hast» یعنی چه؟",
+      "speak": "hast",
+      "options": [
+        "داری",
+        "دارد",
+        "یک برادر (مفعولی)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یک برادر (مفعولی)» به آلمانی کدام است؟",
+      "options": [
+        "habe",
+        "hat",
+        "einen Bruder"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«meine» یعنی چه؟",
+      "speak": "meine",
+      "options": [
+        "مال تو",
+        "خانواده",
+        "مال من (با die)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خانواده» به آلمانی کدام است؟",
+      "options": [
+        "mein",
+        "die Familie",
+        "dein"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist dein Vater?» یعنی «پدرت کجاست؟».",
+      "speak": "Wo ist dein Vater?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist meine Mutter.» یعنی «من یک خواهر دارم.».",
+      "speak": "Das ist meine Mutter.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دارم»",
+      "answer": [
+        "habe"
+      ]
+    }
+  ]
+}

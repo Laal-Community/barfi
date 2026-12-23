@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: موسمونه او طبیعت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Frühling",
+        "پسرلی"
+      ],
+      [
+        "der Berg",
+        "غر"
+      ],
+      [
+        "der Grad",
+        "درجه"
+      ],
+      [
+        "der Sommer",
+        "اوړی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن ۳۰ درجې دي.»",
+    "order": [
+      "Heute",
+      "sind",
+      "es",
+      "30",
+      "Grad."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Sommer» څه مانا لري؟",
+      "speak": "der Sommer",
+      "options": [
+        "منی",
+        "ژمی",
+        "اوړی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژمی» په الماني کوم دی؟",
+      "options": [
+        "der Frühling",
+        "der Winter",
+        "der Herbst"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Fluss» څه مانا لري؟",
+      "speak": "der Fluss",
+      "options": [
+        "ونه",
+        "ګل",
+        "سیند"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګل» په الماني کوم دی؟",
+      "options": [
+        "der Berg",
+        "die Blume",
+        "der Baum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Wind» څه مانا لري؟",
+      "speak": "der Wind",
+      "options": [
+        "تود",
+        "ورېځ",
+        "باد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ورېځ» په الماني کوم دی؟",
+      "options": [
+        "der Grad",
+        "warm",
+        "die Wolke"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Kabul sind es minus fünf Grad.» یعنې «په کابل کې منفي پنځه درجې دي.».",
+      "speak": "In Kabul sind es minus fünf Grad.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Sommer ist es heiß.» یعنې «په مني کې پاڼې رژېږي.».",
+      "speak": "Im Sommer ist es heiß.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «غر»",
+      "answer": [
+        "der berg"
+      ]
+    }
+  ]
+}

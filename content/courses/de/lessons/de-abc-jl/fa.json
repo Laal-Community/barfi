@@ -1,0 +1,112 @@
+{
+  "title": "J، K، L",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "J «یوت» مثل «ی» خوانده می‌شود، نه «ج». K «کا» و L «اِل».",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "J – Junge",
+      "meaning": "J (یوت): پسر"
+    },
+    {
+      "emoji": "🐱",
+      "term": "K – Katze",
+      "meaning": "K (کا): پشک"
+    },
+    {
+      "emoji": "💡",
+      "term": "L – Lampe",
+      "meaning": "L (اِل): چراغ"
+    },
+    {
+      "emoji": "☕",
+      "term": "K – Kaffee",
+      "meaning": "K (کا): قهوه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "J wie Junge.",
+          "meaning": "J مثل Junge (پسر)."
+        },
+        {
+          "text": "Der Junge heißt Farid.",
+          "meaning": "نام پسر فرید است."
+        },
+        {
+          "text": "Die Katze ist hier.",
+          "meaning": "پشک این‌جاست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«J – Junge» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "K (کا): پشک",
+      "J (یوت): پسر",
+      "L (اِل): چراغ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«K (کا): پشک» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "L – Lampe",
+        "K – Kaffee",
+        "K – Katze"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "K – Kaffee",
+      "options": [
+        "K (کا): قهوه",
+        "J (یوت): پسر",
+        "K (کا): پشک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«J wie Junge.» یعنی «نام پسر فرید است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "J wie Junge.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Katze ist hier.» یعنی «پشک این‌جاست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Katze ist hier.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «L (اِل): چراغ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "l – lampe"
+      ]
+    }
+  ]
+}

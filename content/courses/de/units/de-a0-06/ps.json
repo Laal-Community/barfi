@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: سلام او پېژندنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Hallo",
+        "سلام"
+      ],
+      [
+        "ich",
+        "زه"
+      ],
+      [
+        "Wie geht's?",
+        "څنګه یې؟"
+      ],
+      [
+        "Guten Morgen",
+        "سهار مو پخیر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «فریده، څنګه یې؟»",
+    "order": [
+      "Wie",
+      "geht's",
+      "dir,",
+      "Farid?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Guten Morgen» څه مانا لري؟",
+      "speak": "Guten Morgen",
+      "options": [
+        "په مخه دې ښه",
+        "سهار مو پخیر",
+        "مننه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مننه» په الماني کوم دی؟",
+      "options": [
+        "Hallo",
+        "Tschüss",
+        "Danke"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«du» څه مانا لري؟",
+      "speak": "du",
+      "options": [
+        "ته",
+        "تاسو (په درناوي)",
+        "نومېدل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نومېدل» په الماني کوم دی؟",
+      "options": [
+        "ich",
+        "Sie",
+        "heißen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gut» څه مانا لري؟",
+      "speak": "gut",
+      "options": [
+        "بد",
+        "ښه",
+        "دومره ښه نه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دومره ښه نه» په الماني کوم دی؟",
+      "options": [
+        "nicht so gut",
+        "Wie geht's?",
+        "schlecht"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mir geht es gut, danke.» یعنې «زه ښه یم، مننه.».",
+      "speak": "Mir geht es gut, danke.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Aida.» یعنې «مننه او په مخه دې ښه!».",
+      "speak": "Hallo, ich bin Aida.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زه»",
+      "answer": [
+        "ich"
+      ]
+    }
+  ]
+}

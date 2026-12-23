@@ -1,0 +1,112 @@
+{
+  "title": "sein فعل: اوسېدل (یم، یې، دی)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sein یعنې «یم، یې، دی» او بې‌قاعده دی: ich bin، du bist، er/sie/es ist، wir sind، ihr seid، sie/Sie sind.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "bin",
+      "meaning": "یم"
+    },
+    {
+      "emoji": "👉",
+      "term": "bist",
+      "meaning": "یې"
+    },
+    {
+      "emoji": "☝️",
+      "term": "ist",
+      "meaning": "دی"
+    },
+    {
+      "emoji": "👥",
+      "term": "sind",
+      "meaning": "یو / دي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin Schüler.",
+          "meaning": "زه زده‌کوونکی یم."
+        },
+        {
+          "text": "Du bist sehr nett.",
+          "meaning": "ته ډېر مهربان یې."
+        },
+        {
+          "text": "Ihr seid aus Herat.",
+          "meaning": "تاسو له هراته یاست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bin» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یې",
+      "دی",
+      "یم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bist",
+        "ist",
+        "sind"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sind",
+      "options": [
+        "یم",
+        "یې",
+        "یو / دي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin Schüler.» یعنې «ته ډېر مهربان یې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin Schüler.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ihr seid aus Herat.» یعنې «تاسو له هراته یاست.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ihr seid aus Herat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «دی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ist"
+      ]
+    }
+  ]
+}

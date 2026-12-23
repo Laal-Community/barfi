@@ -1,0 +1,112 @@
+{
+  "title": "په فورم کې د نظر متن جوړښت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په C1 کچه کې د فورم لپاره نظریز متن په بې‌پرې لهجه لیکل کېږي: سریزه (موضوع)، دلیلونه له بېلګې سره، لنډیز. نښلوونکې کلمه لومړی ځای نیسي او فعل وروسته راځي.",
+  "concept": [
+    {
+      "emoji": "🚪",
+      "term": "Zunächst möchte ich",
+      "meaning": "لومړی غواړم"
+    },
+    {
+      "emoji": "➕",
+      "term": "Darüber hinaus",
+      "meaning": "سربېره پر دې"
+    },
+    {
+      "emoji": "↔️",
+      "term": "Im Gegensatz dazu",
+      "meaning": "د دې پر خلاف"
+    },
+    {
+      "emoji": "🏁",
+      "term": "Zusammenfassend lässt sich sagen",
+      "meaning": "په لنډه توګه ویلای شو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Zunächst möchte ich das Problem kurz beschreiben.",
+          "meaning": "لومړی غواړم ستونزه لنډه تشریح کړم."
+        },
+        {
+          "text": "Darüber hinaus spielt die Familie eine wichtige Rolle.",
+          "meaning": "سربېره پر دې، کورنۍ مهم رول لوبوي."
+        },
+        {
+          "text": "Zusammenfassend lässt sich sagen, dass beide Modelle Vorteile haben.",
+          "meaning": "په لنډه توګه ویلای شو چې دواړه ماډلونه ګټې لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Zunächst möchte ich» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سربېره پر دې",
+      "د دې پر خلاف",
+      "لومړی غواړم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سربېره پر دې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Im Gegensatz dazu",
+        "Darüber hinaus",
+        "Zusammenfassend lässt sich sagen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zusammenfassend lässt sich sagen",
+      "options": [
+        "لومړی غواړم",
+        "سربېره پر دې",
+        "په لنډه توګه ویلای شو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zunächst möchte ich das Problem kurz beschreiben.» یعنې «سربېره پر دې، کورنۍ مهم رول لوبوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zunächst möchte ich das Problem kurz beschreiben.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zusammenfassend lässt sich sagen, dass beide Modelle Vorteile haben.» یعنې «په لنډه توګه ویلای شو چې دواړه ماډلونه ګټې لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zusammenfassend lässt sich sagen, dass beide Modelle Vorteile haben.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د دې پر خلاف»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "im gegensatz dazu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "با احتیاط گفتن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در زبان پیشرفته ادعا را نرم می‌کنند: vermutlich، gewissermaßen، es scheint, dass ... ، یا با Konjunktiv II: Man könnte sagen ... .",
+  "concept": [
+    {
+      "emoji": "🌫️",
+      "term": "vermutlich",
+      "meaning": "احتمالاً"
+    },
+    {
+      "emoji": "🤏",
+      "term": "gewissermaßen",
+      "meaning": "تا اندازه‌ای"
+    },
+    {
+      "emoji": "🧐",
+      "term": "Es scheint, dass",
+      "meaning": "به نظر می‌رسد که"
+    },
+    {
+      "emoji": "🪶",
+      "term": "Man könnte sagen",
+      "meaning": "می‌شود گفت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das ist vermutlich nur ein Missverständnis.",
+          "meaning": "این احتمالاً فقط یک سوءتفاهم است."
+        },
+        {
+          "text": "Man könnte sagen, dass der Plan gescheitert ist.",
+          "meaning": "می‌شود گفت که طرح شکست خورده است."
+        },
+        {
+          "text": "Gewissermaßen haben beide Seiten recht.",
+          "meaning": "تا اندازه‌ای هر دو طرف حق دارند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«vermutlich» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تا اندازه‌ای",
+      "به نظر می‌رسد که",
+      "احتمالاً"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تا اندازه‌ای» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Es scheint, dass",
+        "gewissermaßen",
+        "Man könnte sagen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Man könnte sagen",
+      "options": [
+        "احتمالاً",
+        "می‌شود گفت",
+        "تا اندازه‌ای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist vermutlich nur ein Missverständnis.» یعنی «می‌شود گفت که طرح شکست خورده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das ist vermutlich nur ein Missverständnis.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gewissermaßen haben beide Seiten recht.» یعنی «تا اندازه‌ای هر دو طرف حق دارند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gewissermaßen haben beide Seiten recht.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «به نظر می‌رسد که»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "es scheint, dass"
+      ]
+    }
+  ]
+}

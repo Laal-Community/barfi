@@ -1,0 +1,112 @@
+{
+  "title": "آب، چای، شیر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ich trinke یعنی می‌نوشم. برای خواستن مؤدبانه بگو: ... bitte.",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "das Wasser",
+      "meaning": "آب"
+    },
+    {
+      "emoji": "🍵",
+      "term": "der Tee",
+      "meaning": "چای"
+    },
+    {
+      "emoji": "🥛",
+      "term": "die Milch",
+      "meaning": "شیر"
+    },
+    {
+      "emoji": "🧃",
+      "term": "der Saft",
+      "meaning": "آب میوه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich trinke Tee.",
+          "meaning": "من چای می‌نوشم."
+        },
+        {
+          "text": "Wasser, bitte.",
+          "meaning": "آب، لطفاً."
+        },
+        {
+          "text": "Die Milch ist kalt.",
+          "meaning": "شیر سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Wasser» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چای",
+      "آب",
+      "شیر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چای» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Milch",
+        "der Tee",
+        "der Saft"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Saft",
+      "options": [
+        "آب",
+        "چای",
+        "آب میوه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich trinke Tee.» یعنی «آب، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich trinke Tee.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Milch ist kalt.» یعنی «شیر سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Milch ist kalt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die milch"
+      ]
+    }
+  ]
+}

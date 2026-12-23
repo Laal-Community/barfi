@@ -1,0 +1,112 @@
+{
+  "title": "رسنۍ او عامه افکار",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د رسنیو په اړه د بحث لپاره دقیقې کلمې اړینې دي: die Berichterstattung، die Falschmeldung. د متن پټه مانا هم ولوله: لیکوال څه نه وايي؟",
+  "concept": [
+    {
+      "emoji": "📺",
+      "term": "die Berichterstattung",
+      "meaning": "خبري پوښښ"
+    },
+    {
+      "emoji": "🕵️",
+      "term": "die Falschmeldung",
+      "meaning": "دروغجن خبر"
+    },
+    {
+      "emoji": "🧠",
+      "term": "die Medienkompetenz",
+      "meaning": "رسنیز سواد"
+    },
+    {
+      "emoji": "📢",
+      "term": "die Meinungsfreiheit",
+      "meaning": "د بیان آزادي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Falschmeldungen verbreiten sich schnell im Netz.",
+          "meaning": "دروغجن خبرونه په انټرنېټ کې ژر خپرېږي."
+        },
+        {
+          "text": "Medienkompetenz sollte in der Schule gelehrt werden.",
+          "meaning": "رسنیز سواد باید په ښوونځي کې وښودل شي."
+        },
+        {
+          "text": "Die Berichterstattung war sehr einseitig.",
+          "meaning": "خبري پوښښ ډېر یو اړخیز و."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Berichterstattung» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دروغجن خبر",
+      "خبري پوښښ",
+      "رسنیز سواد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروغجن خبر» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Falschmeldung",
+        "die Medienkompetenz",
+        "die Meinungsfreiheit"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Meinungsfreiheit",
+      "options": [
+        "د بیان آزادي",
+        "خبري پوښښ",
+        "دروغجن خبر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Falschmeldungen verbreiten sich schnell im Netz.» یعنې «رسنیز سواد باید په ښوونځي کې وښودل شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Falschmeldungen verbreiten sich schnell im Netz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Berichterstattung war sehr einseitig.» یعنې «خبري پوښښ ډېر یو اړخیز و.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Berichterstattung war sehr einseitig.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «رسنیز سواد»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die medienkompetenz"
+      ]
+    }
+  ]
+}

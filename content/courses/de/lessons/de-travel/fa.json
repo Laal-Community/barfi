@@ -1,0 +1,112 @@
+{
+  "title": "سفر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمه‌های میدان هوایی و تکت. برای شهر و کشور nach می‌آید: nach Berlin.",
+  "concept": [
+    {
+      "emoji": "✈️",
+      "term": "der Flughafen",
+      "meaning": "میدان هوایی"
+    },
+    {
+      "emoji": "🎫",
+      "term": "die Fahrkarte",
+      "meaning": "تکت"
+    },
+    {
+      "emoji": "🧳",
+      "term": "der Koffer",
+      "meaning": "بکس سفری"
+    },
+    {
+      "emoji": "🛂",
+      "term": "der Pass",
+      "meaning": "پاسپورت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich fliege nach Berlin.",
+          "meaning": "من به برلین پرواز می‌کنم."
+        },
+        {
+          "text": "Wo ist mein Pass?",
+          "meaning": "پاسپورتم کجاست؟"
+        },
+        {
+          "text": "Eine Fahrkarte nach Hamburg, bitte.",
+          "meaning": "یک تکت به هامبورگ، لطفاً."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Flughafen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تکت",
+      "بکس سفری",
+      "میدان هوایی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تکت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Koffer",
+        "die Fahrkarte",
+        "der Pass"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Pass",
+      "options": [
+        "میدان هوایی",
+        "تکت",
+        "پاسپورت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich fliege nach Berlin.» یعنی «پاسپورتم کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich fliege nach Berlin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eine Fahrkarte nach Hamburg, bitte.» یعنی «یک تکت به هامبورگ، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Eine Fahrkarte nach Hamburg, bitte.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بکس سفری»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der koffer"
+      ]
+    }
+  ]
+}

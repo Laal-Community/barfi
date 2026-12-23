@@ -1,0 +1,112 @@
+{
+  "title": "J، K، L",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "J «یوت» د «ی» په شان لوستل کېږي، نه «ج». K «کا» او L «اِل».",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "J – Junge",
+      "meaning": "J (یوت): هلک"
+    },
+    {
+      "emoji": "🐱",
+      "term": "K – Katze",
+      "meaning": "K (کا): پیشو"
+    },
+    {
+      "emoji": "💡",
+      "term": "L – Lampe",
+      "meaning": "L (اِل): څراغ"
+    },
+    {
+      "emoji": "☕",
+      "term": "K – Kaffee",
+      "meaning": "K (کا): قهوه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "J wie Junge.",
+          "meaning": "J لکه Junge (هلک)."
+        },
+        {
+          "text": "Der Junge heißt Farid.",
+          "meaning": "د هلک نوم فرید دی."
+        },
+        {
+          "text": "Die Katze ist hier.",
+          "meaning": "پیشو دلته ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«J – Junge» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "K (کا): پیشو",
+      "J (یوت): هلک",
+      "L (اِل): څراغ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«K (کا): پیشو» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "L – Lampe",
+        "K – Kaffee",
+        "K – Katze"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "K – Kaffee",
+      "options": [
+        "K (کا): قهوه",
+        "J (یوت): هلک",
+        "K (کا): پیشو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«J wie Junge.» یعنې «د هلک نوم فرید دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "J wie Junge.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Katze ist hier.» یعنې «پیشو دلته ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Katze ist hier.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «L (اِل): څراغ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "l – lampe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: ښار او خدمتونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Post",
+        "پوسته‌خانه"
+      ],
+      [
+        "die Schule",
+        "ښوونځی"
+      ],
+      [
+        "in",
+        "کې"
+      ],
+      [
+        "die Briefmarke",
+        "د پوستې ټکټ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «کتاب پر مېز پروت دی.»",
+    "order": [
+      "Das",
+      "Buch",
+      "liegt",
+      "auf",
+      "dem",
+      "Tisch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Briefmarke» څه مانا لري؟",
+      "speak": "die Briefmarke",
+      "options": [
+        "د پوستې ټکټ",
+        "بانک",
+        "پولیس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پولیس» په الماني کوم دی؟",
+      "options": [
+        "die Post",
+        "die Polizei",
+        "die Bank"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Supermarkt» څه مانا لري؟",
+      "speak": "der Supermarkt",
+      "options": [
+        "روغتون",
+        "د اورګاډي سټېشن",
+        "سوپرمارکېټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د اورګاډي سټېشن» په الماني کوم دی؟",
+      "options": [
+        "die Schule",
+        "der Bahnhof",
+        "das Krankenhaus"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«auf» څه مانا لري؟",
+      "speak": "auf",
+      "options": [
+        "لاندې",
+        "پر",
+        "په کور کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په کور کې» په الماني کوم دی؟",
+      "options": [
+        "im Haus",
+        "in",
+        "unter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Katze ist unter dem Bett.» یعنې «پیشو د کټ لاندې ده.».",
+      "speak": "Die Katze ist unter dem Bett.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche eine Briefmarke.» یعنې «زه په بانک کې حساب لرم.».",
+      "speak": "Ich brauche eine Briefmarke.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ښوونځی»",
+      "answer": [
+        "die schule"
+      ]
+    }
+  ]
+}

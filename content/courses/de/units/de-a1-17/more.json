@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Der Hund ist groß.",
+      "meaning": {
+        "fa": "سگ کلان است.",
+        "ps": "سپی لوی دی."
+      },
+      "wrong": [
+        "Der Hund sind groß.",
+        "Die Hund ist groß."
+      ]
+    },
+    {
+      "text": "Das Pferd ist schnell, nicht langsam.",
+      "meaning": {
+        "fa": "اسپ تیز است، نه آهسته.",
+        "ps": "آس ګړندی دی، ورو نه دی."
+      },
+      "wrong": [
+        "Das Pferd ist schnell, kein langsam.",
+        "Das Pferd bist schnell, nicht langsam."
+      ]
+    },
+    {
+      "text": "Mein Onkel hat zwei Pferde.",
+      "meaning": {
+        "fa": "کاکایم دو اسپ دارد.",
+        "ps": "تره مې دوه آسونه لري."
+      },
+      "wrong": [
+        "Mein Onkel habe zwei Pferde.",
+        "Mein Onkel hast zwei Pferde."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Mein Onkel wohnt in einem Dorf bei Herat.",
+      "Er hat zwei Pferde, einen Hund und eine Katze.",
+      "Sein Pferd ist alt, aber sehr stark.",
+      "Die Katze ist klein und schnell.",
+      "Ich besuche meinen Onkel im Sommer."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo wohnt der Onkel?",
+        "options": [
+          "Bei Kabul",
+          "Bei Herat",
+          "In Berlin"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie viele Pferde hat der Onkel?",
+        "options": [
+          "Zwei",
+          "Zehn",
+          "Viele"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wie ist das Pferd?",
+        "options": [
+          "Jung und schnell",
+          "Alt, aber stark",
+          "Klein und schwach"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

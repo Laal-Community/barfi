@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: نوشتن متن نظر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Zunächst möchte ich",
+        "نخست می‌خواهم"
+      ],
+      [
+        "Ein wichtiges Argument ist",
+        "یک دلیل مهم این است"
+      ],
+      [
+        "abwägen",
+        "سنجیدن"
+      ],
+      [
+        "Darüber hinaus",
+        "علاوه بر این"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «به عقیدهٔ من مزایا بیشتر است.»",
+    "order": [
+      "Meines",
+      "Erachtens",
+      "überwiegen",
+      "die",
+      "Vorteile."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Darüber hinaus» یعنی چه؟",
+      "speak": "Darüber hinaus",
+      "options": [
+        "علاوه بر این",
+        "برخلاف آن",
+        "به طور خلاصه می‌توان گفت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به طور خلاصه می‌توان گفت» به آلمانی کدام است؟",
+      "options": [
+        "Zunächst möchte ich",
+        "Zusammenfassend lässt sich sagen",
+        "Im Gegensatz dazu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zum Beispiel» یعنی چه؟",
+      "speak": "zum Beispiel",
+      "options": [
+        "در جواب آن می‌توان گفت",
+        "مثلاً",
+        "طرفداران"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«طرفداران» به آلمانی کدام است؟",
+      "options": [
+        "Ein wichtiges Argument ist",
+        "die Befürworter",
+        "Dem lässt sich entgegenhalten"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Meines Erachtens» یعنی چه؟",
+      "speak": "Meines Erachtens",
+      "options": [
+        "نتیجه‌گیری",
+        "به عقیدهٔ من",
+        "در آینده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در آینده» به آلمانی کدام است؟",
+      "options": [
+        "künftig",
+        "abwägen",
+        "das Fazit"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Alles in allem ist mein Fazit positiv.» یعنی «روی هم رفته نتیجه‌گیری من مثبت است.».",
+      "speak": "Alles in allem ist mein Fazit positiv.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zunächst möchte ich das Problem kurz beschreiben.» یعنی «به طور خلاصه می‌توان گفت که هر دو مدل مزیت دارند.».",
+      "speak": "Zunächst möchte ich das Problem kurz beschreiben.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «یک دلیل مهم این است»",
+      "answer": [
+        "ein wichtiges argument ist"
+      ]
+    }
+  ]
+}

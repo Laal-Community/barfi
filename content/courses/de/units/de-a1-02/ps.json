@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: له نورو سره پېژندنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Afghanistan",
+        "افغانستان"
+      ],
+      [
+        "der Vorname",
+        "نوم"
+      ],
+      [
+        "du",
+        "ته"
+      ],
+      [
+        "Deutschland",
+        "جرمني"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ستاسو نوم څه دی؟»",
+    "order": [
+      "Wie",
+      "heißen",
+      "Sie?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Deutschland» څه مانا لري؟",
+      "speak": "Deutschland",
+      "options": [
+        "ژبه",
+        "ښار",
+        "جرمني"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښار» په الماني کوم دی؟",
+      "options": [
+        "Afghanistan",
+        "die Stadt",
+        "die Sprache"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Familienname» څه مانا لري؟",
+      "speak": "der Familienname",
+      "options": [
+        "تخلص",
+        "پته",
+        "هجې کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هجې کول» په الماني کوم دی؟",
+      "options": [
+        "buchstabieren",
+        "der Vorname",
+        "die Adresse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sie» څه مانا لري؟",
+      "speak": "Sie",
+      "options": [
+        "تاسو (په درناوي)",
+        "ښاغلی",
+        "اغلې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اغلې» په الماني کوم دی؟",
+      "options": [
+        "Frau",
+        "du",
+        "Herr"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Freut mich, Herr Karimi.» یعنې «خوښ شوم، ښاغلي کریمي.».",
+      "speak": "Freut mich, Herr Karimi.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Woher kommst du?» یعنې «زه په برلین کې اوسېږم.».",
+      "speak": "Woher kommst du?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نوم»",
+      "answer": [
+        "der vorname"
+      ]
+    }
+  ]
+}

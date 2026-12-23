@@ -1,0 +1,112 @@
+{
+  "title": "دعوت کردن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "einladen جدا می‌شود: Ich lade dich ein. برای جواب منفی مؤدبانه بگو: Leider kann ich nicht.",
+  "concept": [
+    {
+      "emoji": "💌",
+      "term": "einladen",
+      "meaning": "دعوت کردن"
+    },
+    {
+      "emoji": "🎉",
+      "term": "die Party",
+      "meaning": "مهمانی"
+    },
+    {
+      "emoji": "📨",
+      "term": "die Einladung",
+      "meaning": "دعوت‌نامه"
+    },
+    {
+      "emoji": "😕",
+      "term": "leider",
+      "meaning": "متأسفانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich lade dich zum Essen ein.",
+          "meaning": "تو را به نان دعوت می‌کنم."
+        },
+        {
+          "text": "Kommst du zu meiner Party?",
+          "meaning": "به مهمانی من می‌آیی؟"
+        },
+        {
+          "text": "Leider kann ich nicht kommen.",
+          "meaning": "متأسفانه نمی‌توانم بیایم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«einladen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مهمانی",
+      "دعوت کردن",
+      "دعوت‌نامه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مهمانی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Party",
+        "die Einladung",
+        "leider"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "leider",
+      "options": [
+        "دعوت کردن",
+        "مهمانی",
+        "متأسفانه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lade dich zum Essen ein.» یعنی «به مهمانی من می‌آیی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich lade dich zum Essen ein.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leider kann ich nicht kommen.» یعنی «متأسفانه نمی‌توانم بیایم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Leider kann ich nicht kommen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دعوت‌نامه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die einladung"
+      ]
+    }
+  ]
+}

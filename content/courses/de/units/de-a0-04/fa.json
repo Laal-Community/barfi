@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: اوملاوت‌ها و صداها",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "ä – Käse",
+        "ä: پنیر"
+      ],
+      [
+        "ei – Eis",
+        "ei: آیسکریم"
+      ],
+      [
+        "sch – Schule",
+        "sch: مکتب"
+      ],
+      [
+        "ö – Öl",
+        "ö: روغن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «مکتب در کابل است.»",
+    "order": [
+      "Die",
+      "Schule",
+      "ist",
+      "in",
+      "Kabul."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ö – Öl» یعنی چه؟",
+      "speak": "ö – Öl",
+      "options": [
+        "ü: دروازه",
+        "ö: روغن",
+        "ß: سرک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ß: سرک» به آلمانی کدام است؟",
+      "options": [
+        "ß – Straße",
+        "ä – Käse",
+        "ü – Tür"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ie – Brief» یعنی چه؟",
+      "speak": "ie – Brief",
+      "options": [
+        "eu: یورو",
+        "ie: نامه",
+        "äu: خانه‌ها"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«äu: خانه‌ها» به آلمانی کدام است؟",
+      "options": [
+        "äu – Häuser",
+        "ei – Eis",
+        "eu – Euro"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ch – Buch» یعنی چه؟",
+      "speak": "ch – Buch",
+      "options": [
+        "sp: بازی",
+        "st: شهر",
+        "ch: کتاب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«st: شهر» به آلمانی کدام است؟",
+      "options": [
+        "st – Stadt",
+        "sch – Schule",
+        "sp – Spiel"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist gut.» یعنی «کتاب خوب است.».",
+      "speak": "Das Buch ist gut.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Käse ist gut.» یعنی «سرک دراز است.».",
+      "speak": "Der Käse ist gut.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ei: آیسکریم»",
+      "answer": [
+        "ei – eis"
+      ]
+    }
+  ]
+}

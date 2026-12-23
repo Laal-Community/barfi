@@ -1,0 +1,112 @@
+{
+  "title": "ضمیرونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ich (زه)، du (ته)، er (هغه، نارینه)، sie (هغه، ښځینه)، es (هغه شی)، wir (موږ)، ihr (تاسو، ملګري)، sie (هغوی) او Sie (تاسو، په درناوي). ich په کوچني توري لیکل کېږي.",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "er",
+      "meaning": "هغه (نارینه)"
+    },
+    {
+      "emoji": "👧",
+      "term": "sie",
+      "meaning": "هغه (ښځینه)"
+    },
+    {
+      "emoji": "👥",
+      "term": "wir",
+      "meaning": "موږ"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "ihr",
+      "meaning": "تاسو (ملګري)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Er ist mein Bruder.",
+          "meaning": "هغه زما ورور دی."
+        },
+        {
+          "text": "Sie ist Lehrerin.",
+          "meaning": "هغه ښوونکې ده."
+        },
+        {
+          "text": "Wir sind in Kabul.",
+          "meaning": "موږ په کابل کې یو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«er» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هغه (نارینه)",
+      "هغه (ښځینه)",
+      "موږ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هغه (ښځینه)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "wir",
+        "ihr",
+        "sie"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ihr",
+      "options": [
+        "هغه (نارینه)",
+        "تاسو (ملګري)",
+        "هغه (ښځینه)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er ist mein Bruder.» یعنې «هغه ښوونکې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Er ist mein Bruder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir sind in Kabul.» یعنې «موږ په کابل کې یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir sind in Kabul.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «موږ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "wir"
+      ]
+    }
+  ]
+}

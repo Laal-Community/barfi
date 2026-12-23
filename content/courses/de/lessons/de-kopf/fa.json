@@ -1,0 +1,112 @@
+{
+  "title": "سر و صورت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "der Kopf، das Auge، das Ohr، der Mund. جمع چشم: die Augen.",
+  "concept": [
+    {
+      "emoji": "🙆",
+      "term": "der Kopf",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👁️",
+      "term": "das Auge",
+      "meaning": "چشم"
+    },
+    {
+      "emoji": "👂",
+      "term": "das Ohr",
+      "meaning": "گوش"
+    },
+    {
+      "emoji": "👄",
+      "term": "der Mund",
+      "meaning": "دهن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mein Kopf tut weh.",
+          "meaning": "سرم درد می‌کند."
+        },
+        {
+          "text": "Zahra hat braune Augen.",
+          "meaning": "زهرا چشم‌های قهوه‌ای دارد."
+        },
+        {
+          "text": "Mach den Mund auf.",
+          "meaning": "دهنت را باز کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Kopf» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چشم",
+      "سر",
+      "گوش"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چشم» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Ohr",
+        "das Auge",
+        "der Mund"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Mund",
+      "options": [
+        "سر",
+        "دهن",
+        "چشم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Kopf tut weh.» یعنی «زهرا چشم‌های قهوه‌ای دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Kopf tut weh.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mach den Mund auf.» یعنی «دهنت را باز کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mach den Mund auf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «گوش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das ohr"
+      ]
+    }
+  ]
+}

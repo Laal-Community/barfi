@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: رنگ‌ها",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "rot",
+        "سرخ"
+      ],
+      [
+        "schwarz",
+        "سیاه"
+      ],
+      [
+        "orange",
+        "نارنجی"
+      ],
+      [
+        "blau",
+        "آبی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «موتر چه رنگ است؟»",
+    "order": [
+      "Welche",
+      "Farbe",
+      "hat",
+      "das",
+      "Auto?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«blau» یعنی چه؟",
+      "speak": "blau",
+      "options": [
+        "سبز",
+        "آبی",
+        "زرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زرد» به آلمانی کدام است؟",
+      "options": [
+        "gelb",
+        "rot",
+        "grün"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«weiß» یعنی چه؟",
+      "speak": "weiß",
+      "options": [
+        "سفید",
+        "قهوه‌ای",
+        "خاکستری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خاکستری» به آلمانی کدام است؟",
+      "options": [
+        "schwarz",
+        "braun",
+        "grau"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«rosa» یعنی چه؟",
+      "speak": "rosa",
+      "options": [
+        "بنفش",
+        "رنگارنگ",
+        "گلابی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رنگارنگ» به آلمانی کدام است؟",
+      "options": [
+        "bunt",
+        "orange",
+        "lila"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Auto ist orange.» یعنی «موتر نارنجی است.».",
+      "speak": "Das Auto ist orange.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Himmel ist blau.» یعنی «درخت سبز است.».",
+      "speak": "Der Himmel ist blau.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سیاه»",
+      "answer": [
+        "schwarz"
+      ]
+    }
+  ]
+}

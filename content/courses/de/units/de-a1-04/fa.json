@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: من هستم، تو هستی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "er",
+        "او (مرد)"
+      ],
+      [
+        "bin",
+        "هستم"
+      ],
+      [
+        "ja",
+        "بلی"
+      ],
+      [
+        "sie",
+        "او (زن)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «آیا خسته هستی؟»",
+    "order": [
+      "Bist",
+      "du",
+      "müde?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sie» یعنی چه؟",
+      "speak": "sie",
+      "options": [
+        "ما",
+        "شما (جمع، دوستانه)",
+        "او (زن)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شما (جمع، دوستانه)» به آلمانی کدام است؟",
+      "options": [
+        "er",
+        "wir",
+        "ihr"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bist» یعنی چه؟",
+      "speak": "bist",
+      "options": [
+        "است",
+        "هستیم / هستند",
+        "هستی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هستیم / هستند» به آلمانی کدام است؟",
+      "options": [
+        "bin",
+        "ist",
+        "sind"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nein» یعنی چه؟",
+      "speak": "nein",
+      "options": [
+        "نـ (منفی فعل)",
+        "خسته",
+        "نخیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خسته» به آلمانی کدام است؟",
+      "options": [
+        "ja",
+        "müde",
+        "nicht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nein, ich bin nicht müde.» یعنی «نخیر، خسته نیستم.».",
+      "speak": "Nein, ich bin nicht müde.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er ist mein Bruder.» یعنی «ما در کابل هستیم.».",
+      "speak": "Er ist mein Bruder.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «هستم»",
+      "answer": [
+        "bin"
+      ]
+    }
+  ]
+}

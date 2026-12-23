@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Wenn ich mehr Zeit hätte, würde ich Gitarre lernen.",
+      "meaning": {
+        "fa": "اگر وقت بیشتری داشتم، گیتار یاد می‌گرفتم.",
+        "ps": "که ډېر وخت مې درلودای، ګیتار به مې زده کړی وای."
+      },
+      "wrong": [
+        "Wenn ich mehr Zeit habe, würde ich Gitarre lernen.",
+        "Wenn ich mehr Zeit hätte, werde ich Gitarre lernen."
+      ]
+    },
+    {
+      "text": "Ich wünschte, du wärst hier.",
+      "meaning": {
+        "fa": "کاش اینجا بودی.",
+        "ps": "کاشکې ته دلته وای."
+      },
+      "wrong": [
+        "Ich wünschte, du bist hier.",
+        "Ich wünschte, du wäre hier."
+      ]
+    },
+    {
+      "text": "Wenn wir früher losgefahren wären, hätten wir den Zug erreicht.",
+      "meaning": {
+        "fa": "اگر زودتر راه افتاده بودیم، به قطار می‌رسیدیم.",
+        "ps": "که وختي روان شوي وای، اورګاډي ته به رسېدلي وو."
+      },
+      "wrong": [
+        "Wenn wir früher losgefahren hätten, hätten wir den Zug erreicht.",
+        "Wenn wir früher losgefahren wären, würden wir den Zug erreicht."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid hat die Fahrprüfung leider nicht bestanden.",
+      "Er sagt: Wenn ich mehr geübt hätte, hätte ich es geschafft.",
+      "Seine Schwester meint, er sollte sich nicht ärgern.",
+      "Wenn er jeden Tag eine Stunde fahren würde, wäre er bald sicher.",
+      "Zaid wünscht sich, dass die nächste Prüfung schon morgen wäre."
+    ],
+    "questions": [
+      {
+        "prompt": "Was ist Zaid passiert?",
+        "options": [
+          "Er hat die Prüfung bestanden",
+          "Er hat die Prüfung nicht bestanden",
+          "Er hat ein Auto gekauft"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was rät ihm seine Schwester?",
+        "options": [
+          "Jeden Tag eine Stunde zu fahren",
+          "Mit dem Fahren aufzuhören",
+          "Ein neues Auto zu kaufen"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was wünscht sich Zaid?",
+        "options": [
+          "Dass er nie wieder fahren muss",
+          "Dass die nächste Prüfung bald ist",
+          "Dass seine Schwester fährt"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

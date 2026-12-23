@@ -1,0 +1,112 @@
+{
+  "title": "حیوانات",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Tier یعنی حیوان؛ جمع: die Tiere. Haben Sie ein Tier? یعنی «حیوان دارید؟». جمع: Hund ← Hunde، Katze ← Katzen، Pferd ← Pferde.",
+  "concept": [
+    {
+      "emoji": "🐾",
+      "term": "das Tier",
+      "meaning": "حیوان"
+    },
+    {
+      "emoji": "🐶",
+      "term": "der Hund",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "🐱",
+      "term": "die Katze",
+      "meaning": "پشک"
+    },
+    {
+      "emoji": "🐎",
+      "term": "das Pferd",
+      "meaning": "اسپ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wir haben einen Hund.",
+          "meaning": "ما یک سگ داریم."
+        },
+        {
+          "text": "Mein Onkel hat zwei Pferde.",
+          "meaning": "کاکایم دو اسپ دارد."
+        },
+        {
+          "text": "Das Pferd läuft schnell.",
+          "meaning": "اسپ تیز می‌دود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Tier» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سگ",
+      "حیوان",
+      "پشک"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سگ» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Katze",
+        "der Hund",
+        "das Pferd"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Pferd",
+      "options": [
+        "اسپ",
+        "حیوان",
+        "سگ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir haben einen Hund.» یعنی «کاکایم دو اسپ دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir haben einen Hund.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Pferd läuft schnell.» یعنی «اسپ تیز می‌دود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Pferd läuft schnell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «پشک»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die katze"
+      ]
+    }
+  ]
+}

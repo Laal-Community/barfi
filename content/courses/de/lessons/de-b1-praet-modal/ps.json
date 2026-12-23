@@ -1,0 +1,112 @@
+{
+  "title": "war، hatte او وجهي فعلونه په تېر وخت کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د sein، haben او Modalverben لپاره په خبرو کې هم معمولاً Präteritum وايي، نه Perfekt: war، hatte، konnte، musste، wollte.",
+  "concept": [
+    {
+      "emoji": "🕰️",
+      "term": "war",
+      "meaning": "و"
+    },
+    {
+      "emoji": "🎒",
+      "term": "hatte",
+      "meaning": "درلود"
+    },
+    {
+      "emoji": "💪",
+      "term": "konnte",
+      "meaning": "وکړای شو"
+    },
+    {
+      "emoji": "⚠️",
+      "term": "musste",
+      "meaning": "مجبور و"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Als Kind war ich oft krank.",
+          "meaning": "په ماشومتوب کې زه ډېر ځله ناروغ وم."
+        },
+        {
+          "text": "Zahra konnte gestern nicht kommen.",
+          "meaning": "زهرا پرون رانه شوای تلای."
+        },
+        {
+          "text": "Wir mussten lange auf den Arzt warten.",
+          "meaning": "موږ مجبور وو چې د ډاکټر ډېر انتظار وباسو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«war» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "درلود",
+      "و",
+      "وکړای شو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«درلود» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "konnte",
+        "hatte",
+        "musste"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "musste",
+      "options": [
+        "مجبور و",
+        "و",
+        "درلود"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Als Kind war ich oft krank.» یعنې «زهرا پرون رانه شوای تلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Als Kind war ich oft krank.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir mussten lange auf den Arzt warten.» یعنې «موږ مجبور وو چې د ډاکټر ډېر انتظار وباسو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir mussten lange auf den Arzt warten.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «وکړای شو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "konnte"
+      ]
+    }
+  ]
+}

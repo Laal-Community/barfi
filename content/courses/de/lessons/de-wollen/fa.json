@@ -1,0 +1,112 @@
+{
+  "title": "می‌خواهم: wollen و möchten",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "wollen خواستن محکم است و möchten مؤدبانه‌تر. فعل دوم به آخر می‌رود: Ich will Deutsch lernen. ich will، du willst، er will.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "wollen",
+      "meaning": "خواستن"
+    },
+    {
+      "emoji": "🙏",
+      "term": "möchten",
+      "meaning": "میل داشتن (مؤدبانه)"
+    },
+    {
+      "emoji": "🌍",
+      "term": "reisen",
+      "meaning": "سفر کردن"
+    },
+    {
+      "emoji": "📚",
+      "term": "lernen",
+      "meaning": "یاد گرفتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich will Deutsch lernen.",
+          "meaning": "می‌خواهم آلمانی یاد بگیرم."
+        },
+        {
+          "text": "Wir wollen nach Berlin reisen.",
+          "meaning": "می‌خواهیم به برلین سفر کنیم."
+        },
+        {
+          "text": "Ich möchte einen Tee, bitte.",
+          "meaning": "یک چای می‌خواهم، لطفاً."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wollen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خواستن",
+      "میل داشتن (مؤدبانه)",
+      "سفر کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«میل داشتن (مؤدبانه)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "möchten",
+        "reisen",
+        "lernen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "lernen",
+      "options": [
+        "خواستن",
+        "میل داشتن (مؤدبانه)",
+        "یاد گرفتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich will Deutsch lernen.» یعنی «می‌خواهیم به برلین سفر کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich will Deutsch lernen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte einen Tee, bitte.» یعنی «یک چای می‌خواهم، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich möchte einen Tee, bitte.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سفر کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "reisen"
+      ]
+    }
+  ]
+}

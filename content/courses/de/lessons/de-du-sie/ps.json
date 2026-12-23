@@ -1,0 +1,112 @@
+{
+  "title": "du که Sie؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "du د ملګري، کورنۍ او ماشوم لپاره دی. Sie (په لوی S) د درناوي لپاره دی: د مشرانو، ښوونکي او ناآشنا کس لپاره. Herr یعنې ښاغلی او Frau یعنې اغلې.",
+  "concept": [
+    {
+      "emoji": "🧒",
+      "term": "du",
+      "meaning": "ته"
+    },
+    {
+      "emoji": "🎩",
+      "term": "Sie",
+      "meaning": "تاسو (په درناوي)"
+    },
+    {
+      "emoji": "👨",
+      "term": "Herr",
+      "meaning": "ښاغلی"
+    },
+    {
+      "emoji": "👩",
+      "term": "Frau",
+      "meaning": "اغلې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wie heißen Sie?",
+          "meaning": "ستاسو نوم څه دی؟"
+        },
+        {
+          "text": "Freut mich, Herr Karimi.",
+          "meaning": "خوښ شوم، ښاغلي کریمي."
+        },
+        {
+          "text": "Kommen Sie aus Herat?",
+          "meaning": "ایا تاسو له هراته یاست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«du» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تاسو (په درناوي)",
+      "ښاغلی",
+      "ته"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تاسو (په درناوي)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Sie",
+        "Herr",
+        "Frau"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Frau",
+      "options": [
+        "اغلې",
+        "ته",
+        "تاسو (په درناوي)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie heißen Sie?» یعنې «خوښ شوم، ښاغلي کریمي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie heißen Sie?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kommen Sie aus Herat?» یعنې «ایا تاسو له هراته یاست؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kommen Sie aus Herat?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ښاغلی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "herr"
+      ]
+    }
+  ]
+}

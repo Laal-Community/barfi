@@ -1,0 +1,112 @@
+{
+  "title": "د خلکو بیانول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د بڼې د بیانولو لپاره sein او haben وکاروه: Er ist groß. Sie hat lange Haare. Haare په الماني کې جمع دی.",
+  "concept": [
+    {
+      "emoji": "📏",
+      "term": "groß",
+      "meaning": "جګ"
+    },
+    {
+      "emoji": "💇",
+      "term": "die Haare",
+      "meaning": "وېښتان"
+    },
+    {
+      "emoji": "🌟",
+      "term": "hübsch",
+      "meaning": "ښکلی"
+    },
+    {
+      "emoji": "😊",
+      "term": "freundlich",
+      "meaning": "خوش اخلاقه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Saad ist groß und sehr freundlich.",
+          "meaning": "سعد جګ او ډېر خوش اخلاقه دی."
+        },
+        {
+          "text": "Sie hat lange schwarze Haare.",
+          "meaning": "هغه اوږده تور وېښتان لري."
+        },
+        {
+          "text": "Meine Schwester ist sehr hübsch.",
+          "meaning": "زما خور ډېره ښکلې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«groß» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وېښتان",
+      "ښکلی",
+      "جګ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وېښتان» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "hübsch",
+        "die Haare",
+        "freundlich"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "freundlich",
+      "options": [
+        "خوش اخلاقه",
+        "جګ",
+        "وېښتان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad ist groß und sehr freundlich.» یعنې «هغه اوږده تور وېښتان لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saad ist groß und sehr freundlich.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Schwester ist sehr hübsch.» یعنې «زما خور ډېره ښکلې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Schwester ist sehr hübsch.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ښکلی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hübsch"
+      ]
+    }
+  ]
+}

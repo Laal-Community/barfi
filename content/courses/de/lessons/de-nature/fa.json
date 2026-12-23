@@ -1,0 +1,112 @@
+{
+  "title": "طبیعت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کوه، دریا، درخت و گل. جمع: Berg ← Berge، Baum ← Bäume، Blume ← Blumen.",
+  "concept": [
+    {
+      "emoji": "⛰️",
+      "term": "der Berg",
+      "meaning": "کوه"
+    },
+    {
+      "emoji": "🏞️",
+      "term": "der Fluss",
+      "meaning": "دریا"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Baum",
+      "meaning": "درخت"
+    },
+    {
+      "emoji": "🌷",
+      "term": "die Blume",
+      "meaning": "گل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Afghanistan hat hohe Berge.",
+          "meaning": "افغانستان کوه‌های بلند دارد."
+        },
+        {
+          "text": "Der Fluss ist lang.",
+          "meaning": "دریا دراز است."
+        },
+        {
+          "text": "Im Garten sind viele Blumen.",
+          "meaning": "در باغ گل‌های زیاد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Berg» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دریا",
+      "درخت",
+      "کوه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دریا» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Baum",
+        "die Blume",
+        "der Fluss"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Blume",
+      "options": [
+        "کوه",
+        "دریا",
+        "گل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Afghanistan hat hohe Berge.» یعنی «دریا دراز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Afghanistan hat hohe Berge.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Garten sind viele Blumen.» یعنی «در باغ گل‌های زیاد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Im Garten sind viele Blumen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «درخت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der baum"
+      ]
+    }
+  ]
+}

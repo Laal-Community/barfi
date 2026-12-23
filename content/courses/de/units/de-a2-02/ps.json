@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: د تېر وخت کیسې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "gearbeitet",
+        "کار کړی"
+      ],
+      [
+        "gegessen",
+        "خوړلي"
+      ],
+      [
+        "die Ausbildung",
+        "مسلکي زده کړه"
+      ],
+      [
+        "eingekauft",
+        "سودا کړې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ما په کابل کې مسلکي زده کړه کړې ده.»",
+    "order": [
+      "Ich",
+      "habe",
+      "in",
+      "Kabul",
+      "eine",
+      "Ausbildung",
+      "gemacht."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«eingekauft» څه مانا لري؟",
+      "speak": "eingekauft",
+      "options": [
+        "سودا کړې",
+        "سمه کړې",
+        "کتلي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کتلي» په الماني کوم دی؟",
+      "options": [
+        "gearbeitet",
+        "aufgeräumt",
+        "besucht"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«getrunken» څه مانا لري؟",
+      "speak": "getrunken",
+      "options": [
+        "لیدلي",
+        "څښلي",
+        "لیکلي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لیکلي» په الماني کوم دی؟",
+      "options": [
+        "geschrieben",
+        "gegessen",
+        "gesehen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Stelle» څه مانا لري؟",
+      "speak": "die Stelle",
+      "options": [
+        "معاش",
+        "د کار غوښتنلیک",
+        "دنده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د کار غوښتنلیک» په الماني کوم دی؟",
+      "options": [
+        "die Ausbildung",
+        "die Bewerbung",
+        "das Gehalt"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe drei Jahre als Koch gearbeitet.» یعنې «ما درې کاله د آشپز په توګه کار کړی دی.».",
+      "speak": "Ich habe drei Jahre als Koch gearbeitet.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe gestern lange gearbeitet.» یعنې «خپله کوټه دې سمه کړه؟».",
+      "speak": "Ich habe gestern lange gearbeitet.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «خوړلي»",
+      "answer": [
+        "gegessen"
+      ]
+    }
+  ]
+}

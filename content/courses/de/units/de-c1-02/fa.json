@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: دستور زبان پیشرفته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das erschienene Buch",
+        "کتاب منتشرشده"
+      ],
+      [
+        "der Anstieg",
+        "افزایش"
+      ],
+      [
+        "behaupten",
+        "ادعا کردن"
+      ],
+      [
+        "die steigenden Preise",
+        "قیمت‌های رو به افزایش"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «نویسنده تأکید می‌کند که داده‌ها ناقص هستند.»",
+    "order": [
+      "Die",
+      "Autorin",
+      "betont,",
+      "die",
+      "Daten",
+      "seien",
+      "unvollständig."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die steigenden Preise» یعنی چه؟",
+      "speak": "die steigenden Preise",
+      "options": [
+        "اصلاحات برنامه‌ریزی‌شده",
+        "قیمت‌های رو به افزایش",
+        "تعداد رو به رشد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تعداد رو به رشد» به آلمانی کدام است؟",
+      "options": [
+        "das erschienene Buch",
+        "die wachsende Zahl",
+        "die geplante Reform"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Durchführung» یعنی چه؟",
+      "speak": "die Durchführung",
+      "options": [
+        "به سبب",
+        "اجرا",
+        "بررسی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بررسی» به آلمانی کدام است؟",
+      "options": [
+        "die Untersuchung",
+        "der Anstieg",
+        "aufgrund"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«betonen» یعنی چه؟",
+      "speak": "betonen",
+      "options": [
+        "اعتراف کردن (با اکراه)",
+        "تأکید کردن",
+        "(نقل) او گفته است"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«(نقل) او گفته است» به آلمانی کدام است؟",
+      "options": [
+        "er habe gesagt",
+        "behaupten",
+        "einräumen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er räumte ein, er habe sich geirrt.» یعنی «او اعتراف کرد که اشتباه کرده است.».",
+      "speak": "Er räumte ein, er habe sich geirrt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die steigenden Preise belasten viele Familien.» یعنی «اصلاحاتی که حکومت برنامه‌ریزی کرده، مورد بحث است.».",
+      "speak": "Die steigenden Preise belasten viele Familien.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «افزایش»",
+      "answer": [
+        "der anstieg"
+      ]
+    }
+  ]
+}

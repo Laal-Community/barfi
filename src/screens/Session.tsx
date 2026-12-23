@@ -36,7 +36,7 @@ import { codeExercises, codeStage } from "../lib/codeExercises";
 import { LessonComplete, type SessionResult } from "./LessonComplete";
 import { runShareMoments } from "../share/milestones";
 import { useBack } from "../lib/back";
-import type { Course } from "../content";
+import { isLanguageCourse, type Course } from "../content";
 import type { Lang } from "../content/schema";
 import { Bidi } from "../components/Bidi";
 import { CodeBlock } from "../components/CodeBlock";
@@ -237,7 +237,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       sessionId: sessionId.current, kind: it ? it.kind : "practice", itemId: it?.id, course: course.id,
       passed: outcome.passed, correct: s.correct, answered: s.answered, mistakes: s.mistakes,
       maxCombo: combo.current.max, comboBonus: combo.current.bonus, extra: outcome.extra,
-      words: it?.kind === "lesson" && course.id === "en" ? course.lessons[it.id]?.concept.length ?? 0 : 0,
+      words: it?.kind === "lesson" && isLanguageCourse(course.id) ? course.lessons[it.id]?.concept.length ?? 0 : 0,
       unitComplete: it?.kind === "exam" && outcome.passed,
     });
     if (outcome.passed) { sfx.win(); if (summary.goalHit) sfx.goal(); } else sfx.lose();

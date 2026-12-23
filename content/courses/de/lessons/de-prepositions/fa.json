@@ -1,0 +1,112 @@
+{
+  "title": "در، روی، زیر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "in، auf و unter وقتی جای چیزی را می‌گویند با Dativ می‌آیند: der و das → dem، die → der. in dem = im.",
+  "concept": [
+    {
+      "emoji": "📥",
+      "term": "in",
+      "meaning": "در (داخل)"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "auf",
+      "meaning": "روی"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "unter",
+      "meaning": "زیر"
+    },
+    {
+      "emoji": "🏠",
+      "term": "im Haus",
+      "meaning": "در خانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Buch liegt auf dem Tisch.",
+          "meaning": "کتاب روی میز است."
+        },
+        {
+          "text": "Die Katze ist unter dem Bett.",
+          "meaning": "پشک زیر بستر است."
+        },
+        {
+          "text": "Farid ist in der Schule.",
+          "meaning": "فرید در مکتب است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«in» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در (داخل)",
+      "روی",
+      "زیر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«روی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "auf",
+        "unter",
+        "im Haus"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "im Haus",
+      "options": [
+        "در (داخل)",
+        "در خانه",
+        "روی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch liegt auf dem Tisch.» یعنی «پشک زیر بستر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Buch liegt auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid ist in der Schule.» یعنی «فرید در مکتب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Farid ist in der Schule.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «زیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "unter"
+      ]
+    }
+  ]
+}

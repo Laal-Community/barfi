@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Was steht als Nächstes auf der Tagesordnung?",
+      "meaning": {
+        "fa": "بعد از این چه چیزی در دستور جلسه است؟",
+        "ps": "وروسته په اجنډا کې څه دي؟"
+      },
+      "wrong": [
+        "Was steht als Nächstes in der Tagesordnung?",
+        "Was stehen als Nächstes auf der Tagesordnung?"
+      ]
+    },
+    {
+      "text": "Wir könnten Ihnen beim Termin entgegenkommen.",
+      "meaning": {
+        "fa": "می‌توانیم در مورد زمان با شما کوتاه بیاییم.",
+        "ps": "موږ کولای شو د وخت په اړه درته ورنږدې شو."
+      },
+      "wrong": [
+        "Wir könnten Sie beim Termin entgegenkommen.",
+        "Wir könnten Ihnen beim Termin entgegenkommt."
+      ]
+    },
+    {
+      "text": "Mein Vortrag gliedert sich in drei Teile.",
+      "meaning": {
+        "fa": "ارائهٔ من سه بخش دارد.",
+        "ps": "زما وینا په درې برخو وېشل شوې ده."
+      },
+      "wrong": [
+        "Mein Vortrag gliedert mich in drei Teile.",
+        "Mein Vortrag gliedert sich in drei Teilen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Die Firma in Berlin möchte mit einem Lieferanten aus Herat zusammenarbeiten.",
+      "Im ersten Gespräch verlangt der Lieferant einen höheren Preis.",
+      "Frau Klein schlägt einen Kompromiss vor: einen etwas höheren Preis, aber eine längere Vertragsdauer.",
+      "Unter dieser Bedingung ist der Lieferant einverstanden.",
+      "Am Ende präsentiert Frau Klein das Ergebnis ihrem Team."
+    ],
+    "questions": [
+      {
+        "prompt": "Woher kommt der Lieferant?",
+        "options": [
+          "Aus Berlin",
+          "Aus Herat",
+          "Aus Hamburg"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was schlägt Frau Klein vor?",
+        "options": [
+          "Einen niedrigeren Preis",
+          "Einen Kompromiss mit längerer Vertragsdauer",
+          "Kein Geschäft"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wem präsentiert sie das Ergebnis?",
+        "options": [
+          "Ihrem Team",
+          "Dem Lieferanten",
+          "Der Presse"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "از کجا هستی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Woher kommst du? بپرس و با Ich komme aus ... جواب بده. Ich wohne in ... یعنی «در ... زندگی می‌کنم».",
+  "concept": [
+    {
+      "emoji": "🇦🇫",
+      "term": "Afghanistan",
+      "meaning": "افغانستان"
+    },
+    {
+      "emoji": "🇩🇪",
+      "term": "Deutschland",
+      "meaning": "آلمان"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "die Sprache",
+      "meaning": "زبان"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "die Stadt",
+      "meaning": "شهر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Woher kommst du?",
+          "meaning": "از کجا هستی؟"
+        },
+        {
+          "text": "Ich komme aus Afghanistan.",
+          "meaning": "من از افغانستان هستم."
+        },
+        {
+          "text": "Ich wohne in Berlin.",
+          "meaning": "من در برلین زندگی می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Afghanistan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "افغانستان",
+      "آلمان",
+      "زبان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آلمان» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Deutschland",
+        "die Sprache",
+        "die Stadt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Stadt",
+      "options": [
+        "افغانستان",
+        "آلمان",
+        "شهر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Woher kommst du?» یعنی «من از افغانستان هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Woher kommst du?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich wohne in Berlin.» یعنی «من در برلین زندگی می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich wohne in Berlin.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «زبان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die sprache"
+      ]
+    }
+  ]
+}

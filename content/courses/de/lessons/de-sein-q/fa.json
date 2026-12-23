@@ -1,0 +1,112 @@
+{
+  "title": "سؤال و nicht",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در سؤال بلی/نخیر، فعل اول جمله می‌آید: Bist du müde? برای منفی، nicht را بعد از فعل بیاور: Ich bin nicht müde.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "ja",
+      "meaning": "بلی"
+    },
+    {
+      "emoji": "❌",
+      "term": "nein",
+      "meaning": "نخیر"
+    },
+    {
+      "emoji": "🙅",
+      "term": "nicht",
+      "meaning": "نـ (منفی فعل)"
+    },
+    {
+      "emoji": "😴",
+      "term": "müde",
+      "meaning": "خسته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Bist du müde?",
+          "meaning": "آیا خسته هستی؟"
+        },
+        {
+          "text": "Nein, ich bin nicht müde.",
+          "meaning": "نخیر، خسته نیستم."
+        },
+        {
+          "text": "Ist Aida zu Hause?",
+          "meaning": "آیا آیدا در خانه است؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ja» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بلی",
+      "نخیر",
+      "نـ (منفی فعل)"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نخیر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "nein",
+        "nicht",
+        "müde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "müde",
+      "options": [
+        "خسته",
+        "بلی",
+        "نخیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bist du müde?» یعنی «نخیر، خسته نیستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bist du müde?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ist Aida zu Hause?» یعنی «آیا آیدا در خانه است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ist Aida zu Hause?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «نـ (منفی فعل)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "nicht"
+      ]
+    }
+  ]
+}

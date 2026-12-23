@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: سابه، خواړه او بازار",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Kartoffel",
+        "کچالو"
+      ],
+      [
+        "das Frühstück",
+        "ناری"
+      ],
+      [
+        "Ich möchte",
+        "زه غواړم (په ادب)"
+      ],
+      [
+        "die Tomate",
+        "رومي بانجان"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه یو کیلو مڼې غواړم.»",
+    "order": [
+      "Ich",
+      "möchte",
+      "ein",
+      "Kilo",
+      "Äpfel."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Tomate» څه مانا لري؟",
+      "speak": "die Tomate",
+      "options": [
+        "سابه",
+        "رومي بانجان",
+        "سلاته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سلاته» په الماني کوم دی؟",
+      "options": [
+        "der Salat",
+        "die Kartoffel",
+        "das Gemüse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Mittagessen» څه مانا لري؟",
+      "speak": "das Mittagessen",
+      "options": [
+        "د ماښام ډوډۍ",
+        "لوږه",
+        "د غرمې ډوډۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لوږه» په الماني کوم دی؟",
+      "options": [
+        "der Hunger",
+        "das Frühstück",
+        "das Abendessen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Was kostet» څه مانا لري؟",
+      "speak": "Was kostet",
+      "options": [
+        "بیه یې څو ده",
+        "بازار",
+        "پیسې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیسې» په الماني کوم دی؟",
+      "options": [
+        "Ich möchte",
+        "der Markt",
+        "das Geld"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was kostet das Brot?» یعنې «ډوډۍ په څو ده؟».",
+      "speak": "Was kostet das Brot?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir kaufen Kartoffeln und Gemüse.» یعنې «مور سلاته جوړوي.».",
+      "speak": "Wir kaufen Kartoffeln und Gemüse.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ناری»",
+      "answer": [
+        "das frühstück"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: نرم، دقیق و مؤدب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "vermutlich",
+        "احتمالاً"
+      ],
+      [
+        "ausgerechnet",
+        "درست همین (برخلاف انتظار)"
+      ],
+      [
+        "leider",
+        "متأسفانه"
+      ],
+      [
+        "gewissermaßen",
+        "تا اندازه‌ای"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «با کمال احترام، من طور دیگری می‌بینم.»",
+    "order": [
+      "Bei",
+      "allem",
+      "Respekt,",
+      "ich",
+      "sehe",
+      "das",
+      "anders."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gewissermaßen» یعنی چه؟",
+      "speak": "gewissermaßen",
+      "options": [
+        "تا اندازه‌ای",
+        "به نظر می‌رسد که",
+        "می‌شود گفت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌شود گفت» به آلمانی کدام است؟",
+      "options": [
+        "vermutlich",
+        "Man könnte sagen",
+        "Es scheint, dass"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gerade» یعنی چه؟",
+      "speak": "gerade",
+      "options": [
+        "در واقع",
+        "... بود که",
+        "دقیقاً، مخصوصاً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«... بود که» به آلمانی کدام است؟",
+      "options": [
+        "Es war ..., die",
+        "ausgerechnet",
+        "in der Tat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Wären Sie so freundlich ...?» یعنی چه؟",
+      "speak": "Wären Sie so freundlich ...?",
+      "options": [
+        "آیا لطف می‌کنید که ...؟",
+        "با کمال احترام",
+        "پیشنهاد می‌کنم (مؤدبانه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیشنهاد می‌کنم (مؤدبانه)» به آلمانی کدام است؟",
+      "options": [
+        "leider",
+        "Ich würde vorschlagen",
+        "Bei allem Respekt"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bei allem Respekt, ich sehe das anders.» یعنی «با کمال احترام، من طور دیگری می‌بینم.».",
+      "speak": "Bei allem Respekt, ich sehe das anders.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist vermutlich nur ein Missverständnis.» یعنی «تا اندازه‌ای هر دو طرف حق دارند.».",
+      "speak": "Das ist vermutlich nur ein Missverständnis.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «درست همین (برخلاف انتظار)»",
+      "answer": [
+        "ausgerechnet"
+      ]
+    }
+  ]
+}

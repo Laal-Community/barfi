@@ -1,0 +1,112 @@
+{
+  "title": "څو کلن یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Wie alt bist du? عمر وپوښته. ځواب: Ich bin ... Jahre alt. alt یعنې زوړ او jung یعنې ځوان.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "wie alt",
+      "meaning": "څو کلن"
+    },
+    {
+      "emoji": "🎂",
+      "term": "Jahre alt",
+      "meaning": "کلن"
+    },
+    {
+      "emoji": "👶",
+      "term": "jung",
+      "meaning": "ځوان"
+    },
+    {
+      "emoji": "👴",
+      "term": "alt",
+      "meaning": "زوړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wie alt bist du?",
+          "meaning": "ته څو کلن یې؟"
+        },
+        {
+          "text": "Ich bin elf Jahre alt.",
+          "meaning": "زه یوولس کلن یم."
+        },
+        {
+          "text": "Mein Opa ist alt.",
+          "meaning": "نیکه مې زوړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wie alt» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څو کلن",
+      "کلن",
+      "ځوان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کلن» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Jahre alt",
+        "jung",
+        "alt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "alt",
+      "options": [
+        "څو کلن",
+        "زوړ",
+        "کلن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie alt bist du?» یعنې «زه یوولس کلن یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie alt bist du?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Opa ist alt.» یعنې «نیکه مې زوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Opa ist alt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ځوان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "jung"
+      ]
+    }
+  ]
+}

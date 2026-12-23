@@ -1,0 +1,112 @@
+{
+  "title": "haben فعل: لرل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "haben یعنې «لرل»: ich habe، du hast، er/sie hat، wir haben، ihr habt، sie haben. له haben وروسته مفعول په Akkusativ کې دی: نارینه ein په einen بدلېږي (Ich habe einen Bruder).",
+  "concept": [
+    {
+      "emoji": "🤲",
+      "term": "habe",
+      "meaning": "لرم"
+    },
+    {
+      "emoji": "👉",
+      "term": "hast",
+      "meaning": "لرې"
+    },
+    {
+      "emoji": "☝️",
+      "term": "hat",
+      "meaning": "لري"
+    },
+    {
+      "emoji": "👨‍👦",
+      "term": "einen Bruder",
+      "meaning": "یو ورور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe einen Bruder.",
+          "meaning": "زه یو ورور لرم."
+        },
+        {
+          "text": "Hast du Geschwister?",
+          "meaning": "خوېندې او ورونه لرې؟"
+        },
+        {
+          "text": "Zaid hat ein Fahrrad.",
+          "meaning": "زید یو بایسکل لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«habe» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لرې",
+      "لري",
+      "لرم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لرې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "hast",
+        "hat",
+        "einen Bruder"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "einen Bruder",
+      "options": [
+        "لرم",
+        "یو ورور",
+        "لرې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe einen Bruder.» یعنې «خوېندې او ورونه لرې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe einen Bruder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid hat ein Fahrrad.» یعنې «زید یو بایسکل لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid hat ein Fahrrad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لري»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hat"
+      ]
+    }
+  ]
+}

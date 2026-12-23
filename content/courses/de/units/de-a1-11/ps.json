@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: ورځ او وخت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Montag",
+        "دوشنبه"
+      ],
+      [
+        "der Januar",
+        "جنوري"
+      ],
+      [
+        "Wie spät ist es",
+        "څو بجې دي"
+      ],
+      [
+        "der Freitag",
+        "جمعه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «اته بجې دي.»",
+    "order": [
+      "Es",
+      "ist",
+      "acht",
+      "Uhr."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Freitag» څه مانا لري؟",
+      "speak": "der Freitag",
+      "options": [
+        "د اونۍ پای",
+        "جمعه",
+        "نن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نن» په الماني کوم دی؟",
+      "options": [
+        "der Montag",
+        "das Wochenende",
+        "heute"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Juli» څه مانا لري؟",
+      "speak": "der Juli",
+      "options": [
+        "جولای",
+        "میاشت",
+        "کال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کال» په الماني کوم دی؟",
+      "options": [
+        "das Jahr",
+        "der Januar",
+        "der Monat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Uhr» څه مانا لري؟",
+      "speak": "die Uhr",
+      "options": [
+        "نیم",
+        "پاو",
+        "ساعت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاو» په الماني کوم دی؟",
+      "options": [
+        "Wie spät ist es",
+        "das Viertel",
+        "halb"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es ist halb neun.» یعنې «اته نیمې بجې دي.».",
+      "speak": "Es ist halb neun.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute ist Montag.» یعنې «د اونۍ په پای څه کوې؟».",
+      "speak": "Heute ist Montag.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «جنوري»",
+      "answer": [
+        "der januar"
+      ]
+    }
+  ]
+}

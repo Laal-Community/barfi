@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: لار او سفر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "rechts",
+        "ښي"
+      ],
+      [
+        "der Bus",
+        "بس"
+      ],
+      [
+        "der Flughafen",
+        "هوايي ډګر"
+      ],
+      [
+        "links",
+        "کیڼ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه برلین ته الوزم.»",
+    "order": [
+      "Ich",
+      "fliege",
+      "nach",
+      "Berlin."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«links» څه مانا لري؟",
+      "speak": "links",
+      "options": [
+        "کیڼ",
+        "نېغ",
+        "کونج"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کونج» په الماني کوم دی؟",
+      "options": [
+        "rechts",
+        "die Ecke",
+        "geradeaus"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Taxi» څه مانا لري؟",
+      "speak": "das Taxi",
+      "options": [
+        "اورګاډی",
+        "ټکسي",
+        "بایسکل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بایسکل» په الماني کوم دی؟",
+      "options": [
+        "das Fahrrad",
+        "der Bus",
+        "der Zug"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Fahrkarte» څه مانا لري؟",
+      "speak": "die Fahrkarte",
+      "options": [
+        "د سفر بکس",
+        "پاسپورټ",
+        "ټکټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاسپورټ» په الماني کوم دی؟",
+      "options": [
+        "der Pass",
+        "der Flughafen",
+        "der Koffer"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist mein Pass?» یعنې «زما پاسپورټ چېرته دی؟».",
+      "speak": "Wo ist mein Pass?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gehen Sie bitte geradeaus.» یعنې «درملتون په کونج کې دی.».",
+      "speak": "Gehen Sie bitte geradeaus.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بس»",
+      "answer": [
+        "der bus"
+      ]
+    }
+  ]
+}

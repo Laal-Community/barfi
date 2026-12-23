@@ -1,4 +1,4 @@
-"""Shared helpers for the concept-style courses (programming and data science).
+"""Shared helpers for the concept-style courses (programming and the alphabet).
 
 A lesson spec is a dict written in Persian and Pashto side by side; every text is a (fa, ps) pair, and a
 plain string means the same text in both languages (code, numbers, names). See code_more_data.py.

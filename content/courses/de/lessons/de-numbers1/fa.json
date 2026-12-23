@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۰ تا ۱۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بشمار: null، eins، zwei، drei، vier، fünf، sechs، sieben، acht، neun، zehn. در تلفن به جای zwei گاهی zwo می‌گویند.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "eins",
+      "meaning": "یک"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "zwei",
+      "meaning": "دو"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "drei",
+      "meaning": "سه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "zehn",
+      "meaning": "ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe zwei Brüder.",
+          "meaning": "من دو برادر دارم."
+        },
+        {
+          "text": "Das sind drei Bücher.",
+          "meaning": "این‌ها سه کتاب است."
+        },
+        {
+          "text": "Zehn minus eins ist neun.",
+          "meaning": "ده منفی یک می‌شود نه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eins» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یک",
+      "دو",
+      "سه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دو» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "drei",
+        "zwei",
+        "zehn"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "zehn",
+      "options": [
+        "ده",
+        "یک",
+        "دو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Brüder.» یعنی «این‌ها سه کتاب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe zwei Brüder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zehn minus eins ist neun.» یعنی «ده منفی یک می‌شود نه.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zehn minus eins ist neun.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "drei"
+      ]
+    }
+  ]
+}

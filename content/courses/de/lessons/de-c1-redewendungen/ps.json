@@ -1,0 +1,112 @@
+{
+  "title": "اصطلاحات",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "اصطلاح داسې مانا لري چې له یوې یوې کلمې نه نه څرګندېږي: Schwein haben یعنې بختور کېدل.",
+  "concept": [
+    {
+      "emoji": "🍀",
+      "term": "Schwein haben",
+      "meaning": "بختور کېدل"
+    },
+    {
+      "emoji": "🍅",
+      "term": "Tomaten auf den Augen haben",
+      "meaning": "ښکاره شی نه لیدل"
+    },
+    {
+      "emoji": "🤞",
+      "term": "jemandem die Daumen drücken",
+      "meaning": "چاته د بریا هیله کول"
+    },
+    {
+      "emoji": "🌳",
+      "term": "den Wald vor lauter Bäumen nicht sehen",
+      "meaning": "له ډېرو جزییاتو اصل نه لیدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mit dem Wetter hatten wir Schwein.",
+          "meaning": "له هوا سره بختور وو."
+        },
+        {
+          "text": "Hast du Tomaten auf den Augen?",
+          "meaning": "ایا نه وینې؟"
+        },
+        {
+          "text": "Ich drücke dir für die Prüfung die Daumen!",
+          "meaning": "د ازموینې لپاره دې د بریا هیله کوم!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Schwein haben» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بختور کېدل",
+      "ښکاره شی نه لیدل",
+      "چاته د بریا هیله کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښکاره شی نه لیدل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "jemandem die Daumen drücken",
+        "den Wald vor lauter Bäumen nicht sehen",
+        "Tomaten auf den Augen haben"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "den Wald vor lauter Bäumen nicht sehen",
+      "options": [
+        "له ډېرو جزییاتو اصل نه لیدل",
+        "بختور کېدل",
+        "ښکاره شی نه لیدل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mit dem Wetter hatten wir Schwein.» یعنې «ایا نه وینې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mit dem Wetter hatten wir Schwein.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich drücke dir für die Prüfung die Daumen!» یعنې «د ازموینې لپاره دې د بریا هیله کوم!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich drücke dir für die Prüfung die Daumen!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «چاته د بریا هیله کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "jemandem die daumen drücken"
+      ]
+    }
+  ]
+}

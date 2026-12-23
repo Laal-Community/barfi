@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Im Winter trage ich eine Jacke.",
+      "meaning": {
+        "fa": "در زمستان جاکت می‌پوشم.",
+        "ps": "په ژمي کې جاکټ اغوندم."
+      },
+      "wrong": [
+        "Im Winter trägt ich eine Jacke.",
+        "Im Winter trägst ich eine Jacke."
+      ]
+    },
+    {
+      "text": "Es regnet heute in Hamburg.",
+      "meaning": {
+        "fa": "امروز در هامبورگ باران می‌بارد.",
+        "ps": "نن په هامبورګ کې باران وریږي."
+      },
+      "wrong": [
+        "Es regnen heute in Hamburg.",
+        "Es regnest heute in Hamburg."
+      ]
+    },
+    {
+      "text": "Die Schuhe sind neu.",
+      "meaning": {
+        "fa": "بوت‌ها نو هستند.",
+        "ps": "بوټونه نوي دي."
+      },
+      "wrong": [
+        "Die Schuhe ist neu.",
+        "Die Schuhe bist neu."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Heute ist es kalt in Kabul.",
+      "Es schneit seit dem Morgen.",
+      "Gulnaz trägt eine warme Jacke und eine Mütze.",
+      "Ihr Bruder zieht neue Schuhe an.",
+      "Sie gehen zusammen in den Park."
+    ],
+    "questions": [
+      {
+        "prompt": "Wie ist das Wetter in Kabul?",
+        "options": [
+          "Heiß und sonnig",
+          "Kalt, es schneit",
+          "Es regnet"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was trägt Gulnaz?",
+        "options": [
+          "Eine Jacke und eine Mütze",
+          "Ein Hemd",
+          "Eine Hose und einen Mantel"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wohin gehen sie?",
+        "options": [
+          "In die Schule",
+          "In den Park",
+          "Zum Markt"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

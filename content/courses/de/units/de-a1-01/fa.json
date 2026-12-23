@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سلام و احوال‌پرسی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Hallo",
+        "سلام"
+      ],
+      [
+        "ich",
+        "من"
+      ],
+      [
+        "gut",
+        "خوب"
+      ],
+      [
+        "Guten Morgen",
+        "صبح بخیر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «حالت چطور است؟»",
+    "order": [
+      "Wie",
+      "geht",
+      "es",
+      "dir?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Guten Morgen» یعنی چه؟",
+      "speak": "Guten Morgen",
+      "options": [
+        "روز بخیر",
+        "خداحافظ",
+        "صبح بخیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خداحافظ» به آلمانی کدام است؟",
+      "options": [
+        "Hallo",
+        "Tschüss",
+        "Guten Tag"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Name» یعنی چه؟",
+      "speak": "der Name",
+      "options": [
+        "نام",
+        "نام داشتن",
+        "چطور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چطور» به آلمانی کدام است؟",
+      "options": [
+        "ich",
+        "wie",
+        "heißen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«danke» یعنی چه؟",
+      "speak": "danke",
+      "options": [
+        "میانه",
+        "بد",
+        "تشکر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بد» به آلمانی کدام است؟",
+      "options": [
+        "gut",
+        "es geht",
+        "schlecht"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mir geht es gut, danke.» یعنی «خوبم، تشکر.».",
+      "speak": "Mir geht es gut, danke.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Farid.» یعنی «خداحافظ، تا فردا!».",
+      "speak": "Hallo, ich bin Farid.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «من»",
+      "answer": [
+        "ich"
+      ]
+    }
+  ]
+}

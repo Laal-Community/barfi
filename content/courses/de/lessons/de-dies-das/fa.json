@@ -1,0 +1,112 @@
+{
+  "title": "این و آن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Das ist ... یعنی «این ... است» و برای هر جنس یکی است. dieser/diese/dieses یعنی «این» و با جنس اسم تغییر می‌کند. hier یعنی این‌جا و dort یعنی آن‌جا.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "das ist",
+      "meaning": "این است"
+    },
+    {
+      "emoji": "👇",
+      "term": "hier",
+      "meaning": "این‌جا"
+    },
+    {
+      "emoji": "👆",
+      "term": "dort",
+      "meaning": "آن‌جا"
+    },
+    {
+      "emoji": "📍",
+      "term": "dieser",
+      "meaning": "این (مذکر)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das ist mein Zimmer.",
+          "meaning": "این اتاق من است."
+        },
+        {
+          "text": "Dieser Stuhl ist neu.",
+          "meaning": "این چوکی نو است."
+        },
+        {
+          "text": "Dort ist die Tür.",
+          "meaning": "آن‌جا دروازه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das ist» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "این است",
+      "این‌جا",
+      "آن‌جا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«این‌جا» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "dort",
+        "hier",
+        "dieser"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "dieser",
+      "options": [
+        "این (مذکر)",
+        "این است",
+        "این‌جا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist mein Zimmer.» یعنی «این چوکی نو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das ist mein Zimmer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dort ist die Tür.» یعنی «آن‌جا دروازه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dort ist die Tür.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آن‌جا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dort"
+      ]
+    }
+  ]
+}

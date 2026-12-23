@@ -1,0 +1,112 @@
+{
+  "title": "پوښتنه او nicht",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په هو/نه پوښتنه کې فعل د جملې په سر کې راځي: Bist du müde? د منفي لپاره nicht له فعل وروسته راوړه: Ich bin nicht müde.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "ja",
+      "meaning": "هو"
+    },
+    {
+      "emoji": "❌",
+      "term": "nein",
+      "meaning": "نه"
+    },
+    {
+      "emoji": "🙅",
+      "term": "nicht",
+      "meaning": "نه (د فعل منفي)"
+    },
+    {
+      "emoji": "😴",
+      "term": "müde",
+      "meaning": "ستړی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bist du müde?",
+          "meaning": "ایا ته ستړی یې؟"
+        },
+        {
+          "text": "Nein, ich bin nicht müde.",
+          "meaning": "نه، زه ستړی نه یم."
+        },
+        {
+          "text": "Ist Aida zu Hause?",
+          "meaning": "ایا عایده په کور کې ده؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ja» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هو",
+      "نه",
+      "نه (د فعل منفي)"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "nein",
+        "nicht",
+        "müde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "müde",
+      "options": [
+        "ستړی",
+        "هو",
+        "نه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bist du müde?» یعنې «نه، زه ستړی نه یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bist du müde?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ist Aida zu Hause?» یعنې «ایا عایده په کور کې ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ist Aida zu Hause?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نه (د فعل منفي)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "nicht"
+      ]
+    }
+  ]
+}

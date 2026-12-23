@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: مقایسه و توصیف",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "größer",
+        "بزرگ‌تر"
+      ],
+      [
+        "am größten",
+        "بزرگ‌ترین"
+      ],
+      [
+        "groß",
+        "قدبلند"
+      ],
+      [
+        "kleiner",
+        "کوچک‌تر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سعد قدبلند و خیلی خوش‌برخورد است.»",
+    "order": [
+      "Saad",
+      "ist",
+      "groß",
+      "und",
+      "sehr",
+      "freundlich."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kleiner» یعنی چه؟",
+      "speak": "kleiner",
+      "options": [
+        "کوچک‌تر",
+        "مسن‌تر",
+        "از (در مقایسه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از (در مقایسه)» به آلمانی کدام است؟",
+      "options": [
+        "größer",
+        "älter",
+        "als"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«am besten» یعنی چه؟",
+      "speak": "am besten",
+      "options": [
+        "بهتر",
+        "از همه بیشتر (دوست داشتن)",
+        "بهترین"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از همه بیشتر (دوست داشتن)» به آلمانی کدام است؟",
+      "options": [
+        "am größten",
+        "am liebsten",
+        "besser"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Haare» یعنی چه؟",
+      "speak": "die Haare",
+      "options": [
+        "قشنگ",
+        "موی",
+        "خوش‌برخورد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوش‌برخورد» به آلمانی کدام است؟",
+      "options": [
+        "groß",
+        "hübsch",
+        "freundlich"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sie hat lange schwarze Haare.» یعنی «او موهای دراز و سیاه دارد.».",
+      "speak": "Sie hat lange schwarze Haare.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul ist größer als Herat.» یعنی «قطار از بس تیزتر است.».",
+      "speak": "Kabul ist größer als Herat.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بزرگ‌ترین»",
+      "answer": [
+        "am größten"
+      ]
+    }
+  ]
+}

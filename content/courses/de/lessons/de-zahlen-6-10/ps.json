@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۶ تر ۱۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sechs (۶)، sieben (۷)، acht (۸)، neun (۹)، zehn (۱۰). په sechs کې chs د «کس» په شان لوستل کېږي.",
+  "concept": [
+    {
+      "emoji": "6️⃣",
+      "term": "sechs",
+      "meaning": "شپږ"
+    },
+    {
+      "emoji": "7️⃣",
+      "term": "sieben",
+      "meaning": "اووه"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "neun",
+      "meaning": "نهه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "zehn",
+      "meaning": "لس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin zehn Jahre alt.",
+          "meaning": "زه لس کلن یم."
+        },
+        {
+          "text": "Die Schule beginnt um acht.",
+          "meaning": "ښوونځی په اتو بجو پیلېږي."
+        },
+        {
+          "text": "Saad hat sieben Bücher.",
+          "meaning": "سعد اووه کتابونه لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sechs» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اووه",
+      "نهه",
+      "شپږ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اووه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "neun",
+        "zehn",
+        "sieben"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "zehn",
+      "options": [
+        "لس",
+        "شپږ",
+        "اووه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin zehn Jahre alt.» یعنې «ښوونځی په اتو بجو پیلېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin zehn Jahre alt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad hat sieben Bücher.» یعنې «سعد اووه کتابونه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saad hat sieben Bücher.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نهه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "neun"
+      ]
+    }
+  ]
+}

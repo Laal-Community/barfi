@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: کار او موخه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Bewerbung",
+        "د دندې غوښتنلیک"
+      ],
+      [
+        "Sehr geehrte Damen und Herren",
+        "درنو مېرمنو او ښاغلو"
+      ],
+      [
+        "das Ziel",
+        "موخه"
+      ],
+      [
+        "der Lebenslauf",
+        "ژوندلیک"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما موخه دا ده چې ډاکټره شم.»",
+    "order": [
+      "Mein",
+      "Ziel",
+      "ist",
+      "es,",
+      "Ärztin",
+      "zu",
+      "werden."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Lebenslauf» څه مانا لري؟",
+      "speak": "der Lebenslauf",
+      "options": [
+        "ژوندلیک",
+        "د دندې مرکه",
+        "معاش"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«معاش» په الماني کوم دی؟",
+      "options": [
+        "das Gehalt",
+        "die Bewerbung",
+        "das Vorstellungsgespräch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«im Anhang» څه مانا لري؟",
+      "speak": "im Anhang",
+      "options": [
+        "د ... غوښتنه کوم",
+        "په ضمیمه کې",
+        "په درنښت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په درنښت» په الماني کوم دی؟",
+      "options": [
+        "Mit freundlichen Grüßen",
+        "Sehr geehrte Damen und Herren",
+        "Ich bitte um"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Traum» څه مانا لري؟",
+      "speak": "der Traum",
+      "options": [
+        "ارمان",
+        "اراده لرل",
+        "نوره زده کړه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوره زده کړه» په الماني کوم دی؟",
+      "options": [
+        "das Ziel",
+        "die Weiterbildung",
+        "vorhaben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe vor, in Deutschland zu studieren.» یعنې «اراده لرم چې په جرمني کې زده کړه وکړم.».",
+      "speak": "Ich habe vor, in Deutschland zu studieren.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Warum möchten Sie bei uns arbeiten?» یعنې «زما پیاوړې خوا په ټیم کې کار دی.».",
+      "speak": "Warum möchten Sie bei uns arbeiten?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «درنو مېرمنو او ښاغلو»",
+      "answer": [
+        "sehr geehrte damen und herren"
+      ]
+    }
+  ]
+}

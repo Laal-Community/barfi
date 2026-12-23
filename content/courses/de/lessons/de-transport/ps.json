@@ -1,0 +1,112 @@
+{
+  "title": "بس، ټکسي، اورګاډی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د تګ راتګ د وسیلې لپاره mit + Dativ ووایه: mit dem Bus، mit der Bahn. د وسیلې لپاره fahren فعل راځي.",
+  "concept": [
+    {
+      "emoji": "🚌",
+      "term": "der Bus",
+      "meaning": "بس"
+    },
+    {
+      "emoji": "🚕",
+      "term": "das Taxi",
+      "meaning": "ټکسي"
+    },
+    {
+      "emoji": "🚆",
+      "term": "der Zug",
+      "meaning": "اورګاډی"
+    },
+    {
+      "emoji": "🚲",
+      "term": "das Fahrrad",
+      "meaning": "بایسکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich fahre mit dem Bus.",
+          "meaning": "زه په بس کې ځم."
+        },
+        {
+          "text": "Zahra nimmt ein Taxi.",
+          "meaning": "زهرا ټکسي نیسي."
+        },
+        {
+          "text": "Der Zug nach Hamburg kommt gleich.",
+          "meaning": "د هامبورګ اورګاډی همدا اوس راځي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Bus» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بس",
+      "ټکسي",
+      "اورګاډی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ټکسي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Taxi",
+        "der Zug",
+        "das Fahrrad"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Fahrrad",
+      "options": [
+        "بایسکل",
+        "بس",
+        "ټکسي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich fahre mit dem Bus.» یعنې «زهرا ټکسي نیسي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich fahre mit dem Bus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Zug nach Hamburg kommt gleich.» یعنې «د هامبورګ اورګاډی همدا اوس راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Zug nach Hamburg kommt gleich.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «اورګاډی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der zug"
+      ]
+    }
+  ]
+}

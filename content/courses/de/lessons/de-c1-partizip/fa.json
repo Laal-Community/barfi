@@ -1,0 +1,112 @@
+{
+  "title": "صفت فعلی (Partizipialattribut)",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در متن علمی جملهٔ موصولی را کوتاه می‌کنند و پیش از اسم می‌آورند: das Buch, das 2020 erschienen ist → das 2020 erschienene Buch. Partizip I (-end) فعال است، Partizip II مجهول یا تمام‌شده.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "das erschienene Buch",
+      "meaning": "کتاب منتشرشده"
+    },
+    {
+      "emoji": "📈",
+      "term": "die steigenden Preise",
+      "meaning": "قیمت‌های رو به افزایش"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "die geplante Reform",
+      "meaning": "اصلاحات برنامه‌ریزی‌شده"
+    },
+    {
+      "emoji": "👥",
+      "term": "die wachsende Zahl",
+      "meaning": "تعداد رو به رشد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die steigenden Preise belasten viele Familien.",
+          "meaning": "قیمت‌های رو به افزایش بر بسیاری از خانواده‌ها فشار می‌آورد."
+        },
+        {
+          "text": "Das 2020 erschienene Buch wurde viel gelesen.",
+          "meaning": "کتابی که در ۲۰۲۰ منتشر شد، زیاد خوانده شد."
+        },
+        {
+          "text": "Die von der Regierung geplante Reform ist umstritten.",
+          "meaning": "اصلاحاتی که حکومت برنامه‌ریزی کرده، مورد بحث است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das erschienene Buch» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتاب منتشرشده",
+      "قیمت‌های رو به افزایش",
+      "اصلاحات برنامه‌ریزی‌شده"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قیمت‌های رو به افزایش» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die geplante Reform",
+        "die wachsende Zahl",
+        "die steigenden Preise"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die wachsende Zahl",
+      "options": [
+        "کتاب منتشرشده",
+        "قیمت‌های رو به افزایش",
+        "تعداد رو به رشد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die steigenden Preise belasten viele Familien.» یعنی «کتابی که در ۲۰۲۰ منتشر شد، زیاد خوانده شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die steigenden Preise belasten viele Familien.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die von der Regierung geplante Reform ist umstritten.» یعنی «اصلاحاتی که حکومت برنامه‌ریزی کرده، مورد بحث است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die von der Regierung geplante Reform ist umstritten.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «اصلاحات برنامه‌ریزی‌شده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die geplante reform"
+      ]
+    }
+  ]
+}

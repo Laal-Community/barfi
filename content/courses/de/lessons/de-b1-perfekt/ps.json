@@ -1,0 +1,112 @@
+{
+  "title": "Perfekt: له haben یا sein سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Perfekt = haben یا sein + Partizip II د جملې په پای کې. د حرکت او حالت بدلون فعلونه (fahren، kommen، umziehen) له sein سره راځي، نور له haben سره.",
+  "concept": [
+    {
+      "emoji": "✈️",
+      "term": "Ich bin gereist",
+      "meaning": "سفر مې کړی دی"
+    },
+    {
+      "emoji": "📚",
+      "term": "Ich habe gelernt",
+      "meaning": "ما زده کړي دي"
+    },
+    {
+      "emoji": "📦",
+      "term": "umziehen",
+      "meaning": "کډه کول"
+    },
+    {
+      "emoji": "🎓",
+      "term": "die Erfahrung",
+      "meaning": "تجربه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin nach Berlin gefahren.",
+          "meaning": "زه برلین ته تللی یم."
+        },
+        {
+          "text": "Farid hat in Herat studiert.",
+          "meaning": "فرید په هرات کې زده کړې کړې دي."
+        },
+        {
+          "text": "Wir sind letztes Jahr umgezogen.",
+          "meaning": "موږ تېر کال کډه وکړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ich bin gereist» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سفر مې کړی دی",
+      "ما زده کړي دي",
+      "کډه کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ما زده کړي دي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "umziehen",
+        "die Erfahrung",
+        "Ich habe gelernt"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Erfahrung",
+      "options": [
+        "تجربه",
+        "سفر مې کړی دی",
+        "ما زده کړي دي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin nach Berlin gefahren.» یعنې «فرید په هرات کې زده کړې کړې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin nach Berlin gefahren.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir sind letztes Jahr umgezogen.» یعنې «موږ تېر کال کډه وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir sind letztes Jahr umgezogen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کډه کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "umziehen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "seit و vor",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "seit = از ... تا حالا، و فعل در زمان حال می‌آید. vor = ... پیش، با زمان گذشته. هر دو با Dativ: seit einem Jahr، vor zwei Wochen.",
+  "concept": [
+    {
+      "emoji": "⏳",
+      "term": "seit",
+      "meaning": "از ... به این سو"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "vor",
+      "meaning": "... پیش"
+    },
+    {
+      "emoji": "📅",
+      "term": "seit einem Jahr",
+      "meaning": "از یک سال به این طرف"
+    },
+    {
+      "emoji": "🔙",
+      "term": "vor zwei Wochen",
+      "meaning": "دو هفته پیش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich lerne seit drei Monaten Deutsch.",
+          "meaning": "سه ماه است که آلمانی یاد می‌گیرم."
+        },
+        {
+          "text": "Saad ist vor einer Woche angekommen.",
+          "meaning": "سعد یک هفته پیش رسید."
+        },
+        {
+          "text": "Seit 2020 wohnt Gulnaz in Hamburg.",
+          "meaning": "گلناز از ۲۰۲۰ در هامبورگ زندگی می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«seit» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "... پیش",
+      "از ... به این سو",
+      "از یک سال به این طرف"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«... پیش» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "seit einem Jahr",
+        "vor",
+        "vor zwei Wochen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "vor zwei Wochen",
+      "options": [
+        "از ... به این سو",
+        "دو هفته پیش",
+        "... پیش"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne seit drei Monaten Deutsch.» یعنی «سعد یک هفته پیش رسید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich lerne seit drei Monaten Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Seit 2020 wohnt Gulnaz in Hamburg.» یعنی «گلناز از ۲۰۲۰ در هامبورگ زندگی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Seit 2020 wohnt Gulnaz in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «از یک سال به این طرف»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "seit einem jahr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich lerne jeden Tag Deutsch.",
+      "meaning": {
+        "fa": "من هر روز آلمانی می‌آموزم.",
+        "ps": "زه هره ورځ الماني زده کوم."
+      },
+      "wrong": [
+        "Ich lernst jeden Tag Deutsch.",
+        "Ich lernen jeden Tag Deutsch."
+      ]
+    },
+    {
+      "text": "Um sieben Uhr frühstücke ich.",
+      "meaning": {
+        "fa": "ساعت هفت صبحانه می‌خورم.",
+        "ps": "په اوو بجو ناری کوم."
+      },
+      "wrong": [
+        "Um sieben Uhr frühstückst ich.",
+        "Um sieben Uhr frühstückt ich."
+      ]
+    },
+    {
+      "text": "Gulnaz wohnt in Hamburg.",
+      "meaning": {
+        "fa": "گلناز در هامبورگ زندگی می‌کند.",
+        "ps": "ګلناز په هامبورګ کې اوسېږي."
+      },
+      "wrong": [
+        "Gulnaz wohne in Hamburg.",
+        "Gulnaz wohnen in Hamburg."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid wohnt in Berlin.",
+      "Er steht jeden Tag um sechs Uhr auf.",
+      "Dann putzt er die Zähne und frühstückt.",
+      "Um acht Uhr fährt er mit dem Bus zur Schule.",
+      "Am Abend lernt er Deutsch und schläft um zehn Uhr."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo wohnt Zaid?",
+        "options": [
+          "In Kabul",
+          "In Berlin",
+          "In Hamburg"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie fährt Zaid zur Schule?",
+        "options": [
+          "Mit dem Bus",
+          "Mit dem Auto",
+          "Mit dem Fahrrad"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wann schläft Zaid?",
+        "options": [
+          "Um sechs Uhr",
+          "Um acht Uhr",
+          "Um zehn Uhr"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

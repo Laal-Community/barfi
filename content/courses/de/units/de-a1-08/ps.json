@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: ښوونځی",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Buch",
+        "کتاب"
+      ],
+      [
+        "die Bücher",
+        "کتابونه"
+      ],
+      [
+        "Mathematik",
+        "ریاضي"
+      ],
+      [
+        "der Kugelschreiber",
+        "قلم"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه جرمني په مینه زده کوم.»",
+    "order": [
+      "Ich",
+      "lerne",
+      "gern",
+      "Deutsch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Kugelschreiber» څه مانا لري؟",
+      "speak": "der Kugelschreiber",
+      "options": [
+        "مېز",
+        "ښوونکې",
+        "قلم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښوونکې» په الماني کوم دی؟",
+      "options": [
+        "die Lehrerin",
+        "das Buch",
+        "der Tisch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Äpfel» څه مانا لري؟",
+      "speak": "die Äpfel",
+      "options": [
+        "مڼې",
+        "کورونه",
+        "ماشومان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماشومان» په الماني کوم دی؟",
+      "options": [
+        "die Bücher",
+        "die Häuser",
+        "die Kinder"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Biologie» څه مانا لري؟",
+      "speak": "Biologie",
+      "options": [
+        "انګلیسي ژبه",
+        "بیولوژي",
+        "جرمني ژبه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جرمني ژبه» په الماني کوم دی؟",
+      "options": [
+        "Deutsch",
+        "Mathematik",
+        "Englisch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mathematik ist nicht schwer.» یعنې «ریاضي سخته نه ده.».",
+      "speak": "Mathematik ist nicht schwer.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist auf dem Tisch.» یعنې «د ښوونکې نوم اغلې نظري دی.».",
+      "speak": "Das Buch ist auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کتابونه»",
+      "answer": [
+        "die bücher"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "مېز، چوکۍ، کټ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کله چې ein وایې (یو): ein Tisch (der)، eine Lampe (die)، ein Bett (das).",
+  "concept": [
+    {
+      "emoji": "🪵",
+      "term": "der Tisch",
+      "meaning": "مېز"
+    },
+    {
+      "emoji": "🪑",
+      "term": "der Stuhl",
+      "meaning": "چوکۍ"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "das Bett",
+      "meaning": "کټ"
+    },
+    {
+      "emoji": "💡",
+      "term": "die Lampe",
+      "meaning": "څراغ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Buch ist auf dem Tisch.",
+          "meaning": "کتاب پر مېز دی."
+        },
+        {
+          "text": "Das ist ein Stuhl.",
+          "meaning": "دا یوه چوکۍ ده."
+        },
+        {
+          "text": "Mein Bett ist groß.",
+          "meaning": "زما کټ لوی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Tisch» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چوکۍ",
+      "کټ",
+      "مېز"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چوکۍ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Stuhl",
+        "das Bett",
+        "die Lampe"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Lampe",
+      "options": [
+        "مېز",
+        "څراغ",
+        "چوکۍ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist auf dem Tisch.» یعنې «دا یوه چوکۍ ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Buch ist auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Bett ist groß.» یعنې «زما کټ لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Bett ist groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کټ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das bett"
+      ]
+    }
+  ]
+}

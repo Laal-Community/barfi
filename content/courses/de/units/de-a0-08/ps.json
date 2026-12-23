@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: په کور کې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Haus",
+        "کور"
+      ],
+      [
+        "der Tisch",
+        "مېز"
+      ],
+      [
+        "die Tasse",
+        "پیاله"
+      ],
+      [
+        "die Tür",
+        "دروازه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «پیاله ډکه ده.»",
+    "order": [
+      "Die",
+      "Tasse",
+      "ist",
+      "voll."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Tür» څه مانا لري؟",
+      "speak": "die Tür",
+      "options": [
+        "کړکۍ",
+        "دروازه",
+        "کوټه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کوټه» په الماني کوم دی؟",
+      "options": [
+        "das Zimmer",
+        "das Haus",
+        "das Fenster"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Stuhl» څه مانا لري؟",
+      "speak": "der Stuhl",
+      "options": [
+        "چوکۍ",
+        "کټ",
+        "څراغ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څراغ» په الماني کوم دی؟",
+      "options": [
+        "die Lampe",
+        "der Tisch",
+        "das Bett"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Teller» څه مانا لري؟",
+      "speak": "der Teller",
+      "options": [
+        "کاشوغه",
+        "پشقاب",
+        "چاکو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چاکو» په الماني کوم دی؟",
+      "options": [
+        "die Tasse",
+        "der Löffel",
+        "das Messer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Teller ist in der Küche.» یعنې «پشقاب په پخلنځي کې دی.».",
+      "speak": "Der Teller ist in der Küche.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Haus ist klein.» یعنې «مهرباني وکړه کړکۍ خلاصه کړه.».",
+      "speak": "Mein Haus ist klein.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مېز»",
+      "answer": [
+        "der tisch"
+      ]
+    }
+  ]
+}

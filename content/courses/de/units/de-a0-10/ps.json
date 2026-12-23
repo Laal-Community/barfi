@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: خواړه او څښاک",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Brot",
+        "ډوډۍ"
+      ],
+      [
+        "der Apfel",
+        "مڼه"
+      ],
+      [
+        "das Wasser",
+        "اوبه"
+      ],
+      [
+        "der Reis",
+        "وریجې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه چای څښم.»",
+    "order": [
+      "Ich",
+      "trinke",
+      "Tee."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Reis» څه مانا لري؟",
+      "speak": "der Reis",
+      "options": [
+        "وریجې",
+        "غوښه",
+        "کوچ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کوچ» په الماني کوم دی؟",
+      "options": [
+        "das Brot",
+        "die Butter",
+        "das Fleisch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Banane» څه مانا لري؟",
+      "speak": "die Banane",
+      "options": [
+        "کېله",
+        "ناک",
+        "مالټه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالټه» په الماني کوم دی؟",
+      "options": [
+        "die Orange",
+        "der Apfel",
+        "die Birne"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Tee» څه مانا لري؟",
+      "speak": "der Tee",
+      "options": [
+        "شیدې",
+        "چای",
+        "د مېوو اوبه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د مېوو اوبه» په الماني کوم دی؟",
+      "options": [
+        "das Wasser",
+        "die Milch",
+        "der Saft"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wasser, bitte.» یعنې «اوبه، مهرباني.».",
+      "speak": "Wasser, bitte.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot.» یعنې «موږ وریجې له غوښې سره خورو.».",
+      "speak": "Ich esse Brot.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مڼه»",
+      "answer": [
+        "der apfel"
+      ]
+    }
+  ]
+}

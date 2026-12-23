@@ -1,0 +1,112 @@
+{
+  "title": "سبا او راتلونکې اونۍ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د راتلونکي لپاره الماني خلک ډېری وخت حال + د وخت کلمه وايي: Morgen fahre ich. werden + په پای کې فعل هم راتلونکی جوړوي: Ich werde lernen.",
+  "concept": [
+    {
+      "emoji": "🔜",
+      "term": "morgen",
+      "meaning": "سبا"
+    },
+    {
+      "emoji": "📅",
+      "term": "nächste Woche",
+      "meaning": "راتلونکې اونۍ"
+    },
+    {
+      "emoji": "🔮",
+      "term": "werden",
+      "meaning": "کېدل (د راتلونکي فعل)"
+    },
+    {
+      "emoji": "⏰",
+      "term": "später",
+      "meaning": "وروسته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Morgen fahre ich nach Herat.",
+          "meaning": "سبا هرات ته ځم."
+        },
+        {
+          "text": "Ich werde Deutsch lernen.",
+          "meaning": "زه به الماني زده کړم."
+        },
+        {
+          "text": "Nächste Woche besuchen wir Hamburg.",
+          "meaning": "راتلونکې اونۍ هامبورګ ته ځو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«morgen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "راتلونکې اونۍ",
+      "کېدل (د راتلونکي فعل)",
+      "سبا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راتلونکې اونۍ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "werden",
+        "nächste Woche",
+        "später"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "später",
+      "options": [
+        "سبا",
+        "راتلونکې اونۍ",
+        "وروسته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Morgen fahre ich nach Herat.» یعنې «زه به الماني زده کړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Morgen fahre ich nach Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nächste Woche besuchen wir Hamburg.» یعنې «راتلونکې اونۍ هامبورګ ته ځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nächste Woche besuchen wir Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کېدل (د راتلونکي فعل)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "werden"
+      ]
+    }
+  ]
+}

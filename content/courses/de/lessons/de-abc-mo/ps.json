@@ -1,0 +1,112 @@
+{
+  "title": "M، N، O",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "M «اِم»، N «اِن»، O «اُ». O کله کله اوږد دی (Post لنډ، Oma اوږد).",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "M – Milch",
+      "meaning": "M (اِم): شیدې"
+    },
+    {
+      "emoji": "📛",
+      "term": "N – Name",
+      "meaning": "N (اِن): نوم"
+    },
+    {
+      "emoji": "🍊",
+      "term": "O – Orange",
+      "meaning": "O (اُ): مالټه"
+    },
+    {
+      "emoji": "👩",
+      "term": "M – Mutter",
+      "meaning": "M (اِم): مور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "M wie Mutter.",
+          "meaning": "M لکه Mutter (مور)."
+        },
+        {
+          "text": "Die Milch ist frisch.",
+          "meaning": "شیدې تازه دي."
+        },
+        {
+          "text": "Ich esse eine Orange.",
+          "meaning": "زه یوه مالټه خورم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«M – Milch» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "N (اِن): نوم",
+      "O (اُ): مالټه",
+      "M (اِم): شیدې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«N (اِن): نوم» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "O – Orange",
+        "N – Name",
+        "M – Mutter"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "M – Mutter",
+      "options": [
+        "M (اِم): مور",
+        "M (اِم): شیدې",
+        "N (اِن): نوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«M wie Mutter.» یعنې «شیدې تازه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "M wie Mutter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse eine Orange.» یعنې «زه یوه مالټه خورم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich esse eine Orange.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «O (اُ): مالټه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "o – orange"
+      ]
+    }
+  ]
+}

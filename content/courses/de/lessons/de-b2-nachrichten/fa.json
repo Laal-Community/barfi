@@ -1,0 +1,112 @@
+{
+  "title": "خبر و رسانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای گفتن منبع: laut + Dativ یا Genitiv (laut einer Studie)، und nach Angaben ... . خبرها اغلب مجهول‌اند: Es wurde berichtet, dass ...",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "die Nachricht",
+      "meaning": "خبر"
+    },
+    {
+      "emoji": "📊",
+      "term": "laut einer Studie",
+      "meaning": "طبق یک تحقیق"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "die Regierung",
+      "meaning": "حکومت"
+    },
+    {
+      "emoji": "🧐",
+      "term": "die Quelle",
+      "meaning": "منبع"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Laut einer Studie lesen junge Leute weniger Zeitung.",
+          "meaning": "طبق یک تحقیق، جوان‌ها کمتر روزنامه می‌خوانند."
+        },
+        {
+          "text": "Ich habe die Nachricht im Radio gehört.",
+          "meaning": "خبر را از رادیو شنیدم."
+        },
+        {
+          "text": "Man sollte immer die Quelle prüfen.",
+          "meaning": "همیشه باید منبع را بررسی کرد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Nachricht» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "طبق یک تحقیق",
+      "حکومت",
+      "خبر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«طبق یک تحقیق» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "laut einer Studie",
+        "die Regierung",
+        "die Quelle"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Quelle",
+      "options": [
+        "منبع",
+        "خبر",
+        "طبق یک تحقیق"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Laut einer Studie lesen junge Leute weniger Zeitung.» یعنی «خبر را از رادیو شنیدم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Laut einer Studie lesen junge Leute weniger Zeitung.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Man sollte immer die Quelle prüfen.» یعنی «همیشه باید منبع را بررسی کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Man sollte immer die Quelle prüfen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «حکومت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die regierung"
+      ]
+    }
+  ]
+}

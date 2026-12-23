@@ -1,0 +1,112 @@
+{
+  "title": "میاشتې او کال",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "زېږدیزې میاشتې زده کړه. د «په ... میاشت کې» لپاره وایو im: im Januar.",
+  "concept": [
+    {
+      "emoji": "❄️",
+      "term": "der Januar",
+      "meaning": "جنوري"
+    },
+    {
+      "emoji": "☀️",
+      "term": "der Juli",
+      "meaning": "جولای"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "der Monat",
+      "meaning": "میاشت"
+    },
+    {
+      "emoji": "📆",
+      "term": "das Jahr",
+      "meaning": "کال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Im Januar ist es kalt.",
+          "meaning": "په جنوري کې یخ وي."
+        },
+        {
+          "text": "Mein Geburtstag ist im Juli.",
+          "meaning": "زما د زېږون ورځ په جولای کې ده."
+        },
+        {
+          "text": "Ein Jahr hat zwölf Monate.",
+          "meaning": "یو کال دولس میاشتې لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Januar» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جنوري",
+      "جولای",
+      "میاشت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جولای» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Monat",
+        "das Jahr",
+        "der Juli"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Jahr",
+      "options": [
+        "جنوري",
+        "جولای",
+        "کال"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Januar ist es kalt.» یعنې «زما د زېږون ورځ په جولای کې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Im Januar ist es kalt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ein Jahr hat zwölf Monate.» یعنې «یو کال دولس میاشتې لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ein Jahr hat zwölf Monate.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «میاشت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der monat"
+      ]
+    }
+  ]
+}

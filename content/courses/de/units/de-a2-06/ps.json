@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: روغتیا او سفر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Kopfschmerzen",
+        "سر درد"
+      ],
+      [
+        "müssen",
+        "باید (مجبور)"
+      ],
+      [
+        "das Hotel",
+        "هوټل"
+      ],
+      [
+        "das Fieber",
+        "تبه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ما یوه کوټه ریزرو کړې ده.»",
+    "order": [
+      "Ich",
+      "habe",
+      "ein",
+      "Zimmer",
+      "reserviert."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Fieber» څه مانا لري؟",
+      "speak": "das Fieber",
+      "options": [
+        "ګولۍ",
+        "تبه",
+        "درملتون"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درملتون» په الماني کوم دی؟",
+      "options": [
+        "die Apotheke",
+        "die Kopfschmerzen",
+        "die Tablette"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sollen» څه مانا لري؟",
+      "speak": "sollen",
+      "options": [
+        "اجازه لرل",
+        "باید (مشوره)",
+        "اړتیا نشته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اړتیا نشته» په الماني کوم دی؟",
+      "options": [
+        "müssen",
+        "dürfen",
+        "nicht müssen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Zimmer» څه مانا لري؟",
+      "speak": "das Zimmer",
+      "options": [
+        "ریزرو کول",
+        "سهارنی",
+        "کوټه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سهارنی» په الماني کوم دی؟",
+      "options": [
+        "das Hotel",
+        "das Frühstück",
+        "reservieren"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gibt es auch Frühstück?» یعنې «سهارنی هم شته؟».",
+      "speak": "Gibt es auch Frühstück?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Kopfschmerzen.» یعنې «درملتون د کوڅې په سر کې دی.».",
+      "speak": "Ich habe Kopfschmerzen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «باید (مجبور)»",
+      "answer": [
+        "müssen"
+      ]
+    }
+  ]
+}

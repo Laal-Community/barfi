@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: حیوانات، طبیعت و هوا",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Hund",
+        "سگ"
+      ],
+      [
+        "das Tier",
+        "حیوان"
+      ],
+      [
+        "die Sonne",
+        "آفتاب"
+      ],
+      [
+        "die Katze",
+        "پشک"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز آفتاب است.»",
+    "order": [
+      "Heute",
+      "scheint",
+      "die",
+      "Sonne."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Katze» یعنی چه؟",
+      "speak": "die Katze",
+      "options": [
+        "پرنده",
+        "پشک",
+        "ماهی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماهی» به آلمانی کدام است؟",
+      "options": [
+        "der Hund",
+        "der Vogel",
+        "der Fisch"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Pferd» یعنی چه؟",
+      "speak": "das Pferd",
+      "options": [
+        "درخت",
+        "گل",
+        "اسپ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گل» به آلمانی کدام است؟",
+      "options": [
+        "das Tier",
+        "die Blume",
+        "der Baum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Regen» یعنی چه؟",
+      "speak": "der Regen",
+      "options": [
+        "باران",
+        "باد",
+        "سرد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سرد» به آلمانی کدام است؟",
+      "options": [
+        "kalt",
+        "die Sonne",
+        "der Wind"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es regnet in Kabul.» یعنی «در کابل باران می‌بارد.».",
+      "speak": "Es regnet in Kabul.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe einen Hund.» یعنی «پرنده زرد است.».",
+      "speak": "Ich habe einen Hund.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «حیوان»",
+      "answer": [
+        "das tier"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "بس، تکسی، قطار",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای وسیلهٔ رفت‌وآمد mit + Dativ بگو: mit dem Bus، mit der Bahn. برای وسیله فعل fahren می‌آید.",
+  "concept": [
+    {
+      "emoji": "🚌",
+      "term": "der Bus",
+      "meaning": "بس"
+    },
+    {
+      "emoji": "🚕",
+      "term": "das Taxi",
+      "meaning": "تکسی"
+    },
+    {
+      "emoji": "🚆",
+      "term": "der Zug",
+      "meaning": "قطار"
+    },
+    {
+      "emoji": "🚲",
+      "term": "das Fahrrad",
+      "meaning": "بایسکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich fahre mit dem Bus.",
+          "meaning": "من با بس می‌روم."
+        },
+        {
+          "text": "Zahra nimmt ein Taxi.",
+          "meaning": "زهرا تکسی می‌گیرد."
+        },
+        {
+          "text": "Der Zug nach Hamburg kommt gleich.",
+          "meaning": "قطار هامبورگ همین حالا می‌رسد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Bus» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بس",
+      "تکسی",
+      "قطار"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تکسی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Taxi",
+        "der Zug",
+        "das Fahrrad"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Fahrrad",
+      "options": [
+        "بایسکل",
+        "بس",
+        "تکسی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich fahre mit dem Bus.» یعنی «زهرا تکسی می‌گیرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich fahre mit dem Bus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Zug nach Hamburg kommt gleich.» یعنی «قطار هامبورگ همین حالا می‌رسد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Zug nach Hamburg kommt gleich.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قطار»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der zug"
+      ]
+    }
+  ]
+}

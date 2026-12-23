@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: سلام او روغبړ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Hallo",
+        "سلام"
+      ],
+      [
+        "ich",
+        "زه"
+      ],
+      [
+        "gut",
+        "ښه"
+      ],
+      [
+        "Guten Morgen",
+        "سهار مو پخیر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ته څنګه یې؟»",
+    "order": [
+      "Wie",
+      "geht",
+      "es",
+      "dir?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Guten Morgen» څه مانا لري؟",
+      "speak": "Guten Morgen",
+      "options": [
+        "ورځ مو پخیر",
+        "په مخه دې ښه",
+        "سهار مو پخیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په مخه دې ښه» په الماني کوم دی؟",
+      "options": [
+        "Hallo",
+        "Tschüss",
+        "Guten Tag"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Name» څه مانا لري؟",
+      "speak": "der Name",
+      "options": [
+        "نوم",
+        "نومېدل",
+        "څنګه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څنګه» په الماني کوم دی؟",
+      "options": [
+        "ich",
+        "wie",
+        "heißen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«danke» څه مانا لري؟",
+      "speak": "danke",
+      "options": [
+        "منځنی",
+        "خراب",
+        "مننه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خراب» په الماني کوم دی؟",
+      "options": [
+        "gut",
+        "es geht",
+        "schlecht"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mir geht es gut, danke.» یعنې «زه ښه یم، مننه.».",
+      "speak": "Mir geht es gut, danke.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Farid.» یعنې «په مخه دې ښه، تر سبا!».",
+      "speak": "Hallo, ich bin Farid.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زه»",
+      "answer": [
+        "ich"
+      ]
+    }
+  ]
+}

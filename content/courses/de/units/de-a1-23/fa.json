@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: گذشته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "gemacht",
+        "انجام داده"
+      ],
+      [
+        "gegangen",
+        "رفته (پیاده)"
+      ],
+      [
+        "vor einer Woche",
+        "یک هفته پیش"
+      ],
+      [
+        "gekauft",
+        "خریده"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من یک هفته پیش در برلین بودم.»",
+    "order": [
+      "Ich",
+      "war",
+      "vor",
+      "einer",
+      "Woche",
+      "in",
+      "Berlin."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gekauft» یعنی چه؟",
+      "speak": "gekauft",
+      "options": [
+        "یاد گرفته",
+        "خریده",
+        "بازی کرده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بازی کرده» به آلمانی کدام است؟",
+      "options": [
+        "gespielt",
+        "gemacht",
+        "gelernt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gefahren» یعنی چه؟",
+      "speak": "gefahren",
+      "options": [
+        "رفته (با موتر)",
+        "آمده",
+        "پرواز کرده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرواز کرده» به آلمانی کدام است؟",
+      "options": [
+        "geflogen",
+        "gegangen",
+        "gekommen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gestern» یعنی چه؟",
+      "speak": "gestern",
+      "options": [
+        "دیروز",
+        "سال گذشته",
+        "دو ساعت پیش"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دو ساعت پیش» به آلمانی کدام است؟",
+      "options": [
+        "vor einer Woche",
+        "vor zwei Stunden",
+        "letztes Jahr"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gestern habe ich gearbeitet.» یعنی «دیروز کار کردم.».",
+      "speak": "Gestern habe ich gearbeitet.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Brot gekauft.» یعنی «فوتبال بازی کردی؟».",
+      "speak": "Ich habe Brot gekauft.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «رفته (پیاده)»",
+      "answer": [
+        "gegangen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: آدم‌ها و خانواده",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Mann",
+        "مرد"
+      ],
+      [
+        "der Vater",
+        "پدر"
+      ],
+      [
+        "der Opa",
+        "پدرکلان"
+      ],
+      [
+        "die Frau",
+        "زن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «مادرکلانم در هرات زندگی می‌کند.»",
+    "order": [
+      "Meine",
+      "Oma",
+      "wohnt",
+      "in",
+      "Herat."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Frau» یعنی چه؟",
+      "speak": "die Frau",
+      "options": [
+        "زن",
+        "طفل",
+        "دوست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوست» به آلمانی کدام است؟",
+      "options": [
+        "der Mann",
+        "das Kind",
+        "der Freund"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Mutter» یعنی چه؟",
+      "speak": "die Mutter",
+      "options": [
+        "مادر",
+        "برادر",
+        "خواهر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خواهر» به آلمانی کدام است؟",
+      "options": [
+        "die Schwester",
+        "der Vater",
+        "der Bruder"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Oma» یعنی چه؟",
+      "speak": "die Oma",
+      "options": [
+        "پسر (فرزند)",
+        "دختر (فرزند)",
+        "مادرکلان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دختر (فرزند)» به آلمانی کدام است؟",
+      "options": [
+        "der Opa",
+        "der Sohn",
+        "die Tochter"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Opa ist alt.» یعنی «پدرکلانم پیر است.».",
+      "speak": "Mein Opa ist alt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Mann ist groß.» یعنی «زید دوست من است.».",
+      "speak": "Der Mann ist groß.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «پدر»",
+      "answer": [
+        "der vater"
+      ]
+    }
+  ]
+}

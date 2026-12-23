@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Das Buch liegt auf dem Tisch.",
+      "meaning": {
+        "fa": "کتاب روی میز است.",
+        "ps": "کتاب پر مېز پروت دی."
+      },
+      "wrong": [
+        "Das Buch liegt auf der Tisch.",
+        "Das Buch liegt auf den Tisch."
+      ]
+    },
+    {
+      "text": "Die Bank ist neben der Post.",
+      "meaning": {
+        "fa": "بانک پهلوی پسته‌خانه است.",
+        "ps": "بانک د پوسته‌خانې څنګ ته دی."
+      },
+      "wrong": [
+        "Die Bank ist neben dem Post.",
+        "Die Bank sind neben der Post."
+      ]
+    },
+    {
+      "text": "Farid ist im Supermarkt.",
+      "meaning": {
+        "fa": "فرید در سوپرمارکیت است.",
+        "ps": "فرید په سوپرمارکېټ کې دی."
+      },
+      "wrong": [
+        "Farid ist in Supermarkt.",
+        "Farid bist im Supermarkt."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra wohnt in Kabul.",
+      "Ihre Straße ist klein, aber schön.",
+      "Die Schule ist neben der Moschee.",
+      "Der Supermarkt ist gegenüber der Bank.",
+      "Zahra geht jeden Tag zu Fuß zur Schule."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo ist die Schule?",
+        "options": [
+          "Neben der Moschee",
+          "Neben der Bank",
+          "Im Park"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wie geht Zahra zur Schule?",
+        "options": [
+          "Mit dem Bus",
+          "Zu Fuß",
+          "Mit dem Taxi"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

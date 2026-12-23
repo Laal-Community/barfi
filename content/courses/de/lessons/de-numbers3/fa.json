@@ -1,0 +1,112 @@
+{
+  "title": "اعداد بزرگ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در آلمانی یکان پیش از دهگان می‌آید: 21 = einundzwanzig (یک و بیست). 30 = dreißig و 100 = hundert.",
+  "concept": [
+    {
+      "emoji": "🎂",
+      "term": "einundzwanzig",
+      "meaning": "بیست و یک"
+    },
+    {
+      "emoji": "📅",
+      "term": "dreißig",
+      "meaning": "سی"
+    },
+    {
+      "emoji": "💵",
+      "term": "fünfzig",
+      "meaning": "پنجاه"
+    },
+    {
+      "emoji": "💯",
+      "term": "hundert",
+      "meaning": "صد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das kostet dreißig Euro.",
+          "meaning": "این سی یورو قیمت دارد."
+        },
+        {
+          "text": "Mein Vater ist fünfzig Jahre alt.",
+          "meaning": "پدرم پنجاه ساله است."
+        },
+        {
+          "text": "Hundert Schüler lernen hier.",
+          "meaning": "صد شاگرد این‌جا درس می‌خوانند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«einundzwanzig» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سی",
+      "پنجاه",
+      "بیست و یک"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "fünfzig",
+        "hundert",
+        "dreißig"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "hundert",
+      "options": [
+        "بیست و یک",
+        "سی",
+        "صد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das kostet dreißig Euro.» یعنی «پدرم پنجاه ساله است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das kostet dreißig Euro.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hundert Schüler lernen hier.» یعنی «صد شاگرد این‌جا درس می‌خوانند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hundert Schüler lernen hier.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «پنجاه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "fünfzig"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "نزد داکتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با داکتر رسمی حرف بزن و Sie بگو، نه du. مریضی را با Ich habe... بگو: Ich habe Fieber.",
+  "concept": [
+    {
+      "emoji": "🩺",
+      "term": "der Arzt",
+      "meaning": "داکتر"
+    },
+    {
+      "emoji": "🤒",
+      "term": "krank",
+      "meaning": "مریض"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "das Fieber",
+      "meaning": "تب"
+    },
+    {
+      "emoji": "💊",
+      "term": "das Medikament",
+      "meaning": "دوا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin krank.",
+          "meaning": "من مریض هستم."
+        },
+        {
+          "text": "Ich habe Fieber und Husten.",
+          "meaning": "تب و سرفه دارم."
+        },
+        {
+          "text": "Alles Gute!",
+          "meaning": "به امید صحت، همه چیز خوب باشد!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Arzt» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مریض",
+      "داکتر",
+      "تب"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مریض» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Fieber",
+        "krank",
+        "das Medikament"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Medikament",
+      "options": [
+        "دوا",
+        "داکتر",
+        "مریض"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin krank.» یعنی «تب و سرفه دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin krank.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Alles Gute!» یعنی «به امید صحت، همه چیز خوب باشد!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Alles Gute!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «تب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das fieber"
+      ]
+    }
+  ]
+}

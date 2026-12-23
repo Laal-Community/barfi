@@ -1,0 +1,112 @@
+{
+  "title": "جامې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د جامو نومونه له آرتیکل سره زده کړه. die Schuhe جمع ده.",
+  "concept": [
+    {
+      "emoji": "👔",
+      "term": "das Hemd",
+      "meaning": "کمیس"
+    },
+    {
+      "emoji": "👖",
+      "term": "die Hose",
+      "meaning": "پتلون"
+    },
+    {
+      "emoji": "👟",
+      "term": "die Schuhe",
+      "meaning": "بوټونه"
+    },
+    {
+      "emoji": "🧥",
+      "term": "die Jacke",
+      "meaning": "جاکټ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Hemd ist weiß.",
+          "meaning": "کمیس سپین دی."
+        },
+        {
+          "text": "Ich brauche neue Schuhe.",
+          "meaning": "ما ته نوي بوټونه پکار دي."
+        },
+        {
+          "text": "Die Jacke ist zu groß.",
+          "meaning": "جاکټ ډېر لوی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Hemd» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پتلون",
+      "بوټونه",
+      "کمیس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پتلون» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Hose",
+        "die Schuhe",
+        "die Jacke"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Jacke",
+      "options": [
+        "جاکټ",
+        "کمیس",
+        "پتلون"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Hemd ist weiß.» یعنې «ما ته نوي بوټونه پکار دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Hemd ist weiß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Jacke ist zu groß.» یعنې «جاکټ ډېر لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Jacke ist zu groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بوټونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die schuhe"
+      ]
+    }
+  ]
+}

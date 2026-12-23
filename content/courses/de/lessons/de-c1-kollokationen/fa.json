@@ -1,0 +1,112 @@
+{
+  "title": "هم‌آیی‌ها: کلمه‌هایی که با هم می‌آیند",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در آلمانی می‌گویند eine Frage stellen، نه eine Frage machen. این جفت‌ها را با هم یاد بگیر: Rücksicht nehmen، einen Beitrag leisten.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "eine Frage stellen",
+      "meaning": "سؤال کردن"
+    },
+    {
+      "emoji": "🫶",
+      "term": "Rücksicht nehmen auf",
+      "meaning": "ملاحظهٔ ... را کردن"
+    },
+    {
+      "emoji": "🧱",
+      "term": "einen Beitrag leisten",
+      "meaning": "سهم گذاشتن"
+    },
+    {
+      "emoji": "🎯",
+      "term": "ein Ziel verfolgen",
+      "meaning": "هدفی را دنبال کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Darf ich Ihnen eine Frage stellen?",
+          "meaning": "اجازه است از شما سؤالی بپرسم؟"
+        },
+        {
+          "text": "Jeder kann einen Beitrag leisten.",
+          "meaning": "هر کس می‌تواند سهمی بگذارد."
+        },
+        {
+          "text": "Bitte nehmen Sie Rücksicht auf die Nachbarn.",
+          "meaning": "لطفاً ملاحظهٔ همسایه‌ها را بکنید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eine Frage stellen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سؤال کردن",
+      "ملاحظهٔ ... را کردن",
+      "سهم گذاشتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ملاحظهٔ ... را کردن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "einen Beitrag leisten",
+        "ein Ziel verfolgen",
+        "Rücksicht nehmen auf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ein Ziel verfolgen",
+      "options": [
+        "سؤال کردن",
+        "هدفی را دنبال کردن",
+        "ملاحظهٔ ... را کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Darf ich Ihnen eine Frage stellen?» یعنی «هر کس می‌تواند سهمی بگذارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Darf ich Ihnen eine Frage stellen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bitte nehmen Sie Rücksicht auf die Nachbarn.» یعنی «لطفاً ملاحظهٔ همسایه‌ها را بکنید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bitte nehmen Sie Rücksicht auf die Nachbarn.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سهم گذاشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "einen beitrag leisten"
+      ]
+    }
+  ]
+}

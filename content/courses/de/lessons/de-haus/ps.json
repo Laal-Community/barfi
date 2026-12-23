@@ -1,0 +1,112 @@
+{
+  "title": "کور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "das Haus، die Tür، das Fenster، das Zimmer. حرف تعریف له کلمې سره یاد کړه، ځکه ساده قاعده نه لري.",
+  "concept": [
+    {
+      "emoji": "🏡",
+      "term": "das Haus",
+      "meaning": "کور"
+    },
+    {
+      "emoji": "🚪",
+      "term": "die Tür",
+      "meaning": "دروازه"
+    },
+    {
+      "emoji": "🪟",
+      "term": "das Fenster",
+      "meaning": "کړکۍ"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "das Zimmer",
+      "meaning": "کوټه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mein Haus ist klein.",
+          "meaning": "زما کور واړه دی."
+        },
+        {
+          "text": "Das Zimmer ist schön.",
+          "meaning": "کوټه ښکلې ده."
+        },
+        {
+          "text": "Mach bitte das Fenster auf.",
+          "meaning": "مهرباني وکړه کړکۍ خلاصه کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Haus» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دروازه",
+      "کړکۍ",
+      "کور"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Fenster",
+        "das Zimmer",
+        "die Tür"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Zimmer",
+      "options": [
+        "کور",
+        "دروازه",
+        "کوټه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Haus ist klein.» یعنې «کوټه ښکلې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Haus ist klein.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mach bitte das Fenster auf.» یعنې «مهرباني وکړه کړکۍ خلاصه کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mach bitte das Fenster auf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کړکۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das fenster"
+      ]
+    }
+  ]
+}

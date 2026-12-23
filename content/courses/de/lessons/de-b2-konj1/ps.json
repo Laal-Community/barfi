@@ -1,0 +1,112 @@
+{
+  "title": "غیرمستقیم نقل قول: Konjunktiv I",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په خبر کې د نورو خبرې په Konjunktiv I نقلوي: Er sagt, er sei krank / er habe keine Zeit. که Konjunktiv I د اوسني وخت په څېر وي، Konjunktiv II کارول کېږي.",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "er sei",
+      "meaning": "هغه ... دی (نقل قول)"
+    },
+    {
+      "emoji": "📢",
+      "term": "sie habe",
+      "meaning": "هغه لري (نقل قول)"
+    },
+    {
+      "emoji": "🎙️",
+      "term": "er werde",
+      "meaning": "هغه به ... (نقل قول)"
+    },
+    {
+      "emoji": "❔",
+      "term": "ob",
+      "meaning": "چې آیا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Der Minister sagte, er sei zufrieden.",
+          "meaning": "وزیر وویل چې خوښ دی."
+        },
+        {
+          "text": "Sie erklärte, sie habe keine Zeit.",
+          "meaning": "هغې وویل چې وخت نه لري."
+        },
+        {
+          "text": "Er fragte, ob ich mitkomme.",
+          "meaning": "هغه وپوښتل چې آیا زه هم ورسره ځم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«er sei» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هغه لري (نقل قول)",
+      "هغه به ... (نقل قول)",
+      "هغه ... دی (نقل قول)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هغه لري (نقل قول)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "er werde",
+        "sie habe",
+        "ob"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ob",
+      "options": [
+        "چې آیا",
+        "هغه ... دی (نقل قول)",
+        "هغه لري (نقل قول)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Minister sagte, er sei zufrieden.» یعنې «هغې وویل چې وخت نه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Minister sagte, er sei zufrieden.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er fragte, ob ich mitkomme.» یعنې «هغه وپوښتل چې آیا زه هم ورسره ځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Er fragte, ob ich mitkomme.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «هغه به ... (نقل قول)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "er werde"
+      ]
+    }
+  ]
+}

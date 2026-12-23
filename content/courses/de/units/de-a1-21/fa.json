@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: توانستن و خواستن",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "können",
+        "توانستن"
+      ],
+      [
+        "wollen",
+        "خواستن"
+      ],
+      [
+        "bitte",
+        "لطفاً"
+      ],
+      [
+        "sprechen",
+        "حرف زدن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «لطفاً می‌توانید کمکم کنید؟»",
+    "order": [
+      "Könnten",
+      "Sie",
+      "mir",
+      "bitte",
+      "helfen?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sprechen» یعنی چه؟",
+      "speak": "sprechen",
+      "options": [
+        "شنا کردن",
+        "حرف زدن",
+        "موتر راندن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«موتر راندن» به آلمانی کدام است؟",
+      "options": [
+        "können",
+        "schwimmen",
+        "Auto fahren"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«möchten» یعنی چه؟",
+      "speak": "möchten",
+      "options": [
+        "میل داشتن (مؤدبانه)",
+        "سفر کردن",
+        "یاد گرفتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یاد گرفتن» به آلمانی کدام است؟",
+      "options": [
+        "wollen",
+        "lernen",
+        "reisen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«danke» یعنی چه؟",
+      "speak": "danke",
+      "options": [
+        "تشکر",
+        "ببخشید",
+        "می‌توانید ...؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌توانید ...؟» به آلمانی کدام است؟",
+      "options": [
+        "bitte",
+        "Entschuldigung",
+        "Könnten Sie ...?"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Entschuldigung, wo ist der Bahnhof?» یعنی «ببخشید، ایستگاه ریل کجاست؟».",
+      "speak": "Entschuldigung, wo ist der Bahnhof?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich kann Deutsch sprechen.» یعنی «زید خوب موتر می‌راند.».",
+      "speak": "Ich kann Deutsch sprechen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خواستن»",
+      "answer": [
+        "wollen"
+      ]
+    }
+  ]
+}

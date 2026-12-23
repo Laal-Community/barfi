@@ -1,0 +1,112 @@
+{
+  "title": "چند ساله هستی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Wie alt bist du? سن را بپرس. جواب: Ich bin ... Jahre alt. alt یعنی پیر و jung یعنی جوان.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "wie alt",
+      "meaning": "چند ساله"
+    },
+    {
+      "emoji": "🎂",
+      "term": "Jahre alt",
+      "meaning": "ساله"
+    },
+    {
+      "emoji": "👶",
+      "term": "jung",
+      "meaning": "جوان"
+    },
+    {
+      "emoji": "👴",
+      "term": "alt",
+      "meaning": "پیر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wie alt bist du?",
+          "meaning": "چند ساله هستی؟"
+        },
+        {
+          "text": "Ich bin elf Jahre alt.",
+          "meaning": "من یازده ساله هستم."
+        },
+        {
+          "text": "Mein Opa ist alt.",
+          "meaning": "پدرکلانم پیر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wie alt» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چند ساله",
+      "ساله",
+      "جوان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساله» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Jahre alt",
+        "jung",
+        "alt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "alt",
+      "options": [
+        "چند ساله",
+        "پیر",
+        "ساله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie alt bist du?» یعنی «من یازده ساله هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie alt bist du?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Opa ist alt.» یعنی «پدرکلانم پیر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Opa ist alt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «جوان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "jung"
+      ]
+    }
+  ]
+}

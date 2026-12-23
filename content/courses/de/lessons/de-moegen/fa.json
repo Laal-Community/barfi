@@ -1,0 +1,112 @@
+{
+  "title": "دوست دارم: mögen و gern",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "mögen با اسم می‌آید: Ich mag Mantu. gern بعد از فعل می‌آید: Ich spiele gern. lieber یعنی بیشتر دوست دارم.",
+  "concept": [
+    {
+      "emoji": "❤️",
+      "term": "mögen",
+      "meaning": "دوست داشتن"
+    },
+    {
+      "emoji": "😊",
+      "term": "gern",
+      "meaning": "با علاقه"
+    },
+    {
+      "emoji": "👍",
+      "term": "lieber",
+      "meaning": "بیشتر (ترجیح)"
+    },
+    {
+      "emoji": "🙅",
+      "term": "nicht gern",
+      "meaning": "بی‌علاقه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich mag Mantu.",
+          "meaning": "من منتو را دوست دارم."
+        },
+        {
+          "text": "Farid spielt gern Fußball.",
+          "meaning": "فرید فوتبال بازی کردن را دوست دارد."
+        },
+        {
+          "text": "Ich trinke lieber Tee.",
+          "meaning": "من چای را بیشتر دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mögen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "با علاقه",
+      "بیشتر (ترجیح)",
+      "دوست داشتن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«با علاقه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "lieber",
+        "gern",
+        "nicht gern"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "nicht gern",
+      "options": [
+        "بی‌علاقه",
+        "دوست داشتن",
+        "با علاقه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich mag Mantu.» یعنی «فرید فوتبال بازی کردن را دوست دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich mag Mantu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich trinke lieber Tee.» یعنی «من چای را بیشتر دوست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich trinke lieber Tee.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بیشتر (ترجیح)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "lieber"
+      ]
+    }
+  ]
+}

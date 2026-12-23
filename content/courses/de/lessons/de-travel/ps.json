@@ -1,0 +1,112 @@
+{
+  "title": "سفر",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هوايي ډګر او ټکټ کلمې. د ښار او هېواد لپاره nach راځي: nach Berlin.",
+  "concept": [
+    {
+      "emoji": "✈️",
+      "term": "der Flughafen",
+      "meaning": "هوايي ډګر"
+    },
+    {
+      "emoji": "🎫",
+      "term": "die Fahrkarte",
+      "meaning": "ټکټ"
+    },
+    {
+      "emoji": "🧳",
+      "term": "der Koffer",
+      "meaning": "د سفر بکس"
+    },
+    {
+      "emoji": "🛂",
+      "term": "der Pass",
+      "meaning": "پاسپورټ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich fliege nach Berlin.",
+          "meaning": "زه برلین ته الوزم."
+        },
+        {
+          "text": "Wo ist mein Pass?",
+          "meaning": "زما پاسپورټ چېرته دی؟"
+        },
+        {
+          "text": "Eine Fahrkarte nach Hamburg, bitte.",
+          "meaning": "هامبورګ ته یو ټکټ، مهرباني."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Flughafen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ټکټ",
+      "د سفر بکس",
+      "هوايي ډګر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ټکټ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Koffer",
+        "die Fahrkarte",
+        "der Pass"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Pass",
+      "options": [
+        "هوايي ډګر",
+        "ټکټ",
+        "پاسپورټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich fliege nach Berlin.» یعنې «زما پاسپورټ چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich fliege nach Berlin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eine Fahrkarte nach Hamburg, bitte.» یعنې «هامبورګ ته یو ټکټ، مهرباني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Eine Fahrkarte nach Hamburg, bitte.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د سفر بکس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der koffer"
+      ]
+    }
+  ]
+}

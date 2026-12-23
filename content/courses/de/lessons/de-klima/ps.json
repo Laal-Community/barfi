@@ -1,0 +1,112 @@
+{
+  "title": "ګرم او سوړ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هوا لپاره es وکاروه: Es ist warm. د هوا درجه په Grad ویل کېږي: Es sind 30 Grad. minus یعنې له صفر لاندې.",
+  "concept": [
+    {
+      "emoji": "🌡️",
+      "term": "der Grad",
+      "meaning": "درجه"
+    },
+    {
+      "emoji": "💨",
+      "term": "der Wind",
+      "meaning": "باد"
+    },
+    {
+      "emoji": "🌤️",
+      "term": "warm",
+      "meaning": "تود"
+    },
+    {
+      "emoji": "☁️",
+      "term": "die Wolke",
+      "meaning": "ورېځ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Heute sind es 30 Grad.",
+          "meaning": "نن ۳۰ درجې دي."
+        },
+        {
+          "text": "In Kabul sind es minus fünf Grad.",
+          "meaning": "په کابل کې منفي پنځه درجې دي."
+        },
+        {
+          "text": "Der Wind ist heute stark.",
+          "meaning": "نن باد تېز دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Grad» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "درجه",
+      "باد",
+      "تود"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باد» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "warm",
+        "der Wind",
+        "die Wolke"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Wolke",
+      "options": [
+        "ورېځ",
+        "درجه",
+        "باد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute sind es 30 Grad.» یعنې «په کابل کې منفي پنځه درجې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Heute sind es 30 Grad.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Wind ist heute stark.» یعنې «نن باد تېز دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Wind ist heute stark.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «تود»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "warm"
+      ]
+    }
+  ]
+}

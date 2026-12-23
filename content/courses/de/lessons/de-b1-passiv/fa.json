@@ -1,0 +1,112 @@
+{
+  "title": "مجهول با werden",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مجهول = werden + Partizip II در آخر: Das Haus wird gebaut. در گذشته: wurde gebaut. کنندهٔ کار با von + Dativ می‌آید.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "wird gebaut",
+      "meaning": "ساخته می‌شود"
+    },
+    {
+      "emoji": "📦",
+      "term": "wurde geliefert",
+      "meaning": "تحویل داده شد"
+    },
+    {
+      "emoji": "👤",
+      "term": "von",
+      "meaning": "توسط"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "wird gesprochen",
+      "meaning": "صحبت می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "In Afghanistan werden Dari und Paschto gesprochen.",
+          "meaning": "در افغانستان دری و پشتو صحبت می‌شود."
+        },
+        {
+          "text": "Die neue Schule wird gerade gebaut.",
+          "meaning": "مکتب جدید حالا ساخته می‌شود."
+        },
+        {
+          "text": "Das Paket wurde gestern geliefert.",
+          "meaning": "بسته دیروز تحویل داده شد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wird gebaut» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ساخته می‌شود",
+      "تحویل داده شد",
+      "توسط"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تحویل داده شد» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "von",
+        "wird gesprochen",
+        "wurde geliefert"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "wird gesprochen",
+      "options": [
+        "ساخته می‌شود",
+        "صحبت می‌شود",
+        "تحویل داده شد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Afghanistan werden Dari und Paschto gesprochen.» یعنی «مکتب جدید حالا ساخته می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In Afghanistan werden Dari und Paschto gesprochen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Paket wurde gestern geliefert.» یعنی «بسته دیروز تحویل داده شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Paket wurde gestern geliefert.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «توسط»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "von"
+      ]
+    }
+  ]
+}

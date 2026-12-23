@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Du sollst viel Wasser trinken.",
+      "meaning": {
+        "fa": "باید زیاد آب بنوشی.",
+        "ps": "باید ډېرې اوبه وڅښې."
+      },
+      "wrong": [
+        "Du sollst viel Wasser trinkst.",
+        "Du soll viel Wasser trinken."
+      ]
+    },
+    {
+      "text": "Ich habe seit gestern Fieber.",
+      "meaning": {
+        "fa": "از دیروز تب دارم.",
+        "ps": "له پرونه تبه لرم."
+      },
+      "wrong": [
+        "Ich bin seit gestern Fieber.",
+        "Ich habe seit gestern Fiebern."
+      ]
+    },
+    {
+      "text": "Wir haben ein Zimmer für zwei Nächte reserviert.",
+      "meaning": {
+        "fa": "ما یک اتاق برای دو شب رزرو کرده‌ایم.",
+        "ps": "موږ د دوو شپو لپاره یوه کوټه ریزرو کړې ده."
+      },
+      "wrong": [
+        "Wir haben ein Zimmer für zwei Nacht reserviert.",
+        "Wir sind ein Zimmer für zwei Nächte reserviert."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Saad ist in Berlin in einem Hotel.",
+      "Am Morgen hat er Kopfschmerzen und Fieber.",
+      "Er geht zur Apotheke.",
+      "Die Apothekerin sagt: Sie sollen im Bett bleiben und viel Tee trinken.",
+      "Am nächsten Tag geht es Saad besser."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo ist Saad?",
+        "options": [
+          "In Kabul",
+          "In Berlin",
+          "In Hamburg"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was soll Saad trinken?",
+        "options": [
+          "Kaffee",
+          "Viel Tee",
+          "Milch"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie geht es Saad am nächsten Tag?",
+        "options": [
+          "Schlechter",
+          "Besser"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: پېرل، اداره او رستورانت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Wie viel kostet ...?",
+        "... په څو دی؟"
+      ],
+      [
+        "das Formular",
+        "فورمه"
+      ],
+      [
+        "die Speisekarte",
+        "مېنو"
+      ],
+      [
+        "der Preis",
+        "بیه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «مېنو، مهرباني.»",
+    "order": [
+      "Die",
+      "Speisekarte,",
+      "bitte."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Preis» څه مانا لري؟",
+      "speak": "der Preis",
+      "options": [
+        "بیه",
+        "ګران",
+        "ارزان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ارزان» په الماني کوم دی؟",
+      "options": [
+        "Wie viel kostet ...?",
+        "billig",
+        "teuer"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ausfüllen» څه مانا لري؟",
+      "speak": "ausfüllen",
+      "options": [
+        "لاسلیک کول",
+        "ډکول",
+        "تذکره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تذکره» په الماني کوم دی؟",
+      "options": [
+        "das Formular",
+        "unterschreiben",
+        "der Ausweis"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bestellen» څه مانا لري؟",
+      "speak": "bestellen",
+      "options": [
+        "فرمایش ورکول",
+        "بل",
+        "ګارسون"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګارسون» په الماني کوم دی؟",
+      "options": [
+        "die Speisekarte",
+        "der Kellner",
+        "die Rechnung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte Kabuli Palau bestellen.» یعنې «غواړم قابلي پلو فرمایش کړم.».",
+      "speak": "Ich möchte Kabuli Palau bestellen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie viel kostet das Hemd?» یعنې «مڼې دوه یورو دي.».",
+      "speak": "Wie viel kostet das Hemd?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «فورمه»",
+      "answer": [
+        "das formular"
+      ]
+    }
+  ]
+}

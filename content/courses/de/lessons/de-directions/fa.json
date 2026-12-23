@@ -1,0 +1,112 @@
+{
+  "title": "راست، چپ، مستقیم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "راه را بپرس و نشان بده. با Sie فعل اول می‌آید: Gehen Sie geradeaus.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "rechts",
+      "meaning": "راست"
+    },
+    {
+      "emoji": "👈",
+      "term": "links",
+      "meaning": "چپ"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "geradeaus",
+      "meaning": "مستقیم"
+    },
+    {
+      "emoji": "📐",
+      "term": "die Ecke",
+      "meaning": "کنج"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Gehen Sie bitte geradeaus.",
+          "meaning": "لطفاً مستقیم بروید."
+        },
+        {
+          "text": "Dann gehen Sie links.",
+          "meaning": "بعد به چپ بروید."
+        },
+        {
+          "text": "Die Apotheke ist an der Ecke.",
+          "meaning": "دواخانه سر کنج است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«rechts» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چپ",
+      "راست",
+      "مستقیم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چپ» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "geradeaus",
+        "die Ecke",
+        "links"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Ecke",
+      "options": [
+        "راست",
+        "کنج",
+        "چپ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gehen Sie bitte geradeaus.» یعنی «بعد به چپ بروید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gehen Sie bitte geradeaus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Apotheke ist an der Ecke.» یعنی «دواخانه سر کنج است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Apotheke ist an der Ecke.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «مستقیم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "geradeaus"
+      ]
+    }
+  ]
+}

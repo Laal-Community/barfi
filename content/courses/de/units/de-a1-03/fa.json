@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: اعداد",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "eins",
+        "یک"
+      ],
+      [
+        "elf",
+        "یازده"
+      ],
+      [
+        "einundzwanzig",
+        "بیست و یک"
+      ],
+      [
+        "zwei",
+        "دو"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این سی یورو قیمت دارد.»",
+    "order": [
+      "Das",
+      "kostet",
+      "dreißig",
+      "Euro."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«zwei» یعنی چه؟",
+      "speak": "zwei",
+      "options": [
+        "سه",
+        "ده",
+        "دو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ده» به آلمانی کدام است؟",
+      "options": [
+        "eins",
+        "drei",
+        "zehn"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zwölf» یعنی چه؟",
+      "speak": "zwölf",
+      "options": [
+        "دوازده",
+        "پانزده",
+        "بیست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیست» به آلمانی کدام است؟",
+      "options": [
+        "zwanzig",
+        "elf",
+        "fünfzehn"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«dreißig» یعنی چه؟",
+      "speak": "dreißig",
+      "options": [
+        "پنجاه",
+        "صد",
+        "سی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صد» به آلمانی کدام است؟",
+      "options": [
+        "hundert",
+        "einundzwanzig",
+        "fünfzig"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Vater ist fünfzig Jahre alt.» یعنی «پدرم پنجاه ساله است.».",
+      "speak": "Mein Vater ist fünfzig Jahre alt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Brüder.» یعنی «ده منفی یک می‌شود نه.».",
+      "speak": "Ich habe zwei Brüder.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «یازده»",
+      "answer": [
+        "elf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "جلا کېدونکي فعلونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په aufstehen غوندې فعلونو کې مختاړی جلا کېږي او د جملې پای ته ځي: Ich stehe um sechs Uhr auf. اصلي فعل دوهم ځای کې پاتې کېږي.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "aufstehen",
+      "meaning": "پاڅېدل"
+    },
+    {
+      "emoji": "▶️",
+      "term": "anfangen",
+      "meaning": "پیلېدل"
+    },
+    {
+      "emoji": "🛒",
+      "term": "einkaufen",
+      "meaning": "سودا کول"
+    },
+    {
+      "emoji": "📺",
+      "term": "fernsehen",
+      "meaning": "تلویزیون کتل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich stehe um sechs Uhr auf.",
+          "meaning": "زه په شپږو بجو پاڅېږم."
+        },
+        {
+          "text": "Der Unterricht fängt um acht an.",
+          "meaning": "درس په اتو بجو پیلېږي."
+        },
+        {
+          "text": "Am Samstag kaufe ich ein.",
+          "meaning": "د شنبې په ورځ سودا کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«aufstehen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پاڅېدل",
+      "پیلېدل",
+      "سودا کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیلېدل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "einkaufen",
+        "anfangen",
+        "fernsehen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "fernsehen",
+      "options": [
+        "پاڅېدل",
+        "تلویزیون کتل",
+        "پیلېدل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich stehe um sechs Uhr auf.» یعنې «درس په اتو بجو پیلېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich stehe um sechs Uhr auf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Samstag kaufe ich ein.» یعنې «د شنبې په ورځ سودا کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Am Samstag kaufe ich ein.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «سودا کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "einkaufen"
+      ]
+    }
+  ]
+}

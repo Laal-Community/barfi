@@ -54,7 +54,7 @@ export const PRIVACY: LegalDoc = {
     lang: "en", dir: "ltr", langName: "English", title: "Barfi Privacy Policy",
     effective: `Effective date: ${EFFECTIVE_DATE}`,
     intro: [
-      `Barfi is a free learning app that teaches programming, English and data science in Dari (Persian) and Pashto, one short lesson at a time. It is made by the Laal Community and runs at ${SITE_URL}. This policy explains what information Barfi collects, why, who it is shared with, and the choices you have. "We" and "us" mean the Barfi team.`,
+      `Barfi is a free learning app that teaches programming, English and German in Dari (Persian) and Pashto, one short lesson at a time. It is made by the Laal Community and runs at ${SITE_URL}. This policy explains what information Barfi collects, why, who it is shared with, and the choices you have. "We" and "us" mean the Barfi team.`,
     ],
     sections: [
       {
@@ -178,7 +178,7 @@ export const PRIVACY: LegalDoc = {
     lang: "fa", dir: "rtl", langName: "دری", title: "پالیسی حریم خصوصی برفی",
     effective: `تاریخ اجرا: \u2066${EFFECTIVE_DATE}\u2069`,
     intro: [
-      `برفی یک اپلیکیشن رایگان آموزشی است که برنامه‌نویسی، زبان انگلیسی و علم داده را به دری (فارسی) و پښتو، با درس‌های کوتاه آموزش می‌دهد. برفی را «لعل کمیونیتی» ساخته است و در ${SITE_URL} در دسترس است. این پالیسی توضیح می‌دهد که برفی چه معلوماتی جمع می‌کند، چرا، با چه کسی شریک می‌سازد و شما چه اختیاراتی دارید. «ما» یعنی تیم برفی.`,
+      `برفی یک اپلیکیشن رایگان آموزشی است که برنامه‌نویسی، زبان انگلیسی و زبان آلمانی را به دری (فارسی) و پښتو، با درس‌های کوتاه آموزش می‌دهد. برفی را «لعل کمیونیتی» ساخته است و در ${SITE_URL} در دسترس است. این پالیسی توضیح می‌دهد که برفی چه معلوماتی جمع می‌کند، چرا، با چه کسی شریک می‌سازد و شما چه اختیاراتی دارید. «ما» یعنی تیم برفی.`,
     ],
     sections: [
       {
@@ -300,7 +300,7 @@ export const PRIVACY: LegalDoc = {
     lang: "ps", dir: "rtl", langName: "پښتو", title: "د برفي د محرمیت تګلاره",
     effective: `د پلي کېدو نېټه: \u2066${EFFECTIVE_DATE}\u2069`,
     intro: [
-      `برفي یو وړیا زده‌کړیز اپ دی چې پروګرام‌لیکنه، انګلیسي ژبه او د معلوماتو علم په دري (فارسي) او پښتو، په لنډو لوستونو کې ښيي. برفي «لعل کمیونټي» جوړ کړی او په ${SITE_URL} کې شته. دا تګلاره روښانوي چې برفي کوم معلومات راټولوي، ولې، له چا سره یې شریکوي او تاسو کوم اختیارونه لرئ. «موږ» یعنې د برفي ټیم.`,
+      `برفي یو وړیا زده‌کړیز اپ دی چې پروګرام‌لیکنه، انګلیسي ژبه او الماني ژبه په دري (فارسي) او پښتو، په لنډو لوستونو کې ښيي. برفي «لعل کمیونټي» جوړ کړی او په ${SITE_URL} کې شته. دا تګلاره روښانوي چې برفي کوم معلومات راټولوي، ولې، له چا سره یې شریکوي او تاسو کوم اختیارونه لرئ. «موږ» یعنې د برفي ټیم.`,
     ],
     sections: [
       {
@@ -434,7 +434,7 @@ export const TERMS: LegalDoc = {
       {
         heading: "1. What Barfi is",
         p: [
-          "Barfi teaches programming, English and data science in Dari (Persian) and Pashto through short lessons, practice, streaks, leagues and rewards. Learning in Barfi is free. Some optional extras can be bought with real money where buying is available (see section 6). Barfi can work offline after it has loaded once.",
+          "Barfi teaches programming, English and German in Dari (Persian) and Pashto through short lessons, practice, streaks, leagues and rewards. Learning in Barfi is free. Some optional extras can be bought with real money where buying is available (see section 6). Barfi can work offline after it has loaded once.",
         ],
       },
       {
@@ -535,7 +535,7 @@ export const TERMS: LegalDoc = {
     sections: [
       {
         heading: "۱. برفی چیست",
-        p: ["برفی برنامه‌نویسی، انگلیسی و علم داده را به دری (فارسی) و پښتو با درس‌های کوتاه، تمرین، زنجیره، لیگ و جایزه آموزش می‌دهد. یادگیری در برفی رایگان است. بعضی امکانات اختیاری، جایی که خرید فعال باشد، با پول واقعی خریده می‌شوند (بخش ۶). برفی پس از یک بار باز شدن، بدون انترنت هم کار می‌کند."],
+        p: ["برفی برنامه‌نویسی، انگلیسی و آلمانی را به دری (فارسی) و پښتو با درس‌های کوتاه، تمرین، زنجیره، لیگ و جایزه آموزش می‌دهد. یادگیری در برفی رایگان است. بعضی امکانات اختیاری، جایی که خرید فعال باشد، با پول واقعی خریده می‌شوند (بخش ۶). برفی پس از یک بار باز شدن، بدون انترنت هم کار می‌کند."],
       },
       {
         heading: "۲. حساب شما",
@@ -619,7 +619,7 @@ export const TERMS: LegalDoc = {
     sections: [
       {
         heading: "۱. برفي څه دی",
-        p: ["برفي پروګرام‌لیکنه، انګلیسي او د معلوماتو علم په دري (فارسي) او پښتو د لنډو لوستونو، تمرین، لړۍ، لیګونو او انعامونو له لارې ښيي. په برفي کې زده‌کړه وړیا ده. ځینې اختیاري توکي، چېرې چې پېرل فعال وي، په ریښتینو پیسو پېرل کېږي (۶مه برخه). برفي له یو ځل پرانیستلو وروسته له انټرنټ پرته هم کار کوي."],
+        p: ["برفي پروګرام‌لیکنه، انګلیسي او الماني په دري (فارسي) او پښتو د لنډو لوستونو، تمرین، لړۍ، لیګونو او انعامونو له لارې ښيي. په برفي کې زده‌کړه وړیا ده. ځینې اختیاري توکي، چېرې چې پېرل فعال وي، په ریښتینو پیسو پېرل کېږي (۶مه برخه). برفي له یو ځل پرانیستلو وروسته له انټرنټ پرته هم کار کوي."],
       },
       {
         heading: "۲. ستاسو حساب",

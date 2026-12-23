@@ -1,0 +1,112 @@
+{
+  "title": "سفر و هوتل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در هوتل اتاق رزرو کن و بپرس صبحانه شامل است یا نه. Nacht در جمع Nächte می‌شود.",
+  "concept": [
+    {
+      "emoji": "🏨",
+      "term": "das Hotel",
+      "meaning": "هوتل"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "das Zimmer",
+      "meaning": "اتاق"
+    },
+    {
+      "emoji": "📝",
+      "term": "reservieren",
+      "meaning": "رزرو کردن"
+    },
+    {
+      "emoji": "🥐",
+      "term": "das Frühstück",
+      "meaning": "صبحانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe ein Zimmer reserviert.",
+          "meaning": "من یک اتاق رزرو کرده‌ام."
+        },
+        {
+          "text": "Gibt es auch Frühstück?",
+          "meaning": "صبحانه هم هست؟"
+        },
+        {
+          "text": "Wir bleiben drei Nächte in Hamburg.",
+          "meaning": "ما سه شب در هامبورگ می‌مانیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Hotel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اتاق",
+      "هوتل",
+      "رزرو کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اتاق» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "reservieren",
+        "das Zimmer",
+        "das Frühstück"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Frühstück",
+      "options": [
+        "صبحانه",
+        "هوتل",
+        "اتاق"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe ein Zimmer reserviert.» یعنی «صبحانه هم هست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe ein Zimmer reserviert.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir bleiben drei Nächte in Hamburg.» یعنی «ما سه شب در هامبورگ می‌مانیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir bleiben drei Nächte in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «رزرو کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "reservieren"
+      ]
+    }
+  ]
+}

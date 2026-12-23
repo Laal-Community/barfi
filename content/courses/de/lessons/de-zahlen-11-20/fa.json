@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۱۱ تا ۲۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "elf (۱۱) و zwölf (۱۲) خاص‌اند. از ۱۳ به بعد: عدد + zehn، مثل dreizehn (۱۳)، vierzehn (۱۴). ۲۰ می‌شود zwanzig.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "elf",
+      "meaning": "یازده"
+    },
+    {
+      "emoji": "🔢",
+      "term": "zwölf",
+      "meaning": "دوازده"
+    },
+    {
+      "emoji": "⭐",
+      "term": "fünfzehn",
+      "meaning": "پانزده"
+    },
+    {
+      "emoji": "🎯",
+      "term": "zwanzig",
+      "meaning": "بیست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin vierzehn Jahre alt.",
+          "meaning": "من چهارده ساله هستم."
+        },
+        {
+          "text": "In der Klasse sind zwanzig Schüler.",
+          "meaning": "در صنف بیست شاگرد است."
+        },
+        {
+          "text": "Mein Bruder ist zwölf.",
+          "meaning": "برادرم دوازده ساله است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elf» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دوازده",
+      "پانزده",
+      "یازده"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوازده» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "fünfzehn",
+        "zwanzig",
+        "zwölf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "zwanzig",
+      "options": [
+        "یازده",
+        "بیست",
+        "دوازده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin vierzehn Jahre alt.» یعنی «در صنف بیست شاگرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin vierzehn Jahre alt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Bruder ist zwölf.» یعنی «برادرم دوازده ساله است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Bruder ist zwölf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «پانزده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "fünfzehn"
+      ]
+    }
+  ]
+}

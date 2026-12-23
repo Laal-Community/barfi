@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۰ تر ۱۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وشمېره: null، eins، zwei، drei، vier، fünf، sechs، sieben، acht، neun، zehn. په ټیلیفون کې کله کله د zwei پر ځای zwo وايي.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "eins",
+      "meaning": "یو"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "zwei",
+      "meaning": "دوه"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "drei",
+      "meaning": "درې"
+    },
+    {
+      "emoji": "🔟",
+      "term": "zehn",
+      "meaning": "لس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe zwei Brüder.",
+          "meaning": "زه دوه ورونه لرم."
+        },
+        {
+          "text": "Das sind drei Bücher.",
+          "meaning": "دا درې کتابونه دي."
+        },
+        {
+          "text": "Zehn minus eins ist neun.",
+          "meaning": "لس منفي یو نهه کېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eins» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یو",
+      "دوه",
+      "درې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "drei",
+        "zwei",
+        "zehn"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "zehn",
+      "options": [
+        "لس",
+        "یو",
+        "دوه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Brüder.» یعنې «دا درې کتابونه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe zwei Brüder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zehn minus eins ist neun.» یعنې «لس منفي یو نهه کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zehn minus eins ist neun.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «درې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "drei"
+      ]
+    }
+  ]
+}

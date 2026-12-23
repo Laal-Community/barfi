@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: وقتی، قصه و مجهول",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "als",
+        "وقتی (یک بار در گذشته)"
+      ],
+      [
+        "ging",
+        "رفت"
+      ],
+      [
+        "wird gebaut",
+        "ساخته می‌شود"
+      ],
+      [
+        "wenn",
+        "وقتی، اگر (هر بار یا آینده)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «در افغانستان دری و پشتو صحبت می‌شود.»",
+    "order": [
+      "In",
+      "Afghanistan",
+      "werden",
+      "Dari",
+      "und",
+      "Paschto",
+      "gesprochen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«wenn» یعنی چه؟",
+      "speak": "wenn",
+      "options": [
+        "وقتی، اگر (هر بار یا آینده)",
+        "هر وقت که",
+        "در کودکی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در کودکی» به آلمانی کدام است؟",
+      "options": [
+        "als",
+        "immer wenn",
+        "als Kind"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kam» یعنی چه؟",
+      "speak": "kam",
+      "options": [
+        "دید",
+        "آمد",
+        "گفت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گفت» به آلمانی کدام است؟",
+      "options": [
+        "ging",
+        "sah",
+        "sagte"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«wurde geliefert» یعنی چه؟",
+      "speak": "wurde geliefert",
+      "options": [
+        "توسط",
+        "صحبت می‌شود",
+        "تحویل داده شد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صحبت می‌شود» به آلمانی کدام است؟",
+      "options": [
+        "wird gebaut",
+        "wird gesprochen",
+        "von"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die neue Schule wird gerade gebaut.» یعنی «مکتب جدید حالا ساخته می‌شود.».",
+      "speak": "Die neue Schule wird gerade gebaut.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Als ich in Kabul ankam, regnete es.» یعنی «هر وقت که می‌آید، گل با خود می‌آورد.».",
+      "speak": "Als ich in Kabul ankam, regnete es.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «رفت»",
+      "answer": [
+        "ging"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ناروغ یم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې څه درد لرې: Ich habe Kopfschmerzen. ډاکټر پوښتي: Was fehlt Ihnen? (څه ستونزه لرئ؟)",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "die Kopfschmerzen",
+      "meaning": "سر درد"
+    },
+    {
+      "emoji": "🤒",
+      "term": "das Fieber",
+      "meaning": "تبه"
+    },
+    {
+      "emoji": "💊",
+      "term": "die Tablette",
+      "meaning": "ګولۍ"
+    },
+    {
+      "emoji": "🏪",
+      "term": "die Apotheke",
+      "meaning": "درملتون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe Kopfschmerzen.",
+          "meaning": "سر مې خوږېږي."
+        },
+        {
+          "text": "Mein Sohn hat seit gestern Fieber.",
+          "meaning": "زوی مې له پرونه تبه لري."
+        },
+        {
+          "text": "Die Apotheke ist um die Ecke.",
+          "meaning": "درملتون د کوڅې په سر کې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Kopfschmerzen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تبه",
+      "سر درد",
+      "ګولۍ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تبه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Tablette",
+        "das Fieber",
+        "die Apotheke"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Apotheke",
+      "options": [
+        "درملتون",
+        "سر درد",
+        "تبه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Kopfschmerzen.» یعنې «زوی مې له پرونه تبه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe Kopfschmerzen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Apotheke ist um die Ecke.» یعنې «درملتون د کوڅې په سر کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Apotheke ist um die Ecke.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ګولۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die tablette"
+      ]
+    }
+  ]
+}

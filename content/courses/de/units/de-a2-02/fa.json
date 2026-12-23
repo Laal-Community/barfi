@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: قصه‌های گذشته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "gearbeitet",
+        "کار کرده"
+      ],
+      [
+        "gegessen",
+        "خورده"
+      ],
+      [
+        "die Ausbildung",
+        "آموزش مسلکی"
+      ],
+      [
+        "eingekauft",
+        "خرید کرده"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من در کابل آموزش مسلکی دیده‌ام.»",
+    "order": [
+      "Ich",
+      "habe",
+      "in",
+      "Kabul",
+      "eine",
+      "Ausbildung",
+      "gemacht."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«eingekauft» یعنی چه؟",
+      "speak": "eingekauft",
+      "options": [
+        "خرید کرده",
+        "جمع و جور کرده",
+        "دیدن کرده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دیدن کرده» به آلمانی کدام است؟",
+      "options": [
+        "gearbeitet",
+        "aufgeräumt",
+        "besucht"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«getrunken» یعنی چه؟",
+      "speak": "getrunken",
+      "options": [
+        "دیده",
+        "نوشیده",
+        "نوشته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشته» به آلمانی کدام است؟",
+      "options": [
+        "geschrieben",
+        "gegessen",
+        "gesehen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Stelle» یعنی چه؟",
+      "speak": "die Stelle",
+      "options": [
+        "معاش",
+        "درخواست کار",
+        "وظیفه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درخواست کار» به آلمانی کدام است؟",
+      "options": [
+        "die Ausbildung",
+        "die Bewerbung",
+        "das Gehalt"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe drei Jahre als Koch gearbeitet.» یعنی «من سه سال به‌حیث آشپز کار کرده‌ام.».",
+      "speak": "Ich habe drei Jahre als Koch gearbeitet.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe gestern lange gearbeitet.» یعنی «اتاقت را جمع و جور کردی؟».",
+      "speak": "Ich habe gestern lange gearbeitet.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خورده»",
+      "answer": [
+        "gegessen"
+      ]
+    }
+  ]
+}

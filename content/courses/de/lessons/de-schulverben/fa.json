@@ -1,0 +1,112 @@
+{
+  "title": "خواندن، نوشتن، شنیدن، گپ زدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل آلمانی با ich به -e ختم می‌شود: lesen ← ich lese، schreiben ← ich schreibe.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "lesen",
+      "meaning": "خواندن"
+    },
+    {
+      "emoji": "✍️",
+      "term": "schreiben",
+      "meaning": "نوشتن"
+    },
+    {
+      "emoji": "👂",
+      "term": "hören",
+      "meaning": "شنیدن"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "sprechen",
+      "meaning": "گپ زدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich lese ein Buch.",
+          "meaning": "من یک کتاب می‌خوانم."
+        },
+        {
+          "text": "Ich schreibe meinen Namen.",
+          "meaning": "من نامم را می‌نویسم."
+        },
+        {
+          "text": "Ich spreche ein bisschen Deutsch.",
+          "meaning": "من کمی آلمانی گپ می‌زنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«lesen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خواندن",
+      "نوشتن",
+      "شنیدن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نوشتن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "schreiben",
+        "hören",
+        "sprechen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sprechen",
+      "options": [
+        "گپ زدن",
+        "خواندن",
+        "نوشتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lese ein Buch.» یعنی «من نامم را می‌نویسم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich lese ein Buch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich spreche ein bisschen Deutsch.» یعنی «من کمی آلمانی گپ می‌زنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich spreche ein bisschen Deutsch.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شنیدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hören"
+      ]
+    }
+  ]
+}

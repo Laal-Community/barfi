@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: پیوند و نقل",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "trotzdem",
+        "با این حال"
+      ],
+      [
+        "er sei",
+        "او ... است (نقل قول)"
+      ],
+      [
+        "warten auf",
+        "منتظر ... بودن"
+      ],
+      [
+        "deshalb",
+        "به همین دلیل"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «مدتی است منتظر بس هستم.»",
+    "order": [
+      "Ich",
+      "warte",
+      "schon",
+      "lange",
+      "auf",
+      "den",
+      "Bus."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«deshalb» یعنی چه؟",
+      "speak": "deshalb",
+      "options": [
+        "هر چه ... بیشتر، ... بیشتر",
+        "درست است که ... اما",
+        "به همین دلیل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درست است که ... اما» به آلمانی کدام است؟",
+      "options": [
+        "zwar ... aber",
+        "trotzdem",
+        "je ... desto"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sie habe» یعنی چه؟",
+      "speak": "sie habe",
+      "options": [
+        "او خواهد ... (نقل قول)",
+        "او دارد (نقل قول)",
+        "آیا (در سؤال غیرمستقیم)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آیا (در سؤال غیرمستقیم)» به آلمانی کدام است؟",
+      "options": [
+        "ob",
+        "er sei",
+        "er werde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sich interessieren für» یعنی چه؟",
+      "speak": "sich interessieren für",
+      "options": [
+        "شرکت کردن در",
+        "علاقه داشتن به",
+        "فکر کردن دربارهٔ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فکر کردن دربارهٔ» به آلمانی کدام است؟",
+      "options": [
+        "warten auf",
+        "nachdenken über",
+        "teilnehmen an"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aida interessiert sich für Politik.» یعنی «آیدا به سیاست علاقه دارد.».",
+      "speak": "Aida interessiert sich für Politik.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es war kalt, trotzdem gingen wir schwimmen.» یعنی «خسته بودم، به همین دلیل زود رفتم.».",
+      "speak": "Es war kalt, trotzdem gingen wir schwimmen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «او ... است (نقل قول)»",
+      "answer": [
+        "er sei"
+      ]
+    }
+  ]
+}

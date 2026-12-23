@@ -1,0 +1,112 @@
+{
+  "title": "سفر او هوټل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په هوټل کې کوټه ریزرو کړه او وپوښته چې سهارنی پکې شامل دی که نه. Nacht په جمع کې Nächte کېږي.",
+  "concept": [
+    {
+      "emoji": "🏨",
+      "term": "das Hotel",
+      "meaning": "هوټل"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "das Zimmer",
+      "meaning": "کوټه"
+    },
+    {
+      "emoji": "📝",
+      "term": "reservieren",
+      "meaning": "ریزرو کول"
+    },
+    {
+      "emoji": "🥐",
+      "term": "das Frühstück",
+      "meaning": "سهارنی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe ein Zimmer reserviert.",
+          "meaning": "ما یوه کوټه ریزرو کړې ده."
+        },
+        {
+          "text": "Gibt es auch Frühstück?",
+          "meaning": "سهارنی هم شته؟"
+        },
+        {
+          "text": "Wir bleiben drei Nächte in Hamburg.",
+          "meaning": "موږ درې شپې په هامبورګ کې پاتې کېږو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Hotel» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کوټه",
+      "هوټل",
+      "ریزرو کول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوټه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "reservieren",
+        "das Zimmer",
+        "das Frühstück"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Frühstück",
+      "options": [
+        "سهارنی",
+        "هوټل",
+        "کوټه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe ein Zimmer reserviert.» یعنې «سهارنی هم شته؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe ein Zimmer reserviert.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir bleiben drei Nächte in Hamburg.» یعنې «موږ درې شپې په هامبورګ کې پاتې کېږو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir bleiben drei Nächte in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ریزرو کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "reservieren"
+      ]
+    }
+  ]
+}

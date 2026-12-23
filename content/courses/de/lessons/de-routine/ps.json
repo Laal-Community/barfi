@@ -1,0 +1,112 @@
+{
+  "title": "د هرې ورځې کارونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په الماني جمله کې فعل تل په دویم ځای کې وي: Um sechs Uhr stehe ich auf. بېلېدونکی فعل aufstehen خپل auf د جملې پای ته لېږي.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "aufstehen",
+      "meaning": "پاڅېدل"
+    },
+    {
+      "emoji": "🪥",
+      "term": "Zähne putzen",
+      "meaning": "غاښونه مینځل"
+    },
+    {
+      "emoji": "🚌",
+      "term": "fahren",
+      "meaning": "په موټر تلل"
+    },
+    {
+      "emoji": "🏠",
+      "term": "nach Hause",
+      "meaning": "کور ته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Um sechs Uhr stehe ich auf.",
+          "meaning": "په شپږو بجو پاڅېږم."
+        },
+        {
+          "text": "Dann putze ich die Zähne.",
+          "meaning": "بیا غاښونه مینځم."
+        },
+        {
+          "text": "Am Abend gehe ich nach Hause.",
+          "meaning": "ماښام کور ته ځم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«aufstehen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پاڅېدل",
+      "غاښونه مینځل",
+      "په موټر تلل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«غاښونه مینځل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Zähne putzen",
+        "fahren",
+        "nach Hause"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "nach Hause",
+      "options": [
+        "پاڅېدل",
+        "کور ته",
+        "غاښونه مینځل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Um sechs Uhr stehe ich auf.» یعنې «بیا غاښونه مینځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Um sechs Uhr stehe ich auf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Abend gehe ich nach Hause.» یعنې «ماښام کور ته ځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Am Abend gehe ich nach Hause.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «په موټر تلل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fahren"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich habe Ihre Anzeige im Internet gelesen.",
+      "meaning": {
+        "fa": "آگهی شما را در انترنت خواندم.",
+        "ps": "ستاسو اعلان مې په انټرنېټ کې ولوست."
+      },
+      "wrong": [
+        "Ich bin Ihre Anzeige im Internet gelesen.",
+        "Ich habe Ihre Anzeige im Internet gelest."
+      ]
+    },
+    {
+      "text": "Mein Ziel ist es, Ingenieur zu werden.",
+      "meaning": {
+        "fa": "هدفم این است که انجنیر شوم.",
+        "ps": "زما موخه دا ده چې انجینر شم."
+      },
+      "wrong": [
+        "Mein Ziel ist es, Ingenieur zu geworden.",
+        "Mein Ziel ist es, Ingenieur zu wird."
+      ]
+    },
+    {
+      "text": "Mit freundlichen Grüßen, Farid Ahmadi",
+      "meaning": {
+        "fa": "با احترام، فرید احمدی",
+        "ps": "په درنښت، فرید احمدي"
+      },
+      "wrong": [
+        "Mit freundliche Grüßen, Farid Ahmadi",
+        "Mit freundlichen Grüße, Farid Ahmadi"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Sehr geehrte Frau Weber,",
+      "ich habe Ihre Anzeige gelesen und interessiere mich für die Stelle als Buchhalterin.",
+      "Ich habe vier Jahre bei einer Bank in Kabul gearbeitet.",
+      "Seit einem Jahr lebe ich in Hamburg und lerne Deutsch.",
+      "Im Anhang finden Sie meinen Lebenslauf. Über eine Einladung zum Vorstellungsgespräch würde ich mich freuen."
+    ],
+    "questions": [
+      {
+        "prompt": "Für welche Stelle interessiert sich die Schreiberin?",
+        "options": [
+          "Lehrerin",
+          "Buchhalterin",
+          "Ärztin"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wo hat sie vorher gearbeitet?",
+        "options": [
+          "Bei einer Bank in Kabul",
+          "Bei einer Schule in Hamburg",
+          "Bei Frau Weber"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was schickt sie mit der E-Mail?",
+        "options": [
+          "Ein Foto",
+          "Ihren Lebenslauf",
+          "Ein Zeugnis aus Berlin"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

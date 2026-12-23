@@ -1,0 +1,112 @@
+{
+  "title": "د نامنظمو فعلونو Perfekt",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "نامنظم فعلونه Partizip په ge + ... + en جوړوي او کله کله یې غږیز توری بدلېږي: trinken → getrunken، schreiben → geschrieben. دا یې یاد کړه.",
+  "concept": [
+    {
+      "emoji": "🍽️",
+      "term": "gegessen",
+      "meaning": "خوړلي"
+    },
+    {
+      "emoji": "🥤",
+      "term": "getrunken",
+      "meaning": "څښلي"
+    },
+    {
+      "emoji": "👀",
+      "term": "gesehen",
+      "meaning": "لیدلي"
+    },
+    {
+      "emoji": "✍️",
+      "term": "geschrieben",
+      "meaning": "لیکلي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe Kabuli Palau gegessen.",
+          "meaning": "ما قابلي پلو وخوړ."
+        },
+        {
+          "text": "Hast du den Film gesehen?",
+          "meaning": "فلم دې ولید؟"
+        },
+        {
+          "text": "Aida hat einen Brief geschrieben.",
+          "meaning": "آیدا یو لیک ولیکه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gegessen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څښلي",
+      "لیدلي",
+      "خوړلي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«څښلي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gesehen",
+        "getrunken",
+        "geschrieben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "geschrieben",
+      "options": [
+        "لیکلي",
+        "خوړلي",
+        "څښلي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Kabuli Palau gegessen.» یعنې «فلم دې ولید؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe Kabuli Palau gegessen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aida hat einen Brief geschrieben.» یعنې «آیدا یو لیک ولیکه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Aida hat einen Brief geschrieben.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لیدلي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gesehen"
+      ]
+    }
+  ]
+}

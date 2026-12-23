@@ -1,0 +1,112 @@
+{
+  "title": "ټیلیفون او پیغام",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "anrufen جلا کېږي: Ich rufe dich an. په ټیلیفون کې ځان داسې ور وپېژنه: Hier spricht ...",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "das Handy",
+      "meaning": "موبایل"
+    },
+    {
+      "emoji": "📞",
+      "term": "anrufen",
+      "meaning": "زنګ وهل"
+    },
+    {
+      "emoji": "💬",
+      "term": "die Nachricht",
+      "meaning": "پیغام"
+    },
+    {
+      "emoji": "🔢",
+      "term": "die Nummer",
+      "meaning": "شمېره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich rufe dich morgen an.",
+          "meaning": "سبا درته زنګ وهم."
+        },
+        {
+          "text": "Wie ist deine Nummer?",
+          "meaning": "ستا شمېره څه ده؟"
+        },
+        {
+          "text": "Hallo, hier spricht Saad.",
+          "meaning": "سلام، سعد یم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Handy» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زنګ وهل",
+      "پیغام",
+      "موبایل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زنګ وهل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Nachricht",
+        "die Nummer",
+        "anrufen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Nummer",
+      "options": [
+        "شمېره",
+        "موبایل",
+        "زنګ وهل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich rufe dich morgen an.» یعنې «ستا شمېره څه ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich rufe dich morgen an.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, hier spricht Saad.» یعنې «سلام، سعد یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hallo, hier spricht Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پیغام»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die nachricht"
+      ]
+    }
+  ]
+}

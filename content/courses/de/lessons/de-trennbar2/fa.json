@@ -1,0 +1,112 @@
+{
+  "title": "با من می‌آیی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با فعل کمکی، فعل جداشدنی سر هم در آخر جمله می‌آید: Ich muss aufräumen. در سؤال هم پیشوند آخر است: Kommst du mit?",
+  "concept": [
+    {
+      "emoji": "🧹",
+      "term": "aufräumen",
+      "meaning": "جمع و جور کردن"
+    },
+    {
+      "emoji": "🚶‍♂️",
+      "term": "mitkommen",
+      "meaning": "همراه آمدن"
+    },
+    {
+      "emoji": "↩️",
+      "term": "zurückkommen",
+      "meaning": "برگشتن"
+    },
+    {
+      "emoji": "🚘",
+      "term": "abholen",
+      "meaning": "رفتن دنبال کسی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Kommst du mit?",
+          "meaning": "با ما می‌آیی؟"
+        },
+        {
+          "text": "Ich hole dich um fünf ab.",
+          "meaning": "ساعت پنج دنبالت می‌آیم."
+        },
+        {
+          "text": "Ich muss heute mein Zimmer aufräumen.",
+          "meaning": "امروز باید اتاقم را جمع و جور کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«aufräumen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "همراه آمدن",
+      "جمع و جور کردن",
+      "برگشتن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«همراه آمدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "zurückkommen",
+        "mitkommen",
+        "abholen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "abholen",
+      "options": [
+        "رفتن دنبال کسی",
+        "جمع و جور کردن",
+        "همراه آمدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kommst du mit?» یعنی «ساعت پنج دنبالت می‌آیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kommst du mit?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich muss heute mein Zimmer aufräumen.» یعنی «امروز باید اتاقم را جمع و جور کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich muss heute mein Zimmer aufräumen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «برگشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "zurückkommen"
+      ]
+    }
+  ]
+}

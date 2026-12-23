@@ -37,12 +37,12 @@ export function tracksOf(course: CourseOutline): Track[] {
   return out;
 }
 
-/** Tracks whose every section final is done. A track from a course's part (English A0) also needs at least one of its
- * lessons really taken: learners who start English at A1 pass over A0 without earning its certificate. */
+/** Tracks whose every section final is done. A track from a course's part (English A0) or an A0 track (German A0) also
+ * needs at least one of its lessons really taken: learners who start at A1 pass over A0 without earning its certificate. */
 export function doneTracks(course: CourseOutline, completed: Iterable<string>): Track[] {
   const list = [...completed];
   const items = pathItems(course), done = doneChecker(items, list), taken = new Set(list);
-  const part = new Set(partSections(course.id));
+  const part = new Set([...partSections(course.id), ...course.sections.filter((s) => s.level === "A0").map((s) => s.id)]);
   return tracksOf(course).filter((t) => t.finals.every(done) && (!t.sections.every((s) => part.has(s))
     || items.some((it) => it.kind === "lesson" && taken.has(it.id) && t.sections.includes(course.sections[it.section]?.id))));
 }

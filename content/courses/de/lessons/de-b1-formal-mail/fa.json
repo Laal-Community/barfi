@@ -1,0 +1,112 @@
+{
+  "title": "ایمیل رسمی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شروع: Sehr geehrte Frau ... / Sehr geehrter Herr ... ؛ بعد از ویرگول، جملهٔ بعد با حرف کوچک شروع می‌شود. پایان: Mit freundlichen Grüßen. در ایمیل رسمی Sie و Ihr با حرف بزرگ نوشته می‌شوند.",
+  "concept": [
+    {
+      "emoji": "✉️",
+      "term": "Sehr geehrte Damen und Herren",
+      "meaning": "خانم‌ها و آقایان محترم"
+    },
+    {
+      "emoji": "📎",
+      "term": "im Anhang",
+      "meaning": "در پیوست"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Ich bitte um",
+      "meaning": "خواهش دارم ... (درخواست)"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Mit freundlichen Grüßen",
+      "meaning": "با احترام"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Im Anhang finden Sie meinen Lebenslauf.",
+          "meaning": "سوانحم را در پیوست می‌یابید."
+        },
+        {
+          "text": "Ich bitte um eine kurze Antwort.",
+          "meaning": "خواهش دارم کوتاه جواب بدهید."
+        },
+        {
+          "text": "Vielen Dank für Ihre Hilfe.",
+          "meaning": "از کمک شما خیلی تشکر."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Sehr geehrte Damen und Herren» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در پیوست",
+      "خانم‌ها و آقایان محترم",
+      "خواهش دارم ... (درخواست)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«در پیوست» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "im Anhang",
+        "Ich bitte um",
+        "Mit freundlichen Grüßen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mit freundlichen Grüßen",
+      "options": [
+        "با احترام",
+        "خانم‌ها و آقایان محترم",
+        "در پیوست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Anhang finden Sie meinen Lebenslauf.» یعنی «خواهش دارم کوتاه جواب بدهید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Im Anhang finden Sie meinen Lebenslauf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vielen Dank für Ihre Hilfe.» یعنی «از کمک شما خیلی تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Vielen Dank für Ihre Hilfe.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خواهش دارم ... (درخواست)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ich bitte um"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "آخر هفته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دربارهٔ آخر هفته حرف بزن. فعل‌هایی مثل ausschlafen جدا می‌شوند: Ich schlafe aus.",
+  "concept": [
+    {
+      "emoji": "🎉",
+      "term": "das Wochenende",
+      "meaning": "آخر هفته"
+    },
+    {
+      "emoji": "😴",
+      "term": "ausschlafen",
+      "meaning": "تا دیر خوابیدن"
+    },
+    {
+      "emoji": "👪",
+      "term": "besuchen",
+      "meaning": "دیدن رفتن"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Park",
+      "meaning": "پارک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Am Wochenende besuche ich meine Oma.",
+          "meaning": "آخر هفته به دیدن مادرکلانم می‌روم."
+        },
+        {
+          "text": "Am Freitag schlafe ich aus.",
+          "meaning": "روز جمعه تا دیر می‌خوابم."
+        },
+        {
+          "text": "Wir gehen in den Park.",
+          "meaning": "ما به پارک می‌رویم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Wochenende» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تا دیر خوابیدن",
+      "آخر هفته",
+      "دیدن رفتن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تا دیر خوابیدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "besuchen",
+        "der Park",
+        "ausschlafen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Park",
+      "options": [
+        "آخر هفته",
+        "تا دیر خوابیدن",
+        "پارک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Wochenende besuche ich meine Oma.» یعنی «روز جمعه تا دیر می‌خوابم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Am Wochenende besuche ich meine Oma.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir gehen in den Park.» یعنی «ما به پارک می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir gehen in den Park.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دیدن رفتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "besuchen"
+      ]
+    }
+  ]
+}

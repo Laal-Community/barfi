@@ -1,0 +1,112 @@
+{
+  "title": "A، B، C",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "الفبای آلمانی ۲۶ حرف دارد، مثل انگلیسی. نام حرف‌ها: A «آ»، B «بې»، C «تسې». اسم‌ها در آلمانی همیشه با حرف بزرگ نوشته می‌شوند.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "A – Apfel",
+      "meaning": "A (آ): سیب"
+    },
+    {
+      "emoji": "⚽",
+      "term": "B – Ball",
+      "meaning": "B (بې): توپ"
+    },
+    {
+      "emoji": "💻",
+      "term": "C – Computer",
+      "meaning": "C (تسې): کمپیوتر"
+    },
+    {
+      "emoji": "🚗",
+      "term": "A – Auto",
+      "meaning": "A (آ): موتر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "A wie Apfel.",
+          "meaning": "A مثل Apfel (سیب)."
+        },
+        {
+          "text": "Das ist ein Ball.",
+          "meaning": "این یک توپ است."
+        },
+        {
+          "text": "Der Computer ist neu.",
+          "meaning": "کمپیوتر نو است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«A – Apfel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "A (آ): سیب",
+      "B (بې): توپ",
+      "C (تسې): کمپیوتر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«B (بې): توپ» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "C – Computer",
+        "A – Auto",
+        "B – Ball"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "A – Auto",
+      "options": [
+        "A (آ): موتر",
+        "A (آ): سیب",
+        "B (بې): توپ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«A wie Apfel.» یعنی «این یک توپ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "A wie Apfel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Computer ist neu.» یعنی «کمپیوتر نو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Computer ist neu.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «C (تسې): کمپیوتر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "c – computer"
+      ]
+    }
+  ]
+}

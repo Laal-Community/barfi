@@ -1,0 +1,112 @@
+{
+  "title": "باید: müssen و sollen",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "müssen یعنی ناگزیر بودن؛ sollen یعنی کسی دیگر (مثلاً داکتر) توصیه می‌کند. dürfen یعنی اجازه داشتن. nicht müssen = لازم نیست، nicht dürfen = اجازه نیست.",
+  "concept": [
+    {
+      "emoji": "❗",
+      "term": "müssen",
+      "meaning": "باید (ناگزیر)"
+    },
+    {
+      "emoji": "🩺",
+      "term": "sollen",
+      "meaning": "باید (توصیه)"
+    },
+    {
+      "emoji": "🟢",
+      "term": "dürfen",
+      "meaning": "اجازه داشتن"
+    },
+    {
+      "emoji": "😌",
+      "term": "nicht müssen",
+      "meaning": "لازم نیست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Du sollst viel Wasser trinken.",
+          "meaning": "باید زیاد آب بنوشی."
+        },
+        {
+          "text": "Ich muss heute zum Arzt.",
+          "meaning": "امروز باید نزد داکتر بروم."
+        },
+        {
+          "text": "Hier darf man nicht rauchen.",
+          "meaning": "این‌جا سگرت کشیدن اجازه نیست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«müssen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باید (ناگزیر)",
+      "باید (توصیه)",
+      "اجازه داشتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باید (توصیه)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "dürfen",
+        "sollen",
+        "nicht müssen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "nicht müssen",
+      "options": [
+        "لازم نیست",
+        "باید (ناگزیر)",
+        "باید (توصیه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Du sollst viel Wasser trinken.» یعنی «امروز باید نزد داکتر بروم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Du sollst viel Wasser trinken.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hier darf man nicht rauchen.» یعنی «این‌جا سگرت کشیدن اجازه نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hier darf man nicht rauchen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «اجازه داشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dürfen"
+      ]
+    }
+  ]
+}
