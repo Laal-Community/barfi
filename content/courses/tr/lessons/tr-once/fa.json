@@ -1,0 +1,112 @@
+{
+  "title": "پیش: önce",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "«پیش» در ترکی بعد از زمان می‌آید: iki gün önce (دو روز پیش)، bir saat önce. «geçen» یعنی گذشته: geçen hafta، geçen yıl. dün = دیروز.",
+  "concept": [
+    {
+      "emoji": "⏪",
+      "term": "önce",
+      "meaning": "پیش"
+    },
+    {
+      "emoji": "📆",
+      "term": "dün",
+      "meaning": "دیروز"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "geçen hafta",
+      "meaning": "هفتهٔ گذشته"
+    },
+    {
+      "emoji": "🎆",
+      "term": "geçen yıl",
+      "meaning": "سال گذشته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İki yıl önce Türkiye'ye geldim.",
+          "meaning": "دو سال پیش به ترکیه آمدم."
+        },
+        {
+          "text": "Geçen hafta Ankara'daydık.",
+          "meaning": "هفتهٔ گذشته در انقره بودیم."
+        },
+        {
+          "text": "Bir saat önce aradım.",
+          "meaning": "یک ساعت پیش زنگ زدم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«önce» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیش",
+      "دیروز",
+      "هفتهٔ گذشته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دیروز» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "geçen hafta",
+        "geçen yıl",
+        "dün"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "geçen yıl",
+      "options": [
+        "پیش",
+        "سال گذشته",
+        "دیروز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«İki yıl önce Türkiye'ye geldim.» یعنی «هفتهٔ گذشته در انقره بودیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İki yıl önce Türkiye'ye geldim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir saat önce aradım.» یعنی «یک ساعت پیش زنگ زدم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir saat önce aradım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «هفتهٔ گذشته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "geçen hafta"
+      ]
+    }
+  ]
+}

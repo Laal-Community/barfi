@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: راه و سفر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "sağ",
+        "راست"
+      ],
+      [
+        "otobüs",
+        "بس"
+      ],
+      [
+        "bilet",
+        "تکت"
+      ],
+      [
+        "sol",
+        "چپ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «یک تکت به ازمیر می‌خواهم.»",
+    "order": [
+      "İzmir'e",
+      "bir",
+      "bilet",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sol» یعنی چه؟",
+      "speak": "sol",
+      "options": [
+        "مستقیم",
+        "چپ",
+        "کنج"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کنج» به ترکی کدام است؟",
+      "options": [
+        "sağ",
+        "köşe",
+        "düz"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«tren» یعنی چه؟",
+      "speak": "tren",
+      "options": [
+        "تکسی",
+        "مترو",
+        "ریل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مترو» به ترکی کدام است؟",
+      "options": [
+        "otobüs",
+        "metro",
+        "taksi"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bavul» یعنی چه؟",
+      "speak": "bavul",
+      "options": [
+        "میدان هوایی",
+        "طیاره",
+        "بکس سفری"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«طیاره» به ترکی کدام است؟",
+      "options": [
+        "uçak",
+        "bilet",
+        "havalimanı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Uçak saat kaçta kalkıyor?» یعنی «طیاره ساعت چند پرواز می‌کند؟».",
+      "speak": "Uçak saat kaçta kalkıyor?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Affedersiniz, postane nerede?» یعنی «بانک سر کنج است.».",
+      "speak": "Affedersiniz, postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بس»",
+      "answer": [
+        "otobüs"
+      ]
+    }
+  ]
+}

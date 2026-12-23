@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: جامعه و جهان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "çevre",
+        "محیط زیست"
+      ],
+      [
+        "sosyal medya",
+        "رسانه‌های اجتماعی"
+      ],
+      [
+        "haber",
+        "خبر"
+      ],
+      [
+        "küresel ısınma",
+        "گرم شدن زمین"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «بر اساس خبر فردا برف می‌بارد.»",
+    "order": [
+      "Habere",
+      "göre",
+      "yarın",
+      "kar",
+      "yağacak."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«küresel ısınma» یعنی چه؟",
+      "speak": "küresel ısınma",
+      "options": [
+        "بازیافت",
+        "آلودگی",
+        "گرم شدن زمین"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آلودگی» به ترکی کدام است؟",
+      "options": [
+        "çevre",
+        "geri dönüşüm",
+        "kirlilik"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yapay zekâ» یعنی چه؟",
+      "speak": "yapay zekâ",
+      "options": [
+        "هوش مصنوعی",
+        "حریم خصوصی",
+        "به لطف، به برکت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به لطف، به برکت» به ترکی کدام است؟",
+      "options": [
+        "sayesinde",
+        "sosyal medya",
+        "gizlilik"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«açıklama» یعنی چه؟",
+      "speak": "açıklama",
+      "options": [
+        "بر اساس خبر",
+        "تحول، رویداد تازه",
+        "اعلامیه، بیانیه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تحول، رویداد تازه» به ترکی کدام است؟",
+      "options": [
+        "gelişme",
+        "haber",
+        "habere göre"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bakanlık yeni bir açıklama yaptı.» یعنی «وزارت بیانیهٔ تازه‌ای صادر کرد.».",
+      "speak": "Bakanlık yeni bir açıklama yaptı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hava kirliliği Kabil'de büyük bir sorun.» یعنی «زباله‌های پلاستیکی باید بازیافت شوند.».",
+      "speak": "Hava kirliliği Kabil'de büyük bir sorun.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «رسانه‌های اجتماعی»",
+      "answer": [
+        "sosyal medya"
+      ]
+    }
+  ]
+}

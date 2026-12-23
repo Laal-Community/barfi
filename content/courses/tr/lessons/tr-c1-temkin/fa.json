@@ -1,0 +1,112 @@
+{
+  "title": "با احتیاط نظر دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای نرم کردن ادعا: -ebilir (ممکن است)، -dır در متن علمی (احتمالاً است)، olsa gerek (باید چنین باشد)، görünüyor (به نظر می‌رسد). Bildiğim kadarıyla = تا جایی که می‌دانم.",
+  "concept": [
+    {
+      "emoji": "🤏",
+      "term": "bildiğim kadarıyla",
+      "meaning": "تا جایی که می‌دانم"
+    },
+    {
+      "emoji": "🌫️",
+      "term": "görünüyor",
+      "meaning": "به نظر می‌رسد"
+    },
+    {
+      "emoji": "🎲",
+      "term": "olabilir",
+      "meaning": "ممکن است"
+    },
+    {
+      "emoji": "🔍",
+      "term": "olsa gerek",
+      "meaning": "باید چنین باشد (حدس)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bildiğim kadarıyla toplantı ertelendi.",
+          "meaning": "تا جایی که می‌دانم، جلسه به تعویق افتاد."
+        },
+        {
+          "text": "Sonuçlar olumlu görünüyor.",
+          "meaning": "نتایج مثبت به نظر می‌رسد."
+        },
+        {
+          "text": "Bu fark ekonomik nedenlerden kaynaklanıyor olabilir.",
+          "meaning": "این تفاوت ممکن است از دلایل اقتصادی ناشی شود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bildiğim kadarıyla» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تا جایی که می‌دانم",
+      "به نظر می‌رسد",
+      "ممکن است"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به نظر می‌رسد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "olabilir",
+        "olsa gerek",
+        "görünüyor"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "olsa gerek",
+      "options": [
+        "تا جایی که می‌دانم",
+        "باید چنین باشد (حدس)",
+        "به نظر می‌رسد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildiğim kadarıyla toplantı ertelendi.» یعنی «نتایج مثبت به نظر می‌رسد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bildiğim kadarıyla toplantı ertelendi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu fark ekonomik nedenlerden kaynaklanıyor olabilir.» یعنی «این تفاوت ممکن است از دلایل اقتصادی ناشی شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu fark ekonomik nedenlerden kaynaklanıyor olabilir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ممکن است»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "olabilir"
+      ]
+    }
+  ]
+}

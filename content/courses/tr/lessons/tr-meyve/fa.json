@@ -1,0 +1,112 @@
+{
+  "title": "میوه‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جمع با -ler یا -lar ساخته می‌شود (هماهنگی واکه‌ها): اگر واکهٔ آخر e، i، ö، ü باشد -ler (üzümler) و اگر a، ı، o، u باشد -lar (elmalar).",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "elma",
+      "meaning": "سیب"
+    },
+    {
+      "emoji": "🍌",
+      "term": "muz",
+      "meaning": "کیله"
+    },
+    {
+      "emoji": "🍊",
+      "term": "portakal",
+      "meaning": "مالته"
+    },
+    {
+      "emoji": "🍇",
+      "term": "üzüm",
+      "meaning": "انگور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Herat'ın üzümleri çok tatlı.",
+          "meaning": "انگورهای هرات خیلی شیرین است."
+        },
+        {
+          "text": "Elma kırmızı.",
+          "meaning": "سیب سرخ است."
+        },
+        {
+          "text": "Muzları çok seviyorum.",
+          "meaning": "کیله را خیلی دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elma» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کیله",
+      "مالته",
+      "سیب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیله» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "portakal",
+        "muz",
+        "üzüm"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "üzüm",
+      "options": [
+        "سیب",
+        "کیله",
+        "انگور"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat'ın üzümleri çok tatlı.» یعنی «سیب سرخ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Herat'ın üzümleri çok tatlı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Muzları çok seviyorum.» یعنی «کیله را خیلی دوست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Muzları çok seviyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مالته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "portakal"
+      ]
+    }
+  ]
+}

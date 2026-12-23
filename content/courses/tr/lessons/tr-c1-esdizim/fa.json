@@ -1,0 +1,112 @@
+{
+  "title": "هم‌آیی‌ها (eşdizimler)",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بعضی کلمه‌ها همیشه با فعل خاصی می‌آیند: karar vermek (تصمیم گرفتن)، önem taşımak (اهمیت داشتن)، rol oynamak، soru sormak، dikkat çekmek (توجه جلب کردن).",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "karar vermek",
+      "meaning": "تصمیم گرفتن"
+    },
+    {
+      "emoji": "🏋️",
+      "term": "önem taşımak",
+      "meaning": "اهمیت داشتن"
+    },
+    {
+      "emoji": "🎭",
+      "term": "rol oynamak",
+      "meaning": "نقش داشتن، نقش بازی کردن"
+    },
+    {
+      "emoji": "📣",
+      "term": "dikkat çekmek",
+      "meaning": "توجه جلب کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu konu büyük önem taşıyor.",
+          "meaning": "این موضوع اهمیت زیادی دارد."
+        },
+        {
+          "text": "Aileler eğitimde önemli bir rol oynar.",
+          "meaning": "خانواده‌ها در آموزش نقش مهمی دارند."
+        },
+        {
+          "text": "Rapor önemli bir soruna dikkat çekiyor.",
+          "meaning": "گزارش توجه را به یک مشکل مهم جلب می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«karar vermek» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اهمیت داشتن",
+      "نقش داشتن، نقش بازی کردن",
+      "تصمیم گرفتن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اهمیت داشتن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "rol oynamak",
+        "dikkat çekmek",
+        "önem taşımak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "dikkat çekmek",
+      "options": [
+        "تصمیم گرفتن",
+        "اهمیت داشتن",
+        "توجه جلب کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu konu büyük önem taşıyor.» یعنی «خانواده‌ها در آموزش نقش مهمی دارند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu konu büyük önem taşıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rapor önemli bir soruna dikkat çekiyor.» یعنی «گزارش توجه را به یک مشکل مهم جلب می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rapor önemli bir soruna dikkat çekiyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نقش داشتن، نقش بازی کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "rol oynamak"
+      ]
+    }
+  ]
+}

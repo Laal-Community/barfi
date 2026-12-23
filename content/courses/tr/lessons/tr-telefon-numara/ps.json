@@ -1,0 +1,112 @@
+{
+  "title": "د ټیلیفون شمېره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "kaç یعنې «څو». وپوښته: Telefon numaranız kaç? شمېره عدد په عدد یا دوه دوه عدده ووایه. که پوه نه شوې ووایه: Tekrar eder misiniz?",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "telefon",
+      "meaning": "ټیلیفون"
+    },
+    {
+      "emoji": "🔢",
+      "term": "numara",
+      "meaning": "شمېره"
+    },
+    {
+      "emoji": "❓",
+      "term": "kaç",
+      "meaning": "څو"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "sıfır",
+      "meaning": "صفر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Telefon numaranız kaç?",
+          "meaning": "ستاسو د ټیلیفون شمېره څو ده؟"
+        },
+        {
+          "text": "Tekrar eder misiniz, lütfen?",
+          "meaning": "مهرباني وکړئ، بیا یې ووایاست؟"
+        },
+        {
+          "text": "Oda numaram on iki.",
+          "meaning": "زما د کوټې شمېره دولس ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«telefon» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "شمېره",
+      "ټیلیفون",
+      "څو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شمېره» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "numara",
+        "kaç",
+        "sıfır"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sıfır",
+      "options": [
+        "ټیلیفون",
+        "صفر",
+        "شمېره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Telefon numaranız kaç?» یعنې «مهرباني وکړئ، بیا یې ووایاست؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Telefon numaranız kaç?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Oda numaram on iki.» یعنې «زما د کوټې شمېره دولس ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Oda numaram on iki.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «څو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kaç"
+      ]
+    }
+  ]
+}

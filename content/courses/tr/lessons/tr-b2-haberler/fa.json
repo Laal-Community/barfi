@@ -1,0 +1,112 @@
+{
+  "title": "خبر و گزارش",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زبان خبر اغلب مجهول است و از -dı و -mış استفاده می‌کند: açıklandı (اعلام شد)، yaralanmış. منبع: ... göre (بر اساس ...). کلمات مهم: açıklama، iddia، gelişme.",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "haber",
+      "meaning": "خبر"
+    },
+    {
+      "emoji": "📢",
+      "term": "açıklama",
+      "meaning": "اعلامیه، بیانیه"
+    },
+    {
+      "emoji": "📊",
+      "term": "habere göre",
+      "meaning": "بر اساس خبر"
+    },
+    {
+      "emoji": "📈",
+      "term": "gelişme",
+      "meaning": "تحول، رویداد تازه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Habere göre yarın kar yağacak.",
+          "meaning": "بر اساس خبر فردا برف می‌بارد."
+        },
+        {
+          "text": "Bakanlık yeni bir açıklama yaptı.",
+          "meaning": "وزارت بیانیهٔ تازه‌ای صادر کرد."
+        },
+        {
+          "text": "Kazada üç kişi yaralanmış.",
+          "meaning": "(گفته می‌شود) در حادثه سه نفر زخمی شده‌اند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«haber» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خبر",
+      "اعلامیه، بیانیه",
+      "بر اساس خبر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اعلامیه، بیانیه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "habere göre",
+        "açıklama",
+        "gelişme"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gelişme",
+      "options": [
+        "خبر",
+        "تحول، رویداد تازه",
+        "اعلامیه، بیانیه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Habere göre yarın kar yağacak.» یعنی «وزارت بیانیهٔ تازه‌ای صادر کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Habere göre yarın kar yağacak.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kazada üç kişi yaralanmış.» یعنی «(گفته می‌شود) در حادثه سه نفر زخمی شده‌اند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kazada üç kişi yaralanmış.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بر اساس خبر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "habere göre"
+      ]
+    }
+  ]
+}

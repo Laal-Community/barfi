@@ -1,0 +1,112 @@
+{
+  "title": "P او R",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "P «پِه» او R «رِه». R په ترکي کې سپک او نرم دی او د کلمې په پای کې لږ نرم «ش» غږ ورکوي: bir.",
+  "concept": [
+    {
+      "emoji": "💵",
+      "term": "P – para",
+      "meaning": "P (پِه): پیسې"
+    },
+    {
+      "emoji": "🪟",
+      "term": "P – pencere",
+      "meaning": "P (پِه): کړکۍ"
+    },
+    {
+      "emoji": "🖼️",
+      "term": "R – resim",
+      "meaning": "R (رِه): انځور"
+    },
+    {
+      "emoji": "📻",
+      "term": "R – radyo",
+      "meaning": "R (رِه): راډیو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Pencere açık.",
+          "meaning": "کړکۍ خلاصه ده."
+        },
+        {
+          "text": "Bu resim çok güzel.",
+          "meaning": "دا انځور ډېر ښکلی دی."
+        },
+        {
+          "text": "Radyo yeni.",
+          "meaning": "راډیو نوې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«P – para» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "P (پِه): کړکۍ",
+      "R (رِه): انځور",
+      "P (پِه): پیسې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«P (پِه): کړکۍ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "P – pencere",
+        "R – resim",
+        "R – radyo"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "R – radyo",
+      "options": [
+        "P (پِه): پیسې",
+        "P (پِه): کړکۍ",
+        "R (رِه): راډیو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pencere açık.» یعنې «دا انځور ډېر ښکلی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Pencere açık.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Radyo yeni.» یعنې «راډیو نوې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Radyo yeni.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «R (رِه): انځور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "r – resim"
+      ]
+    }
+  ]
+}

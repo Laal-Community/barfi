@@ -1,0 +1,112 @@
+{
+  "title": "کور او کرایه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکیه کې کور د کوټو په شمېر ویل کېږي: 2+1 (iki artı bir) یعنې دوه کوټې او یو صالون. اکثره depozito (د تضمین پیسې) هم ورکوې او aidat د ودانۍ میاشتنۍ پیسې دي.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "kira",
+      "meaning": "کرایه"
+    },
+    {
+      "emoji": "🔑",
+      "term": "ev sahibi",
+      "meaning": "د کور خاوند"
+    },
+    {
+      "emoji": "🏢",
+      "term": "daire",
+      "meaning": "اپارتمان"
+    },
+    {
+      "emoji": "💳",
+      "term": "depozito",
+      "meaning": "د تضمین پیسې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kira ayda ne kadar?",
+          "meaning": "کرایه په میاشت کې څومره ده؟"
+        },
+        {
+          "text": "2+1 bir daire arıyoruz.",
+          "meaning": "یو دوه کوټیز اپارتمان له صالون سره لټوو."
+        },
+        {
+          "text": "Ev sahibi çok iyi bir insan.",
+          "meaning": "د کور خاوند ډېر ښه انسان دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kira» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د کور خاوند",
+      "اپارتمان",
+      "کرایه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د کور خاوند» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "daire",
+        "depozito",
+        "ev sahibi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "depozito",
+      "options": [
+        "د تضمین پیسې",
+        "کرایه",
+        "د کور خاوند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kira ayda ne kadar?» یعنې «یو دوه کوټیز اپارتمان له صالون سره لټوو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kira ayda ne kadar?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ev sahibi çok iyi bir insan.» یعنې «د کور خاوند ډېر ښه انسان دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ev sahibi çok iyi bir insan.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اپارتمان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "daire"
+      ]
+    }
+  ]
+}

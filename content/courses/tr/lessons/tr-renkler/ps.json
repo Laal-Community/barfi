@@ -1,0 +1,112 @@
+{
+  "title": "رنګونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "رنګ د هر صفت په څېر له نوم مخکې راځي: kırmızı elma (سره مڼه). وپوښته: Ne renk? (څه رنګ؟).",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "kırmızı",
+      "meaning": "سور"
+    },
+    {
+      "emoji": "🔵",
+      "term": "mavi",
+      "meaning": "شین"
+    },
+    {
+      "emoji": "🟢",
+      "term": "yeşil",
+      "meaning": "زرغون"
+    },
+    {
+      "emoji": "⚪",
+      "term": "beyaz",
+      "meaning": "سپین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Elma ne renk?",
+          "meaning": "مڼه څه رنګ ده؟"
+        },
+        {
+          "text": "Benim çantam mavi.",
+          "meaning": "زما بکس شین دی."
+        },
+        {
+          "text": "Bu beyaz bir araba.",
+          "meaning": "دا یو سپین موټر دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kırmızı» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "شین",
+      "سور",
+      "زرغون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شین» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yeşil",
+        "mavi",
+        "beyaz"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "beyaz",
+      "options": [
+        "سپین",
+        "سور",
+        "شین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elma ne renk?» یعنې «زما بکس شین دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Elma ne renk?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu beyaz bir araba.» یعنې «دا یو سپین موټر دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu beyaz bir araba.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زرغون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yeşil"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: توري له T تر Z",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "T – top",
+        "T (تِه): توپ"
+      ],
+      [
+        "Ü – üzüm",
+        "Ü: انګور"
+      ],
+      [
+        "Y – yol",
+        "Y (یِه): سړک"
+      ],
+      [
+        "T – tavuk",
+        "T (تِه): چرګه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «سړک ډېر اوږد دی.»",
+    "order": [
+      "Yol",
+      "çok",
+      "uzun."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«T – tavuk» څه مانا لري؟",
+      "speak": "T – tavuk",
+      "options": [
+        "U (او): الوتکه",
+        "T (تِه): چرګه",
+        "U (او): اوړه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«U (او): اوړه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "T – top",
+        "U – un",
+        "U – uçak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ü – ütü» څه مانا لري؟",
+      "speak": "Ü – ütü",
+      "options": [
+        "V (وِه): ګلدان",
+        "V (وِه): بېړۍ",
+        "Ü: اوتو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«V (وِه): بېړۍ» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Ü – üzüm",
+        "V – vapur",
+        "V – vazo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Y – yumurta» څه مانا لري؟",
+      "speak": "Y – yumurta",
+      "options": [
+        "Z (زِه): زیتون",
+        "Y (یِه): هګۍ",
+        "Z (زِه): زنګ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Z (زِه): زنګ» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Y – yol",
+        "Z – zil",
+        "Z – zeytin"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zeytin yeşil.» یعنې «زیتون شین دی.».",
+      "speak": "Zeytin yeşil.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Uçak çok büyük.» یعنې «چرګه په باغ کې ده.».",
+      "speak": "Uçak çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «Ü: انګور»",
+      "answer": [
+        "ü – üzüm"
+      ]
+    }
+  ]
+}

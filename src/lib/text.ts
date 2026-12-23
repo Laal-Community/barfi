@@ -16,6 +16,21 @@ export const norm = (v: unknown) => String(v ?? "").normalize("NFKC").replace(/[
  * after norm). Both sides of a comparison are folded, so "Straße", "strasse" and "STRASSE" are the same answer. */
 export const foldGerman = (v: string) => v.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
 
+/** Turkish capitals lowered by the Turkish rule before anything else lowers them: İ is the capital of i and I the
+ * capital of dotless ı («İstanbul» → «istanbul», «IŞIK» → «ışık»). The default lower case would turn İ into i + a
+ * combining dot and I into i. */
+export const turkishLower = (v: string) => v.replace(/İ/g, "i").replace(/I/g, "ı").toLocaleLowerCase("tr");
+/** Turkish letters as they are typed on a keyboard without them: ç → c, ğ → g, ı → i, ö → o, ş → s, ü → u (on
+ * lower-case text). Both sides of a comparison are folded, so «çiçek», «cicek» and «ÇİÇEK» are the same answer. */
+export const foldTurkish = (v: string) => v.replace(/\u0307/g, "").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
+  .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u");
+/** A typed or heard answer ready to compare, for the language being learnt (a speech code such as "tr-TR"): Turkish is
+ * lowered by its own rule and its letters folded; every other course folds German ä ö ü ß (lib/text norm first). */
+export function normAnswer(v: unknown, lang = "en-US"): string {
+  if (/^tr\b/i.test(lang)) return foldTurkish(norm(turkishLower(String(v ?? ""))));
+  return foldGerman(norm(v));
+}
+
 export function shuffle<T>(a: readonly T[]): T[] {
   const r = [...a];
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }

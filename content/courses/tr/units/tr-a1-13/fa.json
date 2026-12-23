@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: منفی و سؤال",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "değil",
+        "نیست (برای اسم و صفت)"
+      ],
+      [
+        "mi",
+        "آیا (ذرهٔ سؤال)"
+      ],
+      [
+        "ne",
+        "چه"
+      ],
+      [
+        "yok",
+        "وجود ندارد"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «چه وقت می‌آیی؟»",
+    "order": [
+      "Ne",
+      "zaman",
+      "geliyorsun?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«yok» یعنی چه؟",
+      "speak": "yok",
+      "options": [
+        "وجود ندارد",
+        "نمی‌آیم",
+        "نخیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نخیر» به ترکی کدام است؟",
+      "options": [
+        "değil",
+        "hayır",
+        "gelmiyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«evet» یعنی چه؟",
+      "speak": "evet",
+      "options": [
+        "آیا هست",
+        "بلی",
+        "شاید"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شاید» به ترکی کدام است؟",
+      "options": [
+        "belki",
+        "mi",
+        "var mı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nerede» یعنی چه؟",
+      "speak": "nerede",
+      "options": [
+        "چه وقت",
+        "کجا",
+        "کی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کی» به ترکی کدام است؟",
+      "options": [
+        "ne",
+        "ne zaman",
+        "kim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ne zaman geliyorsun?» یعنی «چه وقت می‌آیی؟».",
+      "speak": "Ne zaman geliyorsun?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Arabam yok.» یعنی «نخیر، قهوه نمی‌نوشم.».",
+      "speak": "Arabam yok.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آیا (ذرهٔ سؤال)»",
+      "answer": [
+        "mi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "سابه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د بازار سابه په ترکي ووایه. له شمېرې وروسته نوم جمع نه کېږي: iki domates (دوه رومي بانجان)، نه iki domatesler.",
+  "concept": [
+    {
+      "emoji": "🥔",
+      "term": "patates",
+      "meaning": "کچالو"
+    },
+    {
+      "emoji": "🍅",
+      "term": "domates",
+      "meaning": "رومي بانجان"
+    },
+    {
+      "emoji": "🥦",
+      "term": "sebze",
+      "meaning": "سابه"
+    },
+    {
+      "emoji": "🥗",
+      "term": "salata",
+      "meaning": "سلاته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Patates ve domates alıyoruz.",
+          "meaning": "موږ کچالو او رومي بانجان اخلو."
+        },
+        {
+          "text": "Domatesler çok taze.",
+          "meaning": "رومي بانجان ډېر تازه دي."
+        },
+        {
+          "text": "Annem salata yapıyor.",
+          "meaning": "مور مې سلاته جوړوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«patates» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "رومي بانجان",
+      "کچالو",
+      "سابه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رومي بانجان» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sebze",
+        "salata",
+        "domates"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "salata",
+      "options": [
+        "کچالو",
+        "سلاته",
+        "رومي بانجان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Patates ve domates alıyoruz.» یعنې «رومي بانجان ډېر تازه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Patates ve domates alıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Annem salata yapıyor.» یعنې «مور مې سلاته جوړوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Annem salata yapıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «سابه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sebze"
+      ]
+    }
+  ]
+}

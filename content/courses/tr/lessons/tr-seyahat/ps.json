@@ -1,0 +1,112 @@
+{
+  "title": "ټکټ، بکس او الوتکه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د سفر لپاره: bilet almak (ټکټ اخیستل)، gidiş-dönüş (تګ راتګ). «Saat kaçta?» یعنې په څو بجو؟ او «kalkmak» د الوتکې او بس د حرکت لپاره هم راځي.",
+  "concept": [
+    {
+      "emoji": "🎫",
+      "term": "bilet",
+      "meaning": "ټکټ"
+    },
+    {
+      "emoji": "🧳",
+      "term": "bavul",
+      "meaning": "سفري بکس"
+    },
+    {
+      "emoji": "🛫",
+      "term": "havalimanı",
+      "meaning": "هوايي ډګر"
+    },
+    {
+      "emoji": "✈️",
+      "term": "uçak",
+      "meaning": "الوتکه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İzmir'e bir bilet istiyorum.",
+          "meaning": "ازمیر ته یو ټکټ غواړم."
+        },
+        {
+          "text": "Uçak saat kaçta kalkıyor?",
+          "meaning": "الوتکه په څو بجو الوزي؟"
+        },
+        {
+          "text": "Bavulum çok ağır.",
+          "meaning": "زما سفري بکس ډېر دروند دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bilet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سفري بکس",
+      "هوايي ډګر",
+      "ټکټ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سفري بکس» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "havalimanı",
+        "bavul",
+        "uçak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "uçak",
+      "options": [
+        "ټکټ",
+        "سفري بکس",
+        "الوتکه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İzmir'e bir bilet istiyorum.» یعنې «الوتکه په څو بجو الوزي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İzmir'e bir bilet istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bavulum çok ağır.» یعنې «زما سفري بکس ډېر دروند دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bavulum çok ağır.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هوايي ډګر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "havalimanı"
+      ]
+    }
+  ]
+}

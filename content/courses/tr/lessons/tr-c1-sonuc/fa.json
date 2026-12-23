@@ -1,0 +1,112 @@
+{
+  "title": "نتیجه‌گیری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای پایان: Sonuç olarak ... / Kısacası ... / Tüm bu nedenlerle ... برای پیشنهاد نهایی: -meli (باید) یا -mesi gerekir. در نتیجه نظر خودت را دوباره کوتاه بگو، دلیل تازه نیاور.",
+  "concept": [
+    {
+      "emoji": "🏁",
+      "term": "sonuç olarak",
+      "meaning": "در نتیجه"
+    },
+    {
+      "emoji": "✂️",
+      "term": "kısacası",
+      "meaning": "خلاصه اینکه"
+    },
+    {
+      "emoji": "📚",
+      "term": "tüm bu nedenlerle",
+      "meaning": "به همهٔ این دلایل"
+    },
+    {
+      "emoji": "🧭",
+      "term": "-mesi gerekir",
+      "meaning": "لازم است که ..."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Sonuç olarak, teknoloji akıllıca kullanılmalıdır.",
+          "meaning": "در نتیجه، فناوری باید هوشمندانه استفاده شود."
+        },
+        {
+          "text": "Kısacası, her iki tarafın da haklı yönleri var.",
+          "meaning": "خلاصه اینکه هر دو طرف نکات درستی دارند."
+        },
+        {
+          "text": "Devletin bu konuda adım atması gerekir.",
+          "meaning": "لازم است دولت در این مورد قدم بردارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sonuç olarak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در نتیجه",
+      "خلاصه اینکه",
+      "به همهٔ این دلایل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خلاصه اینکه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "tüm bu nedenlerle",
+        "-mesi gerekir",
+        "kısacası"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "-mesi gerekir",
+      "options": [
+        "در نتیجه",
+        "لازم است که ...",
+        "خلاصه اینکه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sonuç olarak, teknoloji akıllıca kullanılmalıdır.» یعنی «خلاصه اینکه هر دو طرف نکات درستی دارند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sonuç olarak, teknoloji akıllıca kullanılmalıdır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Devletin bu konuda adım atması gerekir.» یعنی «لازم است دولت در این مورد قدم بردارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Devletin bu konuda adım atması gerekir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «به همهٔ این دلایل»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tüm bu nedenlerle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ټکنالوژي او اړیکې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ګټو او زیانونو لپاره: avantajı ... / dezavantajı ... / bir yandan ... öte yandan ... (له یوې خوا ... له بلې خوا ...). sayesinde = د ... په برکت، yüzünden = د ... له امله (منفي).",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "sosyal medya",
+      "meaning": "ټولنیزې رسنۍ"
+    },
+    {
+      "emoji": "🤖",
+      "term": "yapay zekâ",
+      "meaning": "مصنوعي ځیرکتیا"
+    },
+    {
+      "emoji": "🔒",
+      "term": "gizlilik",
+      "meaning": "شخصي محرمیت"
+    },
+    {
+      "emoji": "🌐",
+      "term": "sayesinde",
+      "meaning": "د ... په برکت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İnternet sayesinde ailemle her gün konuşuyorum.",
+          "meaning": "د انټرنېټ په برکت هره ورځ له کورنۍ سره خبرې کوم."
+        },
+        {
+          "text": "Bir yandan faydalı, öte yandan tehlikeli.",
+          "meaning": "له یوې خوا ګټور دی، له بلې خوا خطرناک."
+        },
+        {
+          "text": "Yapay zekâ birçok mesleği değiştirecek.",
+          "meaning": "مصنوعي ځیرکتیا به ډېر مسلکونه بدل کړي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sosyal medya» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مصنوعي ځیرکتیا",
+      "شخصي محرمیت",
+      "ټولنیزې رسنۍ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مصنوعي ځیرکتیا» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yapay zekâ",
+        "gizlilik",
+        "sayesinde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sayesinde",
+      "options": [
+        "ټولنیزې رسنۍ",
+        "د ... په برکت",
+        "مصنوعي ځیرکتیا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«İnternet sayesinde ailemle her gün konuşuyorum.» یعنې «له یوې خوا ګټور دی، له بلې خوا خطرناک.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İnternet sayesinde ailemle her gün konuşuyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yapay zekâ birçok mesleği değiştirecek.» یعنې «مصنوعي ځیرکتیا به ډېر مسلکونه بدل کړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yapay zekâ birçok mesleği değiştirecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «شخصي محرمیت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gizlilik"
+      ]
+    }
+  ]
+}

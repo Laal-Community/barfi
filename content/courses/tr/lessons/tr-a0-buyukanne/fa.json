@@ -1,0 +1,112 @@
+{
+  "title": "پدرکلان، مادرکلان، پسر و دختر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "dede یعنی پدرکلان و büyükanne مادرکلان. ترکی هم مثل ما فرق می‌گذارد: babaanne (مادرِ پدر) و anneanne (مادرِ مادر). aile یعنی خانواده.",
+  "concept": [
+    {
+      "emoji": "👴",
+      "term": "dede",
+      "meaning": "پدرکلان"
+    },
+    {
+      "emoji": "👵",
+      "term": "büyükanne",
+      "meaning": "مادرکلان"
+    },
+    {
+      "emoji": "👶",
+      "term": "oğul",
+      "meaning": "پسر (فرزند)"
+    },
+    {
+      "emoji": "👧",
+      "term": "kız",
+      "meaning": "دختر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Büyükannem Herat'ta yaşıyor.",
+          "meaning": "مادرکلانم در هرات زندگی می‌کند."
+        },
+        {
+          "text": "Dedem çok yaşlı.",
+          "meaning": "پدرکلانم خیلی پیر است."
+        },
+        {
+          "text": "Ailem çok büyük.",
+          "meaning": "خانوادهٔ من خیلی بزرگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«dede» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مادرکلان",
+      "پسر (فرزند)",
+      "پدرکلان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مادرکلان» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "büyükanne",
+        "oğul",
+        "kız"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kız",
+      "options": [
+        "پدرکلان",
+        "دختر",
+        "مادرکلان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Büyükannem Herat'ta yaşıyor.» یعنی «پدرکلانم خیلی پیر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Büyükannem Herat'ta yaşıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ailem çok büyük.» یعنی «خانوادهٔ من خیلی بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ailem çok büyük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پسر (فرزند)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "oğul"
+      ]
+    }
+  ]
+}

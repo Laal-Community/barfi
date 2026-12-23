@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۰ تا ۱۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بشمار: sıfır، bir، iki، üç، dört، beş، altı، yedi، sekiz، dokuz، on. بعد از عدد، اسم مفرد می‌ماند: iki çay (دو چای).",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "bir",
+      "meaning": "یک"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "iki",
+      "meaning": "دو"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "üç",
+      "meaning": "سه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "on",
+      "meaning": "ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bir, iki, üç!",
+          "meaning": "یک، دو، سه!"
+        },
+        {
+          "text": "İki çay, lütfen.",
+          "meaning": "دو چای، لطفاً."
+        },
+        {
+          "text": "Beş artı beş on eder.",
+          "meaning": "پنج جمع پنج می‌شود ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bir» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دو",
+      "یک",
+      "سه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "üç",
+        "iki",
+        "on"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "on",
+      "options": [
+        "ده",
+        "یک",
+        "دو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir, iki, üç!» یعنی «دو چای، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir, iki, üç!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beş artı beş on eder.» یعنی «پنج جمع پنج می‌شود ده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Beş artı beş on eder.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "üç"
+      ]
+    }
+  ]
+}

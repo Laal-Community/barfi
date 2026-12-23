@@ -1,0 +1,112 @@
+{
+  "title": "زما کار او زده کړه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د سابقې ویلو لپاره: … yıl çalıştım، …-den mezun oldum. «… olarak» یعنې «د … په توګه»: öğretmen olarak. «-den beri» یعنې له … راهیسې: 2020'den beri.",
+  "concept": [
+    {
+      "emoji": "🎓",
+      "term": "mezun olmak",
+      "meaning": "فارغېدل"
+    },
+    {
+      "emoji": "📝",
+      "term": "iş başvurusu",
+      "meaning": "د دندې غوښتنلیک"
+    },
+    {
+      "emoji": "💵",
+      "term": "maaş",
+      "meaning": "معاش"
+    },
+    {
+      "emoji": "🧰",
+      "term": "deneyim",
+      "meaning": "تجربه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kabil Üniversitesinden mezun oldum.",
+          "meaning": "د کابل له پوهنتون څخه فارغ شوم."
+        },
+        {
+          "text": "Beş yıl öğretmen olarak çalıştım.",
+          "meaning": "پنځه کاله مې د ښوونکي په توګه کار وکړ."
+        },
+        {
+          "text": "Dün bir iş başvurusu yaptım.",
+          "meaning": "پرون مې د یوې دندې غوښتنلیک ورکړ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mezun olmak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د دندې غوښتنلیک",
+      "معاش",
+      "فارغېدل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د دندې غوښتنلیک» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "maaş",
+        "deneyim",
+        "iş başvurusu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "deneyim",
+      "options": [
+        "فارغېدل",
+        "د دندې غوښتنلیک",
+        "تجربه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil Üniversitesinden mezun oldum.» یعنې «پنځه کاله مې د ښوونکي په توګه کار وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabil Üniversitesinden mezun oldum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün bir iş başvurusu yaptım.» یعنې «پرون مې د یوې دندې غوښتنلیک ورکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dün bir iş başvurusu yaptım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «معاش»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "maaş"
+      ]
+    }
+  ]
+}

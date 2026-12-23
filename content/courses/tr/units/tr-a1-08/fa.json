@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: مکتب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "sınıf",
+        "صنف"
+      ],
+      [
+        "kitaplar",
+        "کتاب‌ها"
+      ],
+      [
+        "ders",
+        "درس"
+      ],
+      [
+        "öğretmen",
+        "معلم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز درس ترکی داریم.»",
+    "order": [
+      "Bugün",
+      "Türkçe",
+      "dersi",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«öğretmen» یعنی چه؟",
+      "speak": "öğretmen",
+      "options": [
+        "قلم",
+        "معلم",
+        "کتابچه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کتابچه» به ترکی کدام است؟",
+      "options": [
+        "defter",
+        "sınıf",
+        "kalem"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öğrenciler» یعنی چه؟",
+      "speak": "öğrenciler",
+      "options": [
+        "شاگردان",
+        "قلم‌ها",
+        "میزها"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«میزها» به ترکی کدام است؟",
+      "options": [
+        "kitaplar",
+        "kalemler",
+        "masalar"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«matematik» یعنی چه؟",
+      "speak": "matematik",
+      "options": [
+        "ریاضی",
+        "زبان ترکی",
+        "تاریخ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تاریخ» به ترکی کدام است؟",
+      "options": [
+        "tarih",
+        "ders",
+        "Türkçe"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Matematik zor değil.» یعنی «ریاضی سخت نیست.».",
+      "speak": "Matematik zor değil.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfımız çok büyük.» یعنی «کتابچه‌ات کجاست؟».",
+      "speak": "Sınıfımız çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کتاب‌ها»",
+      "answer": [
+        "kitaplar"
+      ]
+    }
+  ]
+}

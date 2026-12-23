@@ -1,0 +1,112 @@
+{
+  "title": "همسایه‌ها و آپارتمان",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در آپارتمان قوانین ساختمان (apartman kuralları) را مدیر ساختمان (yönetici) می‌گوید. درخواست مؤدبانه: -ebilir misiniz? (... می‌توانید؟). gürültü yapmamak = سروصدا نکردن.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "apartman",
+      "meaning": "ساختمان آپارتمانی"
+    },
+    {
+      "emoji": "🧑‍💼",
+      "term": "yönetici",
+      "meaning": "مدیر ساختمان"
+    },
+    {
+      "emoji": "🏠",
+      "term": "komşu",
+      "meaning": "همسایه"
+    },
+    {
+      "emoji": "🔊",
+      "term": "gürültü",
+      "meaning": "سروصدا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Gece geç saatte gürültü yapmayın lütfen.",
+          "meaning": "لطفاً شب دیروقت سروصدا نکنید."
+        },
+        {
+          "text": "Çöpleri sabah dışarı çıkarabilir misiniz?",
+          "meaning": "می‌توانید زباله‌ها را صبح بیرون بگذارید؟"
+        },
+        {
+          "text": "Yeni komşumuz çok kibar.",
+          "meaning": "همسایهٔ نو ما خیلی مؤدب است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«apartman» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مدیر ساختمان",
+      "همسایه",
+      "ساختمان آپارتمانی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مدیر ساختمان» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "komşu",
+        "yönetici",
+        "gürültü"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gürültü",
+      "options": [
+        "سروصدا",
+        "ساختمان آپارتمانی",
+        "مدیر ساختمان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gece geç saatte gürültü yapmayın lütfen.» یعنی «می‌توانید زباله‌ها را صبح بیرون بگذارید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gece geç saatte gürültü yapmayın lütfen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yeni komşumuz çok kibar.» یعنی «همسایهٔ نو ما خیلی مؤدب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yeni komşumuz çok kibar.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «همسایه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "komşu"
+      ]
+    }
+  ]
+}

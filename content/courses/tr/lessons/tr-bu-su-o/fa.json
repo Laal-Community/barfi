@@ -1,0 +1,112 @@
+{
+  "title": "bu، şu، o و bir",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ترکی حرف تعریف ندارد. bu = این (نزدیک)، şu = آن (کمی دور)، o = آن (دور). bir یعنی «یک» و چیزی را نکره می‌کند: bir kitap (یک کتاب). با صفت، bir بعد از صفت می‌آید: güzel bir ev.",
+  "concept": [
+    {
+      "emoji": "👇",
+      "term": "bu",
+      "meaning": "این (نزدیک)"
+    },
+    {
+      "emoji": "👉",
+      "term": "şu",
+      "meaning": "آن (کمی دور)"
+    },
+    {
+      "emoji": "🔭",
+      "term": "o",
+      "meaning": "آن (دور)"
+    },
+    {
+      "emoji": "☝️",
+      "term": "bir",
+      "meaning": "یک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu ne?",
+          "meaning": "این چیست؟"
+        },
+        {
+          "text": "Bu bir kitap.",
+          "meaning": "این یک کتاب است."
+        },
+        {
+          "text": "Şu kalem senin mi?",
+          "meaning": "آن قلم مال توست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bu» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آن (کمی دور)",
+      "آن (دور)",
+      "این (نزدیک)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آن (کمی دور)» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "o",
+        "bir",
+        "şu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bir",
+      "options": [
+        "این (نزدیک)",
+        "یک",
+        "آن (کمی دور)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ne?» یعنی «این یک کتاب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu ne?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Şu kalem senin mi?» یعنی «آن قلم مال توست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Şu kalem senin mi?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آن (دور)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "o"
+      ]
+    }
+  ]
+}

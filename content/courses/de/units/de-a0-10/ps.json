@@ -41,7 +41,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«کوچ» په الماني کوم دی؟",
+      "prompt": "«کوچ» ته په الماني کې څه وایي؟",
       "options": [
         "das Brot",
         "die Butter",
@@ -62,7 +62,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«مالټه» په الماني کوم دی؟",
+      "prompt": "«مالټه» ته په الماني کې څه وایي؟",
       "options": [
         "die Orange",
         "der Apfel",
@@ -83,7 +83,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د مېوو اوبه» په الماني کوم دی؟",
+      "prompt": "«د مېوو اوبه» ته په الماني کې څه وایي؟",
       "options": [
         "das Wasser",
         "die Milch",

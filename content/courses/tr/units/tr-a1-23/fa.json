@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: گذشته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "geldim",
+        "آمدم"
+      ],
+      [
+        "geldin mi?",
+        "آمدی؟"
+      ],
+      [
+        "önce",
+        "پیش"
+      ],
+      [
+        "gittim",
+        "رفتم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «دو سال پیش به ترکیه آمدم.»",
+    "order": [
+      "İki",
+      "yıl",
+      "önce",
+      "Türkiye'ye",
+      "geldim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gittim» یعنی چه؟",
+      "speak": "gittim",
+      "options": [
+        "رفتم",
+        "خریدم",
+        "انجام دادم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انجام دادم» به ترکی کدام است؟",
+      "options": [
+        "yaptım",
+        "geldim",
+        "aldım"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gelmedim» یعنی چه؟",
+      "speak": "gelmedim",
+      "options": [
+        "دیدی؟",
+        "نیامدم",
+        "ندیدم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ندیدم» به ترکی کدام است؟",
+      "options": [
+        "görmedim",
+        "geldin mi?",
+        "gördün mü?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«dün» یعنی چه؟",
+      "speak": "dün",
+      "options": [
+        "هفتهٔ گذشته",
+        "دیروز",
+        "سال گذشته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سال گذشته» به ترکی کدام است؟",
+      "options": [
+        "önce",
+        "geçen yıl",
+        "geçen hafta"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen hafta Ankara'daydık.» یعنی «هفتهٔ گذشته در انقره بودیم.».",
+      "speak": "Geçen hafta Ankara'daydık.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dün markete gittim.» یعنی «شام چه کردی؟».",
+      "speak": "Dün markete gittim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آمدی؟»",
+      "answer": [
+        "geldin mi?"
+      ]
+    }
+  ]
+}

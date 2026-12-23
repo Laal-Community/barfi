@@ -6,7 +6,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **دورهٔ زبان ترکی از صفر تا C1** به دری و پښتو: الفبا و حرف‌های ç ğ ı İ ö ş ü و کلمه‌های اول (A0)، بعد A1 تا C1 با همان درس‌ها، مرورها، امتحان‌ها، جمله‌ها و متن‌های خواندنی دوره‌های انگلیسی و آلمانی؛ تلفظ با صدای ترکی دستگاه (tr-TR)، تمرین شنیدن و گفتن، کلمه‌های یادگرفته، ماموریت‌ها، امتیاز، گواهی‌نامه‌ها، و تعیین سطح و «چرا ترکی؟» در شروع (تحصیل یا کار در ترکیه، خانواده، سفر، تجارت). صفحه‌کلید کوچک ç ğ ı İ ö ş ü بالای جواب‌های نوشتنی، جواب‌ها با c g i o s u هم قبول می‌شوند و İ/I درست کوچک می‌شوند. اگر صدای ترکی نصب نباشد، مثل آلمانی یک بار با دکمهٔ «نصب» پرسیده می‌شود. امتحان‌های آزمایشی به شکل TYS (Okuma، Dinleme، Yazma) با وقت معین؛ فقط تمرین، نه امتحان رسمی.
+- **Turkish course from zero to C1** in Dari and Pashto (`content/courses/tr`, built by `scripts/build_tr.py` from
+  `scripts/tr_data_*.py`): the alphabet with ç ğ ı İ ö ş ü and first words (A0), then A1 to C1 with the same lessons,
+  reviews, exams, sentence and reading material as English and German. Read aloud and heard in Turkish (`tr-TR`).
+  Typed and heard answers are Turkish-case-aware (İ → i, I → ı) and accept c g i o s u for ç ğ ı ö ş ü; Turkish
+  words stay left-to-right inside Dari and Pashto text; a ç ğ ı İ ö ş ü key row (capitals with shift) sits above
+  typed answers. XP, streak, words learned, the words quest, certificates ("Turkish B1"), share cards, onboarding
+  placement and Turkish "why" reasons (study or work in Türkiye, family, travel, business) work as in German. The
+  voice prompt now serves every course that needs its voice (`lib/courseVoice.ts`): Turkish asks only when no Turkish
+  voice is installed (Install opens `TextToSpeech.openInstall()`) and never once one is found. TYS-style practice
+  exams per level (Okuma, Dinleme, Yazma; ids `tys-a1` …), labelled practice for the Türkçe Yeterlik Sınavı (TYS),
+  not official. German-only parts (der/die/das colours, article drill, plurals) stay German-only. Course order:
+  programming, English, German, Turkish. German and Turkish now share one builder, `scripts/lang_course.py`
+  (German's output is unchanged).
+- **پرچم کشورها برای دوره‌های زبان**: انگلیسی با پرچم بریتانیا، آلمانی با پرچم آلمان و ترکی با پرچم ترکیه، در همان نشان گرد و براق؛ برنامه‌نویسی همان نشان </> را دارد.
+- **Flags for the language courses**: English shows the UK flag, German the German flag and Turkish the Turkish flag,
+  drawn as inline SVG on the same rounded glossy badge (not emoji, which many phones can't show), everywhere a course
+  badge appears (course picker and sheet, onboarding, profile). Programming keeps its </> badge.
+
 ### Fixed
+- صفحهٔ دوره دیگر برای دوره‌هایی که بخش بزرگ ندارند تعداد «بخش» را برابر با تعداد «فصل» نشان نمی‌دهد (مثلاً «۶۲ بخش» و «۶۲ فصل» در آلمانی)؛ تعداد بخش‌ها فقط وقتی دوره واقعاً بخش داشته باشد دیده می‌شود.
+- The course sheet no longer shows a big-units count equal to the chapters count for courses without big units
+  (e.g. "62 units" and "62 chapters" for German); the units count shows only when the course really has groups.
 - پښتو: ۲۶ اصلاح د اصلي ویونکي له خوا د الماني کورس په متنونو کې (لکه «سهار مو په خیر»، «تفریح»).
 - Pashto: 26 native-speaker corrections in the German course (e.g. «سهار مو په خیر», «تفریح»).
 

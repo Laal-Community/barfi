@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: بدن و اعداد ۱۱ تا ۲۰",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "baş",
+        "سر"
+      ],
+      [
+        "el",
+        "دست"
+      ],
+      [
+        "on bir",
+        "یازده"
+      ],
+      [
+        "göz",
+        "چشم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من چهارده ساله هستم.»",
+    "order": [
+      "Ben",
+      "on",
+      "dört",
+      "yaşındayım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«göz» یعنی چه؟",
+      "speak": "göz",
+      "options": [
+        "گوش",
+        "چشم",
+        "دهن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دهن» به ترکی کدام است؟",
+      "options": [
+        "baş",
+        "kulak",
+        "ağız"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kol» یعنی چه؟",
+      "speak": "kol",
+      "options": [
+        "پا",
+        "بازو",
+        "شکم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شکم» به ترکی کدام است؟",
+      "options": [
+        "el",
+        "bacak",
+        "karın"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«on iki» یعنی چه؟",
+      "speak": "on iki",
+      "options": [
+        "دوازده",
+        "پانزده",
+        "بیست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیست» به ترکی کدام است؟",
+      "options": [
+        "yirmi",
+        "on bir",
+        "on beş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfta yirmi öğrenci var.» یعنی «در صنف بیست شاگرد است.».",
+      "speak": "Sınıfta yirmi öğrenci var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başım ağrıyor.» یعنی «لطفاً دهنت را باز کن.».",
+      "speak": "Başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دست»",
+      "answer": [
+        "el"
+      ]
+    }
+  ]
+}

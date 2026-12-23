@@ -12,7 +12,7 @@ export const DAILY_POOL: readonly Quest[] = [
   { id: "d-xp100", metric: "xp", target: 100, xp: 15, gems: 10 },
   { id: "d-correct10", metric: "correct", target: 10, xp: 10, gems: 5 },
   { id: "d-correct20", metric: "correct", target: 20, xp: 15, gems: 8 },
-  { id: "d-words10", metric: "words", target: 10, xp: 10, gems: 6, only: ["en", "de"] },
+  { id: "d-words10", metric: "words", target: 10, xp: 10, gems: 6, only: ["en", "de", "tr"] },
   { id: "d-combo5", metric: "combo", target: 5, xp: 10, gems: 6 },
   { id: "d-combo10", metric: "combo", target: 10, xp: 15, gems: 10 },
   { id: "d-code1", metric: "code", target: 1, xp: 10, gems: 5, only: ["code"] },

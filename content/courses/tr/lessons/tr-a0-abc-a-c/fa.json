@@ -1,0 +1,112 @@
+{
+  "title": "A، B، C",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "الفبای ترکی ۲۹ حرف دارد و q، w و x ندارد. ترکی با حروف لاتین نوشته می‌شود و هر حرف همیشه یک صدا دارد. مواظب باش: C در ترکی مثل «ج» خوانده می‌شود، نه «ک» یا «س».",
+  "concept": [
+    {
+      "emoji": "🚗",
+      "term": "A – araba",
+      "meaning": "A (اَ): موتر"
+    },
+    {
+      "emoji": "🍐",
+      "term": "A – armut",
+      "meaning": "A (اَ): ناک"
+    },
+    {
+      "emoji": "🐟",
+      "term": "B – balık",
+      "meaning": "B (بِه): ماهی"
+    },
+    {
+      "emoji": "🕌",
+      "term": "C – cami",
+      "meaning": "C (جِه): مسجد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu bir araba.",
+          "meaning": "این یک موتر است."
+        },
+        {
+          "text": "Balık çok taze.",
+          "meaning": "ماهی خیلی تازه است."
+        },
+        {
+          "text": "Cami çok büyük.",
+          "meaning": "مسجد خیلی بزرگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«A – araba» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "A (اَ): ناک",
+      "B (بِه): ماهی",
+      "A (اَ): موتر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«A (اَ): ناک» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "B – balık",
+        "A – armut",
+        "C – cami"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "C – cami",
+      "options": [
+        "A (اَ): موتر",
+        "A (اَ): ناک",
+        "C (جِه): مسجد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu bir araba.» یعنی «ماهی خیلی تازه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu bir araba.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cami çok büyük.» یعنی «مسجد خیلی بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cami çok büyük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «B (بِه): ماهی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "b – balık"
+      ]
+    }
+  ]
+}

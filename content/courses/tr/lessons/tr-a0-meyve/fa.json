@@ -1,0 +1,112 @@
+{
+  "title": "میوه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "meyve یعنی میوه. seviyorum یعنی دوست دارم.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "elma",
+      "meaning": "سیب"
+    },
+    {
+      "emoji": "🍌",
+      "term": "muz",
+      "meaning": "کیله"
+    },
+    {
+      "emoji": "🍐",
+      "term": "armut",
+      "meaning": "ناک"
+    },
+    {
+      "emoji": "🍊",
+      "term": "portakal",
+      "meaning": "مالته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Elmayı çok seviyorum.",
+          "meaning": "سیب را خیلی دوست دارم."
+        },
+        {
+          "text": "Herat'ın meyveleri çok güzel.",
+          "meaning": "میوه‌های هرات خیلی خوب است."
+        },
+        {
+          "text": "Armut sarı.",
+          "meaning": "ناک زرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elma» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کیله",
+      "ناک",
+      "سیب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیله» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "armut",
+        "portakal",
+        "muz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "portakal",
+      "options": [
+        "مالته",
+        "سیب",
+        "کیله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elmayı çok seviyorum.» یعنی «میوه‌های هرات خیلی خوب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Elmayı çok seviyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Armut sarı.» یعنی «ناک زرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Armut sarı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ناک»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "armut"
+      ]
+    }
+  ]
+}

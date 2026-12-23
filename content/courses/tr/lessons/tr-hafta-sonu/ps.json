@@ -1,0 +1,112 @@
+{
+  "title": "د اونۍ پای",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکیه کې د اونۍ پای شنبه (cumartesi) او یکشنبه (pazar) ده. ورځ له günü سره ووایه: pazar günü. د اونۍ پای عادت لپاره: Hafta sonu … yapıyorum.",
+  "concept": [
+    {
+      "emoji": "🎉",
+      "term": "hafta sonu",
+      "meaning": "د اونۍ پای"
+    },
+    {
+      "emoji": "6️⃣",
+      "term": "cumartesi",
+      "meaning": "شنبه"
+    },
+    {
+      "emoji": "7️⃣",
+      "term": "pazar",
+      "meaning": "یکشنبه"
+    },
+    {
+      "emoji": "🧺",
+      "term": "piknik",
+      "meaning": "مېله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hafta sonu ailemle pikniğe gidiyorum.",
+          "meaning": "د اونۍ په پای کې له کورنۍ سره مېلې ته ځم."
+        },
+        {
+          "text": "Pazar günü evde dinleniyoruz.",
+          "meaning": "د یکشنبې په ورځ په کور کې دمه کوو."
+        },
+        {
+          "text": "Cumartesi ne yapıyorsun?",
+          "meaning": "شنبه څه کوې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hafta sonu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د اونۍ پای",
+      "شنبه",
+      "یکشنبه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شنبه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pazar",
+        "cumartesi",
+        "piknik"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "piknik",
+      "options": [
+        "د اونۍ پای",
+        "شنبه",
+        "مېله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hafta sonu ailemle pikniğe gidiyorum.» یعنې «د یکشنبې په ورځ په کور کې دمه کوو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hafta sonu ailemle pikniğe gidiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cumartesi ne yapıyorsun?» یعنې «شنبه څه کوې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cumartesi ne yapıyorsun?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «یکشنبه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "pazar"
+      ]
+    }
+  ]
+}

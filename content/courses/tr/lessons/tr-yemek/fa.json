@@ -1,0 +1,112 @@
+{
+  "title": "غذا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ترکی حرف تعریف و جنس ندارد: ekmek یعنی «نان» یا «یک نان». فعل همیشه در آخر جمله می‌آید: Ekmek yiyorum (نان می‌خورم).",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "ekmek",
+      "meaning": "نان"
+    },
+    {
+      "emoji": "🍚",
+      "term": "pilav",
+      "meaning": "پلو"
+    },
+    {
+      "emoji": "🥩",
+      "term": "et",
+      "meaning": "گوشت"
+    },
+    {
+      "emoji": "🥚",
+      "term": "yumurta",
+      "meaning": "تخم مرغ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Ekmek ve pilav yiyorum.",
+          "meaning": "من نان و پلو می‌خورم."
+        },
+        {
+          "text": "Et çok lezzetli.",
+          "meaning": "گوشت خیلی مزه‌دار است."
+        },
+        {
+          "text": "Zahra bir yumurta yiyor.",
+          "meaning": "زهرا یک تخم مرغ می‌خورد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ekmek» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پلو",
+      "نان",
+      "گوشت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "pilav",
+        "et",
+        "yumurta"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yumurta",
+      "options": [
+        "نان",
+        "تخم مرغ",
+        "پلو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ekmek ve pilav yiyorum.» یعنی «گوشت خیلی مزه‌دار است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ekmek ve pilav yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra bir yumurta yiyor.» یعنی «زهرا یک تخم مرغ می‌خورد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra bir yumurta yiyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «گوشت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "et"
+      ]
+    }
+  ]
+}

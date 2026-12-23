@@ -1,0 +1,112 @@
+{
+  "title": "نفوس او اوسېدنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکیه کې د اوسېدو اجازه (ikamet izni) د مهاجرت اداره (Göç İdaresi) ورکوي او غوښتنه یې آنلاین پیلېږي. د نفوسو اداره (nüfus müdürlüğü) د پتې، زېږون او واده د ثبت لپاره ده. پاسپورټ او عکس تل له ځان سره یوسه.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "nüfus müdürlüğü",
+      "meaning": "د نفوسو اداره"
+    },
+    {
+      "emoji": "🪪",
+      "term": "ikamet izni",
+      "meaning": "د اوسېدو اجازه"
+    },
+    {
+      "emoji": "📋",
+      "term": "başvuru formu",
+      "meaning": "د غوښتنې فورمه"
+    },
+    {
+      "emoji": "✍️",
+      "term": "imza",
+      "meaning": "لاسلیک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu formu doldurmanız gerekiyor.",
+          "meaning": "تاسو باید دا فورمه ډکه کړئ."
+        },
+        {
+          "text": "Buraya imza atın, lütfen.",
+          "meaning": "مهرباني وکړئ دلته لاسلیک وکړئ."
+        },
+        {
+          "text": "İkamet iznim için başvurdum.",
+          "meaning": "د خپلې اوسېدو اجازې لپاره مې غوښتنه وکړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«nüfus müdürlüğü» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د اوسېدو اجازه",
+      "د غوښتنې فورمه",
+      "د نفوسو اداره"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د اوسېدو اجازه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "başvuru formu",
+        "ikamet izni",
+        "imza"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "imza",
+      "options": [
+        "لاسلیک",
+        "د نفوسو اداره",
+        "د اوسېدو اجازه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu formu doldurmanız gerekiyor.» یعنې «مهرباني وکړئ دلته لاسلیک وکړئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu formu doldurmanız gerekiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«İkamet iznim için başvurdum.» یعنې «د خپلې اوسېدو اجازې لپاره مې غوښتنه وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İkamet iznim için başvurdum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د غوښتنې فورمه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "başvuru formu"
+      ]
+    }
+  ]
+}

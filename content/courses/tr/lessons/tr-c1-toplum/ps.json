@@ -1,0 +1,112 @@
+{
+  "title": "ټولنه او اخلاق",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټولنیز بحث لپاره: eşitlik (برابري)، fırsat eşitliği، toplumsal (ټولنیز)، sorumluluk. جوړښت: ... açısından bakıldığında (که د ... له اړخه وکتل شي) او ... -mesi tartışmalıdır (... د بحث وړ دی).",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "eşitlik",
+      "meaning": "برابري"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "toplumsal",
+      "meaning": "ټولنیز"
+    },
+    {
+      "emoji": "🎒",
+      "term": "sorumluluk",
+      "meaning": "مسؤلیت"
+    },
+    {
+      "emoji": "🗝️",
+      "term": "fırsat eşitliği",
+      "meaning": "د فرصتونو برابري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kız çocuklarının eğitimi toplumsal bir sorumluluktur.",
+          "meaning": "د نجونو زده کړه یو ټولنیز مسؤلیت دی."
+        },
+        {
+          "text": "Ekonomik açıdan bakıldığında durum farklı.",
+          "meaning": "که له اقتصادي اړخه وکتل شي، حالت توپیر لري."
+        },
+        {
+          "text": "Herkese fırsat eşitliği sağlanmalı.",
+          "meaning": "د ټولو لپاره باید د فرصتونو برابري برابره شي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eşitlik» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "برابري",
+      "ټولنیز",
+      "مسؤلیت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ټولنیز» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sorumluluk",
+        "fırsat eşitliği",
+        "toplumsal"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "fırsat eşitliği",
+      "options": [
+        "د فرصتونو برابري",
+        "برابري",
+        "ټولنیز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kız çocuklarının eğitimi toplumsal bir sorumluluktur.» یعنې «که له اقتصادي اړخه وکتل شي، حالت توپیر لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kız çocuklarının eğitimi toplumsal bir sorumluluktur.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herkese fırsat eşitliği sağlanmalı.» یعنې «د ټولو لپاره باید د فرصتونو برابري برابره شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Herkese fırsat eşitliği sağlanmalı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مسؤلیت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sorumluluk"
+      ]
+    }
+  ]
+}

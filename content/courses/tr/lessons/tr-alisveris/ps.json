@@ -1,0 +1,112 @@
+{
+  "title": "پېرل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په دوکان کې ووایه «… istiyorum» (… غواړم) او بیه له «Kaç lira?» یا «Ne kadar?» سره وپوښته. د ترکیې پیسې لیره ده.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "istiyorum",
+      "meaning": "غواړم"
+    },
+    {
+      "emoji": "💵",
+      "term": "Kaç lira",
+      "meaning": "څو لیرې"
+    },
+    {
+      "emoji": "🛒",
+      "term": "pazar",
+      "meaning": "بازار"
+    },
+    {
+      "emoji": "💰",
+      "term": "para",
+      "meaning": "پیسې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bir kilo elma istiyorum.",
+          "meaning": "یو کیلو مڼې غواړم."
+        },
+        {
+          "text": "Ekmek kaç lira?",
+          "meaning": "ډوډۍ په څو لیرې ده؟"
+        },
+        {
+          "text": "Bu on lira.",
+          "meaning": "دا لس لیرې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«istiyorum» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څو لیرې",
+      "بازار",
+      "غواړم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«څو لیرې» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pazar",
+        "para",
+        "Kaç lira"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "para",
+      "options": [
+        "پیسې",
+        "غواړم",
+        "څو لیرې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir kilo elma istiyorum.» یعنې «ډوډۍ په څو لیرې ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir kilo elma istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu on lira.» یعنې «دا لس لیرې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu on lira.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بازار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "pazar"
+      ]
+    }
+  ]
+}

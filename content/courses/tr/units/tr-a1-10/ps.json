@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: سابه، خواړه او بازار",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "patates",
+        "کچالو"
+      ],
+      [
+        "kahvaltı",
+        "ناری"
+      ],
+      [
+        "istiyorum",
+        "غواړم"
+      ],
+      [
+        "domates",
+        "رومي بانجان"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «یو کیلو مڼې غواړم.»",
+    "order": [
+      "Bir",
+      "kilo",
+      "elma",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«domates» څه مانا لري؟",
+      "speak": "domates",
+      "options": [
+        "رومي بانجان",
+        "سابه",
+        "سلاته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سلاته» ته په ترکي کې څه وایي؟",
+      "options": [
+        "salata",
+        "patates",
+        "sebze"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öğle yemeği» څه مانا لري؟",
+      "speak": "öğle yemeği",
+      "options": [
+        "د غرمې ډوډۍ",
+        "د ماښام ډوډۍ",
+        "وږی شوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وږی شوم» ته په ترکي کې څه وایي؟",
+      "options": [
+        "kahvaltı",
+        "akşam yemeği",
+        "acıktım"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Kaç lira» څه مانا لري؟",
+      "speak": "Kaç lira",
+      "options": [
+        "بازار",
+        "پیسې",
+        "څو لیرې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیسې» ته په ترکي کې څه وایي؟",
+      "options": [
+        "istiyorum",
+        "pazar",
+        "para"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ekmek kaç lira?» یعنې «ډوډۍ په څو لیرې ده؟».",
+      "speak": "Ekmek kaç lira?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Patates ve domates alıyoruz.» یعنې «مور مې سلاته جوړوي.».",
+      "speak": "Patates ve domates alıyoruz.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ناری»",
+      "answer": [
+        "kahvaltı"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "متضادها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "صفت‌ها را جفت‌جفت یاد بگیر: sıcak ↔ soğuk، eski ↔ yeni. eski برای چیزهاست؛ برای آدم «پیر» = yaşlı.",
+  "concept": [
+    {
+      "emoji": "🔥",
+      "term": "sıcak",
+      "meaning": "گرم"
+    },
+    {
+      "emoji": "🧊",
+      "term": "soğuk",
+      "meaning": "سرد"
+    },
+    {
+      "emoji": "📻",
+      "term": "eski",
+      "meaning": "کهنه"
+    },
+    {
+      "emoji": "✨",
+      "term": "yeni",
+      "meaning": "نو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Çay sıcak, su soğuk.",
+          "meaning": "چای گرم است و آب سرد."
+        },
+        {
+          "text": "Telefonum eski.",
+          "meaning": "تلفونم کهنه است."
+        },
+        {
+          "text": "Araba yeni, eski değil.",
+          "meaning": "موتر نو است، کهنه نیست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sıcak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سرد",
+      "گرم",
+      "کهنه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سرد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "soğuk",
+        "eski",
+        "yeni"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yeni",
+      "options": [
+        "نو",
+        "گرم",
+        "سرد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çay sıcak, su soğuk.» یعنی «تلفونم کهنه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çay sıcak, su soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araba yeni, eski değil.» یعنی «موتر نو است، کهنه نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Araba yeni, eski değil.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کهنه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "eski"
+      ]
+    }
+  ]
+}

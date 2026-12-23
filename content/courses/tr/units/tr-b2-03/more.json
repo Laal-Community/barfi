@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ali yarın geleceğini söyledi.",
+      "meaning": {
+        "fa": "علی گفت که فردا می‌آید.",
+        "ps": "علي وویل چې سبا راځي."
+      },
+      "wrong": [
+        "Ali yarın geldiğini söyledi.",
+        "Ali yarın gelecek söyledi."
+      ]
+    },
+    {
+      "text": "Dün aldığım kitap çok ilginç.",
+      "meaning": {
+        "fa": "کتابی که دیروز خریدم خیلی جالب است.",
+        "ps": "هغه کتاب چې پرون مې واخیست ډېر په زړه پورې دی."
+      },
+      "wrong": [
+        "Dün alan kitap çok ilginç.",
+        "Dün aldığım kitabı çok ilginç."
+      ]
+    },
+    {
+      "text": "Yorgundu, buna rağmen çalışmaya devam etti.",
+      "meaning": {
+        "fa": "خسته بود، با این وجود به کار ادامه داد.",
+        "ps": "ستړی و، سره له دې یې کار ته دوام ورکړ."
+      },
+      "wrong": [
+        "Yorgundu, bu rağmen çalışmaya devam etti.",
+        "Yorgundu, buna rağmen çalışmaya devam etmek."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Dün sınıfa yeni bir öğrenci geldi.",
+      "Öğretmen bize onun Mazar-ı Şerif'ten geldiğini söyledi.",
+      "Kendisi Türkçeyi internetten öğrendiğini anlattı.",
+      "Ne kadar çok konuşursa o kadar hızlı öğreneceğini düşünüyor.",
+      "Bu yüzden her gün Türk arkadaşlarıyla konuşuyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Yeni öğrenci nereden geldi?",
+        "options": [
+          "Herat'tan",
+          "Mazar-ı Şerif'ten",
+          "İstanbul'dan"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Türkçeyi nasıl öğrenmiş?",
+        "options": [
+          "İnternetten",
+          "Okulda",
+          "Annesinden"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Neden her gün Türk arkadaşlarıyla konuşuyor?",
+        "options": [
+          "Yalnız olduğu için",
+          "Öğretmen istediği için",
+          "Çok konuşursa hızlı öğreneceğini düşündüğü için"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

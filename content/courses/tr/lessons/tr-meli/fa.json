@@ -1,0 +1,112 @@
+{
+  "title": "باید: -meli",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "«باید» = ریشه + -meli/-malı + شخص: gitmeliyim (باید بروم)، içmelisin. منفی: -memeli/-mamalı: içmemelisin (نباید بنوشی). «gerek» و «lazım» هم یعنی لازم است: Dinlenmen gerek.",
+  "concept": [
+    {
+      "emoji": "🏃",
+      "term": "gitmeliyim",
+      "meaning": "باید بروم"
+    },
+    {
+      "emoji": "🛌",
+      "term": "dinlenmelisin",
+      "meaning": "باید استراحت کنی"
+    },
+    {
+      "emoji": "🚫",
+      "term": "içmemelisin",
+      "meaning": "نباید بنوشی"
+    },
+    {
+      "emoji": "❗",
+      "term": "gerek",
+      "meaning": "لازم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bol su içmelisin.",
+          "meaning": "باید زیاد آب بنوشی."
+        },
+        {
+          "text": "Bugün evde dinlenmeliyim.",
+          "meaning": "امروز باید در خانه استراحت کنم."
+        },
+        {
+          "text": "Bu ilacı günde üç kez almalısınız.",
+          "meaning": "این دوا را باید روزی سه بار بخورید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gitmeliyim» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باید استراحت کنی",
+      "نباید بنوشی",
+      "باید بروم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باید استراحت کنی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "içmemelisin",
+        "dinlenmelisin",
+        "gerek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gerek",
+      "options": [
+        "باید بروم",
+        "لازم",
+        "باید استراحت کنی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bol su içmelisin.» یعنی «امروز باید در خانه استراحت کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bol su içmelisin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ilacı günde üç kez almalısınız.» یعنی «این دوا را باید روزی سه بار بخورید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu ilacı günde üç kez almalısınız.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نباید بنوشی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "içmemelisin"
+      ]
+    }
+  ]
+}

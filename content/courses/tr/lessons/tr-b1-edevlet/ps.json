@@ -1,0 +1,112 @@
+{
+  "title": "e-Devlet: آنلاین اداره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په e-Devlet کې ډېر اداري کارونه آنلاین کوې. پټنوم (şifre) له PTT څخه د پېژند کارت سره اخلې. giriş yapmak = ننوتل، sorgulamak = لټول او کتل.",
+  "concept": [
+    {
+      "emoji": "💻",
+      "term": "e-Devlet",
+      "meaning": "برېښنايي دولت"
+    },
+    {
+      "emoji": "🔑",
+      "term": "şifre",
+      "meaning": "پټنوم"
+    },
+    {
+      "emoji": "🚪",
+      "term": "giriş yapmak",
+      "meaning": "سیستم ته ننوتل"
+    },
+    {
+      "emoji": "🔎",
+      "term": "sorgulamak",
+      "meaning": "پوښتنه کول، کتل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "e-Devlet şifremi PTT'den aldım.",
+          "meaning": "د e-Devlet پټنوم مې له PTT څخه واخیست."
+        },
+        {
+          "text": "Önce sisteme giriş yapmanız lazım.",
+          "meaning": "لومړی باید سیستم ته ننوځئ."
+        },
+        {
+          "text": "Başvurumu internetten sorguladım.",
+          "meaning": "خپل غوښتنلیک مې له انټرنېټه وکوت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«e-Devlet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پټنوم",
+      "سیستم ته ننوتل",
+      "برېښنايي دولت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پټنوم» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "giriş yapmak",
+        "sorgulamak",
+        "şifre"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sorgulamak",
+      "options": [
+        "پوښتنه کول، کتل",
+        "برېښنايي دولت",
+        "پټنوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«e-Devlet şifremi PTT'den aldım.» یعنې «لومړی باید سیستم ته ننوځئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "e-Devlet şifremi PTT'den aldım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başvurumu internetten sorguladım.» یعنې «خپل غوښتنلیک مې له انټرنېټه وکوت.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Başvurumu internetten sorguladım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «سیستم ته ننوتل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "giriş yapmak"
+      ]
+    }
+  ]
+}

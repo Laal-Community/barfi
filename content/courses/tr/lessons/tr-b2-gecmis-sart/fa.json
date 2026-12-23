@@ -1,0 +1,112 @@
+{
+  "title": "گذشتهٔ خیالی: -seydi ... -irdi",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای چیزی که در گذشته نشد: -seydi/-saydı + -irdi یا -ecekti: Erken kalksaydım, otobüsü kaçırmazdım (اگر زود بلند شده بودم، از بس نمی‌ماندم). -mazdı = منفی این ساختار.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "kalksaydım",
+      "meaning": "اگر بلند شده بودم"
+    },
+    {
+      "emoji": "🚌",
+      "term": "kaçırmazdım",
+      "meaning": "از دست نمی‌دادم"
+    },
+    {
+      "emoji": "📞",
+      "term": "bilseydim",
+      "meaning": "اگر می‌دانستم"
+    },
+    {
+      "emoji": "✅",
+      "term": "gelirdim",
+      "meaning": "می‌آمدم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bilseydim, ben de gelirdim.",
+          "meaning": "اگر می‌دانستم، من هم می‌آمدم."
+        },
+        {
+          "text": "Erken kalksaydım, otobüsü kaçırmazdım.",
+          "meaning": "اگر زود بلند شده بودم، از بس نمی‌ماندم."
+        },
+        {
+          "text": "Haber verseydin, seni havalimanında karşılardık.",
+          "meaning": "اگر خبر داده بودی، در میدان هوایی استقبالت می‌کردیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kalksaydım» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "از دست نمی‌دادم",
+      "اگر می‌دانستم",
+      "اگر بلند شده بودم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«از دست نمی‌دادم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bilseydim",
+        "kaçırmazdım",
+        "gelirdim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gelirdim",
+      "options": [
+        "می‌آمدم",
+        "اگر بلند شده بودم",
+        "از دست نمی‌دادم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilseydim, ben de gelirdim.» یعنی «اگر زود بلند شده بودم، از بس نمی‌ماندم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bilseydim, ben de gelirdim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haber verseydin, seni havalimanında karşılardık.» یعنی «اگر خبر داده بودی، در میدان هوایی استقبالت می‌کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Haber verseydin, seni havalimanında karşılardık.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «اگر می‌دانستم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bilseydim"
+      ]
+    }
+  ]
+}

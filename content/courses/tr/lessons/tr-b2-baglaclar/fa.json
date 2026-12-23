@@ -1,0 +1,112 @@
+{
+  "title": "پیوندها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "buna rağmen = با این وجود، bu yüzden = به همین دلیل، ayrıca = علاوه بر این. -dikçe = هر چه بیشتر ...: Okudukça öğreniyorsun (هر چه بیشتر بخوانی، بیشتر یاد می‌گیری). ne kadar ... o kadar ... هم همین معنی را دارد.",
+  "concept": [
+    {
+      "emoji": "🔀",
+      "term": "buna rağmen",
+      "meaning": "با این وجود"
+    },
+    {
+      "emoji": "➡️",
+      "term": "bu yüzden",
+      "meaning": "بنابراین، به همین دلیل"
+    },
+    {
+      "emoji": "➕",
+      "term": "ayrıca",
+      "meaning": "علاوه بر این"
+    },
+    {
+      "emoji": "📈",
+      "term": "-dikçe",
+      "meaning": "هر چه بیشتر ..."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Yorgundu, buna rağmen çalışmaya devam etti.",
+          "meaning": "خسته بود، با این وجود به کار ادامه داد."
+        },
+        {
+          "text": "Okudukça daha çok şey öğreniyorsun.",
+          "meaning": "هر چه بیشتر بخوانی، بیشتر یاد می‌گیری."
+        },
+        {
+          "text": "Otobüs gelmedi, bu yüzden yürüdük.",
+          "meaning": "بس نیامد، به همین دلیل پیاده رفتیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«buna rağmen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "با این وجود",
+      "بنابراین، به همین دلیل",
+      "علاوه بر این"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بنابراین، به همین دلیل» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ayrıca",
+        "bu yüzden",
+        "-dikçe"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "-dikçe",
+      "options": [
+        "هر چه بیشتر ...",
+        "با این وجود",
+        "بنابراین، به همین دلیل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yorgundu, buna rağmen çalışmaya devam etti.» یعنی «هر چه بیشتر بخوانی، بیشتر یاد می‌گیری.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yorgundu, buna rağmen çalışmaya devam etti.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Otobüs gelmedi, bu yüzden yürüdük.» یعنی «بس نیامد، به همین دلیل پیاده رفتیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Otobüs gelmedi, bu yüzden yürüdük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «علاوه بر این»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ayrıca"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "چه رنگ است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بپرس: ... ne renk? یعنی ... چه رنگ است؟ renk یعنی رنگ.",
+  "concept": [
+    {
+      "emoji": "🟠",
+      "term": "turuncu",
+      "meaning": "نارنجی"
+    },
+    {
+      "emoji": "🩷",
+      "term": "pembe",
+      "meaning": "گلابی"
+    },
+    {
+      "emoji": "🟣",
+      "term": "mor",
+      "meaning": "بنفش"
+    },
+    {
+      "emoji": "🌈",
+      "term": "rengârenk",
+      "meaning": "رنگارنگ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Araba ne renk?",
+          "meaning": "موتر چه رنگ است؟"
+        },
+        {
+          "text": "Araba turuncu.",
+          "meaning": "موتر نارنجی است."
+        },
+        {
+          "text": "Çantam rengârenk.",
+          "meaning": "بکس من رنگارنگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«turuncu» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گلابی",
+      "بنفش",
+      "نارنجی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گلابی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "pembe",
+        "mor",
+        "rengârenk"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "rengârenk",
+      "options": [
+        "رنگارنگ",
+        "نارنجی",
+        "گلابی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araba ne renk?» یعنی «موتر نارنجی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Araba ne renk?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çantam rengârenk.» یعنی «بکس من رنگارنگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çantam rengârenk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بنفش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "mor"
+      ]
+    }
+  ]
+}

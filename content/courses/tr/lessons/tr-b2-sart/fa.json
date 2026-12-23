@@ -1,0 +1,112 @@
+{
+  "title": "اگر خیالی: -se ... -irdi",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای حالت خیالی حال: -se/-sa در جملهٔ اول و -irdi/-ırdı (گذشتهٔ استمراری -r + -dı) در جملهٔ دوم: Param olsa, ev alırdım (اگر پول داشتم، خانه می‌خریدم). Yerinde olsam ... = اگر جای تو بودم ...",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "olsa",
+      "meaning": "اگر بود"
+    },
+    {
+      "emoji": "🏠",
+      "term": "alırdım",
+      "meaning": "می‌خریدم"
+    },
+    {
+      "emoji": "🧭",
+      "term": "yerinde olsam",
+      "meaning": "اگر جای تو بودم"
+    },
+    {
+      "emoji": "🤷",
+      "term": "keşke olsa",
+      "meaning": "کاش بود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Param olsa, Herat'ta bir ev alırdım.",
+          "meaning": "اگر پول داشتم، در هرات خانه‌ای می‌خریدم."
+        },
+        {
+          "text": "Yerinde olsam, o işi kabul ederdim.",
+          "meaning": "اگر جای تو بودم، آن کار را قبول می‌کردم."
+        },
+        {
+          "text": "Vaktim olsa sana yardım ederdim.",
+          "meaning": "اگر وقت داشتم، کمکت می‌کردم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«olsa» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "می‌خریدم",
+      "اگر جای تو بودم",
+      "اگر بود"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«می‌خریدم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yerinde olsam",
+        "alırdım",
+        "keşke olsa"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "keşke olsa",
+      "options": [
+        "اگر بود",
+        "می‌خریدم",
+        "کاش بود"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Param olsa, Herat'ta bir ev alırdım.» یعنی «اگر جای تو بودم، آن کار را قبول می‌کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Param olsa, Herat'ta bir ev alırdım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vaktim olsa sana yardım ederdim.» یعنی «اگر وقت داشتم، کمکت می‌کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Vaktim olsa sana yardım ederdim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «اگر جای تو بودم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yerinde olsam"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: قصه‌های گذشته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "sonra",
+        "بعد"
+      ],
+      [
+        "gelmiş",
+        "(شنیده‌ام) آمده"
+      ],
+      [
+        "mezun olmak",
+        "فارغ شدن"
+      ],
+      [
+        "çocukken",
+        "وقتی کودک بودم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «از پوهنتون کابل فارغ شدم.»",
+    "order": [
+      "Kabil",
+      "Üniversitesinden",
+      "mezun",
+      "oldum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«çocukken» یعنی چه؟",
+      "speak": "çocukken",
+      "options": [
+        "وقتی کودک بودم",
+        "یک روز",
+        "در آخر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در آخر» به ترکی کدام است؟",
+      "options": [
+        "en sonunda",
+        "sonra",
+        "bir gün"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«evlenmiş» یعنی چه؟",
+      "speak": "evlenmiş",
+      "options": [
+        "معلوم شد فراموش کرده‌ام",
+        "(شنیده‌ام) عروسی کرده",
+        "شنیدم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شنیدم» به ترکی کدام است؟",
+      "options": [
+        "gelmiş",
+        "unutmuşum",
+        "duydum"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«iş başvurusu» یعنی چه؟",
+      "speak": "iş başvurusu",
+      "options": [
+        "درخواست کار",
+        "معاش",
+        "تجربه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تجربه» به ترکی کدام است؟",
+      "options": [
+        "mezun olmak",
+        "maaş",
+        "deneyim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beş yıl öğretmen olarak çalıştım.» یعنی «پنج سال به عنوان معلم کار کردم.».",
+      "speak": "Beş yıl öğretmen olarak çalıştım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çocukken Herat'ta yaşadım.» یعنی «بعد با هم چای نوشیدیم.».",
+      "speak": "Çocukken Herat'ta yaşadım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «(شنیده‌ام) آمده»",
+      "answer": [
+        "gelmiş"
+      ]
+    }
+  ]
+}

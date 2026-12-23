@@ -1,0 +1,112 @@
+{
+  "title": "ماه‌ها و سال",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ماه‌های ترکی نام خودشان را دارند: ocak (جنوری)، şubat، mart … temmuz (جولای). «در» با پسوند -da/-de/-ta/-te: ocakta (در جنوری)، temmuzda.",
+  "concept": [
+    {
+      "emoji": "❄️",
+      "term": "ocak",
+      "meaning": "جنوری"
+    },
+    {
+      "emoji": "☀️",
+      "term": "temmuz",
+      "meaning": "جولای"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "ay",
+      "meaning": "ماه"
+    },
+    {
+      "emoji": "📆",
+      "term": "yıl",
+      "meaning": "سال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Ocakta hava soğuk.",
+          "meaning": "در جنوری هوا سرد است."
+        },
+        {
+          "text": "Doğum günüm temmuzda.",
+          "meaning": "تولدم در جولای است."
+        },
+        {
+          "text": "Bir yılda on iki ay var.",
+          "meaning": "یک سال دوازده ماه دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ocak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "جولای",
+      "ماه",
+      "جنوری"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جولای» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ay",
+        "temmuz",
+        "yıl"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yıl",
+      "options": [
+        "جنوری",
+        "جولای",
+        "سال"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ocakta hava soğuk.» یعنی «تولدم در جولای است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ocakta hava soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir yılda on iki ay var.» یعنی «یک سال دوازده ماه دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir yılda on iki ay var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ماه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ay"
+      ]
+    }
+  ]
+}

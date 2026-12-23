@@ -1,0 +1,112 @@
+{
+  "title": "مجهول با -il و -in",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مجهول با -ıl/-il/-ul/-ül ساخته می‌شود: yapmak → yapıldı. اگر فعل به واکه یا -l ختم شود، -n/-ın می‌آید: okumak → okundu، bilmek → bilindi. کننده را معمولاً نمی‌گویند؛ اگر لازم باشد: tarafından.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "yapıldı",
+      "meaning": "ساخته شد"
+    },
+    {
+      "emoji": "📰",
+      "term": "okundu",
+      "meaning": "خوانده شد"
+    },
+    {
+      "emoji": "✍️",
+      "term": "tarafından",
+      "meaning": "توسط"
+    },
+    {
+      "emoji": "🌍",
+      "term": "konuşulur",
+      "meaning": "صحبت می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu köprü 1990'da yapıldı.",
+          "meaning": "این پل در ۱۹۹۰ ساخته شد."
+        },
+        {
+          "text": "Afganistan'da Dari ve Peştuca konuşulur.",
+          "meaning": "در افغانستان دری و پشتو صحبت می‌شود."
+        },
+        {
+          "text": "Mektup müdür tarafından imzalandı.",
+          "meaning": "نامه توسط مدیر امضا شد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yapıldı» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خوانده شد",
+      "توسط",
+      "ساخته شد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوانده شد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "tarafından",
+        "konuşulur",
+        "okundu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "konuşulur",
+      "options": [
+        "صحبت می‌شود",
+        "ساخته شد",
+        "خوانده شد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu köprü 1990'da yapıldı.» یعنی «در افغانستان دری و پشتو صحبت می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu köprü 1990'da yapıldı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mektup müdür tarafından imzalandı.» یعنی «نامه توسط مدیر امضا شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mektup müdür tarafından imzalandı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «توسط»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tarafından"
+      ]
+    }
+  ]
+}

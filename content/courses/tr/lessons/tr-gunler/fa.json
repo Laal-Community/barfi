@@ -1,0 +1,112 @@
+{
+  "title": "روزهای هفته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "روزها: pazartesi، salı، çarşamba، perşembe، cuma، cumartesi، pazar. دقت کن: pazar هم «یکشنبه» است و هم «بازار». «روز جمعه» = cuma günü.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "pazartesi",
+      "meaning": "دوشنبه"
+    },
+    {
+      "emoji": "🕌",
+      "term": "cuma",
+      "meaning": "جمعه"
+    },
+    {
+      "emoji": "🎉",
+      "term": "hafta sonu",
+      "meaning": "آخر هفته"
+    },
+    {
+      "emoji": "📅",
+      "term": "bugün",
+      "meaning": "امروز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün pazartesi.",
+          "meaning": "امروز دوشنبه است."
+        },
+        {
+          "text": "Cuma günü büyükanneme gidiyoruz.",
+          "meaning": "روز جمعه پیش مادرکلانم می‌رویم."
+        },
+        {
+          "text": "Hafta sonu ne yapıyorsun?",
+          "meaning": "آخر هفته چه کار می‌کنی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«pazartesi» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "جمعه",
+      "دوشنبه",
+      "آخر هفته"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جمعه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "cuma",
+        "hafta sonu",
+        "bugün"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bugün",
+      "options": [
+        "دوشنبه",
+        "جمعه",
+        "امروز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün pazartesi.» یعنی «روز جمعه پیش مادرکلانم می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün pazartesi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hafta sonu ne yapıyorsun?» یعنی «آخر هفته چه کار می‌کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hafta sonu ne yapıyorsun?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آخر هفته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hafta sonu"
+      ]
+    }
+  ]
+}

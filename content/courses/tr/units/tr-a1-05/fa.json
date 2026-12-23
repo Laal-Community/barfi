@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: سن، رنگ، bu و şu و o",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "yaş",
+        "سن"
+      ],
+      [
+        "kırmızı",
+        "سرخ"
+      ],
+      [
+        "bu",
+        "این (نزدیک)"
+      ],
+      [
+        "genç",
+        "جوان"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این یک کتاب است.»",
+    "order": [
+      "Bu",
+      "bir",
+      "kitap."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«genç» یعنی چه؟",
+      "speak": "genç",
+      "options": [
+        "جوان",
+        "پیر",
+        "کودک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کودک» به ترکی کدام است؟",
+      "options": [
+        "yaş",
+        "yaşlı",
+        "çocuk"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«mavi» یعنی چه؟",
+      "speak": "mavi",
+      "options": [
+        "سبز",
+        "آبی",
+        "سفید"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سفید» به ترکی کدام است؟",
+      "options": [
+        "beyaz",
+        "kırmızı",
+        "yeşil"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«şu» یعنی چه؟",
+      "speak": "şu",
+      "options": [
+        "آن (کمی دور)",
+        "آن (دور)",
+        "یک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یک» به ترکی کدام است؟",
+      "options": [
+        "bu",
+        "bir",
+        "o"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu bir kitap.» یعنی «این یک کتاب است.».",
+      "speak": "Bu bir kitap.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kaç yaşındasın?» یعنی «گلناز دوازده ساله است.».",
+      "speak": "Kaç yaşındasın?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سرخ»",
+      "answer": [
+        "kırmızı"
+      ]
+    }
+  ]
+}

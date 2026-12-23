@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Kira ayda ne kadar?",
+      "meaning": {
+        "fa": "کرایه ماهانه چند است؟",
+        "ps": "کرایه په میاشت کې څومره ده؟"
+      },
+      "wrong": [
+        "Kira ayda ne kadır?",
+        "Kira ayde ne kadar?"
+      ]
+    },
+    {
+      "text": "Yarın sinemaya gidelim mi?",
+      "meaning": {
+        "fa": "فردا به سینما برویم؟",
+        "ps": "سبا سینما ته لاړ شو؟"
+      },
+      "wrong": [
+        "Yarın sinemaya gidelim mı?",
+        "Yarın sinemada gidelim mi?"
+      ]
+    },
+    {
+      "text": "Randevumu iptal etmek istiyorum.",
+      "meaning": {
+        "fa": "می‌خواهم وقتم را لغو کنم.",
+        "ps": "غواړم خپل وخت لغوه کړم."
+      },
+      "wrong": [
+        "Randevumu iptal etmak istiyorum.",
+        "Randevumu iptal etmek istiyorım."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Saad Ankara'da yeni bir daire buldu.",
+      "Daire 2+1 ve metroya yakın.",
+      "Kira ayda on beş bin lira.",
+      "Ev sahibi iki kira depozito istedi.",
+      "Saad cumartesi arkadaşlarını yeni evine davet etti."
+    ],
+    "questions": [
+      {
+        "prompt": "Daire neye yakın?",
+        "options": [
+          "Metroya",
+          "Parka",
+          "Okula"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ev sahibi ne istedi?",
+        "options": [
+          "Bir kira",
+          "İki kira depozito",
+          "Hiçbir şey"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Saad kimi davet etti?",
+        "options": [
+          "Ev sahibini",
+          "Arkadaşlarını",
+          "Müdürünü"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

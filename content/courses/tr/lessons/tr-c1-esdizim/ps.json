@@ -1,0 +1,112 @@
+{
+  "title": "همځايي (eşdizimler)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ځینې کلمې تل له ځانګړي فعل سره راځي: karar vermek (پرېکړه کول)، önem taşımak (اهمیت لرل)، rol oynamak، soru sormak، dikkat çekmek (پام راګرځول).",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "karar vermek",
+      "meaning": "پرېکړه کول"
+    },
+    {
+      "emoji": "🏋️",
+      "term": "önem taşımak",
+      "meaning": "اهمیت لرل"
+    },
+    {
+      "emoji": "🎭",
+      "term": "rol oynamak",
+      "meaning": "رول لوبول"
+    },
+    {
+      "emoji": "📣",
+      "term": "dikkat çekmek",
+      "meaning": "پام راګرځول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu konu büyük önem taşıyor.",
+          "meaning": "دا موضوع ډېر اهمیت لري."
+        },
+        {
+          "text": "Aileler eğitimde önemli bir rol oynar.",
+          "meaning": "کورنۍ په زده کړه کې مهم رول لوبوي."
+        },
+        {
+          "text": "Rapor önemli bir soruna dikkat çekiyor.",
+          "meaning": "راپور یوې مهمې ستونزې ته پام راګرځوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«karar vermek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اهمیت لرل",
+      "رول لوبول",
+      "پرېکړه کول"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اهمیت لرل» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "rol oynamak",
+        "dikkat çekmek",
+        "önem taşımak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "dikkat çekmek",
+      "options": [
+        "پرېکړه کول",
+        "اهمیت لرل",
+        "پام راګرځول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu konu büyük önem taşıyor.» یعنې «کورنۍ په زده کړه کې مهم رول لوبوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu konu büyük önem taşıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rapor önemli bir soruna dikkat çekiyor.» یعنې «راپور یوې مهمې ستونزې ته پام راګرځوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Rapor önemli bir soruna dikkat çekiyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «رول لوبول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "rol oynamak"
+      ]
+    }
+  ]
+}

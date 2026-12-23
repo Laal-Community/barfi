@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: خرید، اداره و رستورانت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "fiyat",
+        "قیمت"
+      ],
+      [
+        "nüfus müdürlüğü",
+        "ادارهٔ ثبت نفوس"
+      ],
+      [
+        "menü",
+        "منیو"
+      ],
+      [
+        "pahalı",
+        "گران"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «می‌توانم منیو را بگیرم؟»",
+    "order": [
+      "Menüyü",
+      "alabilir",
+      "miyim?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«pahalı» یعنی چه؟",
+      "speak": "pahalı",
+      "options": [
+        "ارزان",
+        "گران",
+        "تخفیف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخفیف» به ترکی کدام است؟",
+      "options": [
+        "fiyat",
+        "ucuz",
+        "indirim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ikamet izni» یعنی چه؟",
+      "speak": "ikamet izni",
+      "options": [
+        "اجازهٔ اقامت",
+        "فورمهٔ درخواست",
+        "امضا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«امضا» به ترکی کدام است؟",
+      "options": [
+        "nüfus müdürlüğü",
+        "imza",
+        "başvuru formu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hesap» یعنی چه؟",
+      "speak": "hesap",
+      "options": [
+        "گارسون",
+        "بل",
+        "بخشش"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بخشش» به ترکی کدام است؟",
+      "options": [
+        "menü",
+        "bahşiş",
+        "garson"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben bir mercimek çorbası alayım.» یعنی «من یک شوربای دال می‌گیرم.».",
+      "speak": "Ben bir mercimek çorbası alayım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ceket kaç lira?» یعنی «می‌توانم با کارت پول بدهم؟».",
+      "speak": "Bu ceket kaç lira?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ادارهٔ ثبت نفوس»",
+      "answer": [
+        "nüfus müdürlüğü"
+      ]
+    }
+  ]
+}

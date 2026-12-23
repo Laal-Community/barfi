@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های T تا Z",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "T – top",
+        "T (تِه): توپ"
+      ],
+      [
+        "Ü – üzüm",
+        "Ü: انگور"
+      ],
+      [
+        "Y – yol",
+        "Y (یِه): سرک"
+      ],
+      [
+        "T – tavuk",
+        "T (تِه): مرغ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سرک خیلی دراز است.»",
+    "order": [
+      "Yol",
+      "çok",
+      "uzun."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«T – tavuk» یعنی چه؟",
+      "speak": "T – tavuk",
+      "options": [
+        "U (او): طیاره",
+        "T (تِه): مرغ",
+        "U (او): آرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«U (او): آرد» به ترکی کدام است؟",
+      "options": [
+        "T – top",
+        "U – un",
+        "U – uçak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ü – ütü» یعنی چه؟",
+      "speak": "Ü – ütü",
+      "options": [
+        "V (وِه): گلدان",
+        "V (وِه): کشتی",
+        "Ü: اتو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«V (وِه): کشتی» به ترکی کدام است؟",
+      "options": [
+        "Ü – üzüm",
+        "V – vapur",
+        "V – vazo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Y – yumurta» یعنی چه؟",
+      "speak": "Y – yumurta",
+      "options": [
+        "Z (زِه): زیتون",
+        "Y (یِه): تخم",
+        "Z (زِه): زنگ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Z (زِه): زنگ» به ترکی کدام است؟",
+      "options": [
+        "Y – yol",
+        "Z – zil",
+        "Z – zeytin"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zeytin yeşil.» یعنی «زیتون سبز است.».",
+      "speak": "Zeytin yeşil.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Uçak çok büyük.» یعنی «مرغ در باغ است.».",
+      "speak": "Uçak çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «Ü: انگور»",
+      "answer": [
+        "ü – üzüm"
+      ]
+    }
+  ]
+}

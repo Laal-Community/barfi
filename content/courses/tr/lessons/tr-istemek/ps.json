@@ -1,0 +1,112 @@
+{
+  "title": "غواړم: istemek",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "istemek = غوښتل. له نوم سره: çay istiyorum. له فعل سره بشپړ مصدر مخکې راځي: Türkçe öğrenmek istiyorum. فعل تل د جملې په پای کې وي.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "istiyorum",
+      "meaning": "غواړم"
+    },
+    {
+      "emoji": "🙅",
+      "term": "istemiyorum",
+      "meaning": "نه غواړم"
+    },
+    {
+      "emoji": "🚶",
+      "term": "gitmek istiyorum",
+      "meaning": "غواړم لاړ شم"
+    },
+    {
+      "emoji": "🛍️",
+      "term": "almak istiyorum",
+      "meaning": "غواړم واخلم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bir bardak çay istiyorum.",
+          "meaning": "یو ګیلاس چای غواړم."
+        },
+        {
+          "text": "Aida İstanbul'a gitmek istiyor.",
+          "meaning": "اېډا غواړي استانبول ته لاړه شي."
+        },
+        {
+          "text": "Ne yemek istiyorsun?",
+          "meaning": "څه غواړې وخورې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«istiyorum» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "غواړم",
+      "نه غواړم",
+      "غواړم لاړ شم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه غواړم» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gitmek istiyorum",
+        "istemiyorum",
+        "almak istiyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "almak istiyorum",
+      "options": [
+        "غواړم واخلم",
+        "غواړم",
+        "نه غواړم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir bardak çay istiyorum.» یعنې «اېډا غواړي استانبول ته لاړه شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir bardak çay istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ne yemek istiyorsun?» یعنې «څه غواړې وخورې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ne yemek istiyorsun?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غواړم لاړ شم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gitmek istiyorum"
+      ]
+    }
+  ]
+}

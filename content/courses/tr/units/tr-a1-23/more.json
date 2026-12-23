@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Dün markete gittim.",
+      "meaning": {
+        "fa": "دیروز به سوپرمارکیت رفتم.",
+        "ps": "پرون سوپرمارکېټ ته لاړم."
+      },
+      "wrong": [
+        "Dün markete gitdim.",
+        "Dün markete gideceğim."
+      ]
+    },
+    {
+      "text": "Zahra Herat'a gitti.",
+      "meaning": {
+        "fa": "زهرا به هرات رفت.",
+        "ps": "زهرا هرات ته لاړه."
+      },
+      "wrong": [
+        "Zahra Herat'a gittim.",
+        "Zahra Herat'e gitti."
+      ]
+    },
+    {
+      "text": "İki yıl önce Türkiye'ye geldim.",
+      "meaning": {
+        "fa": "دو سال پیش به ترکیه آمدم.",
+        "ps": "دوه کاله مخکې ترکیې ته راغلم."
+      },
+      "wrong": [
+        "İki yıl sonra Türkiye'ye geldim.",
+        "İki yıl önce Türkiye'ye geleceğim."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Geçen hafta Saad Ankara'ya gitti.",
+      "Trenle gitti ve yolculuk dört saat sürdü.",
+      "Ankara'da eski bir arkadaşını gördü.",
+      "Birlikte Anıtkabir'i ziyaret ettiler.",
+      "Akşam bir lokantada kebap yediler."
+    ],
+    "questions": [
+      {
+        "prompt": "Saad Ankara'ya nasıl gitti?",
+        "options": [
+          "Uçakla",
+          "Trenle",
+          "Otobüsle"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Akşam ne yediler?",
+        "options": [
+          "Balık",
+          "Çorba",
+          "Kebap"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

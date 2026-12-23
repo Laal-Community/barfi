@@ -1,0 +1,112 @@
+{
+  "title": "نوشیدنی‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با içmek (نوشیدن) بگو چه می‌نوشی: Çay içiyorum. «… ister misin?» یعنی «… می‌خواهی؟».",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "su",
+      "meaning": "آب"
+    },
+    {
+      "emoji": "🍵",
+      "term": "çay",
+      "meaning": "چای"
+    },
+    {
+      "emoji": "🥛",
+      "term": "süt",
+      "meaning": "شیر"
+    },
+    {
+      "emoji": "🧃",
+      "term": "meyve suyu",
+      "meaning": "آب میوه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Her sabah çay içiyorum.",
+          "meaning": "هر صبح چای می‌نوشم."
+        },
+        {
+          "text": "Su ister misin?",
+          "meaning": "آب می‌خواهی؟"
+        },
+        {
+          "text": "Süt çok soğuk.",
+          "meaning": "شیر خیلی سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«su» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چای",
+      "شیر",
+      "آب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چای» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "süt",
+        "meyve suyu",
+        "çay"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "meyve suyu",
+      "options": [
+        "آب میوه",
+        "آب",
+        "چای"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her sabah çay içiyorum.» یعنی «آب می‌خواهی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Her sabah çay içiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Süt çok soğuk.» یعنی «شیر خیلی سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Süt çok soğuk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "süt"
+      ]
+    }
+  ]
+}

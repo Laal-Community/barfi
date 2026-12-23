@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Saat sekiz buçuk.",
+      "meaning": {
+        "fa": "ساعت هشت و نیم است.",
+        "ps": "اته نیمې بجې دي."
+      },
+      "wrong": [
+        "Saat sekiz yarım.",
+        "Saat sekiz çeyrek."
+      ]
+    },
+    {
+      "text": "Ocakta hava çok soğuk.",
+      "meaning": {
+        "fa": "در جنوری هوا خیلی سرد است.",
+        "ps": "په جنوري کې هوا ډېره سړه ده."
+      },
+      "wrong": [
+        "Ocakte hava çok soğuk.",
+        "Ocakda hava çok soğuk."
+      ]
+    },
+    {
+      "text": "Saat kaçta kalkıyorsun?",
+      "meaning": {
+        "fa": "ساعت چند برمی‌خیزی؟",
+        "ps": "په څو بجو پاڅېږې؟"
+      },
+      "wrong": [
+        "Saat kaçte kalkıyorsun?",
+        "Saat nerede kalkıyorsun?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Bugün cumartesi.",
+      "Aida saat sekizde kalkıyor.",
+      "Saat dokuzda kahvaltı yapıyor.",
+      "Öğleden sonra arkadaşıyla parka gidiyor.",
+      "Pazartesi günü okula gidiyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Bugün hangi gün?",
+        "options": [
+          "Cuma",
+          "Cumartesi",
+          "Pazar"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aida saat kaçta kalkıyor?",
+        "options": [
+          "Yedide",
+          "Sekizde",
+          "Dokuzda"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aida pazartesi nereye gidiyor?",
+        "options": [
+          "Parka",
+          "Okula",
+          "Pazara"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

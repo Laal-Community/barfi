@@ -14,7 +14,12 @@ export interface Unit { id: string; title: string; description: string; lessons:
 export interface UnitGroup { id: string; title: string; description: string; units: number[] }
 /** One level of the course (for example English A1): its units by index and its big units (groups) by index. */
 export interface Section { id: string; level: string; title: string; description: string; units: number[]; groups: number[] }
-export interface CourseOutline { id: CourseId; name: string; speech?: string; units: Unit[]; groups: UnitGroup[]; sections: Section[] }
+export interface CourseOutline {
+  id: CourseId; name: string; speech?: string; units: Unit[]; groups: UnitGroup[]; sections: Section[];
+  /** Whether the course has real big units (course.json `groups`). Without them every chapter is its own group, so a
+   * count of groups would only repeat the count of chapters. */
+  hasGroups?: boolean;
+}
 export interface Course extends CourseOutline {
   lessons: Record<string, Lesson>;
   unitFiles: Record<string, UnitFile>;
@@ -52,7 +57,7 @@ export function getOutline(id: CourseId, lang: Lang): CourseOutline {
     const meta = metaOf(id);
     if (!meta) throw new Error(`Unknown course ${id}`);
     outlines.set(k, {
-      id, name: meta.name[lang], speech: meta.speech,
+      id, name: meta.name[lang], speech: meta.speech, hasGroups: !!meta.groups?.length,
       units: meta.units.map((u) => ({ id: u.id, title: u.title[lang], description: u.description[lang], lessons: u.lessons })),
       groups: meta.groups
         ? meta.groups.map((g) => ({ id: g.id, title: g.title[lang], description: g.description[lang], units: g.units.map((id) => meta.units.findIndex((u) => u.id === id)) }))
@@ -108,19 +113,20 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
   return pending.get(k)!;
 }
 
-export const COURSE_IDS: CourseId[] = ["code", "en", "de"];
+export const COURSE_IDS: CourseId[] = ["code", "en", "de", "tr"];
 /** The courses a learner picks between (English includes its A0 part). */
 export const PICK_COURSES: CourseId[] = COURSE_IDS;
 /** A saved course id as a course today: the old separate A0 course ("abc") is now the start of English; the old DSA
  * course is part of programming, and the data science course ("ds", removed) moved its learners to programming. */
 export const asCourse = (id: string): CourseId => (id === "abc" ? "en" : id === "dsa" || id === "ds" ? "code" : (COURSE_IDS as string[]).includes(id) ? (id as CourseId) : "code");
-/** Courses that teach a language (English, German): read aloud, with sentences, listening, speaking and words learned. */
-export const LANGUAGE_COURSES: readonly CourseId[] = ["en", "de"];
+/** Courses that teach a language (English, German, Turkish): read aloud, with sentences, listening, speaking and words learned. */
+export const LANGUAGE_COURSES: readonly CourseId[] = ["en", "de", "tr"];
 export const isLanguageCourse = (id: string): boolean => (LANGUAGE_COURSES as readonly string[]).includes(id);
 /** The language a course teaches, by name in Dari and Pashto ("انگلیسی", "آلمانی"), for prompts such as «به … بنویس». */
 export const LANGUAGE_NAME: Partial<Record<CourseId, Record<Lang, string>>> = {
   en: { fa: "انگلیسی", ps: "انګلیسي" },
   de: { fa: "آلمانی", ps: "الماني" },
+  tr: { fa: "ترکی", ps: "ترکي" },
 };
 /** The big unit (group) a chapter belongs to. */
 export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));

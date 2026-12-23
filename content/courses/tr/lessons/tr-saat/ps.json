@@ -1,0 +1,112 @@
+{
+  "title": "څو بجې دي؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته Saat kaç? ځواب: Saat sekiz (اته بجې). «نیم» = buçuk: sekiz buçuk. د یو کار د وخت لپاره ووایه Saat kaçta? او ځواب: sekizde.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Saat kaç",
+      "meaning": "څو بجې دي"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "saat",
+      "meaning": "ساعت"
+    },
+    {
+      "emoji": "🌓",
+      "term": "buçuk",
+      "meaning": "نیم"
+    },
+    {
+      "emoji": "🕒",
+      "term": "çeyrek",
+      "meaning": "پاو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Saat sekiz.",
+          "meaning": "اته بجې دي."
+        },
+        {
+          "text": "Saat sekiz buçuk.",
+          "meaning": "اته نیمې بجې دي."
+        },
+        {
+          "text": "Pardon, saat kaç?",
+          "meaning": "بښنه غواړم، څو بجې دي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Saat kaç» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ساعت",
+      "نیم",
+      "څو بجې دي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساعت» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "buçuk",
+        "saat",
+        "çeyrek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çeyrek",
+      "options": [
+        "څو بجې دي",
+        "ساعت",
+        "پاو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saat sekiz.» یعنې «اته نیمې بجې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saat sekiz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pardon, saat kaç?» یعنې «بښنه غواړم، څو بجې دي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Pardon, saat kaç?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نیم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "buçuk"
+      ]
+    }
+  ]
+}

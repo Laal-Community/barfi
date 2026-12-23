@@ -1,0 +1,112 @@
+{
+  "title": "خبر او راپور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د خبر ژبه ډېری وخت مجهوله وي او -dı او -mış کاروي: açıklandı (اعلان شو)، yaralanmış. سرچینه: ... göre (د ... له مخې). مهم ټکي: açıklama، iddia، gelişme.",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "haber",
+      "meaning": "خبر"
+    },
+    {
+      "emoji": "📢",
+      "term": "açıklama",
+      "meaning": "اعلامیه، څرګندونه"
+    },
+    {
+      "emoji": "📊",
+      "term": "habere göre",
+      "meaning": "د خبر له مخې"
+    },
+    {
+      "emoji": "📈",
+      "term": "gelişme",
+      "meaning": "پرمختګ، نوې پېښه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Habere göre yarın kar yağacak.",
+          "meaning": "د خبر له مخې سبا واوره اوري."
+        },
+        {
+          "text": "Bakanlık yeni bir açıklama yaptı.",
+          "meaning": "وزارت یوه نوې اعلامیه خپره کړه."
+        },
+        {
+          "text": "Kazada üç kişi yaralanmış.",
+          "meaning": "(ویل کېږي) په پېښه کې درې کسان ټپیان شوي دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«haber» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خبر",
+      "اعلامیه، څرګندونه",
+      "د خبر له مخې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اعلامیه، څرګندونه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "habere göre",
+        "açıklama",
+        "gelişme"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gelişme",
+      "options": [
+        "خبر",
+        "پرمختګ، نوې پېښه",
+        "اعلامیه، څرګندونه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Habere göre yarın kar yağacak.» یعنې «وزارت یوه نوې اعلامیه خپره کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Habere göre yarın kar yağacak.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kazada üç kişi yaralanmış.» یعنې «(ویل کېږي) په پېښه کې درې کسان ټپیان شوي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kazada üç kişi yaralanmış.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د خبر له مخې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "habere göre"
+      ]
+    }
+  ]
+}

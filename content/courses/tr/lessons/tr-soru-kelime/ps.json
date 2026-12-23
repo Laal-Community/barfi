@@ -1,0 +1,112 @@
+{
+  "title": "پوښتنیزې کلمې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پوښتنیزه کلمه معمولاً له فعل مخکې راځي او فعل بیا هم په پای کې وي: Nerede yaşıyorsun? له پوښتنیزې کلمې سره نور mı ته اړتیا نشته.",
+  "concept": [
+    {
+      "emoji": "🤔",
+      "term": "ne",
+      "meaning": "څه"
+    },
+    {
+      "emoji": "📍",
+      "term": "nerede",
+      "meaning": "چېرته"
+    },
+    {
+      "emoji": "⏳",
+      "term": "ne zaman",
+      "meaning": "کله"
+    },
+    {
+      "emoji": "🧑",
+      "term": "kim",
+      "meaning": "څوک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Adın ne?",
+          "meaning": "نوم دې څه دی؟"
+        },
+        {
+          "text": "Ne zaman geliyorsun?",
+          "meaning": "کله راځې؟"
+        },
+        {
+          "text": "Kitap nerede?",
+          "meaning": "کتاب چېرته دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ne» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څه",
+      "چېرته",
+      "کله"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چېرته» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ne zaman",
+        "nerede",
+        "kim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kim",
+      "options": [
+        "څوک",
+        "څه",
+        "چېرته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adın ne?» یعنې «کله راځې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Adın ne?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap nerede?» یعنې «کتاب چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitap nerede?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ne zaman"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "دلیل راوړل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د دلیلونو ترتیب: ilk olarak، ikinci olarak، son olarak. مقابله: öte yandan، bununla birlikte (سره له دې). بېلګه: örneğin، söz gelimi. د بل نظر ردول: Her ne kadar ... -se de ... (که څه هم ... خو ...).",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "ilk olarak",
+      "meaning": "لومړی"
+    },
+    {
+      "emoji": "↔️",
+      "term": "öte yandan",
+      "meaning": "له بلې خوا"
+    },
+    {
+      "emoji": "🧩",
+      "term": "bununla birlikte",
+      "meaning": "سره له دې هم"
+    },
+    {
+      "emoji": "🔎",
+      "term": "örneğin",
+      "meaning": "د بېلګې په توګه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İlk olarak, eğitim herkesin hakkıdır.",
+          "meaning": "لومړی، زده کړه د هر چا حق دی."
+        },
+        {
+          "text": "Her ne kadar pahalı olsa da bu yatırım gerekli.",
+          "meaning": "که څه هم ګرانه ده، خو دا پانګونه اړینه ده."
+        },
+        {
+          "text": "Öte yandan bazı riskler de var.",
+          "meaning": "له بلې خوا ځینې خطرونه هم شته."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ilk olarak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "له بلې خوا",
+      "لومړی",
+      "سره له دې هم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«له بلې خوا» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bununla birlikte",
+        "örneğin",
+        "öte yandan"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "örneğin",
+      "options": [
+        "د بېلګې په توګه",
+        "لومړی",
+        "له بلې خوا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İlk olarak, eğitim herkesin hakkıdır.» یعنې «که څه هم ګرانه ده، خو دا پانګونه اړینه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İlk olarak, eğitim herkesin hakkıdır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öte yandan bazı riskler de var.» یعنې «له بلې خوا ځینې خطرونه هم شته.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Öte yandan bazı riskler de var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «سره له دې هم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bununla birlikte"
+      ]
+    }
+  ]
+}

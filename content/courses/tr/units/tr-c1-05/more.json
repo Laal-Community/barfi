@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Gündemin ilk maddesiyle başlayalım.",
+      "meaning": {
+        "fa": "با اولین مادهٔ اجندا شروع کنیم.",
+        "ps": "د اجنډا له لومړي ټکي پیل وکړو."
+      },
+      "wrong": [
+        "Gündemin ilk maddesine başlayalım.",
+        "Gündemin ilk maddeyle başlayalım."
+      ]
+    },
+    {
+      "text": "Bir orta yol bulalım.",
+      "meaning": {
+        "fa": "یک راه میانه پیدا کنیم.",
+        "ps": "یوه منځنۍ لاره پیدا کړو."
+      },
+      "wrong": [
+        "Bir orta yolu bulalım.",
+        "Bir orta yolda bulalım."
+      ]
+    },
+    {
+      "text": "Grafikte görüldüğü gibi satışlar arttı.",
+      "meaning": {
+        "fa": "همان‌طور که در نمودار دیده می‌شود، فروش زیاد شد.",
+        "ps": "لکه څنګه چې په ګراف کې لیدل کېږي، پلور زیات شو."
+      },
+      "wrong": [
+        "Grafikte gördüğü gibi satışlar arttı.",
+        "Grafikte görüldüğü gibi satışlar arttık."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Barfi Ltd. İstanbul'daki bir tedarikçiyle fiyat görüşmesi yaptı.",
+      "Tedarikçi ilk teklifinde yüzde beş indirim önerdi.",
+      "Farid, siparişi iki katına çıkarırlarsa yüzde on indirim istedi.",
+      "Uzun bir görüşmeden sonra iki taraf yüzde sekizde uzlaştı."
+    ],
+    "questions": [
+      {
+        "prompt": "Tedarikçi nerede?",
+        "options": [
+          "Ankara'da",
+          "İstanbul'da",
+          "Kabil'de"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "İlk teklifteki indirim neydi?",
+        "options": [
+          "Yüzde beş",
+          "Yüzde on",
+          "Yüzde sekiz"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sonunda hangi indirimde anlaştılar?",
+        "options": [
+          "Yüzde beş",
+          "Yüzde on",
+          "Yüzde sekiz"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

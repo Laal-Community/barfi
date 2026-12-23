@@ -1,0 +1,112 @@
+{
+  "title": "ایمیل رسمی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شروع: Sayın Ahmet Bey / Sayın Ayşe Hanım (Bey و Hanım بعد از نام می‌آیند). پایان: Saygılarımla. در متن رسمی siz و فعل‌های مؤدبانه: rica ederim، ekte bulabilirsiniz.",
+  "concept": [
+    {
+      "emoji": "✉️",
+      "term": "Sayın",
+      "meaning": "محترم (در نامه)"
+    },
+    {
+      "emoji": "📎",
+      "term": "ekte",
+      "meaning": "در پیوست"
+    },
+    {
+      "emoji": "🙏",
+      "term": "rica ederim",
+      "meaning": "خواهش می‌کنم"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Saygılarımla",
+      "meaning": "با احترام"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Özgeçmişimi ekte bulabilirsiniz.",
+          "meaning": "سوانحم را در پیوست می‌یابید."
+        },
+        {
+          "text": "Kısa bir cevap rica ederim.",
+          "meaning": "خواهش می‌کنم کوتاه جواب بدهید."
+        },
+        {
+          "text": "Yardımınız için çok teşekkür ederim.",
+          "meaning": "از کمک شما خیلی تشکر می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Sayın» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در پیوست",
+      "محترم (در نامه)",
+      "خواهش می‌کنم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«در پیوست» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ekte",
+        "rica ederim",
+        "Saygılarımla"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Saygılarımla",
+      "options": [
+        "محترم (در نامه)",
+        "با احترام",
+        "در پیوست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Özgeçmişimi ekte bulabilirsiniz.» یعنی «خواهش می‌کنم کوتاه جواب بدهید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Özgeçmişimi ekte bulabilirsiniz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yardımınız için çok teşekkür ederim.» یعنی «از کمک شما خیلی تشکر می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yardımınız için çok teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خواهش می‌کنم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "rica ederim"
+      ]
+    }
+  ]
+}

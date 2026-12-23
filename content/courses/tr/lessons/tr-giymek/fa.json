@@ -1,0 +1,112 @@
+{
+  "title": "پوشیدن: giymek و takmak",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "giymek برای لباس است (ceket giyiyorum). برای کلاه، عینک و ساعت takmak می‌گوییم (şapka takıyorum). «از تن کشیدن» = çıkarmak.",
+  "concept": [
+    {
+      "emoji": "🧥",
+      "term": "giymek",
+      "meaning": "پوشیدن"
+    },
+    {
+      "emoji": "👟",
+      "term": "çıkarmak",
+      "meaning": "از تن کشیدن"
+    },
+    {
+      "emoji": "🧢",
+      "term": "takmak",
+      "meaning": "به سر یا چشم کردن (کلاه، عینک)"
+    },
+    {
+      "emoji": "🥶",
+      "term": "üşümek",
+      "meaning": "سردی خوردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kışın kalın ceket giyiyorum.",
+          "meaning": "در زمستان کرتی ضخیم می‌پوشم."
+        },
+        {
+          "text": "Lütfen ayakkabılarını çıkar.",
+          "meaning": "لطفاً بوت‌هایت را بکش."
+        },
+        {
+          "text": "Saad şapka takıyor çünkü üşüyor.",
+          "meaning": "سعد کلاه می‌گذارد چون سردش است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«giymek» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "از تن کشیدن",
+      "پوشیدن",
+      "به سر یا چشم کردن (کلاه، عینک)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«از تن کشیدن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "takmak",
+        "çıkarmak",
+        "üşümek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "üşümek",
+      "options": [
+        "سردی خوردن",
+        "پوشیدن",
+        "از تن کشیدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kışın kalın ceket giyiyorum.» یعنی «لطفاً بوت‌هایت را بکش.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kışın kalın ceket giyiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad şapka takıyor çünkü üşüyor.» یعنی «سعد کلاه می‌گذارد چون سردش است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Saad şapka takıyor çünkü üşüyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «به سر یا چشم کردن (کلاه، عینک)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "takmak"
+      ]
+    }
+  ]
+}

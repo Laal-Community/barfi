@@ -1,0 +1,112 @@
+{
+  "title": "سلام و خداحافظ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Merhaba یعنی سلام. Günaydın برای صبح و İyi akşamlar برای شام است. هنگام رفتن، کسی که می‌رود Hoşça kal می‌گوید و کسی که می‌ماند Güle güle.",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Merhaba",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Günaydın",
+      "meaning": "صبح بخیر"
+    },
+    {
+      "emoji": "🌆",
+      "term": "İyi akşamlar",
+      "meaning": "شام بخیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Hoşça kal",
+      "meaning": "خداحافظ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Merhaba, ben Farid.",
+          "meaning": "سلام، من فرید هستم."
+        },
+        {
+          "text": "Günaydın, Zahra Hanım!",
+          "meaning": "صبح بخیر، زهرا خانم!"
+        },
+        {
+          "text": "Hoşça kal, yarın görüşürüz!",
+          "meaning": "خداحافظ، فردا می‌بینیمت!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Merhaba» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صبح بخیر",
+      "سلام",
+      "شام بخیر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صبح بخیر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Günaydın",
+        "İyi akşamlar",
+        "Hoşça kal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hoşça kal",
+      "options": [
+        "خداحافظ",
+        "سلام",
+        "صبح بخیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Farid.» یعنی «صبح بخیر، زهرا خانم!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Merhaba, ben Farid.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hoşça kal, yarın görüşürüz!» یعنی «خداحافظ، فردا می‌بینیمت!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hoşça kal, yarın görüşürüz!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شام بخیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "iyi akşamlar"
+      ]
+    }
+  ]
+}

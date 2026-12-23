@@ -1,0 +1,112 @@
+{
+  "title": "ښوونځی، روغتون او تمځای",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ښار ځایونه ووایه. «yanında» یعنې تر څنګ او «karşısında» یعنې مخامخ: Okul caminin yanında. otogar د ښارونو ترمنځ د بسونو تمځای دی.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "okul",
+      "meaning": "ښوونځی"
+    },
+    {
+      "emoji": "🛒",
+      "term": "market",
+      "meaning": "سوپرمارکېټ"
+    },
+    {
+      "emoji": "🏥",
+      "term": "hastane",
+      "meaning": "روغتون"
+    },
+    {
+      "emoji": "🚌",
+      "term": "otogar",
+      "meaning": "د بسونو تمځای"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Okul caminin yanında.",
+          "meaning": "ښوونځی د جومات تر څنګ دی."
+        },
+        {
+          "text": "Hastane bankanın karşısında.",
+          "meaning": "روغتون د بانک مخامخ دی."
+        },
+        {
+          "text": "Market evimize çok yakın.",
+          "meaning": "سوپرمارکېټ زموږ کور ته ډېر نږدې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okul» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سوپرمارکېټ",
+      "ښوونځی",
+      "روغتون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوپرمارکېټ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "market",
+        "hastane",
+        "otogar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "otogar",
+      "options": [
+        "ښوونځی",
+        "د بسونو تمځای",
+        "سوپرمارکېټ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Okul caminin yanında.» یعنې «روغتون د بانک مخامخ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Okul caminin yanında.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Market evimize çok yakın.» یعنې «سوپرمارکېټ زموږ کور ته ډېر نږدې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Market evimize çok yakın.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «روغتون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hastane"
+      ]
+    }
+  ]
+}

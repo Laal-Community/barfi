@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: نرم، دقیق او مؤدب",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "bildiğim kadarıyla",
+        "تر کومه ځایه چې زه پوهېږم"
+      ],
+      [
+        "asıl",
+        "اصلي، تر ټولو مهم"
+      ],
+      [
+        "haklısınız, ancak",
+        "تاسو سم وایئ، خو"
+      ],
+      [
+        "görünüyor",
+        "داسې ښکاري"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «تاسو سم وایئ، خو باید لګښت هم په پام کې ونیسو.»",
+    "order": [
+      "Haklısınız,",
+      "ancak",
+      "maliyeti",
+      "de",
+      "düşünmeliyiz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«görünüyor» څه مانا لري؟",
+      "speak": "görünüyor",
+      "options": [
+        "داسې ښکاري",
+        "کېدای شي",
+        "باید داسې وي (اټکل)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باید داسې وي (اټکل)» ته په ترکي کې څه وایي؟",
+      "options": [
+        "olsa gerek",
+        "bildiğim kadarıyla",
+        "olabilir"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«özellikle» څه مانا لري؟",
+      "speak": "özellikle",
+      "options": [
+        "په ځانګړي ډول",
+        "پخپله، شخصاً",
+        "هرومرو، بې شکه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هرومرو، بې شکه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "asıl",
+        "bizzat",
+        "kesinlikle"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öneride bulunmak» څه مانا لري؟",
+      "speak": "öneride bulunmak",
+      "options": [
+        "وړاندیز کول (رسمي)",
+        "ښايي هم",
+        "بیا کتل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیا کتل» ته په ترکي کې څه وایي؟",
+      "options": [
+        "haklısınız, ancak",
+        "belki de",
+        "yeniden gözden geçirmek"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir öneride bulunabilir miyim?» یعنې «یو وړاندیز کولای شم؟».",
+      "speak": "Bir öneride bulunabilir miyim?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildiğim kadarıyla toplantı ertelendi.» یعنې «دا توپیر کېدای شي له اقتصادي لاملونو راولاړ وي.».",
+      "speak": "Bildiğim kadarıyla toplantı ertelendi.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اصلي، تر ټولو مهم»",
+      "answer": [
+        "asıl"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۰ تر ۱۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sıfır (۰)، bir (۱)، iki (۲)، üç (۳)، dört (۴)، beş (۵)، altı (۶)، yedi (۷)، sekiz (۸)، dokuz (۹)، on (۱۰). له شمېرې وروسته نوم جمع کېږي نه: iki kitap (دوه کتابه)، نه iki kitaplar.",
+  "concept": [
+    {
+      "emoji": "0️⃣",
+      "term": "sıfır",
+      "meaning": "صفر"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "bir",
+      "meaning": "یو"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "beş",
+      "meaning": "پنځه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "on",
+      "meaning": "لس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İki kardeşim var.",
+          "meaning": "زه دوه وروڼه او خویندې لرم."
+        },
+        {
+          "text": "Ben on yaşındayım.",
+          "meaning": "زه لس کلن یم."
+        },
+        {
+          "text": "Bir, iki, üç!",
+          "meaning": "یو، دوه، درې!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sıfır» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یو",
+      "صفر",
+      "پنځه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یو» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bir",
+        "beş",
+        "on"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "on",
+      "options": [
+        "صفر",
+        "یو",
+        "لس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İki kardeşim var.» یعنې «زه لس کلن یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İki kardeşim var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir, iki, üç!» یعنې «یو، دوه، درې!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir, iki, üç!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پنځه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "beş"
+      ]
+    }
+  ]
+}

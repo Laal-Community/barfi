@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: د اونۍ پای او پلان",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "hafta sonu",
+        "د اونۍ پای"
+      ],
+      [
+        "alo",
+        "هلو"
+      ],
+      [
+        "yarın",
+        "سبا"
+      ],
+      [
+        "cumartesi",
+        "شنبه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «سبا به ازمیر ته لاړ شم.»",
+    "order": [
+      "Yarın",
+      "İzmir'e",
+      "gideceğim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«cumartesi» څه مانا لري؟",
+      "speak": "cumartesi",
+      "options": [
+        "یکشنبه",
+        "شنبه",
+        "مېله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مېله» ته په ترکي کې څه وایي؟",
+      "options": [
+        "piknik",
+        "hafta sonu",
+        "pazar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«mesaj» څه مانا لري؟",
+      "speak": "mesaj",
+      "options": [
+        "پیغام",
+        "شمېره",
+        "زنګ وهل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زنګ وهل» ته په ترکي کې څه وایي؟",
+      "options": [
+        "aramak",
+        "alo",
+        "numara"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gelecek hafta» څه مانا لري؟",
+      "speak": "gelecek hafta",
+      "options": [
+        "راتلونکې اونۍ",
+        "زه به لاړ شم",
+        "زه به یې وکړم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زه به یې وکړم» ته په ترکي کې څه وایي؟",
+      "options": [
+        "yarın",
+        "gideceğim",
+        "yapacağım"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gelecek hafta ne yapacaksın?» یعنې «راتلونکې اونۍ به څه کوې؟».",
+      "speak": "Gelecek hafta ne yapacaksın?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hafta sonu ailemle pikniğe gidiyorum.» یعنې «شنبه څه کوې؟».",
+      "speak": "Hafta sonu ailemle pikniğe gidiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هلو»",
+      "answer": [
+        "alo"
+      ]
+    }
+  ]
+}

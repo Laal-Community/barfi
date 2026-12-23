@@ -1,0 +1,112 @@
+{
+  "title": "بیمه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکیه کې د اوسېدو اجازې لپاره اکثره روغتیايي بیمه اړینه ده. څوک چې رسمي کار لري د SGK له لارې بیمه وي. «Sigortam var» یعنې بیمه لرم. poliçe د بیمې سند دی.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "sigorta",
+      "meaning": "بیمه"
+    },
+    {
+      "emoji": "🏥",
+      "term": "sağlık sigortası",
+      "meaning": "روغتیايي بیمه"
+    },
+    {
+      "emoji": "📃",
+      "term": "poliçe",
+      "meaning": "د بیمې سند"
+    },
+    {
+      "emoji": "📆",
+      "term": "aylık ödeme",
+      "meaning": "میاشتنۍ ورکړه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Sağlık sigortanız var mı?",
+          "meaning": "روغتیايي بیمه لرئ؟"
+        },
+        {
+          "text": "Sigorta ayda ne kadar?",
+          "meaning": "بیمه په میاشت کې څومره ده؟"
+        },
+        {
+          "text": "Poliçemi e-postayla gönderdiler.",
+          "meaning": "زما د بیمې سند یې په برېښنالیک ولېږه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sigorta» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "روغتیايي بیمه",
+      "بیمه",
+      "د بیمې سند"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«روغتیايي بیمه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "poliçe",
+        "aylık ödeme",
+        "sağlık sigortası"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "aylık ödeme",
+      "options": [
+        "میاشتنۍ ورکړه",
+        "بیمه",
+        "روغتیايي بیمه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sağlık sigortanız var mı?» یعنې «بیمه په میاشت کې څومره ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sağlık sigortanız var mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Poliçemi e-postayla gönderdiler.» یعنې «زما د بیمې سند یې په برېښنالیک ولېږه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Poliçemi e-postayla gönderdiler.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د بیمې سند»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "poliçe"
+      ]
+    }
+  ]
+}

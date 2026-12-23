@@ -31,7 +31,7 @@ export const ProgressSchema = z.object({
   language: z.enum(["fa", "ps"]).nullable().default(null),
   // The DSA course is now part of the programming course and the data science course ("ds") was removed: old progress
   // that pointed at either opens programming. The A0 English course ("abc") is the start of English.
-  course: z.preprocess((v) => (v === "dsa" || v === "ds" ? "code" : v === "abc" ? "en" : v), z.enum(["code", "en", "de"]).catch("code").default("code")),
+  course: z.preprocess((v) => (v === "dsa" || v === "ds" ? "code" : v === "abc" ? "en" : v), z.enum(["code", "en", "de", "tr"]).catch("code").default("code")),
   completed: z.array(z.string().max(120)).max(5000).default([]),
   xp: count.default(0),
   streak: z.object({ count, last: day }).default({ count: 0, last: "" }),

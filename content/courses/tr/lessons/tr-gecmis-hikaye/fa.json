@@ -1,0 +1,112 @@
+{
+  "title": "قصهٔ گذشته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "قصه‌ای که خودت دیده‌ای با -dı گفته می‌شود. -ken یعنی «وقتی که»: çocukken (وقتی کودک بودم). برای ترتیب: önce، sonra، en sonunda.",
+  "concept": [
+    {
+      "emoji": "➡️",
+      "term": "sonra",
+      "meaning": "بعد"
+    },
+    {
+      "emoji": "👶",
+      "term": "çocukken",
+      "meaning": "وقتی کودک بودم"
+    },
+    {
+      "emoji": "📖",
+      "term": "bir gün",
+      "meaning": "یک روز"
+    },
+    {
+      "emoji": "🏁",
+      "term": "en sonunda",
+      "meaning": "در آخر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Çocukken Herat'ta yaşadım.",
+          "meaning": "وقتی کودک بودم در هرات زندگی کردم."
+        },
+        {
+          "text": "Bir gün eski bir arkadaşımı gördüm.",
+          "meaning": "یک روز یک دوست قدیمی‌ام را دیدم."
+        },
+        {
+          "text": "Sonra birlikte çay içtik.",
+          "meaning": "بعد با هم چای نوشیدیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sonra» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "وقتی کودک بودم",
+      "یک روز",
+      "بعد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وقتی کودک بودم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "çocukken",
+        "bir gün",
+        "en sonunda"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "en sonunda",
+      "options": [
+        "بعد",
+        "وقتی کودک بودم",
+        "در آخر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çocukken Herat'ta yaşadım.» یعنی «یک روز یک دوست قدیمی‌ام را دیدم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çocukken Herat'ta yaşadım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sonra birlikte çay içtik.» یعنی «بعد با هم چای نوشیدیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sonra birlikte çay içtik.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «یک روز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bir gün"
+      ]
+    }
+  ]
+}

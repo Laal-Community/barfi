@@ -1,0 +1,112 @@
+{
+  "title": "مادرم، پدرت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پسوند ملکی به آخر اسم می‌چسبد: -(ı)m (ـم)، -(ı)n (ـت)، -(s)ı (ـش)، -(ı)mız (ـمان)، -(ı)nız (ـتان)، -ları (ـشان). anne → annem، baba → baban، nine → ninesi، dede → dedemiz. ضمیر (benim، senin، onun) را برای تأکید می‌آورند.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "annem",
+      "meaning": "مادرم"
+    },
+    {
+      "emoji": "👨",
+      "term": "baban",
+      "meaning": "پدرت"
+    },
+    {
+      "emoji": "👵",
+      "term": "ninesi",
+      "meaning": "مادرکلانِ او"
+    },
+    {
+      "emoji": "👴",
+      "term": "dedemiz",
+      "meaning": "پدرکلانِ ما"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Senin baban doktor mu?",
+          "meaning": "آیا پدرت داکتر است؟"
+        },
+        {
+          "text": "Dedemiz Kabil'de yaşıyor.",
+          "meaning": "پدرکلان ما در کابل زندگی می‌کند."
+        },
+        {
+          "text": "Onun adı Aida.",
+          "meaning": "نام او آیدا است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«annem» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پدرت",
+      "مادرم",
+      "مادرکلانِ او"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پدرت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "baban",
+        "ninesi",
+        "dedemiz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "dedemiz",
+      "options": [
+        "پدرکلانِ ما",
+        "مادرم",
+        "پدرت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Senin baban doktor mu?» یعنی «پدرکلان ما در کابل زندگی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Senin baban doktor mu?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Onun adı Aida.» یعنی «نام او آیدا است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Onun adı Aida.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مادرکلانِ او»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ninesi"
+      ]
+    }
+  ]
+}

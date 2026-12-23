@@ -41,7 +41,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ښار» په الماني کوم دی؟",
+      "prompt": "«ښار» ته په الماني کې څه وایي؟",
       "options": [
         "Afghanistan",
         "die Stadt",
@@ -62,7 +62,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«هجې کول» په الماني کوم دی؟",
+      "prompt": "«هجې کول» ته په الماني کې څه وایي؟",
       "options": [
         "buchstabieren",
         "der Vorname",
@@ -83,7 +83,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«اغلې» په الماني کوم دی؟",
+      "prompt": "«اغلې» ته په الماني کې څه وایي؟",
       "options": [
         "Frau",
         "du",

@@ -45,7 +45,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ولسواکي» په الماني کوم دی؟",
+      "prompt": "«ولسواکي» ته په الماني کې څه وایي؟",
       "options": [
         "die Wahl",
         "die Gleichberechtigung",
@@ -66,7 +66,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«نسخه» په الماني کوم دی؟",
+      "prompt": "«نسخه» ته په الماني کې څه وایي؟",
       "options": [
         "der Hausarzt",
         "das Rezept",
@@ -87,7 +87,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«د والدینو غونډه» په الماني کوم دی؟",
+      "prompt": "«د والدینو غونډه» ته په الماني کې څه وایي؟",
       "options": [
         "der Elternabend",
         "die Kita",

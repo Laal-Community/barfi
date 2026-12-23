@@ -1,0 +1,112 @@
+{
+  "title": "وقت گرفتن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وقت گرفتن: Randevu almak istiyorum. «Müsait misiniz?» یعنی وقت دارید؟ لغو: iptal etmek؛ عقب انداختن: ertelemek. مفعول معین -i می‌گیرد: randevuyu، randevumu.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "randevu",
+      "meaning": "وقت ملاقات"
+    },
+    {
+      "emoji": "🟢",
+      "term": "müsait",
+      "meaning": "وقت آزاد"
+    },
+    {
+      "emoji": "❌",
+      "term": "iptal etmek",
+      "meaning": "لغو کردن"
+    },
+    {
+      "emoji": "⏩",
+      "term": "ertelemek",
+      "meaning": "عقب انداختن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Pazartesi için randevu almak istiyorum.",
+          "meaning": "برای دوشنبه وقت می‌خواهم."
+        },
+        {
+          "text": "Salı günü müsait misiniz?",
+          "meaning": "روز سه‌شنبه وقت دارید؟"
+        },
+        {
+          "text": "Randevumu iptal etmek istiyorum.",
+          "meaning": "می‌خواهم وقتم را لغو کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«randevu» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "وقت ملاقات",
+      "وقت آزاد",
+      "لغو کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وقت آزاد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "iptal etmek",
+        "ertelemek",
+        "müsait"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ertelemek",
+      "options": [
+        "عقب انداختن",
+        "وقت ملاقات",
+        "وقت آزاد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pazartesi için randevu almak istiyorum.» یعنی «روز سه‌شنبه وقت دارید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Pazartesi için randevu almak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Randevumu iptal etmek istiyorum.» یعنی «می‌خواهم وقتم را لغو کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Randevumu iptal etmek istiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «لغو کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "iptal etmek"
+      ]
+    }
+  ]
+}

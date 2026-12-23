@@ -1,0 +1,112 @@
+{
+  "title": "گیلاس، بشقاب، قاشق",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ظرف‌های آشپزخانه. mutfak یعنی آشپزخانه. وقتی پسوند می‌آید، k آخر کلمه گاهی ğ می‌شود: bardak ← bardağım.",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "bardak",
+      "meaning": "گیلاس"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "tabak",
+      "meaning": "بشقاب"
+    },
+    {
+      "emoji": "🥄",
+      "term": "kaşık",
+      "meaning": "قاشق"
+    },
+    {
+      "emoji": "🔪",
+      "term": "bıçak",
+      "meaning": "کارد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bardak dolu.",
+          "meaning": "گیلاس پُر است."
+        },
+        {
+          "text": "Tabak mutfakta.",
+          "meaning": "بشقاب در آشپزخانه است."
+        },
+        {
+          "text": "Bana bir kaşık lazım.",
+          "meaning": "من یک قاشق لازم دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bardak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بشقاب",
+      "قاشق",
+      "گیلاس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بشقاب» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kaşık",
+        "tabak",
+        "bıçak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bıçak",
+      "options": [
+        "گیلاس",
+        "بشقاب",
+        "کارد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bardak dolu.» یعنی «بشقاب در آشپزخانه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bardak dolu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bana bir kaşık lazım.» یعنی «من یک قاشق لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bana bir kaşık lazım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قاشق»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kaşık"
+      ]
+    }
+  ]
+}

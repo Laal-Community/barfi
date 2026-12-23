@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Kitap masada.",
+      "meaning": {
+        "fa": "کتاب روی میز است.",
+        "ps": "کتاب پر مېز دی."
+      },
+      "wrong": [
+        "Kitap masade.",
+        "Kitap masata."
+      ]
+    },
+    {
+      "text": "Annem mutfakta.",
+      "meaning": {
+        "fa": "مادرم در آشپزخانه است.",
+        "ps": "مور مې په پخلنځي کې ده."
+      },
+      "wrong": [
+        "Annem mutfakda.",
+        "Annem mutfakte."
+      ]
+    },
+    {
+      "text": "Evde üç oda var.",
+      "meaning": {
+        "fa": "در خانه سه اتاق است.",
+        "ps": "په کور کې درې کوټې دي."
+      },
+      "wrong": [
+        "Evde üç odalar var.",
+        "Evda üç oda var."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Burası bizim evimiz.",
+      "Evimiz Herat'ta.",
+      "Evde üç oda, bir mutfak ve bir banyo var.",
+      "Benim odam küçük ama güzel.",
+      "Odamda bir masa ve bir dolap var.",
+      "Bahçede büyük bir ağaç var."
+    ],
+    "questions": [
+      {
+        "prompt": "Ev nerede?",
+        "options": [
+          "Kabil'de",
+          "Herat'ta",
+          "Ankara'da"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Evde kaç oda var?",
+        "options": [
+          "İki",
+          "Üç",
+          "Dört"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Bahçede ne var?",
+        "options": [
+          "Bir masa",
+          "Bir ağaç",
+          "Bir dolap"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

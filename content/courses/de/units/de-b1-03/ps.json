@@ -45,7 +45,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«معاش» په الماني کوم دی؟",
+      "prompt": "«معاش» ته په الماني کې څه وایي؟",
       "options": [
         "das Gehalt",
         "die Bewerbung",
@@ -66,7 +66,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«په درنښت» په الماني کوم دی؟",
+      "prompt": "«په درنښت» ته په الماني کې څه وایي؟",
       "options": [
         "Mit freundlichen Grüßen",
         "Sehr geehrte Damen und Herren",
@@ -87,7 +87,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«نوره زده کړه» په الماني کوم دی؟",
+      "prompt": "«نوره زده کړه» ته په الماني کې څه وایي؟",
       "options": [
         "das Ziel",
         "die Weiterbildung",

@@ -1,0 +1,112 @@
+{
+  "title": "تر ټولو لوی او تر ټولو ښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "تر ټولو: en + صفت: en büyük (تر ټولو لوی). en هېڅکله نه بدلېږي. «… -in en …» یعنې د … تر ټولو …: Türkiye'nin en büyük şehri.",
+  "concept": [
+    {
+      "emoji": "🏙️",
+      "term": "en büyük",
+      "meaning": "تر ټولو لوی"
+    },
+    {
+      "emoji": "🌸",
+      "term": "en güzel",
+      "meaning": "تر ټولو ښکلی"
+    },
+    {
+      "emoji": "💰",
+      "term": "en ucuz",
+      "meaning": "تر ټولو ارزان"
+    },
+    {
+      "emoji": "🏆",
+      "term": "en iyi",
+      "meaning": "تر ټولو ښه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İstanbul Türkiye'nin en büyük şehri.",
+          "meaning": "استانبول د ترکیې تر ټولو لوی ښار دی."
+        },
+        {
+          "text": "Bu en ucuz telefon.",
+          "meaning": "دا تر ټولو ارزان ټیلیفون دی."
+        },
+        {
+          "text": "Sınıfın en iyi öğrencisi Aida.",
+          "meaning": "د ټولګي تر ټولو ښه زده کوونکې اېډا ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«en büyük» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر ټولو ښکلی",
+      "تر ټولو لوی",
+      "تر ټولو ارزان"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تر ټولو ښکلی» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "en güzel",
+        "en ucuz",
+        "en iyi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "en iyi",
+      "options": [
+        "تر ټولو ښه",
+        "تر ټولو لوی",
+        "تر ټولو ښکلی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İstanbul Türkiye'nin en büyük şehri.» یعنې «دا تر ټولو ارزان ټیلیفون دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İstanbul Türkiye'nin en büyük şehri.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfın en iyi öğrencisi Aida.» یعنې «د ټولګي تر ټولو ښه زده کوونکې اېډا ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sınıfın en iyi öğrencisi Aida.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تر ټولو ارزان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "en ucuz"
+      ]
+    }
+  ]
+}

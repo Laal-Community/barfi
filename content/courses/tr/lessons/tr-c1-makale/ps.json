@@ -1,0 +1,112 @@
+{
+  "title": "د نظر متن جوړښت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د نظر متن درې برخې لري: giriş (سریزه او د موضوع طرح)، gelişme (دلیلونه او بېلګې)، sonuç (پایله). د پیل جملې: Günümüzde ... / ... konusu sıkça tartışılmaktadır. د -mektedir فعلونه متن رسمي کوي.",
+  "concept": [
+    {
+      "emoji": "🚪",
+      "term": "giriş",
+      "meaning": "سریزه"
+    },
+    {
+      "emoji": "🧱",
+      "term": "gelişme",
+      "meaning": "اصلي برخه"
+    },
+    {
+      "emoji": "🏁",
+      "term": "sonuç",
+      "meaning": "پایله"
+    },
+    {
+      "emoji": "🗞️",
+      "term": "günümüzde",
+      "meaning": "زموږ په زمانه کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.",
+          "meaning": "زموږ په زمانه کې له لرې کار ورځ تر بلې عامېږي."
+        },
+        {
+          "text": "Bu konu sıkça tartışılmaktadır.",
+          "meaning": "دا موضوع ډېر ځله تر بحث لاندې ده."
+        },
+        {
+          "text": "Bu yazıda konuyu iki açıdan ele alacağım.",
+          "meaning": "په دې لیکنه کې به موضوع له دوو اړخونو وڅېړم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«giriş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اصلي برخه",
+      "پایله",
+      "سریزه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اصلي برخه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sonuç",
+        "gelişme",
+        "günümüzde"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "günümüzde",
+      "options": [
+        "سریزه",
+        "اصلي برخه",
+        "زموږ په زمانه کې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.» یعنې «دا موضوع ډېر ځله تر بحث لاندې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu yazıda konuyu iki açıdan ele alacağım.» یعنې «په دې لیکنه کې به موضوع له دوو اړخونو وڅېړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu yazıda konuyu iki açıdan ele alacağım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پایله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sonuç"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۰ تر ۱۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وشمېره: sıfır، bir، iki، üç، dört، beş، altı، yedi، sekiz، dokuz، on. له شمېرې وروسته نوم مفرد پاتې کېږي: iki çay (دوه چای).",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "bir",
+      "meaning": "یو"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "iki",
+      "meaning": "دوه"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "üç",
+      "meaning": "درې"
+    },
+    {
+      "emoji": "🔟",
+      "term": "on",
+      "meaning": "لس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bir, iki, üç!",
+          "meaning": "یو، دوه، درې!"
+        },
+        {
+          "text": "İki çay, lütfen.",
+          "meaning": "دوه چای، مهرباني وکړئ."
+        },
+        {
+          "text": "Beş artı beş on eder.",
+          "meaning": "پنځه جمع پنځه لس کېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bir» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دوه",
+      "یو",
+      "درې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "üç",
+        "iki",
+        "on"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "on",
+      "options": [
+        "لس",
+        "یو",
+        "دوه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir, iki, üç!» یعنې «دوه چای، مهرباني وکړئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir, iki, üç!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Beş artı beş on eder.» یعنې «پنځه جمع پنځه لس کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Beş artı beş on eder.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «درې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "üç"
+      ]
+    }
+  ]
+}

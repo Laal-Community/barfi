@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حیوانات، طبیعت و هوا",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "köpek",
+        "سگ"
+      ],
+      [
+        "hayvan",
+        "حیوان"
+      ],
+      [
+        "güneş",
+        "آفتاب"
+      ],
+      [
+        "kedi",
+        "پشک"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز هوا آفتابی است.»",
+    "order": [
+      "Bugün",
+      "hava",
+      "güneşli."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kedi» یعنی چه؟",
+      "speak": "kedi",
+      "options": [
+        "پشک",
+        "پرنده",
+        "ماهی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماهی» به ترکی کدام است؟",
+      "options": [
+        "balık",
+        "köpek",
+        "kuş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«at» یعنی چه؟",
+      "speak": "at",
+      "options": [
+        "درخت",
+        "اسپ",
+        "گل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گل» به ترکی کدام است؟",
+      "options": [
+        "hayvan",
+        "çiçek",
+        "ağaç"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yağmur» یعنی چه؟",
+      "speak": "yağmur",
+      "options": [
+        "باد",
+        "سرد",
+        "باران"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سرد» به ترکی کدام است؟",
+      "options": [
+        "güneş",
+        "rüzgâr",
+        "soğuk"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'de yağmur yağıyor.» یعنی «در کابل باران می‌بارد.».",
+      "speak": "Kabil'de yağmur yağıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir köpeğim var.» یعنی «پرنده زرد است.».",
+      "speak": "Bir köpeğim var.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «حیوان»",
+      "answer": [
+        "hayvan"
+      ]
+    }
+  ]
+}

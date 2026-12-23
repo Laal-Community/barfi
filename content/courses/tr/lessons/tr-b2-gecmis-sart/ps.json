@@ -1,0 +1,112 @@
+{
+  "title": "خیالي تېر: -seydi ... -irdi",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هغه څه لپاره چې په تېر کې ونه شو: -seydi/-saydı + -irdi یا -ecekti: Erken kalksaydım, otobüsü kaçırmazdım (که وختي پاڅېدلی وای، له بس به نه پاتې کېدم). -mazdı = د دې جوړښت منفي.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "kalksaydım",
+      "meaning": "که پاڅېدلی وای"
+    },
+    {
+      "emoji": "🚌",
+      "term": "kaçırmazdım",
+      "meaning": "له لاسه به مې نه ورکاوه"
+    },
+    {
+      "emoji": "📞",
+      "term": "bilseydim",
+      "meaning": "که مې پوهېدلی وای"
+    },
+    {
+      "emoji": "✅",
+      "term": "gelirdim",
+      "meaning": "زه به راتلم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bilseydim, ben de gelirdim.",
+          "meaning": "که مې پوهېدلی وای، زه به هم راتلم."
+        },
+        {
+          "text": "Erken kalksaydım, otobüsü kaçırmazdım.",
+          "meaning": "که وختي پاڅېدلی وای، له بس به نه پاتې کېدم."
+        },
+        {
+          "text": "Haber verseydin, seni havalimanında karşılardık.",
+          "meaning": "که دې خبر راکړی وای، په هوايي ډګر کې به مو هرکلی درته کړی وای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kalksaydım» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "له لاسه به مې نه ورکاوه",
+      "که مې پوهېدلی وای",
+      "که پاڅېدلی وای"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«له لاسه به مې نه ورکاوه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bilseydim",
+        "kaçırmazdım",
+        "gelirdim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gelirdim",
+      "options": [
+        "زه به راتلم",
+        "که پاڅېدلی وای",
+        "له لاسه به مې نه ورکاوه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilseydim, ben de gelirdim.» یعنې «که وختي پاڅېدلی وای، له بس به نه پاتې کېدم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bilseydim, ben de gelirdim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haber verseydin, seni havalimanında karşılardık.» یعنې «که دې خبر راکړی وای، په هوايي ډګر کې به مو هرکلی درته کړی وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Haber verseydin, seni havalimanında karşılardık.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «که مې پوهېدلی وای»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bilseydim"
+      ]
+    }
+  ]
+}

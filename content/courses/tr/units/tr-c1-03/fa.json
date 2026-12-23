@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: مثل اهل زبان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "göz atmak",
+        "نگاه سریع انداختن"
+      ],
+      [
+        "Damlaya damlaya göl olur.",
+        "قطره قطره دریا شود."
+      ],
+      [
+        "karar vermek",
+        "تصمیم گرفتن"
+      ],
+      [
+        "kulak vermek",
+        "با دقت گوش دادن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این موضوع اهمیت زیادی دارد.»",
+    "order": [
+      "Bu",
+      "konu",
+      "büyük",
+      "önem",
+      "taşıyor."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kulak vermek» یعنی چه؟",
+      "speak": "kulak vermek",
+      "options": [
+        "از خوشی در پوست نگنجیدن",
+        "از ترس یخ کردن",
+        "با دقت گوش دادن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از ترس یخ کردن» به ترکی کدام است؟",
+      "options": [
+        "göz atmak",
+        "eli ayağı buz kesmek",
+        "ağzı kulaklarına varmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Demir tavında dövülür.» یعنی چه؟",
+      "speak": "Demir tavında dövülür.",
+      "options": [
+        "یک دست صدا ندارد.",
+        "آهن را تا گرم است باید کوبید.",
+        "ضرب‌المثل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ضرب‌المثل» به ترکی کدام است؟",
+      "options": [
+        "atasözü",
+        "Damlaya damlaya göl olur.",
+        "Bir elin nesi var, iki elin sesi var."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«önem taşımak» یعنی چه؟",
+      "speak": "önem taşımak",
+      "options": [
+        "نقش داشتن، نقش بازی کردن",
+        "توجه جلب کردن",
+        "اهمیت داشتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«توجه جلب کردن» به ترکی کدام است؟",
+      "options": [
+        "karar vermek",
+        "dikkat çekmek",
+        "rol oynamak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aileler eğitimde önemli bir rol oynar.» یعنی «خانواده‌ها در آموزش نقش مهمی دارند.».",
+      "speak": "Aileler eğitimde önemli bir rol oynar.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rapora kısaca göz attım.» یعنی «لطفاً با دقت به حرف‌هایم گوش بده.».",
+      "speak": "Rapora kısaca göz attım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قطره قطره دریا شود.»",
+      "answer": [
+        "damlaya damlaya göl olur."
+      ]
+    }
+  ]
+}

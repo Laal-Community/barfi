@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: اعداد",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "bir",
+        "یک"
+      ],
+      [
+        "on bir",
+        "یازده"
+      ],
+      [
+        "telefon",
+        "تیلفون"
+      ],
+      [
+        "iki",
+        "دو"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «شمارهٔ تیلفون شما چند است؟»",
+    "order": [
+      "Telefon",
+      "numaranız",
+      "kaç?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«iki» یعنی چه؟",
+      "speak": "iki",
+      "options": [
+        "سه",
+        "دو",
+        "ده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ده» به ترکی کدام است؟",
+      "options": [
+        "bir",
+        "üç",
+        "on"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yirmi» یعنی چه؟",
+      "speak": "yirmi",
+      "options": [
+        "بیست",
+        "پنجاه",
+        "صد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صد» به ترکی کدام است؟",
+      "options": [
+        "yüz",
+        "on bir",
+        "elli"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«numara» یعنی چه؟",
+      "speak": "numara",
+      "options": [
+        "چند",
+        "صفر",
+        "شماره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صفر» به ترکی کدام است؟",
+      "options": [
+        "telefon",
+        "kaç",
+        "sıfır"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tekrar eder misiniz, lütfen?» یعنی «لطفاً یک بار دیگر می‌گویید؟».",
+      "speak": "Tekrar eder misiniz, lütfen?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir, iki, üç!» یعنی «پنج جمع پنج می‌شود ده.».",
+      "speak": "Bir, iki, üç!",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «یازده»",
+      "answer": [
+        "on bir"
+      ]
+    }
+  ]
+}

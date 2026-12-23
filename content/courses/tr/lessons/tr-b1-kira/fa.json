@@ -1,0 +1,112 @@
+{
+  "title": "قرارداد کرایه و پول ضمانت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پیش از امضای قرارداد (kira sözleşmesi) مدت، کرایه، depozito (پول ضمانت) و aidat (پول مصارف آپارتمان) را بخوان. ev sahibi = صاحب‌خانه، kiracı = کرایه‌نشین. -meden önce = پیش از اینکه.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "kira sözleşmesi",
+      "meaning": "قرارداد کرایه"
+    },
+    {
+      "emoji": "💵",
+      "term": "depozito",
+      "meaning": "پول ضمانت"
+    },
+    {
+      "emoji": "🏢",
+      "term": "aidat",
+      "meaning": "پول مصارف آپارتمان"
+    },
+    {
+      "emoji": "🔑",
+      "term": "ev sahibi",
+      "meaning": "صاحب‌خانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Sözleşmeyi imzalamadan önce dikkatlice okuyun.",
+          "meaning": "پیش از امضا، قرارداد را با دقت بخوانید."
+        },
+        {
+          "text": "Ev sahibi iki aylık depozito istiyor.",
+          "meaning": "صاحب‌خانه پول ضمانت دو ماه را می‌خواهد."
+        },
+        {
+          "text": "Kirayı her ayın başında ödüyorum.",
+          "meaning": "کرایه را اول هر ماه می‌پردازم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kira sözleşmesi» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پول ضمانت",
+      "پول مصارف آپارتمان",
+      "قرارداد کرایه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پول ضمانت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "aidat",
+        "ev sahibi",
+        "depozito"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ev sahibi",
+      "options": [
+        "قرارداد کرایه",
+        "پول ضمانت",
+        "صاحب‌خانه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sözleşmeyi imzalamadan önce dikkatlice okuyun.» یعنی «صاحب‌خانه پول ضمانت دو ماه را می‌خواهد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sözleşmeyi imzalamadan önce dikkatlice okuyun.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kirayı her ayın başında ödüyorum.» یعنی «کرایه را اول هر ماه می‌پردازم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kirayı her ayın başında ödüyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پول مصارف آپارتمان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "aidat"
+      ]
+    }
+  ]
+}

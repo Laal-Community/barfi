@@ -1,0 +1,112 @@
+{
+  "title": "د کور کوټې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ev (کور)، oda (کوټه)، mutfak (پخلنځی)، banyo (تشناب). د خوب کوټه yatak odası او مېلمستون salon دی. Evde üç oda var یعنې «په کور کې درې کوټې دي».",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "ev",
+      "meaning": "کور"
+    },
+    {
+      "emoji": "🚪",
+      "term": "oda",
+      "meaning": "کوټه"
+    },
+    {
+      "emoji": "🍳",
+      "term": "mutfak",
+      "meaning": "پخلنځی"
+    },
+    {
+      "emoji": "🛁",
+      "term": "banyo",
+      "meaning": "تشناب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bizim evimiz küçük.",
+          "meaning": "زموږ کور کوچنی دی."
+        },
+        {
+          "text": "Evde üç oda var.",
+          "meaning": "په کور کې درې کوټې دي."
+        },
+        {
+          "text": "Mutfak çok temiz.",
+          "meaning": "پخلنځی ډېر پاک دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ev» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کوټه",
+      "کور",
+      "پخلنځی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوټه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "oda",
+        "mutfak",
+        "banyo"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "banyo",
+      "options": [
+        "تشناب",
+        "کور",
+        "کوټه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bizim evimiz küçük.» یعنې «په کور کې درې کوټې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bizim evimiz küçük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mutfak çok temiz.» یعنې «پخلنځی ډېر پاک دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mutfak çok temiz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پخلنځی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "mutfak"
+      ]
+    }
+  ]
+}

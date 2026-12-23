@@ -1,0 +1,112 @@
+{
+  "title": "کې، له، ته: -de، -den، -e",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي د «کې، له، ته» پر ځای وروستاړی اخلي: -de (کې): evde، -den (له): evden، -e (ته): eve. د غږیزو همغږي: د a ı o u وروسته → -da، -dan، -a؛ د e i ö ü وروسته → -de، -den، -e. د ç f h k p s ş t وروسته d سخت کېږي: parkta، parktan. د غږیز وروسته -e په -ye بدلېږي: Ankara'ya.",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "evde",
+      "meaning": "په کور کې"
+    },
+    {
+      "emoji": "🚪",
+      "term": "evden",
+      "meaning": "له کوره"
+    },
+    {
+      "emoji": "➡️",
+      "term": "eve",
+      "meaning": "کور ته"
+    },
+    {
+      "emoji": "🌳",
+      "term": "parkta",
+      "meaning": "په پارک کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Farid şimdi okulda.",
+          "meaning": "فرید اوس په ښوونځي کې دی."
+        },
+        {
+          "text": "Zahra İstanbul'dan geliyor.",
+          "meaning": "زهرا له استانبول څخه راځي."
+        },
+        {
+          "text": "Akşam eve gidiyorum.",
+          "meaning": "ماښام کور ته ځم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«evde» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "له کوره",
+      "په کور کې",
+      "کور ته"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«له کوره» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "eve",
+        "evden",
+        "parkta"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "parkta",
+      "options": [
+        "په پارک کې",
+        "په کور کې",
+        "له کوره"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid şimdi okulda.» یعنې «زهرا له استانبول څخه راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farid şimdi okulda.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam eve gidiyorum.» یعنې «ماښام کور ته ځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Akşam eve gidiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کور ته»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "eve"
+      ]
+    }
+  ]
+}

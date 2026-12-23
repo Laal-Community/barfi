@@ -1,0 +1,112 @@
+{
+  "title": "S او Ş",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "S «سِه» تل د «س» په شان دی. Ş (چې لاندې یې کوچنۍ لکۍ ده) د «ش» په شان دی: şeker یعنې بوره.",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "S – su",
+      "meaning": "S (سِه): اوبه"
+    },
+    {
+      "emoji": "⌚",
+      "term": "S – saat",
+      "meaning": "S (سِه): ساعت"
+    },
+    {
+      "emoji": "🍬",
+      "term": "Ş – şeker",
+      "meaning": "Ş (شِه): بوره"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "Ş – şehir",
+      "meaning": "Ş (شِه): ښار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Su çok soğuk.",
+          "meaning": "اوبه ډېرې سړې دي."
+        },
+        {
+          "text": "Kabil büyük bir şehir.",
+          "meaning": "کابل یو لوی ښار دی."
+        },
+        {
+          "text": "Çay şekerli.",
+          "meaning": "چای خوږه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«S – su» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "S (سِه): ساعت",
+      "S (سِه): اوبه",
+      "Ş (شِه): بوره"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«S (سِه): ساعت» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ş – şeker",
+        "Ş – şehir",
+        "S – saat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ş – şehir",
+      "options": [
+        "Ş (شِه): ښار",
+        "S (سِه): اوبه",
+        "S (سِه): ساعت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Su çok soğuk.» یعنې «کابل یو لوی ښار دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Su çok soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çay şekerli.» یعنې «چای خوږه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çay şekerli.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «Ş (شِه): بوره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ş – şeker"
+      ]
+    }
+  ]
+}

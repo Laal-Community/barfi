@@ -1,0 +1,112 @@
+{
+  "title": "اسم‌سازی: -me، -mek و -iş",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در سبک رسمی به جای جمله، اسم می‌سازند: -me/-ma (عمل): kuralların uygulanması (اجرای قوانین). -iş/-ış (شیوه یا خود عمل): bakış açısı، gelişme. -mek مصدر کلی است: Okumak önemlidir.",
+  "concept": [
+    {
+      "emoji": "⚙️",
+      "term": "uygulanması",
+      "meaning": "اجرا شدنِ آن"
+    },
+    {
+      "emoji": "👀",
+      "term": "bakış açısı",
+      "meaning": "زاویهٔ دید"
+    },
+    {
+      "emoji": "📉",
+      "term": "azalma",
+      "meaning": "کاهش"
+    },
+    {
+      "emoji": "🧠",
+      "term": "anlayış",
+      "meaning": "درک، فهم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kuralların uygulanması herkesin görevidir.",
+          "meaning": "اجرای قوانین وظیفهٔ همه است."
+        },
+        {
+          "text": "Nüfusun azalması ciddi bir sorundur.",
+          "meaning": "کاهش جمعیت مشکل جدی است."
+        },
+        {
+          "text": "Farklı bakış açılarına saygı gösterelim.",
+          "meaning": "به زاویه‌های دید مختلف احترام بگذاریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«uygulanması» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "زاویهٔ دید",
+      "اجرا شدنِ آن",
+      "کاهش"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زاویهٔ دید» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bakış açısı",
+        "azalma",
+        "anlayış"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "anlayış",
+      "options": [
+        "اجرا شدنِ آن",
+        "زاویهٔ دید",
+        "درک، فهم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kuralların uygulanması herkesin görevidir.» یعنی «کاهش جمعیت مشکل جدی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kuralların uygulanması herkesin görevidir.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farklı bakış açılarına saygı gösterelim.» یعنی «به زاویه‌های دید مختلف احترام بگذاریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Farklı bakış açılarına saygı gösterelim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کاهش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "azalma"
+      ]
+    }
+  ]
+}

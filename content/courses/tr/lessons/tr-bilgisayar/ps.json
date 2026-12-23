@@ -1,0 +1,112 @@
+{
+  "title": "کمپیوټر",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د کمپیوټر کلمې: açmak (چالانول)، kapatmak (بندول). fare یعنې موږک او ماوس هم. «çalışmıyor» یعنې کار نه کوي.",
+  "concept": [
+    {
+      "emoji": "💻",
+      "term": "bilgisayar",
+      "meaning": "کمپیوټر"
+    },
+    {
+      "emoji": "🖥️",
+      "term": "ekran",
+      "meaning": "سکرین"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "klavye",
+      "meaning": "کیبورډ"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "fare",
+      "meaning": "ماوس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bilgisayarı açabilir misin?",
+          "meaning": "کمپیوټر چالانولای شې؟"
+        },
+        {
+          "text": "Ekran çok küçük.",
+          "meaning": "سکرین ډېر کوچنی دی."
+        },
+        {
+          "text": "Bilgisayarım çalışmıyor.",
+          "meaning": "زما کمپیوټر کار نه کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bilgisayar» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کمپیوټر",
+      "سکرین",
+      "کیبورډ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سکرین» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ekran",
+        "klavye",
+        "fare"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "fare",
+      "options": [
+        "ماوس",
+        "کمپیوټر",
+        "سکرین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilgisayarı açabilir misin?» یعنې «سکرین ډېر کوچنی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bilgisayarı açabilir misin?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilgisayarım çalışmıyor.» یعنې «زما کمپیوټر کار نه کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bilgisayarım çalışmıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کیبورډ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "klavye"
+      ]
+    }
+  ]
+}

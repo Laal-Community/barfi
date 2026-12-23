@@ -1,0 +1,112 @@
+{
+  "title": "پیشنهاد و برنامه‌ریزی با هم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پیشنهاد: -elim mi? (gidelim mi؟ = برویم؟) / Ne dersin? / ... nasıl olur? جواب: İyi fikir! یا Maalesef bana uymuyor. -elim = بیایید ... کنیم.",
+  "concept": [
+    {
+      "emoji": "💡",
+      "term": "öneri",
+      "meaning": "پیشنهاد"
+    },
+    {
+      "emoji": "🤝",
+      "term": "ne dersin?",
+      "meaning": "چه می‌گویی؟ نظرت چیست؟"
+    },
+    {
+      "emoji": "👌",
+      "term": "iyi fikir",
+      "meaning": "فکر خوب"
+    },
+    {
+      "emoji": "📆",
+      "term": "bana uymuyor",
+      "meaning": "برایم مناسب نیست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Cumartesi birlikte yemek yapalım mı?",
+          "meaning": "شنبه با هم آشپزی کنیم؟"
+        },
+        {
+          "text": "Paghman'da piknik yapmaya ne dersin?",
+          "meaning": "دربارهٔ یک میله در پغمان چه می‌گویی؟"
+        },
+        {
+          "text": "Pazar günü gidelim, daha iyi.",
+          "meaning": "یکشنبه برویم، بهتر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öneri» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چه می‌گویی؟ نظرت چیست؟",
+      "فکر خوب",
+      "پیشنهاد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چه می‌گویی؟ نظرت چیست؟» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ne dersin?",
+        "iyi fikir",
+        "bana uymuyor"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bana uymuyor",
+      "options": [
+        "برایم مناسب نیست",
+        "پیشنهاد",
+        "چه می‌گویی؟ نظرت چیست؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cumartesi birlikte yemek yapalım mı?» یعنی «دربارهٔ یک میله در پغمان چه می‌گویی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cumartesi birlikte yemek yapalım mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pazar günü gidelim, daha iyi.» یعنی «یکشنبه برویم، بهتر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Pazar günü gidelim, daha iyi.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «فکر خوب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "iyi fikir"
+      ]
+    }
+  ]
+}

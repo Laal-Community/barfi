@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: شهر و خدمات",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "postane",
+        "پسته‌خانه"
+      ],
+      [
+        "okul",
+        "مکتب"
+      ],
+      [
+        "evde",
+        "در خانه"
+      ],
+      [
+        "mektup",
+        "نامه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «فرید حالا در مکتب است.»",
+    "order": [
+      "Farid",
+      "şimdi",
+      "okulda."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«mektup» یعنی چه؟",
+      "speak": "mektup",
+      "options": [
+        "نامه",
+        "بانک",
+        "پولیس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پولیس» به ترکی کدام است؟",
+      "options": [
+        "postane",
+        "polis",
+        "banka"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«market» یعنی چه؟",
+      "speak": "market",
+      "options": [
+        "شفاخانه",
+        "ترمینال بس",
+        "سوپرمارکیت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ترمینال بس» به ترکی کدام است؟",
+      "options": [
+        "okul",
+        "hastane",
+        "otogar"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«evden» یعنی چه؟",
+      "speak": "evden",
+      "options": [
+        "به خانه",
+        "از خانه",
+        "در پارک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در پارک» به ترکی کدام است؟",
+      "options": [
+        "evde",
+        "parkta",
+        "eve"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra İstanbul'dan geliyor.» یعنی «زهرا از استانبول می‌آید.».",
+      "speak": "Zahra İstanbul'dan geliyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Postane nerede?» یعنی «به کابل یک نامه می‌فرستم.».",
+      "speak": "Postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مکتب»",
+      "answer": [
+        "okul"
+      ]
+    }
+  ]
+}

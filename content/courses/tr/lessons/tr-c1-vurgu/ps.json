@@ -1,0 +1,112 @@
+{
+  "title": "ټینګار",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکي کې ټینګار د کلمې په ځای دی: مهمه کلمه سمدستي له فعل مخکې راځي. نورې وسیلې: asıl (اصلي)، özellikle، bizzat (پخپله)، da/de (هم، حتی)، ki (له کلمې وروسته ټینګار). ... olan şey ... -dir = هغه څه چې ... دي ...",
+  "concept": [
+    {
+      "emoji": "❗",
+      "term": "asıl",
+      "meaning": "اصلي، تر ټولو مهم"
+    },
+    {
+      "emoji": "🎯",
+      "term": "özellikle",
+      "meaning": "په ځانګړي ډول"
+    },
+    {
+      "emoji": "🙋",
+      "term": "bizzat",
+      "meaning": "پخپله، شخصاً"
+    },
+    {
+      "emoji": "💯",
+      "term": "kesinlikle",
+      "meaning": "هرومرو، بې شکه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Asıl sorun zaman değil, para.",
+          "meaning": "اصلي ستونزه وخت نه، پیسې دي."
+        },
+        {
+          "text": "Bu kararı müdür bizzat verdi.",
+          "meaning": "دا پرېکړه مدیر پخپله وکړه."
+        },
+        {
+          "text": "Bu konuya kesinlikle katılmıyorum.",
+          "meaning": "له دې موضوع سره هېڅ موافق نه یم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«asıl» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په ځانګړي ډول",
+      "اصلي، تر ټولو مهم",
+      "پخپله، شخصاً"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په ځانګړي ډول» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bizzat",
+        "özellikle",
+        "kesinlikle"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kesinlikle",
+      "options": [
+        "اصلي، تر ټولو مهم",
+        "په ځانګړي ډول",
+        "هرومرو، بې شکه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Asıl sorun zaman değil, para.» یعنې «دا پرېکړه مدیر پخپله وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Asıl sorun zaman değil, para.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu konuya kesinlikle katılmıyorum.» یعنې «له دې موضوع سره هېڅ موافق نه یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu konuya kesinlikle katılmıyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پخپله، شخصاً»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bizzat"
+      ]
+    }
+  ]
+}

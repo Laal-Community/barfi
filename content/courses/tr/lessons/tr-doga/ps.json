@@ -1,0 +1,112 @@
+{
+  "title": "طبیعت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د «په … کې شته» لپاره ووایه نوم + -da/-de + var: Dağda kar var (په غره کې واوره شته). له ç، f، h، k، p، s، ş، t وروسته وروستاړی -ta/-te کېږي: ağaçta.",
+  "concept": [
+    {
+      "emoji": "⛰️",
+      "term": "dağ",
+      "meaning": "غر"
+    },
+    {
+      "emoji": "🏞️",
+      "term": "nehir",
+      "meaning": "سیند"
+    },
+    {
+      "emoji": "🌳",
+      "term": "ağaç",
+      "meaning": "ونه"
+    },
+    {
+      "emoji": "🌼",
+      "term": "çiçek",
+      "meaning": "ګل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Afganistan'da çok dağ var.",
+          "meaning": "په افغانستان کې ډېر غرونه دي."
+        },
+        {
+          "text": "Nehrin yanında ağaçlar var.",
+          "meaning": "د سیند تر څنګ ونې دي."
+        },
+        {
+          "text": "Bahçede güzel çiçekler var.",
+          "meaning": "په باغ کې ښکلي ګلان دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«dağ» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سیند",
+      "غر",
+      "ونه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سیند» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ağaç",
+        "çiçek",
+        "nehir"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çiçek",
+      "options": [
+        "غر",
+        "ګل",
+        "سیند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Afganistan'da çok dağ var.» یعنې «د سیند تر څنګ ونې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Afganistan'da çok dağ var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bahçede güzel çiçekler var.» یعنې «په باغ کې ښکلي ګلان دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bahçede güzel çiçekler var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ağaç"
+      ]
+    }
+  ]
+}

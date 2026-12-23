@@ -1,0 +1,112 @@
+{
+  "title": "Ü و V",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای Ü لب‌هایت را مثل «او» گرد کن و «ای» بگو: üzüm. V «وِه» مثل «و» نرم است، نه «ف».",
+  "concept": [
+    {
+      "emoji": "🍇",
+      "term": "Ü – üzüm",
+      "meaning": "Ü: انگور"
+    },
+    {
+      "emoji": "🧺",
+      "term": "Ü – ütü",
+      "meaning": "Ü: اتو"
+    },
+    {
+      "emoji": "🏺",
+      "term": "V – vazo",
+      "meaning": "V (وِه): گلدان"
+    },
+    {
+      "emoji": "⛴️",
+      "term": "V – vapur",
+      "meaning": "V (وِه): کشتی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Herat üzümü çok tatlı.",
+          "meaning": "انگور هرات خیلی شیرین است."
+        },
+        {
+          "text": "Vazo masada.",
+          "meaning": "گلدان روی میز است."
+        },
+        {
+          "text": "Vapur denizde.",
+          "meaning": "کشتی در بحر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ü – üzüm» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "Ü: انگور",
+      "Ü: اتو",
+      "V (وِه): گلدان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Ü: اتو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ü – ütü",
+        "V – vazo",
+        "V – vapur"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "V – vapur",
+      "options": [
+        "V (وِه): کشتی",
+        "Ü: انگور",
+        "Ü: اتو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat üzümü çok tatlı.» یعنی «گلدان روی میز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Herat üzümü çok tatlı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vapur denizde.» یعنی «کشتی در بحر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Vapur denizde.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «V (وِه): گلدان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "v – vazo"
+      ]
+    }
+  ]
+}

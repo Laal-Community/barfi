@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«ملګری» په الماني کوم دی؟",
+      "prompt": "«ملګری» ته په الماني کې څه وایي؟",
       "options": [
         "der Mann",
         "das Kind",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«خور» په الماني کوم دی؟",
+      "prompt": "«خور» ته په الماني کې څه وایي؟",
       "options": [
         "die Schwester",
         "der Vater",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«لور» په الماني کوم دی؟",
+      "prompt": "«لور» ته په الماني کې څه وایي؟",
       "options": [
         "der Opa",
         "der Sohn",

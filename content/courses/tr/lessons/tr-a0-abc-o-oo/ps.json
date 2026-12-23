@@ -1,0 +1,112 @@
+{
+  "title": "O او Ö",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "O «اُ» دی. د Ö لپاره شونډې د «او» په شان ګردې کړه او «اِ» ووایه. دا غږ په دري او پښتو کې نشته، نو څو ځله یې تکرار کړه: öğretmen.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "O – okul",
+      "meaning": "O (اُ): ښوونځی"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "O – oda",
+      "meaning": "O (اُ): کوټه"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "Ö – öğretmen",
+      "meaning": "Ö: ښوونکی"
+    },
+    {
+      "emoji": "🦆",
+      "term": "Ö – ördek",
+      "meaning": "Ö: هیلۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Okul Kabil'de.",
+          "meaning": "ښوونځی په کابل کې دی."
+        },
+        {
+          "text": "Öğretmen sınıfta.",
+          "meaning": "ښوونکی په ټولګي کې دی."
+        },
+        {
+          "text": "Bu oda çok güzel.",
+          "meaning": "دا کوټه ډېره ښکلې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«O – okul» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "O (اُ): کوټه",
+      "Ö: ښوونکی",
+      "O (اُ): ښوونځی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«O (اُ): کوټه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ö – öğretmen",
+        "Ö – ördek",
+        "O – oda"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ö – ördek",
+      "options": [
+        "Ö: هیلۍ",
+        "O (اُ): ښوونځی",
+        "O (اُ): کوټه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Okul Kabil'de.» یعنې «ښوونکی په ټولګي کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Okul Kabil'de.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu oda çok güzel.» یعنې «دا کوټه ډېره ښکلې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu oda çok güzel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «Ö: ښوونکی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ö – öğretmen"
+      ]
+    }
+  ]
+}

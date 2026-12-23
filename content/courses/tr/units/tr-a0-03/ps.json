@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: توري له O تر Ş",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "O – okul",
+        "O (اُ): ښوونځی"
+      ],
+      [
+        "P – para",
+        "P (پِه): پیسې"
+      ],
+      [
+        "S – su",
+        "S (سِه): اوبه"
+      ],
+      [
+        "O – oda",
+        "O (اُ): کوټه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «اوبه ډېرې سړې دي.»",
+    "order": [
+      "Su",
+      "çok",
+      "soğuk."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«O – oda» څه مانا لري؟",
+      "speak": "O – oda",
+      "options": [
+        "O (اُ): کوټه",
+        "Ö: ښوونکی",
+        "Ö: هیلۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ö: هیلۍ» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Ö – ördek",
+        "O – okul",
+        "Ö – öğretmen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«P – pencere» څه مانا لري؟",
+      "speak": "P – pencere",
+      "options": [
+        "R (رِه): انځور",
+        "P (پِه): کړکۍ",
+        "R (رِه): راډیو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R (رِه): راډیو» ته په ترکي کې څه وایي؟",
+      "options": [
+        "P – para",
+        "R – radyo",
+        "R – resim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S – saat» څه مانا لري؟",
+      "speak": "S – saat",
+      "options": [
+        "Ş (شِه): بوره",
+        "Ş (شِه): ښار",
+        "S (سِه): ساعت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ş (شِه): ښار» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Ş – şehir",
+        "S – su",
+        "Ş – şeker"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil büyük bir şehir.» یعنې «کابل یو لوی ښار دی.».",
+      "speak": "Kabil büyük bir şehir.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Okul Kabil'de.» یعنې «دا کوټه ډېره ښکلې ده.».",
+      "speak": "Okul Kabil'de.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «P (پِه): پیسې»",
+      "answer": [
+        "p – para"
+      ]
+    }
+  ]
+}

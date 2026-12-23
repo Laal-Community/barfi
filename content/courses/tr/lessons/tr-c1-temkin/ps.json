@@ -1,0 +1,112 @@
+{
+  "title": "په احتیاط نظر ورکول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ادعا د نرمولو لپاره: -ebilir (کېدای شي)، په علمي متن کې -dır (شونې ده)، olsa gerek (باید داسې وي)، görünüyor (داسې ښکاري). Bildiğim kadarıyla = تر کومه ځایه چې زه پوهېږم.",
+  "concept": [
+    {
+      "emoji": "🤏",
+      "term": "bildiğim kadarıyla",
+      "meaning": "تر کومه ځایه چې زه پوهېږم"
+    },
+    {
+      "emoji": "🌫️",
+      "term": "görünüyor",
+      "meaning": "داسې ښکاري"
+    },
+    {
+      "emoji": "🎲",
+      "term": "olabilir",
+      "meaning": "کېدای شي"
+    },
+    {
+      "emoji": "🔍",
+      "term": "olsa gerek",
+      "meaning": "باید داسې وي (اټکل)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bildiğim kadarıyla toplantı ertelendi.",
+          "meaning": "تر کومه ځایه چې زه پوهېږم، غونډه وځنډول شوه."
+        },
+        {
+          "text": "Sonuçlar olumlu görünüyor.",
+          "meaning": "پایلې مثبتې ښکاري."
+        },
+        {
+          "text": "Bu fark ekonomik nedenlerden kaynaklanıyor olabilir.",
+          "meaning": "دا توپیر کېدای شي له اقتصادي لاملونو راولاړ وي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bildiğim kadarıyla» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر کومه ځایه چې زه پوهېږم",
+      "داسې ښکاري",
+      "کېدای شي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داسې ښکاري» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "olabilir",
+        "olsa gerek",
+        "görünüyor"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "olsa gerek",
+      "options": [
+        "تر کومه ځایه چې زه پوهېږم",
+        "باید داسې وي (اټکل)",
+        "داسې ښکاري"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bildiğim kadarıyla toplantı ertelendi.» یعنې «پایلې مثبتې ښکاري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bildiğim kadarıyla toplantı ertelendi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu fark ekonomik nedenlerden kaynaklanıyor olabilir.» یعنې «دا توپیر کېدای شي له اقتصادي لاملونو راولاړ وي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu fark ekonomik nedenlerden kaynaklanıyor olabilir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کېدای شي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "olabilir"
+      ]
+    }
+  ]
+}

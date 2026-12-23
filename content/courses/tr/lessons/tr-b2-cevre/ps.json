@@ -1,0 +1,112 @@
+{
+  "title": "چاپېریال او اقلیم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د بحث لپاره: ... -mek zorundayız (مجبور یو ...). ... -meliyiz (باید ...). په -me نوم جوړونه: suyun korunması (د اوبو ساتنه). küresel ısınma = د ځمکې ګرمېدل.",
+  "concept": [
+    {
+      "emoji": "🌍",
+      "term": "çevre",
+      "meaning": "چاپېریال"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "küresel ısınma",
+      "meaning": "د ځمکې ګرمېدل"
+    },
+    {
+      "emoji": "♻️",
+      "term": "geri dönüşüm",
+      "meaning": "بیا کارونه"
+    },
+    {
+      "emoji": "🏭",
+      "term": "kirlilik",
+      "meaning": "ککړتیا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hava kirliliği Kabil'de büyük bir sorun.",
+          "meaning": "د هوا ککړتیا په کابل کې لویه ستونزه ده."
+        },
+        {
+          "text": "Suyu tasarruflu kullanmalıyız.",
+          "meaning": "باید اوبه په سپما وکاروو."
+        },
+        {
+          "text": "Plastik atıklar geri dönüşüme gitmeli.",
+          "meaning": "پلاستیکي کثافات باید بیا وکارول شي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«çevre» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د ځمکې ګرمېدل",
+      "چاپېریال",
+      "بیا کارونه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ځمکې ګرمېدل» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "geri dönüşüm",
+        "küresel ısınma",
+        "kirlilik"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kirlilik",
+      "options": [
+        "چاپېریال",
+        "ککړتیا",
+        "د ځمکې ګرمېدل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hava kirliliği Kabil'de büyük bir sorun.» یعنې «باید اوبه په سپما وکاروو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hava kirliliği Kabil'de büyük bir sorun.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Plastik atıklar geri dönüşüme gitmeli.» یعنې «پلاستیکي کثافات باید بیا وکارول شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Plastik atıklar geri dönüşüme gitmeli.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بیا کارونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "geri dönüşüm"
+      ]
+    }
+  ]
+}

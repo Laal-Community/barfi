@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: غذا و نوشیدنی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "ekmek",
+        "نان"
+      ],
+      [
+        "su",
+        "آب"
+      ],
+      [
+        "elma",
+        "سیب"
+      ],
+      [
+        "pilav",
+        "پلو"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «انگورهای هرات خیلی شیرین است.»",
+    "order": [
+      "Herat'ın",
+      "üzümleri",
+      "çok",
+      "tatlı."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«pilav» یعنی چه؟",
+      "speak": "pilav",
+      "options": [
+        "گوشت",
+        "پلو",
+        "تخم مرغ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخم مرغ» به ترکی کدام است؟",
+      "options": [
+        "ekmek",
+        "et",
+        "yumurta"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«çay» یعنی چه؟",
+      "speak": "çay",
+      "options": [
+        "چای",
+        "شیر",
+        "آب میوه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آب میوه» به ترکی کدام است؟",
+      "options": [
+        "meyve suyu",
+        "su",
+        "süt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«muz» یعنی چه؟",
+      "speak": "muz",
+      "options": [
+        "مالته",
+        "کیله",
+        "انگور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انگور» به ترکی کدام است؟",
+      "options": [
+        "elma",
+        "üzüm",
+        "portakal"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Elma kırmızı.» یعنی «سیب سرخ است.».",
+      "speak": "Elma kırmızı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ekmek ve pilav yiyorum.» یعنی «زهرا یک تخم مرغ می‌خورد.».",
+      "speak": "Ekmek ve pilav yiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آب»",
+      "answer": [
+        "su"
+      ]
+    }
+  ]
+}

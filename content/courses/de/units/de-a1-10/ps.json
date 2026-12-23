@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«سلاته» په الماني کوم دی؟",
+      "prompt": "«سلاته» ته په الماني کې څه وایي؟",
       "options": [
         "der Salat",
         "die Kartoffel",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«لوږه» په الماني کوم دی؟",
+      "prompt": "«لوږه» ته په الماني کې څه وایي؟",
       "options": [
         "der Hunger",
         "das Frühstück",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پیسې» په الماني کوم دی؟",
+      "prompt": "«پیسې» ته په الماني کې څه وایي؟",
       "options": [
         "Ich möchte",
         "der Markt",

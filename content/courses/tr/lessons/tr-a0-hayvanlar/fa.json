@@ -1,0 +1,112 @@
+{
+  "title": "سگ، پشک، پرنده، ماهی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "var یعنی «هست» و برای «داشتن» هم به کار می‌رود: Bir köpeğim var (یک سگ دارم). منفی‌اش yok است.",
+  "concept": [
+    {
+      "emoji": "🐶",
+      "term": "köpek",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "🐱",
+      "term": "kedi",
+      "meaning": "پشک"
+    },
+    {
+      "emoji": "🐦",
+      "term": "kuş",
+      "meaning": "پرنده"
+    },
+    {
+      "emoji": "🐟",
+      "term": "balık",
+      "meaning": "ماهی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bir köpeğim var.",
+          "meaning": "من یک سگ دارم."
+        },
+        {
+          "text": "Kedi uyuyor.",
+          "meaning": "پشک خواب است."
+        },
+        {
+          "text": "Kuş sarı.",
+          "meaning": "پرنده زرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«köpek» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پشک",
+      "پرنده",
+      "سگ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پشک» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kuş",
+        "balık",
+        "kedi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "balık",
+      "options": [
+        "سگ",
+        "پشک",
+        "ماهی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir köpeğim var.» یعنی «پشک خواب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir köpeğim var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kuş sarı.» یعنی «پرنده زرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kuş sarı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پرنده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kuş"
+      ]
+    }
+  ]
+}

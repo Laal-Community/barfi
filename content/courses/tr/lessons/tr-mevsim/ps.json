@@ -1,0 +1,112 @@
+{
+  "title": "موسمونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "موسمونه: ilkbahar، yaz، sonbahar، kış. «په ژمي کې» = kışın او «په دوبي کې» = yazın؛ د پسرلي او منې لپاره ووایه ilkbaharda، sonbaharda.",
+  "concept": [
+    {
+      "emoji": "🌸",
+      "term": "ilkbahar",
+      "meaning": "پسرلی"
+    },
+    {
+      "emoji": "🏖️",
+      "term": "yaz",
+      "meaning": "دوبی"
+    },
+    {
+      "emoji": "🍂",
+      "term": "sonbahar",
+      "meaning": "منی"
+    },
+    {
+      "emoji": "⛄",
+      "term": "kış",
+      "meaning": "ژمی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kışın Kabil çok soğuk.",
+          "meaning": "په ژمي کې کابل ډېر سوړ وي."
+        },
+        {
+          "text": "Yazın İzmir'e gidiyoruz.",
+          "meaning": "په دوبي کې ازمیر ته ځو."
+        },
+        {
+          "text": "En sevdiğim mevsim ilkbahar.",
+          "meaning": "زما تر ټولو خوښ موسم پسرلی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ilkbahar» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دوبی",
+      "پسرلی",
+      "منی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوبی» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sonbahar",
+        "yaz",
+        "kış"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kış",
+      "options": [
+        "پسرلی",
+        "دوبی",
+        "ژمی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kışın Kabil çok soğuk.» یعنې «په دوبي کې ازمیر ته ځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kışın Kabil çok soğuk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«En sevdiğim mevsim ilkbahar.» یعنې «زما تر ټولو خوښ موسم پسرلی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "En sevdiğim mevsim ilkbahar.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «منی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sonbahar"
+      ]
+    }
+  ]
+}

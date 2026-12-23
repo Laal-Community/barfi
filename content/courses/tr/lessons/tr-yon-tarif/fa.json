@@ -1,0 +1,112 @@
+{
+  "title": "راست، چپ، مستقیم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "راه را بپرس و نشان بده: … nerede? جهت با -e می‌آید: sağa (به راست)، sola (به چپ). با siz فعل امر -in/-ın می‌گیرد: Düz gidin، sağa dönün.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "sağ",
+      "meaning": "راست"
+    },
+    {
+      "emoji": "👈",
+      "term": "sol",
+      "meaning": "چپ"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "düz",
+      "meaning": "مستقیم"
+    },
+    {
+      "emoji": "📐",
+      "term": "köşe",
+      "meaning": "کنج"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Affedersiniz, postane nerede?",
+          "meaning": "ببخشید، پسته‌خانه کجاست؟"
+        },
+        {
+          "text": "Düz gidin, sonra sağa dönün.",
+          "meaning": "مستقیم بروید، بعد طرف راست دور بزنید."
+        },
+        {
+          "text": "Banka köşede.",
+          "meaning": "بانک سر کنج است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sağ» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چپ",
+      "راست",
+      "مستقیم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چپ» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "düz",
+        "köşe",
+        "sol"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "köşe",
+      "options": [
+        "کنج",
+        "راست",
+        "چپ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Affedersiniz, postane nerede?» یعنی «مستقیم بروید، بعد طرف راست دور بزنید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Affedersiniz, postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banka köşede.» یعنی «بانک سر کنج است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Banka köşede.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مستقیم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "düz"
+      ]
+    }
+  ]
+}

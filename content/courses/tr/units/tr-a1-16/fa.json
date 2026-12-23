@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: فصل‌ها، طبیعت و حیوانات",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "ilkbahar",
+        "بهار"
+      ],
+      [
+        "dağ",
+        "کوه"
+      ],
+      [
+        "köpek",
+        "سگ"
+      ],
+      [
+        "yaz",
+        "تابستان"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «زید یک سگ دارد.»",
+    "order": [
+      "Zaid'in",
+      "bir",
+      "köpeği",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«yaz» یعنی چه؟",
+      "speak": "yaz",
+      "options": [
+        "خزان",
+        "تابستان",
+        "زمستان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زمستان» به ترکی کدام است؟",
+      "options": [
+        "ilkbahar",
+        "kış",
+        "sonbahar"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nehir» یعنی چه؟",
+      "speak": "nehir",
+      "options": [
+        "دریا",
+        "درخت",
+        "گل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گل» به ترکی کدام است؟",
+      "options": [
+        "çiçek",
+        "dağ",
+        "ağaç"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kedi» یعنی چه؟",
+      "speak": "kedi",
+      "options": [
+        "پرنده",
+        "پشک",
+        "اسپ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسپ» به ترکی کدام است؟",
+      "options": [
+        "at",
+        "köpek",
+        "kuş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kuşlar ağaçta.» یعنی «پرنده‌ها روی درخت هستند.».",
+      "speak": "Kuşlar ağaçta.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kışın Kabil çok soğuk.» یعنی «فصل دلخواهم بهار است.».",
+      "speak": "Kışın Kabil çok soğuk.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کوه»",
+      "answer": [
+        "dağ"
+      ]
+    }
+  ]
+}

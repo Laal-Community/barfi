@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۰ تا ۱۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "sıfır (۰)، bir (۱)، iki (۲)، üç (۳)، dört (۴)، beş (۵)، altı (۶)، yedi (۷)، sekiz (۸)، dokuz (۹)، on (۱۰). بعد از عدد، اسم جمع نمی‌شود: iki kitap (دو کتاب)، نه iki kitaplar.",
+  "concept": [
+    {
+      "emoji": "0️⃣",
+      "term": "sıfır",
+      "meaning": "صفر"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "bir",
+      "meaning": "یک"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "beş",
+      "meaning": "پنج"
+    },
+    {
+      "emoji": "🔟",
+      "term": "on",
+      "meaning": "ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İki kardeşim var.",
+          "meaning": "من دو برادر و خواهر دارم."
+        },
+        {
+          "text": "Ben on yaşındayım.",
+          "meaning": "من ده ساله هستم."
+        },
+        {
+          "text": "Bir, iki, üç!",
+          "meaning": "یک، دو، سه!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sıfır» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یک",
+      "صفر",
+      "پنج"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یک» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bir",
+        "beş",
+        "on"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "on",
+      "options": [
+        "صفر",
+        "یک",
+        "ده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İki kardeşim var.» یعنی «من ده ساله هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İki kardeşim var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir, iki, üç!» یعنی «یک، دو، سه!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir, iki, üç!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پنج»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "beş"
+      ]
+    }
+  ]
+}

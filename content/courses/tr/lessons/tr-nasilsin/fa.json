@@ -1,0 +1,112 @@
+{
+  "title": "حالت چطور است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Nasılsın? یعنی «حالت چطور است؟». جواب بده: İyiyim, teşekkürler! و بپرس: Sen nasılsın? پسوند -ım در iyiyim یعنی «هستم».",
+  "concept": [
+    {
+      "emoji": "😊",
+      "term": "iyi",
+      "meaning": "خوب"
+    },
+    {
+      "emoji": "🙏",
+      "term": "teşekkürler",
+      "meaning": "تشکر"
+    },
+    {
+      "emoji": "😐",
+      "term": "fena değil",
+      "meaning": "بد نیست"
+    },
+    {
+      "emoji": "😔",
+      "term": "kötü",
+      "meaning": "بد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Nasılsın, Gulnaz?",
+          "meaning": "حالت چطور است، گلناز؟"
+        },
+        {
+          "text": "İyiyim, teşekkür ederim.",
+          "meaning": "خوبم، تشکر."
+        },
+        {
+          "text": "Sen nasılsın?",
+          "meaning": "تو چطوری؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«iyi» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تشکر",
+      "خوب",
+      "بد نیست"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشکر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "fena değil",
+        "kötü",
+        "teşekkürler"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kötü",
+      "options": [
+        "خوب",
+        "تشکر",
+        "بد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nasılsın, Gulnaz?» یعنی «خوبم، تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nasılsın, Gulnaz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sen nasılsın?» یعنی «تو چطوری؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sen nasılsın?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بد نیست»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "fena değil"
+      ]
+    }
+  ]
+}

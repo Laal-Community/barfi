@@ -1,0 +1,112 @@
+{
+  "title": "وعده‌های غذا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "kahvaltı صبحانه است. yemek هم «غذا» است و هم «خوردن». «گرسنه‌ام» در ترکی Acıktım است (یعنی «گرسنه شدم»).",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "kahvaltı",
+      "meaning": "صبحانه"
+    },
+    {
+      "emoji": "🍲",
+      "term": "öğle yemeği",
+      "meaning": "نان چاشت"
+    },
+    {
+      "emoji": "🌙",
+      "term": "akşam yemeği",
+      "meaning": "نان شب"
+    },
+    {
+      "emoji": "😋",
+      "term": "acıktım",
+      "meaning": "گرسنه شدم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kahvaltı saat yedide.",
+          "meaning": "صبحانه ساعت هفت است."
+        },
+        {
+          "text": "Çok acıktım.",
+          "meaning": "خیلی گرسنه شدم."
+        },
+        {
+          "text": "Akşam yemeğini birlikte yiyoruz.",
+          "meaning": "نان شب را با هم می‌خوریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kahvaltı» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نان چاشت",
+      "نان شب",
+      "صبحانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نان چاشت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "akşam yemeği",
+        "acıktım",
+        "öğle yemeği"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "acıktım",
+      "options": [
+        "صبحانه",
+        "گرسنه شدم",
+        "نان چاشت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kahvaltı saat yedide.» یعنی «خیلی گرسنه شدم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kahvaltı saat yedide.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam yemeğini birlikte yiyoruz.» یعنی «نان شب را با هم می‌خوریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Akşam yemeğini birlikte yiyoruz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نان شب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "akşam yemeği"
+      ]
+    }
+  ]
+}

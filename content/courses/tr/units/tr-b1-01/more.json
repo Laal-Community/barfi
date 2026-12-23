@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Daha önce hiç Herat'a gitmedim.",
+      "meaning": {
+        "fa": "قبلاً هیچ وقت به هرات نرفته‌ام.",
+        "ps": "مخکې هېڅکله هرات ته نه یم تللی."
+      },
+      "wrong": [
+        "Daha önce hiç Herat'ta gitmedim.",
+        "Daha önce hiç Herat'a gitmiyor."
+      ]
+    },
+    {
+      "text": "Gulnaz 2018'den beri Kabil'de yaşıyor.",
+      "meaning": {
+        "fa": "گلناز از ۲۰۱۸ در کابل زندگی می‌کند.",
+        "ps": "ګلناز له ۲۰۱۸ راهیسې په کابل کې اوسېږي."
+      },
+      "wrong": [
+        "Gulnaz 2018'den önce Kabil'de yaşıyor.",
+        "Gulnaz 2018'den beri Kabil'e yaşıyor."
+      ]
+    },
+    {
+      "text": "Duydum ki Zaid yeni bir iş bulmuş.",
+      "meaning": {
+        "fa": "شنیدم که زید کار تازه‌ای پیدا کرده.",
+        "ps": "ما اورېدلي چې زید نوې دنده موندلې ده."
+      },
+      "wrong": [
+        "Duydum ki Zaid yeni bir iş bulmuşum.",
+        "Duydum ki Zaid yeni bir işi bulmuş."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Karim 1995'te Kandahar'da doğdu.",
+      "On sekiz yaşında Kabil'e taşındı ve orada mühendislik okudu.",
+      "2019'dan beri bir inşaat şirketinde çalışıyor.",
+      "Birçok ili gezdi ama Bedahşan'a hiç gitmedi.",
+      "Gelecek yaz oraya gitmek istiyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Karim nerede doğdu?",
+        "options": [
+          "Kabil'de",
+          "Kandahar'da",
+          "Bedahşan'da"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Karim ne zamandan beri şirkette çalışıyor?",
+        "options": [
+          "2019'dan beri",
+          "1995'ten beri",
+          "On sekiz yıldır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Karim hangi ile hiç gitmedi?",
+        "options": [
+          "Kandahar",
+          "Kabil",
+          "Bedahşan"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

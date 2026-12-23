@@ -1,0 +1,112 @@
+{
+  "title": "سیاه، سفید، قهوه‌ای، خاکستری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چهار رنگ دیگر. ve یعنی «و»: siyah ve beyaz. kahverengi یعنی «رنگ قهوه».",
+  "concept": [
+    {
+      "emoji": "⚫",
+      "term": "siyah",
+      "meaning": "سیاه"
+    },
+    {
+      "emoji": "⚪",
+      "term": "beyaz",
+      "meaning": "سفید"
+    },
+    {
+      "emoji": "🟤",
+      "term": "kahverengi",
+      "meaning": "قهوه‌ای"
+    },
+    {
+      "emoji": "🩶",
+      "term": "gri",
+      "meaning": "خاکستری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kedi siyah.",
+          "meaning": "پشک سیاه است."
+        },
+        {
+          "text": "Kar beyaz.",
+          "meaning": "برف سفید است."
+        },
+        {
+          "text": "Benim köpeğim kahverengi.",
+          "meaning": "سگ من قهوه‌ای است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«siyah» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سفید",
+      "سیاه",
+      "قهوه‌ای"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سفید» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "beyaz",
+        "kahverengi",
+        "gri"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gri",
+      "options": [
+        "خاکستری",
+        "سیاه",
+        "سفید"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kedi siyah.» یعنی «برف سفید است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kedi siyah.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim köpeğim kahverengi.» یعنی «سگ من قهوه‌ای است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Benim köpeğim kahverengi.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قهوه‌ای»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kahverengi"
+      ]
+    }
+  ]
+}

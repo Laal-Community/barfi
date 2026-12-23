@@ -1,0 +1,112 @@
+{
+  "title": "جمع په -ler او -lar",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "جمع په -ler (له e، i، ö، ü وروسته) یا -lar (له a، ı، o، u وروسته) جوړېږي: kitap → kitaplar، öğrenci → öğrenciler. له شمېرې وروسته جمع نه راځي: yirmi öğrenci (نه yirmi öğrenciler).",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "kitaplar",
+      "meaning": "کتابونه"
+    },
+    {
+      "emoji": "👧👦",
+      "term": "öğrenciler",
+      "meaning": "زده‌کوونکي"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "kalemler",
+      "meaning": "قلمونه"
+    },
+    {
+      "emoji": "🪑",
+      "term": "masalar",
+      "meaning": "مېزونه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kitaplar masada.",
+          "meaning": "کتابونه پر مېز دي."
+        },
+        {
+          "text": "Sınıfta yirmi öğrenci var.",
+          "meaning": "په ټولګي کې شل زده‌کوونکي دي."
+        },
+        {
+          "text": "Kalemler çantada.",
+          "meaning": "قلمونه په بکس کې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kitaplar» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کتابونه",
+      "زده‌کوونکي",
+      "قلمونه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زده‌کوونکي» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kalemler",
+        "masalar",
+        "öğrenciler"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "masalar",
+      "options": [
+        "کتابونه",
+        "مېزونه",
+        "زده‌کوونکي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitaplar masada.» یعنې «په ټولګي کې شل زده‌کوونکي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitaplar masada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kalemler çantada.» یعنې «قلمونه په بکس کې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kalemler çantada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «قلمونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kalemler"
+      ]
+    }
+  ]
+}

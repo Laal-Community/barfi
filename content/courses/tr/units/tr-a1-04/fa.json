@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: من هستم، تو هستی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "o",
+        "او"
+      ],
+      [
+        "öğrenci",
+        "شاگرد"
+      ],
+      [
+        "evet",
+        "بلی"
+      ],
+      [
+        "biz",
+        "ما"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «آیا تو شاگرد هستی؟»",
+    "order": [
+      "Sen",
+      "öğrenci",
+      "misin?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«biz» یعنی چه؟",
+      "speak": "biz",
+      "options": [
+        "شما",
+        "ما",
+        "آن‌ها"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آن‌ها» به ترکی کدام است؟",
+      "options": [
+        "o",
+        "siz",
+        "onlar"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«doktor» یعنی چه؟",
+      "speak": "doktor",
+      "options": [
+        "خسته",
+        "داکتر",
+        "خوشحال"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوشحال» به ترکی کدام است؟",
+      "options": [
+        "mutlu",
+        "öğrenci",
+        "yorgun"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hayır» یعنی چه؟",
+      "speak": "hayır",
+      "options": [
+        "نیست",
+        "نخیر",
+        "آیا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آیا» به ترکی کدام است؟",
+      "options": [
+        "evet",
+        "mi",
+        "değil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hayır, öğrenci değilim.» یعنی «نخیر، شاگرد نیستم.».",
+      "speak": "Hayır, öğrenci değilim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«O öğretmen.» یعنی «آن‌ها فرید و سعد هستند.».",
+      "speak": "O öğretmen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شاگرد»",
+      "answer": [
+        "öğrenci"
+      ]
+    }
+  ]
+}

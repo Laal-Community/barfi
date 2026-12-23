@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Farid şimdi okulda.",
+      "meaning": {
+        "fa": "فرید حالا در مکتب است.",
+        "ps": "فرید اوس په ښوونځي کې دی."
+      },
+      "wrong": [
+        "Farid şimdi okulde.",
+        "Farid şimdi okula."
+      ]
+    },
+    {
+      "text": "Zahra İstanbul'dan geliyor.",
+      "meaning": {
+        "fa": "زهرا از استانبول می‌آید.",
+        "ps": "زهرا له استانبول څخه راځي."
+      },
+      "wrong": [
+        "Zahra İstanbul'da geliyor.",
+        "Zahra İstanbul'den geliyor."
+      ]
+    },
+    {
+      "text": "Akşam eve gidiyorum.",
+      "meaning": {
+        "fa": "شام به خانه می‌روم.",
+        "ps": "ماښام کور ته ځم."
+      },
+      "wrong": [
+        "Akşam evde gidiyorum.",
+        "Akşam eve gidiyorsun."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra Kabil'de oturuyor.",
+      "Sokağı küçük ama güzel.",
+      "Okul caminin yanında.",
+      "Market bankanın karşısında.",
+      "Zahra her gün okula yürüyerek gidiyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Okul nerede?",
+        "options": [
+          "Caminin yanında",
+          "Bankanın yanında",
+          "Parkta"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Zahra okula nasıl gidiyor?",
+        "options": [
+          "Otobüsle",
+          "Yürüyerek",
+          "Taksiyle"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

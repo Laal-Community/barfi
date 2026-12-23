@@ -1,0 +1,112 @@
+{
+  "title": "دلته او هلته",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "burası یعنې «دلته (دا ځای)» او orası «هلته». په nerede (چېرته) وپوښته: Banyo nerede? ځواب: Burada (دلته) یا Orada (هلته).",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "burası",
+      "meaning": "دلته"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "orası",
+      "meaning": "هلته"
+    },
+    {
+      "emoji": "❓",
+      "term": "nerede",
+      "meaning": "چېرته"
+    },
+    {
+      "emoji": "🌳",
+      "term": "bahçe",
+      "meaning": "بڼ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Burası benim odam.",
+          "meaning": "دا زما کوټه ده."
+        },
+        {
+          "text": "Banyo nerede?",
+          "meaning": "تشناب چېرته دی؟"
+        },
+        {
+          "text": "Orası bahçe.",
+          "meaning": "هلته بڼ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«burası» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هلته",
+      "چېرته",
+      "دلته"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هلته» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "nerede",
+        "bahçe",
+        "orası"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bahçe",
+      "options": [
+        "دلته",
+        "هلته",
+        "بڼ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Burası benim odam.» یعنې «تشناب چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Burası benim odam.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Orası bahçe.» یعنې «هلته بڼ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Orası bahçe.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «چېرته»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "nerede"
+      ]
+    }
+  ]
+}

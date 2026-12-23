@@ -4,6 +4,9 @@
 // and sentences), with the exercise types the app already has: multiple choice with a text (Lesen), multiple
 // choice on what the voice reads and typing what you hear (Hören), typed answers and building a sentence (Schreiben).
 // Each attempt picks a fresh set (seeded per session), so a retake is not the same paper.
+// The Turkish course has the same practice exams in the shape of the Türkçe Yeterlik Sınavı (TYS): Okuma, Dinleme and
+// Yazma, ids «tys-a1» and so on, again practice only and never official. German-only parts (the der/die/das drill)
+// never come into either: every item is from the course's own material.
 import type { Course, CourseOutline } from "../content";
 import type { Lang, Question } from "../content/schema";
 import type { GoethePart, Step } from "../exercises/common";
@@ -12,15 +15,29 @@ import { unitExam } from "./curve";
 import { oneSentence, phrasesOf, plain, wordsOf, type Phrase } from "./exercises";
 import { GOETHE_PASS_PERCENT } from "./session";
 import { isGermanCourse } from "./german";
+import { LANGUAGE_NAME } from "../content";
 
 export const GOETHE_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 export type GoetheLevel = (typeof GOETHE_LEVELS)[number];
 export const GOETHE_PREFIX = "goethe-";
+/** The Turkish course's practice exams (TYS-style). */
+export const TYS_PREFIX = "tys-";
 export { GOETHE_PASS_PERCENT };
-/** The completed-list id of a level's practice exam («goethe-b1»). */
+/** A Turkish course: read aloud in Turkish (its course.json `speech` is tr-TR). */
+export const isTurkishCourse = (c: { id?: string; speech?: string } | null | undefined) => !!c && (c.id === "tr" || /^tr(-|$)/i.test(c.speech ?? ""));
+/** The id prefix of a course's practice exams: «goethe-» for German, «tys-» for Turkish, null for courses without them. */
+export const examPrefixOf = (c: { id?: string; speech?: string } | null | undefined) => (isGermanCourse(c) ? GOETHE_PREFIX : isTurkishCourse(c) ? TYS_PREFIX : null);
+/** Whether a course has practice exams (German: Goethe; Turkish: TYS). */
+export const hasPracticeExams = (c: { id?: string; speech?: string } | null | undefined) => !!examPrefixOf(c);
+/** The completed-list id of a German level's practice exam («goethe-b1»). */
 export const goetheId = (level: string) => `${GOETHE_PREFIX}${level.toLowerCase()}`;
-export const isGoetheId = (id: string | undefined | null) => !!id && id.startsWith(GOETHE_PREFIX);
-export const levelOfGoetheId = (id: string) => id.slice(GOETHE_PREFIX.length).toUpperCase();
+/** The completed-list id of a level's practice exam in a course: «goethe-b1» in German, «tys-b1» in Turkish. */
+export const practiceExamId = (level: string, course?: { id?: string; speech?: string } | string | null) => {
+  const c = typeof course === "string" ? { id: course } : course;
+  return `${(c && examPrefixOf(c)) || GOETHE_PREFIX}${level.toLowerCase()}`;
+};
+export const isGoetheId = (id: string | undefined | null) => !!id && (id.startsWith(GOETHE_PREFIX) || id.startsWith(TYS_PREFIX));
+export const levelOfGoetheId = (id: string) => id.slice(id.startsWith(TYS_PREFIX) ? TYS_PREFIX.length : GOETHE_PREFIX.length).toUpperCase();
 /** Minutes per level: longer texts and sentences take longer. */
 export const GOETHE_MINUTES: Record<GoetheLevel, number> = { A1: 15, A2: 18, B1: 20, B2: 25, C1: 30 };
 /** Items per part. */
@@ -28,14 +45,14 @@ export const GOETHE_COUNTS: Record<GoethePart, number> = { lesen: 6, hoeren: 5, 
 export const GOETHE_PARTS: readonly GoethePart[] = ["lesen", "hoeren", "schreiben"];
 
 const P: Record<Lang, { meaning: string; correct: string; read: string; heard: string; write: string; ok: string }> = {
-  fa: { meaning: "معنی این جمله کدام است؟", correct: "کدام جمله درست است؟", read: "متن را بخوان و جواب بده.", heard: "چه شنیدی؟", write: "این جمله را به آلمانی بنویس:", ok: "آفرین!" },
-  ps: { meaning: "د دې جملې مانا کومه ده؟", correct: "کومه جمله سمه ده؟", read: "متن ولوله او ځواب ورکړه.", heard: "څه دې واورېدل؟", write: "دا جمله په الماني ولیکه:", ok: "شاباس!" },
+  fa: { meaning: "معنی این جمله کدام است؟", correct: "کدام جمله درست است؟", read: "متن را بخوان و جواب بده.", heard: "چه شنیدی؟", write: "این جمله را به {L} بنویس:", ok: "آفرین!" },
+  ps: { meaning: "د دې جملې مانا کومه ده؟", correct: "کومه جمله سمه ده؟", read: "متن ولوله او ځواب ورکړه.", heard: "څه دې واورېدل؟", write: "دا جمله په {L} ولیکه:", ok: "شاباس!" },
 };
 
 const levelName = (l: string) => l.trim().toUpperCase();
-/** The levels this course has a practice exam for (German levels A1 to C1 that exist in the course; none outside German). */
+/** The levels this course has a practice exam for (German or Turkish levels A1 to C1 that exist in the course; none in other courses). */
 export function goetheLevels(course: CourseOutline): GoetheLevel[] {
-  if (!isGermanCourse(course)) return [];
+  if (!hasPracticeExams(course)) return [];
   const have = new Set(course.sections.map((s) => levelName(s.level)));
   return GOETHE_LEVELS.filter((l) => have.has(l));
 }
@@ -45,12 +62,12 @@ export const levelUnits = (course: CourseOutline, level: string) =>
 
 /** The exam as a path item (not drawn on the path): its id is what the completed list and XP use. */
 export function goetheItem(course: CourseOutline, level: string): PathItem | null {
-  if (!isGermanCourse(course) || !(GOETHE_LEVELS as readonly string[]).includes(levelName(level))) return null;
+  if (!hasPracticeExams(course) || !(GOETHE_LEVELS as readonly string[]).includes(levelName(level))) return null;
   const units = levelUnits(course, level);
   if (!units.length) return null;
   const last = units[units.length - 1];
   const section = Math.max(0, course.sections.findIndex((s) => s.units.includes(last)));
-  return { kind: "exam", id: goetheId(level), unit: last, chapter: course.units[last].id, section, scope: "goethe", units };
+  return { kind: "exam", id: practiceExamId(level, course), unit: last, chapter: course.units[last].id, section, scope: "goethe", units };
 }
 
 function sample<T>(list: readonly T[], n: number, rand: () => number): T[] {
@@ -76,7 +93,8 @@ export function goetheExam(course: Course, level: string, o: GoetheOpts): Step[]
   const units = levelUnits(course, level);
   if (!units.length) return [];
   const lang: Lang = course.lang ?? "fa";
-  const t = P[lang], rand = o.rand;
+  const name = (LANGUAGE_NAME[course.id] ?? LANGUAGE_NAME.de!)[lang];
+  const t = { ...P[lang], write: P[lang].write.replace("{L}", name) }, rand = o.rand;
   const base = { success: t.ok };
   const unitIds = units.map((u) => course.units[u].id);
   const phrases: Phrase[] = units.flatMap((u) => course.units[u].lessons.flatMap((l) => (course.lessons[l] ? phrasesOf(course.lessons[l]) : [])))
@@ -114,7 +132,7 @@ export function goetheExam(course: Course, level: string, o: GoetheOpts): Step[]
       const wrong = others(p.meaning, meanings, 2, rand);
       if (wrong.length === 2) hoeren.push(q("hoeren", { type: "mcq", prompt: t.heard, speak: p.text, ...base, ...placed(p.meaning, wrong, rand) }));
     });
-    heard.slice(heard.length - typed).forEach((p, i) => hoeren.push({ kind: "listen", id: `${goetheId(level)}#listen${i}`, phrase: p }));
+    heard.slice(heard.length - typed).forEach((p, i) => hoeren.push({ kind: "listen", id: `${practiceExamId(level, course)}#listen${i}`, phrase: p }));
   }
 
   // Schreiben: write a sentence from its meaning, type the German word (the unit exams' typed answers), and build one
@@ -124,7 +142,7 @@ export function goetheExam(course: Course, level: string, o: GoetheOpts): Step[]
   for (const s of sample(withMeaning, 2, rand)) schreiben.push(q("schreiben", { type: "fill", prompt: t.write, quote: s.meaning!, answer: [s.text], sentence: true, ...base }));
   for (const x of sample(exams.filter((e) => e.type === "fill"), GOETHE_COUNTS.schreiben - schreiben.length - 1, rand)) schreiben.push(q("schreiben", x));
   const build = sample(phrases.filter((p) => { const n = wordsOf(p.text).length; return n >= 3 && n <= 9; }), 1, rand)[0];
-  if (build) schreiben.push({ kind: "arrange", id: `${goetheId(level)}#build`, phrase: build, words: wordsOf(build.text), extra: [] });
+  if (build) schreiben.push({ kind: "arrange", id: `${practiceExamId(level, course)}#build`, phrase: build, words: wordsOf(build.text), extra: [] });
 
   const parts: [GoethePart, Step[]][] = ([["lesen", lesen], ["hoeren", hoeren], ["schreiben", schreiben]] as [GoethePart, Step[]][]).filter(([, s]) => s.length);
   return parts.flatMap(([part, s], i): Step[] => [{ kind: "part", part, index: i + 1, count: parts.length }, ...s]);

@@ -1,0 +1,112 @@
+{
+  "title": "کار کردن، شروع، استراحت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زمان حال با -iyor: مصدر بدون -mek/-mak + -iyor + شخص: çalışıyorum (کار می‌کنم). -iyor هماهنگی دارد: -ıyor، -iyor، -uyor، -üyor. اگر ریشه به واکه تمام شود، واکه می‌افتد: başla → başlıyor.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "çalışmak",
+      "meaning": "کار کردن"
+    },
+    {
+      "emoji": "▶️",
+      "term": "başlamak",
+      "meaning": "شروع کردن"
+    },
+    {
+      "emoji": "🏁",
+      "term": "bitirmek",
+      "meaning": "تمام کردن"
+    },
+    {
+      "emoji": "☕",
+      "term": "dinlenmek",
+      "meaning": "استراحت کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İş saat dokuzda başlıyor.",
+          "meaning": "کار ساعت نه شروع می‌شود."
+        },
+        {
+          "text": "Zahra bir bankada çalışıyor.",
+          "meaning": "زهرا در یک بانک کار می‌کند."
+        },
+        {
+          "text": "Öğlen bir saat dinleniyoruz.",
+          "meaning": "چاشت یک ساعت استراحت می‌کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«çalışmak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شروع کردن",
+      "کار کردن",
+      "تمام کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شروع کردن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "başlamak",
+        "bitirmek",
+        "dinlenmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "dinlenmek",
+      "options": [
+        "استراحت کردن",
+        "کار کردن",
+        "شروع کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İş saat dokuzda başlıyor.» یعنی «زهرا در یک بانک کار می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İş saat dokuzda başlıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öğlen bir saat dinleniyoruz.» یعنی «چاشت یک ساعت استراحت می‌کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Öğlen bir saat dinleniyoruz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «تمام کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bitirmek"
+      ]
+    }
+  ]
+}

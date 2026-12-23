@@ -1,0 +1,112 @@
+{
+  "title": "çünkü، -diği için او -mesine rağmen",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لامل: ... çünkü ... (بشپړه جمله). یا په وروستاړي: hasta olduğum için (ځکه چې ناروغ یم). سره له دې: yağmur yağmasına rağmen (سره له دې چې باران وري). په ترکي کې فرعي جمله له اصلي جملې مخکې راځي او فعل په پای کې وي.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "çünkü",
+      "meaning": "ځکه چې"
+    },
+    {
+      "emoji": "🧩",
+      "term": "-diği için",
+      "meaning": "د دې لپاره چې (وروستاړی)"
+    },
+    {
+      "emoji": "🔀",
+      "term": "-mesine rağmen",
+      "meaning": "سره له دې چې"
+    },
+    {
+      "emoji": "➡️",
+      "term": "bu yüzden",
+      "meaning": "له همدې امله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün gelemem çünkü çalışıyorum.",
+          "meaning": "نن نه شم راتلای، ځکه چې کار کوم."
+        },
+        {
+          "text": "Hasta olduğum için evde kaldım.",
+          "meaning": "ځکه چې ناروغ وم، په کور کې پاتې شوم."
+        },
+        {
+          "text": "Yağmur yağmasına rağmen yürüyüşe çıktık.",
+          "meaning": "سره له دې چې باران اورېده، ګرځېدو ته ووتو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«çünkü» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د دې لپاره چې (وروستاړی)",
+      "سره له دې چې",
+      "ځکه چې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د دې لپاره چې (وروستاړی)» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "-mesine rağmen",
+        "bu yüzden",
+        "-diği için"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bu yüzden",
+      "options": [
+        "ځکه چې",
+        "له همدې امله",
+        "د دې لپاره چې (وروستاړی)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gelemem çünkü çalışıyorum.» یعنې «ځکه چې ناروغ وم، په کور کې پاتې شوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün gelemem çünkü çalışıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yağmur yağmasına rağmen yürüyüşe çıktık.» یعنې «سره له دې چې باران اورېده، ګرځېدو ته ووتو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yağmur yağmasına rağmen yürüyüşe çıktık.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «سره له دې چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "-mesine rağmen"
+      ]
+    }
+  ]
+}

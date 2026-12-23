@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ev sahibi iki aylık depozito istiyor.",
+      "meaning": {
+        "fa": "صاحب‌خانه پول ضمانت دو ماه را می‌خواهد.",
+        "ps": "د کور خاوند د دوو میاشتو تضمیني پیسې غواړي."
+      },
+      "wrong": [
+        "Ev sahibi iki aylık depozito istiyorum.",
+        "Ev sahibi iki aylığı depozito istiyor."
+      ]
+    },
+    {
+      "text": "Aidat kiraya dahil değil.",
+      "meaning": {
+        "fa": "پول مصارف آپارتمان در کرایه شامل نیست.",
+        "ps": "د اپارتمان فیس په کرایه کې شامل نه دی."
+      },
+      "wrong": [
+        "Aidat kirayı dahil değil.",
+        "Aidat kiraya dahil değiller."
+      ]
+    },
+    {
+      "text": "Lütfen gece gürültü yapmayın.",
+      "meaning": {
+        "fa": "لطفاً شب سروصدا نکنید.",
+        "ps": "مهرباني وکړئ د شپې شور مه کوئ."
+      },
+      "wrong": [
+        "Lütfen gece gürültü yapmayız.",
+        "Lütfen gecede gürültü yapmayın."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Aida İzmir'de eşyalı bir 1+1 daire arıyor.",
+      "Bir emlakçı ona metroya yakın bir daire gösterdi.",
+      "Kira 15.000 lira, aidat ise 800 lira.",
+      "Ev sahibi bir aylık depozito ve bir yıllık sözleşme istiyor.",
+      "Aida sözleşmeyi imzalamadan önce dikkatlice okuyacak."
+    ],
+    "questions": [
+      {
+        "prompt": "Daire nereye yakın?",
+        "options": [
+          "Denize",
+          "Metroya",
+          "Okula"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Aidat ne kadar?",
+        "options": [
+          "800 lira",
+          "15.000 lira",
+          "1.000 lira"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ev sahibi kaç aylık depozito istiyor?",
+        "options": [
+          "İki aylık",
+          "Üç aylık",
+          "Bir aylık"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

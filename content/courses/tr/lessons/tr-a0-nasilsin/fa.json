@@ -1,0 +1,112 @@
+{
+  "title": "حالت چطور است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Nasılsın? یعنی حالت چطور است (به دوست). به بزرگ‌تر بگو Nasılsınız?. جواب: İyiyim (خوبم). بعد بپرس: Sen nasılsın? (تو چطوری؟).",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Nasılsın?",
+      "meaning": "حالت چطور است؟"
+    },
+    {
+      "emoji": "😊",
+      "term": "iyi",
+      "meaning": "خوب"
+    },
+    {
+      "emoji": "😞",
+      "term": "kötü",
+      "meaning": "بد"
+    },
+    {
+      "emoji": "😐",
+      "term": "fena değil",
+      "meaning": "بد نیست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Nasılsın, Farid?",
+          "meaning": "فرید، حالت چطور است؟"
+        },
+        {
+          "text": "İyiyim, teşekkür ederim.",
+          "meaning": "خوبم، تشکر."
+        },
+        {
+          "text": "Sen nasılsın?",
+          "meaning": "تو چطوری؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Nasılsın?» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خوب",
+      "حالت چطور است؟",
+      "بد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوب» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kötü",
+        "iyi",
+        "fena değil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "fena değil",
+      "options": [
+        "حالت چطور است؟",
+        "بد نیست",
+        "خوب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nasılsın, Farid?» یعنی «خوبم، تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nasılsın, Farid?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sen nasılsın?» یعنی «تو چطوری؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sen nasılsın?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kötü"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "میز، چوکی، بستر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "bir هم یعنی «یک» و هم مثل «یک» در «یک چوکی»: bir sandalye. Bu ... یعنی «این ... است» و فعل «است» لازم نیست.",
+  "concept": [
+    {
+      "emoji": "🪵",
+      "term": "masa",
+      "meaning": "میز"
+    },
+    {
+      "emoji": "🪑",
+      "term": "sandalye",
+      "meaning": "چوکی"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "yatak",
+      "meaning": "بستر"
+    },
+    {
+      "emoji": "💡",
+      "term": "lamba",
+      "meaning": "چراغ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kitap masanın üstünde.",
+          "meaning": "کتاب روی میز است."
+        },
+        {
+          "text": "Bu bir sandalye.",
+          "meaning": "این یک چوکی است."
+        },
+        {
+          "text": "Benim yatağım büyük.",
+          "meaning": "بستر من بزرگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«masa» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چوکی",
+      "میز",
+      "بستر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چوکی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sandalye",
+        "yatak",
+        "lamba"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "lamba",
+      "options": [
+        "میز",
+        "چراغ",
+        "چوکی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap masanın üstünde.» یعنی «این یک چوکی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitap masanın üstünde.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim yatağım büyük.» یعنی «بستر من بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Benim yatağım büyük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بستر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yatak"
+      ]
+    }
+  ]
+}

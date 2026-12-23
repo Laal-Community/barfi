@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "İkamet iznimi uzatmam gerekiyor.",
+      "meaning": {
+        "fa": "باید اجازهٔ اقامتم را تمدید کنم.",
+        "ps": "اړینه ده چې د اوسېدو اجازه مې وغځوم."
+      },
+      "wrong": [
+        "İkamet iznimi uzatmam gerekiyorum.",
+        "İkamet iznime uzatmam gerekiyor."
+      ]
+    },
+    {
+      "text": "Yeni adresimi e-Devlet'ten kaydettim.",
+      "meaning": {
+        "fa": "آدرس جدیدم را از طریق e-Devlet ثبت کردم.",
+        "ps": "خپله نوې پته مې د e-Devlet له لارې ثبت کړه."
+      },
+      "wrong": [
+        "Yeni adresimi e-Devlet'ten kaydedildim.",
+        "Yeni adresim e-Devlet'ten kaydettim."
+      ]
+    },
+    {
+      "text": "Randevuya bütün belgeleri getirin.",
+      "meaning": {
+        "fa": "همهٔ اسناد را به نوبت بیاورید.",
+        "ps": "ټول اسناد له ځان سره خپل وخت ته راوړئ."
+      },
+      "wrong": [
+        "Randevuyu bütün belgeleri getirin.",
+        "Randevuya bütün belgeler getirin."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid altı aydır Ankara'da yaşıyor.",
+      "İkamet izninin süresi gelecek ay bitiyor.",
+      "Başvuruyu internetten yaptı ve Göç İdaresi'nden randevu aldı.",
+      "Randevuya pasaportunu, kira sözleşmesini ve sağlık sigortasını götürecek."
+    ],
+    "questions": [
+      {
+        "prompt": "Farid ne zamandan beri Ankara'da yaşıyor?",
+        "options": [
+          "Bir yıldır",
+          "Altı aydır",
+          "Gelecek aydan beri"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Farid randevuyu nereden aldı?",
+        "options": [
+          "Göç İdaresi'nden",
+          "Muhtarlıktan",
+          "Hastaneden"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hangisini randevuya götürmeyecek?",
+        "options": [
+          "Pasaportunu",
+          "Kira sözleşmesini",
+          "Diplomasını"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

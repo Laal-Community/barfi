@@ -1,0 +1,112 @@
+{
+  "title": "آس، ونه، ګل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "hayvan یعنې څاروی. çiçek هر ګل دی او gül یوازې ګلاب.",
+  "concept": [
+    {
+      "emoji": "🐾",
+      "term": "hayvan",
+      "meaning": "څاروی"
+    },
+    {
+      "emoji": "🐴",
+      "term": "at",
+      "meaning": "آس"
+    },
+    {
+      "emoji": "🌳",
+      "term": "ağaç",
+      "meaning": "ونه"
+    },
+    {
+      "emoji": "🌸",
+      "term": "çiçek",
+      "meaning": "ګل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "At çok hızlı.",
+          "meaning": "آس ډېر چټک دی."
+        },
+        {
+          "text": "Ağaç çok büyük.",
+          "meaning": "ونه ډېره لویه ده."
+        },
+        {
+          "text": "Bu çiçek annem için.",
+          "meaning": "دا ګل زما د مور لپاره دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hayvan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څاروی",
+      "آس",
+      "ونه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آس» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ağaç",
+        "at",
+        "çiçek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çiçek",
+      "options": [
+        "څاروی",
+        "ګل",
+        "آس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«At çok hızlı.» یعنې «ونه ډېره لویه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "At çok hızlı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu çiçek annem için.» یعنې «دا ګل زما د مور لپاره دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu çiçek annem için.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ağaç"
+      ]
+    }
+  ]
+}

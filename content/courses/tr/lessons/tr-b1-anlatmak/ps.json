@@ -1,0 +1,112 @@
+{
+  "title": "کیسه کول په -dı او -iyordu",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په کیسه کې پرله‌پسې کارونه په -dı راځي (geldi، gördü، söyledi) او شالید په -iyordu (yağmur yağıyordu). زړې کیسې په -mış: Bir varmış, bir yokmuş.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "bir varmış bir yokmuş",
+      "meaning": "یو وو، یو نه وو"
+    },
+    {
+      "emoji": "🚪",
+      "term": "geldi",
+      "meaning": "راغی"
+    },
+    {
+      "emoji": "👁️",
+      "term": "gördü",
+      "meaning": "ولید"
+    },
+    {
+      "emoji": "⏩",
+      "term": "sonra",
+      "meaning": "بیا، وروسته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bir varmış, bir yokmuş, yaşlı bir çiftçi varmış.",
+          "meaning": "یو وو، یو نه وو، یو زوړ بزګر و."
+        },
+        {
+          "text": "Kapıyı açtı ve Zahra'yı gördü.",
+          "meaning": "دروازه یې پرانیسته او زهرا یې ولیده."
+        },
+        {
+          "text": "Biz yemek yerken telefon çaldı.",
+          "meaning": "کله چې موږ ډوډۍ خوړله، ټیلیفون زنګ وواهه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bir varmış bir yokmuş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یو وو، یو نه وو",
+      "راغی",
+      "ولید"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راغی» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gördü",
+        "sonra",
+        "geldi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sonra",
+      "options": [
+        "یو وو، یو نه وو",
+        "راغی",
+        "بیا، وروسته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir varmış, bir yokmuş, yaşlı bir çiftçi varmış.» یعنې «دروازه یې پرانیسته او زهرا یې ولیده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir varmış, bir yokmuş, yaşlı bir çiftçi varmış.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Biz yemek yerken telefon çaldı.» یعنې «کله چې موږ ډوډۍ خوړله، ټیلیفون زنګ وواهه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Biz yemek yerken telefon çaldı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ولید»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gördü"
+      ]
+    }
+  ]
+}

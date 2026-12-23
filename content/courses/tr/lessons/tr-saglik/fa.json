@@ -1,0 +1,112 @@
+{
+  "title": "مریضی و درد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای درد: عضو + پسوند ملکی + ağrıyor: başım ağrıyor (سرم درد می‌کند)، dişim ağrıyor. «Hastayım» یعنی مریض هستم. به مریض می‌گویند: Geçmiş olsun!",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "başım ağrıyor",
+      "meaning": "سرم درد می‌کند"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "ateş",
+      "meaning": "تب"
+    },
+    {
+      "emoji": "😷",
+      "term": "öksürük",
+      "meaning": "سرفه"
+    },
+    {
+      "emoji": "💊",
+      "term": "ilaç",
+      "meaning": "دوا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Dünden beri başım ağrıyor.",
+          "meaning": "از دیروز سرم درد می‌کند."
+        },
+        {
+          "text": "Ateşim var ve öksürüyorum.",
+          "meaning": "تب دارم و سرفه می‌کنم."
+        },
+        {
+          "text": "Geçmiş olsun!",
+          "meaning": "خدا شفا بدهد!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«başım ağrıyor» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سرم درد می‌کند",
+      "تب",
+      "سرفه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تب» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ateş",
+        "öksürük",
+        "ilaç"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ilaç",
+      "options": [
+        "سرم درد می‌کند",
+        "دوا",
+        "تب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dünden beri başım ağrıyor.» یعنی «تب دارم و سرفه می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dünden beri başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçmiş olsun!» یعنی «خدا شفا بدهد!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Geçmiş olsun!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سرفه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "öksürük"
+      ]
+    }
+  ]
+}

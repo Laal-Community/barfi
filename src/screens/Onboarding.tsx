@@ -28,8 +28,8 @@ export function Onboarding() {
   const [o, setO] = useState({ step: store.language ? 1 : 0, course: store.course as CourseId, name: store.profile?.name ?? "", level: null as number | null, reason: null as number | null, goal: 1, start: 0, avatar: randomAvatar() as AvatarConfig });
   const steps: Step[] = ["lang", "course", "name", "avatar", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
   const key = steps[o.step];
-  // Each course asks why in its own words (programming, English, German, the alphabet).
-  const why = o.course === "code" ? { q: t.onb.reasonQ, reasons: t.onb.reasons as [string, string][], replies: t.onb.reasonReply } : t.whyBy[o.course as "en" | "de" | "abc"];
+  // Each course asks why in its own words (programming, English, German, Turkish, the alphabet).
+  const why = o.course === "code" ? { q: t.onb.reasonQ, reasons: t.onb.reasons as [string, string][], replies: t.onb.reasonReply } : t.whyBy[o.course as "en" | "de" | "tr" | "abc"];
   const set = (p: Partial<typeof o>) => setO((x) => ({ ...x, ...p }));
   const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} still label={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
 
@@ -58,8 +58,8 @@ export function Onboarding() {
   if (key === "name") { q = ob.nameQ; ready = !!o.name.trim(); body = <input className="answer-input name-input" aria-label={ob.namePh} maxLength={24} autoComplete="given-name" placeholder={ob.namePh} value={o.name} dir="auto" autoFocus onChange={(e) => set({ name: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter" && o.name.trim()) next(); }} />; }
   if (key === "avatar") { q = t.avatarQ; body = <AvatarBuilder value={o.avatar} onChange={(avatar) => set({ avatar })} />; }
   if (key === "level") {
-    // Each course asks about its own subject: English, German, or programming.
-    const [lq, levels] = o.course === "en" ? [t.levelQEn, t.levelsEn] : o.course === "de" ? [t.levelQDe, t.levelsDe] : [ob.levelQ, ob.levels];
+    // Each course asks about its own subject: English, German, Turkish, or programming.
+    const [lq, levels] = o.course === "en" ? [t.levelQEn, t.levelsEn] : o.course === "de" ? [t.levelQDe, t.levelsDe] : o.course === "tr" ? [t.levelQTr, t.levelsTr] : [ob.levelQ, ob.levels];
     q = lq(o.name); ready = o.level !== null; body = <div className="choices">{levels.map(([e, ti, sub], i) => <Option key={i} selected={o.level === i} emoji={e} title={ti} sub={sub} onClick={() => set({ level: i })} />)}</div>; }
   if (key === "reason") { q = why.q; ready = o.reason !== null; body = <div className="choices">{why.reasons.map(([e, ti], i) => <Option key={i} selected={o.reason === i} emoji={e} title={ti} onClick={() => set({ reason: i })} />)}</div>; }
   if (key === "goal") { q = ob.goalQ; body = <div className="choices">{GOALS.map((g, i) => <button key={i} className={`choice opt goal-opt ${o.goal === i ? "selected" : ""}`} aria-pressed={o.goal === i} onClick={() => set({ goal: i })}><strong>{ob.minutes(fd(g.min))}</strong><small>{ob.goals[i]}</small></button>)}</div>; }

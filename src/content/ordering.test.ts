@@ -31,7 +31,7 @@ for (const course of readdirSync(join(root, "courses"))) {
           const r = UnitFileSchema.parse(read(join(root, "courses", course, "units", u.id, `${lang}.json`))).review;
           expect(r.orderTitle.trim(), `${u.id}/${lang}: missing prompt`).not.toBe("");
           expect(r.order.length).toBeGreaterThanOrEqual(2);
-          if (course === "en" || course === "de") expect(oneSentence(r.order.join(" ")), `${u.id}/${lang}: ${r.order.join(" ")}`).toBe(true);
+          if (course === "en" || course === "de" || course === "tr") expect(oneSentence(r.order.join(" ")), `${u.id}/${lang}: ${r.order.join(" ")}`).toBe(true);
           else expect(new Set(r.order).size, `${u.id}/${lang}: repeated step makes two valid orders`).toBe(r.order.length);
         }
       });

@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۱۱ تا ۱۰۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ده‌ها: on، yirmi، otuz، kırk، elli، altmış، yetmiş، seksen، doksan، yüz. عدد بزرگ اول می‌آید و کوچک بعد: yirmi beş = ۲۵، on bir = ۱۱. برای قیمت بپرس: Kaç lira?",
+  "concept": [
+    {
+      "emoji": "1️⃣1️⃣",
+      "term": "on bir",
+      "meaning": "یازده"
+    },
+    {
+      "emoji": "2️⃣0️⃣",
+      "term": "yirmi",
+      "meaning": "بیست"
+    },
+    {
+      "emoji": "5️⃣0️⃣",
+      "term": "elli",
+      "meaning": "پنجاه"
+    },
+    {
+      "emoji": "💯",
+      "term": "yüz",
+      "meaning": "صد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu kaç lira?",
+          "meaning": "این چند لیره است؟"
+        },
+        {
+          "text": "Yirmi beş lira, lütfen.",
+          "meaning": "بیست و پنج لیره، لطفاً."
+        },
+        {
+          "text": "Otuz, kırk, elli!",
+          "meaning": "سی، چهل، پنجاه!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«on bir» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیست",
+      "یازده",
+      "پنجاه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیست» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "elli",
+        "yirmi",
+        "yüz"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yüz",
+      "options": [
+        "یازده",
+        "بیست",
+        "صد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu kaç lira?» یعنی «بیست و پنج لیره، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu kaç lira?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Otuz, kırk, elli!» یعنی «سی، چهل، پنجاه!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Otuz, kırk, elli!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پنجاه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "elli"
+      ]
+    }
+  ]
+}

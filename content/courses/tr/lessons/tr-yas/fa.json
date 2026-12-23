@@ -1,0 +1,112 @@
+{
+  "title": "چند ساله هستی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بپرس: Kaç yaşındasın? جواب: Yirmi yaşındayım (بیست ساله‌ام). yaşında یعنی «ساله» و پسوند -yım آخرش «هستم» است.",
+  "concept": [
+    {
+      "emoji": "🎂",
+      "term": "yaş",
+      "meaning": "سن"
+    },
+    {
+      "emoji": "🧑",
+      "term": "genç",
+      "meaning": "جوان"
+    },
+    {
+      "emoji": "👴",
+      "term": "yaşlı",
+      "meaning": "پیر"
+    },
+    {
+      "emoji": "👶",
+      "term": "çocuk",
+      "meaning": "کودک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kaç yaşındasın?",
+          "meaning": "چند ساله هستی؟"
+        },
+        {
+          "text": "Ben yirmi yaşındayım.",
+          "meaning": "من بیست ساله هستم."
+        },
+        {
+          "text": "Gulnaz on iki yaşında.",
+          "meaning": "گلناز دوازده ساله است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yaş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "جوان",
+      "پیر",
+      "سن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جوان» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yaşlı",
+        "çocuk",
+        "genç"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çocuk",
+      "options": [
+        "کودک",
+        "سن",
+        "جوان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kaç yaşındasın?» یعنی «من بیست ساله هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kaç yaşındasın?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz on iki yaşında.» یعنی «گلناز دوازده ساله است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gulnaz on iki yaşında.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yaşlı"
+      ]
+    }
+  ]
+}

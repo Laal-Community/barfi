@@ -1,0 +1,112 @@
+{
+  "title": "موخې او ارمانونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "راتلونکی په -ecek/-acak: çalışacağım. ارمان: ... -mek istiyorum. موخه: Hedefim ... olmak. اراده: ... -meyi düşünüyorum (د ... په اړه فکر کوم، اراده لرم).",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "hedef",
+      "meaning": "موخه"
+    },
+    {
+      "emoji": "🌠",
+      "term": "hayal",
+      "meaning": "خوب، ارمان"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "düşünüyorum",
+      "meaning": "اراده لرم، فکر کوم"
+    },
+    {
+      "emoji": "📈",
+      "term": "kurs",
+      "meaning": "کورس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hedefim doktor olmak.",
+          "meaning": "زما موخه ډاکټر کېدل دي."
+        },
+        {
+          "text": "Türkiye'de okumayı düşünüyorum.",
+          "meaning": "اراده لرم چې په ترکیه کې زده کړه وکړم."
+        },
+        {
+          "text": "Zaid bilgisayar kursuna gidecek.",
+          "meaning": "زید به د کمپیوټر کورس ته ځي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hedef» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خوب، ارمان",
+      "موخه",
+      "اراده لرم، فکر کوم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوب، ارمان» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "düşünüyorum",
+        "kurs",
+        "hayal"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kurs",
+      "options": [
+        "کورس",
+        "موخه",
+        "خوب، ارمان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hedefim doktor olmak.» یعنې «اراده لرم چې په ترکیه کې زده کړه وکړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hedefim doktor olmak.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid bilgisayar kursuna gidecek.» یعنې «زید به د کمپیوټر کورس ته ځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid bilgisayar kursuna gidecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اراده لرم، فکر کوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "düşünüyorum"
+      ]
+    }
+  ]
+}

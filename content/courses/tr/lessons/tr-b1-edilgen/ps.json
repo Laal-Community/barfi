@@ -1,0 +1,112 @@
+{
+  "title": "مجهول په -il او -in",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "مجهول په -ıl/-il/-ul/-ül جوړېږي: yapmak → yapıldı. که فعل په غږیز توري یا -l پای ته ورسېږي، -n/-ın راځي: okumak → okundu، bilmek → bilindi. کوونکی معمولاً نه وايي؛ که اړتیا وي: tarafından.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "yapıldı",
+      "meaning": "جوړ شو"
+    },
+    {
+      "emoji": "📰",
+      "term": "okundu",
+      "meaning": "ولوستل شو"
+    },
+    {
+      "emoji": "✍️",
+      "term": "tarafından",
+      "meaning": "له خوا"
+    },
+    {
+      "emoji": "🌍",
+      "term": "konuşulur",
+      "meaning": "ویل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu köprü 1990'da yapıldı.",
+          "meaning": "دا پل په ۱۹۹۰ کې جوړ شو."
+        },
+        {
+          "text": "Afganistan'da Dari ve Peştuca konuşulur.",
+          "meaning": "په افغانستان کې دري او پښتو ویل کېږي."
+        },
+        {
+          "text": "Mektup müdür tarafından imzalandı.",
+          "meaning": "لیک د مدیر له خوا لاسلیک شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yapıldı» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ولوستل شو",
+      "له خوا",
+      "جوړ شو"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ولوستل شو» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "tarafından",
+        "konuşulur",
+        "okundu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "konuşulur",
+      "options": [
+        "ویل کېږي",
+        "جوړ شو",
+        "ولوستل شو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu köprü 1990'da yapıldı.» یعنې «په افغانستان کې دري او پښتو ویل کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu köprü 1990'da yapıldı.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mektup müdür tarafından imzalandı.» یعنې «لیک د مدیر له خوا لاسلیک شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mektup müdür tarafından imzalandı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «له خوا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tarafından"
+      ]
+    }
+  ]
+}

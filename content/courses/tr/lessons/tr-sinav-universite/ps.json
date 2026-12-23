@@ -1,0 +1,112 @@
+{
+  "title": "ازموینه او پوهنتون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sınava girmek = ازموینه ورکول؛ sınavı geçmek = بریالی کېدل. بهرني زده کوونکي اکثره د ترکیې پوهنتونونو ته جلا غوښتنه ورکوي او په ترکي د زده کړې لپاره د ترکي ژبې سند ته اړتیا ده. Türkiye Bursları د ترکیې د دولت بورسیه ده.",
+  "concept": [
+    {
+      "emoji": "📝",
+      "term": "sınav",
+      "meaning": "ازموینه"
+    },
+    {
+      "emoji": "🎓",
+      "term": "üniversite",
+      "meaning": "پوهنتون"
+    },
+    {
+      "emoji": "🏅",
+      "term": "burs",
+      "meaning": "بورس"
+    },
+    {
+      "emoji": "💯",
+      "term": "not",
+      "meaning": "نمره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Yarın Türkçe sınavına gireceğim.",
+          "meaning": "سبا به د ترکي ازموینه ورکړم."
+        },
+        {
+          "text": "Zaid sınavı geçti.",
+          "meaning": "زید په ازموینه کې بریالی شو."
+        },
+        {
+          "text": "Türkiye Bursları için başvurdum.",
+          "meaning": "د ترکیې بورسیې لپاره مې غوښتنه وکړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sınav» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پوهنتون",
+      "ازموینه",
+      "بورس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پوهنتون» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "burs",
+        "not",
+        "üniversite"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "not",
+      "options": [
+        "نمره",
+        "ازموینه",
+        "پوهنتون"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın Türkçe sınavına gireceğim.» یعنې «زید په ازموینه کې بریالی شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yarın Türkçe sınavına gireceğim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkiye Bursları için başvurdum.» یعنې «د ترکیې بورسیې لپاره مې غوښتنه وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Türkiye Bursları için başvurdum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بورس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "burs"
+      ]
+    }
+  ]
+}

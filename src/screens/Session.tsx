@@ -48,7 +48,8 @@ import { Barfi } from "../mascot";
 import { orderQuestions, seededRandom } from "../lib/questionOrder";
 import { now as clockNow } from "../lib/clock";
 import { goetheExam, goetheItem, goetheItems, isGoetheId, levelOfGoetheId, GOETHE_MINUTES, GOETHE_PASS_PERCENT, type GoetheLevel } from "../lib/goethe";
-import { GermanVoicePrompt } from "../components/GermanVoicePrompt";
+import { CourseVoicePrompt } from "../components/GermanVoicePrompt";
+import { asksForVoice } from "../lib/courseVoice";
 import { GoethePartCard, GoetheTimer } from "../components/Goethe";
 import { useDe } from "../i18n/german";
 
@@ -108,7 +109,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [it] = useState(() => run.type !== "path" ? null
     : isGoetheId(run.itemId) ? goetheItem(course, levelOfGoetheId(run.itemId))
     : findItem(course, items, run.itemId, doneChecker(items, useStore.getState().completed)));
-  // A Goethe practice exam (lib/goethe): timed, three parts, 60% to pass, no energy spent.
+  // A practice exam (lib/goethe; Goethe-style in German, TYS-style in Turkish): timed, three parts, 60% to pass, no energy spent.
   const goethe = it?.kind === "exam" && it.scope === "goethe" ? (levelOfGoetheId(it.id) as GoetheLevel) : null;
   const de = useDe();
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
@@ -326,7 +327,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   };
 
   // The celebration sits outside the step, so moving to the next step never replays or cuts it.
-  return <>{stepView()}<ComboBlast blast={blast} /><GermanVoicePrompt active={german && (it?.kind === "lesson" || !!goethe)} /></>;
+  return <>{stepView()}<ComboBlast blast={blast} /><CourseVoicePrompt course={course.id} active={asksForVoice(course.id) && (it?.kind === "lesson" || !!goethe)} /></>;
   function stepView() {
   switch (step.kind) {
     case "intro":

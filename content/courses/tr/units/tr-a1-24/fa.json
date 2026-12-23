@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: آخر هفته و برنامه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "hafta sonu",
+        "آخر هفته"
+      ],
+      [
+        "alo",
+        "الو"
+      ],
+      [
+        "yarın",
+        "فردا"
+      ],
+      [
+        "cumartesi",
+        "شنبه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «فردا به ازمیر خواهم رفت.»",
+    "order": [
+      "Yarın",
+      "İzmir'e",
+      "gideceğim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«cumartesi» یعنی چه؟",
+      "speak": "cumartesi",
+      "options": [
+        "یکشنبه",
+        "شنبه",
+        "میله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«میله» به ترکی کدام است؟",
+      "options": [
+        "piknik",
+        "hafta sonu",
+        "pazar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«mesaj» یعنی چه؟",
+      "speak": "mesaj",
+      "options": [
+        "پیام",
+        "نمبر",
+        "زنگ زدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زنگ زدن» به ترکی کدام است؟",
+      "options": [
+        "aramak",
+        "alo",
+        "numara"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gelecek hafta» یعنی چه؟",
+      "speak": "gelecek hafta",
+      "options": [
+        "هفتهٔ آینده",
+        "خواهم رفت",
+        "خواهم کرد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خواهم کرد» به ترکی کدام است؟",
+      "options": [
+        "yarın",
+        "gideceğim",
+        "yapacağım"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gelecek hafta ne yapacaksın?» یعنی «هفتهٔ آینده چه خواهی کرد؟».",
+      "speak": "Gelecek hafta ne yapacaksın?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hafta sonu ailemle pikniğe gidiyorum.» یعنی «شنبه چه می‌کنی؟».",
+      "speak": "Hafta sonu ailemle pikniğe gidiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «الو»",
+      "answer": [
+        "alo"
+      ]
+    }
+  ]
+}

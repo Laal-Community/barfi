@@ -1,0 +1,112 @@
+{
+  "title": "د مهاجرت اداره او د اوسېدو اجازه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Göç İdaresi کې د اوسېدو اجازه (ikamet izni) اخلې یا یې غځوې. غوښتنلیک آنلاین ډکوې او بیا له اسنادو سره خپل وخت (randevu) ته ځې. -tirmek/-dirmek یعنې کار بل ته ورکول: uzatmak → uzattırmak (غځول ورکول).",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "Göç İdaresi",
+      "meaning": "د مهاجرت اداره"
+    },
+    {
+      "emoji": "🪪",
+      "term": "ikamet izni",
+      "meaning": "د اوسېدو اجازه"
+    },
+    {
+      "emoji": "⏳",
+      "term": "uzatmak",
+      "meaning": "غځول"
+    },
+    {
+      "emoji": "📑",
+      "term": "belgeler",
+      "meaning": "اسناد او مدارک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "İkamet iznimin süresi mayısta bitiyor.",
+          "meaning": "زما د اوسېدو اجازه د مۍ په میاشت کې پای ته رسي."
+        },
+        {
+          "text": "İkamet iznimi uzatmak istiyorum.",
+          "meaning": "غواړم د اوسېدو اجازه مې وغځوم."
+        },
+        {
+          "text": "Hangi belgeleri getirmem gerekiyor?",
+          "meaning": "کوم اسناد باید راوړم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Göç İdaresi» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د اوسېدو اجازه",
+      "د مهاجرت اداره",
+      "غځول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د اوسېدو اجازه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "uzatmak",
+        "ikamet izni",
+        "belgeler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "belgeler",
+      "options": [
+        "اسناد او مدارک",
+        "د مهاجرت اداره",
+        "د اوسېدو اجازه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İkamet iznimin süresi mayısta bitiyor.» یعنې «غواړم د اوسېدو اجازه مې وغځوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "İkamet iznimin süresi mayısta bitiyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hangi belgeleri getirmem gerekiyor?» یعنې «کوم اسناد باید راوړم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hangi belgeleri getirmem gerekiyor?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غځول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "uzatmak"
+      ]
+    }
+  ]
+}

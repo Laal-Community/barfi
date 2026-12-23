@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: در ادارات",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Göç İdaresi",
+        "ادارهٔ مهاجرت"
+      ],
+      [
+        "Nüfus Müdürlüğü",
+        "ادارهٔ ثبت احوال نفوس"
+      ],
+      [
+        "e-Devlet",
+        "دولت الکترونیکی"
+      ],
+      [
+        "ikamet izni",
+        "اجازهٔ اقامت"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «رمز e-Devlet را از PTT گرفتم.»",
+    "order": [
+      "e-Devlet",
+      "şifremi",
+      "PTT'den",
+      "aldım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ikamet izni» یعنی چه؟",
+      "speak": "ikamet izni",
+      "options": [
+        "تمدید کردن",
+        "اسناد و مدارک",
+        "اجازهٔ اقامت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسناد و مدارک» به ترکی کدام است؟",
+      "options": [
+        "Göç İdaresi",
+        "uzatmak",
+        "belgeler"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«adres kaydı» یعنی چه؟",
+      "speak": "adres kaydı",
+      "options": [
+        "سند سکونت",
+        "کلانتر محل، وکیل گذر",
+        "ثبت آدرس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کلانتر محل، وکیل گذر» به ترکی کدام است؟",
+      "options": [
+        "muhtar",
+        "Nüfus Müdürlüğü",
+        "ikametgâh belgesi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«şifre» یعنی چه؟",
+      "speak": "şifre",
+      "options": [
+        "رمز",
+        "وارد شدن (به سیستم)",
+        "استعلام کردن، بررسی کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«استعلام کردن، بررسی کردن» به ترکی کدام است؟",
+      "options": [
+        "e-Devlet",
+        "sorgulamak",
+        "giriş yapmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Önce sisteme giriş yapmanız lazım.» یعنی «اول باید وارد سیستم شوید.».",
+      "speak": "Önce sisteme giriş yapmanız lazım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«İkamet iznimin süresi mayısta bitiyor.» یعنی «کدام اسناد را باید بیاورم؟».",
+      "speak": "İkamet iznimin süresi mayısta bitiyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ادارهٔ ثبت احوال نفوس»",
+      "answer": [
+        "nüfus müdürlüğü"
+      ]
+    }
+  ]
+}

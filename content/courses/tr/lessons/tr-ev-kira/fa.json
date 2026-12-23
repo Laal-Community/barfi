@@ -1,0 +1,112 @@
+{
+  "title": "خانه و کرایه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در ترکیه خانه را با شمار اتاق‌ها می‌گویند: 2+1 (iki artı bir) یعنی دو اتاق و یک صالون. معمولاً depozito (پول ضمانت) هم می‌دهی و aidat پول ماهانهٔ ساختمان است.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "kira",
+      "meaning": "کرایه"
+    },
+    {
+      "emoji": "🔑",
+      "term": "ev sahibi",
+      "meaning": "صاحب خانه"
+    },
+    {
+      "emoji": "🏢",
+      "term": "daire",
+      "meaning": "آپارتمان"
+    },
+    {
+      "emoji": "💳",
+      "term": "depozito",
+      "meaning": "پول ضمانت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kira ayda ne kadar?",
+          "meaning": "کرایه ماهانه چند است؟"
+        },
+        {
+          "text": "2+1 bir daire arıyoruz.",
+          "meaning": "یک آپارتمان دو اتاقه با صالون می‌پالیم."
+        },
+        {
+          "text": "Ev sahibi çok iyi bir insan.",
+          "meaning": "صاحب خانه آدم خیلی خوبی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kira» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صاحب خانه",
+      "آپارتمان",
+      "کرایه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صاحب خانه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "daire",
+        "depozito",
+        "ev sahibi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "depozito",
+      "options": [
+        "پول ضمانت",
+        "کرایه",
+        "صاحب خانه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kira ayda ne kadar?» یعنی «یک آپارتمان دو اتاقه با صالون می‌پالیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kira ayda ne kadar?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ev sahibi çok iyi bir insan.» یعنی «صاحب خانه آدم خیلی خوبی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ev sahibi çok iyi bir insan.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آپارتمان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "daire"
+      ]
+    }
+  ]
+}

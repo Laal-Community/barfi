@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: قونسلګري، بیړني حالت او بانک",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "konsolosluk",
+        "قونسلګري"
+      ],
+      [
+        "acil",
+        "بیړنی"
+      ],
+      [
+        "hesap açmak",
+        "حساب پرانیستل"
+      ],
+      [
+        "vize",
+        "ویزه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «غواړم بانکي حساب پرانیزم.»",
+    "order": [
+      "Banka",
+      "hesabı",
+      "açmak",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«vize» څه مانا لري؟",
+      "speak": "vize",
+      "options": [
+        "ویزه",
+        "پاسپورټ",
+        "غوښتنه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غوښتنه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "konsolosluk",
+        "pasaport",
+        "başvuru"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ambulans» څه مانا لري؟",
+      "speak": "ambulans",
+      "options": [
+        "پېښه",
+        "امبولانس",
+        "اور لګېدنه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اور لګېدنه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "acil",
+        "yangın",
+        "kaza"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kart» څه مانا لري؟",
+      "speak": "kart",
+      "options": [
+        "کارت",
+        "حواله",
+        "د پیسو ماشین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د پیسو ماشین» ته په ترکي کې څه وایي؟",
+      "options": [
+        "bankamatik",
+        "hesap açmak",
+        "havale"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«IBAN numaranızı verir misiniz?» یعنې «خپله د IBAN شمېره راکوئ؟».",
+      "speak": "IBAN numaranızı verir misiniz?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vize başvurusu yapmak istiyorum.» یعنې «قونسلګري په څو بجو پرانیستل کېږي؟».",
+      "speak": "Vize başvurusu yapmak istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بیړنی»",
+      "answer": [
+        "acil"
+      ]
+    }
+  ]
+}

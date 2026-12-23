@@ -1,0 +1,112 @@
+{
+  "title": "بیړني حالت: ۱۱۲",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ترکیه کې بیړنۍ شمېره یوه ده: ۱۱۲ (امبولانس، پولیس، اور وژنه). په ارامۍ ووایه څه شوي او دقیقه پته ورکړه: Kaza oldu, adres … مؤدب امر: gönderin، gelin.",
+  "concept": [
+    {
+      "emoji": "🆘",
+      "term": "acil",
+      "meaning": "بیړنی"
+    },
+    {
+      "emoji": "🚑",
+      "term": "ambulans",
+      "meaning": "امبولانس"
+    },
+    {
+      "emoji": "💥",
+      "term": "kaza",
+      "meaning": "پېښه"
+    },
+    {
+      "emoji": "🔥",
+      "term": "yangın",
+      "meaning": "اور لګېدنه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hemen bir ambulans gönderin!",
+          "meaning": "ژر یو امبولانس راولېږئ!"
+        },
+        {
+          "text": "Burada bir kaza oldu.",
+          "meaning": "دلته یوه پېښه وشوه."
+        },
+        {
+          "text": "Adres Atatürk Caddesi, numara on iki.",
+          "meaning": "پته د اتاترک سړک، شمېره دولس."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«acil» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بیړنی",
+      "امبولانس",
+      "پېښه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«امبولانس» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kaza",
+        "yangın",
+        "ambulans"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yangın",
+      "options": [
+        "بیړنی",
+        "اور لګېدنه",
+        "امبولانس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hemen bir ambulans gönderin!» یعنې «دلته یوه پېښه وشوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hemen bir ambulans gönderin!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adres Atatürk Caddesi, numara on iki.» یعنې «پته د اتاترک سړک، شمېره دولس.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Adres Atatürk Caddesi, numara on iki.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پېښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kaza"
+      ]
+    }
+  ]
+}

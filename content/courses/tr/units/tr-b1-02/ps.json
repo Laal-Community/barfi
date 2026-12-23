@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: نظر، لامل او وړاندیز",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "bence",
+        "زما په نظر"
+      ],
+      [
+        "çünkü",
+        "ځکه چې"
+      ],
+      [
+        "öneri",
+        "وړاندیز"
+      ],
+      [
+        "katılıyorum",
+        "موافق یم"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په شنبه یو ځای پخلی وکړو؟»",
+    "order": [
+      "Cumartesi",
+      "birlikte",
+      "yemek",
+      "yapalım",
+      "mı?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«katılıyorum» څه مانا لري؟",
+      "speak": "katılıyorum",
+      "options": [
+        "موافق نه یم",
+        "زما له نظره",
+        "موافق یم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زما له نظره» ته په ترکي کې څه وایي؟",
+      "options": [
+        "bence",
+        "katılmıyorum",
+        "bana göre"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«-diği için» څه مانا لري؟",
+      "speak": "-diği için",
+      "options": [
+        "سره له دې چې",
+        "د دې لپاره چې (وروستاړی)",
+        "له همدې امله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«له همدې امله» ته په ترکي کې څه وایي؟",
+      "options": [
+        "bu yüzden",
+        "çünkü",
+        "-mesine rağmen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ne dersin?» څه مانا لري؟",
+      "speak": "ne dersin?",
+      "options": [
+        "ښه مفکوره",
+        "ماته مناسب نه ده",
+        "څه وایې؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماته مناسب نه ده» ته په ترکي کې څه وایي؟",
+      "options": [
+        "öneri",
+        "bana uymuyor",
+        "iyi fikir"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Paghman'da piknik yapmaya ne dersin?» یعنې «په پغمان کې د مېلې په اړه څه وایې؟».",
+      "speak": "Paghman'da piknik yapmaya ne dersin?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bence bu çok pahalı.» یعنې «زما له نظره ماشومان باید ګرځنده ټیلیفون ونه لري.».",
+      "speak": "Bence bu çok pahalı.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ځکه چې»",
+      "answer": [
+        "çünkü"
+      ]
+    }
+  ]
+}

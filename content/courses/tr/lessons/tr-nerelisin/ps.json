@@ -1,0 +1,112 @@
+{
+  "title": "له کومه ځایه یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Nerelisin? وپوښته. وروستاړی -li/-lı/-lu/-lü یعنې «د ... اوسېدونکی»: Heratlı (هراتی)، Afganistanlı (افغان). د وروستاړي غږ د کلمې له وروستي غږ سره برابرېږي (د غږونو همغږي). کابل په ترکي Kabil دی.",
+  "concept": [
+    {
+      "emoji": "🇦🇫",
+      "term": "Afganistan",
+      "meaning": "افغانستان"
+    },
+    {
+      "emoji": "🇹🇷",
+      "term": "Türkiye",
+      "meaning": "ترکیه"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "şehir",
+      "meaning": "ښار"
+    },
+    {
+      "emoji": "🌍",
+      "term": "ülke",
+      "meaning": "هېواد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Nerelisin?",
+          "meaning": "له کومه یې؟"
+        },
+        {
+          "text": "Ben Afganistanlıyım.",
+          "meaning": "زه افغان یم."
+        },
+        {
+          "text": "Farid Heratlı, Zahra Kabilli.",
+          "meaning": "فرید هراتی دی، زهرا کابلۍ ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Afganistan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ترکیه",
+      "ښار",
+      "افغانستان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ترکیه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "şehir",
+        "ülke",
+        "Türkiye"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ülke",
+      "options": [
+        "هېواد",
+        "افغانستان",
+        "ترکیه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nerelisin?» یعنې «زه افغان یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nerelisin?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid Heratlı, Zahra Kabilli.» یعنې «فرید هراتی دی، زهرا کابلۍ ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farid Heratlı, Zahra Kabilli.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "şehir"
+      ]
+    }
+  ]
+}

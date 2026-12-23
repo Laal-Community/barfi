@@ -1,0 +1,112 @@
+{
+  "title": "مکتب، شفاخانه و ترمینال",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جاهای شهر را بگو. «yanında» یعنی پهلوی و «karşısında» یعنی روبه‌روی: Okul caminin yanında. otogar ترمینال بس‌های بین شهری است.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "okul",
+      "meaning": "مکتب"
+    },
+    {
+      "emoji": "🛒",
+      "term": "market",
+      "meaning": "سوپرمارکیت"
+    },
+    {
+      "emoji": "🏥",
+      "term": "hastane",
+      "meaning": "شفاخانه"
+    },
+    {
+      "emoji": "🚌",
+      "term": "otogar",
+      "meaning": "ترمینال بس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Okul caminin yanında.",
+          "meaning": "مکتب پهلوی مسجد است."
+        },
+        {
+          "text": "Hastane bankanın karşısında.",
+          "meaning": "شفاخانه روبه‌روی بانک است."
+        },
+        {
+          "text": "Market evimize çok yakın.",
+          "meaning": "سوپرمارکیت به خانهٔ ما خیلی نزدیک است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okul» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سوپرمارکیت",
+      "مکتب",
+      "شفاخانه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوپرمارکیت» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "market",
+        "hastane",
+        "otogar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "otogar",
+      "options": [
+        "مکتب",
+        "ترمینال بس",
+        "سوپرمارکیت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Okul caminin yanında.» یعنی «شفاخانه روبه‌روی بانک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Okul caminin yanında.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Market evimize çok yakın.» یعنی «سوپرمارکیت به خانهٔ ما خیلی نزدیک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Market evimize çok yakın.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شفاخانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hastane"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "دعوت و برنامه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دعوت: Cumartesi bize gelir misin? (شنبه خانهٔ ما می‌آیی؟). پیشنهاد: ریشه + -elim mi? (برویم؟): Sinemaya gidelim mi? جواب: Memnuniyetle! یا Maalesef gelemem.",
+  "concept": [
+    {
+      "emoji": "💌",
+      "term": "davet etmek",
+      "meaning": "دعوت کردن"
+    },
+    {
+      "emoji": "🚪",
+      "term": "gelir misin?",
+      "meaning": "می‌آیی؟"
+    },
+    {
+      "emoji": "😔",
+      "term": "maalesef",
+      "meaning": "متأسفانه"
+    },
+    {
+      "emoji": "😊",
+      "term": "memnuniyetle",
+      "meaning": "با کمال میل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Cumartesi akşam yemeğe gelir misiniz?",
+          "meaning": "شنبه شب برای نان شب می‌آیید؟"
+        },
+        {
+          "text": "Yarın sinemaya gidelim mi?",
+          "meaning": "فردا به سینما برویم؟"
+        },
+        {
+          "text": "Maalesef gelemem, işim var.",
+          "meaning": "متأسفانه نمی‌توانم بیایم، کار دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«davet etmek» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دعوت کردن",
+      "می‌آیی؟",
+      "متأسفانه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«می‌آیی؟» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "maalesef",
+        "gelir misin?",
+        "memnuniyetle"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "memnuniyetle",
+      "options": [
+        "دعوت کردن",
+        "می‌آیی؟",
+        "با کمال میل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cumartesi akşam yemeğe gelir misiniz?» یعنی «فردا به سینما برویم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cumartesi akşam yemeğe gelir misiniz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Maalesef gelemem, işim var.» یعنی «متأسفانه نمی‌توانم بیایم، کار دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Maalesef gelemem, işim var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «متأسفانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "maalesef"
+      ]
+    }
+  ]
+}

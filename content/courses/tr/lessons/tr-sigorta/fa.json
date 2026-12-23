@@ -1,0 +1,112 @@
+{
+  "title": "بیمه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای اجازهٔ اقامت در ترکیه معمولاً بیمهٔ صحی لازم است. کسی که کار رسمی دارد از طریق SGK بیمه است. «Sigortam var» یعنی بیمه دارم. poliçe سند بیمه است.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "sigorta",
+      "meaning": "بیمه"
+    },
+    {
+      "emoji": "🏥",
+      "term": "sağlık sigortası",
+      "meaning": "بیمهٔ صحی"
+    },
+    {
+      "emoji": "📃",
+      "term": "poliçe",
+      "meaning": "سند بیمه"
+    },
+    {
+      "emoji": "📆",
+      "term": "aylık ödeme",
+      "meaning": "پرداخت ماهانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Sağlık sigortanız var mı?",
+          "meaning": "بیمهٔ صحی دارید؟"
+        },
+        {
+          "text": "Sigorta ayda ne kadar?",
+          "meaning": "بیمه ماهانه چند است؟"
+        },
+        {
+          "text": "Poliçemi e-postayla gönderdiler.",
+          "meaning": "سند بیمه‌ام را با ایمیل فرستادند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sigorta» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیمهٔ صحی",
+      "بیمه",
+      "سند بیمه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیمهٔ صحی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "poliçe",
+        "aylık ödeme",
+        "sağlık sigortası"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "aylık ödeme",
+      "options": [
+        "پرداخت ماهانه",
+        "بیمه",
+        "بیمهٔ صحی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sağlık sigortanız var mı?» یعنی «بیمه ماهانه چند است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sağlık sigortanız var mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Poliçemi e-postayla gönderdiler.» یعنی «سند بیمه‌ام را با ایمیل فرستادند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Poliçemi e-postayla gönderdiler.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «سند بیمه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "poliçe"
+      ]
+    }
+  ]
+}

@@ -19,9 +19,9 @@ import { useStore } from "../store";
 const courses = join(__dirname, "../../content/courses");
 
 describe("courses", () => {
-  it("offers programming, English and German, in that order, and no data science", () => {
-    expect(COURSE_IDS).toEqual(["code", "en", "de"]);
-    expect(PICK_COURSES).toEqual(["code", "en", "de"]);
+  it("offers programming, English, German and Turkish, in that order, and no data science", () => {
+    expect(COURSE_IDS).toEqual(["code", "en", "de", "tr"]);
+    expect(PICK_COURSES).toEqual(["code", "en", "de", "tr"]);
     expect(isLanguageCourse("de") && isLanguageCourse("en") && !isLanguageCourse("code")).toBe(true);
     expect(LANGUAGE_NAME.de).toEqual({ fa: "آلمانی", ps: "الماني" });
   });

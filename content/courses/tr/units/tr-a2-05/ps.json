@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: پېرل، اداره او رستورانت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "fiyat",
+        "بیه"
+      ],
+      [
+        "nüfus müdürlüğü",
+        "د نفوسو اداره"
+      ],
+      [
+        "menü",
+        "مینو"
+      ],
+      [
+        "pahalı",
+        "ګران"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «مینو اخیستلای شم؟»",
+    "order": [
+      "Menüyü",
+      "alabilir",
+      "miyim?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«pahalı» څه مانا لري؟",
+      "speak": "pahalı",
+      "options": [
+        "ارزان",
+        "ګران",
+        "تخفیف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخفیف» ته په ترکي کې څه وایي؟",
+      "options": [
+        "fiyat",
+        "ucuz",
+        "indirim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ikamet izni» څه مانا لري؟",
+      "speak": "ikamet izni",
+      "options": [
+        "د اوسېدو اجازه",
+        "د غوښتنې فورمه",
+        "لاسلیک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لاسلیک» ته په ترکي کې څه وایي؟",
+      "options": [
+        "nüfus müdürlüğü",
+        "imza",
+        "başvuru formu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hesap» څه مانا لري؟",
+      "speak": "hesap",
+      "options": [
+        "ګارسون",
+        "د خوړو بل",
+        "انعام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انعام» ته په ترکي کې څه وایي؟",
+      "options": [
+        "menü",
+        "bahşiş",
+        "garson"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben bir mercimek çorbası alayım.» یعنې «زه به د دالو یوه ښوروا واخلم.».",
+      "speak": "Ben bir mercimek çorbası alayım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ceket kaç lira?» یعنې «په کارت پیسې ورکولای شم؟».",
+      "speak": "Bu ceket kaç lira?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د نفوسو اداره»",
+      "answer": [
+        "nüfus müdürlüğü"
+      ]
+    }
+  ]
+}

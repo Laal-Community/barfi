@@ -1,0 +1,112 @@
+{
+  "title": "دست، بازو، پا، شکم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "vücut یعنی بدن. el دست است و kol بازو؛ bacak پا (ساق) و ayak کف پا.",
+  "concept": [
+    {
+      "emoji": "✋",
+      "term": "el",
+      "meaning": "دست"
+    },
+    {
+      "emoji": "💪",
+      "term": "kol",
+      "meaning": "بازو"
+    },
+    {
+      "emoji": "🦵",
+      "term": "bacak",
+      "meaning": "پا"
+    },
+    {
+      "emoji": "🫃",
+      "term": "karın",
+      "meaning": "شکم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Karnım ağrıyor.",
+          "meaning": "شکمم درد می‌کند."
+        },
+        {
+          "text": "İki elim var.",
+          "meaning": "من دو دست دارم."
+        },
+        {
+          "text": "Kolum çok güçlü.",
+          "meaning": "بازویم خیلی قوی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«el» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بازو",
+      "دست",
+      "پا"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بازو» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bacak",
+        "karın",
+        "kol"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "karın",
+      "options": [
+        "دست",
+        "شکم",
+        "بازو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Karnım ağrıyor.» یعنی «من دو دست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Karnım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kolum çok güçlü.» یعنی «بازویم خیلی قوی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kolum çok güçlü.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bacak"
+      ]
+    }
+  ]
+}

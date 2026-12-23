@@ -1,0 +1,112 @@
+{
+  "title": "اوبه، چای، شیدې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "içiyorum یعنې څښم. په ادب د غوښتلو لپاره ووایه: ... lütfen.",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "su",
+      "meaning": "اوبه"
+    },
+    {
+      "emoji": "🍵",
+      "term": "çay",
+      "meaning": "چای"
+    },
+    {
+      "emoji": "🥛",
+      "term": "süt",
+      "meaning": "شیدې"
+    },
+    {
+      "emoji": "🧃",
+      "term": "meyve suyu",
+      "meaning": "د مېوو اوبه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben çay içiyorum.",
+          "meaning": "زه چای څښم."
+        },
+        {
+          "text": "Su, lütfen.",
+          "meaning": "اوبه، مهرباني."
+        },
+        {
+          "text": "Süt soğuk.",
+          "meaning": "شیدې سړې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«su» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اوبه",
+      "چای",
+      "شیدې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چای» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "süt",
+        "meyve suyu",
+        "çay"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "meyve suyu",
+      "options": [
+        "د مېوو اوبه",
+        "اوبه",
+        "چای"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben çay içiyorum.» یعنې «اوبه، مهرباني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben çay içiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Süt soğuk.» یعنې «شیدې سړې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Süt soğuk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «شیدې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "süt"
+      ]
+    }
+  ]
+}

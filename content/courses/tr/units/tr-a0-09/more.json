@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "text": "Kar beyaz.",
+      "meaning": {
+        "fa": "برف سفید است.",
+        "ps": "واوره سپینه ده."
+      },
+      "wrong": [
+        "Kar siyah.",
+        "Kar yeşil."
+      ]
+    },
+    {
+      "text": "Muz sarı.",
+      "meaning": {
+        "fa": "کیله زرد است.",
+        "ps": "کېله ژېړه ده."
+      },
+      "wrong": [
+        "Muz mavi.",
+        "Muz mor."
+      ]
+    },
+    {
+      "text": "Araba ne renk?",
+      "meaning": {
+        "fa": "موتر چه رنگ است؟",
+        "ps": "موټر څه رنګ دی؟"
+      },
+      "wrong": [
+        "Araba ne renkler?",
+        "Araba kim renk?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gülnaz'ın çantası kırmızı.",
+      "Kalemi mavi.",
+      "Defteri yeşil ve sarı.",
+      "Gülnaz kırmızıyı çok seviyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Gülnaz'ın çantası ne renk?",
+        "options": [
+          "kırmızı",
+          "mavi",
+          "siyah"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gülnaz'ın kalemi ne renk?",
+        "options": [
+          "yeşil",
+          "mavi",
+          "beyaz"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "دوست دارم: sevmek",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "sevmek مفعول معین را با -i می‌گیرد: çayı seviyorum (چای را دوست دارم). برای کار، مصدر + -i: okumayı seviyorum (خواندن را دوست دارم). منفی: sevmiyorum.",
+  "concept": [
+    {
+      "emoji": "❤️",
+      "term": "seviyorum",
+      "meaning": "دوست دارم"
+    },
+    {
+      "emoji": "💔",
+      "term": "sevmiyorum",
+      "meaning": "دوست ندارم"
+    },
+    {
+      "emoji": "😍",
+      "term": "bayılıyorum",
+      "meaning": "عاشقش هستم"
+    },
+    {
+      "emoji": "👍",
+      "term": "çok seviyorum",
+      "meaning": "خیلی دوست دارم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kitap okumayı seviyorum.",
+          "meaning": "کتاب خواندن را دوست دارم."
+        },
+        {
+          "text": "Gulnaz kahveyi sevmiyor.",
+          "meaning": "گلناز قهوه را دوست ندارد."
+        },
+        {
+          "text": "Futbolu çok seviyoruz.",
+          "meaning": "فوتبال را خیلی دوست داریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«seviyorum» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دوست ندارم",
+      "دوست دارم",
+      "عاشقش هستم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوست ندارم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bayılıyorum",
+        "sevmiyorum",
+        "çok seviyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çok seviyorum",
+      "options": [
+        "دوست دارم",
+        "دوست ندارم",
+        "خیلی دوست دارم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap okumayı seviyorum.» یعنی «گلناز قهوه را دوست ندارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitap okumayı seviyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Futbolu çok seviyoruz.» یعنی «فوتبال را خیلی دوست داریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Futbolu çok seviyoruz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «عاشقش هستم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bayılıyorum"
+      ]
+    }
+  ]
+}

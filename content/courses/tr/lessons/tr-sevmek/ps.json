@@ -1,0 +1,112 @@
+{
+  "title": "خوښوم: sevmek",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "sevmek ټاکلی مفعول له -i سره اخلي: çayı seviyorum (چای خوښوم). د کار لپاره مصدر + -i: okumayı seviyorum (لوستل خوښوم). منفي: sevmiyorum.",
+  "concept": [
+    {
+      "emoji": "❤️",
+      "term": "seviyorum",
+      "meaning": "خوښوم"
+    },
+    {
+      "emoji": "💔",
+      "term": "sevmiyorum",
+      "meaning": "نه یې خوښوم"
+    },
+    {
+      "emoji": "😍",
+      "term": "bayılıyorum",
+      "meaning": "مین یم پرې"
+    },
+    {
+      "emoji": "👍",
+      "term": "çok seviyorum",
+      "meaning": "ډېر یې خوښوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kitap okumayı seviyorum.",
+          "meaning": "کتاب لوستل خوښوم."
+        },
+        {
+          "text": "Gulnaz kahveyi sevmiyor.",
+          "meaning": "ګلناز قهوه نه خوښوي."
+        },
+        {
+          "text": "Futbolu çok seviyoruz.",
+          "meaning": "فوټبال ډېر خوښوو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«seviyorum» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه یې خوښوم",
+      "خوښوم",
+      "مین یم پرې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه یې خوښوم» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bayılıyorum",
+        "sevmiyorum",
+        "çok seviyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çok seviyorum",
+      "options": [
+        "خوښوم",
+        "نه یې خوښوم",
+        "ډېر یې خوښوم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap okumayı seviyorum.» یعنې «ګلناز قهوه نه خوښوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitap okumayı seviyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Futbolu çok seviyoruz.» یعنې «فوټبال ډېر خوښوو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Futbolu çok seviyoruz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مین یم پرې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bayılıyorum"
+      ]
+    }
+  ]
+}

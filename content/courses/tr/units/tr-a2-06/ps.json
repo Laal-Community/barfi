@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: روغتیا",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "başım ağrıyor",
+        "سر مې خوږېږي"
+      ],
+      [
+        "gitmeliyim",
+        "باید لاړ شم"
+      ],
+      [
+        "acil servis",
+        "بیړنۍ څانګه"
+      ],
+      [
+        "ateş",
+        "تبه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «غواړم له ډاکټر څخه وخت واخلم.»",
+    "order": [
+      "Doktordan",
+      "randevu",
+      "almak",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ateş» څه مانا لري؟",
+      "speak": "ateş",
+      "options": [
+        "تبه",
+        "ټوخی",
+        "درمل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درمل» ته په ترکي کې څه وایي؟",
+      "options": [
+        "başım ağrıyor",
+        "ilaç",
+        "öksürük"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«dinlenmelisin» څه مانا لري؟",
+      "speak": "dinlenmelisin",
+      "options": [
+        "باید ونه څښې",
+        "اړین",
+        "باید دمه وکړې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اړین» ته په ترکي کې څه وایي؟",
+      "options": [
+        "gitmeliyim",
+        "gerek",
+        "içmemelisin"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«muayene» څه مانا لري؟",
+      "speak": "muayene",
+      "options": [
+        "نسخه",
+        "معاینه",
+        "درملتون"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درملتون» ته په ترکي کې څه وایي؟",
+      "options": [
+        "acil servis",
+        "reçete",
+        "eczane"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eczane gece açık mı?» یعنې «درملتون د شپې خلاص دی؟».",
+      "speak": "Eczane gece açık mı?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dünden beri başım ağrıyor.» یعنې «خدای دې روغ کړي!».",
+      "speak": "Dünden beri başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «باید لاړ شم»",
+      "answer": [
+        "gitmeliyim"
+      ]
+    }
+  ]
+}

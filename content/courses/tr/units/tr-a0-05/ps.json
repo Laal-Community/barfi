@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: غږونه، هجې او شمېرې له ۰ تر ۱۰",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "kitaplar",
+        "کتابونه"
+      ],
+      [
+        "ad",
+        "نوم"
+      ],
+      [
+        "sıfır",
+        "صفر"
+      ],
+      [
+        "evler",
+        "کورونه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه دوه وروڼه او خویندې لرم.»",
+    "order": [
+      "İki",
+      "kardeşim",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«evler» څه مانا لري؟",
+      "speak": "evler",
+      "options": [
+        "مڼې",
+        "ګلونه",
+        "کورونه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګلونه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "kitaplar",
+        "elmalar",
+        "güller"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«harf» څه مانا لري؟",
+      "speak": "harf",
+      "options": [
+        "توری",
+        "بښنه، څه مو وویل؟",
+        "لیکل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لیکل» ته په ترکي کې څه وایي؟",
+      "options": [
+        "ad",
+        "Efendim?",
+        "yazmak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bir» څه مانا لري؟",
+      "speak": "bir",
+      "options": [
+        "یو",
+        "پنځه",
+        "لس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لس» ته په ترکي کې څه وایي؟",
+      "options": [
+        "sıfır",
+        "on",
+        "beş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben on yaşındayım.» یعنې «زه لس کلن یم.».",
+      "speak": "Ben on yaşındayım.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitaplar masada.» یعنې «په باغ کې ګلونه دي.».",
+      "speak": "Kitaplar masada.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نوم»",
+      "answer": [
+        "ad"
+      ]
+    }
+  ]
+}

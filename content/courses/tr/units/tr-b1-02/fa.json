@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: نظر، دلیل و پیشنهاد",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "bence",
+        "به نظر من"
+      ],
+      [
+        "çünkü",
+        "چون، زیرا"
+      ],
+      [
+        "öneri",
+        "پیشنهاد"
+      ],
+      [
+        "katılıyorum",
+        "موافقم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «شنبه با هم آشپزی کنیم؟»",
+    "order": [
+      "Cumartesi",
+      "birlikte",
+      "yemek",
+      "yapalım",
+      "mı?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«katılıyorum» یعنی چه؟",
+      "speak": "katılıyorum",
+      "options": [
+        "موافق نیستم",
+        "از دید من",
+        "موافقم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از دید من» به ترکی کدام است؟",
+      "options": [
+        "bence",
+        "katılmıyorum",
+        "bana göre"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«-diği için» یعنی چه؟",
+      "speak": "-diği için",
+      "options": [
+        "با وجود اینکه",
+        "به خاطر اینکه (پسوند)",
+        "به همین دلیل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به همین دلیل» به ترکی کدام است؟",
+      "options": [
+        "bu yüzden",
+        "çünkü",
+        "-mesine rağmen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ne dersin?» یعنی چه؟",
+      "speak": "ne dersin?",
+      "options": [
+        "فکر خوب",
+        "برایم مناسب نیست",
+        "چه می‌گویی؟ نظرت چیست؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برایم مناسب نیست» به ترکی کدام است؟",
+      "options": [
+        "öneri",
+        "bana uymuyor",
+        "iyi fikir"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Paghman'da piknik yapmaya ne dersin?» یعنی «دربارهٔ یک میله در پغمان چه می‌گویی؟».",
+      "speak": "Paghman'da piknik yapmaya ne dersin?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bence bu çok pahalı.» یعنی «از دید من اطفال نباید موبایل داشته باشند.».",
+      "speak": "Bence bu çok pahalı.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «چون، زیرا»",
+      "answer": [
+        "çünkü"
+      ]
+    }
+  ]
+}

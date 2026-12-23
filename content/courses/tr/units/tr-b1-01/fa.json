@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: تجربه‌های زندگی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "hiç",
+        "هیچ وقت، تا حالا (در سؤال)"
+      ],
+      [
+        "duydum ki",
+        "شنیدم که"
+      ],
+      [
+        "-den beri",
+        "از ... به این طرف"
+      ],
+      [
+        "daha önce",
+        "قبلاً، پیش از این"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سه ماه است که ترکی یاد می‌گیرم.»",
+    "order": [
+      "Üç",
+      "aydır",
+      "Türkçe",
+      "öğreniyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«daha önce» یعنی چه؟",
+      "speak": "daha önce",
+      "options": [
+        "تجربه",
+        "کوچ کردن، خانه عوض کردن",
+        "قبلاً، پیش از این"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کوچ کردن، خانه عوض کردن» به ترکی کدام است؟",
+      "options": [
+        "hiç",
+        "deneyim",
+        "taşınmak"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«meğer» یعنی چه؟",
+      "speak": "meğer",
+      "options": [
+        "(شنیده‌ام) رفته است",
+        "گمانم، شاید",
+        "نگو، معلوم شد که"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گمانم، شاید» به ترکی کدام است؟",
+      "options": [
+        "galiba",
+        "duydum ki",
+        "gitmiş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«önce» یعنی چه؟",
+      "speak": "önce",
+      "options": [
+        "... پیش",
+        "سه سال است که",
+        "از کِی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از کِی» به ترکی کدام است؟",
+      "options": [
+        "ne zamandan beri",
+        "-den beri",
+        "üç yıldır"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad bir hafta önce geldi.» یعنی «سعد یک هفته پیش آمد.».",
+      "speak": "Saad bir hafta önce geldi.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hiç İstanbul'a gittin mi?» یعنی «سال گذشته به انقره کوچ کردیم.».",
+      "speak": "Hiç İstanbul'a gittin mi?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شنیدم که»",
+      "answer": [
+        "duydum ki"
+      ]
+    }
+  ]
+}

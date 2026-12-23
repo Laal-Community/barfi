@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: زه یم، ته یې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "o",
+        "هغه"
+      ],
+      [
+        "öğrenci",
+        "زده‌کوونکی"
+      ],
+      [
+        "evet",
+        "هو"
+      ],
+      [
+        "biz",
+        "موږ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ایا ته زده‌کوونکی یې؟»",
+    "order": [
+      "Sen",
+      "öğrenci",
+      "misin?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«biz» څه مانا لري؟",
+      "speak": "biz",
+      "options": [
+        "تاسو",
+        "موږ",
+        "هغوی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هغوی» ته په ترکي کې څه وایي؟",
+      "options": [
+        "o",
+        "siz",
+        "onlar"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«doktor» څه مانا لري؟",
+      "speak": "doktor",
+      "options": [
+        "ستړی",
+        "ډاکټر",
+        "خوشاله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوشاله» ته په ترکي کې څه وایي؟",
+      "options": [
+        "mutlu",
+        "öğrenci",
+        "yorgun"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hayır» څه مانا لري؟",
+      "speak": "hayır",
+      "options": [
+        "نه دی",
+        "نه",
+        "ایا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ایا» ته په ترکي کې څه وایي؟",
+      "options": [
+        "evet",
+        "mi",
+        "değil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hayır, öğrenci değilim.» یعنې «نه، زه زده‌کوونکی نه یم.».",
+      "speak": "Hayır, öğrenci değilim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«O öğretmen.» یعنې «هغوی فرید او سعد دي.».",
+      "speak": "O öğretmen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زده‌کوونکی»",
+      "answer": [
+        "öğrenci"
+      ]
+    }
+  ]
+}

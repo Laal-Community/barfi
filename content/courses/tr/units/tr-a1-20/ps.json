@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: کار او دنده",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "öğretmen",
+        "ښوونکی"
+      ],
+      [
+        "çalışmak",
+        "کار کول"
+      ],
+      [
+        "ofis",
+        "دفتر"
+      ],
+      [
+        "doktor",
+        "ډاکټر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن په درې بجو غونډه ده.»",
+    "order": [
+      "Bugün",
+      "saat",
+      "üçte",
+      "toplantı",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«doktor» څه مانا لري؟",
+      "speak": "doktor",
+      "options": [
+        "ډرېور",
+        "پخلی ګر",
+        "ډاکټر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پخلی ګر» ته په ترکي کې څه وایي؟",
+      "options": [
+        "öğretmen",
+        "şoför",
+        "aşçı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«başlamak» څه مانا لري؟",
+      "speak": "başlamak",
+      "options": [
+        "پای ته رسول",
+        "پیلول",
+        "دمه کول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دمه کول» ته په ترکي کې څه وایي؟",
+      "options": [
+        "dinlenmek",
+        "çalışmak",
+        "bitirmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«toplantı» څه مانا لري؟",
+      "speak": "toplantı",
+      "options": [
+        "غونډه",
+        "مدیر",
+        "سند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سند» ته په ترکي کې څه وایي؟",
+      "options": [
+        "belge",
+        "ofis",
+        "müdür"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Müdür ofiste değil.» یعنې «مدیر په دفتر کې نه دی.».",
+      "speak": "Müdür ofiste değil.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben öğretmenim.» یعنې «سعد څه کار کوي؟».",
+      "speak": "Ben öğretmenim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کار کول»",
+      "answer": [
+        "çalışmak"
+      ]
+    }
+  ]
+}

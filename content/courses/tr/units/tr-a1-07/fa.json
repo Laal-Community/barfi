@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: خانهٔ من",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "ev",
+        "خانه"
+      ],
+      [
+        "sandalye",
+        "چوکی"
+      ],
+      [
+        "burası",
+        "این‌جا"
+      ],
+      [
+        "oda",
+        "اتاق"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این‌جا اتاق من است.»",
+    "order": [
+      "Burası",
+      "benim",
+      "odam."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«oda» یعنی چه؟",
+      "speak": "oda",
+      "options": [
+        "اتاق",
+        "آشپزخانه",
+        "تشناب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تشناب» به ترکی کدام است؟",
+      "options": [
+        "banyo",
+        "ev",
+        "mutfak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«masa» یعنی چه؟",
+      "speak": "masa",
+      "options": [
+        "بستر",
+        "میز",
+        "الماری"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«الماری» به ترکی کدام است؟",
+      "options": [
+        "sandalye",
+        "dolap",
+        "yatak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«orası» یعنی چه؟",
+      "speak": "orası",
+      "options": [
+        "آن‌جا",
+        "کجا",
+        "باغچه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باغچه» به ترکی کدام است؟",
+      "options": [
+        "burası",
+        "bahçe",
+        "nerede"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Banyo nerede?» یعنی «تشناب کجاست؟».",
+      "speak": "Banyo nerede?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bizim evimiz küçük.» یعنی «آشپزخانه خیلی پاک است.».",
+      "speak": "Bizim evimiz küçük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «چوکی»",
+      "answer": [
+        "sandalye"
+      ]
+    }
+  ]
+}

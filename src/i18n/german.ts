@@ -1,7 +1,8 @@
-// Strings for the German-only parts of the app: the German voice prompt, der/die/das colours, the umlaut keys and the
+// Strings for the German-only parts of the app (the Turkish course's own come from i18n/turkish, same shape): the German voice prompt, der/die/das colours, the umlaut keys and the
 // Goethe practice exams. Dari first, then Pashto (English only as the code's fallback). The Pashto lines await a
 // native speaker's check, like the rest of the German course.
 import { useStore } from "../store";
+import { TURKISH } from "./turkish";
 
 export interface GermanStrings {
   voiceTitle: string; voiceWhy: string; voiceAndroid: string; voiceWeb: string; voiceWebSteps: readonly string[];
@@ -126,5 +127,13 @@ const GERMAN: Record<"fa" | "ps" | "en", GermanStrings> = {
 };
 
 export const germanStrings = (lang: string | null | undefined): GermanStrings => GERMAN[(lang ?? "fa") as "fa"] ?? GERMAN.fa;
-export function useDe(): GermanStrings { return germanStrings(useStore((s) => s.language)); }
+/** The strings of the course's own parts: Turkish for the Turkish course (its voice, letter keys and TYS practice exams;
+ * the der/die/das words stay German and are never shown there), German for every other course. */
+export function courseStrings(lang: string | null | undefined, course: string | null | undefined): GermanStrings {
+  const de = germanStrings(lang);
+  if (course !== "tr") return de;
+  return { ...de, ...(TURKISH[(lang ?? "fa") as "fa"] ?? TURKISH.fa) };
+}
+/** The strings for the language course being taken (German or Turkish; see courseStrings). */
+export function useDe(): GermanStrings { return courseStrings(useStore((s) => s.language), useStore((s) => s.course)); }
 export { GERMAN };

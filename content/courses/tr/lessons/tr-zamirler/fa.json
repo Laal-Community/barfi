@@ -1,0 +1,112 @@
+{
+  "title": "ضمیرها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ضمیرها: ben، sen، o، biz، siz، onlar. ترکی جنسیت ندارد: o هم برای مرد است و هم برای زن و چیز. چون پسوند فعل شخص را نشان می‌دهد، ضمیر را اغلب نمی‌گویند.",
+  "concept": [
+    {
+      "emoji": "🧍",
+      "term": "o",
+      "meaning": "او"
+    },
+    {
+      "emoji": "👥",
+      "term": "biz",
+      "meaning": "ما"
+    },
+    {
+      "emoji": "🫵",
+      "term": "siz",
+      "meaning": "شما"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "onlar",
+      "meaning": "آن‌ها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "O öğretmen.",
+          "meaning": "او معلم است."
+        },
+        {
+          "text": "Biz öğrenciyiz.",
+          "meaning": "ما شاگرد هستیم."
+        },
+        {
+          "text": "Onlar Farid ve Saad.",
+          "meaning": "آن‌ها فرید و سعد هستند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«o» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "او",
+      "ما",
+      "شما"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ما» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "siz",
+        "onlar",
+        "biz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "onlar",
+      "options": [
+        "او",
+        "ما",
+        "آن‌ها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«O öğretmen.» یعنی «ما شاگرد هستیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "O öğretmen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Onlar Farid ve Saad.» یعنی «آن‌ها فرید و سعد هستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Onlar Farid ve Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شما»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "siz"
+      ]
+    }
+  ]
+}

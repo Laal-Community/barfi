@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Oğlum her sabah kreşe gidiyor.",
+      "meaning": {
+        "fa": "پسرم هر صبح به کودکستان می‌رود.",
+        "ps": "زوی مې هر سهار وړکتون ته ځي."
+      },
+      "wrong": [
+        "Oğlum her sabah kreşte gidiyor.",
+        "Oğlum her sabah kreşe gidiyorum."
+      ]
+    },
+    {
+      "text": "Zaid sınavı geçti.",
+      "meaning": {
+        "fa": "زید در امتحان کامیاب شد.",
+        "ps": "زید په ازموینه کې بریالی شو."
+      },
+      "wrong": [
+        "Zaid sınava geçti.",
+        "Zaid sınavı geçdi."
+      ]
+    },
+    {
+      "text": "Sağlık sigortanız var mı?",
+      "meaning": {
+        "fa": "بیمهٔ صحی دارید؟",
+        "ps": "روغتیايي بیمه لرئ؟"
+      },
+      "wrong": [
+        "Sağlık sigortanız var mi?",
+        "Sağlık sigortanız var mu?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zahra İzmir'de üniversitede okuyor.",
+      "Kızı Barfi üç yaşında ve her sabah kreşe gidiyor.",
+      "Zahra'nın sağlık sigortası var.",
+      "Gelecek hafta önemli bir sınava girecek.",
+      "Bu yüzden her akşam iki saat ders çalışıyor."
+    ],
+    "questions": [
+      {
+        "prompt": "Barfi kaç yaşında?",
+        "options": [
+          "İki",
+          "Üç",
+          "Beş"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zahra gelecek hafta ne yapacak?",
+        "options": [
+          "Sınava girecek",
+          "Tatile gidecek",
+          "Kreşe gidecek"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

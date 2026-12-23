@@ -1,0 +1,112 @@
+{
+  "title": "زبان دیپلوماتیک",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای مخالفت مؤدبانه: Haklısınız, ancak ... / Bir öneride bulunabilir miyim? / Belki de ... -sek daha iyi olur. -ebilir miyim و -sek (اگر ...) لحن را نرم می‌کنند.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "haklısınız, ancak",
+      "meaning": "حق با شماست، اما"
+    },
+    {
+      "emoji": "💡",
+      "term": "öneride bulunmak",
+      "meaning": "پیشنهاد کردن (رسمی)"
+    },
+    {
+      "emoji": "🕊️",
+      "term": "belki de",
+      "meaning": "شاید هم"
+    },
+    {
+      "emoji": "🧐",
+      "term": "yeniden gözden geçirmek",
+      "meaning": "دوباره بررسی کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Haklısınız, ancak maliyeti de düşünmeliyiz.",
+          "meaning": "حق با شماست، اما باید هزینه را هم در نظر بگیریم."
+        },
+        {
+          "text": "Bir öneride bulunabilir miyim?",
+          "meaning": "می‌توانم پیشنهادی بدهم؟"
+        },
+        {
+          "text": "Belki de planı yeniden gözden geçirsek iyi olur.",
+          "meaning": "شاید بهتر باشد برنامه را دوباره بررسی کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«haklısınız, ancak» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیشنهاد کردن (رسمی)",
+      "حق با شماست، اما",
+      "شاید هم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیشنهاد کردن (رسمی)» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "öneride bulunmak",
+        "belki de",
+        "yeniden gözden geçirmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "yeniden gözden geçirmek",
+      "options": [
+        "دوباره بررسی کردن",
+        "حق با شماست، اما",
+        "پیشنهاد کردن (رسمی)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haklısınız, ancak maliyeti de düşünmeliyiz.» یعنی «می‌توانم پیشنهادی بدهم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Haklısınız, ancak maliyeti de düşünmeliyiz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Belki de planı yeniden gözden geçirsek iyi olur.» یعنی «شاید بهتر باشد برنامه را دوباره بررسی کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Belki de planı yeniden gözden geçirsek iyi olur.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شاید هم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "belki de"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ټیلیفون او پیغام",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ټیلیفون ته «Alo?» ووایه. aramak یعنې زنګ وهل او مفعول یې -i اخلي: seni ararım (تا ته زنګ وهم). mesaj atmak = پیغام لېږل.",
+  "concept": [
+    {
+      "emoji": "📞",
+      "term": "alo",
+      "meaning": "هلو"
+    },
+    {
+      "emoji": "💬",
+      "term": "mesaj",
+      "meaning": "پیغام"
+    },
+    {
+      "emoji": "🔢",
+      "term": "numara",
+      "meaning": "شمېره"
+    },
+    {
+      "emoji": "📲",
+      "term": "aramak",
+      "meaning": "زنګ وهل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Alo, ben Aida.",
+          "meaning": "هلو، زه اېډا یم."
+        },
+        {
+          "text": "Telefon numaranız kaç?",
+          "meaning": "ستاسو د ټیلیفون شمېره څو ده؟"
+        },
+        {
+          "text": "Akşam seni ararım.",
+          "meaning": "ماښام تا ته زنګ وهم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«alo» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پیغام",
+      "هلو",
+      "شمېره"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیغام» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "numara",
+        "mesaj",
+        "aramak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "aramak",
+      "options": [
+        "هلو",
+        "زنګ وهل",
+        "پیغام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Alo, ben Aida.» یعنې «ستاسو د ټیلیفون شمېره څو ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Alo, ben Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam seni ararım.» یعنې «ماښام تا ته زنګ وهم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Akşam seni ararım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «شمېره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "numara"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Geçen yıl açılan kütüphane çok kalabalık.",
+      "meaning": {
+        "fa": "کتابخانه‌ای که پارسال باز شد خیلی شلوغ است.",
+        "ps": "هغه کتابتون چې پروسږ کال پرانیستل شو ډېر ګڼ دی."
+      },
+      "wrong": [
+        "Geçen yıl açtığı kütüphane çok kalabalık.",
+        "Geçen yıl açılacak kütüphane çok kalabalık."
+      ]
+    },
+    {
+      "text": "Kuralların uygulanması herkesin görevidir.",
+      "meaning": {
+        "fa": "اجرای قوانین وظیفهٔ همه است.",
+        "ps": "د قوانینو پلي کول د هر چا دنده ده."
+      },
+      "wrong": [
+        "Kuralların uygulanmak herkesin görevidir.",
+        "Kurallar uygulanması herkesin görevidir."
+      ]
+    },
+    {
+      "text": "Başvurular ilgili birimde değerlendirilmektedir.",
+      "meaning": {
+        "fa": "درخواست‌ها در بخش مربوط بررسی می‌شوند.",
+        "ps": "غوښتنلیکونه په اړونده څانګه کې ارزول کېږي."
+      },
+      "wrong": [
+        "Başvurular ilgili birimde değerlendirmektedir.",
+        "Başvurular ilgili birime değerlendirilmektedir."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Üniversitemizde yabancı öğrencilere yönelik yeni bir destek programı başlatılmıştır.",
+      "Programın amacı, Türkçeyi akademik düzeyde kullanmakta zorlanan öğrencilerin desteklenmesidir.",
+      "Başvuruların 15 Ocak tarihine kadar öğrenci işleri birimine yapılması gerekmektedir.",
+      "Kabul edilen öğrencilere haftada iki saat ücretsiz ders verilecektir."
+    ],
+    "questions": [
+      {
+        "prompt": "Program kimler için?",
+        "options": [
+          "Öğretmenler için",
+          "Yabancı öğrenciler için",
+          "Türk öğrenciler için"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Başvurular nereye yapılmalı?",
+        "options": [
+          "Öğrenci işleri birimine",
+          "Kütüphaneye",
+          "Rektörlüğe"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Kabul edilenlere ne verilecek?",
+        "options": [
+          "Burs",
+          "Yurt",
+          "Haftada iki saat ücretsiz ders"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

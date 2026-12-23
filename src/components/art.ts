@@ -55,15 +55,41 @@ const courseCard = (c: Stop, dark: string, scene: string) => lg("a", c) +
   shine("M9 13h46a5 5 0 015 5v3c-14 3-42 3-56 0v-3a5 5 0 015-5z", 0.3) + scene +
   `<path d="M53 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff" opacity=".9"/>`;
 
+/** The badge's card shape (60×42 from (2, 11)), shared by the course badges. */
+const CARD = "M9 11h46a7 7 0 017 7v28a7 7 0 01-7 7H9a7 7 0 01-7-7V18a7 7 0 017-7z";
+/** A flag drawn into the card's 60×42 area: its own viewBox, cropped to fill the card (centre kept). */
+const flagArea = (viewBox: string, body: string) =>
+  `<svg x="2" y="11" width="60" height="42" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+/** A course badge that is a flag: the same rounded card, pressed base, glossy top and sparkle as courseCard. Inline
+ * SVG, never an emoji flag (emoji flags do not show on many phones, Windows among them). */
+const flagCard = (dark: string, flag: string) =>
+  `<clipPath id="fc"><path d="${CARD}"/></clipPath>` +
+  `<path d="${CARD}" fill="${dark}" transform="translate(0 4)"/>` +
+  `<g clip-path="url(#fc)">${flag}<path d="M2 41c20 3 40 3 60 0v13H2z" fill="#000" opacity=".13"/></g>` +
+  `<path d="${CARD}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>` +
+  shine("M9 13h46a5 5 0 015 5v3c-14 3-42 3-56 0v-3a5 5 0 015-5z", 0.32) +
+  `<path d="M53 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff" opacity=".9"/>`;
+/** The flag of the United Kingdom (Union Jack, 2:1), with the red saltire counterchanged. */
+const UNION_JACK = flagArea("0 0 60 30",
+  `<clipPath id="uj"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>` +
+  `<path d="M0 0h60v30H0z" fill="#012169"/>` +
+  `<path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>` +
+  `<path d="M0 0l60 30M60 0L0 30" clip-path="url(#uj)" stroke="#c8102e" stroke-width="4"/>` +
+  `<path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>` +
+  `<path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>`);
+/** The flag of Germany: black, red and gold bands. */
+const GERMANY = flagArea("0 0 5 3", `<path d="M0 0h5v1H0z" fill="#000"/><path d="M0 1h5v1H0z" fill="#dd0000"/><path d="M0 2h5v1H0z" fill="#ffce00"/>`);
+/** The flag of Türkiye: a white crescent and star on red (official proportions, 3:2). */
+const TURKEY = flagArea("0 0 1200 800",
+  `<path d="M0 0h1200v800H0z" fill="#e30a17"/>` + circle(425, 400, 200, "#fff") + circle(475, 400, 160, "#e30a17") +
+  `<path d="M583.334 400l180.901 58.779-111.804-153.885v190.212l111.804-153.885z" fill="#fff"/>`);
+
 const ART = {
   courseCode: courseCard(["#a07bff", "#5b34d6"], "#3d1f9e",
     `<path d="M19 26l-7 6.5 7 6.5M45 26l7 6.5-7 6.5" fill="none" stroke="#2a1470" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)" opacity=".35"/>` +
     line("M19 26l-7 6.5 7 6.5M45 26l7 6.5-7 6.5", "#fff", 5) + line("M36 22l-8 21", "#7dff8a", 5)),
-  courseEn: courseCard(["#6cc8ff", "#1f6fd6"], "#14509e",
-    `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#0f3f80" opacity=".3" transform="translate(0 2)"/>` +
-    `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#fff"/>` +
-    line("M21 38.5l5.5-13.5 5.5 13.5M23.2 34h6.6", "#1f6fd6", 3.6) +
-    `<circle cx="39.5" cy="34.5" r="3.8" fill="none" stroke="#e5534b" stroke-width="3.4"/>` + line("M43.3 30.5v8", "#e5534b", 3.4)),
+  // The language courses wear their country's flag on the same glossy badge: English the United Kingdom's.
+  courseEn: flagCard("#0a1747", UNION_JACK),
   // Three toy blocks with A, B and C (the children's alphabet course).
   courseAbc: courseCard(["#ffd36b", "#ff9f1a"], "#c46a00",
     `<rect x="7" y="23" width="16" height="17" rx="3.5" fill="#8a4a00" opacity=".3" transform="translate(0 2.5)"/><rect x="7" y="23" width="16" height="17" rx="3.5" fill="#e5534b"/>` +
@@ -72,12 +98,9 @@ const ART = {
     line("M11 36.5l4-10 4 10M12.6 33h4.8", "#fff", 2.8) +
     line("M29 32.5v-10h3.6a2.5 2.5 0 010 5H29h4.2a2.5 2.5 0 010 5z", "#fff", 2.8) +
     line("M52.6 30a4.6 4.6 0 100 7", "#fff", 2.8)),
-  // A speech bubble with a German umlaut (Ä) and a black, red and gold stripe: the German course.
-  courseDe: courseCard(["#ff8a7a", "#d83a2e"], "#9c1f17",
-    `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#6e130d" opacity=".3" transform="translate(0 2)"/>` +
-    `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#fff"/>` +
-    line("M20.5 40l5.5-12.5 5.5 12.5M22.8 35.5h6.4", "#2a2a2a", 3.6) + circle(23.4, 23.6, 1.7, "#2a2a2a") + circle(28.6, 23.6, 1.7, "#2a2a2a") +
-    `<rect x="37" y="25" width="10" height="4" rx="1" fill="#222"/><rect x="37" y="29.5" width="10" height="4" rx="1" fill="#d62b2b"/><rect x="37" y="34" width="10" height="4" rx="1" fill="#f0b400"/>`),
+  // German: black, red and gold. Turkish: the white crescent and star on red.
+  courseDe: flagCard("#a37b00", GERMANY),
+  courseTr: flagCard("#8f0610", TURKEY),
   flame: lg("a", ["#ffb347", "#ff4e1a"]) + lg("b", ["#fff7a8", "#ffc21a"]) + chunky(FLAME, "#c23a0e", "url(#a)") +
     `<path d="M32 28c3 6 8 9 8 17 0 5-4 9-8 9s-8-4-8-9c0-5 4-9 8-17z" fill="url(#b)"/>` + shine("M27 14c-3 5-5 8-6 13 3-2 4-4 6-6z", 0.45),
   "flame-out": lg("a", ["#d5dbe5", "#8a95a8"]) + chunky(FLAME, "#646f82", "url(#a)") + line("M33 20l-5 12 7 4-6 14", "#fff", 3.5),

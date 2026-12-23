@@ -1,0 +1,112 @@
+{
+  "title": "رسمي برېښنالیک",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پیل: Sayın Ahmet Bey / Sayın Ayşe Hanım (Bey او Hanım له نوم وروسته راځي). پای: Saygılarımla. په رسمي متن کې siz او مؤدبانه فعلونه: rica ederim، ekte bulabilirsiniz.",
+  "concept": [
+    {
+      "emoji": "✉️",
+      "term": "Sayın",
+      "meaning": "درنه/درانه (په لیک کې)"
+    },
+    {
+      "emoji": "📎",
+      "term": "ekte",
+      "meaning": "په ضمیمه کې"
+    },
+    {
+      "emoji": "🙏",
+      "term": "rica ederim",
+      "meaning": "هیله کوم"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Saygılarımla",
+      "meaning": "په درنښت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Özgeçmişimi ekte bulabilirsiniz.",
+          "meaning": "زما ژوندلیک په ضمیمه کې موندلی شئ."
+        },
+        {
+          "text": "Kısa bir cevap rica ederim.",
+          "meaning": "د یو لنډ ځواب هیله کوم."
+        },
+        {
+          "text": "Yardımınız için çok teşekkür ederim.",
+          "meaning": "ستاسو له مرستې ډېره مننه کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Sayın» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په ضمیمه کې",
+      "درنه/درانه (په لیک کې)",
+      "هیله کوم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په ضمیمه کې» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ekte",
+        "rica ederim",
+        "Saygılarımla"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saygılarımla",
+      "options": [
+        "درنه/درانه (په لیک کې)",
+        "په درنښت",
+        "په ضمیمه کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Özgeçmişimi ekte bulabilirsiniz.» یعنې «د یو لنډ ځواب هیله کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Özgeçmişimi ekte bulabilirsiniz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yardımınız için çok teşekkür ederim.» یعنې «ستاسو له مرستې ډېره مننه کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yardımınız için çok teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هیله کوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "rica ederim"
+      ]
+    }
+  ]
+}

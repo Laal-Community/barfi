@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Sonuç olarak teknoloji akıllıca kullanılmalıdır.",
+      "meaning": {
+        "fa": "در نتیجه فناوری باید هوشمندانه استفاده شود.",
+        "ps": "په پایله کې ټکنالوژي باید په هوښیارۍ وکارول شي."
+      },
+      "wrong": [
+        "Sonuç olarak teknoloji akıllıca kullanmalıdır.",
+        "Sonuçta olarak teknoloji akıllıca kullanılmalıdır."
+      ]
+    },
+    {
+      "text": "Öte yandan bazı riskler de var.",
+      "meaning": {
+        "fa": "از سوی دیگر بعضی خطرها هم هست.",
+        "ps": "له بلې خوا ځینې خطرونه هم شته."
+      },
+      "wrong": [
+        "Öte taraftan bazı riskler de var.",
+        "Öte yandan bazı riski de var."
+      ]
+    },
+    {
+      "text": "Her ne kadar pahalı olsa da gerekli.",
+      "meaning": {
+        "fa": "هرچند گران است، اما لازم است.",
+        "ps": "که څه هم ګران دی، خو اړین دی."
+      },
+      "wrong": [
+        "Her ne kadar pahalı olsun da gerekli.",
+        "Her ne zaman pahalı olsa da gerekli."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Günümüzde birçok şirket uzaktan çalışmayı tercih etmektedir.",
+      "İlk olarak, bu model çalışanlara zaman ve para kazandırmaktadır.",
+      "Öte yandan ekip ruhu zayıflayabilir ve yalnızlık artabilir.",
+      "Kısacası, uzaktan çalışma ofisle birlikte dengeli biçimde uygulanmalıdır."
+    ],
+    "questions": [
+      {
+        "prompt": "Metnin konusu nedir?",
+        "options": [
+          "Ofis kiraları",
+          "Uzaktan çalışma",
+          "Ekip sporları"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Yazara göre bir avantaj nedir?",
+        "options": [
+          "Zaman ve para kazandırması",
+          "Ekip ruhunu güçlendirmesi",
+          "Yalnızlığı azaltması"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yazarın sonucu nedir?",
+        "options": [
+          "Uzaktan çalışma yasaklanmalı",
+          "Herkes evden çalışmalı",
+          "Ofisle dengeli biçimde uygulanmalı"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

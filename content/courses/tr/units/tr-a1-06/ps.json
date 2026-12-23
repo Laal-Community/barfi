@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: کورنۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "anne",
+        "مور"
+      ],
+      [
+        "var",
+        "شته"
+      ],
+      [
+        "annem",
+        "زما مور"
+      ],
+      [
+        "baba",
+        "پلار"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ایا ستا پلار ډاکټر دی؟»",
+    "order": [
+      "Senin",
+      "baban",
+      "doktor",
+      "mu?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«baba» څه مانا لري؟",
+      "speak": "baba",
+      "options": [
+        "ورور یا خور",
+        "کورنۍ",
+        "پلار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کورنۍ» ته په ترکي کې څه وایي؟",
+      "options": [
+        "anne",
+        "kardeş",
+        "aile"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yok» څه مانا لري؟",
+      "speak": "yok",
+      "options": [
+        "مشره خور",
+        "مشر ورور",
+        "نشته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مشر ورور» ته په ترکي کې څه وایي؟",
+      "options": [
+        "var",
+        "ağabey",
+        "abla"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«baban» څه مانا لري؟",
+      "speak": "baban",
+      "options": [
+        "د هغه انا",
+        "زموږ نیکه",
+        "ستا پلار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زموږ نیکه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "annem",
+        "dedemiz",
+        "ninesi"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dedemiz Kabil'de yaşıyor.» یعنې «زموږ نیکه په کابل کې ژوند کوي.».",
+      "speak": "Dedemiz Kabil'de yaşıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim ailem.» یعنې «پلار مې په هرات کې کار کوي.».",
+      "speak": "Bu benim ailem.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «شته»",
+      "answer": [
+        "var"
+      ]
+    }
+  ]
+}

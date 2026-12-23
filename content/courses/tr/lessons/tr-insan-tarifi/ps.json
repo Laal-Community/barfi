@@ -1,0 +1,112 @@
+{
+  "title": "د خلکو بیانول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بیانول: … boylu (ونه)، … saçlı (ویښتان)، … gözlü (سترګې). وروستاړی -li/-lı/-lu/-lü یعنې «لرونکی»: gözlüklü (عینکی). صفت د نوم مخکې راځي: uzun boylu bir adam.",
+  "concept": [
+    {
+      "emoji": "📏",
+      "term": "uzun boylu",
+      "meaning": "جګ"
+    },
+    {
+      "emoji": "🧍",
+      "term": "kısa boylu",
+      "meaning": "ټیټ"
+    },
+    {
+      "emoji": "🖤",
+      "term": "siyah saçlı",
+      "meaning": "تور ویښتان"
+    },
+    {
+      "emoji": "👓",
+      "term": "gözlüklü",
+      "meaning": "عینکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Farid uzun boylu ve zayıf.",
+          "meaning": "فرید جګ او ډنګر دی."
+        },
+        {
+          "text": "Kız kardeşim siyah saçlı.",
+          "meaning": "زما خور تور ویښتان لري."
+        },
+        {
+          "text": "Öğretmenimiz gözlüklü ve çok nazik.",
+          "meaning": "زموږ ښوونکی عینکی او ډېر مهربان دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«uzun boylu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جګ",
+      "ټیټ",
+      "تور ویښتان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ټیټ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kısa boylu",
+        "siyah saçlı",
+        "gözlüklü"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gözlüklü",
+      "options": [
+        "جګ",
+        "ټیټ",
+        "عینکی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid uzun boylu ve zayıf.» یعنې «زما خور تور ویښتان لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farid uzun boylu ve zayıf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öğretmenimiz gözlüklü ve çok nazik.» یعنې «زموږ ښوونکی عینکی او ډېر مهربان دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Öğretmenimiz gözlüklü ve çok nazik.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تور ویښتان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "siyah saçlı"
+      ]
+    }
+  ]
+}

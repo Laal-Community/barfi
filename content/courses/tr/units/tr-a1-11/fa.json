@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: روز و وقت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "pazartesi",
+        "دوشنبه"
+      ],
+      [
+        "ocak",
+        "جنوری"
+      ],
+      [
+        "Saat kaç",
+        "ساعت چند است"
+      ],
+      [
+        "cuma",
+        "جمعه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ساعت هشت و نیم است.»",
+    "order": [
+      "Saat",
+      "sekiz",
+      "buçuk."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«cuma» یعنی چه؟",
+      "speak": "cuma",
+      "options": [
+        "آخر هفته",
+        "جمعه",
+        "امروز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«امروز» به ترکی کدام است؟",
+      "options": [
+        "pazartesi",
+        "bugün",
+        "hafta sonu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«temmuz» یعنی چه؟",
+      "speak": "temmuz",
+      "options": [
+        "ماه",
+        "سال",
+        "جولای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سال» به ترکی کدام است؟",
+      "options": [
+        "ocak",
+        "yıl",
+        "ay"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«saat» یعنی چه؟",
+      "speak": "saat",
+      "options": [
+        "ساعت",
+        "نیم",
+        "ربع"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ربع» به ترکی کدام است؟",
+      "options": [
+        "Saat kaç",
+        "çeyrek",
+        "buçuk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saat sekiz buçuk.» یعنی «ساعت هشت و نیم است.».",
+      "speak": "Saat sekiz buçuk.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün pazartesi.» یعنی «آخر هفته چه کار می‌کنی؟».",
+      "speak": "Bugün pazartesi.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «جنوری»",
+      "answer": [
+        "ocak"
+      ]
+    }
+  ]
+}

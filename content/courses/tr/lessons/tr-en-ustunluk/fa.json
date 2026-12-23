@@ -1,0 +1,112 @@
+{
+  "title": "بزرگ‌ترین و بهترین",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برترین: en + صفت: en büyük (بزرگ‌ترین). en هیچ وقت تغییر نمی‌کند. «… -in en …» یعنی …ترینِ …: Türkiye'nin en büyük şehri.",
+  "concept": [
+    {
+      "emoji": "🏙️",
+      "term": "en büyük",
+      "meaning": "بزرگ‌ترین"
+    },
+    {
+      "emoji": "🌸",
+      "term": "en güzel",
+      "meaning": "زیباترین"
+    },
+    {
+      "emoji": "💰",
+      "term": "en ucuz",
+      "meaning": "ارزان‌ترین"
+    },
+    {
+      "emoji": "🏆",
+      "term": "en iyi",
+      "meaning": "بهترین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İstanbul Türkiye'nin en büyük şehri.",
+          "meaning": "استانبول بزرگ‌ترین شهر ترکیه است."
+        },
+        {
+          "text": "Bu en ucuz telefon.",
+          "meaning": "این ارزان‌ترین تلفن است."
+        },
+        {
+          "text": "Sınıfın en iyi öğrencisi Aida.",
+          "meaning": "بهترین شاگرد صنف آیدا است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«en büyük» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "زیباترین",
+      "بزرگ‌ترین",
+      "ارزان‌ترین"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زیباترین» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "en güzel",
+        "en ucuz",
+        "en iyi"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "en iyi",
+      "options": [
+        "بهترین",
+        "بزرگ‌ترین",
+        "زیباترین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«İstanbul Türkiye'nin en büyük şehri.» یعنی «این ارزان‌ترین تلفن است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İstanbul Türkiye'nin en büyük şehri.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfın en iyi öğrencisi Aida.» یعنی «بهترین شاگرد صنف آیدا است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sınıfın en iyi öğrencisi Aida.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ارزان‌ترین»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "en ucuz"
+      ]
+    }
+  ]
+}

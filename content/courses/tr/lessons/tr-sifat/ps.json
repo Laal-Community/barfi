@@ -1,0 +1,112 @@
+{
+  "title": "صفتونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "صفت له نوم مخکې راځي او هېڅکله نه بدلېږي: büyük ev، büyük evler. «یو لوی کور» = büyük bir ev.",
+  "concept": [
+    {
+      "emoji": "🏰",
+      "term": "büyük",
+      "meaning": "لوی"
+    },
+    {
+      "emoji": "🐭",
+      "term": "küçük",
+      "meaning": "کوچنی"
+    },
+    {
+      "emoji": "🌹",
+      "term": "güzel",
+      "meaning": "ښکلی"
+    },
+    {
+      "emoji": "💎",
+      "term": "pahalı",
+      "meaning": "ګران"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Büyük bir evimiz var.",
+          "meaning": "موږ یو لوی کور لرو."
+        },
+        {
+          "text": "Bu çanta çok pahalı.",
+          "meaning": "دا بکس ډېر ګران دی."
+        },
+        {
+          "text": "Herat güzel bir şehir.",
+          "meaning": "هرات یو ښکلی ښار دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«büyük» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کوچنی",
+      "ښکلی",
+      "لوی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوچنی» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "küçük",
+        "güzel",
+        "pahalı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "pahalı",
+      "options": [
+        "ګران",
+        "لوی",
+        "کوچنی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Büyük bir evimiz var.» یعنې «دا بکس ډېر ګران دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Büyük bir evimiz var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat güzel bir şehir.» یعنې «هرات یو ښکلی ښار دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Herat güzel bir şehir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښکلی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "güzel"
+      ]
+    }
+  ]
+}

@@ -42,7 +42,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«بکس» په الماني کوم دی؟",
+      "prompt": "«بکس» ته په الماني کې څه وایي؟",
       "options": [
         "das Buch",
         "die Tasche",
@@ -63,7 +63,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«تخته» په الماني کوم دی؟",
+      "prompt": "«تخته» ته په الماني کې څه وایي؟",
       "options": [
         "der Lehrer",
         "der Schüler",
@@ -84,7 +84,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«خبرې کول» په الماني کوم دی؟",
+      "prompt": "«خبرې کول» ته په الماني کې څه وایي؟",
       "options": [
         "lesen",
         "sprechen",

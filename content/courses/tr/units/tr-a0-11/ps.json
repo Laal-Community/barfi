@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: څاروي، طبیعت او هوا",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "köpek",
+        "سپی"
+      ],
+      [
+        "hayvan",
+        "څاروی"
+      ],
+      [
+        "güneş",
+        "لمر"
+      ],
+      [
+        "kedi",
+        "پیشو"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن هوا لمرینه ده.»",
+    "order": [
+      "Bugün",
+      "hava",
+      "güneşli."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kedi» څه مانا لري؟",
+      "speak": "kedi",
+      "options": [
+        "پیشو",
+        "مرغۍ",
+        "کب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کب» ته په ترکي کې څه وایي؟",
+      "options": [
+        "balık",
+        "köpek",
+        "kuş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«at» څه مانا لري؟",
+      "speak": "at",
+      "options": [
+        "ونه",
+        "آس",
+        "ګل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګل» ته په ترکي کې څه وایي؟",
+      "options": [
+        "hayvan",
+        "çiçek",
+        "ağaç"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yağmur» څه مانا لري؟",
+      "speak": "yağmur",
+      "options": [
+        "باد",
+        "سوړ",
+        "باران"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سوړ» ته په ترکي کې څه وایي؟",
+      "options": [
+        "güneş",
+        "rüzgâr",
+        "soğuk"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'de yağmur yağıyor.» یعنې «په کابل کې باران وریږي.».",
+      "speak": "Kabil'de yağmur yağıyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir köpeğim var.» یعنې «مرغۍ ژېړه ده.».",
+      "speak": "Bir köpeğim var.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «څاروی»",
+      "answer": [
+        "hayvan"
+      ]
+    }
+  ]
+}

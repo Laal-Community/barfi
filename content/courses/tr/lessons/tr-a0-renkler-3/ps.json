@@ -1,0 +1,112 @@
+{
+  "title": "څه رنګ دی؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته: ... ne renk? یعنې ... څه رنګ دی؟ renk یعنې رنګ.",
+  "concept": [
+    {
+      "emoji": "🟠",
+      "term": "turuncu",
+      "meaning": "نارنجي"
+    },
+    {
+      "emoji": "🩷",
+      "term": "pembe",
+      "meaning": "ګلابي"
+    },
+    {
+      "emoji": "🟣",
+      "term": "mor",
+      "meaning": "بنفش"
+    },
+    {
+      "emoji": "🌈",
+      "term": "rengârenk",
+      "meaning": "رنګارنګ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Araba ne renk?",
+          "meaning": "موټر څه رنګ دی؟"
+        },
+        {
+          "text": "Araba turuncu.",
+          "meaning": "موټر نارنجي دی."
+        },
+        {
+          "text": "Çantam rengârenk.",
+          "meaning": "زما بکس رنګارنګ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«turuncu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ګلابي",
+      "بنفش",
+      "نارنجي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ګلابي» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pembe",
+        "mor",
+        "rengârenk"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "rengârenk",
+      "options": [
+        "رنګارنګ",
+        "نارنجي",
+        "ګلابي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Araba ne renk?» یعنې «موټر نارنجي دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Araba ne renk?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çantam rengârenk.» یعنې «زما بکس رنګارنګ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Çantam rengârenk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بنفش»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "mor"
+      ]
+    }
+  ]
+}

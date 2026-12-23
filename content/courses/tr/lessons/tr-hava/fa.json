@@ -1,0 +1,112 @@
+{
+  "title": "هوا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بپرس Hava nasıl? (هوا چطور است؟). «باران می‌بارد» = Yağmur yağıyor و «برف می‌بارد» = Kar yağıyor.",
+  "concept": [
+    {
+      "emoji": "🌤️",
+      "term": "hava",
+      "meaning": "هوا"
+    },
+    {
+      "emoji": "☀️",
+      "term": "güneşli",
+      "meaning": "آفتابی"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "yağmur",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "🌨️",
+      "term": "kar",
+      "meaning": "برف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün hava güneşli.",
+          "meaning": "امروز هوا آفتابی است."
+        },
+        {
+          "text": "Yağmur yağıyor.",
+          "meaning": "باران می‌بارد."
+        },
+        {
+          "text": "Kabil'de kar yağıyor.",
+          "meaning": "در کابل برف می‌بارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hava» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هوا",
+      "آفتابی",
+      "باران"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آفتابی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yağmur",
+        "kar",
+        "güneşli"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kar",
+      "options": [
+        "برف",
+        "هوا",
+        "آفتابی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün hava güneşli.» یعنی «باران می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün hava güneşli.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'de kar yağıyor.» یعنی «در کابل برف می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabil'de kar yağıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «باران»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yağmur"
+      ]
+    }
+  ]
+}

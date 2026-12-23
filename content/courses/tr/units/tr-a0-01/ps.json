@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: توري له A تر G",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "A – araba",
+        "A (اَ): موټر"
+      ],
+      [
+        "Ç – çay",
+        "Ç (چِه): چای"
+      ],
+      [
+        "F – fil",
+        "F (فِه): فیل"
+      ],
+      [
+        "A – armut",
+        "A (اَ): ناک"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «غر ډېر لوړ دی.»",
+    "order": [
+      "Dağ",
+      "çok",
+      "yüksek."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«A – armut» څه مانا لري؟",
+      "speak": "A – armut",
+      "options": [
+        "A (اَ): ناک",
+        "B (بِه): کب",
+        "C (جِه): جومات"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«C (جِه): جومات» ته په ترکي کې څه وایي؟",
+      "options": [
+        "A – araba",
+        "B – balık",
+        "C – cami"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ç – çanta» څه مانا لري؟",
+      "speak": "Ç – çanta",
+      "options": [
+        "D (دِه): کتابچه",
+        "Ç (چِه): بکس",
+        "E (اِ): کور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«E (اِ): کور» ته په ترکي کې څه وایي؟",
+      "options": [
+        "E – ev",
+        "Ç – çay",
+        "D – defter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G – gül» څه مانا لري؟",
+      "speak": "G – gül",
+      "options": [
+        "Ğ: غر",
+        "Ğ: باران",
+        "G (ګِه): ګلاب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ğ: باران» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Ğ – yağmur",
+        "F – fil",
+        "Ğ – dağ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün yağmur var.» یعنې «نن باران دی.».",
+      "speak": "Bugün yağmur var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu bir araba.» یعنې «جومات ډېر لوی دی.».",
+      "speak": "Bu bir araba.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «Ç (چِه): چای»",
+      "answer": [
+        "ç – çay"
+      ]
+    }
+  ]
+}

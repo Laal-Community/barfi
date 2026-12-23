@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۱۱ تر ۱۰۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لسیزې: on، yirmi، otuz، kırk، elli، altmış، yetmiş، seksen، doksan، yüz. لویه شمېره لومړی او کوچنۍ وروسته راځي: yirmi beş = ۲۵، on bir = ۱۱. د بیې لپاره وپوښته: Kaç lira?",
+  "concept": [
+    {
+      "emoji": "1️⃣1️⃣",
+      "term": "on bir",
+      "meaning": "یوولس"
+    },
+    {
+      "emoji": "2️⃣0️⃣",
+      "term": "yirmi",
+      "meaning": "شل"
+    },
+    {
+      "emoji": "5️⃣0️⃣",
+      "term": "elli",
+      "meaning": "پنځوس"
+    },
+    {
+      "emoji": "💯",
+      "term": "yüz",
+      "meaning": "سل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu kaç lira?",
+          "meaning": "دا څو لیرې دي؟"
+        },
+        {
+          "text": "Yirmi beş lira, lütfen.",
+          "meaning": "پنځه ویشت لیرې، مهرباني وکړئ."
+        },
+        {
+          "text": "Otuz, kırk, elli!",
+          "meaning": "دېرش، څلوېښت، پنځوس!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«on bir» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "شل",
+      "یوولس",
+      "پنځوس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شل» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "elli",
+        "yirmi",
+        "yüz"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yüz",
+      "options": [
+        "یوولس",
+        "شل",
+        "سل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu kaç lira?» یعنې «پنځه ویشت لیرې، مهرباني وکړئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu kaç lira?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Otuz, kırk, elli!» یعنې «دېرش، څلوېښت، پنځوس!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Otuz, kırk, elli!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پنځوس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "elli"
+      ]
+    }
+  ]
+}

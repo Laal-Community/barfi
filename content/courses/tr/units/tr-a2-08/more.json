@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Vize başvurusu yapmak istiyorum.",
+      "meaning": {
+        "fa": "می‌خواهم درخواست ویزه بدهم.",
+        "ps": "غواړم د ویزې غوښتنه وکړم."
+      },
+      "wrong": [
+        "Vize başvuru yapmak istiyorum.",
+        "Vize başvurusu yapmek istiyorum."
+      ]
+    },
+    {
+      "text": "Burada bir kaza oldu.",
+      "meaning": {
+        "fa": "اینجا یک حادثه شد.",
+        "ps": "دلته یوه پېښه وشوه."
+      },
+      "wrong": [
+        "Buraya bir kaza oldu.",
+        "Burada bir kaza oldum."
+      ]
+    },
+    {
+      "text": "Banka hesabı açmak istiyorum.",
+      "meaning": {
+        "fa": "می‌خواهم حساب بانکی باز کنم.",
+        "ps": "غواړم بانکي حساب پرانیزم."
+      },
+      "wrong": [
+        "Banka hesap açmak istiyorum.",
+        "Banka hesabı açmak istiyorım."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid geçen ay Kabil'den İstanbul'a geldi.",
+      "İlk hafta bir banka hesabı açtı.",
+      "Bankada pasaportunu ve yabancı kimlik numarasını gösterdi.",
+      "Bir gün sokakta küçük bir kaza gördü ve hemen 112'yi aradı.",
+      "Ambulans on dakikada geldi."
+    ],
+    "questions": [
+      {
+        "prompt": "Farid ilk hafta ne yaptı?",
+        "options": [
+          "Banka hesabı açtı",
+          "Vize aldı",
+          "Kaza yaptı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Farid hangi numarayı aradı?",
+        "options": [
+          "110",
+          "112",
+          "155"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Ambulans ne zaman geldi?",
+        "options": [
+          "Bir saatte",
+          "On dakikada",
+          "Hiç gelmedi"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

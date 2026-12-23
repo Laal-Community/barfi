@@ -1,0 +1,112 @@
+{
+  "title": "var او yok",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "var یعنې «شته» او yok یعنې «نشته». «لرل» په ترکي کې فعل نه لري: نوم + د ملکیت وروستاړی + var/yok. Bir ablam var = یوه مشره خور لرم؛ Kardeşim yok = ورور او خور نه لرم.",
+  "concept": [
+    {
+      "emoji": "✔️",
+      "term": "var",
+      "meaning": "شته"
+    },
+    {
+      "emoji": "✖️",
+      "term": "yok",
+      "meaning": "نشته"
+    },
+    {
+      "emoji": "👧",
+      "term": "abla",
+      "meaning": "مشره خور"
+    },
+    {
+      "emoji": "👦",
+      "term": "ağabey",
+      "meaning": "مشر ورور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kaç kardeşin var?",
+          "meaning": "څو وروڼه او خویندې لرې؟"
+        },
+        {
+          "text": "Bir ablam var.",
+          "meaning": "یوه مشره خور لرم."
+        },
+        {
+          "text": "Benim ağabeyim yok.",
+          "meaning": "زه مشر ورور نه لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«var» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "شته",
+      "نشته",
+      "مشره خور"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نشته» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "abla",
+        "ağabey",
+        "yok"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ağabey",
+      "options": [
+        "شته",
+        "نشته",
+        "مشر ورور"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kaç kardeşin var?» یعنې «یوه مشره خور لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kaç kardeşin var?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim ağabeyim yok.» یعنې «زه مشر ورور نه لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Benim ağabeyim yok.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مشره خور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "abla"
+      ]
+    }
+  ]
+}

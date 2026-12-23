@@ -1,0 +1,112 @@
+{
+  "title": "سلام و خداحافظ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Merhaba برای همه است. Günaydın صبح‌ها گفته می‌شود. کسی که می‌رود می‌گوید Hoşça kal و کسی که می‌ماند جواب می‌دهد Güle güle.",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Merhaba",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Günaydın",
+      "meaning": "صبح بخیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Hoşça kal",
+      "meaning": "خداحافظ"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Teşekkürler",
+      "meaning": "تشکر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Merhaba, ben Aida.",
+          "meaning": "سلام، من آیدا هستم."
+        },
+        {
+          "text": "Günaydın, Zaid Bey!",
+          "meaning": "صبح بخیر، آقای زید!"
+        },
+        {
+          "text": "Teşekkürler, hoşça kal!",
+          "meaning": "تشکر، خداحافظ!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Merhaba» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صبح بخیر",
+      "سلام",
+      "خداحافظ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صبح بخیر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Hoşça kal",
+        "Günaydın",
+        "Teşekkürler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Teşekkürler",
+      "options": [
+        "تشکر",
+        "سلام",
+        "صبح بخیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Aida.» یعنی «صبح بخیر، آقای زید!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Merhaba, ben Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Teşekkürler, hoşça kal!» یعنی «تشکر، خداحافظ!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Teşekkürler, hoşça kal!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خداحافظ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hoşça kal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "پسته‌خانه، بانک و پولیس",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در پسته‌خانه (postane) نامه (mektup) و بسته می‌فرستی و در بانک (banka) حساب (hesap) داری. در ترکیه برای پولیس، امبولانس و آتش‌نشانی یک شماره است: ۱۱۲.",
+  "concept": [
+    {
+      "emoji": "📮",
+      "term": "postane",
+      "meaning": "پسته‌خانه"
+    },
+    {
+      "emoji": "✉️",
+      "term": "mektup",
+      "meaning": "نامه"
+    },
+    {
+      "emoji": "🏦",
+      "term": "banka",
+      "meaning": "بانک"
+    },
+    {
+      "emoji": "🚓",
+      "term": "polis",
+      "meaning": "پولیس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Postane nerede?",
+          "meaning": "پسته‌خانه کجاست؟"
+        },
+        {
+          "text": "Bankada bir hesabım var.",
+          "meaning": "در بانک یک حساب دارم."
+        },
+        {
+          "text": "Kabil'e bir mektup gönderiyorum.",
+          "meaning": "به کابل یک نامه می‌فرستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«postane» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پسته‌خانه",
+      "نامه",
+      "بانک"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نامه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "banka",
+        "mektup",
+        "polis"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "polis",
+      "options": [
+        "پسته‌خانه",
+        "نامه",
+        "پولیس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Postane nerede?» یعنی «در بانک یک حساب دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Postane nerede?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'e bir mektup gönderiyorum.» یعنی «به کابل یک نامه می‌فرستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabil'e bir mektup gönderiyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بانک»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "banka"
+      ]
+    }
+  ]
+}

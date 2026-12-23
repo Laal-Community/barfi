@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Gelemiyorum çünkü çalışmam gerekiyor.",
+      "meaning": {
+        "fa": "نمی‌توانم بیایم، چون باید کار کنم.",
+        "ps": "نه شم راتلای، ځکه چې باید کار وکړم."
+      },
+      "wrong": [
+        "Gelemiyorum rağmen çalışmam gerekiyor.",
+        "Gelemiyorum çünkü çalışmak gerekiyor."
+      ]
+    },
+    {
+      "text": "Bence bu çok iyi bir fikir.",
+      "meaning": {
+        "fa": "به نظر من این فکر خیلی خوبی است.",
+        "ps": "زما په نظر دا ډېره ښه مفکوره ده."
+      },
+      "wrong": [
+        "Bana bu çok iyi bir fikir.",
+        "Bence bu çok iyi bir fikri."
+      ]
+    },
+    {
+      "text": "Hafta sonu sinemaya gidelim mi?",
+      "meaning": {
+        "fa": "آخر هفته به سینما برویم؟",
+        "ps": "د اونۍ په پای کې سینما ته ولاړ شو؟"
+      },
+      "wrong": [
+        "Hafta sonu sinemada gidelim mi?",
+        "Hafta sonu sinemaya gidiyor mi?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Aida ve Farid hafta sonu için plan yapıyor.",
+      "Aida Paghman'da piknik yapmayı öneriyor.",
+      "Farid'e göre hava çok soğuk, bu yüzden müzeye gitmek daha iyi.",
+      "Sonunda cumartesi müzeye, pazar günü ise arkadaşlarına gitmeye karar veriyorlar."
+    ],
+    "questions": [
+      {
+        "prompt": "Aida ne öneriyor?",
+        "options": [
+          "Müzeye gitmeyi",
+          "Piknik yapmayı",
+          "Evde kalmayı"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Farid neden pikniği istemiyor?",
+        "options": [
+          "Hava çok soğuk olduğu için",
+          "Parası olmadığı için",
+          "Hasta olduğu için"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Cumartesi nereye gidiyorlar?",
+        "options": [
+          "Paghman'a",
+          "Arkadaşlarına",
+          "Müzeye"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

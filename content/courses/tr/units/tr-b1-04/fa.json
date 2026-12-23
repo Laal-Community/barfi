@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: وقتی، اگر، قصه و مجهول",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "-ince",
+        "وقتی که (بعد از اینکه)"
+      ],
+      [
+        "bir varmış bir yokmuş",
+        "یکی بود یکی نبود"
+      ],
+      [
+        "yapıldı",
+        "ساخته شد"
+      ],
+      [
+        "-se",
+        "اگر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این پل در ۱۹۹۰ ساخته شد.»",
+    "order": [
+      "Bu",
+      "köprü",
+      "1990'da",
+      "yapıldı."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«-se» یعنی چه؟",
+      "speak": "-se",
+      "options": [
+        "در زمانی که",
+        "اگر",
+        "در کودکی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در کودکی» به ترکی کدام است؟",
+      "options": [
+        "çocukken",
+        "-ince",
+        "-dığında"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«geldi» یعنی چه؟",
+      "speak": "geldi",
+      "options": [
+        "دید",
+        "بعد، سپس",
+        "آمد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بعد، سپس» به ترکی کدام است؟",
+      "options": [
+        "sonra",
+        "bir varmış bir yokmuş",
+        "gördü"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«okundu» یعنی چه؟",
+      "speak": "okundu",
+      "options": [
+        "توسط",
+        "خوانده شد",
+        "صحبت می‌شود"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صحبت می‌شود» به ترکی کدام است؟",
+      "options": [
+        "yapıldı",
+        "konuşulur",
+        "tarafından"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Afganistan'da Dari ve Peştuca konuşulur.» یعنی «در افغانستان دری و پشتو صحبت می‌شود.».",
+      "speak": "Afganistan'da Dari ve Peştuca konuşulur.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'e varınca yağmur yağıyordu.» یعنی «در کودکی در هرات زندگی می‌کردم.».",
+      "speak": "Kabil'e varınca yağmur yağıyordu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «یکی بود یکی نبود»",
+      "answer": [
+        "bir varmış bir yokmuş"
+      ]
+    }
+  ]
+}

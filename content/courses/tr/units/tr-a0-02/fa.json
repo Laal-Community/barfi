@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های H تا N",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "H – hastane",
+        "H (هِه): شفاخانه"
+      ],
+      [
+        "J – Japonya",
+        "J (ژِه): جاپان"
+      ],
+      [
+        "M – masa",
+        "M (مِه): میز"
+      ],
+      [
+        "ı – ışık",
+        "ı (بی‌نقطه): روشنی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «انار کندهار خیلی مشهور است.»",
+    "order": [
+      "Kandahar",
+      "narı",
+      "çok",
+      "meşhur."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ı – ışık» یعنی چه؟",
+      "speak": "ı – ışık",
+      "options": [
+        "ı (بی‌نقطه): روشنی",
+        "i (نقطه‌دار): گاو",
+        "İ (نقطه‌دار بزرگ): استانبول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«İ (نقطه‌دار بزرگ): استانبول» به ترکی کدام است؟",
+      "options": [
+        "İ – İstanbul",
+        "H – hastane",
+        "i – inek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«K – kedi» یعنی چه؟",
+      "speak": "K – kedi",
+      "options": [
+        "K (کِه): پشک",
+        "K (کِه): کتاب",
+        "L (لِه): لیمو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«L (لِه): لیمو» به ترکی کدام است؟",
+      "options": [
+        "J – Japonya",
+        "K – kitap",
+        "L – limon"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M – muz» یعنی چه؟",
+      "speak": "M – muz",
+      "options": [
+        "N (نِه): انار",
+        "N (نِه): نعناع",
+        "M (مِه): کیله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N (نِه): نعناع» به ترکی کدام است؟",
+      "options": [
+        "N – nane",
+        "M – masa",
+        "N – nar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Masa çok büyük.» یعنی «میز خیلی بزرگ است.».",
+      "speak": "Masa çok büyük.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«İstanbul çok güzel.» یعنی «شفاخانه خیلی نزدیک است.».",
+      "speak": "İstanbul çok güzel.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «J (ژِه): جاپان»",
+      "answer": [
+        "j – japonya"
+      ]
+    }
+  ]
+}

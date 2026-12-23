@@ -1,0 +1,112 @@
+{
+  "title": "لوستل، لیکل، اورېدل، خبرې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي مصدر په -mak یا -mek پای ته رسېږي (بیا د غږونو همغږي!): okumak، dinlemek. «زه لولم»: Ben okuyorum.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "okumak",
+      "meaning": "لوستل"
+    },
+    {
+      "emoji": "✍️",
+      "term": "yazmak",
+      "meaning": "لیکل"
+    },
+    {
+      "emoji": "👂",
+      "term": "dinlemek",
+      "meaning": "اورېدل"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "konuşmak",
+      "meaning": "خبرې کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben kitap okuyorum.",
+          "meaning": "زه کتاب لولم."
+        },
+        {
+          "text": "Adımı yazıyorum.",
+          "meaning": "خپل نوم لیکم."
+        },
+        {
+          "text": "Biraz Türkçe konuşuyorum.",
+          "meaning": "لږ ترکي خبرې کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okumak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لیکل",
+      "اورېدل",
+      "لوستل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لیکل» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yazmak",
+        "dinlemek",
+        "konuşmak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "konuşmak",
+      "options": [
+        "لوستل",
+        "لیکل",
+        "خبرې کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben kitap okuyorum.» یعنې «خپل نوم لیکم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben kitap okuyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Biraz Türkçe konuşuyorum.» یعنې «لږ ترکي خبرې کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Biraz Türkçe konuşuyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «اورېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "dinlemek"
+      ]
+    }
+  ]
+}

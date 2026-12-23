@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Çocukken Herat'ta yaşadım.",
+      "meaning": {
+        "fa": "وقتی کودک بودم در هرات زندگی کردم.",
+        "ps": "کله چې ماشوم وم په هرات کې اوسېدم."
+      },
+      "wrong": [
+        "Çocukken Herat'ta yaşayacağım.",
+        "Çocukken Herat'da yaşadım."
+      ]
+    },
+    {
+      "text": "Farid İstanbul'a taşınmış.",
+      "meaning": {
+        "fa": "شنیده‌ام فرید به استانبول کوچ کرده.",
+        "ps": "اورېدلي مې دي چې فرید استانبول ته کډه شوی."
+      },
+      "wrong": [
+        "Farid İstanbul'da taşınmış.",
+        "Farid İstanbul'a taşınmuş."
+      ]
+    },
+    {
+      "text": "Sonra birlikte çay içtik.",
+      "meaning": {
+        "fa": "بعد با هم چای نوشیدیم.",
+        "ps": "بیا مو یوځای چای وڅښه."
+      },
+      "wrong": [
+        "Sonra birlikte çay içdik.",
+        "Sonra birlikte çay içeceğiz."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid on yıl önce Kabil'de öğretmendi.",
+      "Sonra ailesiyle İzmir'e geldi.",
+      "Önce altı ay Türkçe kursuna gitti.",
+      "Sonra bir fabrikada çalıştı.",
+      "Arkadaşları söyledi: Zaid geçen ay bir okulda iş bulmuş."
+    ],
+    "questions": [
+      {
+        "prompt": "Zaid Kabil'de ne iş yapıyordu?",
+        "options": [
+          "Doktor",
+          "Öğretmen",
+          "Şoför"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Zaid İzmir'de önce ne yaptı?",
+        "options": [
+          "Türkçe kursuna gitti",
+          "Fabrikada çalıştı",
+          "Okulda çalıştı"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

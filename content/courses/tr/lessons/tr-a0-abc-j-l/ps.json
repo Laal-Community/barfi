@@ -1,0 +1,112 @@
+{
+  "title": "J، K، L",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "J «ژِه» د «ژ» په شان لوستل کېږي، نه د «ج» (د «ج» لپاره C لرو). K «کِه» او L «لِه». J په ترکي کلمو کې لږ راځي.",
+  "concept": [
+    {
+      "emoji": "🗾",
+      "term": "J – Japonya",
+      "meaning": "J (ژِه): جاپان"
+    },
+    {
+      "emoji": "🐱",
+      "term": "K – kedi",
+      "meaning": "K (کِه): پیشو"
+    },
+    {
+      "emoji": "📕",
+      "term": "K – kitap",
+      "meaning": "K (کِه): کتاب"
+    },
+    {
+      "emoji": "🍋",
+      "term": "L – limon",
+      "meaning": "L (لِه): لیمو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kedi şimdi burada.",
+          "meaning": "پیشو اوس دلته ده."
+        },
+        {
+          "text": "Bu kitap yeni.",
+          "meaning": "دا کتاب نوی دی."
+        },
+        {
+          "text": "Japonya çok uzak.",
+          "meaning": "جاپان ډېر لرې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«J – Japonya» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "K (کِه): پیشو",
+      "K (کِه): کتاب",
+      "J (ژِه): جاپان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«K (کِه): پیشو» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "K – kitap",
+        "L – limon",
+        "K – kedi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "L – limon",
+      "options": [
+        "J (ژِه): جاپان",
+        "L (لِه): لیمو",
+        "K (کِه): پیشو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kedi şimdi burada.» یعنې «دا کتاب نوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kedi şimdi burada.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Japonya çok uzak.» یعنې «جاپان ډېر لرې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Japonya çok uzak.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «K (کِه): کتاب»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "k – kitap"
+      ]
+    }
+  ]
+}

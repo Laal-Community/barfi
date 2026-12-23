@@ -1,0 +1,112 @@
+{
+  "title": "په ښوونځي کې د ماشومانو نوم لیکنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ماشوم د کور سره نږدې ښوونځي کې (د ثبت شوې پتې له مخې) نوم لیکنه کوې. veli = د ماشوم سرپرست، ana sınıfı = چمتووالي ټولګی، kayıt yaptırmak = (د چا) نوم لیکنه کول. veli toplantısı = د والدینو غونډه.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "okul kaydı",
+      "meaning": "د ښوونځي نوم لیکنه"
+    },
+    {
+      "emoji": "👪",
+      "term": "veli",
+      "meaning": "سرپرست، ولي"
+    },
+    {
+      "emoji": "🧸",
+      "term": "ana sınıfı",
+      "meaning": "چمتووالي ټولګی"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "ښوونکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kızımı okula kaydettirmek istiyorum.",
+          "meaning": "غواړم خپله لور په ښوونځي کې نوم لیکنه کړم."
+        },
+        {
+          "text": "Kayıt için kimlik ve adres belgesi gerekiyor.",
+          "meaning": "د نوم لیکنې لپاره تذکره او د پتې سند اړین دی."
+        },
+        {
+          "text": "Yarın veli toplantısı var.",
+          "meaning": "سبا د والدینو غونډه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okul kaydı» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سرپرست، ولي",
+      "چمتووالي ټولګی",
+      "د ښوونځي نوم لیکنه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سرپرست، ولي» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ana sınıfı",
+        "öğretmen",
+        "veli"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "öğretmen",
+      "options": [
+        "د ښوونځي نوم لیکنه",
+        "ښوونکی",
+        "سرپرست، ولي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kızımı okula kaydettirmek istiyorum.» یعنې «د نوم لیکنې لپاره تذکره او د پتې سند اړین دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kızımı okula kaydettirmek istiyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın veli toplantısı var.» یعنې «سبا د والدینو غونډه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yarın veli toplantısı var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «چمتووالي ټولګی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ana sınıfı"
+      ]
+    }
+  ]
+}

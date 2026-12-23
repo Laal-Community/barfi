@@ -1,8 +1,10 @@
 import type { Question } from "../content/schema";
-import { norm as baseNorm, foldGerman } from "./text";
+import { normAnswer } from "./text";
+import { speechLang } from "./speech";
 
-/** An answer for comparison: normalised (lib/text norm), with German ä ö ü ß also accepted as ae oe ue ss. */
-const norm = (v: unknown) => foldGerman(baseNorm(v));
+/** An answer for comparison in the language of the current course (lib/text normAnswer): German ä ö ü ß also as
+ * ae oe ue ss; in Turkish, İ/I lowered the Turkish way and ç ğ ı ö ş ü also as c g i o s u. */
+const norm = (v: unknown) => normAnswer(v, speechLang());
 
 export interface Grade {
   correct: boolean;

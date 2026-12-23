@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Bir ablam var.",
+      "meaning": {
+        "fa": "یک خواهر بزرگ دارم.",
+        "ps": "یوه مشره خور لرم."
+      },
+      "wrong": [
+        "Bir ablam varım.",
+        "Bir abla var."
+      ]
+    },
+    {
+      "text": "Benim annem öğretmen.",
+      "meaning": {
+        "fa": "مادر من معلم است.",
+        "ps": "زما مور ښوونکې ده."
+      },
+      "wrong": [
+        "Benim annen öğretmen.",
+        "Ben annem öğretmen."
+      ]
+    },
+    {
+      "text": "Benim kardeşim yok.",
+      "meaning": {
+        "fa": "من خواهر و برادر ندارم.",
+        "ps": "زه ورور او خور نه لرم."
+      },
+      "wrong": [
+        "Benim kardeşin yok.",
+        "Benim kardeşim hayır."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Benim adım Saad.",
+      "Ailem Kabil'de.",
+      "Bir ağabeyim ve bir ablam var.",
+      "Ağabeyim Zaid doktor.",
+      "Ablam Gulnaz öğrenci.",
+      "Küçük kardeşim yok."
+    ],
+    "questions": [
+      {
+        "prompt": "Saad'ın ailesi nerede?",
+        "options": [
+          "Kabil'de",
+          "Herat'ta",
+          "İstanbul'da"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Zaid ne?",
+        "options": [
+          "Doktor",
+          "Öğrenci",
+          "Öğretmen"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Saad'ın küçük kardeşi var mı?",
+        "options": [
+          "Evet, var.",
+          "Hayır, yok."
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "کولای شم: -ebil",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«کولای شم» په ترکي کې وروستاړی دی: رېښه + -ebil/-abil + -ir + شخص: gelebilirim (راتلای شم). د غږیز وروسته y راځي: okuyabilirim. منفي لنډ دی: -eme/-ama: gelemem (نه شم راتلای).",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "yapabilirim",
+      "meaning": "کولای یې شم"
+    },
+    {
+      "emoji": "❌",
+      "term": "yapamam",
+      "meaning": "نه یې شم کولای"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "konuşabilirim",
+      "meaning": "خبرې کولای شم"
+    },
+    {
+      "emoji": "🏊",
+      "term": "yüzebilirim",
+      "meaning": "لامبو وهلای شم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Türkçe konuşabilirim.",
+          "meaning": "ترکي خبرې کولای شم."
+        },
+        {
+          "text": "Zaid çok iyi yüzebilir.",
+          "meaning": "زید ډېر ښه لامبو وهلای شي."
+        },
+        {
+          "text": "Bugün gelemem.",
+          "meaning": "نن نه شم راتلای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yapabilirim» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کولای یې شم",
+      "نه یې شم کولای",
+      "خبرې کولای شم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه یې شم کولای» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "konuşabilirim",
+        "yüzebilirim",
+        "yapamam"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yüzebilirim",
+      "options": [
+        "کولای یې شم",
+        "نه یې شم کولای",
+        "لامبو وهلای شم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkçe konuşabilirim.» یعنې «زید ډېر ښه لامبو وهلای شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Türkçe konuşabilirim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gelemem.» یعنې «نن نه شم راتلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün gelemem.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «خبرې کولای شم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "konuşabilirim"
+      ]
+    }
+  ]
+}

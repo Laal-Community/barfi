@@ -1,0 +1,112 @@
+{
+  "title": "صفت فعلی: -en و -diği",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ترکی جملهٔ موصولی (که ...) ندارد؛ جای آن صفت فعلی پیش از اسم می‌آید. فاعل: -en/-an: kitap okuyan kız (دختری که کتاب می‌خواند). مفعول: -dik + ملکی: okuduğum kitap (کتابی که خواندم). آینده: -ecek: gideceğimiz şehir.",
+  "concept": [
+    {
+      "emoji": "👧",
+      "term": "okuyan",
+      "meaning": "که می‌خواند"
+    },
+    {
+      "emoji": "📘",
+      "term": "okuduğum",
+      "meaning": "که (من) خواندم"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "gideceğimiz",
+      "meaning": "که (ما) خواهیم رفت"
+    },
+    {
+      "emoji": "🧑‍🍳",
+      "term": "çalışan",
+      "meaning": "کارمند، کسی که کار می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kitap okuyan kız Aida'dır.",
+          "meaning": "دختری که کتاب می‌خواند آیدا است."
+        },
+        {
+          "text": "Dün okuduğum kitap çok güzeldi.",
+          "meaning": "کتابی که دیروز خواندم خیلی خوب بود."
+        },
+        {
+          "text": "Gideceğimiz şehir İzmir.",
+          "meaning": "شهری که خواهیم رفت ازمیر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«okuyan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "که (من) خواندم",
+      "که می‌خواند",
+      "که (ما) خواهیم رفت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«که (من) خواندم» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gideceğimiz",
+        "okuduğum",
+        "çalışan"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çalışan",
+      "options": [
+        "که می‌خواند",
+        "کارمند، کسی که کار می‌کند",
+        "که (من) خواندم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap okuyan kız Aida'dır.» یعنی «کتابی که دیروز خواندم خیلی خوب بود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitap okuyan kız Aida'dır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gideceğimiz şehir İzmir.» یعنی «شهری که خواهیم رفت ازمیر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gideceğimiz şehir İzmir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «که (ما) خواهیم رفت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gideceğimiz"
+      ]
+    }
+  ]
+}

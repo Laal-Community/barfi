@@ -1,0 +1,112 @@
+{
+  "title": "تفریحونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "تفریح له «Boş zamanlarımda …» (په وزګار وخت کې) سره ووایه. ډېر کارونه له yapmak سره جوړېږي: resim yapmak (انځور جوړول)، yemek yapmak (پخلی کول). پوښتنه: Hobin ne?",
+  "concept": [
+    {
+      "emoji": "🎨",
+      "term": "resim yapmak",
+      "meaning": "انځور جوړول"
+    },
+    {
+      "emoji": "🎧",
+      "term": "müzik dinlemek",
+      "meaning": "موسیقي اورېدل"
+    },
+    {
+      "emoji": "🍲",
+      "term": "yemek yapmak",
+      "meaning": "پخلی کول"
+    },
+    {
+      "emoji": "🥾",
+      "term": "yürüyüş yapmak",
+      "meaning": "پلی ګرځېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Boş zamanlarımda müzik dinliyorum.",
+          "meaning": "په وزګار وخت کې موسیقي اورم."
+        },
+        {
+          "text": "Zahra her akşam yemek yapıyor.",
+          "meaning": "زهرا هر ماښام پخلی کوي."
+        },
+        {
+          "text": "Hobin ne?",
+          "meaning": "ستا تفریح څه دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«resim yapmak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "موسیقي اورېدل",
+      "انځور جوړول",
+      "پخلی کول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«موسیقي اورېدل» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "müzik dinlemek",
+        "yemek yapmak",
+        "yürüyüş yapmak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yürüyüş yapmak",
+      "options": [
+        "انځور جوړول",
+        "پلی ګرځېدل",
+        "موسیقي اورېدل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Boş zamanlarımda müzik dinliyorum.» یعنې «زهرا هر ماښام پخلی کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Boş zamanlarımda müzik dinliyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hobin ne?» یعنې «ستا تفریح څه دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hobin ne?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پخلی کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yemek yapmak"
+      ]
+    }
+  ]
+}

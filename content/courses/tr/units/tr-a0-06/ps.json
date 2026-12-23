@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: سلام او پېژندنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Merhaba",
+        "سلام"
+      ],
+      [
+        "ben",
+        "زه"
+      ],
+      [
+        "Nasılsın?",
+        "څنګه یې؟"
+      ],
+      [
+        "Günaydın",
+        "سهار مو په خیر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ښه یم، مننه.»",
+    "order": [
+      "İyiyim,",
+      "teşekkür",
+      "ederim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Günaydın» څه مانا لري؟",
+      "speak": "Günaydın",
+      "options": [
+        "په مخه دې ښه",
+        "مننه",
+        "سهار مو په خیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مننه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Teşekkürler",
+        "Merhaba",
+        "Hoşça kal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sen» څه مانا لري؟",
+      "speak": "sen",
+      "options": [
+        "ته",
+        "تاسو (په درناوي)",
+        "زما نوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زما نوم» ته په ترکي کې څه وایي؟",
+      "options": [
+        "adım",
+        "ben",
+        "siz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«iyi» څه مانا لري؟",
+      "speak": "iyi",
+      "options": [
+        "خراب",
+        "بد نه دی",
+        "ښه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بد نه دی» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Nasılsın?",
+        "kötü",
+        "fena değil"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İyiyim, teşekkür ederim.» یعنې «ښه یم، مننه.».",
+      "speak": "İyiyim, teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Aida.» یعنې «مننه، په مخه دې ښه!».",
+      "speak": "Merhaba, ben Aida.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زه»",
+      "answer": [
+        "ben"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "کتاب، کتابچه، قلم، بکس",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ښوونځي سامان. Bu ... یعنې «دا ... دی» او Bunlar ... یعنې «دا ... دي».",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "kitap",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "📓",
+      "term": "defter",
+      "meaning": "کتابچه"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "kalem",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "🎒",
+      "term": "çanta",
+      "meaning": "بکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu benim defterim.",
+          "meaning": "دا زما کتابچه ده."
+        },
+        {
+          "text": "Kalemim mavi.",
+          "meaning": "زما قلم آبي دی."
+        },
+        {
+          "text": "Kitap çantada.",
+          "meaning": "کتاب په بکس کې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kitap» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کتابچه",
+      "کتاب",
+      "قلم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کتابچه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kalem",
+        "defter",
+        "çanta"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çanta",
+      "options": [
+        "بکس",
+        "کتاب",
+        "کتابچه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim defterim.» یعنې «زما قلم آبي دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu benim defterim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap çantada.» یعنې «کتاب په بکس کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitap çantada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «قلم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kalem"
+      ]
+    }
+  ]
+}

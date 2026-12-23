@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: کمپیوټر او انټرنېټ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "bilgisayar",
+        "کمپیوټر"
+      ],
+      [
+        "internet",
+        "انټرنېټ"
+      ],
+      [
+        "şarj",
+        "چارج"
+      ],
+      [
+        "ekran",
+        "سکرین"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما د ټیلیفون چارج خلاص شو.»",
+    "order": [
+      "Telefonumun",
+      "şarjı",
+      "bitti."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ekran» څه مانا لري؟",
+      "speak": "ekran",
+      "options": [
+        "کیبورډ",
+        "سکرین",
+        "ماوس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ماوس» ته په ترکي کې څه وایي؟",
+      "options": [
+        "bilgisayar",
+        "fare",
+        "klavye"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«şifre» څه مانا لري؟",
+      "speak": "şifre",
+      "options": [
+        "برېښنالیک",
+        "پټنوم",
+        "وېبپاڼه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وېبپاڼه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "internet",
+        "e-posta",
+        "web sitesi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«uygulama» څه مانا لري؟",
+      "speak": "uygulama",
+      "options": [
+        "ډاونلوډ کول",
+        "عکس اخیستل",
+        "اپلیکېشن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عکس اخیستل» ته په ترکي کې څه وایي؟",
+      "options": [
+        "şarj",
+        "indirmek",
+        "fotoğraf çekmek"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu uygulamayı dün indirdim.» یعنې «دا اپلیکېشن مې پرون ډاونلوډ کړ.».",
+      "speak": "Bu uygulamayı dün indirdim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilgisayarı açabilir misin?» یعنې «زما کمپیوټر کار نه کوي.».",
+      "speak": "Bilgisayarı açabilir misin?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «انټرنېټ»",
+      "answer": [
+        "internet"
+      ]
+    }
+  ]
+}

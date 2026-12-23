@@ -1,0 +1,112 @@
+{
+  "title": "هوا",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته Hava nasıl? (هوا څنګه ده؟). «باران ورېږي» = Yağmur yağıyor او «واوره ورېږي» = Kar yağıyor.",
+  "concept": [
+    {
+      "emoji": "🌤️",
+      "term": "hava",
+      "meaning": "هوا"
+    },
+    {
+      "emoji": "☀️",
+      "term": "güneşli",
+      "meaning": "لمریز"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "yağmur",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "🌨️",
+      "term": "kar",
+      "meaning": "واوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün hava güneşli.",
+          "meaning": "نن هوا لمریزه ده."
+        },
+        {
+          "text": "Yağmur yağıyor.",
+          "meaning": "باران ورېږي."
+        },
+        {
+          "text": "Kabil'de kar yağıyor.",
+          "meaning": "په کابل کې واوره ورېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hava» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هوا",
+      "لمریز",
+      "باران"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لمریز» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yağmur",
+        "kar",
+        "güneşli"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kar",
+      "options": [
+        "واوره",
+        "هوا",
+        "لمریز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün hava güneşli.» یعنې «باران ورېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün hava güneşli.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'de kar yağıyor.» یعنې «په کابل کې واوره ورېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabil'de kar yağıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «باران»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yağmur"
+      ]
+    }
+  ]
+}

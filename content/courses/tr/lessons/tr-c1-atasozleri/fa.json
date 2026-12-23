@@ -1,0 +1,112 @@
+{
+  "title": "ضرب‌المثل‌ها (atasözleri)",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "atasözü جملهٔ کامل و پندآموز است، deyim فقط عبارت. بسیاری مثل ضرب‌المثل‌های دری و پشتو هستند: Damlaya damlaya göl olur (قطره قطره دریا شود).",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "Damlaya damlaya göl olur.",
+      "meaning": "قطره قطره دریا شود."
+    },
+    {
+      "emoji": "🔨",
+      "term": "Demir tavında dövülür.",
+      "meaning": "آهن را تا گرم است باید کوبید."
+    },
+    {
+      "emoji": "🤝",
+      "term": "Bir elin nesi var, iki elin sesi var.",
+      "meaning": "یک دست صدا ندارد."
+    },
+    {
+      "emoji": "📜",
+      "term": "atasözü",
+      "meaning": "ضرب‌المثل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Her gün on kelime öğren; damlaya damlaya göl olur.",
+          "meaning": "هر روز ده کلمه یاد بگیر؛ قطره قطره دریا شود."
+        },
+        {
+          "text": "Fırsat varken başvur, demir tavında dövülür.",
+          "meaning": "تا فرصت هست درخواست بده، آهن را تا گرم است باید کوبید."
+        },
+        {
+          "text": "Bu işi birlikte yapmalıyız.",
+          "meaning": "این کار را باید با هم انجام دهیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Damlaya damlaya göl olur.» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آهن را تا گرم است باید کوبید.",
+      "یک دست صدا ندارد.",
+      "قطره قطره دریا شود."
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آهن را تا گرم است باید کوبید.» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Bir elin nesi var, iki elin sesi var.",
+        "Demir tavında dövülür.",
+        "atasözü"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "atasözü",
+      "options": [
+        "ضرب‌المثل",
+        "قطره قطره دریا شود.",
+        "آهن را تا گرم است باید کوبید."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her gün on kelime öğren; damlaya damlaya göl olur.» یعنی «تا فرصت هست درخواست بده، آهن را تا گرم است باید کوبید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Her gün on kelime öğren; damlaya damlaya göl olur.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu işi birlikte yapmalıyız.» یعنی «این کار را باید با هم انجام دهیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu işi birlikte yapmalıyız.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «یک دست صدا ندارد.»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bir elin nesi var, iki elin sesi var."
+      ]
+    }
+  ]
+}

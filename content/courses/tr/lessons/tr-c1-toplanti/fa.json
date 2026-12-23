@@ -1,0 +1,112 @@
+{
+  "title": "جلسه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شروع جلسه: Toplantıya başlayalım. نوبت حرف: Söz almak istiyorum / Sözü ... -e bırakıyorum. موضوع روز: gündem. خلاصه: Özetlemek gerekirse ...",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "gündem",
+      "meaning": "دستور جلسه، اجندا"
+    },
+    {
+      "emoji": "🙋",
+      "term": "söz almak",
+      "meaning": "اجازهٔ صحبت گرفتن"
+    },
+    {
+      "emoji": "📝",
+      "term": "tutanak",
+      "meaning": "صورت‌جلسه"
+    },
+    {
+      "emoji": "🔁",
+      "term": "özetlemek gerekirse",
+      "meaning": "اگر خلاصه کنیم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Gündemin ilk maddesiyle başlayalım.",
+          "meaning": "با اولین مادهٔ اجندا شروع کنیم."
+        },
+        {
+          "text": "Bir konuda söz almak istiyorum.",
+          "meaning": "در یک موضوع می‌خواهم صحبت کنم."
+        },
+        {
+          "text": "Özetlemek gerekirse, proje zamanında bitecek.",
+          "meaning": "اگر خلاصه کنیم، پروژه به‌موقع تمام می‌شود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gündem» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اجازهٔ صحبت گرفتن",
+      "دستور جلسه، اجندا",
+      "صورت‌جلسه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجازهٔ صحبت گرفتن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "söz almak",
+        "tutanak",
+        "özetlemek gerekirse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "özetlemek gerekirse",
+      "options": [
+        "اگر خلاصه کنیم",
+        "دستور جلسه، اجندا",
+        "اجازهٔ صحبت گرفتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gündemin ilk maddesiyle başlayalım.» یعنی «در یک موضوع می‌خواهم صحبت کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gündemin ilk maddesiyle başlayalım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Özetlemek gerekirse, proje zamanında bitecek.» یعنی «اگر خلاصه کنیم، پروژه به‌موقع تمام می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Özetlemek gerekirse, proje zamanında bitecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «صورت‌جلسه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tutanak"
+      ]
+    }
+  ]
+}

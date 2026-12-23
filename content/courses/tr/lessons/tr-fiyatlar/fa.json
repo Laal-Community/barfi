@@ -1,0 +1,112 @@
+{
+  "title": "قیمت و تخفیف",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "قیمت را بپرس: Bu ne kadar? یا Kaç lira? پول ترکیه لیره (TL) است. اگر گران بود: Biraz indirim yapar mısınız? با کارت: Kartla ödeyebilir miyim?",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "fiyat",
+      "meaning": "قیمت"
+    },
+    {
+      "emoji": "💸",
+      "term": "pahalı",
+      "meaning": "گران"
+    },
+    {
+      "emoji": "🪙",
+      "term": "ucuz",
+      "meaning": "ارزان"
+    },
+    {
+      "emoji": "🔖",
+      "term": "indirim",
+      "meaning": "تخفیف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu ceket kaç lira?",
+          "meaning": "این کرتی چند لیره است؟"
+        },
+        {
+          "text": "Çok pahalı, daha ucuz var mı?",
+          "meaning": "خیلی گران است، ارزان‌تر هست؟"
+        },
+        {
+          "text": "Kartla ödeyebilir miyim?",
+          "meaning": "می‌توانم با کارت پول بدهم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«fiyat» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گران",
+      "قیمت",
+      "ارزان"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گران» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "pahalı",
+        "ucuz",
+        "indirim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "indirim",
+      "options": [
+        "تخفیف",
+        "قیمت",
+        "گران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ceket kaç lira?» یعنی «خیلی گران است، ارزان‌تر هست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu ceket kaç lira?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kartla ödeyebilir miyim?» یعنی «می‌توانم با کارت پول بدهم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kartla ödeyebilir miyim?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ارزان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ucuz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ضمیرونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ضمیرونه: ben، sen، o، biz، siz، onlar. ترکي جنس نه لري: o د سړي، ښځې او شي لپاره دی. ځکه چې وروستاړی کس ښيي، ضمیر ډېر وخت نه ویل کېږي.",
+  "concept": [
+    {
+      "emoji": "🧍",
+      "term": "o",
+      "meaning": "هغه"
+    },
+    {
+      "emoji": "👥",
+      "term": "biz",
+      "meaning": "موږ"
+    },
+    {
+      "emoji": "🫵",
+      "term": "siz",
+      "meaning": "تاسو"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "onlar",
+      "meaning": "هغوی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "O öğretmen.",
+          "meaning": "هغه ښوونکی دی."
+        },
+        {
+          "text": "Biz öğrenciyiz.",
+          "meaning": "موږ زده‌کوونکي یو."
+        },
+        {
+          "text": "Onlar Farid ve Saad.",
+          "meaning": "هغوی فرید او سعد دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«o» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هغه",
+      "موږ",
+      "تاسو"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«موږ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "siz",
+        "onlar",
+        "biz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "onlar",
+      "options": [
+        "هغه",
+        "موږ",
+        "هغوی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«O öğretmen.» یعنې «موږ زده‌کوونکي یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "O öğretmen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Onlar Farid ve Saad.» یعنې «هغوی فرید او سعد دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Onlar Farid ve Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تاسو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "siz"
+      ]
+    }
+  ]
+}

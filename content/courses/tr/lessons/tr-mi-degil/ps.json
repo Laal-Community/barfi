@@ -1,0 +1,112 @@
+{
+  "title": "پوښتنه په mi، منفي په değil",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د پوښتنې لپاره mi/mı/mu/mü له کلمې وروسته جلا ولیکه او د کس وروستاړی ورپسې ونښلوه: Öğrenci misin? (زده‌کوونکی یې؟). د منفي لپاره değil ووایه: Öğrenci değilim (زده‌کوونکی نه یم). ځواب: evet یا hayır.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "evet",
+      "meaning": "هو"
+    },
+    {
+      "emoji": "❌",
+      "term": "hayır",
+      "meaning": "نه"
+    },
+    {
+      "emoji": "🚫",
+      "term": "değil",
+      "meaning": "نه دی"
+    },
+    {
+      "emoji": "❔",
+      "term": "mi",
+      "meaning": "ایا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Sen öğrenci misin?",
+          "meaning": "ایا ته زده‌کوونکی یې؟"
+        },
+        {
+          "text": "Hayır, öğrenci değilim.",
+          "meaning": "نه، زه زده‌کوونکی نه یم."
+        },
+        {
+          "text": "Zaid doktor mu?",
+          "meaning": "ایا زید ډاکټر دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«evet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه",
+      "نه دی",
+      "هو"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "değil",
+        "hayır",
+        "mi"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "mi",
+      "options": [
+        "هو",
+        "نه",
+        "ایا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sen öğrenci misin?» یعنې «نه، زه زده‌کوونکی نه یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sen öğrenci misin?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid doktor mu?» یعنې «ایا زید ډاکټر دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid doktor mu?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «نه دی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "değil"
+      ]
+    }
+  ]
+}

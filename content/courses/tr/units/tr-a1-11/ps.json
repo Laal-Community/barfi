@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: ورځ او وخت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "pazartesi",
+        "دوشنبه"
+      ],
+      [
+        "ocak",
+        "جنوري"
+      ],
+      [
+        "Saat kaç",
+        "څو بجې دي"
+      ],
+      [
+        "cuma",
+        "جمعه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «اته نیمې بجې دي.»",
+    "order": [
+      "Saat",
+      "sekiz",
+      "buçuk."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«cuma» څه مانا لري؟",
+      "speak": "cuma",
+      "options": [
+        "د اونۍ پای",
+        "جمعه",
+        "نن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نن» ته په ترکي کې څه وایي؟",
+      "options": [
+        "pazartesi",
+        "bugün",
+        "hafta sonu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«temmuz» څه مانا لري؟",
+      "speak": "temmuz",
+      "options": [
+        "میاشت",
+        "کال",
+        "جولای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کال» ته په ترکي کې څه وایي؟",
+      "options": [
+        "ocak",
+        "yıl",
+        "ay"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«saat» څه مانا لري؟",
+      "speak": "saat",
+      "options": [
+        "ساعت",
+        "نیم",
+        "پاو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاو» ته په ترکي کې څه وایي؟",
+      "options": [
+        "Saat kaç",
+        "çeyrek",
+        "buçuk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saat sekiz buçuk.» یعنې «اته نیمې بجې دي.».",
+      "speak": "Saat sekiz buçuk.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün pazartesi.» یعنې «د اونۍ په پای څه کوې؟».",
+      "speak": "Bugün pazartesi.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «جنوري»",
+      "answer": [
+        "ocak"
+      ]
+    }
+  ]
+}

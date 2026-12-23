@@ -1,0 +1,112 @@
+{
+  "title": "د ورځې خواړه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "kahvaltı ناری دی. yemek هم «خواړه» دي او هم «خوړل». «وږی یم» په ترکي کې Acıktım دی (یعنې «وږی شوم»).",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "kahvaltı",
+      "meaning": "ناری"
+    },
+    {
+      "emoji": "🍲",
+      "term": "öğle yemeği",
+      "meaning": "د غرمې ډوډۍ"
+    },
+    {
+      "emoji": "🌙",
+      "term": "akşam yemeği",
+      "meaning": "د ماښام ډوډۍ"
+    },
+    {
+      "emoji": "😋",
+      "term": "acıktım",
+      "meaning": "وږی شوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kahvaltı saat yedide.",
+          "meaning": "ناری په اوو بجو دی."
+        },
+        {
+          "text": "Çok acıktım.",
+          "meaning": "ډېر وږی شوم."
+        },
+        {
+          "text": "Akşam yemeğini birlikte yiyoruz.",
+          "meaning": "د ماښام ډوډۍ یوځای خورو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kahvaltı» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د غرمې ډوډۍ",
+      "د ماښام ډوډۍ",
+      "ناری"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د غرمې ډوډۍ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "akşam yemeği",
+        "acıktım",
+        "öğle yemeği"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "acıktım",
+      "options": [
+        "ناری",
+        "وږی شوم",
+        "د غرمې ډوډۍ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kahvaltı saat yedide.» یعنې «ډېر وږی شوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kahvaltı saat yedide.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam yemeğini birlikte yiyoruz.» یعنې «د ماښام ډوډۍ یوځای خورو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Akşam yemeğini birlikte yiyoruz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د ماښام ډوډۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "akşam yemeği"
+      ]
+    }
+  ]
+}

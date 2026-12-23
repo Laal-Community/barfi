@@ -1,0 +1,112 @@
+{
+  "title": "ارائه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ساختار ارائه: Bugün size ... anlatacağım. / İlk bölümde ... / Grafikte görüldüğü gibi ... / Sorularınızı alabilirim. -diği gibi = همان‌طور که ...",
+  "concept": [
+    {
+      "emoji": "🎤",
+      "term": "sunum",
+      "meaning": "ارائه، پرزنتیشن"
+    },
+    {
+      "emoji": "📊",
+      "term": "grafik",
+      "meaning": "نمودار"
+    },
+    {
+      "emoji": "👁️",
+      "term": "görüldüğü gibi",
+      "meaning": "همان‌طور که دیده می‌شود"
+    },
+    {
+      "emoji": "❔",
+      "term": "sorularınızı alabilirim",
+      "meaning": "به سؤال‌هایتان جواب می‌دهم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bugün size yeni projemizi anlatacağım.",
+          "meaning": "امروز پروژهٔ جدید ما را برایتان شرح می‌دهم."
+        },
+        {
+          "text": "Grafikte görüldüğü gibi satışlar arttı.",
+          "meaning": "همان‌طور که در نمودار دیده می‌شود، فروش زیاد شد."
+        },
+        {
+          "text": "Şimdi sorularınızı alabilirim.",
+          "meaning": "حالا می‌توانم به سؤال‌هایتان جواب بدهم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sunum» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نمودار",
+      "همان‌طور که دیده می‌شود",
+      "ارائه، پرزنتیشن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نمودار» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "grafik",
+        "görüldüğü gibi",
+        "sorularınızı alabilirim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sorularınızı alabilirim",
+      "options": [
+        "ارائه، پرزنتیشن",
+        "به سؤال‌هایتان جواب می‌دهم",
+        "نمودار"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün size yeni projemizi anlatacağım.» یعنی «همان‌طور که در نمودار دیده می‌شود، فروش زیاد شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bugün size yeni projemizi anlatacağım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Şimdi sorularınızı alabilirim.» یعنی «حالا می‌توانم به سؤال‌هایتان جواب بدهم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Şimdi sorularınızı alabilirim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «همان‌طور که دیده می‌شود»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "görüldüğü gibi"
+      ]
+    }
+  ]
+}

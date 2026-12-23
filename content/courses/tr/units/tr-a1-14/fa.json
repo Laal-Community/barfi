@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: بدن و احساس",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "baş",
+        "سر"
+      ],
+      [
+        "mutlu",
+        "خوشحال"
+      ],
+      [
+        "ağrıyor",
+        "درد می‌کند"
+      ],
+      [
+        "göz",
+        "چشم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «سرم خیلی درد می‌کند.»",
+    "order": [
+      "Başım",
+      "çok",
+      "ağrıyor."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«göz» یعنی چه؟",
+      "speak": "göz",
+      "options": [
+        "دست",
+        "شکم",
+        "چشم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شکم» به ترکی کدام است؟",
+      "options": [
+        "karın",
+        "baş",
+        "el"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«üzgün» یعنی چه؟",
+      "speak": "üzgün",
+      "options": [
+        "خسته",
+        "غمگین",
+        "مریض"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مریض» به ترکی کدام است؟",
+      "options": [
+        "hasta",
+        "mutlu",
+        "yorgun"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«doktor» یعنی چه؟",
+      "speak": "doktor",
+      "options": [
+        "دوا",
+        "داکتر",
+        "تب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تب» به ترکی کدام است؟",
+      "options": [
+        "ağrıyor",
+        "ilaç",
+        "ateş"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ateşim var.» یعنی «تب دارم.».",
+      "speak": "Ateşim var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ellerimi yıkıyorum.» یعنی «دست زید سرد است.».",
+      "speak": "Ellerimi yıkıyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خوشحال»",
+      "answer": [
+        "mutlu"
+      ]
+    }
+  ]
+}

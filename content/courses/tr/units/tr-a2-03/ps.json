@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: پرتله او بیانول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "daha büyük",
+        "تر … لوی"
+      ],
+      [
+        "en büyük",
+        "تر ټولو لوی"
+      ],
+      [
+        "uzun boylu",
+        "جګ"
+      ],
+      [
+        "daha ucuz",
+        "تر … ارزان"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «فرید جګ او ډنګر دی.»",
+    "order": [
+      "Farid",
+      "uzun",
+      "boylu",
+      "ve",
+      "zayıf."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«daha ucuz» څه مانا لري؟",
+      "speak": "daha ucuz",
+      "options": [
+        "تر … ارزان",
+        "هومره",
+        "یو شان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یو شان» ته په ترکي کې څه وایي؟",
+      "options": [
+        "daha büyük",
+        "kadar",
+        "aynı"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«en güzel» څه مانا لري؟",
+      "speak": "en güzel",
+      "options": [
+        "تر ټولو ښکلی",
+        "تر ټولو ارزان",
+        "تر ټولو ښه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تر ټولو ښه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "en iyi",
+        "en büyük",
+        "en ucuz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kısa boylu» څه مانا لري؟",
+      "speak": "kısa boylu",
+      "options": [
+        "تور ویښتان",
+        "ټیټ",
+        "عینکی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عینکی» ته په ترکي کې څه وایي؟",
+      "options": [
+        "gözlüklü",
+        "uzun boylu",
+        "siyah saçlı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kız kardeşim siyah saçlı.» یعنې «زما خور تور ویښتان لري.».",
+      "speak": "Kız kardeşim siyah saçlı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil Herat'tan daha büyük.» یعنې «زهرا د خپلې مور هومره جګه ده.».",
+      "speak": "Kabil Herat'tan daha büyük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تر ټولو لوی»",
+      "answer": [
+        "en büyük"
+      ]
+    }
+  ]
+}

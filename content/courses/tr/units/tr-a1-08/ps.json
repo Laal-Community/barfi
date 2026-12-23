@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: ښوونځی",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "sınıf",
+        "ټولګی"
+      ],
+      [
+        "kitaplar",
+        "کتابونه"
+      ],
+      [
+        "ders",
+        "لوست"
+      ],
+      [
+        "öğretmen",
+        "ښوونکی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن د ترکي لوست دی.»",
+    "order": [
+      "Bugün",
+      "Türkçe",
+      "dersi",
+      "var."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«öğretmen» څه مانا لري؟",
+      "speak": "öğretmen",
+      "options": [
+        "قلم",
+        "ښوونکی",
+        "کتابچه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کتابچه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "defter",
+        "sınıf",
+        "kalem"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öğrenciler» څه مانا لري؟",
+      "speak": "öğrenciler",
+      "options": [
+        "زده‌کوونکي",
+        "قلمونه",
+        "مېزونه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مېزونه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "kitaplar",
+        "kalemler",
+        "masalar"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«matematik» څه مانا لري؟",
+      "speak": "matematik",
+      "options": [
+        "ریاضي",
+        "ترکي",
+        "تاریخ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تاریخ» ته په ترکي کې څه وایي؟",
+      "options": [
+        "tarih",
+        "ders",
+        "Türkçe"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Matematik zor değil.» یعنې «ریاضي سخته نه ده.».",
+      "speak": "Matematik zor değil.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfımız çok büyük.» یعنې «کتابچه دې چېرته ده؟».",
+      "speak": "Sınıfımız çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کتابونه»",
+      "answer": [
+        "kitaplar"
+      ]
+    }
+  ]
+}

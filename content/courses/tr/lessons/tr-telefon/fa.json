@@ -1,0 +1,112 @@
+{
+  "title": "تلفن و پیام",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "تلفن را با «Alo?» جواب بده. aramak یعنی زنگ زدن و مفعولش -i می‌گیرد: seni ararım (به تو زنگ می‌زنم). mesaj atmak = پیام فرستادن.",
+  "concept": [
+    {
+      "emoji": "📞",
+      "term": "alo",
+      "meaning": "الو"
+    },
+    {
+      "emoji": "💬",
+      "term": "mesaj",
+      "meaning": "پیام"
+    },
+    {
+      "emoji": "🔢",
+      "term": "numara",
+      "meaning": "نمبر"
+    },
+    {
+      "emoji": "📲",
+      "term": "aramak",
+      "meaning": "زنگ زدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Alo, ben Aida.",
+          "meaning": "الو، من آیدا هستم."
+        },
+        {
+          "text": "Telefon numaranız kaç?",
+          "meaning": "نمبر تلفن شما چند است؟"
+        },
+        {
+          "text": "Akşam seni ararım.",
+          "meaning": "شام به تو زنگ می‌زنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«alo» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیام",
+      "الو",
+      "نمبر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیام» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "numara",
+        "mesaj",
+        "aramak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "aramak",
+      "options": [
+        "الو",
+        "زنگ زدن",
+        "پیام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Alo, ben Aida.» یعنی «نمبر تلفن شما چند است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Alo, ben Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam seni ararım.» یعنی «شام به تو زنگ می‌زنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Akşam seni ararım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نمبر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "numara"
+      ]
+    }
+  ]
+}

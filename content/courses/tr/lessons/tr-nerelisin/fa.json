@@ -1,0 +1,112 @@
+{
+  "title": "از کجا هستی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Nerelisin? بپرس. پسوند -li/-lı/-lu/-lü یعنی «اهلِ»: Heratlı (هراتی)، Afganistanlı (افغانستانی). واکهٔ پسوند با آخرین واکهٔ کلمه هماهنگ است (هماهنگی واکه‌ها). کابل به ترکی Kabil است.",
+  "concept": [
+    {
+      "emoji": "🇦🇫",
+      "term": "Afganistan",
+      "meaning": "افغانستان"
+    },
+    {
+      "emoji": "🇹🇷",
+      "term": "Türkiye",
+      "meaning": "ترکیه"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "şehir",
+      "meaning": "شهر"
+    },
+    {
+      "emoji": "🌍",
+      "term": "ülke",
+      "meaning": "کشور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Nerelisin?",
+          "meaning": "از کجا هستی؟"
+        },
+        {
+          "text": "Ben Afganistanlıyım.",
+          "meaning": "من افغانستانی هستم."
+        },
+        {
+          "text": "Farid Heratlı, Zahra Kabilli.",
+          "meaning": "فرید هراتی است، زهرا کابلی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Afganistan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ترکیه",
+      "شهر",
+      "افغانستان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ترکیه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "şehir",
+        "ülke",
+        "Türkiye"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ülke",
+      "options": [
+        "کشور",
+        "افغانستان",
+        "ترکیه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nerelisin?» یعنی «من افغانستانی هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nerelisin?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid Heratlı, Zahra Kabilli.» یعنی «فرید هراتی است، زهرا کابلی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Farid Heratlı, Zahra Kabilli.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شهر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "şehir"
+      ]
+    }
+  ]
+}

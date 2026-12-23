@@ -1,0 +1,112 @@
+{
+  "title": "رسنۍ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د رسنیو د نقد لپاره: kaynak (سرچینه)، güvenilir (د باور وړ)، yalan haber / dezenformasyon (جعلي خبر)، tarafsız (بې‌پرې). doğrulamak = (د خبر سموالی) تأییدول. ... -diği iddia ediliyor = ادعا کېږي چې ...",
+  "concept": [
+    {
+      "emoji": "📡",
+      "term": "kaynak",
+      "meaning": "سرچینه"
+    },
+    {
+      "emoji": "✅",
+      "term": "güvenilir",
+      "meaning": "د باور وړ"
+    },
+    {
+      "emoji": "🚫",
+      "term": "yalan haber",
+      "meaning": "جعلي خبر"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "tarafsız",
+      "meaning": "بې‌پرې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Haberi paylaşmadan önce kaynağını kontrol et.",
+          "meaning": "د خبر له خپرولو مخکې یې سرچینه وګوره."
+        },
+        {
+          "text": "Yalan haberler sosyal medyada hızla yayılıyor.",
+          "meaning": "جعلي خبرونه په ټولنیزو رسنیو کې په چټکۍ خپرېږي."
+        },
+        {
+          "text": "Gazetecinin tarafsız olması gerekir.",
+          "meaning": "اړینه ده چې خبریال بې‌پرې وي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kaynak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د باور وړ",
+      "جعلي خبر",
+      "سرچینه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د باور وړ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yalan haber",
+        "güvenilir",
+        "tarafsız"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "tarafsız",
+      "options": [
+        "سرچینه",
+        "بې‌پرې",
+        "د باور وړ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haberi paylaşmadan önce kaynağını kontrol et.» یعنې «جعلي خبرونه په ټولنیزو رسنیو کې په چټکۍ خپرېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Haberi paylaşmadan önce kaynağını kontrol et.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gazetecinin tarafsız olması gerekir.» یعنې «اړینه ده چې خبریال بې‌پرې وي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gazetecinin tarafsız olması gerekir.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «جعلي خبر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yalan haber"
+      ]
+    }
+  ]
+}

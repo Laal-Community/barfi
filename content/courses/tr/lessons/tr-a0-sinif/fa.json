@@ -1,0 +1,112 @@
+{
+  "title": "در صنف",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "öğretmen هم برای معلم مرد است و هم معلم زن؛ ترکی جنس ندارد. با احترام بعد از نام زن Hanım و بعد از نام مرد Bey می‌گویند.",
+  "concept": [
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "معلم"
+    },
+    {
+      "emoji": "🧑‍🎓",
+      "term": "öğrenci",
+      "meaning": "شاگرد"
+    },
+    {
+      "emoji": "⬛",
+      "term": "tahta",
+      "meaning": "تخته"
+    },
+    {
+      "emoji": "🏫",
+      "term": "sınıf",
+      "meaning": "صنف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Öğretmenin adı Aida Hanım.",
+          "meaning": "نام معلم خانم آیدا است."
+        },
+        {
+          "text": "Ben öğrenciyim.",
+          "meaning": "من شاگرد هستم."
+        },
+        {
+          "text": "Kelime tahtada.",
+          "meaning": "کلمه روی تخته است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öğretmen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "معلم",
+      "شاگرد",
+      "تخته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شاگرد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "öğrenci",
+        "tahta",
+        "sınıf"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sınıf",
+      "options": [
+        "معلم",
+        "صنف",
+        "شاگرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öğretmenin adı Aida Hanım.» یعنی «من شاگرد هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Öğretmenin adı Aida Hanım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kelime tahtada.» یعنی «کلمه روی تخته است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kelime tahtada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «تخته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tahta"
+      ]
+    }
+  ]
+}

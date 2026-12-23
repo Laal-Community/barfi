@@ -1,0 +1,112 @@
+{
+  "title": "سپی، پیشو، مرغۍ، کب",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "var یعنې «شته» او د «لرل» لپاره هم کارېږي: Bir köpeğim var (یو سپی لرم). منفي یې yok دی.",
+  "concept": [
+    {
+      "emoji": "🐶",
+      "term": "köpek",
+      "meaning": "سپی"
+    },
+    {
+      "emoji": "🐱",
+      "term": "kedi",
+      "meaning": "پیشو"
+    },
+    {
+      "emoji": "🐦",
+      "term": "kuş",
+      "meaning": "مرغۍ"
+    },
+    {
+      "emoji": "🐟",
+      "term": "balık",
+      "meaning": "کب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bir köpeğim var.",
+          "meaning": "زه یو سپی لرم."
+        },
+        {
+          "text": "Kedi uyuyor.",
+          "meaning": "پیشو ویده ده."
+        },
+        {
+          "text": "Kuş sarı.",
+          "meaning": "مرغۍ ژېړه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«köpek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پیشو",
+      "مرغۍ",
+      "سپی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیشو» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kuş",
+        "balık",
+        "kedi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "balık",
+      "options": [
+        "سپی",
+        "پیشو",
+        "کب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir köpeğim var.» یعنې «پیشو ویده ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir köpeğim var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kuş sarı.» یعنې «مرغۍ ژېړه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kuş sarı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «مرغۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kuş"
+      ]
+    }
+  ]
+}

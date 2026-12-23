@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: په کار کې ترکي",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "gündem",
+        "اجنډا"
+      ],
+      [
+        "teklif",
+        "د بیې وړاندیز"
+      ],
+      [
+        "sunum",
+        "وړاندې کول، پرزنټېشن"
+      ],
+      [
+        "söz almak",
+        "د خبرو وار اخیستل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن به تاسو ته زموږ نوې پروژه بیان کړم.»",
+    "order": [
+      "Bugün",
+      "size",
+      "yeni",
+      "projemizi",
+      "anlatacağım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«söz almak» څه مانا لري؟",
+      "speak": "söz almak",
+      "options": [
+        "د غونډې صورت",
+        "که لنډیز یې وکړو",
+        "د خبرو وار اخیستل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«که لنډیز یې وکړو» ته په ترکي کې څه وایي؟",
+      "options": [
+        "özetlemek gerekirse",
+        "gündem",
+        "tutanak"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«orta yol» څه مانا لري؟",
+      "speak": "orta yol",
+      "options": [
+        "منځنۍ لاره",
+        "جوړجاړي ته رسېدل",
+        "تخفیف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخفیف» ته په ترکي کې څه وایي؟",
+      "options": [
+        "teklif",
+        "indirim",
+        "uzlaşmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«grafik» څه مانا لري؟",
+      "speak": "grafik",
+      "options": [
+        "ګراف",
+        "لکه څنګه چې لیدل کېږي",
+        "ستاسو پوښتنو ته ځواب درکولی شم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ستاسو پوښتنو ته ځواب درکولی شم» ته په ترکي کې څه وایي؟",
+      "options": [
+        "sunum",
+        "görüldüğü gibi",
+        "sorularınızı alabilirim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grafikte görüldüğü gibi satışlar arttı.» یعنې «لکه څنګه چې په ګراف کې لیدل کېږي، پلور زیات شو.».",
+      "speak": "Grafikte görüldüğü gibi satışlar arttı.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gündemin ilk maddesiyle başlayalım.» یعنې «که لنډیز یې وکړو، پروژه به په خپل وخت پای ته ورسېږي.».",
+      "speak": "Gündemin ilk maddesiyle başlayalım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د بیې وړاندیز»",
+      "answer": [
+        "teklif"
+      ]
+    }
+  ]
+}

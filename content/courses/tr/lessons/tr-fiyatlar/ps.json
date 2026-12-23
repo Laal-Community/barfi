@@ -1,0 +1,112 @@
+{
+  "title": "بیه او تخفیف",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بیه وپوښته: Bu ne kadar? یا Kaç lira? د ترکیې پیسې لیره (TL) ده. که ګران و: Biraz indirim yapar mısınız? په کارت: Kartla ödeyebilir miyim?",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "fiyat",
+      "meaning": "بیه"
+    },
+    {
+      "emoji": "💸",
+      "term": "pahalı",
+      "meaning": "ګران"
+    },
+    {
+      "emoji": "🪙",
+      "term": "ucuz",
+      "meaning": "ارزان"
+    },
+    {
+      "emoji": "🔖",
+      "term": "indirim",
+      "meaning": "تخفیف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu ceket kaç lira?",
+          "meaning": "دا جاکټ څو لیرې دی؟"
+        },
+        {
+          "text": "Çok pahalı, daha ucuz var mı?",
+          "meaning": "ډېر ګران دی، ارزان شته؟"
+        },
+        {
+          "text": "Kartla ödeyebilir miyim?",
+          "meaning": "په کارت پیسې ورکولای شم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«fiyat» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ګران",
+      "بیه",
+      "ارزان"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ګران» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pahalı",
+        "ucuz",
+        "indirim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "indirim",
+      "options": [
+        "تخفیف",
+        "بیه",
+        "ګران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ceket kaç lira?» یعنې «ډېر ګران دی، ارزان شته؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu ceket kaç lira?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kartla ödeyebilir miyim?» یعنې «په کارت پیسې ورکولای شم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kartla ödeyebilir miyim?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ارزان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ucuz"
+      ]
+    }
+  ]
+}

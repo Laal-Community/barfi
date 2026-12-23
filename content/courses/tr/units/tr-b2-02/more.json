@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Hava kirliliği büyük bir sorundur.",
+      "meaning": {
+        "fa": "آلودگی هوا مشکل بزرگی است.",
+        "ps": "د هوا ککړتیا لویه ستونزه ده."
+      },
+      "wrong": [
+        "Hava kirliliği büyük bir sorunlar.",
+        "Hava kirliliğe büyük bir sorundur."
+      ]
+    },
+    {
+      "text": "İnternet sayesinde uzaktan çalışabiliyorum.",
+      "meaning": {
+        "fa": "به لطف انترنت می‌توانم از راه دور کار کنم.",
+        "ps": "د انټرنېټ په برکت له لرې کار کولای شم."
+      },
+      "wrong": [
+        "İnternet yüzünden uzaktan çalışabiliyorum.",
+        "İnternet sayesi uzaktan çalışabiliyorum."
+      ]
+    },
+    {
+      "text": "Habere göre yarın kar yağacak.",
+      "meaning": {
+        "fa": "بر اساس خبر فردا برف می‌بارد.",
+        "ps": "د خبر له مخې سبا واوره اوري."
+      },
+      "wrong": [
+        "Habere göre dün kar yağacak.",
+        "Haberi göre yarın kar yağacak."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Kabil'de kışın hava kirliliği çok artıyor.",
+      "Uzmanlara göre bunun başlıca nedeni evlerde kömür ve plastik yakılması.",
+      "Belediye toplu taşımayı geliştirmeyi ve ağaç dikmeyi planlıyor.",
+      "Bir yandan bu planlar umut veriyor, öte yandan yeterli bütçe yok."
+    ],
+    "questions": [
+      {
+        "prompt": "Hava kirliliği ne zaman artıyor?",
+        "options": [
+          "Yazın",
+          "Kışın",
+          "İlkbaharda"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uzmanlara göre başlıca neden nedir?",
+        "options": [
+          "Evlerde kömür ve plastik yakılması",
+          "Fabrikalar",
+          "Uçaklar"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Planların sorunu nedir?",
+        "options": [
+          "Kimse istemiyor",
+          "Çok geç başladı",
+          "Yeterli bütçe yok"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

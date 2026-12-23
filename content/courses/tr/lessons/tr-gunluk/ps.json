@@ -1,0 +1,112 @@
+{
+  "title": "د هرې ورځې کارونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ترکي جملې ترتیب: فاعل + وخت + ځای یا مفعول + فعل. فعل تل په پای کې دی: (Ben) saat altıda kalkıyorum. ضمیر معمولاً نه وایو، ځکه د فعل وروستاړی شخص ښيي.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "kalkmak",
+      "meaning": "پاڅېدل"
+    },
+    {
+      "emoji": "🪥",
+      "term": "diş fırçalamak",
+      "meaning": "غاښونه مینځل"
+    },
+    {
+      "emoji": "🚌",
+      "term": "otobüse binmek",
+      "meaning": "په بس کې سپرېدل"
+    },
+    {
+      "emoji": "🏠",
+      "term": "eve dönmek",
+      "meaning": "کور ته راستنېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Saat altıda kalkıyorum.",
+          "meaning": "په شپږو بجو پاڅېږم."
+        },
+        {
+          "text": "Sonra dişlerimi fırçalıyorum.",
+          "meaning": "بیا خپل غاښونه مینځم."
+        },
+        {
+          "text": "Akşam eve dönüyorum.",
+          "meaning": "ماښام کور ته راستنېږم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kalkmak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پاڅېدل",
+      "غاښونه مینځل",
+      "په بس کې سپرېدل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«غاښونه مینځل» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "diş fırçalamak",
+        "otobüse binmek",
+        "eve dönmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "eve dönmek",
+      "options": [
+        "پاڅېدل",
+        "غاښونه مینځل",
+        "کور ته راستنېدل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saat altıda kalkıyorum.» یعنې «بیا خپل غاښونه مینځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saat altıda kalkıyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Akşam eve dönüyorum.» یعنې «ماښام کور ته راستنېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Akşam eve dönüyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «په بس کې سپرېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "otobüse binmek"
+      ]
+    }
+  ]
+}

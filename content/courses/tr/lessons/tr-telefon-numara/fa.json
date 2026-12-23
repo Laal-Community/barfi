@@ -1,0 +1,112 @@
+{
+  "title": "شمارهٔ تیلفون",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "kaç یعنی «چند». بپرس: Telefon numaranız kaç? شماره را رقم به رقم یا دو رقم دو رقم بگو. اگر نفهمیدی بگو: Tekrar eder misiniz?",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "telefon",
+      "meaning": "تیلفون"
+    },
+    {
+      "emoji": "🔢",
+      "term": "numara",
+      "meaning": "شماره"
+    },
+    {
+      "emoji": "❓",
+      "term": "kaç",
+      "meaning": "چند"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "sıfır",
+      "meaning": "صفر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Telefon numaranız kaç?",
+          "meaning": "شمارهٔ تیلفون شما چند است؟"
+        },
+        {
+          "text": "Tekrar eder misiniz, lütfen?",
+          "meaning": "لطفاً یک بار دیگر می‌گویید؟"
+        },
+        {
+          "text": "Oda numaram on iki.",
+          "meaning": "شمارهٔ اتاقم دوازده است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«telefon» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شماره",
+      "تیلفون",
+      "چند"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شماره» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "numara",
+        "kaç",
+        "sıfır"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sıfır",
+      "options": [
+        "تیلفون",
+        "صفر",
+        "شماره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Telefon numaranız kaç?» یعنی «لطفاً یک بار دیگر می‌گویید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Telefon numaranız kaç?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Oda numaram on iki.» یعنی «شمارهٔ اتاقم دوازده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Oda numaram on iki.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «چند»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kaç"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "پسوندهای «بودن»",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "«بودن» در ترکی فعل جدا نیست، پسوند است و آخر جمله می‌آید: öğrenci-yim (شاگردم)، doktor-sun (داکتری)، o doktor(dur). پسوند با واکهٔ آخر هماهنگ می‌شود: -ım/-im/-um/-üm؛ بعد از واکه y می‌آید: öğrenciyim. جمع: -(y)ız، -sınız، -ler.",
+  "concept": [
+    {
+      "emoji": "🎒",
+      "term": "öğrenci",
+      "meaning": "شاگرد"
+    },
+    {
+      "emoji": "🩺",
+      "term": "doktor",
+      "meaning": "داکتر"
+    },
+    {
+      "emoji": "😴",
+      "term": "yorgun",
+      "meaning": "خسته"
+    },
+    {
+      "emoji": "😄",
+      "term": "mutlu",
+      "meaning": "خوشحال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Ben öğrenciyim.",
+          "meaning": "من شاگرد هستم."
+        },
+        {
+          "text": "Sen doktorsun.",
+          "meaning": "تو داکتر هستی."
+        },
+        {
+          "text": "Biz bugün çok mutluyuz.",
+          "meaning": "ما امروز خیلی خوشحالیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öğrenci» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شاگرد",
+      "داکتر",
+      "خسته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داکتر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yorgun",
+        "doktor",
+        "mutlu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "mutlu",
+      "options": [
+        "خوشحال",
+        "شاگرد",
+        "داکتر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben öğrenciyim.» یعنی «تو داکتر هستی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ben öğrenciyim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Biz bugün çok mutluyuz.» یعنی «ما امروز خیلی خوشحالیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Biz bugün çok mutluyuz.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «خسته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yorgun"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ډیپلوماتیکه ژبه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د مؤدبانه مخالفت لپاره: Haklısınız, ancak ... / Bir öneride bulunabilir miyim? / Belki de ... -sek daha iyi olur. -ebilir miyim او -sek (که ...) لهجه نرموي.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "haklısınız, ancak",
+      "meaning": "تاسو سم وایئ، خو"
+    },
+    {
+      "emoji": "💡",
+      "term": "öneride bulunmak",
+      "meaning": "وړاندیز کول (رسمي)"
+    },
+    {
+      "emoji": "🕊️",
+      "term": "belki de",
+      "meaning": "ښايي هم"
+    },
+    {
+      "emoji": "🧐",
+      "term": "yeniden gözden geçirmek",
+      "meaning": "بیا کتل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Haklısınız, ancak maliyeti de düşünmeliyiz.",
+          "meaning": "تاسو سم وایئ، خو باید لګښت هم په پام کې ونیسو."
+        },
+        {
+          "text": "Bir öneride bulunabilir miyim?",
+          "meaning": "یو وړاندیز کولای شم؟"
+        },
+        {
+          "text": "Belki de planı yeniden gözden geçirsek iyi olur.",
+          "meaning": "ښايي غوره وي چې پلان بیا وګورو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«haklısınız, ancak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وړاندیز کول (رسمي)",
+      "تاسو سم وایئ، خو",
+      "ښايي هم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وړاندیز کول (رسمي)» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "öneride bulunmak",
+        "belki de",
+        "yeniden gözden geçirmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yeniden gözden geçirmek",
+      "options": [
+        "بیا کتل",
+        "تاسو سم وایئ، خو",
+        "وړاندیز کول (رسمي)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haklısınız, ancak maliyeti de düşünmeliyiz.» یعنې «یو وړاندیز کولای شم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Haklısınız, ancak maliyeti de düşünmeliyiz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Belki de planı yeniden gözden geçirsek iyi olur.» یعنې «ښايي غوره وي چې پلان بیا وګورو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Belki de planı yeniden gözden geçirsek iyi olur.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښايي هم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "belki de"
+      ]
+    }
+  ]
+}

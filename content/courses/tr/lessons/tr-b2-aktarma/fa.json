@@ -1,0 +1,112 @@
+{
+  "title": "نقل قول: -diğini söyledi و -mış",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "نقل غیرمستقیم: فعل با -dik/-ecek + ملکی + -i: geleceğini söyledi (گفت که می‌آید)، hasta olduğunu söyledi (گفت که مریض است). در گفتار ساده با -mış: Ali hastaymış. سؤال: ... -ip -mediğini sordu (پرسید که آیا ...).",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "-diğini söyledi",
+      "meaning": "گفت که ..."
+    },
+    {
+      "emoji": "🔮",
+      "term": "-eceğini söyledi",
+      "meaning": "گفت که ... خواهد کرد"
+    },
+    {
+      "emoji": "❓",
+      "term": "-ip -mediğini sordu",
+      "meaning": "پرسید که آیا ..."
+    },
+    {
+      "emoji": "📝",
+      "term": "aktarmak",
+      "meaning": "نقل کردن، رساندن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Zahra yarın geleceğini söyledi.",
+          "meaning": "زهرا گفت که فردا می‌آید."
+        },
+        {
+          "text": "Saad hasta olduğunu söyledi.",
+          "meaning": "سعد گفت که مریض است."
+        },
+        {
+          "text": "Öğretmen ödevi yapıp yapmadığımı sordu.",
+          "meaning": "معلم پرسید که کارخانگی را انجام داده‌ام یا نه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«-diğini söyledi» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گفت که ... خواهد کرد",
+      "گفت که ...",
+      "پرسید که آیا ..."
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گفت که ... خواهد کرد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "-ip -mediğini sordu",
+        "-eceğini söyledi",
+        "aktarmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "aktarmak",
+      "options": [
+        "گفت که ...",
+        "نقل کردن، رساندن",
+        "گفت که ... خواهد کرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra yarın geleceğini söyledi.» یعنی «سعد گفت که مریض است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra yarın geleceğini söyledi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Öğretmen ödevi yapıp yapmadığımı sordu.» یعنی «معلم پرسید که کارخانگی را انجام داده‌ام یا نه.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Öğretmen ödevi yapıp yapmadığımı sordu.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «پرسید که آیا ...»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "-ip -mediğini sordu"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,6 @@
-// Listening: the device voice reads one of the lesson's phrases (English or German); type what you heard.
+// Listening: the device voice reads one of the lesson's phrases (English, German or Turkish); type what you heard.
 import { useEffect, useRef, useState } from "react";
-import { useGerman } from "../components/DeText";
-import { UmlautKeys } from "../components/UmlautKeys";
+import { UmlautKeys, useLetterKeys } from "../components/UmlautKeys";
 import { Speech, useT, Art } from "../components/ui";
 import { say, speechLang } from "../lib/speech";
 import { sameSentence, type Phrase } from "../lib/exercises";
@@ -10,7 +9,7 @@ import { Feedback, useEnter, type StepProps } from "./common";
 export function ListenStep({ phrase, frame, guide, onAnswer, onNext, broke, onCantListen }: StepProps & { phrase: Phrase; onCantListen?(): void }) {
   const t = useT();
   const [value, setValue] = useState("");
-  const german = useGerman();
+  const letterKeys = useLetterKeys();
   const input = useRef<HTMLInputElement>(null);
   const [res, setRes] = useState<{ ok: boolean; almost: boolean } | null>(null);
   useEffect(() => { const id = setTimeout(() => say(phrase.text), 300); return () => clearTimeout(id); }, [phrase.text]);
@@ -25,7 +24,7 @@ export function ListenStep({ phrase, frame, guide, onAnswer, onNext, broke, onCa
       <div className="listen-row">
         <button type="button" className="say big slow" aria-label={t.slower} onClick={() => say(phrase.text, undefined, 0.55)}><Art name="turtle" /></button>
       </div>
-      {german && <UmlautKeys input={input} disabled={!!res} onInsert={setValue} />}
+      {letterKeys && <UmlautKeys input={input} disabled={!!res} onInsert={setValue} />}
       <input ref={input} className={`answer-input ${res ? (res.ok ? "right" : "wrong") : ""}`} dir="ltr" lang={speechLang().slice(0, 2)} aria-label={t.listenPh} placeholder={t.listenPh}
         autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus disabled={!!res} value={value} onChange={(e) => setValue(e.target.value)} />
       {!res && onCantListen && <button type="button" className="cant-listen" onClick={onCantListen}><Art name="speaker-off" className="art-lead" />{t.cantListen}</button>}</>,

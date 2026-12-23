@@ -1,0 +1,112 @@
+{
+  "title": "کور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ev، kapı، pencere، oda. په -(i)m «زما» وایې: evim (زما کور)، odam (زما کوټه). د «کې» پر ځای -da/-de وروستاړی راځي: evde (په کور کې).",
+  "concept": [
+    {
+      "emoji": "🏡",
+      "term": "ev",
+      "meaning": "کور"
+    },
+    {
+      "emoji": "🚪",
+      "term": "kapı",
+      "meaning": "دروازه"
+    },
+    {
+      "emoji": "🪟",
+      "term": "pencere",
+      "meaning": "کړکۍ"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "oda",
+      "meaning": "کوټه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Benim evim küçük.",
+          "meaning": "زما کور واړه دی."
+        },
+        {
+          "text": "Oda çok güzel.",
+          "meaning": "کوټه ډېره ښکلې ده."
+        },
+        {
+          "text": "Lütfen pencereyi aç.",
+          "meaning": "مهرباني وکړه کړکۍ خلاصه کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ev» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دروازه",
+      "کړکۍ",
+      "کور"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "pencere",
+        "kapı",
+        "oda"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "oda",
+      "options": [
+        "کور",
+        "کوټه",
+        "دروازه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim evim küçük.» یعنې «کوټه ډېره ښکلې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Benim evim küçük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lütfen pencereyi aç.» یعنې «مهرباني وکړه کړکۍ خلاصه کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Lütfen pencereyi aç.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کړکۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "pencere"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: هر روز و چند وقت یک بار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "her gün",
+        "هر روز"
+      ],
+      [
+        "içmem",
+        "نمی‌نوشم"
+      ],
+      [
+        "her zaman",
+        "همیشه"
+      ],
+      [
+        "kalkarım",
+        "بیدار می‌شوم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «هفته‌ای دو بار ورزش می‌کنم.»",
+    "order": [
+      "Haftada",
+      "iki",
+      "kez",
+      "spor",
+      "yaparım."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kalkarım» یعنی چه؟",
+      "speak": "kalkarım",
+      "options": [
+        "می‌نوشم",
+        "بیدار می‌شوم",
+        "می‌روم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌روم» به ترکی کدام است؟",
+      "options": [
+        "giderim",
+        "her gün",
+        "içerim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«içmez» یعنی چه؟",
+      "speak": "içmez",
+      "options": [
+        "می‌نوشی؟",
+        "نمی‌نوشد",
+        "نمی‌خورد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نمی‌خورد» به ترکی کدام است؟",
+      "options": [
+        "yemez",
+        "içmem",
+        "içer misin?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sık sık» یعنی چه؟",
+      "speak": "sık sık",
+      "options": [
+        "گاهی",
+        "اکثراً",
+        "هرگز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هرگز» به ترکی کدام است؟",
+      "options": [
+        "her zaman",
+        "bazen",
+        "hiçbir zaman"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bazen otobüsle işe gelirim.» یعنی «گاهی با بس به کار می‌آیم.».",
+      "speak": "Bazen otobüsle işe gelirim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her sabah altıda kalkarım.» یعنی «ترک‌ها زیاد چای می‌نوشند.».",
+      "speak": "Her sabah altıda kalkarım.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نمی‌نوشم»",
+      "answer": [
+        "içmem"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "تأکید",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در ترکی تأکید با جای کلمه است: کلمهٔ مهم درست پیش از فعل می‌آید. ابزارهای دیگر: asıl (اصلی‌ترین)، özellikle، bizzat (شخصاً)، da/de (هم، حتی)، ki (تأکید پس از کلمه). ... olan şey ... -dir = آنچه ... است ...",
+  "concept": [
+    {
+      "emoji": "❗",
+      "term": "asıl",
+      "meaning": "اصلی، مهم‌ترین"
+    },
+    {
+      "emoji": "🎯",
+      "term": "özellikle",
+      "meaning": "به‌ویژه، مخصوصاً"
+    },
+    {
+      "emoji": "🙋",
+      "term": "bizzat",
+      "meaning": "شخصاً"
+    },
+    {
+      "emoji": "💯",
+      "term": "kesinlikle",
+      "meaning": "قطعاً"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Asıl sorun zaman değil, para.",
+          "meaning": "مشکل اصلی وقت نیست، پول است."
+        },
+        {
+          "text": "Bu kararı müdür bizzat verdi.",
+          "meaning": "این تصمیم را مدیر شخصاً گرفت."
+        },
+        {
+          "text": "Bu konuya kesinlikle katılmıyorum.",
+          "meaning": "با این موضوع قطعاً موافق نیستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«asıl» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "به‌ویژه، مخصوصاً",
+      "اصلی، مهم‌ترین",
+      "شخصاً"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به‌ویژه، مخصوصاً» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "bizzat",
+        "özellikle",
+        "kesinlikle"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kesinlikle",
+      "options": [
+        "اصلی، مهم‌ترین",
+        "به‌ویژه، مخصوصاً",
+        "قطعاً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Asıl sorun zaman değil, para.» یعنی «این تصمیم را مدیر شخصاً گرفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Asıl sorun zaman değil, para.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu konuya kesinlikle katılmıyorum.» یعنی «با این موضوع قطعاً موافق نیستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu konuya kesinlikle katılmıyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «شخصاً»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bizzat"
+      ]
+    }
+  ]
+}

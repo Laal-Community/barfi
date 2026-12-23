@@ -1,0 +1,112 @@
+{
+  "title": "راغلې؟ رانغلم.",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پوښتنه: د تېر فعل وروسته mi جلا راځي: Geldin mi? منفي: -me/-ma د -dı مخکې: gelmedim (رانغلم)، almadım (وانه خیستل). لنډ ځواب: Evet / Hayır.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "geldin mi?",
+      "meaning": "راغلې؟"
+    },
+    {
+      "emoji": "🚫",
+      "term": "gelmedim",
+      "meaning": "رانغلم"
+    },
+    {
+      "emoji": "👀",
+      "term": "gördün mü?",
+      "meaning": "ولیدل دې؟"
+    },
+    {
+      "emoji": "🙈",
+      "term": "görmedim",
+      "meaning": "ونه مې لیدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kahvaltı yaptın mı?",
+          "meaning": "ناری دې وکړ؟"
+        },
+        {
+          "text": "Hayır, filmi görmedim.",
+          "meaning": "نه، فلم مې نه دی لیدلی."
+        },
+        {
+          "text": "Zahra dün okula gitmedi.",
+          "meaning": "زهرا پرون ښوونځي ته ونه تله."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«geldin mi?» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "رانغلم",
+      "ولیدل دې؟",
+      "راغلې؟"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رانغلم» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gördün mü?",
+        "görmedim",
+        "gelmedim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "görmedim",
+      "options": [
+        "ونه مې لیدل",
+        "راغلې؟",
+        "رانغلم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kahvaltı yaptın mı?» یعنې «نه، فلم مې نه دی لیدلی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kahvaltı yaptın mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra dün okula gitmedi.» یعنې «زهرا پرون ښوونځي ته ونه تله.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra dün okula gitmedi.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ولیدل دې؟»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gördün mü?"
+      ]
+    }
+  ]
+}

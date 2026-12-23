@@ -1,0 +1,112 @@
+{
+  "title": "زما مور، ستا پلار",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ملکیت وروستاړی د نوم په پای پورې نښلي: -(ı)m (زما)، -(ı)n (ستا)، -(s)ı (د هغه)، -(ı)mız (زموږ)، -(ı)nız (ستاسو)، -ları (د هغوی). anne → annem، baba → baban، nine → ninesi، dede → dedemiz. ضمیر (benim، senin، onun) د ټینګار لپاره راځي.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "annem",
+      "meaning": "زما مور"
+    },
+    {
+      "emoji": "👨",
+      "term": "baban",
+      "meaning": "ستا پلار"
+    },
+    {
+      "emoji": "👵",
+      "term": "ninesi",
+      "meaning": "د هغه انا"
+    },
+    {
+      "emoji": "👴",
+      "term": "dedemiz",
+      "meaning": "زموږ نیکه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Senin baban doktor mu?",
+          "meaning": "ایا ستا پلار ډاکټر دی؟"
+        },
+        {
+          "text": "Dedemiz Kabil'de yaşıyor.",
+          "meaning": "زموږ نیکه په کابل کې ژوند کوي."
+        },
+        {
+          "text": "Onun adı Aida.",
+          "meaning": "د هغې نوم آیدا دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«annem» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ستا پلار",
+      "زما مور",
+      "د هغه انا"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ستا پلار» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "baban",
+        "ninesi",
+        "dedemiz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "dedemiz",
+      "options": [
+        "زموږ نیکه",
+        "زما مور",
+        "ستا پلار"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Senin baban doktor mu?» یعنې «زموږ نیکه په کابل کې ژوند کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Senin baban doktor mu?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Onun adı Aida.» یعنې «د هغې نوم آیدا دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Onun adı Aida.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د هغه انا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ninesi"
+      ]
+    }
+  ]
+}

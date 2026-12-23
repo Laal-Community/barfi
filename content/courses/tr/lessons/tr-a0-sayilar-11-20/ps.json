@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۱۱ تر ۲۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي شمېرې ډېرې منظمې دي: on (۱۰) + شمېره. on bir (۱۱)، on iki (۱۲)، on beş (۱۵)... او ۲۰ کېږي yirmi. عمر: ... yaşındayım (... کلن یم).",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "on bir",
+      "meaning": "یوولس"
+    },
+    {
+      "emoji": "🔢",
+      "term": "on iki",
+      "meaning": "دولس"
+    },
+    {
+      "emoji": "⭐",
+      "term": "on beş",
+      "meaning": "پنځلس"
+    },
+    {
+      "emoji": "🎯",
+      "term": "yirmi",
+      "meaning": "شل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben on dört yaşındayım.",
+          "meaning": "زه څوارلس کلن یم."
+        },
+        {
+          "text": "Sınıfta yirmi öğrenci var.",
+          "meaning": "په ټولګي کې شل زده‌کوونکي دي."
+        },
+        {
+          "text": "Kardeşim on iki yaşında.",
+          "meaning": "ورور مې دولس کلن دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«on bir» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دولس",
+      "پنځلس",
+      "یوولس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دولس» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "on beş",
+        "yirmi",
+        "on iki"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "yirmi",
+      "options": [
+        "یوولس",
+        "شل",
+        "دولس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben on dört yaşındayım.» یعنې «په ټولګي کې شل زده‌کوونکي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben on dört yaşındayım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kardeşim on iki yaşında.» یعنې «ورور مې دولس کلن دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kardeşim on iki yaşında.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «پنځلس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "on beş"
+      ]
+    }
+  ]
+}

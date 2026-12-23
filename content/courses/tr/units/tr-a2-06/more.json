@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "text": "Dünden beri başım ağrıyor.",
+      "meaning": {
+        "fa": "از دیروز سرم درد می‌کند.",
+        "ps": "له پرون راهیسې سر مې خوږېږي."
+      },
+      "wrong": [
+        "Dünden beri başım ağrıyorum.",
+        "Dünde beri başım ağrıyor."
+      ]
+    },
+    {
+      "text": "Bol su içmelisin.",
+      "meaning": {
+        "fa": "باید زیاد آب بنوشی.",
+        "ps": "باید ډېرې اوبه وڅښې."
+      },
+      "wrong": [
+        "Bol su içmalısın.",
+        "Bol su içmelisim."
+      ]
+    },
+    {
+      "text": "Doktor bana bir reçete yazdı.",
+      "meaning": {
+        "fa": "داکتر برایم یک نسخه نوشت.",
+        "ps": "ډاکټر راته یوه نسخه ولیکله."
+      },
+      "wrong": [
+        "Doktor beni bir reçete yazdı.",
+        "Doktor bana bir reçete yazdım."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid iki gündür hasta.",
+      "Ateşi var ve çok öksürüyor.",
+      "Bugün aile hekimine gitti.",
+      "Doktor onu muayene etti ve bir reçete yazdı.",
+      "\"Üç gün evde dinlenmelisin\" dedi."
+    ],
+    "questions": [
+      {
+        "prompt": "Zaid'in nesi var?",
+        "options": [
+          "Ateşi ve öksürüğü",
+          "Diş ağrısı",
+          "Hiçbir şeyi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Doktor ne dedi?",
+        "options": [
+          "İşe gitmelisin",
+          "Evde dinlenmelisin",
+          "Spor yapmalısın"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

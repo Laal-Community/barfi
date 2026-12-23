@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سرگرمی و ورزش",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "seviyorum",
+        "دوست دارم"
+      ],
+      [
+        "resim yapmak",
+        "نقاشی کردن"
+      ],
+      [
+        "futbol",
+        "فوتبال"
+      ],
+      [
+        "sevmiyorum",
+        "دوست ندارم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «روز جمعه فوتبال بازی می‌کنیم.»",
+    "order": [
+      "Cuma",
+      "günü",
+      "futbol",
+      "oynuyoruz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sevmiyorum» یعنی چه؟",
+      "speak": "sevmiyorum",
+      "options": [
+        "عاشقش هستم",
+        "خیلی دوست دارم",
+        "دوست ندارم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خیلی دوست دارم» به ترکی کدام است؟",
+      "options": [
+        "seviyorum",
+        "bayılıyorum",
+        "çok seviyorum"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«müzik dinlemek» یعنی چه؟",
+      "speak": "müzik dinlemek",
+      "options": [
+        "آشپزی کردن",
+        "موسیقی گوش دادن",
+        "پیاده‌روی کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیاده‌روی کردن» به ترکی کدام است؟",
+      "options": [
+        "resim yapmak",
+        "yürüyüş yapmak",
+        "yemek yapmak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«voleybol» یعنی چه؟",
+      "speak": "voleybol",
+      "options": [
+        "والیبال",
+        "شنا",
+        "دویدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دویدن» به ترکی کدام است؟",
+      "options": [
+        "futbol",
+        "yüzme",
+        "koşu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad her sabah koşuyor.» یعنی «سعد هر صبح می‌دود.».",
+      "speak": "Saad her sabah koşuyor.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap okumayı seviyorum.» یعنی «فوتبال را خیلی دوست داریم.».",
+      "speak": "Kitap okumayı seviyorum.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نقاشی کردن»",
+      "answer": [
+        "resim yapmak"
+      ]
+    }
+  ]
+}

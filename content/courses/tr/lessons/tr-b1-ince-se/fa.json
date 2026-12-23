@@ -1,0 +1,112 @@
+{
+  "title": "-ince و -se: وقتی و اگر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "-ince/-ınca/-unca/-ünce = وقتی که (بعد از آن): eve gelince (وقتی به خانه آمدم). -dığında = در زمانی که. -se/-sa = اگر: zamanım olursa (اگر وقت داشته باشم). هر سه پسوند به فعل می‌چسبند و جمله اول می‌آید.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "-ince",
+      "meaning": "وقتی که (بعد از اینکه)"
+    },
+    {
+      "emoji": "🔁",
+      "term": "-se",
+      "meaning": "اگر"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "-dığında",
+      "meaning": "در زمانی که"
+    },
+    {
+      "emoji": "👶",
+      "term": "çocukken",
+      "meaning": "در کودکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kabil'e varınca yağmur yağıyordu.",
+          "meaning": "وقتی به کابل رسیدم، باران می‌بارید."
+        },
+        {
+          "text": "Zamanım olursa kitap okurum.",
+          "meaning": "اگر وقت داشته باشم، کتاب می‌خوانم."
+        },
+        {
+          "text": "Çocukken Herat'ta yaşıyordum.",
+          "meaning": "در کودکی در هرات زندگی می‌کردم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«-ince» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اگر",
+      "وقتی که (بعد از اینکه)",
+      "در زمانی که"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اگر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "-dığında",
+        "çocukken",
+        "-se"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çocukken",
+      "options": [
+        "در کودکی",
+        "وقتی که (بعد از اینکه)",
+        "اگر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil'e varınca yağmur yağıyordu.» یعنی «اگر وقت داشته باشم، کتاب می‌خوانم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabil'e varınca yağmur yağıyordu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çocukken Herat'ta yaşıyordum.» یعنی «در کودکی در هرات زندگی می‌کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çocukken Herat'ta yaşıyordum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «در زمانی که»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "-dığında"
+      ]
+    }
+  ]
+}

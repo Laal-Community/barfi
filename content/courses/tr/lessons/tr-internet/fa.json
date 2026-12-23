@@ -1,0 +1,112 @@
+{
+  "title": "انترنت و ایمیل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در انترنت: şifre (رمز)، e-posta göndermek (ایمیل فرستادن). «İnternet var mı?» یعنی انترنت هست؟ آدرس ایمیل را با @ (et) می‌خوانند.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "internet",
+      "meaning": "انترنت"
+    },
+    {
+      "emoji": "🔑",
+      "term": "şifre",
+      "meaning": "رمز"
+    },
+    {
+      "emoji": "📧",
+      "term": "e-posta",
+      "meaning": "ایمیل"
+    },
+    {
+      "emoji": "🔗",
+      "term": "web sitesi",
+      "meaning": "ویب‌سایت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Burada internet var mı?",
+          "meaning": "اینجا انترنت هست؟"
+        },
+        {
+          "text": "Wi-fi şifresi ne?",
+          "meaning": "رمز وای‌فای چیست؟"
+        },
+        {
+          "text": "Sana bir e-posta gönderdim.",
+          "meaning": "برایت یک ایمیل فرستادم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«internet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رمز",
+      "انترنت",
+      "ایمیل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رمز» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "e-posta",
+        "web sitesi",
+        "şifre"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "web sitesi",
+      "options": [
+        "انترنت",
+        "ویب‌سایت",
+        "رمز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Burada internet var mı?» یعنی «رمز وای‌فای چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Burada internet var mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sana bir e-posta gönderdim.» یعنی «برایت یک ایمیل فرستادم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sana bir e-posta gönderdim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «ایمیل»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "e-posta"
+      ]
+    }
+  ]
+}

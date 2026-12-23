@@ -1,0 +1,112 @@
+{
+  "title": "مادر، پدر، برادر، خواهر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای «مالِ من» به آخر اسم -m یا -im اضافه می‌شود: anne ← annem (مادرم)، baba ← babam (پدرم). kardeş یعنی برادر یا خواهر؛ erkek kardeş برادر و kız kardeş خواهر است.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "anne",
+      "meaning": "مادر"
+    },
+    {
+      "emoji": "👨",
+      "term": "baba",
+      "meaning": "پدر"
+    },
+    {
+      "emoji": "👦",
+      "term": "erkek kardeş",
+      "meaning": "برادر"
+    },
+    {
+      "emoji": "👧",
+      "term": "kız kardeş",
+      "meaning": "خواهر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu benim annem.",
+          "meaning": "این مادر من است."
+        },
+        {
+          "text": "Erkek kardeşimin adı Saad.",
+          "meaning": "نام برادرم سعد است."
+        },
+        {
+          "text": "Bir kız kardeşim var.",
+          "meaning": "من یک خواهر دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«anne» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پدر",
+      "مادر",
+      "برادر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پدر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "erkek kardeş",
+        "kız kardeş",
+        "baba"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kız kardeş",
+      "options": [
+        "مادر",
+        "خواهر",
+        "پدر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim annem.» یعنی «نام برادرم سعد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu benim annem.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir kız kardeşim var.» یعنی «من یک خواهر دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bir kız kardeşim var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «برادر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "erkek kardeş"
+      ]
+    }
+  ]
+}

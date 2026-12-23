@@ -1,0 +1,112 @@
+{
+  "title": "ګیلاس، پشقاب، کاشوغه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د پخلنځي لوښي. mutfak یعنې پخلنځی. کله چې وروستاړی راشي، د کلمې وروستی k کله کله په ğ بدلېږي: bardak ← bardağım.",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "bardak",
+      "meaning": "ګیلاس"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "tabak",
+      "meaning": "پشقاب"
+    },
+    {
+      "emoji": "🥄",
+      "term": "kaşık",
+      "meaning": "کاشوغه"
+    },
+    {
+      "emoji": "🔪",
+      "term": "bıçak",
+      "meaning": "چاکو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bardak dolu.",
+          "meaning": "ګیلاس ډک دی."
+        },
+        {
+          "text": "Tabak mutfakta.",
+          "meaning": "پشقاب په پخلنځي کې دی."
+        },
+        {
+          "text": "Bana bir kaşık lazım.",
+          "meaning": "ما ته یوه کاشوغه پکار ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bardak» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پشقاب",
+      "کاشوغه",
+      "ګیلاس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پشقاب» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kaşık",
+        "tabak",
+        "bıçak"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bıçak",
+      "options": [
+        "ګیلاس",
+        "پشقاب",
+        "چاکو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bardak dolu.» یعنې «پشقاب په پخلنځي کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bardak dolu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bana bir kaşık lazım.» یعنې «ما ته یوه کاشوغه پکار ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bana bir kaşık lazım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کاشوغه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kaşık"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "مرد، زن و طفل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "خبر خوب: ترکی حرف تعریف (مثل the) و جنس دستوری ندارد. adam، kadın و çocuk همه یک‌جور به کار می‌روند.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "adam",
+      "meaning": "مرد"
+    },
+    {
+      "emoji": "👩",
+      "term": "kadın",
+      "meaning": "زن"
+    },
+    {
+      "emoji": "🧒",
+      "term": "çocuk",
+      "meaning": "طفل"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "arkadaş",
+      "meaning": "دوست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Adam uzun boylu.",
+          "meaning": "مرد قدبلند است."
+        },
+        {
+          "text": "Çocuk oynuyor.",
+          "meaning": "طفل بازی می‌کند."
+        },
+        {
+          "text": "Zaid benim arkadaşım.",
+          "meaning": "زید دوست من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«adam» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "زن",
+      "طفل",
+      "مرد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زن» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kadın",
+        "çocuk",
+        "arkadaş"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "arkadaş",
+      "options": [
+        "مرد",
+        "زن",
+        "دوست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adam uzun boylu.» یعنی «طفل بازی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Adam uzun boylu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid benim arkadaşım.» یعنی «زید دوست من است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid benim arkadaşım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «طفل»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "çocuk"
+      ]
+    }
+  ]
+}

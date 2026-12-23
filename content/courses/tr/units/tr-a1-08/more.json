@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Sınıfta yirmi öğrenci var.",
+      "meaning": {
+        "fa": "در صنف بیست شاگرد است.",
+        "ps": "په ټولګي کې شل زده‌کوونکي دي."
+      },
+      "wrong": [
+        "Sınıfta yirmi öğrenciler var.",
+        "Sınıfda yirmi öğrenci var."
+      ]
+    },
+    {
+      "text": "Kitaplar çantada.",
+      "meaning": {
+        "fa": "کتاب‌ها در بکس است.",
+        "ps": "کتابونه په بکس کې دي."
+      },
+      "wrong": [
+        "Kitapler çantada.",
+        "Kitaplar çantade."
+      ]
+    },
+    {
+      "text": "Matematik zor değil.",
+      "meaning": {
+        "fa": "ریاضی سخت نیست.",
+        "ps": "ریاضي سخته نه ده."
+      },
+      "wrong": [
+        "Matematik zor yok.",
+        "Matematik zor değilim."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Ben Zahra, öğrenciyim.",
+      "Okulum Kabil'de.",
+      "Sınıfımızda yirmi beş öğrenci var.",
+      "Öğretmenimiz Aida Hanım.",
+      "Bugün Türkçe ve matematik dersi var.",
+      "Türkçe dersini çok seviyorum."
+    ],
+    "questions": [
+      {
+        "prompt": "Zahra'nın okulu nerede?",
+        "options": [
+          "Kabil'de",
+          "Herat'ta",
+          "İzmir'de"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sınıfta kaç öğrenci var?",
+        "options": [
+          "Yirmi",
+          "Yirmi beş",
+          "Otuz"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Öğretmen kim?",
+        "options": [
+          "Aida Hanım",
+          "Zahra",
+          "Gulnaz Hanım"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "مېز، چوکۍ، کټ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "bir هم «یو» دی او هم د «یوه چوکۍ» په شان کارېږي: bir sandalye. Bu ... یعنې «دا ... دی» او «دی» فعل ته اړتیا نشته.",
+  "concept": [
+    {
+      "emoji": "🪵",
+      "term": "masa",
+      "meaning": "مېز"
+    },
+    {
+      "emoji": "🪑",
+      "term": "sandalye",
+      "meaning": "چوکۍ"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "yatak",
+      "meaning": "کټ"
+    },
+    {
+      "emoji": "💡",
+      "term": "lamba",
+      "meaning": "څراغ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kitap masanın üstünde.",
+          "meaning": "کتاب پر مېز دی."
+        },
+        {
+          "text": "Bu bir sandalye.",
+          "meaning": "دا یوه چوکۍ ده."
+        },
+        {
+          "text": "Benim yatağım büyük.",
+          "meaning": "زما کټ لوی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«masa» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چوکۍ",
+      "مېز",
+      "کټ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چوکۍ» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sandalye",
+        "yatak",
+        "lamba"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "lamba",
+      "options": [
+        "مېز",
+        "څراغ",
+        "چوکۍ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap masanın üstünde.» یعنې «دا یوه چوکۍ ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kitap masanın üstünde.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim yatağım büyük.» یعنې «زما کټ لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Benim yatağım büyük.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کټ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yatak"
+      ]
+    }
+  ]
+}

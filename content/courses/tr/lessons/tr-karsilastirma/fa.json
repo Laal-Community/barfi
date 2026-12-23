@@ -1,0 +1,112 @@
+{
+  "title": "بزرگ‌تر و ارزان‌تر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مقایسه: چیز دوم + -den + daha + صفت: Kabil Herat'tan daha büyük (کابل از هرات بزرگ‌تر است). daha گاهی می‌افتد. برابری با kadar: Zahra annesi kadar uzun.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "daha büyük",
+      "meaning": "بزرگ‌تر"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "daha ucuz",
+      "meaning": "ارزان‌تر"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "kadar",
+      "meaning": "به اندازهٔ"
+    },
+    {
+      "emoji": "🟰",
+      "term": "aynı",
+      "meaning": "یکسان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Kabil Herat'tan daha büyük.",
+          "meaning": "کابل از هرات بزرگ‌تر است."
+        },
+        {
+          "text": "Tren otobüsten daha hızlı.",
+          "meaning": "ریل از بس تیزتر است."
+        },
+        {
+          "text": "Zahra annesi kadar uzun.",
+          "meaning": "زهرا به اندازهٔ مادرش قدبلند است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«daha büyük» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بزرگ‌تر",
+      "ارزان‌تر",
+      "به اندازهٔ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ارزان‌تر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kadar",
+        "daha ucuz",
+        "aynı"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "aynı",
+      "options": [
+        "بزرگ‌تر",
+        "یکسان",
+        "ارزان‌تر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabil Herat'tan daha büyük.» یعنی «ریل از بس تیزتر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabil Herat'tan daha büyük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra annesi kadar uzun.» یعنی «زهرا به اندازهٔ مادرش قدبلند است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra annesi kadar uzun.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «به اندازهٔ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kadar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "د کرایې تړون او تضمیني پیسې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د تړون (kira sözleşmesi) له لاسلیک مخکې موده، کرایه، depozito (تضمیني پیسې) او aidat (د اپارتمان د لګښتونو پیسې) ولوله. ev sahibi = د کور خاوند، kiracı = کرایه‌دار. -meden önce = مخکې له دې چې.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "kira sözleşmesi",
+      "meaning": "د کرایې تړون"
+    },
+    {
+      "emoji": "💵",
+      "term": "depozito",
+      "meaning": "تضمیني پیسې"
+    },
+    {
+      "emoji": "🏢",
+      "term": "aidat",
+      "meaning": "د اپارتمان د لګښتونو پیسې"
+    },
+    {
+      "emoji": "🔑",
+      "term": "ev sahibi",
+      "meaning": "د کور خاوند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Sözleşmeyi imzalamadan önce dikkatlice okuyun.",
+          "meaning": "له لاسلیک مخکې تړون په دقت ولولئ."
+        },
+        {
+          "text": "Ev sahibi iki aylık depozito istiyor.",
+          "meaning": "د کور خاوند د دوو میاشتو تضمیني پیسې غواړي."
+        },
+        {
+          "text": "Kirayı her ayın başında ödüyorum.",
+          "meaning": "کرایه د هرې میاشتې په سر کې ورکوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kira sözleşmesi» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تضمیني پیسې",
+      "د اپارتمان د لګښتونو پیسې",
+      "د کرایې تړون"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تضمیني پیسې» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "aidat",
+        "ev sahibi",
+        "depozito"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ev sahibi",
+      "options": [
+        "د کرایې تړون",
+        "تضمیني پیسې",
+        "د کور خاوند"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sözleşmeyi imzalamadan önce dikkatlice okuyun.» یعنې «د کور خاوند د دوو میاشتو تضمیني پیسې غواړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sözleşmeyi imzalamadan önce dikkatlice okuyun.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kirayı her ayın başında ödüyorum.» یعنې «کرایه د هرې میاشتې په سر کې ورکوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kirayı her ayın başında ödüyorum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «د اپارتمان د لګښتونو پیسې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "aidat"
+      ]
+    }
+  ]
+}

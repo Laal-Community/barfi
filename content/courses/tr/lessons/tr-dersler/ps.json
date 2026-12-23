@@ -1,0 +1,112 @@
+{
+  "title": "لوستونه او مضمونونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ders یعنې «لوست/مضمون». د ژبو نومونه په -çe/-ca جوړېږي: Türkçe (ترکي)، Farsça (دري)، Peştuca (پښتو). Türkçe dersi یعنې «د ترکي لوست».",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "ders",
+      "meaning": "لوست"
+    },
+    {
+      "emoji": "➗",
+      "term": "matematik",
+      "meaning": "ریاضي"
+    },
+    {
+      "emoji": "🇹🇷",
+      "term": "Türkçe",
+      "meaning": "ترکي"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "tarih",
+      "meaning": "تاریخ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün Türkçe dersi var.",
+          "meaning": "نن د ترکي لوست دی."
+        },
+        {
+          "text": "Matematik zor değil.",
+          "meaning": "ریاضي سخته نه ده."
+        },
+        {
+          "text": "Tarih çok güzel bir ders.",
+          "meaning": "تاریخ ډېر ښه لوست دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ders» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ریاضي",
+      "ترکي",
+      "لوست"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ریاضي» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "matematik",
+        "Türkçe",
+        "tarih"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "tarih",
+      "options": [
+        "لوست",
+        "تاریخ",
+        "ریاضي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün Türkçe dersi var.» یعنې «ریاضي سخته نه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün Türkçe dersi var.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tarih çok güzel bir ders.» یعنې «تاریخ ډېر ښه لوست دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Tarih çok güzel bir ders.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ترکي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "türkçe"
+      ]
+    }
+  ]
+}

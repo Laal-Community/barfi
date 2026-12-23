@@ -1,0 +1,112 @@
+{
+  "title": "عادتونه: پراخ وخت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پراخ وخت (geniş zaman) د عادت او حقیقت لپاره: د غږیز وروسته -r: okur. یو څپیزه رېښه اکثره -ar/-er: yapar، gider. څو څپیزه -ır/-ir/-ur/-ür: çalışır. مهم استثناوې: gelir، alır، kalır، olur، bilir، bulur، görür، verir.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "her gün",
+      "meaning": "هره ورځ"
+    },
+    {
+      "emoji": "⏰",
+      "term": "kalkarım",
+      "meaning": "پاڅېږم"
+    },
+    {
+      "emoji": "🍵",
+      "term": "içerim",
+      "meaning": "څښم"
+    },
+    {
+      "emoji": "🚶",
+      "term": "giderim",
+      "meaning": "ځم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Her sabah altıda kalkarım.",
+          "meaning": "هر سهار په شپږو بجو پاڅېږم."
+        },
+        {
+          "text": "Babam her gün gazete okur.",
+          "meaning": "زما پلار هره ورځ ورځپاڼه لولي."
+        },
+        {
+          "text": "Türkler çok çay içer.",
+          "meaning": "ترکان ډېر چای څښي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«her gün» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هره ورځ",
+      "پاڅېږم",
+      "څښم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پاڅېږم» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "içerim",
+        "kalkarım",
+        "giderim"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "giderim",
+      "options": [
+        "هره ورځ",
+        "ځم",
+        "پاڅېږم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her sabah altıda kalkarım.» یعنې «زما پلار هره ورځ ورځپاڼه لولي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Her sabah altıda kalkarım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkler çok çay içer.» یعنې «ترکان ډېر چای څښي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Türkler çok çay içer.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «څښم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "içerim"
+      ]
+    }
+  ]
+}

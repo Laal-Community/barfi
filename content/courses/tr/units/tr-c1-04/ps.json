@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: د نظر متن لیکل",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "giriş",
+        "سریزه"
+      ],
+      [
+        "ilk olarak",
+        "لومړی"
+      ],
+      [
+        "sonuç olarak",
+        "په پایله کې"
+      ],
+      [
+        "gelişme",
+        "اصلي برخه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په پایله کې، ټکنالوژي باید په هوښیارۍ وکارول شي.»",
+    "order": [
+      "Sonuç",
+      "olarak,",
+      "teknoloji",
+      "akıllıca",
+      "kullanılmalıdır."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gelişme» څه مانا لري؟",
+      "speak": "gelişme",
+      "options": [
+        "پایله",
+        "اصلي برخه",
+        "زموږ په زمانه کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زموږ په زمانه کې» ته په ترکي کې څه وایي؟",
+      "options": [
+        "giriş",
+        "sonuç",
+        "günümüzde"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öte yandan» څه مانا لري؟",
+      "speak": "öte yandan",
+      "options": [
+        "له بلې خوا",
+        "سره له دې هم",
+        "د بېلګې په توګه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د بېلګې په توګه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "ilk olarak",
+        "örneğin",
+        "bununla birlikte"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kısacası» څه مانا لري؟",
+      "speak": "kısacası",
+      "options": [
+        "په لنډ ډول",
+        "د دې ټولو لاملونو له امله",
+        "اړینه ده چې ..."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اړینه ده چې ...» ته په ترکي کې څه وایي؟",
+      "options": [
+        "sonuç olarak",
+        "tüm bu nedenlerle",
+        "-mesi gerekir"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kısacası, her iki tarafın da haklı yönleri var.» یعنې «په لنډ ډول، دواړه خواوې سم ټکي لري.».",
+      "speak": "Kısacası, her iki tarafın da haklı yönleri var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.» یعنې «په دې لیکنه کې به موضوع له دوو اړخونو وڅېړم.».",
+      "speak": "Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «لومړی»",
+      "answer": [
+        "ilk olarak"
+      ]
+    }
+  ]
+}

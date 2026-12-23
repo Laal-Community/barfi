@@ -1,0 +1,112 @@
+{
+  "title": "bu، şu، o او bir",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ترکي د تعریف توری نه لري. bu = دا (نږدې)، şu = هغه (لږ لرې)، o = هغه (ډېر لرې). bir یعنې «یو» او شی ناڅرګند کوي: bir kitap (یو کتاب). له صفت سره bir له صفت وروسته راځي: güzel bir ev.",
+  "concept": [
+    {
+      "emoji": "👇",
+      "term": "bu",
+      "meaning": "دا (نږدې)"
+    },
+    {
+      "emoji": "👉",
+      "term": "şu",
+      "meaning": "هغه (لږ لرې)"
+    },
+    {
+      "emoji": "🔭",
+      "term": "o",
+      "meaning": "هغه (ډېر لرې)"
+    },
+    {
+      "emoji": "☝️",
+      "term": "bir",
+      "meaning": "یو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu ne?",
+          "meaning": "دا څه دي؟"
+        },
+        {
+          "text": "Bu bir kitap.",
+          "meaning": "دا یو کتاب دی."
+        },
+        {
+          "text": "Şu kalem senin mi?",
+          "meaning": "هغه قلم ستا دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هغه (لږ لرې)",
+      "هغه (ډېر لرې)",
+      "دا (نږدې)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هغه (لږ لرې)» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "o",
+        "bir",
+        "şu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bir",
+      "options": [
+        "دا (نږدې)",
+        "یو",
+        "هغه (لږ لرې)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu ne?» یعنې «دا یو کتاب دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu ne?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Şu kalem senin mi?» یعنې «هغه قلم ستا دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Şu kalem senin mi?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «هغه (ډېر لرې)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "o"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "څو کلن یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته: Kaç yaşındasın? ځواب: Yirmi yaşındayım (شل کلن یم). yaşında یعنې «کلن» او په پای کې -yım د «یم» معنا لري.",
+  "concept": [
+    {
+      "emoji": "🎂",
+      "term": "yaş",
+      "meaning": "عمر"
+    },
+    {
+      "emoji": "🧑",
+      "term": "genç",
+      "meaning": "ځوان"
+    },
+    {
+      "emoji": "👴",
+      "term": "yaşlı",
+      "meaning": "زوړ"
+    },
+    {
+      "emoji": "👶",
+      "term": "çocuk",
+      "meaning": "ماشوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kaç yaşındasın?",
+          "meaning": "ته څو کلن یې؟"
+        },
+        {
+          "text": "Ben yirmi yaşındayım.",
+          "meaning": "زه شل کلن یم."
+        },
+        {
+          "text": "Gulnaz on iki yaşında.",
+          "meaning": "ګلناز دولس کلنه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«yaş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ځوان",
+      "زوړ",
+      "عمر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ځوان» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "yaşlı",
+        "çocuk",
+        "genç"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "çocuk",
+      "options": [
+        "ماشوم",
+        "عمر",
+        "ځوان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kaç yaşındasın?» یعنې «زه شل کلن یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kaç yaşındasın?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz on iki yaşında.» یعنې «ګلناز دولس کلنه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gulnaz on iki yaşında.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «زوړ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yaşlı"
+      ]
+    }
+  ]
+}

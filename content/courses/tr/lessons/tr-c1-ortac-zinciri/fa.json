@@ -1,0 +1,112 @@
+{
+  "title": "زنجیرهٔ صفت فعلی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در متن پیشرفته چند صفت فعلی پشت سر هم پیش از اسم می‌آیند: geçen yıl açılan ve öğrencilerin çok sevdiği kütüphane (کتابخانه‌ای که پارسال باز شد و شاگردان خیلی دوستش دارند). -en برای فاعل، -dik برای مفعول، -ecek برای آینده؛ با ve به هم وصل می‌شوند.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "açılan",
+      "meaning": "که باز شد"
+    },
+    {
+      "emoji": "❤️",
+      "term": "sevdiği",
+      "meaning": "که دوستش دارد"
+    },
+    {
+      "emoji": "🔜",
+      "term": "yapılacak",
+      "meaning": "که انجام خواهد شد"
+    },
+    {
+      "emoji": "📌",
+      "term": "söz konusu",
+      "meaning": "مورد بحث، یادشده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Geçen yıl açılan kütüphane çok kalabalık.",
+          "meaning": "کتابخانه‌ای که پارسال باز شد خیلی شلوغ است."
+        },
+        {
+          "text": "Öğrencilerin en çok sevdiği ders Türkçe.",
+          "meaning": "درسی که شاگردان بیشتر دوست دارند ترکی است."
+        },
+        {
+          "text": "Söz konusu proje gelecek ay başlayacak.",
+          "meaning": "پروژهٔ مورد بحث ماه آینده شروع می‌شود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«açılan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "که باز شد",
+      "که دوستش دارد",
+      "که انجام خواهد شد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«که دوستش دارد» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yapılacak",
+        "söz konusu",
+        "sevdiği"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "söz konusu",
+      "options": [
+        "مورد بحث، یادشده",
+        "که باز شد",
+        "که دوستش دارد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Geçen yıl açılan kütüphane çok kalabalık.» یعنی «درسی که شاگردان بیشتر دوست دارند ترکی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Geçen yıl açılan kütüphane çok kalabalık.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Söz konusu proje gelecek ay başlayacak.» یعنی «پروژهٔ مورد بحث ماه آینده شروع می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Söz konusu proje gelecek ay başlayacak.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «که انجام خواهد شد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yapılacak"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "فناوری و ارتباطات",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای مزایا و معایب: avantajı ... / dezavantajı ... / bir yandan ... öte yandan ... (از یک طرف ... از طرف دیگر ...). sayesinde = به لطف، yüzünden = به خاطر (منفی).",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "sosyal medya",
+      "meaning": "رسانه‌های اجتماعی"
+    },
+    {
+      "emoji": "🤖",
+      "term": "yapay zekâ",
+      "meaning": "هوش مصنوعی"
+    },
+    {
+      "emoji": "🔒",
+      "term": "gizlilik",
+      "meaning": "حریم خصوصی"
+    },
+    {
+      "emoji": "🌐",
+      "term": "sayesinde",
+      "meaning": "به لطف، به برکت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "İnternet sayesinde ailemle her gün konuşuyorum.",
+          "meaning": "به لطف انترنت هر روز با خانواده‌ام حرف می‌زنم."
+        },
+        {
+          "text": "Bir yandan faydalı, öte yandan tehlikeli.",
+          "meaning": "از یک طرف مفید است، از طرف دیگر خطرناک."
+        },
+        {
+          "text": "Yapay zekâ birçok mesleği değiştirecek.",
+          "meaning": "هوش مصنوعی بسیاری از مسلک‌ها را تغییر خواهد داد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sosyal medya» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هوش مصنوعی",
+      "حریم خصوصی",
+      "رسانه‌های اجتماعی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هوش مصنوعی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "yapay zekâ",
+        "gizlilik",
+        "sayesinde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sayesinde",
+      "options": [
+        "رسانه‌های اجتماعی",
+        "به لطف، به برکت",
+        "هوش مصنوعی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«İnternet sayesinde ailemle her gün konuşuyorum.» یعنی «از یک طرف مفید است، از طرف دیگر خطرناک.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "İnternet sayesinde ailemle her gün konuşuyorum.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yapay zekâ birçok mesleği değiştirecek.» یعنی «هوش مصنوعی بسیاری از مسلک‌ها را تغییر خواهد داد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yapay zekâ birçok mesleği değiştirecek.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «حریم خصوصی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gizlilik"
+      ]
+    }
+  ]
+}

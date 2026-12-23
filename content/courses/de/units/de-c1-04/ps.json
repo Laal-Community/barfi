@@ -43,7 +43,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«په لنډه توګه ویلای شو» په الماني کوم دی؟",
+      "prompt": "«په لنډه توګه ویلای شو» ته په الماني کې څه وایي؟",
       "options": [
         "Zunächst möchte ich",
         "Zusammenfassend lässt sich sagen",
@@ -64,7 +64,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«پلویان» په الماني کوم دی؟",
+      "prompt": "«پلویان» ته په الماني کې څه وایي؟",
       "options": [
         "Ein wichtiges Argument ist",
         "die Befürworter",
@@ -85,7 +85,7 @@
     },
     {
       "type": "mcq",
-      "prompt": "«په راتلونکي کې» په الماني کوم دی؟",
+      "prompt": "«په راتلونکي کې» ته په الماني کې څه وایي؟",
       "options": [
         "künftig",
         "abwägen",

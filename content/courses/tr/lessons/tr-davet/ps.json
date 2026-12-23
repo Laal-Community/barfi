@@ -1,0 +1,112 @@
+{
+  "title": "بلنه او پلان",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بلنه: Cumartesi bize gelir misin? (شنبه زموږ کور ته راځې؟). وړاندیز: رېښه + -elim mi? (لاړ شو؟): Sinemaya gidelim mi? ځواب: Memnuniyetle! یا Maalesef gelemem.",
+  "concept": [
+    {
+      "emoji": "💌",
+      "term": "davet etmek",
+      "meaning": "بلنه ورکول"
+    },
+    {
+      "emoji": "🚪",
+      "term": "gelir misin?",
+      "meaning": "راځې؟"
+    },
+    {
+      "emoji": "😔",
+      "term": "maalesef",
+      "meaning": "له بده مرغه"
+    },
+    {
+      "emoji": "😊",
+      "term": "memnuniyetle",
+      "meaning": "په خوښۍ سره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Cumartesi akşam yemeğe gelir misiniz?",
+          "meaning": "د شنبې ماښام ډوډۍ ته راځئ؟"
+        },
+        {
+          "text": "Yarın sinemaya gidelim mi?",
+          "meaning": "سبا سینما ته لاړ شو؟"
+        },
+        {
+          "text": "Maalesef gelemem, işim var.",
+          "meaning": "له بده مرغه نه شم راتلای، کار لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«davet etmek» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بلنه ورکول",
+      "راځې؟",
+      "له بده مرغه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راځې؟» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "maalesef",
+        "gelir misin?",
+        "memnuniyetle"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "memnuniyetle",
+      "options": [
+        "بلنه ورکول",
+        "راځې؟",
+        "په خوښۍ سره"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cumartesi akşam yemeğe gelir misiniz?» یعنې «سبا سینما ته لاړ شو؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cumartesi akşam yemeğe gelir misiniz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Maalesef gelemem, işim var.» یعنې «له بده مرغه نه شم راتلای، کار لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Maalesef gelemem, işim var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «له بده مرغه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "maalesef"
+      ]
+    }
+  ]
+}

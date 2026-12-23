@@ -1,0 +1,112 @@
+{
+  "title": "T او U",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "T «تِه» او U «او». ترکي معمولاً نوم د جملې په سر او فعل یې په پای کې راوړي.",
+  "concept": [
+    {
+      "emoji": "⚽",
+      "term": "T – top",
+      "meaning": "T (تِه): توپ"
+    },
+    {
+      "emoji": "🐔",
+      "term": "T – tavuk",
+      "meaning": "T (تِه): چرګه"
+    },
+    {
+      "emoji": "✈️",
+      "term": "U – uçak",
+      "meaning": "U (او): الوتکه"
+    },
+    {
+      "emoji": "🌾",
+      "term": "U – un",
+      "meaning": "U (او): اوړه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Uçak çok büyük.",
+          "meaning": "الوتکه ډېره لویه ده."
+        },
+        {
+          "text": "Top kırmızı.",
+          "meaning": "توپ سور دی."
+        },
+        {
+          "text": "Tavuk bahçede.",
+          "meaning": "چرګه په باغ کې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«T – top» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "T (تِه): چرګه",
+      "U (او): الوتکه",
+      "T (تِه): توپ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«T (تِه): چرګه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "T – tavuk",
+        "U – uçak",
+        "U – un"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "U – un",
+      "options": [
+        "T (تِه): توپ",
+        "U (او): اوړه",
+        "T (تِه): چرګه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Uçak çok büyük.» یعنې «توپ سور دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Uçak çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Tavuk bahçede.» یعنې «چرګه په باغ کې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Tavuk bahçede.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «U (او): الوتکه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "u – uçak"
+      ]
+    }
+  ]
+}

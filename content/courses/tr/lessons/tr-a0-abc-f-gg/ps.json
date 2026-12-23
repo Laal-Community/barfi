@@ -1,0 +1,112 @@
+{
+  "title": "F، G، Ğ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "F «فِه» او G «ګِه» چې تل د «ګ» په شان دی. Ğ (یُموشاک ګِه، یعنې «نرم ګ») هېڅکله د کلمې په سر کې نه راځي او پخپله نه لوستل کېږي؛ د مخکیني توري غږ اوږدوي: dağ د «دا» په شان.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "F – fil",
+      "meaning": "F (فِه): فیل"
+    },
+    {
+      "emoji": "🌹",
+      "term": "G – gül",
+      "meaning": "G (ګِه): ګلاب"
+    },
+    {
+      "emoji": "⛰️",
+      "term": "Ğ – dağ",
+      "meaning": "Ğ: غر"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "Ğ – yağmur",
+      "meaning": "Ğ: باران"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Dağ çok yüksek.",
+          "meaning": "غر ډېر لوړ دی."
+        },
+        {
+          "text": "Bugün yağmur var.",
+          "meaning": "نن باران دی."
+        },
+        {
+          "text": "Gül kırmızı.",
+          "meaning": "ګلاب سور دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«F – fil» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "F (فِه): فیل",
+      "G (ګِه): ګلاب",
+      "Ğ: غر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«G (ګِه): ګلاب» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ğ – dağ",
+        "Ğ – yağmur",
+        "G – gül"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ğ – yağmur",
+      "options": [
+        "F (فِه): فیل",
+        "Ğ: باران",
+        "G (ګِه): ګلاب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dağ çok yüksek.» یعنې «نن باران دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dağ çok yüksek.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gül kırmızı.» یعنې «ګلاب سور دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gül kırmızı.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «Ğ: غر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ğ – dağ"
+      ]
+    }
+  ]
+}

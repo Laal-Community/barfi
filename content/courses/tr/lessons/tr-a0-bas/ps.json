@@ -1,0 +1,112 @@
+{
+  "title": "سر او مخ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "baş، göz، kulak، ağız. ... ağrıyor یعنې ... درد کوي: Başım ağrıyor (سر مې درد کوي).",
+  "concept": [
+    {
+      "emoji": "🙆",
+      "term": "baş",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "👁️",
+      "term": "göz",
+      "meaning": "سترګه"
+    },
+    {
+      "emoji": "👂",
+      "term": "kulak",
+      "meaning": "غوږ"
+    },
+    {
+      "emoji": "👄",
+      "term": "ağız",
+      "meaning": "خوله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Başım ağrıyor.",
+          "meaning": "سر مې درد کوي."
+        },
+        {
+          "text": "Zahra'nın gözleri kahverengi.",
+          "meaning": "د زهرا سترګې نسواري دي."
+        },
+        {
+          "text": "Lütfen ağzını aç.",
+          "meaning": "مهرباني وکړه خوله دې خلاصه کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«baş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سر",
+      "سترګه",
+      "غوږ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سترګه» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kulak",
+        "göz",
+        "ağız"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ağız",
+      "options": [
+        "سر",
+        "سترګه",
+        "خوله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başım ağrıyor.» یعنې «د زهرا سترګې نسواري دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Başım ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lütfen ağzını aç.» یعنې «مهرباني وکړه خوله دې خلاصه کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Lütfen ağzını aç.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «غوږ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kulak"
+      ]
+    }
+  ]
+}

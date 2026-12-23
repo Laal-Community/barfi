@@ -1,0 +1,112 @@
+{
+  "title": "چارج، اپلیکېشن او عکس",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "«Şarjım bitti» یعنې چارج مې خلاص شو. uygulama indirmek = اپلیکېشن ډاونلوډ کول. د عکس لپاره: fotoğraf çekmek.",
+  "concept": [
+    {
+      "emoji": "🔋",
+      "term": "şarj",
+      "meaning": "چارج"
+    },
+    {
+      "emoji": "📱",
+      "term": "uygulama",
+      "meaning": "اپلیکېشن"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "indirmek",
+      "meaning": "ډاونلوډ کول"
+    },
+    {
+      "emoji": "📷",
+      "term": "fotoğraf çekmek",
+      "meaning": "عکس اخیستل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Telefonumun şarjı bitti.",
+          "meaning": "زما د ټیلیفون چارج خلاص شو."
+        },
+        {
+          "text": "Bu uygulamayı dün indirdim.",
+          "meaning": "دا اپلیکېشن مې پرون ډاونلوډ کړ."
+        },
+        {
+          "text": "Bir fotoğraf çekebilir misiniz?",
+          "meaning": "یو عکس اخیستلای شئ؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«şarj» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چارج",
+      "اپلیکېشن",
+      "ډاونلوډ کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اپلیکېشن» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "uygulama",
+        "indirmek",
+        "fotoğraf çekmek"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "fotoğraf çekmek",
+      "options": [
+        "چارج",
+        "اپلیکېشن",
+        "عکس اخیستل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Telefonumun şarjı bitti.» یعنې «دا اپلیکېشن مې پرون ډاونلوډ کړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Telefonumun şarjı bitti.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir fotoğraf çekebilir misiniz?» یعنې «یو عکس اخیستلای شئ؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir fotoğraf çekebilir misiniz?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ډاونلوډ کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "indirmek"
+      ]
+    }
+  ]
+}

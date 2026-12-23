@@ -1,0 +1,112 @@
+{
+  "title": "ساختار متن نظر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "متن نظر سه بخش دارد: giriş (مقدمه و طرح موضوع)، gelişme (دلایل و مثال‌ها)، sonuç (نتیجه). جمله‌های شروع: Günümüzde ... / ... konusu sıkça tartışılmaktadır. فعل‌های -mektedir متن را رسمی می‌کنند.",
+  "concept": [
+    {
+      "emoji": "🚪",
+      "term": "giriş",
+      "meaning": "مقدمه"
+    },
+    {
+      "emoji": "🧱",
+      "term": "gelişme",
+      "meaning": "بدنه، بخش اصلی"
+    },
+    {
+      "emoji": "🏁",
+      "term": "sonuç",
+      "meaning": "نتیجه"
+    },
+    {
+      "emoji": "🗞️",
+      "term": "günümüzde",
+      "meaning": "در روزگار ما"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.",
+          "meaning": "در روزگار ما کار از راه دور روزبه‌روز رایج‌تر می‌شود."
+        },
+        {
+          "text": "Bu konu sıkça tartışılmaktadır.",
+          "meaning": "این موضوع اغلب مورد بحث است."
+        },
+        {
+          "text": "Bu yazıda konuyu iki açıdan ele alacağım.",
+          "meaning": "در این نوشته موضوع را از دو جنبه بررسی می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«giriş» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بدنه، بخش اصلی",
+      "نتیجه",
+      "مقدمه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بدنه، بخش اصلی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sonuç",
+        "gelişme",
+        "günümüzde"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "günümüzde",
+      "options": [
+        "مقدمه",
+        "بدنه، بخش اصلی",
+        "در روزگار ما"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.» یعنی «این موضوع اغلب مورد بحث است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu yazıda konuyu iki açıdan ele alacağım.» یعنی «در این نوشته موضوع را از دو جنبه بررسی می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu yazıda konuyu iki açıdan ele alacağım.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «نتیجه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sonuç"
+      ]
+    }
+  ]
+}

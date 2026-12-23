@@ -1,0 +1,112 @@
+{
+  "title": "تل، کله کله، هېڅکله",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د تکرار قیدونه د فعل مخکې راځي: Her zaman kahvaltı yaparım. hiçbir zaman له منفي فعل سره راځي: Hiçbir zaman geç kalmam. «Haftada iki kez» یعنې په اونۍ کې دوه ځله.",
+  "concept": [
+    {
+      "emoji": "♾️",
+      "term": "her zaman",
+      "meaning": "تل"
+    },
+    {
+      "emoji": "🔁",
+      "term": "sık sık",
+      "meaning": "ډېر ځله"
+    },
+    {
+      "emoji": "🌗",
+      "term": "bazen",
+      "meaning": "کله کله"
+    },
+    {
+      "emoji": "⛔",
+      "term": "hiçbir zaman",
+      "meaning": "هېڅکله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Haftada iki kez spor yaparım.",
+          "meaning": "په اونۍ کې دوه ځله ورزش کوم."
+        },
+        {
+          "text": "Bazen otobüsle işe gelirim.",
+          "meaning": "کله کله په بس کار ته راځم."
+        },
+        {
+          "text": "Hiçbir zaman geç kalmam.",
+          "meaning": "هېڅکله نه ځنډېږم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«her zaman» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ډېر ځله",
+      "کله کله",
+      "تل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ډېر ځله» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "bazen",
+        "hiçbir zaman",
+        "sık sık"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "hiçbir zaman",
+      "options": [
+        "هېڅکله",
+        "تل",
+        "ډېر ځله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Haftada iki kez spor yaparım.» یعنې «کله کله په بس کار ته راځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Haftada iki kez spor yaparım.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hiçbir zaman geç kalmam.» یعنې «هېڅکله نه ځنډېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hiçbir zaman geç kalmam.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «کله کله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bazen"
+      ]
+    }
+  ]
+}

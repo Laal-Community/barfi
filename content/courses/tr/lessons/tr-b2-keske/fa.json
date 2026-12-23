@@ -1,0 +1,112 @@
+{
+  "title": "آرزو با keşke",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "keşke + -se برای آرزوی حال: Keşke Türkçem daha iyi olsa. keşke + -seydi برای پشیمانی گذشته: Keşke daha çok çalışsaydım (کاش بیشتر درس خوانده بودم). Ah bir ... -se! هم آرزو را نشان می‌دهد.",
+  "concept": [
+    {
+      "emoji": "🌠",
+      "term": "keşke",
+      "meaning": "کاش"
+    },
+    {
+      "emoji": "😔",
+      "term": "pişmanlık",
+      "meaning": "پشیمانی"
+    },
+    {
+      "emoji": "🙏",
+      "term": "dilek",
+      "meaning": "آرزو، دعا"
+    },
+    {
+      "emoji": "⏪",
+      "term": "çalışsaydım",
+      "meaning": "کاش کار/درس کرده بودم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Keşke şimdi Kabil'de olsam.",
+          "meaning": "کاش حالا در کابل بودم."
+        },
+        {
+          "text": "Keşke daha çok çalışsaydım.",
+          "meaning": "کاش بیشتر درس خوانده بودم."
+        },
+        {
+          "text": "Keşke ona o sözü söylemeseydim.",
+          "meaning": "کاش آن حرف را به او نزده بودم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«keşke» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پشیمانی",
+      "آرزو، دعا",
+      "کاش"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پشیمانی» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "dilek",
+        "çalışsaydım",
+        "pişmanlık"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çalışsaydım",
+      "options": [
+        "کاش کار/درس کرده بودم",
+        "کاش",
+        "پشیمانی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Keşke şimdi Kabil'de olsam.» یعنی «کاش بیشتر درس خوانده بودم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Keşke şimdi Kabil'de olsam.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Keşke ona o sözü söylemeseydim.» یعنی «کاش آن حرف را به او نزده بودم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Keşke ona o sözü söylemeseydim.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آرزو، دعا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dilek"
+      ]
+    }
+  ]
+}

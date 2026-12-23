@@ -1,0 +1,112 @@
+{
+  "title": "sen یا siz؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "sen برای دوست، خانواده و کودک است. siz مؤدبانه است (برای بزرگان، معلم و آدم ناآشنا) و جمع «شما» هم هست. Bey (آقا) و Hanım (خانم) بعد از نام می‌آیند: Farid Bey، Aida Hanım.",
+  "concept": [
+    {
+      "emoji": "🧒",
+      "term": "sen",
+      "meaning": "تو"
+    },
+    {
+      "emoji": "🎩",
+      "term": "siz",
+      "meaning": "شما (مؤدبانه)"
+    },
+    {
+      "emoji": "👨",
+      "term": "Bey",
+      "meaning": "آقا"
+    },
+    {
+      "emoji": "👩",
+      "term": "Hanım",
+      "meaning": "خانم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Adınız ne?",
+          "meaning": "نام شما چیست؟"
+        },
+        {
+          "text": "Nerelisiniz, Farid Bey?",
+          "meaning": "شما از کجا هستید، آقای فرید؟"
+        },
+        {
+          "text": "Siz nasılsınız, Aida Hanım?",
+          "meaning": "شما چطورید، آیدا خانم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شما (مؤدبانه)",
+      "آقا",
+      "تو"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شما (مؤدبانه)» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "siz",
+        "Bey",
+        "Hanım"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hanım",
+      "options": [
+        "تو",
+        "شما (مؤدبانه)",
+        "خانم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adınız ne?» یعنی «شما از کجا هستید، آقای فرید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Adınız ne?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Siz nasılsınız, Aida Hanım?» یعنی «شما چطورید، آیدا خانم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Siz nasılsınız, Aida Hanım?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «آقا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bey"
+      ]
+    }
+  ]
+}

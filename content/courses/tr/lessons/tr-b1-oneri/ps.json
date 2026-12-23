@@ -1,0 +1,112 @@
+{
+  "title": "وړاندیز او ګډ پلان",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وړاندیز: -elim mi? (gidelim mi؟ = ولاړ شو؟) / Ne dersin? / ... nasıl olur? ځواب: İyi fikir! یا Maalesef bana uymuyor. -elim = راځئ چې ... وکړو.",
+  "concept": [
+    {
+      "emoji": "💡",
+      "term": "öneri",
+      "meaning": "وړاندیز"
+    },
+    {
+      "emoji": "🤝",
+      "term": "ne dersin?",
+      "meaning": "څه وایې؟"
+    },
+    {
+      "emoji": "👌",
+      "term": "iyi fikir",
+      "meaning": "ښه مفکوره"
+    },
+    {
+      "emoji": "📆",
+      "term": "bana uymuyor",
+      "meaning": "ماته مناسب نه ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Cumartesi birlikte yemek yapalım mı?",
+          "meaning": "په شنبه یو ځای پخلی وکړو؟"
+        },
+        {
+          "text": "Paghman'da piknik yapmaya ne dersin?",
+          "meaning": "په پغمان کې د مېلې په اړه څه وایې؟"
+        },
+        {
+          "text": "Pazar günü gidelim, daha iyi.",
+          "meaning": "په یکشنبه ولاړ شو، غوره ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öneri» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څه وایې؟",
+      "ښه مفکوره",
+      "وړاندیز"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«څه وایې؟» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ne dersin?",
+        "iyi fikir",
+        "bana uymuyor"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bana uymuyor",
+      "options": [
+        "ماته مناسب نه ده",
+        "وړاندیز",
+        "څه وایې؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Cumartesi birlikte yemek yapalım mı?» یعنې «په پغمان کې د مېلې په اړه څه وایې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cumartesi birlikte yemek yapalım mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Pazar günü gidelim, daha iyi.» یعنې «په یکشنبه ولاړ شو، غوره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Pazar günü gidelim, daha iyi.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښه مفکوره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "iyi fikir"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "مور، پلار، ورور، خور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د «زما» لپاره د نوم په پای کې -m یا -im ورزیاتېږي: anne ← annem (مور مې)، baba ← babam (پلار مې). kardeş یعنې ورور یا خور؛ erkek kardeş ورور او kız kardeş خور ده.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "anne",
+      "meaning": "مور"
+    },
+    {
+      "emoji": "👨",
+      "term": "baba",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "👦",
+      "term": "erkek kardeş",
+      "meaning": "ورور"
+    },
+    {
+      "emoji": "👧",
+      "term": "kız kardeş",
+      "meaning": "خور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bu benim annem.",
+          "meaning": "دا زما مور ده."
+        },
+        {
+          "text": "Erkek kardeşimin adı Saad.",
+          "meaning": "زما د ورور نوم سعد دی."
+        },
+        {
+          "text": "Bir kız kardeşim var.",
+          "meaning": "زه یوه خور لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«anne» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلار",
+      "مور",
+      "ورور"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلار» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "erkek kardeş",
+        "kız kardeş",
+        "baba"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kız kardeş",
+      "options": [
+        "مور",
+        "خور",
+        "پلار"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim annem.» یعنې «زما د ورور نوم سعد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bu benim annem.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bir kız kardeşim var.» یعنې «زه یوه خور لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bir kız kardeşim var.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ورور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "erkek kardeş"
+      ]
+    }
+  ]
+}

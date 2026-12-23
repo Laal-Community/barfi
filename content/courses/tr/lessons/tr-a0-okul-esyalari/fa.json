@@ -1,0 +1,112 @@
+{
+  "title": "کتاب، کتابچه، قلم، بکس",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وسایل مکتب. Bu ... یعنی «این ... است» و Bunlar ... یعنی «این‌ها ... هستند».",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "kitap",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "📓",
+      "term": "defter",
+      "meaning": "کتابچه"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "kalem",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "🎒",
+      "term": "çanta",
+      "meaning": "بکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bu benim defterim.",
+          "meaning": "این کتابچهٔ من است."
+        },
+        {
+          "text": "Kalemim mavi.",
+          "meaning": "قلم من آبی است."
+        },
+        {
+          "text": "Kitap çantada.",
+          "meaning": "کتاب در بکس است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kitap» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتابچه",
+      "کتاب",
+      "قلم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کتابچه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "kalem",
+        "defter",
+        "çanta"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "çanta",
+      "options": [
+        "بکس",
+        "کتاب",
+        "کتابچه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim defterim.» یعنی «قلم من آبی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bu benim defterim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kitap çantada.» یعنی «کتاب در بکس است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kitap çantada.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «قلم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kalem"
+      ]
+    }
+  ]
+}

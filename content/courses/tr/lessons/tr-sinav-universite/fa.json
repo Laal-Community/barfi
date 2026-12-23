@@ -1,0 +1,112 @@
+{
+  "title": "امتحان و پوهنتون",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "sınava girmek = امتحان دادن؛ sınavı geçmek = کامیاب شدن. شاگردان خارجی معمولاً برای پوهنتون‌های ترکیه جدا درخواست می‌دهند و برای درس به ترکی تصدیق زبان ترکی لازم است. Türkiye Bursları بورسیهٔ دولت ترکیه است.",
+  "concept": [
+    {
+      "emoji": "📝",
+      "term": "sınav",
+      "meaning": "امتحان"
+    },
+    {
+      "emoji": "🎓",
+      "term": "üniversite",
+      "meaning": "پوهنتون"
+    },
+    {
+      "emoji": "🏅",
+      "term": "burs",
+      "meaning": "بورسیه"
+    },
+    {
+      "emoji": "💯",
+      "term": "not",
+      "meaning": "نمره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Yarın Türkçe sınavına gireceğim.",
+          "meaning": "فردا امتحان ترکی می‌دهم."
+        },
+        {
+          "text": "Zaid sınavı geçti.",
+          "meaning": "زید در امتحان کامیاب شد."
+        },
+        {
+          "text": "Türkiye Bursları için başvurdum.",
+          "meaning": "برای بورسیهٔ ترکیه درخواست دادم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sınav» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پوهنتون",
+      "امتحان",
+      "بورسیه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پوهنتون» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "burs",
+        "not",
+        "üniversite"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "not",
+      "options": [
+        "نمره",
+        "امتحان",
+        "پوهنتون"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yarın Türkçe sınavına gireceğim.» یعنی «زید در امتحان کامیاب شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yarın Türkçe sınavına gireceğim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Türkiye Bursları için başvurdum.» یعنی «برای بورسیهٔ ترکیه درخواست دادم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Türkiye Bursları için başvurdum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «بورسیه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "burs"
+      ]
+    }
+  ]
+}

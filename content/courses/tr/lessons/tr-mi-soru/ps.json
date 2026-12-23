@@ -1,0 +1,112 @@
+{
+  "title": "د هو یا نه پوښتنه له mı سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هو/نه پوښتنه له mı ذرې سره جوړېږي چې بېله لیکل کېږي او د غږیزو همغږۍ له مخې mı، mi، mu، mü ده: Yorgun musun? Çay var mı?",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "mi",
+      "meaning": "ایا (د پوښتنې ذره)"
+    },
+    {
+      "emoji": "👍",
+      "term": "evet",
+      "meaning": "هو"
+    },
+    {
+      "emoji": "🫙",
+      "term": "var mı",
+      "meaning": "ایا شته"
+    },
+    {
+      "emoji": "🤷",
+      "term": "belki",
+      "meaning": "ښايي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Zamanın var mı?",
+          "meaning": "وخت لرې؟"
+        },
+        {
+          "text": "Yorgun musun?",
+          "meaning": "ستړی یې؟"
+        },
+        {
+          "text": "Gulnaz bugün geliyor mu?",
+          "meaning": "ایا ګلناز نن راځي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mi» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هو",
+      "ایا شته",
+      "ایا (د پوښتنې ذره)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هو» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "var mı",
+        "evet",
+        "belki"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "belki",
+      "options": [
+        "ایا (د پوښتنې ذره)",
+        "هو",
+        "ښايي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zamanın var mı?» یعنې «ستړی یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zamanın var mı?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gulnaz bugün geliyor mu?» یعنې «ایا ګلناز نن راځي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gulnaz bugün geliyor mu?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ایا شته»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "var mı"
+      ]
+    }
+  ]
+}

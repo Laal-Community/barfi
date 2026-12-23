@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: نوشتن متن نظر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "giriş",
+        "مقدمه"
+      ],
+      [
+        "ilk olarak",
+        "اولاً، نخست"
+      ],
+      [
+        "sonuç olarak",
+        "در نتیجه"
+      ],
+      [
+        "gelişme",
+        "بدنه، بخش اصلی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «در نتیجه، فناوری باید هوشمندانه استفاده شود.»",
+    "order": [
+      "Sonuç",
+      "olarak,",
+      "teknoloji",
+      "akıllıca",
+      "kullanılmalıdır."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gelişme» یعنی چه؟",
+      "speak": "gelişme",
+      "options": [
+        "نتیجه",
+        "بدنه، بخش اصلی",
+        "در روزگار ما"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در روزگار ما» به ترکی کدام است؟",
+      "options": [
+        "giriş",
+        "sonuç",
+        "günümüzde"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öte yandan» یعنی چه؟",
+      "speak": "öte yandan",
+      "options": [
+        "از سوی دیگر",
+        "با این حال",
+        "مثلاً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مثلاً» به ترکی کدام است؟",
+      "options": [
+        "ilk olarak",
+        "örneğin",
+        "bununla birlikte"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kısacası» یعنی چه؟",
+      "speak": "kısacası",
+      "options": [
+        "خلاصه اینکه",
+        "به همهٔ این دلایل",
+        "لازم است که ..."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لازم است که ...» به ترکی کدام است؟",
+      "options": [
+        "sonuç olarak",
+        "tüm bu nedenlerle",
+        "-mesi gerekir"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kısacası, her iki tarafın da haklı yönleri var.» یعنی «خلاصه اینکه هر دو طرف نکات درستی دارند.».",
+      "speak": "Kısacası, her iki tarafın da haklı yönleri var.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.» یعنی «در این نوشته موضوع را از دو جنبه بررسی می‌کنم.».",
+      "speak": "Günümüzde uzaktan çalışma giderek yaygınlaşmaktadır.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «اولاً، نخست»",
+      "answer": [
+        "ilk olarak"
+      ]
+    }
+  ]
+}

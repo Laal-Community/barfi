@@ -42,8 +42,8 @@ export function renderLegalPage(id: LegalDocId, opts: RenderOptions): string {
   const en = doc.en, chrome = LEGAL_CHROME.en;
   const title = `${en.title} · برفی Barfi`;
   const description = id === "privacy"
-    ? "How Barfi, the free app for learning programming, English and German in Dari and Pashto, collects, uses and protects your information, including Google user data."
-    : "The terms for using Barfi, the free app for learning programming, English and German in Dari and Pashto.";
+    ? "How Barfi, the free app for learning programming, English, German and Turkish in Dari and Pashto, collects, uses and protects your information, including Google user data."
+    : "The terms for using Barfi, the free app for learning programming, English, German and Turkish in Dari and Pashto.";
   const fontFaces = [
     opts.fonts?.arabic && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.arabic}) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}`,
     opts.fonts?.latin && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.latin}) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}`,

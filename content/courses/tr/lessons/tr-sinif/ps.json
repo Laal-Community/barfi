@@ -1,0 +1,112 @@
+{
+  "title": "ټولګی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ټولګي کې: sınıf (ټولګی)، öğretmen (ښوونکی)، kalem (قلم)، defter (کتابچه). ښوونکي ته Hocam یا Öğretmenim وايي.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "sınıf",
+      "meaning": "ټولګی"
+    },
+    {
+      "emoji": "🧑‍🏫",
+      "term": "öğretmen",
+      "meaning": "ښوونکی"
+    },
+    {
+      "emoji": "✏️",
+      "term": "kalem",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "📒",
+      "term": "defter",
+      "meaning": "کتابچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Sınıfımız çok büyük.",
+          "meaning": "زموږ ټولګی ډېر لوی دی."
+        },
+        {
+          "text": "Öğretmenimiz Gulnaz Hanım.",
+          "meaning": "زموږ ښوونکې ګلناز خانمه ده."
+        },
+        {
+          "text": "Defterin nerede?",
+          "meaning": "کتابچه دې چېرته ده؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«sınıf» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښوونکی",
+      "ټولګی",
+      "قلم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښوونکی» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "kalem",
+        "defter",
+        "öğretmen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "defter",
+      "options": [
+        "کتابچه",
+        "ټولګی",
+        "ښوونکی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sınıfımız çok büyük.» یعنې «زموږ ښوونکې ګلناز خانمه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sınıfımız çok büyük.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Defterin nerede?» یعنې «کتابچه دې چېرته ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Defterin nerede?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «قلم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kalem"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: منفي او پوښتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "değil",
+        "نه دی (د نوم او صفت لپاره)"
+      ],
+      [
+        "mi",
+        "ایا (د پوښتنې ذره)"
+      ],
+      [
+        "ne",
+        "څه"
+      ],
+      [
+        "yok",
+        "نشته"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «کله راځې؟»",
+    "order": [
+      "Ne",
+      "zaman",
+      "geliyorsun?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«yok» څه مانا لري؟",
+      "speak": "yok",
+      "options": [
+        "نشته",
+        "نه راځم",
+        "نه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» ته په ترکي کې څه وایي؟",
+      "options": [
+        "değil",
+        "hayır",
+        "gelmiyorum"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«evet» څه مانا لري؟",
+      "speak": "evet",
+      "options": [
+        "ایا شته",
+        "هو",
+        "ښايي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښايي» ته په ترکي کې څه وایي؟",
+      "options": [
+        "belki",
+        "mi",
+        "var mı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nerede» څه مانا لري؟",
+      "speak": "nerede",
+      "options": [
+        "کله",
+        "چېرته",
+        "څوک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څوک» ته په ترکي کې څه وایي؟",
+      "options": [
+        "ne",
+        "ne zaman",
+        "kim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ne zaman geliyorsun?» یعنې «کله راځې؟».",
+      "speak": "Ne zaman geliyorsun?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Arabam yok.» یعنې «نه، قهوه نه څښم.».",
+      "speak": "Arabam yok.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ایا (د پوښتنې ذره)»",
+      "answer": [
+        "mi"
+      ]
+    }
+  ]
+}

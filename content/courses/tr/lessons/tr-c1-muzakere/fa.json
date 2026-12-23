@@ -1,0 +1,112 @@
+{
+  "title": "مذاکره",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در مذاکره پیشنهاد را مشروط می‌کنی: ... -irseniz, biz de ... -ebiliriz (اگر شما ...، ما هم می‌توانیم ...). orta yol = راه میانه، teklif = پیشنهاد قیمت، uzlaşmak = به توافق رسیدن.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "teklif",
+      "meaning": "پیشنهاد (قیمت)"
+    },
+    {
+      "emoji": "🛤️",
+      "term": "orta yol",
+      "meaning": "راه میانه"
+    },
+    {
+      "emoji": "🤝",
+      "term": "uzlaşmak",
+      "meaning": "به توافق رسیدن"
+    },
+    {
+      "emoji": "📉",
+      "term": "indirim",
+      "meaning": "تخفیف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Siparişi artırırsanız, biz de indirim yapabiliriz.",
+          "meaning": "اگر سفارش را بیشتر کنید، ما هم می‌توانیم تخفیف بدهیم."
+        },
+        {
+          "text": "Bir orta yol bulalım.",
+          "meaning": "یک راه میانه پیدا کنیم."
+        },
+        {
+          "text": "Teklifinizi dikkatle inceledik.",
+          "meaning": "پیشنهاد شما را با دقت بررسی کردیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«teklif» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "راه میانه",
+      "پیشنهاد (قیمت)",
+      "به توافق رسیدن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راه میانه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "uzlaşmak",
+        "indirim",
+        "orta yol"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "indirim",
+      "options": [
+        "پیشنهاد (قیمت)",
+        "تخفیف",
+        "راه میانه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Siparişi artırırsanız, biz de indirim yapabiliriz.» یعنی «یک راه میانه پیدا کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Siparişi artırırsanız, biz de indirim yapabiliriz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Teklifinizi dikkatle inceledik.» یعنی «پیشنهاد شما را با دقت بررسی کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Teklifinizi dikkatle inceledik.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «به توافق رسیدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "uzlaşmak"
+      ]
+    }
+  ]
+}

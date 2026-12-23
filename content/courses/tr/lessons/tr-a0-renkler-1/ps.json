@@ -1,0 +1,112 @@
+{
+  "title": "سور، آبي، شین، ژېړ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "رنګ د نوم مخکې راځي او هېڅکله نه بدلېږي: kırmızı top (سور توپ)، Top kırmızı (توپ سور دی).",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "kırmızı",
+      "meaning": "سور"
+    },
+    {
+      "emoji": "🔵",
+      "term": "mavi",
+      "meaning": "آبي"
+    },
+    {
+      "emoji": "🟢",
+      "term": "yeşil",
+      "meaning": "شین"
+    },
+    {
+      "emoji": "🟡",
+      "term": "sarı",
+      "meaning": "ژېړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Bugün gökyüzü mavi.",
+          "meaning": "نن آسمان آبي دی."
+        },
+        {
+          "text": "Muz sarı.",
+          "meaning": "کېله ژېړه ده."
+        },
+        {
+          "text": "Ağaç yeşil.",
+          "meaning": "ونه شنه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kırmızı» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سور",
+      "آبي",
+      "شین"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آبي» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "mavi",
+        "yeşil",
+        "sarı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sarı",
+      "options": [
+        "ژېړ",
+        "سور",
+        "آبي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bugün gökyüzü mavi.» یعنې «کېله ژېړه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bugün gökyüzü mavi.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ağaç yeşil.» یعنې «ونه شنه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ağaç yeşil.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «شین»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yeşil"
+      ]
+    }
+  ]
+}

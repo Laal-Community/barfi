@@ -1,0 +1,112 @@
+{
+  "title": "زما نوم ... دی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Benim adım ... یعنې زما نوم ... دی. له ملګري او ماشوم سره sen (ته) ووایه، له مشرانو او نابلده خلکو سره siz (تاسو). ترکي د «هغه» لپاره یوازې o لري، هم د سړي او هم د ښځې لپاره.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "ben",
+      "meaning": "زه"
+    },
+    {
+      "emoji": "👉",
+      "term": "sen",
+      "meaning": "ته"
+    },
+    {
+      "emoji": "🎩",
+      "term": "siz",
+      "meaning": "تاسو (په درناوي)"
+    },
+    {
+      "emoji": "📛",
+      "term": "adım",
+      "meaning": "زما نوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Benim adım Gülnaz.",
+          "meaning": "زما نوم ګلناز دی."
+        },
+        {
+          "text": "Senin adın ne?",
+          "meaning": "ستا نوم څه دی؟"
+        },
+        {
+          "text": "Sizin adınız ne?",
+          "meaning": "ستاسو نوم څه دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ben» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زه",
+      "ته",
+      "تاسو (په درناوي)"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ته» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "siz",
+        "adım",
+        "sen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "adım",
+      "options": [
+        "زه",
+        "ته",
+        "زما نوم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Benim adım Gülnaz.» یعنې «ستا نوم څه دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Benim adım Gülnaz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sizin adınız ne?» یعنې «ستاسو نوم څه دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sizin adınız ne?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «تاسو (په درناوي)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "siz"
+      ]
+    }
+  ]
+}

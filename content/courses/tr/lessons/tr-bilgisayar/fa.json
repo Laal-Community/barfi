@@ -1,0 +1,112 @@
+{
+  "title": "کمپیوتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمه‌های کمپیوتر: açmak (روشن کردن)، kapatmak (خاموش کردن). fare یعنی موش و ماوس هم. «çalışmıyor» یعنی کار نمی‌کند.",
+  "concept": [
+    {
+      "emoji": "💻",
+      "term": "bilgisayar",
+      "meaning": "کمپیوتر"
+    },
+    {
+      "emoji": "🖥️",
+      "term": "ekran",
+      "meaning": "صفحهٔ نمایش"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "klavye",
+      "meaning": "کیبورد"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "fare",
+      "meaning": "ماوس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Bilgisayarı açabilir misin?",
+          "meaning": "می‌توانی کمپیوتر را روشن کنی؟"
+        },
+        {
+          "text": "Ekran çok küçük.",
+          "meaning": "صفحه خیلی کوچک است."
+        },
+        {
+          "text": "Bilgisayarım çalışmıyor.",
+          "meaning": "کمپیوترم کار نمی‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bilgisayar» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کمپیوتر",
+      "صفحهٔ نمایش",
+      "کیبورد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صفحهٔ نمایش» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ekran",
+        "klavye",
+        "fare"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "fare",
+      "options": [
+        "ماوس",
+        "کمپیوتر",
+        "صفحهٔ نمایش"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilgisayarı açabilir misin?» یعنی «صفحه خیلی کوچک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bilgisayarı açabilir misin?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bilgisayarım çalışmıyor.» یعنی «کمپیوترم کار نمی‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bilgisayarım çalışmıyor.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «کیبورد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "klavye"
+      ]
+    }
+  ]
+}

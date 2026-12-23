@@ -1,0 +1,112 @@
+{
+  "title": "اورېدلي مې دي: -mış",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "-dı د هغه څه لپاره دی چې پخپله دې لیدلی؛ -mış (-miş، -muş، -müş) د هغه څه لپاره چې اورېدلی دې یا وروسته پوه شوې: Ali gelmiş (اورېدلي مې چې علي راغلی). Ali geldi = علي راغی (ما ولید). کله چې نوی پوه شې هم -mış: Anahtarı unutmuşum!",
+  "concept": [
+    {
+      "emoji": "👂",
+      "term": "gelmiş",
+      "meaning": "(اورېدلي مې) راغلی"
+    },
+    {
+      "emoji": "💍",
+      "term": "evlenmiş",
+      "meaning": "(اورېدلي مې) واده یې کړی"
+    },
+    {
+      "emoji": "😳",
+      "term": "unutmuşum",
+      "meaning": "ګورم چې هېر مې کړی"
+    },
+    {
+      "emoji": "📰",
+      "term": "duydum",
+      "meaning": "واورېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Farid İstanbul'a taşınmış.",
+          "meaning": "اورېدلي مې دي چې فرید استانبول ته کډه شوی."
+        },
+        {
+          "text": "Kardeşin evlenmiş, tebrikler!",
+          "meaning": "اورېدلي مې چې ورور دې واده کړی، مبارک!"
+        },
+        {
+          "text": "Eyvah, anahtarı evde unutmuşum.",
+          "meaning": "وای، کیلي مې په کور کې هېره کړې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gelmiş» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "(اورېدلي مې) واده یې کړی",
+      "ګورم چې هېر مې کړی",
+      "(اورېدلي مې) راغلی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«(اورېدلي مې) واده یې کړی» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "evlenmiş",
+        "unutmuşum",
+        "duydum"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "duydum",
+      "options": [
+        "واورېدل",
+        "(اورېدلي مې) راغلی",
+        "(اورېدلي مې) واده یې کړی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid İstanbul'a taşınmış.» یعنې «اورېدلي مې چې ورور دې واده کړی، مبارک!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farid İstanbul'a taşınmış.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eyvah, anahtarı evde unutmuşum.» یعنې «وای، کیلي مې په کور کې هېره کړې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Eyvah, anahtarı evde unutmuşum.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ګورم چې هېر مې کړی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "unutmuşum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ښوونکی، ډاکټر او ډرېور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "دنده له «یم» وروستاړي سره ووایه: öğretmenim (ښوونکی یم)، doktorsun (ډاکټر یې). ترکي د دندې مخکې «یو» نه راوړي. پوښتنه: Ne iş yapıyorsun? (څه کار کوې؟)",
+  "concept": [
+    {
+      "emoji": "👩‍🏫",
+      "term": "öğretmen",
+      "meaning": "ښوونکی"
+    },
+    {
+      "emoji": "🩺",
+      "term": "doktor",
+      "meaning": "ډاکټر"
+    },
+    {
+      "emoji": "🚖",
+      "term": "şoför",
+      "meaning": "ډرېور"
+    },
+    {
+      "emoji": "👨‍🍳",
+      "term": "aşçı",
+      "meaning": "پخلی ګر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "ترکي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ben öğretmenim.",
+          "meaning": "زه ښوونکی یم."
+        },
+        {
+          "text": "Babam hastanede doktor.",
+          "meaning": "زما پلار په روغتون کې ډاکټر دی."
+        },
+        {
+          "text": "Saad ne iş yapıyor?",
+          "meaning": "سعد څه کار کوي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«öğretmen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ډاکټر",
+      "ښوونکی",
+      "ډرېور"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ډاکټر» ته په ترکي کې څه وایي؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "doktor",
+        "şoför",
+        "aşçı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "aşçı",
+      "options": [
+        "ښوونکی",
+        "پخلی ګر",
+        "ډاکټر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ben öğretmenim.» یعنې «زما پلار په روغتون کې ډاکټر دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ben öğretmenim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad ne iş yapıyor?» یعنې «سعد څه کار کوي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saad ne iş yapıyor?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ډرېور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "şoför"
+      ]
+    }
+  ]
+}

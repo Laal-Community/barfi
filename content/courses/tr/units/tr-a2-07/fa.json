@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: کودکستان، درس و بیمه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "kreş",
+        "کودکستان"
+      ],
+      [
+        "sınav",
+        "امتحان"
+      ],
+      [
+        "sigorta",
+        "بیمه"
+      ],
+      [
+        "anaokulu",
+        "صنف آمادگی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «بیمهٔ صحی دارید؟»",
+    "order": [
+      "Sağlık",
+      "sigortanız",
+      "var",
+      "mı?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«anaokulu» یعنی چه؟",
+      "speak": "anaokulu",
+      "options": [
+        "پرستار کودک",
+        "صنف آمادگی",
+        "سرپرست شاگرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سرپرست شاگرد» به ترکی کدام است؟",
+      "options": [
+        "veli",
+        "kreş",
+        "bakıcı"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«üniversite» یعنی چه؟",
+      "speak": "üniversite",
+      "options": [
+        "بورسیه",
+        "نمره",
+        "پوهنتون"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نمره» به ترکی کدام است؟",
+      "options": [
+        "sınav",
+        "not",
+        "burs"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sağlık sigortası» یعنی چه؟",
+      "speak": "sağlık sigortası",
+      "options": [
+        "سند بیمه",
+        "پرداخت ماهانه",
+        "بیمهٔ صحی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرداخت ماهانه» به ترکی کدام است؟",
+      "options": [
+        "sigorta",
+        "poliçe",
+        "aylık ödeme"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sigorta ayda ne kadar?» یعنی «بیمه ماهانه چند است؟».",
+      "speak": "Sigorta ayda ne kadar?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Oğlum her sabah kreşe gidiyor.» یعنی «فردا جلسهٔ والدین است.».",
+      "speak": "Oğlum her sabah kreşe gidiyor.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «امتحان»",
+      "answer": [
+        "sınav"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "مصاحبهٔ کاری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در مصاحبه همیشه siz می‌گویی و فعل با -siniz می‌آید: Neden bizimle çalışmak istiyorsunuz? به حیث = olarak: öğretmen olarak çalıştım.",
+  "concept": [
+    {
+      "emoji": "📄",
+      "term": "başvuru",
+      "meaning": "درخواست"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "özgeçmiş",
+      "meaning": "سوانح، رزومه"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "iş görüşmesi",
+      "meaning": "مصاحبهٔ کاری"
+    },
+    {
+      "emoji": "💰",
+      "term": "maaş",
+      "meaning": "معاش"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Neden bizimle çalışmak istiyorsunuz?",
+          "meaning": "چرا می‌خواهید با ما کار کنید؟"
+        },
+        {
+          "text": "Üç yıl öğretmen olarak çalıştım.",
+          "meaning": "سه سال به حیث معلم کار کردم."
+        },
+        {
+          "text": "En güçlü yanım takım çalışmasıdır.",
+          "meaning": "قوی‌ترین جنبهٔ من کار گروهی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«başvuru» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سوانح، رزومه",
+      "مصاحبهٔ کاری",
+      "درخواست"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوانح، رزومه» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "iş görüşmesi",
+        "özgeçmiş",
+        "maaş"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "maaş",
+      "options": [
+        "درخواست",
+        "معاش",
+        "سوانح، رزومه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Neden bizimle çalışmak istiyorsunuz?» یعنی «سه سال به حیث معلم کار کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Neden bizimle çalışmak istiyorsunuz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«En güçlü yanım takım çalışmasıdır.» یعنی «قوی‌ترین جنبهٔ من کار گروهی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "En güçlü yanım takım çalışmasıdır.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «مصاحبهٔ کاری»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "iş görüşmesi"
+      ]
+    }
+  ]
+}

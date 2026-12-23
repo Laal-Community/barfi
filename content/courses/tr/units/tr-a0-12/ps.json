@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: ښوونځی",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "kitap",
+        "کتاب"
+      ],
+      [
+        "öğretmen",
+        "ښوونکی"
+      ],
+      [
+        "okumak",
+        "لوستل"
+      ],
+      [
+        "defter",
+        "کتابچه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه کتاب لولم.»",
+    "order": [
+      "Ben",
+      "kitap",
+      "okuyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«defter» څه مانا لري؟",
+      "speak": "defter",
+      "options": [
+        "قلم",
+        "بکس",
+        "کتابچه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بکس» ته په ترکي کې څه وایي؟",
+      "options": [
+        "çanta",
+        "kitap",
+        "kalem"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«öğrenci» څه مانا لري؟",
+      "speak": "öğrenci",
+      "options": [
+        "تخته",
+        "زده‌کوونکی",
+        "ټولګی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ټولګی» ته په ترکي کې څه وایي؟",
+      "options": [
+        "öğretmen",
+        "tahta",
+        "sınıf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«yazmak» څه مانا لري؟",
+      "speak": "yazmak",
+      "options": [
+        "لیکل",
+        "اورېدل",
+        "خبرې کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خبرې کول» ته په ترکي کې څه وایي؟",
+      "options": [
+        "okumak",
+        "konuşmak",
+        "dinlemek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Adımı yazıyorum.» یعنې «خپل نوم لیکم.».",
+      "speak": "Adımı yazıyorum.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Bu benim defterim.» یعنې «کتاب په بکس کې دی.».",
+      "speak": "Bu benim defterim.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «ښوونکی»",
+      "answer": [
+        "öğretmen"
+      ]
+    }
+  ]
+}

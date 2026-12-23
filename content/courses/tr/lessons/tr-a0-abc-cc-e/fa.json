@@ -1,0 +1,112 @@
+{
+  "title": "Ç، D، E",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Ç (با دُم کوچک زیرش) مثل «چ» است: çay یعنی چای. D «دِه» و E «اِ». در ترکی کلمه را همان‌طور می‌خوانی که نوشته شده.",
+  "concept": [
+    {
+      "emoji": "🍵",
+      "term": "Ç – çay",
+      "meaning": "Ç (چِه): چای"
+    },
+    {
+      "emoji": "👜",
+      "term": "Ç – çanta",
+      "meaning": "Ç (چِه): بکس"
+    },
+    {
+      "emoji": "📓",
+      "term": "D – defter",
+      "meaning": "D (دِه): کتابچه"
+    },
+    {
+      "emoji": "🏡",
+      "term": "E – ev",
+      "meaning": "E (اِ): خانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Çay çok sıcak.",
+          "meaning": "چای خیلی داغ است."
+        },
+        {
+          "text": "Bu benim çantam.",
+          "meaning": "این بکس من است."
+        },
+        {
+          "text": "Ev çok güzel.",
+          "meaning": "خانه خیلی زیباست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ç – çay» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "Ç (چِه): بکس",
+      "Ç (چِه): چای",
+      "D (دِه): کتابچه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Ç (چِه): بکس» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ç – çanta",
+        "D – defter",
+        "E – ev"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "E – ev",
+      "options": [
+        "E (اِ): خانه",
+        "Ç (چِه): چای",
+        "Ç (چِه): بکس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Çay çok sıcak.» یعنی «این بکس من است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Çay çok sıcak.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ev çok güzel.» یعنی «خانه خیلی زیباست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ev çok güzel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «D (دِه): کتابچه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "d – defter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "نزد داکتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای درد بگو: عضو + پسوند ملکی + ağrıyor: Başım ağrıyor (سرم درد می‌کند)، Karnım ağrıyor. داکتر می‌پرسد: Neyiniz var? (چه مشکلی دارید؟). با داکتر siz (شما) بگو.",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "ağrıyor",
+      "meaning": "درد می‌کند"
+    },
+    {
+      "emoji": "🩺",
+      "term": "doktor",
+      "meaning": "داکتر"
+    },
+    {
+      "emoji": "💊",
+      "term": "ilaç",
+      "meaning": "دوا"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "ateş",
+      "meaning": "تب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ ترکی و معنی",
+      "phrases": [
+        {
+          "text": "Başım çok ağrıyor.",
+          "meaning": "سرم خیلی درد می‌کند."
+        },
+        {
+          "text": "Ateşim var.",
+          "meaning": "تب دارم."
+        },
+        {
+          "text": "Günde iki kez ilaç alın.",
+          "meaning": "روزی دو بار دوا بخورید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ağrıyor» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داکتر",
+      "دوا",
+      "درد می‌کند"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داکتر» به ترکی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ilaç",
+        "ateş",
+        "doktor"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ateş",
+      "options": [
+        "تب",
+        "درد می‌کند",
+        "داکتر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Başım çok ağrıyor.» یعنی «تب دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Başım çok ağrıyor.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Günde iki kez ilaç alın.» یعنی «روزی دو بار دوا بخورید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Günde iki kez ilaç alın.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «دوا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ilaç"
+      ]
+    }
+  ]
+}

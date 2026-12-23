@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: سلام و آشنایی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Merhaba",
+        "سلام"
+      ],
+      [
+        "ben",
+        "من"
+      ],
+      [
+        "Nasılsın?",
+        "حالت چطور است؟"
+      ],
+      [
+        "Günaydın",
+        "صبح بخیر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «خوبم، تشکر.»",
+    "order": [
+      "İyiyim,",
+      "teşekkür",
+      "ederim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Günaydın» یعنی چه؟",
+      "speak": "Günaydın",
+      "options": [
+        "خداحافظ",
+        "تشکر",
+        "صبح بخیر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تشکر» به ترکی کدام است؟",
+      "options": [
+        "Teşekkürler",
+        "Merhaba",
+        "Hoşça kal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sen» یعنی چه؟",
+      "speak": "sen",
+      "options": [
+        "تو",
+        "شما (رسمی)",
+        "نام من"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نام من» به ترکی کدام است؟",
+      "options": [
+        "adım",
+        "ben",
+        "siz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«iyi» یعنی چه؟",
+      "speak": "iyi",
+      "options": [
+        "بد",
+        "بد نیست",
+        "خوب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بد نیست» به ترکی کدام است؟",
+      "options": [
+        "Nasılsın?",
+        "kötü",
+        "fena değil"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«İyiyim, teşekkür ederim.» یعنی «خوبم، تشکر.».",
+      "speak": "İyiyim, teşekkür ederim.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Merhaba, ben Aida.» یعنی «تشکر، خداحافظ!».",
+      "speak": "Merhaba, ben Aida.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به ترکی بنویس: «من»",
+      "answer": [
+        "ben"
+      ]
+    }
+  ]
+}

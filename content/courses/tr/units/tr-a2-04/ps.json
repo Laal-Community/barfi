@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: کور، بلنه او وخت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "kira",
+        "کرایه"
+      ],
+      [
+        "davet etmek",
+        "بلنه ورکول"
+      ],
+      [
+        "randevu",
+        "د لیدو وخت"
+      ],
+      [
+        "ev sahibi",
+        "د کور خاوند"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د دوشنبې لپاره وخت اخیستل غواړم.»",
+    "order": [
+      "Pazartesi",
+      "için",
+      "randevu",
+      "almak",
+      "istiyorum."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ev sahibi» څه مانا لري؟",
+      "speak": "ev sahibi",
+      "options": [
+        "اپارتمان",
+        "د کور خاوند",
+        "د تضمین پیسې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د تضمین پیسې» ته په ترکي کې څه وایي؟",
+      "options": [
+        "depozito",
+        "kira",
+        "daire"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gelir misin?» څه مانا لري؟",
+      "speak": "gelir misin?",
+      "options": [
+        "له بده مرغه",
+        "راځې؟",
+        "په خوښۍ سره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په خوښۍ سره» ته په ترکي کې څه وایي؟",
+      "options": [
+        "davet etmek",
+        "memnuniyetle",
+        "maalesef"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«müsait» څه مانا لري؟",
+      "speak": "müsait",
+      "options": [
+        "لغوه کول",
+        "وزګار",
+        "ځنډول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ځنډول» ته په ترکي کې څه وایي؟",
+      "options": [
+        "randevu",
+        "ertelemek",
+        "iptal etmek"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Salı günü müsait misiniz?» یعنې «د سه شنبې په ورځ وزګار یاست؟».",
+      "speak": "Salı günü müsait misiniz?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kira ayda ne kadar?» یعنې «د کور خاوند ډېر ښه انسان دی.».",
+      "speak": "Kira ayda ne kadar?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په ترکي یې ولیکه: «بلنه ورکول»",
+      "answer": [
+        "davet etmek"
+      ]
+    }
+  ]
+}
