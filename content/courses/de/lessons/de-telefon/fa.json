@@ -1,0 +1,115 @@
+{
+  "title": "تلفن و پیام",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "anrufen جدا می‌شود: Ich rufe dich an. در تلفن خودت را این‌طور معرفی کن: Hier spricht ...",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "das Handy",
+      "meaning": "موبایل",
+      "plural": "die Handys"
+    },
+    {
+      "emoji": "📞",
+      "term": "anrufen",
+      "meaning": "زنگ زدن"
+    },
+    {
+      "emoji": "💬",
+      "term": "die Nachricht",
+      "meaning": "پیام",
+      "plural": "die Nachrichten"
+    },
+    {
+      "emoji": "🔢",
+      "term": "die Nummer",
+      "meaning": "شماره",
+      "plural": "die Nummern"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich rufe dich morgen an.",
+          "meaning": "فردا به تو زنگ می‌زنم."
+        },
+        {
+          "text": "Wie ist deine Nummer?",
+          "meaning": "شماره‌ات چند است؟"
+        },
+        {
+          "text": "Hallo, hier spricht Saad.",
+          "meaning": "سلام، سعد هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Handy» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "زنگ زدن",
+      "پیام",
+      "موبایل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زنگ زدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Nachricht",
+        "die Nummer",
+        "anrufen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Nummer",
+      "options": [
+        "شماره",
+        "موبایل",
+        "زنگ زدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich rufe dich morgen an.» یعنی «شماره‌ات چند است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich rufe dich morgen an.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, hier spricht Saad.» یعنی «سلام، سعد هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hallo, hier spricht Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «پیام»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die nachricht"
+      ]
+    }
+  ]
+}

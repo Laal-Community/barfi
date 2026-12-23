@@ -1,0 +1,113 @@
+{
+  "title": "هوا",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هوا لپاره فاعل es دی: es regnet (باران وریږي)، es schneit (واوره وریږي)، es ist kalt.",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "die Sonne",
+      "meaning": "لمر",
+      "plural": "die Sonnen"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "der Regen",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "❄️",
+      "term": "der Schnee",
+      "meaning": "واوره"
+    },
+    {
+      "emoji": "🌤️",
+      "term": "das Wetter",
+      "meaning": "هوا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wie ist das Wetter heute?",
+          "meaning": "نن هوا څنګه ده؟"
+        },
+        {
+          "text": "Es regnet in Hamburg.",
+          "meaning": "په هامبورګ کې باران وریږي."
+        },
+        {
+          "text": "In Kabul schneit es.",
+          "meaning": "په کابل کې واوره وریږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Sonne» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "باران",
+      "لمر",
+      "واوره"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باران» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Regen",
+        "der Schnee",
+        "das Wetter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Wetter",
+      "options": [
+        "هوا",
+        "لمر",
+        "باران"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie ist das Wetter heute?» یعنې «په هامبورګ کې باران وریږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie ist das Wetter heute?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Kabul schneit es.» یعنې «په کابل کې واوره وریږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "In Kabul schneit es.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «واوره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der schnee"
+      ]
+    }
+  ]
+}

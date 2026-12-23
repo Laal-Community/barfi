@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: نښلول او نقل",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "trotzdem",
+        "سره له دې هم"
+      ],
+      [
+        "er sei",
+        "هغه ... دی (نقل قول)"
+      ],
+      [
+        "warten auf",
+        "د ... انتظار ایستل"
+      ],
+      [
+        "deshalb",
+        "له دې امله"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ډېر وخت دی چې د بس انتظار باسم.»",
+    "order": [
+      "Ich",
+      "warte",
+      "schon",
+      "lange",
+      "auf",
+      "den",
+      "Bus."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«deshalb» څه مانا لري؟",
+      "speak": "deshalb",
+      "options": [
+        "هر څومره ... هومره",
+        "که څه هم ... خو",
+        "له دې امله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«که څه هم ... خو» په الماني کوم دی؟",
+      "options": [
+        "zwar ... aber",
+        "trotzdem",
+        "je ... desto"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sie habe» څه مانا لري؟",
+      "speak": "sie habe",
+      "options": [
+        "هغه به ... (نقل قول)",
+        "هغه لري (نقل قول)",
+        "چې آیا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چې آیا» په الماني کوم دی؟",
+      "options": [
+        "ob",
+        "er sei",
+        "er werde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sich interessieren für» څه مانا لري؟",
+      "speak": "sich interessieren für",
+      "options": [
+        "په ... کې برخه اخیستل",
+        "له ... سره مینه لرل",
+        "د ... په اړه فکر کول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ... په اړه فکر کول» په الماني کوم دی؟",
+      "options": [
+        "warten auf",
+        "nachdenken über",
+        "teilnehmen an"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aida interessiert sich für Politik.» یعنې «عایده له سیاست سره مینه لري.».",
+      "speak": "Aida interessiert sich für Politik.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es war kalt, trotzdem gingen wir schwimmen.» یعنې «ستړی وم، له دې امله وختي ولاړم.».",
+      "speak": "Es war kalt, trotzdem gingen wir schwimmen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «هغه ... دی (نقل قول)»",
+      "answer": [
+        "er sei"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "څاروي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "das Tier یعنې څاروی؛ جمع: die Tiere. Haben Sie ein Tier? یعنې «څاروی لرئ؟». جمع: Hund ← Hunde، Katze ← Katzen، Pferd ← Pferde.",
+  "concept": [
+    {
+      "emoji": "🐾",
+      "term": "das Tier",
+      "meaning": "څاروی",
+      "plural": "die Tiere"
+    },
+    {
+      "emoji": "🐶",
+      "term": "der Hund",
+      "meaning": "سپی",
+      "plural": "die Hunde"
+    },
+    {
+      "emoji": "🐱",
+      "term": "die Katze",
+      "meaning": "پیشو",
+      "plural": "die Katzen"
+    },
+    {
+      "emoji": "🐎",
+      "term": "das Pferd",
+      "meaning": "آس",
+      "plural": "die Pferde"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wir haben einen Hund.",
+          "meaning": "موږ یو سپی لرو."
+        },
+        {
+          "text": "Mein Onkel hat zwei Pferde.",
+          "meaning": "تره مې دوه آسونه لري."
+        },
+        {
+          "text": "Das Pferd läuft schnell.",
+          "meaning": "آس ګړندی منډه وهي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Tier» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سپی",
+      "څاروی",
+      "پیشو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سپی» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Katze",
+        "der Hund",
+        "das Pferd"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Pferd",
+      "options": [
+        "آس",
+        "څاروی",
+        "سپی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir haben einen Hund.» یعنې «تره مې دوه آسونه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir haben einen Hund.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Pferd läuft schnell.» یعنې «آس ګړندی منډه وهي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Pferd läuft schnell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پیشو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die katze"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "کارهای هر روز",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در جملهٔ آلمانی فعل همیشه در جای دوم است: Um sechs Uhr stehe ich auf. فعل جداشدنی aufstehen، auf را به آخر جمله می‌فرستد.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "aufstehen",
+      "meaning": "برخاستن"
+    },
+    {
+      "emoji": "🪥",
+      "term": "Zähne putzen",
+      "meaning": "دندان شستن"
+    },
+    {
+      "emoji": "🚌",
+      "term": "fahren",
+      "meaning": "با موتر رفتن"
+    },
+    {
+      "emoji": "🏠",
+      "term": "nach Hause",
+      "meaning": "به خانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Um sechs Uhr stehe ich auf.",
+          "meaning": "ساعت شش برمی‌خیزم."
+        },
+        {
+          "text": "Dann putze ich die Zähne.",
+          "meaning": "بعد دندان‌هایم را می‌شویم."
+        },
+        {
+          "text": "Am Abend gehe ich nach Hause.",
+          "meaning": "شام به خانه می‌روم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«aufstehen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "برخاستن",
+      "دندان شستن",
+      "با موتر رفتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دندان شستن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Zähne putzen",
+        "fahren",
+        "nach Hause"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "nach Hause",
+      "options": [
+        "برخاستن",
+        "به خانه",
+        "دندان شستن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Um sechs Uhr stehe ich auf.» یعنی «بعد دندان‌هایم را می‌شویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Um sechs Uhr stehe ich auf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Abend gehe ich nach Hause.» یعنی «شام به خانه می‌روم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Am Abend gehe ich nach Hause.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «با موتر رفتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "fahren"
+      ]
+    }
+  ]
+}

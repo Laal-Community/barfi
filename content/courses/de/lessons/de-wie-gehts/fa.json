@@ -1,0 +1,112 @@
+{
+  "title": "حالت چطور است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Wie geht's? (کوتاهِ Wie geht es dir?) یعنی حالت چطور است. جواب بده: Gut, danke! و بپرس: Und dir?",
+  "concept": [
+    {
+      "emoji": "😊",
+      "term": "gut",
+      "meaning": "خوب"
+    },
+    {
+      "emoji": "🙏",
+      "term": "danke",
+      "meaning": "تشکر"
+    },
+    {
+      "emoji": "😐",
+      "term": "es geht",
+      "meaning": "میانه"
+    },
+    {
+      "emoji": "😔",
+      "term": "schlecht",
+      "meaning": "بد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wie geht es dir?",
+          "meaning": "حالت چطور است؟"
+        },
+        {
+          "text": "Mir geht es gut, danke.",
+          "meaning": "خوبم، تشکر."
+        },
+        {
+          "text": "Und dir, Gulnaz?",
+          "meaning": "و تو، گلناز؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gut» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تشکر",
+      "خوب",
+      "میانه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشکر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "es geht",
+        "danke",
+        "schlecht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "schlecht",
+      "options": [
+        "خوب",
+        "تشکر",
+        "بد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie geht es dir?» یعنی «خوبم، تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie geht es dir?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Und dir, Gulnaz?» یعنی «و تو، گلناز؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Und dir, Gulnaz?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «میانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "es geht"
+      ]
+    }
+  ]
+}

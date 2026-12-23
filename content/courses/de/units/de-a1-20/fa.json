@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: کار و شغل",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Lehrer",
+        "معلم"
+      ],
+      [
+        "arbeiten",
+        "کار کردن"
+      ],
+      [
+        "das Büro",
+        "دفتر"
+      ],
+      [
+        "die Ärztin",
+        "داکتر (زن)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «دفتر در منزل اول است.»",
+    "order": [
+      "Das",
+      "Büro",
+      "ist",
+      "im",
+      "ersten",
+      "Stock."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Ärztin» یعنی چه؟",
+      "speak": "die Ärztin",
+      "options": [
+        "داکتر (زن)",
+        "آشپز",
+        "فروشنده (زن)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فروشنده (زن)» به آلمانی کدام است؟",
+      "options": [
+        "der Lehrer",
+        "die Verkäuferin",
+        "der Koch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«schreiben» یعنی چه؟",
+      "speak": "schreiben",
+      "options": [
+        "نوشتن",
+        "تلفن کردن",
+        "کمک کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کمک کردن» به آلمانی کدام است؟",
+      "options": [
+        "helfen",
+        "arbeiten",
+        "telefonieren"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Drucker» یعنی چه؟",
+      "speak": "der Drucker",
+      "options": [
+        "همکار",
+        "آمر",
+        "پرنتر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آمر» به آلمانی کدام است؟",
+      "options": [
+        "das Büro",
+        "der Chef",
+        "der Kollege"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Kollege kommt um neun.» یعنی «همکارم ساعت نه می‌آید.».",
+      "speak": "Mein Kollege kommt um neun.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was sind Sie von Beruf?» یعنی «گلناز در هرات داکتر است.».",
+      "speak": "Was sind Sie von Beruf?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کار کردن»",
+      "answer": [
+        "arbeiten"
+      ]
+    }
+  ]
+}

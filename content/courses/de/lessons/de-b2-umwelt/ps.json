@@ -1,0 +1,113 @@
+{
+  "title": "چاپېریال او اقلیم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "الماني ډېر ترکیبي نومونه لري: der Klimawandel = das Klima + der Wandel. د ترکیب جنس تل وروستۍ کلمه ټاکي.",
+  "concept": [
+    {
+      "emoji": "🌡️",
+      "term": "der Klimawandel",
+      "meaning": "د اقلیم بدلون"
+    },
+    {
+      "emoji": "♻️",
+      "term": "die Nachhaltigkeit",
+      "meaning": "پایښت"
+    },
+    {
+      "emoji": "🏭",
+      "term": "die Luftverschmutzung",
+      "meaning": "د هوا ککړتیا"
+    },
+    {
+      "emoji": "💧",
+      "term": "die Dürre",
+      "meaning": "وچکالي",
+      "plural": "die Dürren"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Im Winter ist die Luftverschmutzung in Kabul schlimm.",
+          "meaning": "په ژمي کې په کابل کې د هوا ککړتیا خرابه ده."
+        },
+        {
+          "text": "Der Klimawandel betrifft uns alle.",
+          "meaning": "د اقلیم بدلون پر موږ ټولو اغېز کوي."
+        },
+        {
+          "text": "Wegen der Dürre fehlt den Bauern Wasser.",
+          "meaning": "د وچکالۍ له امله بزګرانو ته اوبه نه رسېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Klimawandel» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د اقلیم بدلون",
+      "پایښت",
+      "د هوا ککړتیا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پایښت» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Nachhaltigkeit",
+        "die Luftverschmutzung",
+        "die Dürre"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Dürre",
+      "options": [
+        "د اقلیم بدلون",
+        "وچکالي",
+        "پایښت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Winter ist die Luftverschmutzung in Kabul schlimm.» یعنې «د اقلیم بدلون پر موږ ټولو اغېز کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Im Winter ist die Luftverschmutzung in Kabul schlimm.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wegen der Dürre fehlt den Bauern Wasser.» یعنې «د وچکالۍ له امله بزګرانو ته اوبه نه رسېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wegen der Dürre fehlt den Bauern Wasser.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د هوا ککړتیا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die luftverschmutzung"
+      ]
+    }
+  ]
+}

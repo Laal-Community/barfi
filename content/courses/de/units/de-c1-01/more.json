@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Das ist vermutlich nicht die ganze Wahrheit.",
+      "meaning": {
+        "fa": "این احتمالاً همهٔ حقیقت نیست.",
+        "ps": "دا ښايي ټول حقیقت نه وي."
+      },
+      "wrong": [
+        "Das ist vermutlich nicht die ganzen Wahrheit.",
+        "Das ist vermutlich kein die ganze Wahrheit."
+      ]
+    },
+    {
+      "text": "Ausgerechnet am Montag ist der Drucker kaputt.",
+      "meaning": {
+        "fa": "درست روز دوشنبه پرنتر خراب است.",
+        "ps": "هم د دوشنبې په ورځ پرنټر خراب دی."
+      },
+      "wrong": [
+        "Ausgerechnet am Montag sind der Drucker kaputt.",
+        "Ausgerechnet im Montag ist der Drucker kaputt."
+      ]
+    },
+    {
+      "text": "Ich würde vorschlagen, dass wir morgen weitermachen.",
+      "meaning": {
+        "fa": "پیشنهاد می‌کنم که فردا ادامه دهیم.",
+        "ps": "وړاندیز به وکړم چې سبا دوام ورکړو."
+      },
+      "wrong": [
+        "Ich würde vorschlagen, dass wir morgen weitermacht.",
+        "Ich wurde vorschlagen, dass wir morgen weitermachen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "In der Sitzung stellte Herr Braun einen neuen Zeitplan vor.",
+      "Aida hielt den Plan für unrealistisch, wollte das aber nicht direkt sagen.",
+      "Sie sagte: Der Plan ist gewissermaßen ehrgeizig, und ich würde vorschlagen, einige Termine zu verschieben.",
+      "Herr Braun reagierte überraschend positiv.",
+      "Ausgerechnet der strengste Kollege unterstützte ihren Vorschlag."
+    ],
+    "questions": [
+      {
+        "prompt": "Was dachte Aida wirklich über den Plan?",
+        "options": [
+          "Dass er unrealistisch ist",
+          "Dass er perfekt ist",
+          "Dass er zu langsam ist"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wie äußerte Aida ihre Kritik?",
+        "options": [
+          "Sehr direkt und laut",
+          "Vorsichtig und höflich",
+          "Gar nicht"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wer unterstützte Aidas Vorschlag?",
+        "options": [
+          "Niemand",
+          "Der strengste Kollege",
+          "Nur ihre Freundin"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "title": "د کور کوټې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Zimmer یعنې کوټه. Schlafzimmer = Schlaf (خوب) + Zimmer. په مرکبه کلمه کې حرف تعریف وروستۍ کلمه ټاکي: das Zimmer → das Schlafzimmer.",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "die Küche",
+      "meaning": "پخلنځی",
+      "plural": "die Küchen"
+    },
+    {
+      "emoji": "🛁",
+      "term": "das Bad",
+      "meaning": "تشناب",
+      "plural": "die Bäder"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "das Schlafzimmer",
+      "meaning": "د خوب کوټه",
+      "plural": "die Schlafzimmer"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "das Wohnzimmer",
+      "meaning": "د ناستې کوټه",
+      "plural": "die Wohnzimmer"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mama ist in der Küche.",
+          "meaning": "مور په پخلنځي کې ده."
+        },
+        {
+          "text": "Das Bad ist klein.",
+          "meaning": "تشناب کوچنی دی."
+        },
+        {
+          "text": "Unser Wohnzimmer ist hell.",
+          "meaning": "زموږ د ناستې کوټه روښانه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Küche» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تشناب",
+      "د خوب کوټه",
+      "پخلنځی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشناب» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Schlafzimmer",
+        "das Wohnzimmer",
+        "das Bad"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Wohnzimmer",
+      "options": [
+        "پخلنځی",
+        "تشناب",
+        "د ناستې کوټه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mama ist in der Küche.» یعنې «تشناب کوچنی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mama ist in der Küche.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Unser Wohnzimmer ist hell.» یعنې «زموږ د ناستې کوټه روښانه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Unser Wohnzimmer ist hell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د خوب کوټه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das schlafzimmer"
+      ]
+    }
+  ]
+}

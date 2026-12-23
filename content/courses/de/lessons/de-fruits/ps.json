@@ -1,0 +1,115 @@
+{
+  "title": "مېوې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د مېوو نومونه له آرتیکل سره زده کړه. الماني جمع بېلابېل شکلونه لري: Apfel ← Äpfel.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "der Apfel",
+      "meaning": "مڼه",
+      "plural": "die Äpfel"
+    },
+    {
+      "emoji": "🍌",
+      "term": "die Banane",
+      "meaning": "کېله",
+      "plural": "die Bananen"
+    },
+    {
+      "emoji": "🧺",
+      "term": "das Obst",
+      "meaning": "مېوه"
+    },
+    {
+      "emoji": "🍊",
+      "term": "die Orange",
+      "meaning": "مالټه",
+      "plural": "die Orangen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Herat hat gutes Obst.",
+          "meaning": "هرات ښه مېوه لري."
+        },
+        {
+          "text": "Der Apfel ist rot.",
+          "meaning": "مڼه سره ده."
+        },
+        {
+          "text": "Ich esse gern Bananen.",
+          "meaning": "زه کېلې په خوښه خورم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Apfel» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مڼه",
+      "کېله",
+      "مېوه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کېله» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Banane",
+        "das Obst",
+        "die Orange"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Orange",
+      "options": [
+        "مڼه",
+        "کېله",
+        "مالټه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat hat gutes Obst.» یعنې «مڼه سره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Herat hat gutes Obst.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse gern Bananen.» یعنې «زه کېلې په خوښه خورم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich esse gern Bananen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مېوه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das obst"
+      ]
+    }
+  ]
+}

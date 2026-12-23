@@ -1,0 +1,116 @@
+{
+  "title": "د دندې مرکه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په مرکه کې تل Sie وایې او د Sie فعل د جمعې په څېر صرفېږي. نومونه په لوی توري او له جنس سره: die Bewerbung، der Lebenslauf، das Vorstellungsgespräch.",
+  "concept": [
+    {
+      "emoji": "📄",
+      "term": "die Bewerbung",
+      "meaning": "د دندې غوښتنلیک",
+      "plural": "die Bewerbungen"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "der Lebenslauf",
+      "meaning": "ژوندلیک",
+      "plural": "die Lebensläufe"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "das Vorstellungsgespräch",
+      "meaning": "د دندې مرکه",
+      "plural": "die Vorstellungsgespräche"
+    },
+    {
+      "emoji": "💶",
+      "term": "das Gehalt",
+      "meaning": "معاش",
+      "plural": "die Gehälter"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Warum möchten Sie bei uns arbeiten?",
+          "meaning": "ولې غواړئ له موږ سره کار وکړئ؟"
+        },
+        {
+          "text": "Ich habe drei Jahre als Lehrerin gearbeitet.",
+          "meaning": "ما درې کاله د ښوونکې په توګه کار کړی."
+        },
+        {
+          "text": "Meine Stärke ist die Arbeit im Team.",
+          "meaning": "زما پیاوړې خوا په ټیم کې کار دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Bewerbung» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ژوندلیک",
+      "د دندې غوښتنلیک",
+      "د دندې مرکه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ژوندلیک» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Vorstellungsgespräch",
+        "das Gehalt",
+        "der Lebenslauf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Gehalt",
+      "options": [
+        "د دندې غوښتنلیک",
+        "ژوندلیک",
+        "معاش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Warum möchten Sie bei uns arbeiten?» یعنې «ما درې کاله د ښوونکې په توګه کار کړی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Warum möchten Sie bei uns arbeiten?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Stärke ist die Arbeit im Team.» یعنې «زما پیاوړې خوا په ټیم کې کار دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Stärke ist die Arbeit im Team.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د دندې مرکه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das vorstellungsgespräch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: خرید، اداره و رستورانت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Wie viel kostet ...?",
+        "... چند است؟"
+      ],
+      [
+        "das Formular",
+        "فورمه"
+      ],
+      [
+        "die Speisekarte",
+        "مینو"
+      ],
+      [
+        "der Preis",
+        "قیمت"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «مینو، لطفاً.»",
+    "order": [
+      "Die",
+      "Speisekarte,",
+      "bitte."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Preis» یعنی چه؟",
+      "speak": "der Preis",
+      "options": [
+        "قیمت",
+        "قیمت (گران)",
+        "ارزان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ارزان» به آلمانی کدام است؟",
+      "options": [
+        "Wie viel kostet ...?",
+        "billig",
+        "teuer"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ausfüllen» یعنی چه؟",
+      "speak": "ausfüllen",
+      "options": [
+        "امضا کردن",
+        "خانه‌پری کردن",
+        "تذکره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تذکره» به آلمانی کدام است؟",
+      "options": [
+        "das Formular",
+        "unterschreiben",
+        "der Ausweis"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bestellen» یعنی چه؟",
+      "speak": "bestellen",
+      "options": [
+        "سفارش دادن",
+        "صورت‌حساب",
+        "پیش‌خدمت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیش‌خدمت» به آلمانی کدام است؟",
+      "options": [
+        "die Speisekarte",
+        "der Kellner",
+        "die Rechnung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte Kabuli Palau bestellen.» یعنی «می‌خواهم قابلی پلو سفارش بدهم.».",
+      "speak": "Ich möchte Kabuli Palau bestellen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie viel kostet das Hemd?» یعنی «سیب‌ها دو یورو است.».",
+      "speak": "Wie viel kostet das Hemd?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «فورمه»",
+      "answer": [
+        "das formular"
+      ]
+    }
+  ]
+}

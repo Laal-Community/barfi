@@ -1,0 +1,112 @@
+{
+  "title": "جاب سنټر او د کار لټون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "das Jobcenter بې کارو خلکو ته پیسې او مشوره ورکوي. غوښتنلیک ورکول: einen Antrag stellen (Perfekt: gestellt). د ادارې لیکلی ځواب der Bescheid دی. په رسمي لیکونو کې Sie او Ihr په لوی توري لیکل کېږي.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "das Jobcenter",
+      "meaning": "جاب سنټر (د کار مرستې اداره)"
+    },
+    {
+      "emoji": "🙁",
+      "term": "arbeitslos",
+      "meaning": "بې کاره"
+    },
+    {
+      "emoji": "📝",
+      "term": "einen Antrag stellen",
+      "meaning": "غوښتنلیک ورکول"
+    },
+    {
+      "emoji": "📬",
+      "term": "der Bescheid",
+      "meaning": "د ادارې لیکلی ځواب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin seit drei Monaten arbeitslos.",
+          "meaning": "درې میاشتې کېږي چې بې کاره یم."
+        },
+        {
+          "text": "Ich habe beim Jobcenter einen Antrag gestellt.",
+          "meaning": "ما جاب سنټر ته غوښتنلیک ورکړی دی."
+        },
+        {
+          "text": "Mein Berater hilft mir bei der Stellensuche.",
+          "meaning": "زما سلاکار د کار په لټون کې راسره مرسته کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Jobcenter» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بې کاره",
+      "جاب سنټر (د کار مرستې اداره)",
+      "غوښتنلیک ورکول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بې کاره» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "einen Antrag stellen",
+        "der Bescheid",
+        "arbeitslos"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Bescheid",
+      "options": [
+        "جاب سنټر (د کار مرستې اداره)",
+        "بې کاره",
+        "د ادارې لیکلی ځواب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin seit drei Monaten arbeitslos.» یعنې «ما جاب سنټر ته غوښتنلیک ورکړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin seit drei Monaten arbeitslos.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Berater hilft mir bei der Stellensuche.» یعنې «زما سلاکار د کار په لټون کې راسره مرسته کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Berater hilft mir bei der Stellensuche.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «غوښتنلیک ورکول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "einen antrag stellen"
+      ]
+    }
+  ]
+}

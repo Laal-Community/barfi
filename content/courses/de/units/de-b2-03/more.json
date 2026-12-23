@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Es regnete, trotzdem spielten die Kinder draußen.",
+      "meaning": {
+        "fa": "باران می‌بارید، با این حال کودکان بیرون بازی کردند.",
+        "ps": "باران اورېده، سره له دې هم ماشومانو بهر لوبې وکړې."
+      },
+      "wrong": [
+        "Es regnete, trotzdem spielte die Kinder draußen.",
+        "Es regnete, obwohl spielten die Kinder draußen."
+      ]
+    },
+    {
+      "text": "Er sagte, er habe keine Zeit.",
+      "meaning": {
+        "fa": "او گفت که وقت ندارد.",
+        "ps": "هغه وویل چې وخت نه لري."
+      },
+      "wrong": [
+        "Er sagte, er haben keine Zeit.",
+        "Er sagte, er habe keinen Zeit."
+      ]
+    },
+    {
+      "text": "Ich freue mich auf die Ferien.",
+      "meaning": {
+        "fa": "منتظر رخصتی‌ها هستم و خوشحالم.",
+        "ps": "د رخصتیو په تمه خوشاله یم."
+      },
+      "wrong": [
+        "Ich freue mich an die Ferien.",
+        "Ich freue mir auf die Ferien."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Die Zeitung berichtet über ein neues Programm für junge Unternehmer.",
+      "Der Bürgermeister sagte, die Stadt werde jedes Jahr zehn Firmen unterstützen.",
+      "Je mehr junge Leute teilnehmen, desto stärker werde die Wirtschaft.",
+      "Kritiker meinen zwar, das Geld sei zu knapp, aber viele Bewerber haben sich schon gemeldet."
+    ],
+    "questions": [
+      {
+        "prompt": "Wen unterstützt das Programm?",
+        "options": [
+          "Junge Unternehmer",
+          "Alte Menschen",
+          "Schüler"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wie viele Firmen sollen pro Jahr Hilfe bekommen?",
+        "options": [
+          "Fünf",
+          "Zehn",
+          "Zwanzig"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was sagen die Kritiker?",
+        "options": [
+          "Das Programm ist zu groß",
+          "Das Geld ist zu knapp",
+          "Niemand will teilnehmen"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

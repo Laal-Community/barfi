@@ -1,0 +1,113 @@
+{
+  "title": "پیشنهاد و برنامه‌ریزی با هم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای پیشنهاد: Wollen wir ...? / Wie wäre es mit ...? / Lass uns ... ؛ برای جواب: Gute Idee! یا Das passt mir leider nicht.",
+  "concept": [
+    {
+      "emoji": "💡",
+      "term": "der Vorschlag",
+      "meaning": "پیشنهاد",
+      "plural": "die Vorschläge"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Wie wäre es mit ...?",
+      "meaning": "نظرت دربارهٔ ... چیست؟"
+    },
+    {
+      "emoji": "👌",
+      "term": "Gute Idee!",
+      "meaning": "فکر خوبی است!"
+    },
+    {
+      "emoji": "📆",
+      "term": "Das passt mir nicht.",
+      "meaning": "برایم مناسب نیست."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wollen wir am Samstag zusammen kochen?",
+          "meaning": "شنبه با هم آشپزی کنیم؟"
+        },
+        {
+          "text": "Wie wäre es mit einem Picknick in Paghman?",
+          "meaning": "نظرت دربارهٔ یک میله در پغمان چیست؟"
+        },
+        {
+          "text": "Lass uns lieber am Sonntag gehen.",
+          "meaning": "بیا بهتر است یکشنبه برویم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vorschlag» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیشنهاد",
+      "نظرت دربارهٔ ... چیست؟",
+      "فکر خوبی است!"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نظرت دربارهٔ ... چیست؟» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Gute Idee!",
+        "Wie wäre es mit ...?",
+        "Das passt mir nicht."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das passt mir nicht.",
+      "options": [
+        "برایم مناسب نیست.",
+        "پیشنهاد",
+        "نظرت دربارهٔ ... چیست؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wollen wir am Samstag zusammen kochen?» یعنی «نظرت دربارهٔ یک میله در پغمان چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wollen wir am Samstag zusammen kochen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lass uns lieber am Sonntag gehen.» یعنی «بیا بهتر است یکشنبه برویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Lass uns lieber am Sonntag gehen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «فکر خوبی است!»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gute idee!"
+      ]
+    }
+  ]
+}

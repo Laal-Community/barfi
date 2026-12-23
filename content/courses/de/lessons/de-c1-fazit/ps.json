@@ -1,0 +1,113 @@
+{
+  "title": "پایله او دریځ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په پای کې دلیلونه سنجوې او روښانه دریځ نیسې: Meines Erachtens ... ، Alles in allem ... . له Meines Erachtens وروسته هم فعل دویم ځای کې وي.",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "abwägen",
+      "meaning": "تلل"
+    },
+    {
+      "emoji": "🧭",
+      "term": "Meines Erachtens",
+      "meaning": "زما په اند"
+    },
+    {
+      "emoji": "🏁",
+      "term": "das Fazit",
+      "meaning": "پایله",
+      "plural": "die Fazits"
+    },
+    {
+      "emoji": "🔭",
+      "term": "künftig",
+      "meaning": "په راتلونکي کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Meines Erachtens überwiegen die Vorteile.",
+          "meaning": "زما په اند ګټې ډېرې دي."
+        },
+        {
+          "text": "Alles in allem ist mein Fazit positiv.",
+          "meaning": "په ټوله کې زما پایله مثبته ده."
+        },
+        {
+          "text": "Künftig sollten Schulen mehr in Technik investieren.",
+          "meaning": "په راتلونکي کې باید ښوونځي په ټکنالوژۍ کې ډېره پانګونه وکړي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«abwägen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زما په اند",
+      "پایله",
+      "تلل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زما په اند» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Fazit",
+        "Meines Erachtens",
+        "künftig"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "künftig",
+      "options": [
+        "په راتلونکي کې",
+        "تلل",
+        "زما په اند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meines Erachtens überwiegen die Vorteile.» یعنې «په ټوله کې زما پایله مثبته ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meines Erachtens überwiegen die Vorteile.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Künftig sollten Schulen mehr in Technik investieren.» یعنې «په راتلونکي کې باید ښوونځي په ټکنالوژۍ کې ډېره پانګونه وکړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Künftig sollten Schulen mehr in Technik investieren.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پایله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das fazit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "مکتب، شفاخانه و ایستگاه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو کجا هستی و کجا می‌روی. in dem کوتاه می‌شود: im Supermarkt.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "die Schule",
+      "meaning": "مکتب",
+      "plural": "die Schulen"
+    },
+    {
+      "emoji": "🛒",
+      "term": "der Supermarkt",
+      "meaning": "سوپرمارکیت",
+      "plural": "die Supermärkte"
+    },
+    {
+      "emoji": "🏥",
+      "term": "das Krankenhaus",
+      "meaning": "شفاخانه",
+      "plural": "die Krankenhäuser"
+    },
+    {
+      "emoji": "🚉",
+      "term": "der Bahnhof",
+      "meaning": "ایستگاه ریل",
+      "plural": "die Bahnhöfe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin im Supermarkt.",
+          "meaning": "من در سوپرمارکیت هستم."
+        },
+        {
+          "text": "Das Krankenhaus ist neben der Moschee.",
+          "meaning": "شفاخانه پهلوی مسجد است."
+        },
+        {
+          "text": "Der Bahnhof in Hamburg ist sehr groß.",
+          "meaning": "ایستگاه ریل هامبورگ خیلی بزرگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Schule» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سوپرمارکیت",
+      "مکتب",
+      "شفاخانه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوپرمارکیت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Supermarkt",
+        "das Krankenhaus",
+        "der Bahnhof"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Bahnhof",
+      "options": [
+        "مکتب",
+        "ایستگاه ریل",
+        "سوپرمارکیت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin im Supermarkt.» یعنی «شفاخانه پهلوی مسجد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin im Supermarkt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Bahnhof in Hamburg ist sehr groß.» یعنی «ایستگاه ریل هامبورگ خیلی بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Bahnhof in Hamburg ist sehr groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شفاخانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das krankenhaus"
+      ]
+    }
+  ]
+}

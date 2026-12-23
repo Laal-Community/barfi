@@ -1,0 +1,112 @@
+{
+  "title": "صرف فعل در زمان حال",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آخر فعل با فاعل عوض می‌شود: ich wohn-e، du wohn-st، er/sie wohn-t، wir wohn-en.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "ich wohne",
+      "meaning": "من زندگی می‌کنم"
+    },
+    {
+      "emoji": "👉",
+      "term": "du wohnst",
+      "meaning": "تو زندگی می‌کنی"
+    },
+    {
+      "emoji": "👤",
+      "term": "er wohnt",
+      "meaning": "او زندگی می‌کند"
+    },
+    {
+      "emoji": "👥",
+      "term": "wir wohnen",
+      "meaning": "ما زندگی می‌کنیم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich wohne in Kabul.",
+          "meaning": "من در کابل زندگی می‌کنم."
+        },
+        {
+          "text": "Wo wohnst du?",
+          "meaning": "تو کجا زندگی می‌کنی؟"
+        },
+        {
+          "text": "Farid wohnt in Berlin.",
+          "meaning": "فرید در برلین زندگی می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ich wohne» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "من زندگی می‌کنم",
+      "تو زندگی می‌کنی",
+      "او زندگی می‌کند"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تو زندگی می‌کنی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "er wohnt",
+        "wir wohnen",
+        "du wohnst"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "wir wohnen",
+      "options": [
+        "ما زندگی می‌کنیم",
+        "من زندگی می‌کنم",
+        "تو زندگی می‌کنی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich wohne in Kabul.» یعنی «تو کجا زندگی می‌کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich wohne in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid wohnt in Berlin.» یعنی «فرید در برلین زندگی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Farid wohnt in Berlin.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «او زندگی می‌کند»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "er wohnt"
+      ]
+    }
+  ]
+}

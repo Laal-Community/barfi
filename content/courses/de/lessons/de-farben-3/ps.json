@@ -1,0 +1,112 @@
+{
+  "title": "څه رنګ دی؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته: Welche Farbe hat ...? یعنې ... څه رنګ لري؟ die Farbe یعنې رنګ.",
+  "concept": [
+    {
+      "emoji": "🟠",
+      "term": "orange",
+      "meaning": "نارنجي"
+    },
+    {
+      "emoji": "🩷",
+      "term": "rosa",
+      "meaning": "ګلابي"
+    },
+    {
+      "emoji": "🟣",
+      "term": "lila",
+      "meaning": "بنفش"
+    },
+    {
+      "emoji": "🌈",
+      "term": "bunt",
+      "meaning": "رنګارنګ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Welche Farbe hat das Auto?",
+          "meaning": "موټر څه رنګ دی؟"
+        },
+        {
+          "text": "Das Auto ist orange.",
+          "meaning": "موټر نارنجي دی."
+        },
+        {
+          "text": "Meine Tasche ist bunt.",
+          "meaning": "زما بکس رنګارنګ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«orange» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نارنجي",
+      "ګلابي",
+      "بنفش"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ګلابي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "rosa",
+        "lila",
+        "bunt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "bunt",
+      "options": [
+        "نارنجي",
+        "رنګارنګ",
+        "ګلابي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Welche Farbe hat das Auto?» یعنې «موټر نارنجي دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Welche Farbe hat das Auto?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Tasche ist bunt.» یعنې «زما بکس رنګارنګ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Tasche ist bunt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بنفش»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "lila"
+      ]
+    }
+  ]
+}

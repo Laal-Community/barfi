@@ -1,0 +1,114 @@
+{
+  "title": "انترنت و ایمیل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمه‌های انترنت. بسیاری از آن‌ها از انگلیسی آمده‌اند اما article آلمانی دارند: das Internet، die E-Mail.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "das Internet",
+      "meaning": "انترنت"
+    },
+    {
+      "emoji": "📧",
+      "term": "die E-Mail",
+      "meaning": "ایمیل",
+      "plural": "die E-Mails"
+    },
+    {
+      "emoji": "🔑",
+      "term": "das Passwort",
+      "meaning": "رمز",
+      "plural": "die Passwörter"
+    },
+    {
+      "emoji": "📶",
+      "term": "online",
+      "meaning": "آنلاین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Internet ist sehr langsam.",
+          "meaning": "انترنت خیلی آهسته است."
+        },
+        {
+          "text": "Ich schreibe dir eine E-Mail.",
+          "meaning": "برایت یک ایمیل می‌نویسم."
+        },
+        {
+          "text": "Wie ist das Passwort?",
+          "meaning": "رمز چیست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Internet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ایمیل",
+      "رمز",
+      "انترنت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ایمیل» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Passwort",
+        "die E-Mail",
+        "online"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "online",
+      "options": [
+        "آنلاین",
+        "انترنت",
+        "ایمیل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Internet ist sehr langsam.» یعنی «برایت یک ایمیل می‌نویسم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Internet ist sehr langsam.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie ist das Passwort?» یعنی «رمز چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie ist das Passwort?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «رمز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das passwort"
+      ]
+    }
+  ]
+}

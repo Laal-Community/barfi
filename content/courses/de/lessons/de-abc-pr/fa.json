@@ -1,0 +1,119 @@
+{
+  "title": "P، Q، R",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "P «پې»، Q «کو» همیشه با u می‌آید: Qu مثل «کو». R «اِر» در آلمانی از گلو گفته می‌شود.",
+  "concept": [
+    {
+      "emoji": "🛂",
+      "term": "P – Pass",
+      "meaning": "P (پې): پاسپورت",
+      "plural": "die Pässe",
+      "article": "der"
+    },
+    {
+      "emoji": "✅",
+      "term": "Q – Qualität",
+      "meaning": "Q (کو): کیفیت",
+      "plural": "die Qualitäten",
+      "article": "die"
+    },
+    {
+      "emoji": "🌹",
+      "term": "R – Rose",
+      "meaning": "R (اِر): گل گلاب",
+      "plural": "die Rosen",
+      "article": "die"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "R – Regen",
+      "meaning": "R (اِر): باران",
+      "article": "der"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Q wie Qualität.",
+          "meaning": "Q مثل Qualität (کیفیت)."
+        },
+        {
+          "text": "Die Rose ist rot.",
+          "meaning": "گل گلاب سرخ است."
+        },
+        {
+          "text": "Heute kommt Regen.",
+          "meaning": "امروز باران می‌آید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«P – Pass» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "Q (کو): کیفیت",
+      "R (اِر): گل گلاب",
+      "P (پې): پاسپورت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Q (کو): کیفیت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Q – Qualität",
+        "R – Rose",
+        "R – Regen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "R – Regen",
+      "options": [
+        "P (پې): پاسپورت",
+        "Q (کو): کیفیت",
+        "R (اِر): باران"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Q wie Qualität.» یعنی «گل گلاب سرخ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Q wie Qualität.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute kommt Regen.» یعنی «امروز باران می‌آید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Heute kommt Regen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «R (اِر): گل گلاب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "r – rose"
+      ]
+    }
+  ]
+}

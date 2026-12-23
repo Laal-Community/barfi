@@ -1,0 +1,114 @@
+{
+  "title": "بلنه ورکول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "einladen جلا کېږي: Ich lade dich ein. د منفي ځواب لپاره په ادب ووایه: Leider kann ich nicht.",
+  "concept": [
+    {
+      "emoji": "💌",
+      "term": "einladen",
+      "meaning": "بلنه ورکول"
+    },
+    {
+      "emoji": "🎉",
+      "term": "die Party",
+      "meaning": "مېلمستیا",
+      "plural": "die Partys"
+    },
+    {
+      "emoji": "📨",
+      "term": "die Einladung",
+      "meaning": "بلنلیک",
+      "plural": "die Einladungen"
+    },
+    {
+      "emoji": "😕",
+      "term": "leider",
+      "meaning": "بدبختانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich lade dich zum Essen ein.",
+          "meaning": "تا ډوډۍ ته رابولم."
+        },
+        {
+          "text": "Kommst du zu meiner Party?",
+          "meaning": "زما مېلمستیا ته راځې؟"
+        },
+        {
+          "text": "Leider kann ich nicht kommen.",
+          "meaning": "بدبختانه نه شم راتلای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«einladen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مېلمستیا",
+      "بلنه ورکول",
+      "بلنلیک"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مېلمستیا» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Party",
+        "die Einladung",
+        "leider"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "leider",
+      "options": [
+        "بلنه ورکول",
+        "مېلمستیا",
+        "بدبختانه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lade dich zum Essen ein.» یعنې «زما مېلمستیا ته راځې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich lade dich zum Essen ein.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leider kann ich nicht kommen.» یعنې «بدبختانه نه شم راتلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Leider kann ich nicht kommen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بلنلیک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die einladung"
+      ]
+    }
+  ]
+}

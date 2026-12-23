@@ -1,0 +1,115 @@
+{
+  "title": "خبرې اترې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په خبرو اترو کې وړاندیز او شرط په مؤدب ډول په Konjunktiv II ووایه: Wir könnten Ihnen entgegenkommen, wenn ... . صفت او فعل دقیق وټاکه.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "der Kompromiss",
+      "meaning": "جوړجاړی",
+      "plural": "die Kompromisse"
+    },
+    {
+      "emoji": "💶",
+      "term": "das Angebot",
+      "meaning": "وړاندیز (بیه)",
+      "plural": "die Angebote"
+    },
+    {
+      "emoji": "🙌",
+      "term": "entgegenkommen",
+      "meaning": "ورته ورنږدې کېدل"
+    },
+    {
+      "emoji": "📜",
+      "term": "die Bedingung",
+      "meaning": "شرط",
+      "plural": "die Bedingungen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wir könnten Ihnen beim Preis entgegenkommen.",
+          "meaning": "موږ کولای شو په بیه کې درته ورنږدې شو."
+        },
+        {
+          "text": "Unter einer Bedingung sind wir einverstanden.",
+          "meaning": "په یوه شرط موافق یو."
+        },
+        {
+          "text": "Lassen Sie uns einen Kompromiss finden.",
+          "meaning": "راځئ چې یو جوړجاړی پیدا کړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Kompromiss» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وړاندیز (بیه)",
+      "ورته ورنږدې کېدل",
+      "جوړجاړی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وړاندیز (بیه)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "entgegenkommen",
+        "das Angebot",
+        "die Bedingung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Bedingung",
+      "options": [
+        "شرط",
+        "جوړجاړی",
+        "وړاندیز (بیه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir könnten Ihnen beim Preis entgegenkommen.» یعنې «په یوه شرط موافق یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir könnten Ihnen beim Preis entgegenkommen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lassen Sie uns einen Kompromiss finden.» یعنې «راځئ چې یو جوړجاړی پیدا کړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Lassen Sie uns einen Kompromiss finden.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ورته ورنږدې کېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "entgegenkommen"
+      ]
+    }
+  ]
+}

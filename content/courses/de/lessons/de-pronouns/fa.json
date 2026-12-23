@@ -1,0 +1,112 @@
+{
+  "title": "ضمیرها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ich (من)، du (تو)، er (او، مرد)، sie (او، زن)، es (آن)، wir (ما)، ihr (شما، دوستانه)، sie (آن‌ها) و Sie (شما، مؤدبانه). ich با حرف کوچک نوشته می‌شود.",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "er",
+      "meaning": "او (مرد)"
+    },
+    {
+      "emoji": "👧",
+      "term": "sie",
+      "meaning": "او (زن)"
+    },
+    {
+      "emoji": "👥",
+      "term": "wir",
+      "meaning": "ما"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "ihr",
+      "meaning": "شما (جمع، دوستانه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Er ist mein Bruder.",
+          "meaning": "او برادر من است."
+        },
+        {
+          "text": "Sie ist Lehrerin.",
+          "meaning": "او معلم است."
+        },
+        {
+          "text": "Wir sind in Kabul.",
+          "meaning": "ما در کابل هستیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«er» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "او (مرد)",
+      "او (زن)",
+      "ما"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«او (زن)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "wir",
+        "ihr",
+        "sie"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ihr",
+      "options": [
+        "او (مرد)",
+        "شما (جمع، دوستانه)",
+        "او (زن)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er ist mein Bruder.» یعنی «او معلم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Er ist mein Bruder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir sind in Kabul.» یعنی «ما در کابل هستیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir sind in Kabul.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ما»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "wir"
+      ]
+    }
+  ]
+}

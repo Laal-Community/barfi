@@ -1,0 +1,113 @@
+{
+  "title": "استدلال و مثال",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "هر بند: یک ادعا، یک دلیل، یک مثال. برای دیدگاه مخالف: Kritiker meinen ..., dem lässt sich jedoch entgegenhalten, dass ... .",
+  "concept": [
+    {
+      "emoji": "📌",
+      "term": "Ein wichtiges Argument ist",
+      "meaning": "یک دلیل مهم این است"
+    },
+    {
+      "emoji": "🧪",
+      "term": "zum Beispiel",
+      "meaning": "مثلاً"
+    },
+    {
+      "emoji": "🔄",
+      "term": "Dem lässt sich entgegenhalten",
+      "meaning": "در جواب آن می‌توان گفت"
+    },
+    {
+      "emoji": "🙌",
+      "term": "die Befürworter",
+      "meaning": "طرفداران",
+      "pluralOnly": true
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Befürworter betonen die niedrigen Kosten.",
+          "meaning": "طرفداران بر هزینهٔ کم تأکید می‌کنند."
+        },
+        {
+          "text": "Ein wichtiges Argument ist die Zeitersparnis.",
+          "meaning": "یک دلیل مهم صرفه‌جویی در وقت است."
+        },
+        {
+          "text": "Kritiker meinen hingegen, die Qualität leide darunter.",
+          "meaning": "اما منتقدان می‌گویند کیفیت از آن آسیب می‌بیند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ein wichtiges Argument ist» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مثلاً",
+      "در جواب آن می‌توان گفت",
+      "یک دلیل مهم این است"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مثلاً» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "zum Beispiel",
+        "Dem lässt sich entgegenhalten",
+        "die Befürworter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Befürworter",
+      "options": [
+        "یک دلیل مهم این است",
+        "مثلاً",
+        "طرفداران"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Befürworter betonen die niedrigen Kosten.» یعنی «یک دلیل مهم صرفه‌جویی در وقت است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Befürworter betonen die niedrigen Kosten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kritiker meinen hingegen, die Qualität leide darunter.» یعنی «اما منتقدان می‌گویند کیفیت از آن آسیب می‌بیند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kritiker meinen hingegen, die Qualität leide darunter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «در جواب آن می‌توان گفت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dem lässt sich entgegenhalten"
+      ]
+    }
+  ]
+}

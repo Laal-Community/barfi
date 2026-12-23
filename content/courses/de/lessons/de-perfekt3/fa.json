@@ -1,0 +1,112 @@
+{
+  "title": "Perfekt فعل‌های بی‌قاعده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل‌های بی‌قاعده Partizip را با ge + ... + en می‌سازند و گاهی واول آن‌ها عوض می‌شود: trinken → getrunken، schreiben → geschrieben. این‌ها را حفظ کن.",
+  "concept": [
+    {
+      "emoji": "🍽️",
+      "term": "gegessen",
+      "meaning": "خورده"
+    },
+    {
+      "emoji": "🥤",
+      "term": "getrunken",
+      "meaning": "نوشیده"
+    },
+    {
+      "emoji": "👀",
+      "term": "gesehen",
+      "meaning": "دیده"
+    },
+    {
+      "emoji": "✍️",
+      "term": "geschrieben",
+      "meaning": "نوشته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe Kabuli Palau gegessen.",
+          "meaning": "من قابلی پلو خوردم."
+        },
+        {
+          "text": "Hast du den Film gesehen?",
+          "meaning": "فلم را دیدی؟"
+        },
+        {
+          "text": "Aida hat einen Brief geschrieben.",
+          "meaning": "آیدا یک نامه نوشت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gegessen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نوشیده",
+      "دیده",
+      "خورده"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نوشیده» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gesehen",
+        "getrunken",
+        "geschrieben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "geschrieben",
+      "options": [
+        "نوشته",
+        "خورده",
+        "نوشیده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Kabuli Palau gegessen.» یعنی «فلم را دیدی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe Kabuli Palau gegessen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aida hat einen Brief geschrieben.» یعنی «آیدا یک نامه نوشت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Aida hat einen Brief geschrieben.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دیده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gesehen"
+      ]
+    }
+  ]
+}

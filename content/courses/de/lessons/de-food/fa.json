@@ -1,0 +1,114 @@
+{
+  "title": "غذا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در آلمانی هر اسم der، die یا das دارد. اسم را همیشه با حرف کلان و با آرتیکلش یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "das Brot",
+      "meaning": "نان",
+      "plural": "die Brote"
+    },
+    {
+      "emoji": "🍚",
+      "term": "der Reis",
+      "meaning": "برنج"
+    },
+    {
+      "emoji": "🥩",
+      "term": "das Fleisch",
+      "meaning": "گوشت"
+    },
+    {
+      "emoji": "🥚",
+      "term": "das Ei",
+      "meaning": "تخم مرغ",
+      "plural": "die Eier"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich esse Brot und Reis.",
+          "meaning": "من نان و برنج می‌خورم."
+        },
+        {
+          "text": "Das Fleisch schmeckt gut.",
+          "meaning": "گوشت مزه‌دار است."
+        },
+        {
+          "text": "Zahra isst ein Ei.",
+          "meaning": "زهرا یک تخم مرغ می‌خورد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Brot» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "برنج",
+      "نان",
+      "گوشت"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«برنج» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Reis",
+        "das Fleisch",
+        "das Ei"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Ei",
+      "options": [
+        "نان",
+        "برنج",
+        "تخم مرغ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot und Reis.» یعنی «گوشت مزه‌دار است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich esse Brot und Reis.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra isst ein Ei.» یعنی «زهرا یک تخم مرغ می‌خورد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra isst ein Ei.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «گوشت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das fleisch"
+      ]
+    }
+  ]
+}

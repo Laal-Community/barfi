@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: بدن او شمېرې له ۱۱ تر ۲۰",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Kopf",
+        "سر"
+      ],
+      [
+        "die Hand",
+        "لاس"
+      ],
+      [
+        "elf",
+        "یوولس"
+      ],
+      [
+        "das Auge",
+        "سترګه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه څوارلس کلن یم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "vierzehn",
+      "Jahre",
+      "alt."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Auge» څه مانا لري؟",
+      "speak": "das Auge",
+      "options": [
+        "سترګه",
+        "غوږ",
+        "خوله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوله» په الماني کوم دی؟",
+      "options": [
+        "der Kopf",
+        "der Mund",
+        "das Ohr"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Arm» څه مانا لري؟",
+      "speak": "der Arm",
+      "options": [
+        "پښه",
+        "خېټه",
+        "مټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خېټه» په الماني کوم دی؟",
+      "options": [
+        "der Bauch",
+        "die Hand",
+        "das Bein"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zwölf» څه مانا لري؟",
+      "speak": "zwölf",
+      "options": [
+        "پنځلس",
+        "دولس",
+        "شل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شل» په الماني کوم دی؟",
+      "options": [
+        "elf",
+        "fünfzehn",
+        "zwanzig"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«In der Klasse sind zwanzig Schüler.» یعنې «په ټولګي کې شل زده‌کوونکي دي.».",
+      "speak": "In der Klasse sind zwanzig Schüler.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Kopf tut weh.» یعنې «خوله دې خلاصه کړه.».",
+      "speak": "Mein Kopf tut weh.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لاس»",
+      "answer": [
+        "die hand"
+      ]
+    }
+  ]
+}

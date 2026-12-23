@@ -1,0 +1,116 @@
+{
+  "title": "جمع جوړول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په جرمني کې جمع څو شکلونه لري: ‑e، ‑er، ‑n/‑en، ‑s یا له Umlaut سره. د ټولو جمع نومونو حرف تعریف die دی: das Buch → die Bücher.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "die Bücher",
+      "meaning": "کتابونه",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🍎",
+      "term": "die Äpfel",
+      "meaning": "مڼې",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🏘️",
+      "term": "die Häuser",
+      "meaning": "کورونه",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🧒",
+      "term": "die Kinder",
+      "meaning": "ماشومان",
+      "pluralOnly": true
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe drei Bücher.",
+          "meaning": "زه درې کتابونه لرم."
+        },
+        {
+          "text": "Die Kinder spielen draußen.",
+          "meaning": "ماشومان بهر لوبې کوي."
+        },
+        {
+          "text": "Wo sind die Äpfel?",
+          "meaning": "مڼې چېرته دي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Bücher» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کتابونه",
+      "مڼې",
+      "کورونه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مڼې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Häuser",
+        "die Äpfel",
+        "die Kinder"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Kinder",
+      "options": [
+        "کتابونه",
+        "ماشومان",
+        "مڼې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe drei Bücher.» یعنې «ماشومان بهر لوبې کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe drei Bücher.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo sind die Äpfel?» یعنې «مڼې چېرته دي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wo sind die Äpfel?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کورونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die häuser"
+      ]
+    }
+  ]
+}

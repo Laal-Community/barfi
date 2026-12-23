@@ -1,0 +1,112 @@
+{
+  "title": "مجهول له werden سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "مجهول = werden + Partizip II په پای کې: Das Haus wird gebaut. په تېر وخت کې: wurde gebaut. کار کوونکی له von + Dativ سره راځي.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "wird gebaut",
+      "meaning": "جوړېږي"
+    },
+    {
+      "emoji": "📦",
+      "term": "wurde geliefert",
+      "meaning": "وسپارل شو"
+    },
+    {
+      "emoji": "👤",
+      "term": "von",
+      "meaning": "له خوا"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "wird gesprochen",
+      "meaning": "ویل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "In Afghanistan werden Dari und Paschto gesprochen.",
+          "meaning": "په افغانستان کې دري او پښتو ویل کېږي."
+        },
+        {
+          "text": "Die neue Schule wird gerade gebaut.",
+          "meaning": "نوی ښوونځی اوس جوړېږي."
+        },
+        {
+          "text": "Das Paket wurde gestern geliefert.",
+          "meaning": "پاکټ پرون وسپارل شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wird gebaut» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جوړېږي",
+      "وسپارل شو",
+      "له خوا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وسپارل شو» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "von",
+        "wird gesprochen",
+        "wurde geliefert"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "wird gesprochen",
+      "options": [
+        "جوړېږي",
+        "ویل کېږي",
+        "وسپارل شو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Afghanistan werden Dari und Paschto gesprochen.» یعنې «نوی ښوونځی اوس جوړېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "In Afghanistan werden Dari und Paschto gesprochen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Paket wurde gestern geliefert.» یعنې «پاکټ پرون وسپارل شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Paket wurde gestern geliefert.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «له خوا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "von"
+      ]
+    }
+  ]
+}

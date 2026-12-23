@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: حرف‌های S تا Z",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "S – Sonne",
+        "S (اِس): آفتاب"
+      ],
+      [
+        "V – Vogel",
+        "V (فاو): پرنده"
+      ],
+      [
+        "X – Xylofon",
+        "X (ایکس): زایلوفون"
+      ],
+      [
+        "T – Tee",
+        "T (تې): چای"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «Z مثل Zug (قطار).»",
+    "order": [
+      "Z",
+      "wie",
+      "Zug."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«T – Tee» یعنی چه؟",
+      "speak": "T – Tee",
+      "options": [
+        "U (او): ساعت",
+        "S (اِس): نمک",
+        "T (تې): چای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S (اِس): نمک» به آلمانی کدام است؟",
+      "options": [
+        "S – Salz",
+        "S – Sonne",
+        "U – Uhr"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«V – Vater» یعنی چه؟",
+      "speak": "V – Vater",
+      "options": [
+        "W (وې): آب",
+        "W (وې): ابر",
+        "V (فاو): پدر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«W (وې): ابر» به آلمانی کدام است؟",
+      "options": [
+        "V – Vogel",
+        "W – Wolke",
+        "W – Wasser"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Y – Yoga» یعنی چه؟",
+      "speak": "Y – Yoga",
+      "options": [
+        "Z (تسِت): قطار",
+        "Z (تسِت): دندان",
+        "Y (اوپسیلون): یوگا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Z (تسِت): دندان» به آلمانی کدام است؟",
+      "options": [
+        "Z – Zahn",
+        "X – Xylofon",
+        "Z – Zug"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Zug kommt um acht.» یعنی «قطار ساعت هشت می‌آید.».",
+      "speak": "Der Zug kommt um acht.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«S wie Sonne.» یعنی «چای داغ است.».",
+      "speak": "S wie Sonne.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «V (فاو): پرنده»",
+      "answer": [
+        "v – vogel"
+      ]
+    }
+  ]
+}

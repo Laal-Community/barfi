@@ -1,0 +1,112 @@
+{
+  "title": "باید: müssen او sollen",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "müssen یعنې مجبورېدل؛ sollen یعنې بل څوک (لکه ډاکټر) مشوره ورکوي. dürfen یعنې اجازه لرل. nicht müssen = اړتیا نشته، nicht dürfen = اجازه نشته.",
+  "concept": [
+    {
+      "emoji": "❗",
+      "term": "müssen",
+      "meaning": "باید (مجبور)"
+    },
+    {
+      "emoji": "🩺",
+      "term": "sollen",
+      "meaning": "باید (مشوره)"
+    },
+    {
+      "emoji": "🟢",
+      "term": "dürfen",
+      "meaning": "اجازه لرل"
+    },
+    {
+      "emoji": "😌",
+      "term": "nicht müssen",
+      "meaning": "اړتیا نشته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Du sollst viel Wasser trinken.",
+          "meaning": "باید ډېرې اوبه وڅښې."
+        },
+        {
+          "text": "Ich muss heute zum Arzt.",
+          "meaning": "نن باید ډاکټر ته لاړ شم."
+        },
+        {
+          "text": "Hier darf man nicht rauchen.",
+          "meaning": "دلته سګرټ څکول منع دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«müssen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "باید (مجبور)",
+      "باید (مشوره)",
+      "اجازه لرل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باید (مشوره)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "dürfen",
+        "sollen",
+        "nicht müssen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "nicht müssen",
+      "options": [
+        "اړتیا نشته",
+        "باید (مجبور)",
+        "باید (مشوره)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Du sollst viel Wasser trinken.» یعنې «نن باید ډاکټر ته لاړ شم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Du sollst viel Wasser trinken.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hier darf man nicht rauchen.» یعنې «دلته سګرټ څکول منع دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hier darf man nicht rauchen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «اجازه لرل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "dürfen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ډیپلوماتیکه ژبه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "مخالفت او بد خبر په Konjunktiv II او نرمو کلمو ووایه: Ich würde vorschlagen ... ، Wären Sie so freundlich ...? چې اړیکه خرابه نه شي.",
+  "concept": [
+    {
+      "emoji": "😔",
+      "term": "leider",
+      "meaning": "له بده مرغه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Wären Sie so freundlich ...?",
+      "meaning": "آیا دومره مهرباني کوئ چې ...؟"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Bei allem Respekt",
+      "meaning": "په ټول درناوي"
+    },
+    {
+      "emoji": "💡",
+      "term": "Ich würde vorschlagen",
+      "meaning": "وړاندیز به وکړم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wären Sie so freundlich, das Fenster zu schließen?",
+          "meaning": "آیا دومره مهرباني کوئ چې کړکۍ وتړئ؟"
+        },
+        {
+          "text": "Bei allem Respekt, ich sehe das anders.",
+          "meaning": "په ټول درناوي، زه دا بل ډول وینم."
+        },
+        {
+          "text": "Leider können wir Ihr Angebot nicht annehmen.",
+          "meaning": "له بده مرغه ستاسو وړاندیز نشو منلای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«leider» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "آیا دومره مهرباني کوئ چې ...؟",
+      "له بده مرغه",
+      "په ټول درناوي"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آیا دومره مهرباني کوئ چې ...؟» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Wären Sie so freundlich ...?",
+        "Bei allem Respekt",
+        "Ich würde vorschlagen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich würde vorschlagen",
+      "options": [
+        "وړاندیز به وکړم",
+        "له بده مرغه",
+        "آیا دومره مهرباني کوئ چې ...؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wären Sie so freundlich, das Fenster zu schließen?» یعنې «په ټول درناوي، زه دا بل ډول وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wären Sie so freundlich, das Fenster zu schließen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leider können wir Ihr Angebot nicht annehmen.» یعنې «له بده مرغه ستاسو وړاندیز نشو منلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Leider können wir Ihr Angebot nicht annehmen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «په ټول درناوي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bei allem respekt"
+      ]
+    }
+  ]
+}

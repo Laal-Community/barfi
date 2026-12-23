@@ -18,12 +18,17 @@ export function recordAnswer(s: SessionStats, ok: boolean, opts: { exam?: boolea
   return { stats, retry: !opts.exam && !!opts.question };
 }
 
+/** A Goethe practice exam is passed at 60%, like the Goethe-Zertifikat (other exams ask PASS_PERCENT). */
+export const GOETHE_PASS_PERCENT = 60;
+/** The pass mark of an exam item. */
+export const passPercentOf = (it: PathItem) => (it.kind === "exam" && it.scope === "goethe" ? GOETHE_PASS_PERCENT : PASS_PERCENT);
+
 export interface Outcome { passed: boolean; accuracy: number; earned: number; extra: string[] }
 
 /** What finishing a session earns: XP (less for a replay), exams need PASS_PERCENT, a clean review opens its unit, a jump opens its section. */
 export function sessionOutcome(it: PathItem, s: SessionStats, opts: { alreadyDone: boolean; unitLessons: string[] }): Outcome {
   const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
-  const passed = it.kind !== "exam" || accuracy >= PASS_PERCENT;
+  const passed = it.kind !== "exam" || accuracy >= passPercentOf(it);
   if (!passed) return { passed, accuracy, earned: 0, extra: [] };
   const earned = opts.alreadyDone ? XP.replay : XP[it.kind];
   // A clean review opens its unit's lessons; a passed jump exam marks everything it skipped as passed.

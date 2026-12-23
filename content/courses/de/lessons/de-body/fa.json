@@ -1,0 +1,116 @@
+{
+  "title": "اعضای بدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اعضای بدن با آرتیکل. برای درد بگو: ... tut weh (درد می‌کند).",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "der Kopf",
+      "meaning": "سر",
+      "plural": "die Köpfe"
+    },
+    {
+      "emoji": "✋",
+      "term": "die Hand",
+      "meaning": "دست",
+      "plural": "die Hände"
+    },
+    {
+      "emoji": "👁️",
+      "term": "das Auge",
+      "meaning": "چشم",
+      "plural": "die Augen"
+    },
+    {
+      "emoji": "🫃",
+      "term": "der Bauch",
+      "meaning": "شکم",
+      "plural": "die Bäuche"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe zwei Hände.",
+          "meaning": "من دو دست دارم."
+        },
+        {
+          "text": "Mein Kopf tut weh.",
+          "meaning": "سرم درد می‌کند."
+        },
+        {
+          "text": "Aida hat braune Augen.",
+          "meaning": "آیدا چشمان قهوه‌ای دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Kopf» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دست",
+      "سر",
+      "چشم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دست» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Auge",
+        "die Hand",
+        "der Bauch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Bauch",
+      "options": [
+        "شکم",
+        "سر",
+        "دست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Hände.» یعنی «سرم درد می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe zwei Hände.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aida hat braune Augen.» یعنی «آیدا چشمان قهوه‌ای دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Aida hat braune Augen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «چشم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das auge"
+      ]
+    }
+  ]
+}

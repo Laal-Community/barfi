@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: نظر، دلیل و پیشنهاد",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Meiner Meinung nach",
+        "به نظر من"
+      ],
+      [
+        "weil",
+        "چون، زیرا"
+      ],
+      [
+        "der Vorschlag",
+        "پیشنهاد"
+      ],
+      [
+        "Ich bin dafür",
+        "من موافقش هستم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «شنبه با هم آشپزی کنیم؟»",
+    "order": [
+      "Wollen",
+      "wir",
+      "am",
+      "Samstag",
+      "zusammen",
+      "kochen?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Ich bin dafür» یعنی چه؟",
+      "speak": "Ich bin dafür",
+      "options": [
+        "من مخالفش هستم",
+        "من موافقش هستم",
+        "فکر می‌کنم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فکر می‌کنم» به آلمانی کدام است؟",
+      "options": [
+        "Meiner Meinung nach",
+        "Ich glaube",
+        "Ich bin dagegen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«obwohl» یعنی چه؟",
+      "speak": "obwohl",
+      "options": [
+        "با وجودی که",
+        "که (حرف ربط)",
+        "زیرا (فعل جای دوم)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زیرا (فعل جای دوم)» به آلمانی کدام است؟",
+      "options": [
+        "weil",
+        "denn",
+        "dass"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Wie wäre es mit ...?» یعنی چه؟",
+      "speak": "Wie wäre es mit ...?",
+      "options": [
+        "نظرت دربارهٔ ... چیست؟",
+        "فکر خوبی است!",
+        "برایم مناسب نیست."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برایم مناسب نیست.» به آلمانی کدام است؟",
+      "options": [
+        "der Vorschlag",
+        "Das passt mir nicht.",
+        "Gute Idee!"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie wäre es mit einem Picknick in Paghman?» یعنی «نظرت دربارهٔ یک میله در پغمان چیست؟».",
+      "speak": "Wie wäre es mit einem Picknick in Paghman?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meiner Meinung nach ist das zu teuer.» یعنی «فکر می‌کنم حق با توست.».",
+      "speak": "Meiner Meinung nach ist das zu teuer.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «چون، زیرا»",
+      "answer": [
+        "weil"
+      ]
+    }
+  ]
+}

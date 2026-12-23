@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: شهر و خدمات",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Post",
+        "پسته‌خانه"
+      ],
+      [
+        "die Schule",
+        "مکتب"
+      ],
+      [
+        "in",
+        "در (داخل)"
+      ],
+      [
+        "die Briefmarke",
+        "تکت پستی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «کتاب روی میز است.»",
+    "order": [
+      "Das",
+      "Buch",
+      "liegt",
+      "auf",
+      "dem",
+      "Tisch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Briefmarke» یعنی چه؟",
+      "speak": "die Briefmarke",
+      "options": [
+        "تکت پستی",
+        "بانک",
+        "پولیس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پولیس» به آلمانی کدام است؟",
+      "options": [
+        "die Post",
+        "die Polizei",
+        "die Bank"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Supermarkt» یعنی چه؟",
+      "speak": "der Supermarkt",
+      "options": [
+        "شفاخانه",
+        "ایستگاه ریل",
+        "سوپرمارکیت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ایستگاه ریل» به آلمانی کدام است؟",
+      "options": [
+        "die Schule",
+        "der Bahnhof",
+        "das Krankenhaus"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«auf» یعنی چه؟",
+      "speak": "auf",
+      "options": [
+        "زیر",
+        "روی",
+        "در خانه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در خانه» به آلمانی کدام است؟",
+      "options": [
+        "im Haus",
+        "in",
+        "unter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Katze ist unter dem Bett.» یعنی «پشک زیر بستر است.».",
+      "speak": "Die Katze ist unter dem Bett.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche eine Briefmarke.» یعنی «من در بانک حساب دارم.».",
+      "speak": "Ich brauche eine Briefmarke.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «مکتب»",
+      "answer": [
+        "die schule"
+      ]
+    }
+  ]
+}

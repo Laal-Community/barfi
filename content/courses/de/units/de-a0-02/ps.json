@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: توري له J تر R",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "J – Junge",
+        "J (یوت): هلک"
+      ],
+      [
+        "M – Milch",
+        "M (اِم): شیدې"
+      ],
+      [
+        "P – Pass",
+        "P (پې): پاسپورټ"
+      ],
+      [
+        "K – Katze",
+        "K (کا): پیشو"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «Q لکه Qualität (کیفیت).»",
+    "order": [
+      "Q",
+      "wie",
+      "Qualität."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«K – Katze» څه مانا لري؟",
+      "speak": "K – Katze",
+      "options": [
+        "L (اِل): څراغ",
+        "K (کا): قهوه",
+        "K (کا): پیشو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«K (کا): قهوه» په الماني کوم دی؟",
+      "options": [
+        "J – Junge",
+        "K – Kaffee",
+        "L – Lampe"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N – Name» څه مانا لري؟",
+      "speak": "N – Name",
+      "options": [
+        "N (اِن): نوم",
+        "O (اُ): مالټه",
+        "M (اِم): مور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M (اِم): مور» په الماني کوم دی؟",
+      "options": [
+        "M – Mutter",
+        "M – Milch",
+        "O – Orange"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q – Qualität» څه مانا لري؟",
+      "speak": "Q – Qualität",
+      "options": [
+        "R (اِر): ګلاب",
+        "R (اِر): باران",
+        "Q (کو): کیفیت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R (اِر): باران» په الماني کوم دی؟",
+      "options": [
+        "P – Pass",
+        "R – Rose",
+        "R – Regen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Rose ist rot.» یعنې «ګلاب سور دی.».",
+      "speak": "Die Rose ist rot.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«J wie Junge.» یعنې «پیشو دلته ده.».",
+      "speak": "J wie Junge.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «M (اِم): شیدې»",
+      "answer": [
+        "m – milch"
+      ]
+    }
+  ]
+}

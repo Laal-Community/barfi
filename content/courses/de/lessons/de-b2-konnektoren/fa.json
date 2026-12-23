@@ -1,0 +1,112 @@
+{
+  "title": "trotzdem، deshalb، je ... desto",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "trotzdem و deshalb جای اول را می‌گیرند و فعل فوراً بعدشان می‌آید. je + صفت تفضیلی (فعل در آخر)، desto + صفت تفضیلی (فعل بعدش).",
+  "concept": [
+    {
+      "emoji": "💪",
+      "term": "trotzdem",
+      "meaning": "با این حال"
+    },
+    {
+      "emoji": "➡️",
+      "term": "deshalb",
+      "meaning": "به همین دلیل"
+    },
+    {
+      "emoji": "📏",
+      "term": "je ... desto",
+      "meaning": "هر چه ... بیشتر، ... بیشتر"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "zwar ... aber",
+      "meaning": "درست است که ... اما"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Es war kalt, trotzdem gingen wir schwimmen.",
+          "meaning": "هوا سرد بود، با این حال شنا رفتیم."
+        },
+        {
+          "text": "Je mehr du übst, desto besser sprichst du.",
+          "meaning": "هر چه بیشتر تمرین کنی، بهتر حرف می‌زنی."
+        },
+        {
+          "text": "Ich war müde, deshalb bin ich früh gegangen.",
+          "meaning": "خسته بودم، به همین دلیل زود رفتم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«trotzdem» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "به همین دلیل",
+      "با این حال",
+      "هر چه ... بیشتر، ... بیشتر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به همین دلیل» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "je ... desto",
+        "zwar ... aber",
+        "deshalb"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "zwar ... aber",
+      "options": [
+        "با این حال",
+        "به همین دلیل",
+        "درست است که ... اما"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es war kalt, trotzdem gingen wir schwimmen.» یعنی «هر چه بیشتر تمرین کنی، بهتر حرف می‌زنی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Es war kalt, trotzdem gingen wir schwimmen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich war müde, deshalb bin ich früh gegangen.» یعنی «خسته بودم، به همین دلیل زود رفتم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich war müde, deshalb bin ich früh gegangen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «هر چه ... بیشتر، ... بیشتر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "je ... desto"
+      ]
+    }
+  ]
+}

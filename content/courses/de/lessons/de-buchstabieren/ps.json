@@ -1,0 +1,113 @@
+{
+  "title": "د نوم هجې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "خپل نوم توري په توري ووایه. که دې پوه نه شوې، ووایه «Wie bitte?». د تورو لپاره کولای شې «A wie Apfel» ووایې.",
+  "concept": [
+    {
+      "emoji": "📛",
+      "term": "der Name",
+      "meaning": "نوم",
+      "plural": "die Namen"
+    },
+    {
+      "emoji": "🔤",
+      "term": "buchstabieren",
+      "meaning": "هجې کول"
+    },
+    {
+      "emoji": "❓",
+      "term": "Wie bitte?",
+      "meaning": "بښنه، څه مو وویل؟"
+    },
+    {
+      "emoji": "✏️",
+      "term": "schreiben",
+      "meaning": "لیکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wie schreibt man das?",
+          "meaning": "دا څنګه لیکل کېږي؟"
+        },
+        {
+          "text": "Mein Name ist Zahra.",
+          "meaning": "زما نوم زهرا دی."
+        },
+        {
+          "text": "Z – A – H – R – A.",
+          "meaning": "ز – آ – ها – اِر – آ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Name» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هجې کول",
+      "نوم",
+      "بښنه، څه مو وویل؟"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هجې کول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Wie bitte?",
+        "buchstabieren",
+        "schreiben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "schreiben",
+      "options": [
+        "نوم",
+        "هجې کول",
+        "لیکل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie schreibt man das?» یعنې «زما نوم زهرا دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie schreibt man das?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Z – A – H – R – A.» یعنې «ز – آ – ها – اِر – آ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Z – A – H – R – A.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بښنه، څه مو وویل؟»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "wie bitte?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "مال من، مال تو",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "mein یعنی «مال من» و dein یعنی «مال تو». با اسم die و با جمع، e می‌گیرد: mein Bruder، meine Schwester، meine Eltern.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "mein",
+      "meaning": "مال من"
+    },
+    {
+      "emoji": "🙋‍♀️",
+      "term": "meine",
+      "meaning": "مال من (با die)"
+    },
+    {
+      "emoji": "👉",
+      "term": "dein",
+      "meaning": "مال تو"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "die Familie",
+      "meaning": "خانواده",
+      "plural": "die Familien"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Meine Familie ist groß.",
+          "meaning": "خانوادهٔ من بزرگ است."
+        },
+        {
+          "text": "Wo ist dein Vater?",
+          "meaning": "پدرت کجاست؟"
+        },
+        {
+          "text": "Mein Onkel wohnt in Hamburg.",
+          "meaning": "کاکایم در هامبورگ زندگی می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mein» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مال من",
+      "مال من (با die)",
+      "مال تو"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مال من (با die)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "meine",
+        "dein",
+        "die Familie"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Familie",
+      "options": [
+        "مال من",
+        "مال من (با die)",
+        "خانواده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Familie ist groß.» یعنی «پدرت کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Meine Familie ist groß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Onkel wohnt in Hamburg.» یعنی «کاکایم در هامبورگ زندگی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Onkel wohnt in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «مال تو»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dein"
+      ]
+    }
+  ]
+}

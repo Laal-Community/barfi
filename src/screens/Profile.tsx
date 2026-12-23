@@ -20,7 +20,7 @@ import { CARD_TEXT } from "../share/text";
 import { doneTracks } from "../share/milestones";
 import { ResetConfirm } from "../components/ResetUndo";
 import { useBack } from "../lib/back";
-import { listVoices, say, canSpeak, type Voice } from "../lib/speech";
+import { listVoices, say, canSpeak, speechLangFor, type Voice } from "../lib/speech";
 import { FriendStreaksLine } from "../components/FriendStreaks";
 import { guideFor } from "../guides";
 import { characters, groupOf, img, getOutline, COURSE_IDS } from "../content";
@@ -155,7 +155,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
   const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + doneTracks(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
   const stats = achievementStats(s);
   // The "why" the learner gave, in the words of their course (the alphabet counts as English's first part).
-  const reasonList = s.course === "code" ? (t.onb.reasons as [string, string][]) : t.whyBy[s.course as "en" | "ds" | "abc"]?.reasons ?? (t.onb.reasons as [string, string][]);
+  const reasonList = s.course === "code" ? (t.onb.reasons as [string, string][]) : t.whyBy[s.course as "en" | "de" | "abc"]?.reasons ?? (t.onb.reasons as [string, string][]);
   const reason = reasonList[s.profile?.reason ?? 3];
   const box = (ic: IconName | string, val: number, label: string, cls: string) => (
     <div className={`card stat-box ${cls}`}>{ic.length > 2 ? <Icon name={ic as IconName} /> : <span className="emoji-ic">{ic}</span>}<strong><CountUp value={val} from={0} /></strong><span>{label}</span></div>
@@ -518,13 +518,13 @@ function Backup() {
   );
 }
 
-/** The English reading voice: every English voice the phone or browser offers, the choice kept on this device. */
+/** The reading voice: every voice the phone or browser offers in the course's language (English or German), the choice kept on this device. */
 function VoicePicker() {
-  const t = useT(), voice = useStore((s) => s.voice ?? ""), setVoice = useStore((s) => s.setVoice);
+  const t = useT(), voice = useStore((s) => s.voice ?? ""), setVoice = useStore((s) => s.setVoice), course = useStore((s) => s.course);
   const [voices, setVoices] = useState<Voice[] | null>(null);
-  useEffect(() => { let on = true; void listVoices().then((v) => on && setVoices(v)); return () => { on = false; }; }, []);
+  useEffect(() => { let on = true; void listVoices(speechLangFor(course)).then((v) => on && setVoices(v)); return () => { on = false; }; }, [course]);
   if (!voices || voices.length < 1 || !canSpeak()) return null;
-  const pick = (id: string) => { setVoice(id); say(t.voiceSample, "en-US"); };
+  const pick = (id: string) => { setVoice(id); say(t.voiceSample, speechLangFor(course)); };
   return <>
     <h3 className="sub-title">{t.voiceTitle}</h3>
     <p className="hint-line">{t.voiceHint}</p>

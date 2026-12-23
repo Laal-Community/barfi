@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۱۱ تر ۲۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "elf (۱۱) او zwölf (۱۲) ځانګړې دي. له ۱۳ وروسته: شمېره + zehn، لکه dreizehn (۱۳)، vierzehn (۱۴). ۲۰ کېږي zwanzig.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "elf",
+      "meaning": "یوولس"
+    },
+    {
+      "emoji": "🔢",
+      "term": "zwölf",
+      "meaning": "دولس"
+    },
+    {
+      "emoji": "⭐",
+      "term": "fünfzehn",
+      "meaning": "پنځلس"
+    },
+    {
+      "emoji": "🎯",
+      "term": "zwanzig",
+      "meaning": "شل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin vierzehn Jahre alt.",
+          "meaning": "زه څوارلس کلن یم."
+        },
+        {
+          "text": "In der Klasse sind zwanzig Schüler.",
+          "meaning": "په ټولګي کې شل زده‌کوونکي دي."
+        },
+        {
+          "text": "Mein Bruder ist zwölf.",
+          "meaning": "ورور مې دولس کلن دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elf» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دولس",
+      "پنځلس",
+      "یوولس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دولس» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "fünfzehn",
+        "zwanzig",
+        "zwölf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "zwanzig",
+      "options": [
+        "یوولس",
+        "شل",
+        "دولس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin vierzehn Jahre alt.» یعنې «په ټولګي کې شل زده‌کوونکي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin vierzehn Jahre alt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Bruder ist zwölf.» یعنې «ورور مې دولس کلن دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Bruder ist zwölf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پنځلس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fünfzehn"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "ښي، کیڼ، نېغ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لار وپوښته او وښیه. له Sie سره فعل لومړی راځي: Gehen Sie geradeaus.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "rechts",
+      "meaning": "ښي"
+    },
+    {
+      "emoji": "👈",
+      "term": "links",
+      "meaning": "کیڼ"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "geradeaus",
+      "meaning": "نېغ"
+    },
+    {
+      "emoji": "📐",
+      "term": "die Ecke",
+      "meaning": "کونج",
+      "plural": "die Ecken"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Gehen Sie bitte geradeaus.",
+          "meaning": "مهرباني وکړئ نېغ لاړ شئ."
+        },
+        {
+          "text": "Dann gehen Sie links.",
+          "meaning": "بیا کیڼ لوري ته لاړ شئ."
+        },
+        {
+          "text": "Die Apotheke ist an der Ecke.",
+          "meaning": "درملتون په کونج کې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«rechts» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کیڼ",
+      "ښي",
+      "نېغ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیڼ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "geradeaus",
+        "die Ecke",
+        "links"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Ecke",
+      "options": [
+        "ښي",
+        "کونج",
+        "کیڼ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gehen Sie bitte geradeaus.» یعنې «بیا کیڼ لوري ته لاړ شئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gehen Sie bitte geradeaus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Apotheke ist an der Ecke.» یعنې «درملتون په کونج کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Apotheke ist an der Ecke.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نېغ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "geradeaus"
+      ]
+    }
+  ]
+}

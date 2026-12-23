@@ -9,9 +9,12 @@ import { fd } from "../lib/text";
 import { haptic } from "../lib/haptics";
 import { useEnter, type StepProps } from "./common";
 import { attachSwipe } from "../lib/swipe";
+import { ConceptTerm } from "../components/DeText";
+import { withPlural } from "../lib/german";
+import type { Lesson } from "../content/schema";
 
-export function FlashStep({ id, front, back, english, frame, onNext, onRate, index, total }: StepProps & {
-  id: string; front: string; back: string; english?: boolean; onRate(g: Grade): void; index: number; total: number;
+export function FlashStep({ id, front, back, english, concept, frame, onNext, onRate, index, total }: StepProps & {
+  id: string; front: string; back: string; english?: boolean; concept?: Lesson["concept"][number]; onRate(g: Grade): void; index: number; total: number;
 }) {
   const t = useT();
   const card = useStore((s) => s.srs?.[id]);
@@ -39,13 +42,13 @@ export function FlashStep({ id, front, back, english, frame, onNext, onRate, ind
       <button type="button" ref={cardRef} className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => { setFlipped((f) => !f); if (english) say(front); }} aria-label={english ? `${t.flip} · ${t.tapToListen}` : t.flip} data-say={english ? "" : undefined} aria-pressed={flipped}>
         <span className="face front">
           <span className={`fc-chip ${!card ? "new" : ""}`}>{state}</span>
-          <span className="fc-term" dir={english ? "ltr" : "auto"}>{front}</span>
+          <span className="fc-term" dir={english ? "ltr" : "auto"}>{concept ? <ConceptTerm c={concept} german /> : front}</span>
           <small className="fc-hint">{t.tapToFlip}</small>
         </span>
         <span className="face back">
           {emoji && <span className="fc-emoji" aria-hidden="true">{emoji}</span>}
           <span className="fc-meaning" dir="auto">{meaning}</span>
-          <small className="fc-term-small" dir={english ? "ltr" : "auto"}>{front}</small>
+          <small className="fc-term-small" dir={english ? "ltr" : "auto"}>{concept ? withPlural(concept) : front}</small>
         </span>
       </button>
     </>,

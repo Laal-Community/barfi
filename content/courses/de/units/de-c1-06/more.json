@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Die Ergebnisse der Studie sind eindeutig.",
+      "meaning": {
+        "fa": "نتیجه‌های این تحقیق روشن هستند.",
+        "ps": "د دې مطالعې پایلې روښانه دي."
+      },
+      "wrong": [
+        "Die Ergebnisse der Studie ist eindeutig.",
+        "Die Ergebnisse des Studie sind eindeutig."
+      ]
+    },
+    {
+      "text": "Falschmeldungen verbreiten sich besonders schnell.",
+      "meaning": {
+        "fa": "خبرهای جعلی خیلی زود پخش می‌شوند.",
+        "ps": "دروغجن خبرونه په ځانګړي ډول ژر خپرېږي."
+      },
+      "wrong": [
+        "Falschmeldungen verbreitet sich besonders schnell.",
+        "Falschmeldungen verbreiten sie besonders schnell."
+      ]
+    },
+    {
+      "text": "Wir tragen Verantwortung für unsere Umwelt.",
+      "meaning": {
+        "fa": "ما در برابر محیط زیست خود مسئولیت داریم.",
+        "ps": "موږ د خپل چاپېریال په وړاندې مسؤلیت لرو."
+      },
+      "wrong": [
+        "Wir tragen Verantwortung für unserer Umwelt.",
+        "Wir trägt Verantwortung für unsere Umwelt."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Eine neue Studie untersucht, wie junge Menschen Nachrichten konsumieren.",
+      "Die meisten informieren sich vor allem über soziale Medien.",
+      "Die Forscherinnen betonen, dass viele Befragte Falschmeldungen kaum erkennen.",
+      "Sie fordern deshalb, Medienkompetenz früh in der Schule zu fördern.",
+      "Ob das allein genügt, lassen sie allerdings offen."
+    ],
+    "questions": [
+      {
+        "prompt": "Worüber informieren sich die meisten jungen Menschen?",
+        "options": [
+          "Über Zeitungen",
+          "Über soziale Medien",
+          "Über das Radio"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was fordern die Forscherinnen?",
+        "options": [
+          "Medienkompetenz in der Schule zu fördern",
+          "Soziale Medien zu verbieten",
+          "Mehr Zeitungen zu drucken"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was bleibt am Ende offen?",
+        "options": [
+          "Ob die Maßnahme allein genügt",
+          "Wer die Studie bezahlt hat",
+          "Wie alt die Befragten sind"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

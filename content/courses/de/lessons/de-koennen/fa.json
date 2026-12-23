@@ -1,0 +1,112 @@
+{
+  "title": "می‌توانم: können",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "können فعل کمکی است: خودش جای دوم است و فعل اصلی به آخر جمله می‌رود: Ich kann gut schwimmen. ich kann، du kannst، er kann.",
+  "concept": [
+    {
+      "emoji": "💪",
+      "term": "können",
+      "meaning": "توانستن"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "sprechen",
+      "meaning": "حرف زدن"
+    },
+    {
+      "emoji": "🏊",
+      "term": "schwimmen",
+      "meaning": "شنا کردن"
+    },
+    {
+      "emoji": "🚗",
+      "term": "Auto fahren",
+      "meaning": "موتر راندن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich kann Deutsch sprechen.",
+          "meaning": "من می‌توانم آلمانی حرف بزنم."
+        },
+        {
+          "text": "Kannst du schwimmen?",
+          "meaning": "می‌توانی شنا کنی؟"
+        },
+        {
+          "text": "Zaid kann gut Auto fahren.",
+          "meaning": "زید خوب موتر می‌راند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«können» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "حرف زدن",
+      "توانستن",
+      "شنا کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«حرف زدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sprechen",
+        "schwimmen",
+        "Auto fahren"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Auto fahren",
+      "options": [
+        "موتر راندن",
+        "توانستن",
+        "حرف زدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich kann Deutsch sprechen.» یعنی «می‌توانی شنا کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich kann Deutsch sprechen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid kann gut Auto fahren.» یعنی «زید خوب موتر می‌راند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid kann gut Auto fahren.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شنا کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "schwimmen"
+      ]
+    }
+  ]
+}

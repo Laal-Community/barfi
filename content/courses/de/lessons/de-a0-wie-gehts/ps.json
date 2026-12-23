@@ -1,0 +1,112 @@
+{
+  "title": "څنګه یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Wie geht's? یعنې څنګه یې. ځواب ورکړه: gut (ښه) یا nicht so gut (دومره ښه نه). Und dir? یعنې ته څنګه یې؟",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Wie geht's?",
+      "meaning": "څنګه یې؟"
+    },
+    {
+      "emoji": "😊",
+      "term": "gut",
+      "meaning": "ښه"
+    },
+    {
+      "emoji": "😞",
+      "term": "schlecht",
+      "meaning": "بد"
+    },
+    {
+      "emoji": "😐",
+      "term": "nicht so gut",
+      "meaning": "دومره ښه نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wie geht's dir, Farid?",
+          "meaning": "فریده، څنګه یې؟"
+        },
+        {
+          "text": "Mir geht es gut, danke.",
+          "meaning": "زه ښه یم، مننه."
+        },
+        {
+          "text": "Und dir?",
+          "meaning": "او ته؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Wie geht's?» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څنګه یې؟",
+      "ښه",
+      "بد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "schlecht",
+        "gut",
+        "nicht so gut"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "nicht so gut",
+      "options": [
+        "دومره ښه نه",
+        "څنګه یې؟",
+        "ښه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie geht's dir, Farid?» یعنې «زه ښه یم، مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie geht's dir, Farid?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Und dir?» یعنې «او ته؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Und dir?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بد»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "schlecht"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "د بهرنیانو اداره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په die Ausländerbehörde کې د اوسېدو اجازه (der Aufenthaltstitel) غځوې. له lassen سره وایې چې کار بل څوک درته کوي؛ lassen دویم ځای کې دی او مصدر پای ته ځي: Ich lasse meinen Aufenthaltstitel verlängern.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "die Ausländerbehörde",
+      "meaning": "د بهرنیانو اداره"
+    },
+    {
+      "emoji": "🪪",
+      "term": "der Aufenthaltstitel",
+      "meaning": "د اوسېدو اجازه"
+    },
+    {
+      "emoji": "⏳",
+      "term": "verlängern",
+      "meaning": "غځول"
+    },
+    {
+      "emoji": "📑",
+      "term": "die Unterlagen",
+      "meaning": "اسناد او مدارک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mein Aufenthaltstitel läuft im Mai ab.",
+          "meaning": "زما د اوسېدو اجازه د می په میاشت کې پای ته رسي."
+        },
+        {
+          "text": "Ich möchte meinen Aufenthaltstitel verlängern lassen.",
+          "meaning": "غواړم د اوسېدو اجازه مې وغځول شي."
+        },
+        {
+          "text": "Welche Unterlagen muss ich mitbringen?",
+          "meaning": "کوم اسناد باید له ځان سره راوړم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Ausländerbehörde» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د اوسېدو اجازه",
+      "د بهرنیانو اداره",
+      "غځول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د اوسېدو اجازه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Aufenthaltstitel",
+        "verlängern",
+        "die Unterlagen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Unterlagen",
+      "options": [
+        "اسناد او مدارک",
+        "د بهرنیانو اداره",
+        "د اوسېدو اجازه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Aufenthaltstitel läuft im Mai ab.» یعنې «غواړم د اوسېدو اجازه مې وغځول شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Aufenthaltstitel läuft im Mai ab.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Welche Unterlagen muss ich mitbringen?» یعنې «کوم اسناد باید له ځان سره راوړم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Welche Unterlagen muss ich mitbringen?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «غځول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "verlängern"
+      ]
+    }
+  ]
+}

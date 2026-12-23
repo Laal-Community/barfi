@@ -1,0 +1,114 @@
+{
+  "title": "ټکنالوژي او اړیکې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټکنالوژۍ د سنجولو لپاره: Einerseits ..., andererseits ... او die Vor- und Nachteile (ګټې او زیانونه). له einerseits وروسته فعل سمدستي راځي.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "die künstliche Intelligenz",
+      "meaning": "مصنوعي ځیرکتیا"
+    },
+    {
+      "emoji": "🔒",
+      "term": "der Datenschutz",
+      "meaning": "د معلوماتو ساتنه"
+    },
+    {
+      "emoji": "📱",
+      "term": "die sozialen Medien",
+      "meaning": "ټولنیزې رسنۍ",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "⚖️",
+      "term": "der Nachteil",
+      "meaning": "زیان",
+      "plural": "die Nachteile"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Einerseits ist das Handy praktisch, andererseits lenkt es ab.",
+          "meaning": "له یوې خوا ګرځنده ټیلیفون ګټور دی، له بلې خوا پام اړوي."
+        },
+        {
+          "text": "Datenschutz ist mir sehr wichtig.",
+          "meaning": "د معلوماتو ساتنه راته ډېره مهمه ده."
+        },
+        {
+          "text": "Künstliche Intelligenz verändert die Arbeitswelt.",
+          "meaning": "مصنوعي ځیرکتیا د کار نړۍ بدلوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die künstliche Intelligenz» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د معلوماتو ساتنه",
+      "ټولنیزې رسنۍ",
+      "مصنوعي ځیرکتیا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د معلوماتو ساتنه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die sozialen Medien",
+        "der Datenschutz",
+        "der Nachteil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Nachteil",
+      "options": [
+        "زیان",
+        "مصنوعي ځیرکتیا",
+        "د معلوماتو ساتنه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Einerseits ist das Handy praktisch, andererseits lenkt es ab.» یعنې «د معلوماتو ساتنه راته ډېره مهمه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Einerseits ist das Handy praktisch, andererseits lenkt es ab.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Künstliche Intelligenz verändert die Arbeitswelt.» یعنې «مصنوعي ځیرکتیا د کار نړۍ بدلوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Künstliche Intelligenz verändert die Arbeitswelt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ټولنیزې رسنۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die sozialen medien"
+      ]
+    }
+  ]
+}

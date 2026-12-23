@@ -1,0 +1,112 @@
+{
+  "title": "در بانک: باز کردن حساب",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Konto یعنی حساب بانکی. ein Konto eröffnen = حساب باز کردن (Akkusativ: ein Konto، einen Termin). abheben جدا می‌شود: Ich hebe Geld ab. برای فرستادن پول به حساب کسی: überweisen.",
+  "concept": [
+    {
+      "emoji": "🏦",
+      "term": "das Konto",
+      "meaning": "حساب بانکی"
+    },
+    {
+      "emoji": "🆕",
+      "term": "eröffnen",
+      "meaning": "باز کردن (حساب)"
+    },
+    {
+      "emoji": "🏧",
+      "term": "der Geldautomat",
+      "meaning": "ماشین پول (ATM)"
+    },
+    {
+      "emoji": "💸",
+      "term": "überweisen",
+      "meaning": "انتقال دادن پول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich möchte ein Konto eröffnen.",
+          "meaning": "می‌خواهم یک حساب باز کنم."
+        },
+        {
+          "text": "Wo ist der nächste Geldautomat?",
+          "meaning": "نزدیک‌ترین ماشین پول کجاست؟"
+        },
+        {
+          "text": "Ich überweise die Miete jeden Monat.",
+          "meaning": "کرایه را هر ماه انتقال می‌دهم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Konto» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باز کردن (حساب)",
+      "حساب بانکی",
+      "ماشین پول (ATM)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باز کردن (حساب)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Geldautomat",
+        "überweisen",
+        "eröffnen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "überweisen",
+      "options": [
+        "حساب بانکی",
+        "انتقال دادن پول",
+        "باز کردن (حساب)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte ein Konto eröffnen.» یعنی «نزدیک‌ترین ماشین پول کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich möchte ein Konto eröffnen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich überweise die Miete jeden Monat.» یعنی «کرایه را هر ماه انتقال می‌دهم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich überweise die Miete jeden Monat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ماشین پول (ATM)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der geldautomat"
+      ]
+    }
+  ]
+}

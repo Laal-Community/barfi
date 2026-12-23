@@ -1,0 +1,116 @@
+{
+  "title": "د ښوونځي مضمونونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د مضمونونو نومونه معمولاً پرته له حرف تعریف راځي: Ich lerne Mathematik. Mein Lieblingsfach ist ... یعنې «زما خوښ مضمون ... دی».",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "Mathematik",
+      "meaning": "ریاضي",
+      "article": "die"
+    },
+    {
+      "emoji": "🔬",
+      "term": "Biologie",
+      "meaning": "بیولوژي",
+      "article": "die"
+    },
+    {
+      "emoji": "🇬🇧",
+      "term": "Englisch",
+      "meaning": "انګلیسي ژبه",
+      "article": "das"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Deutsch",
+      "meaning": "جرمني ژبه",
+      "article": "das"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich lerne gern Deutsch.",
+          "meaning": "زه جرمني په مینه زده کوم."
+        },
+        {
+          "text": "Mathematik ist nicht schwer.",
+          "meaning": "ریاضي سخته نه ده."
+        },
+        {
+          "text": "Mein Lieblingsfach ist Biologie.",
+          "meaning": "زما خوښ مضمون بیولوژي ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mathematik» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بیولوژي",
+      "ریاضي",
+      "انګلیسي ژبه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیولوژي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Englisch",
+        "Biologie",
+        "Deutsch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Deutsch",
+      "options": [
+        "ریاضي",
+        "بیولوژي",
+        "جرمني ژبه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne gern Deutsch.» یعنې «ریاضي سخته نه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich lerne gern Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Lieblingsfach ist Biologie.» یعنې «زما خوښ مضمون بیولوژي ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Lieblingsfach ist Biologie.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «انګلیسي ژبه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "englisch"
+      ]
+    }
+  ]
+}

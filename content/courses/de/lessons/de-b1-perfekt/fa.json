@@ -1,0 +1,113 @@
+{
+  "title": "Perfekt: با haben یا sein",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Perfekt = haben یا sein + Partizip II در آخر جمله. فعل‌های حرکت و تغییر حالت (fahren، kommen، umziehen) با sein می‌آیند، بقیه با haben.",
+  "concept": [
+    {
+      "emoji": "✈️",
+      "term": "Ich bin gereist",
+      "meaning": "سفر کرده‌ام"
+    },
+    {
+      "emoji": "📚",
+      "term": "Ich habe gelernt",
+      "meaning": "یاد گرفته‌ام"
+    },
+    {
+      "emoji": "📦",
+      "term": "umziehen",
+      "meaning": "کوچ کردن، خانه عوض کردن"
+    },
+    {
+      "emoji": "🎓",
+      "term": "die Erfahrung",
+      "meaning": "تجربه",
+      "plural": "die Erfahrungen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin nach Berlin gefahren.",
+          "meaning": "من به برلین رفتم."
+        },
+        {
+          "text": "Farid hat in Herat studiert.",
+          "meaning": "فرید در هرات تحصیل کرده است."
+        },
+        {
+          "text": "Wir sind letztes Jahr umgezogen.",
+          "meaning": "ما سال گذشته کوچ کردیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ich bin gereist» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سفر کرده‌ام",
+      "یاد گرفته‌ام",
+      "کوچ کردن، خانه عوض کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یاد گرفته‌ام» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "umziehen",
+        "die Erfahrung",
+        "Ich habe gelernt"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Erfahrung",
+      "options": [
+        "تجربه",
+        "سفر کرده‌ام",
+        "یاد گرفته‌ام"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin nach Berlin gefahren.» یعنی «فرید در هرات تحصیل کرده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin nach Berlin gefahren.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir sind letztes Jahr umgezogen.» یعنی «ما سال گذشته کوچ کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir sind letztes Jahr umgezogen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کوچ کردن، خانه عوض کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "umziehen"
+      ]
+    }
+  ]
+}

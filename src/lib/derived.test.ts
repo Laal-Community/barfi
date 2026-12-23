@@ -6,8 +6,8 @@ import { buildPractice, practiceCounts, courseQuestions, dueQuestionIds } from "
 import { recordInDeck } from "./srs";
 
 describe("derived exercises over every real lesson", () => {
-  for (const id of ["en", "code"] as const) for (const lang of ["fa", "ps"] as const) {
-    it(`${id}/${lang}: pairs are unique and English steps come from the lesson's phrases`, async () => {
+  for (const id of ["en", "de", "code"] as const) for (const lang of ["fa", "ps"] as const) {
+    it(`${id}/${lang}: pairs are unique and language steps (English, German) come from the lesson's phrases`, async () => {
       const c = await loadCourse(id, lang);
       for (const [lessonId, lesson] of Object.entries(c.lessons)) {
         const d = deriveExercises(lessonId, lesson, { english: !!c.speech, speech: true, speaking: true });
@@ -17,7 +17,7 @@ describe("derived exercises over every real lesson", () => {
             expect(new Set(x.pairs.map((p) => plain(p[0]))).size).toBe(x.pairs.length);
             expect(new Set(x.pairs.map((p) => plain(p[1]))).size).toBe(x.pairs.length);
           } else {
-            expect(id).toBe("en");
+            expect(["en", "de"]).toContain(id);
             expect(texts).toContain(x.phrase.text);
             if (x.kind === "arrange") {
               expect(arrangementCorrect(x.words, x.phrase.text)).toBe(true);

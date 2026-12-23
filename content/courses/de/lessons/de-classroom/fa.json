@@ -1,0 +1,116 @@
+{
+  "title": "در صنف",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چیزهای صنف را با der، die، das یاد بگیر. der Lehrer معلم مرد و die Lehrerin معلم زن است؛ پسوند ‑in شکل مؤنث می‌سازد.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "das Buch",
+      "meaning": "کتاب",
+      "plural": "die Bücher"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "der Kugelschreiber",
+      "meaning": "قلم",
+      "plural": "die Kugelschreiber"
+    },
+    {
+      "emoji": "🪑",
+      "term": "der Tisch",
+      "meaning": "میز",
+      "plural": "die Tische"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "die Lehrerin",
+      "meaning": "معلم (زن)",
+      "plural": "die Lehrerinnen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Buch ist auf dem Tisch.",
+          "meaning": "کتاب روی میز است."
+        },
+        {
+          "text": "Ich brauche einen Kugelschreiber.",
+          "meaning": "من یک قلم لازم دارم."
+        },
+        {
+          "text": "Die Lehrerin heißt Frau Nazari.",
+          "meaning": "نام معلم ما خانم نظری است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Buch» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتاب",
+      "قلم",
+      "میز"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قلم» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Tisch",
+        "die Lehrerin",
+        "der Kugelschreiber"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Lehrerin",
+      "options": [
+        "کتاب",
+        "قلم",
+        "معلم (زن)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist auf dem Tisch.» یعنی «من یک قلم لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Buch ist auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Lehrerin heißt Frau Nazari.» یعنی «نام معلم ما خانم نظری است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Lehrerin heißt Frau Nazari.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «میز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der tisch"
+      ]
+    }
+  ]
+}

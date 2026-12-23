@@ -1,0 +1,112 @@
+{
+  "title": "سلام او په مخه دې ښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Hallo د ټولو لپاره دی. Guten Morgen سهار ویل کېږي. Tschüss یعنې په مخه دې ښه (خپلمنځي).",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Hallo",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Guten Morgen",
+      "meaning": "سهار مو پخیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Tschüss",
+      "meaning": "په مخه دې ښه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Danke",
+      "meaning": "مننه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hallo, ich bin Aida.",
+          "meaning": "سلام، زه عایده یم."
+        },
+        {
+          "text": "Guten Morgen, Herr Zaid!",
+          "meaning": "سهار مو پخیر، ښاغلی زید!"
+        },
+        {
+          "text": "Danke und tschüss!",
+          "meaning": "مننه او په مخه دې ښه!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hallo» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سهار مو پخیر",
+      "سلام",
+      "په مخه دې ښه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سهار مو پخیر» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Tschüss",
+        "Danke",
+        "Guten Morgen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Danke",
+      "options": [
+        "مننه",
+        "سلام",
+        "سهار مو پخیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Aida.» یعنې «سهار مو پخیر، ښاغلی زید!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hallo, ich bin Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Danke und tschüss!» یعنې «مننه او په مخه دې ښه!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Danke und tschüss!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «په مخه دې ښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tschüss"
+      ]
+    }
+  ]
+}

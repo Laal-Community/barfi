@@ -1,0 +1,116 @@
+{
+  "title": "کار و آموزش",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دربارهٔ کار و درس گذشته‌ات با Perfekt حرف بزن: Ich habe eine Ausbildung gemacht. شغل با als می‌آید: Ich arbeite als Koch. die Stelle یعنی جای کار (وظیفه).",
+  "concept": [
+    {
+      "emoji": "🎓",
+      "term": "die Ausbildung",
+      "meaning": "آموزش مسلکی",
+      "plural": "die Ausbildungen"
+    },
+    {
+      "emoji": "💼",
+      "term": "die Stelle",
+      "meaning": "وظیفه",
+      "plural": "die Stellen"
+    },
+    {
+      "emoji": "💶",
+      "term": "das Gehalt",
+      "meaning": "معاش",
+      "plural": "die Gehälter"
+    },
+    {
+      "emoji": "📄",
+      "term": "die Bewerbung",
+      "meaning": "درخواست کار",
+      "plural": "die Bewerbungen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe in Kabul eine Ausbildung gemacht.",
+          "meaning": "من در کابل آموزش مسلکی دیده‌ام."
+        },
+        {
+          "text": "Ich habe drei Jahre als Koch gearbeitet.",
+          "meaning": "من سه سال به‌حیث آشپز کار کرده‌ام."
+        },
+        {
+          "text": "Ich suche eine neue Stelle.",
+          "meaning": "من دنبال وظیفهٔ نو هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Ausbildung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "وظیفه",
+      "معاش",
+      "آموزش مسلکی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وظیفه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Stelle",
+        "das Gehalt",
+        "die Bewerbung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Bewerbung",
+      "options": [
+        "آموزش مسلکی",
+        "وظیفه",
+        "درخواست کار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe in Kabul eine Ausbildung gemacht.» یعنی «من سه سال به‌حیث آشپز کار کرده‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe in Kabul eine Ausbildung gemacht.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich suche eine neue Stelle.» یعنی «من دنبال وظیفهٔ نو هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich suche eine neue Stelle.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «معاش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das gehalt"
+      ]
+    }
+  ]
+}

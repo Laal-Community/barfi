@@ -1,0 +1,119 @@
+{
+  "title": "ä، ö، ü او ß",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پر a، o او u دوه ټکي غږ بدلوي: ä د «اِ» په شان، ö او ü نوي غږونه دي. ß «اِس‌تسِت» د قوي «س» په شان دی.",
+  "concept": [
+    {
+      "emoji": "🧀",
+      "term": "ä – Käse",
+      "meaning": "ä: پنیر",
+      "article": "der"
+    },
+    {
+      "emoji": "🫒",
+      "term": "ö – Öl",
+      "meaning": "ö: تېل",
+      "plural": "die Öle",
+      "article": "das"
+    },
+    {
+      "emoji": "🚪",
+      "term": "ü – Tür",
+      "meaning": "ü: دروازه",
+      "plural": "die Türen",
+      "article": "die"
+    },
+    {
+      "emoji": "🛣️",
+      "term": "ß – Straße",
+      "meaning": "ß: سړک",
+      "plural": "die Straßen",
+      "article": "die"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Der Käse ist gut.",
+          "meaning": "پنیر ښه دی."
+        },
+        {
+          "text": "Die Tür ist zu.",
+          "meaning": "دروازه بنده ده."
+        },
+        {
+          "text": "Die Straße ist lang.",
+          "meaning": "سړک اوږد دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ä – Käse» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ä: پنیر",
+      "ö: تېل",
+      "ü: دروازه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ö: تېل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "ü – Tür",
+        "ö – Öl",
+        "ß – Straße"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "ß – Straße",
+      "options": [
+        "ä: پنیر",
+        "ß: سړک",
+        "ö: تېل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Käse ist gut.» یعنې «دروازه بنده ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Käse ist gut.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Straße ist lang.» یعنې «سړک اوږد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Straße ist lang.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ü: دروازه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ü – tür"
+      ]
+    }
+  ]
+}

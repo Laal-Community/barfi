@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: مثل اهل زبان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Schwein haben",
+        "خوش‌شانس بودن"
+      ],
+      [
+        "eine Entscheidung treffen",
+        "تصمیم گرفتن"
+      ],
+      [
+        "eine Frage stellen",
+        "سؤال کردن"
+      ],
+      [
+        "Tomaten auf den Augen haben",
+        "چیزی آشکار را ندیدن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «اجازه است از شما سؤالی بپرسم؟»",
+    "order": [
+      "Darf",
+      "ich",
+      "Ihnen",
+      "eine",
+      "Frage",
+      "stellen?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Tomaten auf den Augen haben» یعنی چه؟",
+      "speak": "Tomaten auf den Augen haben",
+      "options": [
+        "برای کسی آرزوی موفقیت کردن",
+        "از زیادی جزئیات، اصل را ندیدن",
+        "چیزی آشکار را ندیدن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از زیادی جزئیات، اصل را ندیدن» به آلمانی کدام است؟",
+      "options": [
+        "Schwein haben",
+        "jemandem die Daumen drücken",
+        "den Wald vor lauter Bäumen nicht sehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«in Betracht ziehen» یعنی چه؟",
+      "speak": "in Betracht ziehen",
+      "options": [
+        "در اختیار گذاشتن",
+        "انتقاد کردن",
+        "در نظر گرفتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انتقاد کردن» به آلمانی کدام است؟",
+      "options": [
+        "eine Entscheidung treffen",
+        "Kritik üben",
+        "zur Verfügung stellen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Rücksicht nehmen auf» یعنی چه؟",
+      "speak": "Rücksicht nehmen auf",
+      "options": [
+        "سهم گذاشتن",
+        "ملاحظهٔ ... را کردن",
+        "هدفی را دنبال کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هدفی را دنبال کردن» به آلمانی کدام است؟",
+      "options": [
+        "ein Ziel verfolgen",
+        "eine Frage stellen",
+        "einen Beitrag leisten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Jeder kann einen Beitrag leisten.» یعنی «هر کس می‌تواند سهمی بگذارد.».",
+      "speak": "Jeder kann einen Beitrag leisten.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mit dem Wetter hatten wir Schwein.» یعنی «برای امتحانت آرزوی موفقیت می‌کنم!».",
+      "speak": "Mit dem Wetter hatten wir Schwein.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «تصمیم گرفتن»",
+      "answer": [
+        "eine entscheidung treffen"
+      ]
+    }
+  ]
+}

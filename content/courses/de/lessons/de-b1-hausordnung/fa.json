@@ -1,0 +1,112 @@
+{
+  "title": "همسایه و مقررات ساختمان",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "die Hausordnung مقررات ساختمان است، مثلاً وقت آرامی (die Ruhezeit) از ساعت ۲۲ تا ۶. قانون را با man و dürfen یا müssen بگو: Man darf nach 22 Uhr keine laute Musik hören. Man muss den Müll trennen.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "die Hausordnung",
+      "meaning": "مقررات ساختمان"
+    },
+    {
+      "emoji": "🤫",
+      "term": "die Ruhezeit",
+      "meaning": "وقت آرامی"
+    },
+    {
+      "emoji": "♻️",
+      "term": "den Müll trennen",
+      "meaning": "جدا کردن خاکروبه"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "der Nachbar",
+      "meaning": "همسایه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Nach 22 Uhr ist Ruhezeit.",
+          "meaning": "بعد از ساعت ۲۲ وقت آرامی است."
+        },
+        {
+          "text": "Man muss den Müll trennen.",
+          "meaning": "باید خاکروبه را جدا کرد."
+        },
+        {
+          "text": "Entschuldigung, Ihre Musik ist leider zu laut.",
+          "meaning": "ببخشید، متأسفانه موسیقی شما خیلی بلند است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Hausordnung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "وقت آرامی",
+      "مقررات ساختمان",
+      "جدا کردن خاکروبه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وقت آرامی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "den Müll trennen",
+        "der Nachbar",
+        "die Ruhezeit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Nachbar",
+      "options": [
+        "مقررات ساختمان",
+        "وقت آرامی",
+        "همسایه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nach 22 Uhr ist Ruhezeit.» یعنی «باید خاکروبه را جدا کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nach 22 Uhr ist Ruhezeit.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Entschuldigung, Ihre Musik ist leider zu laut.» یعنی «ببخشید، متأسفانه موسیقی شما خیلی بلند است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Entschuldigung, Ihre Musik ist leider zu laut.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «جدا کردن خاکروبه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "den müll trennen"
+      ]
+    }
+  ]
+}

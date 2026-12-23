@@ -1,0 +1,116 @@
+{
+  "title": "آس، ونه، ګل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "das Tier یعنې څاروی. هر نوم خپل حرف تعریف لري: der Baum، die Blume، das Pferd. حرف تعریف له نوم سره یو ځای زده کړه.",
+  "concept": [
+    {
+      "emoji": "🐾",
+      "term": "das Tier",
+      "meaning": "څاروی",
+      "plural": "die Tiere"
+    },
+    {
+      "emoji": "🐴",
+      "term": "das Pferd",
+      "meaning": "آس",
+      "plural": "die Pferde"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Baum",
+      "meaning": "ونه",
+      "plural": "die Bäume"
+    },
+    {
+      "emoji": "🌸",
+      "term": "die Blume",
+      "meaning": "ګل",
+      "plural": "die Blumen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Pferd ist schnell.",
+          "meaning": "آس چټک دی."
+        },
+        {
+          "text": "Der Baum ist groß.",
+          "meaning": "ونه لویه ده."
+        },
+        {
+          "text": "Die Blume ist für Mama.",
+          "meaning": "دا ګل د مور لپاره دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Tier» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "آس",
+      "څاروی",
+      "ونه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آس» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Baum",
+        "das Pferd",
+        "die Blume"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Blume",
+      "options": [
+        "څاروی",
+        "آس",
+        "ګل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Pferd ist schnell.» یعنې «ونه لویه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Pferd ist schnell.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Blume ist für Mama.» یعنې «دا ګل د مور لپاره دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Blume ist für Mama.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der baum"
+      ]
+    }
+  ]
+}

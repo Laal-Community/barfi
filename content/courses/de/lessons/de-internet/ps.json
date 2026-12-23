@@ -1,0 +1,114 @@
+{
+  "title": "انټرنېټ او برېښنالیک",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د انټرنېټ کلمې. ډېری یې له انګلیسي راغلې خو الماني article لري: das Internet، die E-Mail.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "das Internet",
+      "meaning": "انټرنېټ"
+    },
+    {
+      "emoji": "📧",
+      "term": "die E-Mail",
+      "meaning": "برېښنالیک",
+      "plural": "die E-Mails"
+    },
+    {
+      "emoji": "🔑",
+      "term": "das Passwort",
+      "meaning": "پټنوم",
+      "plural": "die Passwörter"
+    },
+    {
+      "emoji": "📶",
+      "term": "online",
+      "meaning": "آنلاین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Internet ist sehr langsam.",
+          "meaning": "انټرنېټ ډېر ورو دی."
+        },
+        {
+          "text": "Ich schreibe dir eine E-Mail.",
+          "meaning": "تا ته یو برېښنالیک لیکم."
+        },
+        {
+          "text": "Wie ist das Passwort?",
+          "meaning": "پټنوم څه دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Internet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "برېښنالیک",
+      "پټنوم",
+      "انټرنېټ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«برېښنالیک» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Passwort",
+        "die E-Mail",
+        "online"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "online",
+      "options": [
+        "آنلاین",
+        "انټرنېټ",
+        "برېښنالیک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Internet ist sehr langsam.» یعنې «تا ته یو برېښنالیک لیکم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Internet ist sehr langsam.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie ist das Passwort?» یعنې «پټنوم څه دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wie ist das Passwort?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پټنوم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das passwort"
+      ]
+    }
+  ]
+}

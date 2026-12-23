@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: تېر وخت",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "gemacht",
+        "کړی"
+      ],
+      [
+        "gegangen",
+        "تللی"
+      ],
+      [
+        "vor einer Woche",
+        "یوه اونۍ وړاندې"
+      ],
+      [
+        "gekauft",
+        "اخیستی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه یوه اونۍ وړاندې په برلین کې وم.»",
+    "order": [
+      "Ich",
+      "war",
+      "vor",
+      "einer",
+      "Woche",
+      "in",
+      "Berlin."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«gekauft» څه مانا لري؟",
+      "speak": "gekauft",
+      "options": [
+        "زده کړی",
+        "اخیستی",
+        "لوبه کړې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لوبه کړې» په الماني کوم دی؟",
+      "options": [
+        "gespielt",
+        "gemacht",
+        "gelernt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gefahren» څه مانا لري؟",
+      "speak": "gefahren",
+      "options": [
+        "په موټر تللی",
+        "راغلی",
+        "الوتلی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«الوتلی» په الماني کوم دی؟",
+      "options": [
+        "geflogen",
+        "gegangen",
+        "gekommen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gestern» څه مانا لري؟",
+      "speak": "gestern",
+      "options": [
+        "پرون",
+        "تېر کال",
+        "دوه ساعته وړاندې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوه ساعته وړاندې» په الماني کوم دی؟",
+      "options": [
+        "vor einer Woche",
+        "vor zwei Stunden",
+        "letztes Jahr"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gestern habe ich gearbeitet.» یعنې «پرون مې کار وکړ.».",
+      "speak": "Gestern habe ich gearbeitet.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Brot gekauft.» یعنې «فوټبال دې لوبه کړه؟».",
+      "speak": "Ich habe Brot gekauft.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «تللی»",
+      "answer": [
+        "gegangen"
+      ]
+    }
+  ]
+}

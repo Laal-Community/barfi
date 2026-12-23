@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سن، رنگ، der و die و das",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "wie alt",
+        "چند ساله"
+      ],
+      [
+        "rot",
+        "سرخ"
+      ],
+      [
+        "der Mann",
+        "مرد"
+      ],
+      [
+        "Jahre alt",
+        "ساله"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این یک میز است.»",
+    "order": [
+      "Das",
+      "ist",
+      "ein",
+      "Tisch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Jahre alt» یعنی چه؟",
+      "speak": "Jahre alt",
+      "options": [
+        "ساله",
+        "جوان",
+        "پیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیر» به آلمانی کدام است؟",
+      "options": [
+        "alt",
+        "wie alt",
+        "jung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«blau» یعنی چه؟",
+      "speak": "blau",
+      "options": [
+        "سبز",
+        "آبی",
+        "سیاه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سیاه» به آلمانی کدام است؟",
+      "options": [
+        "rot",
+        "grün",
+        "schwarz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Frau» یعنی چه؟",
+      "speak": "die Frau",
+      "options": [
+        "کودک",
+        "یک سیب",
+        "زن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یک سیب» به آلمانی کدام است؟",
+      "options": [
+        "ein Apfel",
+        "der Mann",
+        "das Kind"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist eine Lampe.» یعنی «این یک چراغ است.».",
+      "speak": "Das ist eine Lampe.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie alt bist du?» یعنی «پدرکلانم پیر است.».",
+      "speak": "Wie alt bist du?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سرخ»",
+      "answer": [
+        "rot"
+      ]
+    }
+  ]
+}

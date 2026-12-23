@@ -1,0 +1,116 @@
+{
+  "title": "میز، چوکی، بستر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وقتی ein می‌گویی (یک): ein Tisch (der)، eine Lampe (die)، ein Bett (das).",
+  "concept": [
+    {
+      "emoji": "🪵",
+      "term": "der Tisch",
+      "meaning": "میز",
+      "plural": "die Tische"
+    },
+    {
+      "emoji": "🪑",
+      "term": "der Stuhl",
+      "meaning": "چوکی",
+      "plural": "die Stühle"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "das Bett",
+      "meaning": "بستر",
+      "plural": "die Betten"
+    },
+    {
+      "emoji": "💡",
+      "term": "die Lampe",
+      "meaning": "چراغ",
+      "plural": "die Lampen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Buch ist auf dem Tisch.",
+          "meaning": "کتاب روی میز است."
+        },
+        {
+          "text": "Das ist ein Stuhl.",
+          "meaning": "این یک چوکی است."
+        },
+        {
+          "text": "Mein Bett ist groß.",
+          "meaning": "بستر من بزرگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Tisch» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چوکی",
+      "بستر",
+      "میز"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چوکی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Stuhl",
+        "das Bett",
+        "die Lampe"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Lampe",
+      "options": [
+        "میز",
+        "چراغ",
+        "چوکی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist auf dem Tisch.» یعنی «این یک چوکی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Buch ist auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Bett ist groß.» یعنی «بستر من بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Bett ist groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بستر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das bett"
+      ]
+    }
+  ]
+}

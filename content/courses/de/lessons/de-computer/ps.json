@@ -1,0 +1,115 @@
+{
+  "title": "کمپیوټر",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د کمپیوټر کلمې له article سره زده کړه: der Computer، der Bildschirm، die Datei. drucken یعنې چاپول.",
+  "concept": [
+    {
+      "emoji": "💻",
+      "term": "der Computer",
+      "meaning": "کمپیوټر",
+      "plural": "die Computer"
+    },
+    {
+      "emoji": "🖨️",
+      "term": "drucken",
+      "meaning": "چاپول"
+    },
+    {
+      "emoji": "📁",
+      "term": "die Datei",
+      "meaning": "فایل",
+      "plural": "die Dateien"
+    },
+    {
+      "emoji": "🖥️",
+      "term": "der Bildschirm",
+      "meaning": "سکرین",
+      "plural": "die Bildschirme"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mein Computer ist neu.",
+          "meaning": "زما کمپیوټر نوی دی."
+        },
+        {
+          "text": "Der Drucker funktioniert nicht.",
+          "meaning": "پرنټر کار نه کوي."
+        },
+        {
+          "text": "Schalte bitte den Computer ein.",
+          "meaning": "مهرباني وکړه کمپیوټر روښانه کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Computer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چاپول",
+      "فایل",
+      "کمپیوټر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چاپول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Datei",
+        "drucken",
+        "der Bildschirm"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Bildschirm",
+      "options": [
+        "سکرین",
+        "کمپیوټر",
+        "چاپول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Computer ist neu.» یعنې «پرنټر کار نه کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Computer ist neu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Schalte bitte den Computer ein.» یعنې «مهرباني وکړه کمپیوټر روښانه کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Schalte bitte den Computer ein.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «فایل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die datei"
+      ]
+    }
+  ]
+}

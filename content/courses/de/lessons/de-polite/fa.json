@@ -1,0 +1,112 @@
+{
+  "title": "لطفاً و تشکر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای خواهش مؤدبانه از Könnten Sie ...? و bitte استفاده کن. با کسی که نمی‌شناسی Sie بگو، نه du.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "bitte",
+      "meaning": "لطفاً"
+    },
+    {
+      "emoji": "🙌",
+      "term": "danke",
+      "meaning": "تشکر"
+    },
+    {
+      "emoji": "😔",
+      "term": "Entschuldigung",
+      "meaning": "ببخشید"
+    },
+    {
+      "emoji": "❓",
+      "term": "Könnten Sie ...?",
+      "meaning": "می‌توانید ...؟"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Könnten Sie mir bitte helfen?",
+          "meaning": "لطفاً می‌توانید کمکم کنید؟"
+        },
+        {
+          "text": "Entschuldigung, wo ist der Bahnhof?",
+          "meaning": "ببخشید، ایستگاه ریل کجاست؟"
+        },
+        {
+          "text": "Vielen Dank für Ihre Hilfe.",
+          "meaning": "از کمک‌تان خیلی تشکر."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bitte» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تشکر",
+      "ببخشید",
+      "لطفاً"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشکر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "danke",
+        "Entschuldigung",
+        "Könnten Sie ...?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Könnten Sie ...?",
+      "options": [
+        "می‌توانید ...؟",
+        "لطفاً",
+        "تشکر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Könnten Sie mir bitte helfen?» یعنی «ببخشید، ایستگاه ریل کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Könnten Sie mir bitte helfen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vielen Dank für Ihre Hilfe.» یعنی «از کمک‌تان خیلی تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Vielen Dank für Ihre Hilfe.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ببخشید»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "entschuldigung"
+      ]
+    }
+  ]
+}

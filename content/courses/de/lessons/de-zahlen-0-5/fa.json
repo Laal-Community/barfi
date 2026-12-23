@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۰ تا ۵",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "null (۰)، eins (۱)، zwei (۲)، drei (۳)، vier (۴)، fünf (۵). وقتی پیش از اسم می‌آید، eins می‌شود ein یا eine.",
+  "concept": [
+    {
+      "emoji": "0️⃣",
+      "term": "null",
+      "meaning": "صفر"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "eins",
+      "meaning": "یک"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "drei",
+      "meaning": "سه"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "fünf",
+      "meaning": "پنج"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe zwei Brüder.",
+          "meaning": "من دو برادر دارم."
+        },
+        {
+          "text": "Wir sind vier Kinder.",
+          "meaning": "ما چهار طفل هستیم."
+        },
+        {
+          "text": "Eins, zwei, drei!",
+          "meaning": "یک، دو، سه!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«null» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یک",
+      "صفر",
+      "سه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یک» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "drei",
+        "fünf",
+        "eins"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "fünf",
+      "options": [
+        "صفر",
+        "یک",
+        "پنج"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Brüder.» یعنی «ما چهار طفل هستیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe zwei Brüder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Eins, zwei, drei!» یعنی «یک، دو، سه!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Eins, zwei, drei!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "drei"
+      ]
+    }
+  ]
+}

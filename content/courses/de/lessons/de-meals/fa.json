@@ -1,0 +1,114 @@
+{
+  "title": "وعده‌های غذا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "صبحانه، نان چاشت و نان شب. «گرسنه هستم» در آلمانی می‌شود Ich habe Hunger (گرسنگی دارم).",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "das Frühstück",
+      "meaning": "صبحانه"
+    },
+    {
+      "emoji": "🍲",
+      "term": "das Mittagessen",
+      "meaning": "نان چاشت",
+      "plural": "die Mittagessen"
+    },
+    {
+      "emoji": "🌙",
+      "term": "das Abendessen",
+      "meaning": "نان شب",
+      "plural": "die Abendessen"
+    },
+    {
+      "emoji": "😋",
+      "term": "der Hunger",
+      "meaning": "گرسنگی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Frühstück ist um sieben Uhr.",
+          "meaning": "صبحانه ساعت هفت است."
+        },
+        {
+          "text": "Ich habe Hunger.",
+          "meaning": "من گرسنه هستم."
+        },
+        {
+          "text": "Wir essen zusammen zu Abend.",
+          "meaning": "ما با هم نان شب می‌خوریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Frühstück» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صبحانه",
+      "نان چاشت",
+      "نان شب"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نان چاشت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Mittagessen",
+        "das Abendessen",
+        "der Hunger"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Hunger",
+      "options": [
+        "گرسنگی",
+        "صبحانه",
+        "نان چاشت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Frühstück ist um sieben Uhr.» یعنی «من گرسنه هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Frühstück ist um sieben Uhr.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir essen zusammen zu Abend.» یعنی «ما با هم نان شب می‌خوریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir essen zusammen zu Abend.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «نان شب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das abendessen"
+      ]
+    }
+  ]
+}

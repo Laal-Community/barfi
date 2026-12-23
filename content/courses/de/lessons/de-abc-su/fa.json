@@ -1,0 +1,120 @@
+{
+  "title": "S، T، U",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "S «اِس» پیش از حرف صدادار مثل «ز» است (Sonne). T «تې» و U «او».",
+  "concept": [
+    {
+      "emoji": "☀️",
+      "term": "S – Sonne",
+      "meaning": "S (اِس): آفتاب",
+      "plural": "die Sonnen",
+      "article": "die"
+    },
+    {
+      "emoji": "🍵",
+      "term": "T – Tee",
+      "meaning": "T (تې): چای",
+      "plural": "die Tees",
+      "article": "der"
+    },
+    {
+      "emoji": "⌚",
+      "term": "U – Uhr",
+      "meaning": "U (او): ساعت",
+      "plural": "die Uhren",
+      "article": "die"
+    },
+    {
+      "emoji": "🧂",
+      "term": "S – Salz",
+      "meaning": "S (اِس): نمک",
+      "plural": "die Salze",
+      "article": "das"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "S wie Sonne.",
+          "meaning": "S مثل Sonne (آفتاب)."
+        },
+        {
+          "text": "Die Sonne ist warm.",
+          "meaning": "آفتاب گرم است."
+        },
+        {
+          "text": "Der Tee ist heiß.",
+          "meaning": "چای داغ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«S – Sonne» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "S (اِس): آفتاب",
+      "T (تې): چای",
+      "U (او): ساعت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«T (تې): چای» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "T – Tee",
+        "U – Uhr",
+        "S – Salz"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "S – Salz",
+      "options": [
+        "S (اِس): آفتاب",
+        "S (اِس): نمک",
+        "T (تې): چای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«S wie Sonne.» یعنی «آفتاب گرم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "S wie Sonne.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Tee ist heiß.» یعنی «چای داغ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Tee ist heiß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «U (او): ساعت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "u – uhr"
+      ]
+    }
+  ]
+}

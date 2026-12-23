@@ -1,0 +1,119 @@
+{
+  "title": "X، Y، Z",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "X «ایکس»، Y «اوپسیلون» او Z «تسِت». Z په الماني کې د «تس» په شان لوستل کېږي، نه «ز».",
+  "concept": [
+    {
+      "emoji": "🎼",
+      "term": "X – Xylofon",
+      "meaning": "X (ایکس): زایلوفون",
+      "plural": "die Xylofone",
+      "article": "das"
+    },
+    {
+      "emoji": "🧘",
+      "term": "Y – Yoga",
+      "meaning": "Y (اوپسیلون): یوګا",
+      "article": "das"
+    },
+    {
+      "emoji": "🚆",
+      "term": "Z – Zug",
+      "meaning": "Z (تسِت): اورګاډی",
+      "plural": "die Züge",
+      "article": "der"
+    },
+    {
+      "emoji": "🦷",
+      "term": "Z – Zahn",
+      "meaning": "Z (تسِت): غاښ",
+      "plural": "die Zähne",
+      "article": "der"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Z wie Zug.",
+          "meaning": "Z لکه Zug (اورګاډی)."
+        },
+        {
+          "text": "Der Zug kommt um acht.",
+          "meaning": "اورګاډی په اتو بجو راځي."
+        },
+        {
+          "text": "Zahra macht Yoga.",
+          "meaning": "زهرا یوګا کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«X – Xylofon» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "Y (اوپسیلون): یوګا",
+      "Z (تسِت): اورګاډی",
+      "X (ایکس): زایلوفون"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«Y (اوپسیلون): یوګا» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Z – Zug",
+        "Z – Zahn",
+        "Y – Yoga"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Z – Zahn",
+      "options": [
+        "X (ایکس): زایلوفون",
+        "Z (تسِت): غاښ",
+        "Y (اوپسیلون): یوګا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Z wie Zug.» یعنې «اورګاډی په اتو بجو راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Z wie Zug.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra macht Yoga.» یعنې «زهرا یوګا کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra macht Yoga.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «Z (تسِت): اورګاډی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "z – zug"
+      ]
+    }
+  ]
+}

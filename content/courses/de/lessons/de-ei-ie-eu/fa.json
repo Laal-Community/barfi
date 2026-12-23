@@ -1,0 +1,119 @@
+{
+  "title": "ei، ie، eu و äu",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ei مثل «آی» خوانده می‌شود، ie مثل «ای» کشیده، و eu و äu هر دو مثل «اوی».",
+  "concept": [
+    {
+      "emoji": "🍦",
+      "term": "ei – Eis",
+      "meaning": "ei: آیسکریم",
+      "article": "das"
+    },
+    {
+      "emoji": "✉️",
+      "term": "ie – Brief",
+      "meaning": "ie: نامه",
+      "plural": "die Briefe",
+      "article": "der"
+    },
+    {
+      "emoji": "💶",
+      "term": "eu – Euro",
+      "meaning": "eu: یورو",
+      "plural": "die Euros",
+      "article": "der"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "äu – Häuser",
+      "meaning": "äu: خانه‌ها",
+      "plural": "die Häuser",
+      "article": "die"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das Eis ist kalt.",
+          "meaning": "آیسکریم سرد است."
+        },
+        {
+          "text": "Der Brief ist für dich.",
+          "meaning": "نامه برای توست."
+        },
+        {
+          "text": "Das kostet zwei Euro.",
+          "meaning": "این دو یورو قیمت دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ei – Eis» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ie: نامه",
+      "eu: یورو",
+      "ei: آیسکریم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ie: نامه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ie – Brief",
+        "eu – Euro",
+        "äu – Häuser"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "äu – Häuser",
+      "options": [
+        "ei: آیسکریم",
+        "äu: خانه‌ها",
+        "ie: نامه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Eis ist kalt.» یعنی «نامه برای توست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Eis ist kalt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das kostet zwei Euro.» یعنی «این دو یورو قیمت دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das kostet zwei Euro.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «eu: یورو»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "eu – euro"
+      ]
+    }
+  ]
+}

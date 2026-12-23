@@ -1,0 +1,114 @@
+{
+  "title": "پوشیدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "tragen یعنی به تن داشتن و صدایش عوض می‌شود: du trägst، er trägt. anziehen جداشدنی است: Ich ziehe die Jacke an.",
+  "concept": [
+    {
+      "emoji": "👕",
+      "term": "tragen",
+      "meaning": "به تن داشتن"
+    },
+    {
+      "emoji": "🧤",
+      "term": "anziehen",
+      "meaning": "لباس پوشیدن"
+    },
+    {
+      "emoji": "🧥",
+      "term": "der Mantel",
+      "meaning": "بالاپوش",
+      "plural": "die Mäntel"
+    },
+    {
+      "emoji": "🧢",
+      "term": "die Mütze",
+      "meaning": "کلاه",
+      "plural": "die Mützen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Zahra trägt einen blauen Mantel.",
+          "meaning": "زهرا یک بالاپوش آبی پوشیده است."
+        },
+        {
+          "text": "Zieh deine Jacke an!",
+          "meaning": "جاکتت را بپوش!"
+        },
+        {
+          "text": "Was trägst du heute?",
+          "meaning": "امروز چه پوشیده‌ای؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«tragen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "لباس پوشیدن",
+      "به تن داشتن",
+      "بالاپوش"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لباس پوشیدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Mantel",
+        "die Mütze",
+        "anziehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Mütze",
+      "options": [
+        "کلاه",
+        "به تن داشتن",
+        "لباس پوشیدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra trägt einen blauen Mantel.» یعنی «جاکتت را بپوش!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra trägt einen blauen Mantel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was trägst du heute?» یعنی «امروز چه پوشیده‌ای؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Was trägst du heute?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بالاپوش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der mantel"
+      ]
+    }
+  ]
+}

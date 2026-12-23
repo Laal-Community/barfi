@@ -1,0 +1,112 @@
+{
+  "title": "احساسات",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "احساس له sein سره ووایه: Ich bin glücklich. د پوښتنې لپاره: Wie geht es dir?",
+  "concept": [
+    {
+      "emoji": "😊",
+      "term": "glücklich",
+      "meaning": "خوشاله"
+    },
+    {
+      "emoji": "😢",
+      "term": "traurig",
+      "meaning": "خفه"
+    },
+    {
+      "emoji": "🥱",
+      "term": "müde",
+      "meaning": "ستړی"
+    },
+    {
+      "emoji": "😠",
+      "term": "böse",
+      "meaning": "په غوسه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin heute glücklich.",
+          "meaning": "زه نن خوشاله یم."
+        },
+        {
+          "text": "Warum bist du traurig?",
+          "meaning": "ولې خفه یې؟"
+        },
+        {
+          "text": "Saad ist sehr müde.",
+          "meaning": "سعد ډېر ستړی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«glücklich» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خفه",
+      "ستړی",
+      "خوشاله"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خفه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "müde",
+        "traurig",
+        "böse"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "böse",
+      "options": [
+        "خوشاله",
+        "خفه",
+        "په غوسه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin heute glücklich.» یعنې «ولې خفه یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin heute glücklich.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Saad ist sehr müde.» یعنې «سعد ډېر ستړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Saad ist sehr müde.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ستړی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "müde"
+      ]
+    }
+  ]
+}

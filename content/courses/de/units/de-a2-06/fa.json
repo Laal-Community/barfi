@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: سلامتی و سفر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Kopfschmerzen",
+        "سردرد"
+      ],
+      [
+        "müssen",
+        "باید (ناگزیر)"
+      ],
+      [
+        "das Hotel",
+        "هوتل"
+      ],
+      [
+        "das Fieber",
+        "تب"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من یک اتاق رزرو کرده‌ام.»",
+    "order": [
+      "Ich",
+      "habe",
+      "ein",
+      "Zimmer",
+      "reserviert."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Fieber» یعنی چه؟",
+      "speak": "das Fieber",
+      "options": [
+        "تابلیت",
+        "تب",
+        "دواخانه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دواخانه» به آلمانی کدام است؟",
+      "options": [
+        "die Apotheke",
+        "die Kopfschmerzen",
+        "die Tablette"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sollen» یعنی چه؟",
+      "speak": "sollen",
+      "options": [
+        "اجازه داشتن",
+        "باید (توصیه)",
+        "لازم نیست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لازم نیست» به آلمانی کدام است؟",
+      "options": [
+        "müssen",
+        "dürfen",
+        "nicht müssen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Zimmer» یعنی چه؟",
+      "speak": "das Zimmer",
+      "options": [
+        "رزرو کردن",
+        "صبحانه",
+        "اتاق"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«صبحانه» به آلمانی کدام است؟",
+      "options": [
+        "das Hotel",
+        "das Frühstück",
+        "reservieren"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gibt es auch Frühstück?» یعنی «صبحانه هم هست؟».",
+      "speak": "Gibt es auch Frühstück?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Kopfschmerzen.» یعنی «دواخانه سر کوچه است.».",
+      "speak": "Ich habe Kopfschmerzen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «باید (ناگزیر)»",
+      "answer": [
+        "müssen"
+      ]
+    }
+  ]
+}

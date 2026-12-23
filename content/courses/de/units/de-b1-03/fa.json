@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: کار و هدف",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Bewerbung",
+        "درخواست کار"
+      ],
+      [
+        "Sehr geehrte Damen und Herren",
+        "خانم‌ها و آقایان محترم"
+      ],
+      [
+        "das Ziel",
+        "هدف"
+      ],
+      [
+        "der Lebenslauf",
+        "سوانح، رزومه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «هدفم این است که داکتر شوم.»",
+    "order": [
+      "Mein",
+      "Ziel",
+      "ist",
+      "es,",
+      "Ärztin",
+      "zu",
+      "werden."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Lebenslauf» یعنی چه؟",
+      "speak": "der Lebenslauf",
+      "options": [
+        "سوانح، رزومه",
+        "مصاحبهٔ کاری",
+        "معاش"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«معاش» به آلمانی کدام است؟",
+      "options": [
+        "das Gehalt",
+        "die Bewerbung",
+        "das Vorstellungsgespräch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«im Anhang» یعنی چه؟",
+      "speak": "im Anhang",
+      "options": [
+        "خواهش دارم ... (درخواست)",
+        "در پیوست",
+        "با احترام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«با احترام» به آلمانی کدام است؟",
+      "options": [
+        "Mit freundlichen Grüßen",
+        "Sehr geehrte Damen und Herren",
+        "Ich bitte um"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Traum» یعنی چه؟",
+      "speak": "der Traum",
+      "options": [
+        "رویا، آرزو",
+        "قصد داشتن",
+        "آموزش تکمیلی، دورهٔ مهارت‌افزایی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آموزش تکمیلی، دورهٔ مهارت‌افزایی» به آلمانی کدام است؟",
+      "options": [
+        "das Ziel",
+        "die Weiterbildung",
+        "vorhaben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe vor, in Deutschland zu studieren.» یعنی «قصد دارم در آلمان درس بخوانم.».",
+      "speak": "Ich habe vor, in Deutschland zu studieren.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Warum möchten Sie bei uns arbeiten?» یعنی «نقطهٔ قوت من کار گروهی است.».",
+      "speak": "Warum möchten Sie bei uns arbeiten?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خانم‌ها و آقایان محترم»",
+      "answer": [
+        "sehr geehrte damen und herren"
+      ]
+    }
+  ]
+}

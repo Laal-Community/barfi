@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: خانه و همسایه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Wohnungssuche",
+        "جستجوی خانه"
+      ],
+      [
+        "der Mietvertrag",
+        "قرارداد کرایه"
+      ],
+      [
+        "die Hausordnung",
+        "مقررات ساختمان"
+      ],
+      [
+        "die Anzeige",
+        "اعلان"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «بعد از ساعت ۲۲ وقت آرامی است.»",
+    "order": [
+      "Nach",
+      "22",
+      "Uhr",
+      "ist",
+      "Ruhezeit."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Anzeige» یعنی چه؟",
+      "speak": "die Anzeige",
+      "options": [
+        "اعلان",
+        "دیدن خانه",
+        "مصارف اضافی (آب، برق، گرمی)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مصارف اضافی (آب، برق، گرمی)» به آلمانی کدام است؟",
+      "options": [
+        "die Nebenkosten",
+        "die Wohnungssuche",
+        "die Besichtigung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Kaution» یعنی چه؟",
+      "speak": "die Kaution",
+      "options": [
+        "پول ضمانت",
+        "فسخ کردن (قرارداد)",
+        "مهلت فسخ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مهلت فسخ» به آلمانی کدام است؟",
+      "options": [
+        "der Mietvertrag",
+        "die Kündigungsfrist",
+        "kündigen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Ruhezeit» یعنی چه؟",
+      "speak": "die Ruhezeit",
+      "options": [
+        "جدا کردن خاکروبه",
+        "وقت آرامی",
+        "همسایه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«همسایه» به آلمانی کدام است؟",
+      "options": [
+        "die Hausordnung",
+        "der Nachbar",
+        "den Müll trennen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Man muss den Müll trennen.» یعنی «باید خاکروبه را جدا کرد.».",
+      "speak": "Man muss den Müll trennen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich suche eine Wohnung, die nicht so teuer ist.» یعنی «آیا مصارف اضافی در کرایه شامل است؟».",
+      "speak": "Ich suche eine Wohnung, die nicht so teuer ist.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قرارداد کرایه»",
+      "answer": [
+        "der mietvertrag"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: د نظر متن لیکل",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Zunächst möchte ich",
+        "لومړی غواړم"
+      ],
+      [
+        "Ein wichtiges Argument ist",
+        "یو مهم دلیل دا دی"
+      ],
+      [
+        "abwägen",
+        "تلل"
+      ],
+      [
+        "Darüber hinaus",
+        "سربېره پر دې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما په اند ګټې ډېرې دي.»",
+    "order": [
+      "Meines",
+      "Erachtens",
+      "überwiegen",
+      "die",
+      "Vorteile."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Darüber hinaus» څه مانا لري؟",
+      "speak": "Darüber hinaus",
+      "options": [
+        "سربېره پر دې",
+        "د دې پر خلاف",
+        "په لنډه توګه ویلای شو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په لنډه توګه ویلای شو» په الماني کوم دی؟",
+      "options": [
+        "Zunächst möchte ich",
+        "Zusammenfassend lässt sich sagen",
+        "Im Gegensatz dazu"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zum Beispiel» څه مانا لري؟",
+      "speak": "zum Beispiel",
+      "options": [
+        "د دې په ځواب کې ویلای شو",
+        "د بېلګې په توګه",
+        "پلویان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پلویان» په الماني کوم دی؟",
+      "options": [
+        "Ein wichtiges Argument ist",
+        "die Befürworter",
+        "Dem lässt sich entgegenhalten"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Meines Erachtens» څه مانا لري؟",
+      "speak": "Meines Erachtens",
+      "options": [
+        "پایله",
+        "زما په اند",
+        "په راتلونکي کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په راتلونکي کې» په الماني کوم دی؟",
+      "options": [
+        "künftig",
+        "abwägen",
+        "das Fazit"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Alles in allem ist mein Fazit positiv.» یعنې «په ټوله کې زما پایله مثبته ده.».",
+      "speak": "Alles in allem ist mein Fazit positiv.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zunächst möchte ich das Problem kurz beschreiben.» یعنې «په لنډه توګه ویلای شو چې دواړه ماډلونه ګټې لري.».",
+      "speak": "Zunächst möchte ich das Problem kurz beschreiben.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «یو مهم دلیل دا دی»",
+      "answer": [
+        "ein wichtiges argument ist"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "seit او vor",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "seit = له ... راهیسې، او فعل په اوسني وخت کې راځي. vor = ... مخکې، له تېر وخت سره. دواړه له Dativ سره: seit einem Jahr، vor zwei Wochen.",
+  "concept": [
+    {
+      "emoji": "⏳",
+      "term": "seit",
+      "meaning": "له ... راهیسې"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "vor",
+      "meaning": "... مخکې"
+    },
+    {
+      "emoji": "📅",
+      "term": "seit einem Jahr",
+      "meaning": "له یو کال راهیسې"
+    },
+    {
+      "emoji": "🔙",
+      "term": "vor zwei Wochen",
+      "meaning": "دوه اونۍ مخکې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich lerne seit drei Monaten Deutsch.",
+          "meaning": "درې میاشتې کېږي چې الماني زده کوم."
+        },
+        {
+          "text": "Saad ist vor einer Woche angekommen.",
+          "meaning": "سعد یوه اونۍ مخکې راورسېد."
+        },
+        {
+          "text": "Seit 2020 wohnt Gulnaz in Hamburg.",
+          "meaning": "ګلناز له ۲۰۲۰ راهیسې په هامبورګ کې اوسېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«seit» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "... مخکې",
+      "له ... راهیسې",
+      "له یو کال راهیسې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«... مخکې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "seit einem Jahr",
+        "vor",
+        "vor zwei Wochen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "vor zwei Wochen",
+      "options": [
+        "له ... راهیسې",
+        "دوه اونۍ مخکې",
+        "... مخکې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne seit drei Monaten Deutsch.» یعنې «سعد یوه اونۍ مخکې راورسېد.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich lerne seit drei Monaten Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Seit 2020 wohnt Gulnaz in Hamburg.» یعنې «ګلناز له ۲۰۲۰ راهیسې په هامبورګ کې اوسېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Seit 2020 wohnt Gulnaz in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «له یو کال راهیسې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "seit einem jahr"
+      ]
+    }
+  ]
+}

@@ -81,7 +81,7 @@ describe("question order per session", () => {
 // The real courses: lessons and unit exams, as Session builds them, over many sessions.
 describe("true/false positions across the real courses", () => {
   const courses: Course[] = [];
-  beforeAll(async () => { for (const id of ["en", "code", "ds"] as const) courses.push(await loadCourse(id, "fa")); });
+  beforeAll(async () => { for (const id of ["en", "code", "de"] as const) courses.push(await loadCourse(id, "fa")); });
   const SEEDS = 40;
 
   function runs() {

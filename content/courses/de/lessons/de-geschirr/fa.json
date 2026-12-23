@@ -1,0 +1,116 @@
+{
+  "title": "پیاله، بشقاب، قاشق",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ظرف‌های آشپزخانه. die Küche یعنی آشپزخانه.",
+  "concept": [
+    {
+      "emoji": "☕",
+      "term": "die Tasse",
+      "meaning": "پیاله",
+      "plural": "die Tassen"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "der Teller",
+      "meaning": "بشقاب",
+      "plural": "die Teller"
+    },
+    {
+      "emoji": "🥄",
+      "term": "der Löffel",
+      "meaning": "قاشق",
+      "plural": "die Löffel"
+    },
+    {
+      "emoji": "🔪",
+      "term": "das Messer",
+      "meaning": "کارد",
+      "plural": "die Messer"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Tasse ist voll.",
+          "meaning": "پیاله پُر است."
+        },
+        {
+          "text": "Der Teller ist in der Küche.",
+          "meaning": "بشقاب در آشپزخانه است."
+        },
+        {
+          "text": "Ich brauche einen Löffel.",
+          "meaning": "من یک قاشق لازم دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Tasse» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بشقاب",
+      "پیاله",
+      "قاشق"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بشقاب» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Löffel",
+        "das Messer",
+        "der Teller"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Messer",
+      "options": [
+        "پیاله",
+        "بشقاب",
+        "کارد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Tasse ist voll.» یعنی «بشقاب در آشپزخانه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Tasse ist voll.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche einen Löffel.» یعنی «من یک قاشق لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich brauche einen Löffel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قاشق»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der löffel"
+      ]
+    }
+  ]
+}

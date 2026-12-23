@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: په ادارو کې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Ausländerbehörde",
+        "د بهرنیانو اداره"
+      ],
+      [
+        "das Bürgeramt",
+        "د ښار د خدمتونو اداره"
+      ],
+      [
+        "das Jobcenter",
+        "جاب سنټر (د کار مرستې اداره)"
+      ],
+      [
+        "der Aufenthaltstitel",
+        "د اوسېدو اجازه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «درې میاشتې کېږي چې بې کاره یم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "seit",
+      "drei",
+      "Monaten",
+      "arbeitslos."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Aufenthaltstitel» څه مانا لري؟",
+      "speak": "der Aufenthaltstitel",
+      "options": [
+        "د اوسېدو اجازه",
+        "غځول",
+        "اسناد او مدارک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اسناد او مدارک» په الماني کوم دی؟",
+      "options": [
+        "die Ausländerbehörde",
+        "die Unterlagen",
+        "verlängern"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sich anmelden» څه مانا لري؟",
+      "speak": "sich anmelden",
+      "options": [
+        "د پتې د ثبت تصدیق",
+        "د دوو اونیو په ترڅ کې",
+        "پته ثبتول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د دوو اونیو په ترڅ کې» په الماني کوم دی؟",
+      "options": [
+        "innerhalb von zwei Wochen",
+        "das Bürgeramt",
+        "die Meldebescheinigung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«arbeitslos» څه مانا لري؟",
+      "speak": "arbeitslos",
+      "options": [
+        "غوښتنلیک ورکول",
+        "بې کاره",
+        "د ادارې لیکلی ځواب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ادارې لیکلی ځواب» په الماني کوم دی؟",
+      "options": [
+        "das Jobcenter",
+        "einen Antrag stellen",
+        "der Bescheid"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe beim Jobcenter einen Antrag gestellt.» یعنې «ما جاب سنټر ته غوښتنلیک ورکړی دی.».",
+      "speak": "Ich habe beim Jobcenter einen Antrag gestellt.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Aufenthaltstitel läuft im Mai ab.» یعنې «کوم اسناد باید له ځان سره راوړم؟».",
+      "speak": "Mein Aufenthaltstitel läuft im Mai ab.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د ښار د خدمتونو اداره»",
+      "answer": [
+        "das bürgeramt"
+      ]
+    }
+  ]
+}

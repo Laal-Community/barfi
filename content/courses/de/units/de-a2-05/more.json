@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Wie viel kostet ein Kilo Äpfel?",
+      "meaning": {
+        "fa": "یک کیلو سیب چند است؟",
+        "ps": "یو کیلو مڼې په څو دي؟"
+      },
+      "wrong": [
+        "Wie viele kostet ein Kilo Äpfel?",
+        "Wie viel kostet ein Kilos Äpfel?"
+      ]
+    },
+    {
+      "text": "Ich möchte eine Flasche Wasser, bitte.",
+      "meaning": {
+        "fa": "یک بوتل آب می‌خواهم، لطفاً.",
+        "ps": "یو بوتل اوبه غواړم، مهرباني."
+      },
+      "wrong": [
+        "Ich möchte einen Flasche Wasser, bitte.",
+        "Ich möchtest eine Flasche Wasser, bitte."
+      ]
+    },
+    {
+      "text": "Wir möchten jetzt bezahlen, bitte.",
+      "meaning": {
+        "fa": "ما حالا می‌خواهیم پول بدهیم، لطفاً.",
+        "ps": "موږ اوس غواړو پیسې ورکړو، مهرباني."
+      },
+      "wrong": [
+        "Wir möchte jetzt bezahlen, bitte.",
+        "Wir möchten jetzt bezahlt, bitte."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Zaid und Farid gehen in ein afghanisches Restaurant in Hamburg.",
+      "Der Kellner bringt die Speisekarte.",
+      "Zaid bestellt Kabuli Palau und Farid nimmt Mantu.",
+      "Sie trinken grünen Tee.",
+      "Das Essen kostet zusammen 32 Euro.",
+      "Es ist nicht billig, aber es schmeckt sehr gut."
+    ],
+    "questions": [
+      {
+        "prompt": "Was bestellt Farid?",
+        "options": [
+          "Kabuli Palau",
+          "Mantu",
+          "Fisch"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was trinken sie?",
+        "options": [
+          "Wasser",
+          "Kaffee",
+          "Grünen Tee"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Wie viel kostet das Essen?",
+        "options": [
+          "23 Euro",
+          "32 Euro",
+          "13 Euro"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

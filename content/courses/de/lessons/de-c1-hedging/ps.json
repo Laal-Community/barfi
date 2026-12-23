@@ -1,0 +1,112 @@
+{
+  "title": "په احتیاط ویل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په پرمختللې ژبه کې ادعا نرمه کوي: vermutlich، gewissermaßen، es scheint, dass ... ، یا په Konjunktiv II: Man könnte sagen ... .",
+  "concept": [
+    {
+      "emoji": "🌫️",
+      "term": "vermutlich",
+      "meaning": "ښايي"
+    },
+    {
+      "emoji": "🤏",
+      "term": "gewissermaßen",
+      "meaning": "تر یوه حده"
+    },
+    {
+      "emoji": "🧐",
+      "term": "Es scheint, dass",
+      "meaning": "داسې ښکاري چې"
+    },
+    {
+      "emoji": "🪶",
+      "term": "Man könnte sagen",
+      "meaning": "ویلای شو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das ist vermutlich nur ein Missverständnis.",
+          "meaning": "دا ښايي یوازې یوه ناپوهي وي."
+        },
+        {
+          "text": "Man könnte sagen, dass der Plan gescheitert ist.",
+          "meaning": "ویلای شو چې پلان ناکام شوی دی."
+        },
+        {
+          "text": "Gewissermaßen haben beide Seiten recht.",
+          "meaning": "تر یوه حده دواړه خواوې سمې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«vermutlich» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر یوه حده",
+      "داسې ښکاري چې",
+      "ښايي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تر یوه حده» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Es scheint, dass",
+        "gewissermaßen",
+        "Man könnte sagen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Man könnte sagen",
+      "options": [
+        "ښايي",
+        "ویلای شو",
+        "تر یوه حده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist vermutlich nur ein Missverständnis.» یعنې «ویلای شو چې پلان ناکام شوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das ist vermutlich nur ein Missverständnis.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gewissermaßen haben beide Seiten recht.» یعنې «تر یوه حده دواړه خواوې سمې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gewissermaßen haben beide Seiten recht.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «داسې ښکاري چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "es scheint, dass"
+      ]
+    }
+  ]
+}

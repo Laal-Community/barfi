@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: خیالي که‌ګانې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "wäre",
+        "وای (خیالي)"
+      ],
+      [
+        "Ich wünschte",
+        "کاشکې"
+      ],
+      [
+        "hätte gemacht",
+        "کړی مې وای"
+      ],
+      [
+        "hätte",
+        "درلودای"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «که دې زنګ وهلی وای، زه به راغلی وای.»",
+    "order": [
+      "Wenn",
+      "du",
+      "angerufen",
+      "hättest,",
+      "wäre",
+      "ich",
+      "gekommen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«hätte» څه مانا لري؟",
+      "speak": "hätte",
+      "options": [
+        "به ... وای",
+        "کولای شوای",
+        "درلودای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کولای شوای» په الماني کوم دی؟",
+      "options": [
+        "wäre",
+        "würde",
+        "könnte"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«wenn doch nur» څه مانا لري؟",
+      "speak": "wenn doch nur",
+      "options": [
+        "ته باید ... (مشوره)",
+        "که یوازې ... وای",
+        "زړه مې غوښتل چې ..."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زړه مې غوښتل چې ...» په الماني کوم دی؟",
+      "options": [
+        "Ich wünschte",
+        "Ich würde gern",
+        "Du solltest"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«wäre gekommen» څه مانا لري؟",
+      "speak": "wäre gekommen",
+      "options": [
+        "راغلی وای",
+        "کاشکې پرې پوهېدلی وای!",
+        "باید مې زده کړه کړې وای"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باید مې زده کړه کړې وای» په الماني کوم دی؟",
+      "options": [
+        "hätte lernen sollen",
+        "hätte gemacht",
+        "Hätte ich das gewusst!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hätte ich das gewusst, wäre ich geblieben.» یعنې «که پرې پوهېدلی وای، پاتې به شوی وای.».",
+      "speak": "Hätte ich das gewusst, wäre ich geblieben.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wenn ich Zeit hätte, würde ich dir helfen.» یعنې «مهرباني وکړئ، مرسته راسره کولای شئ؟».",
+      "speak": "Wenn ich Zeit hätte, würde ich dir helfen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کاشکې»",
+      "answer": [
+        "ich wünschte"
+      ]
+    }
+  ]
+}

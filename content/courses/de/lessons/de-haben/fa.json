@@ -1,0 +1,113 @@
+{
+  "title": "فعل haben: داشتن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "haben یعنی «داشتن»: ich habe، du hast، er/sie hat، wir haben، ihr habt، sie haben. بعد از haben مفعول در حالت Akkusativ است: ein مذکر می‌شود einen (Ich habe einen Bruder).",
+  "concept": [
+    {
+      "emoji": "🤲",
+      "term": "habe",
+      "meaning": "دارم"
+    },
+    {
+      "emoji": "👉",
+      "term": "hast",
+      "meaning": "داری"
+    },
+    {
+      "emoji": "☝️",
+      "term": "hat",
+      "meaning": "دارد"
+    },
+    {
+      "emoji": "👨‍👦",
+      "term": "einen Bruder",
+      "meaning": "یک برادر (مفعولی)",
+      "plural": "die Brüder"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe einen Bruder.",
+          "meaning": "من یک برادر دارم."
+        },
+        {
+          "text": "Hast du Geschwister?",
+          "meaning": "خواهر و برادر داری؟"
+        },
+        {
+          "text": "Zaid hat ein Fahrrad.",
+          "meaning": "زید یک بایسکل دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«habe» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داری",
+      "دارد",
+      "دارم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داری» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "hast",
+        "hat",
+        "einen Bruder"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "einen Bruder",
+      "options": [
+        "دارم",
+        "یک برادر (مفعولی)",
+        "داری"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe einen Bruder.» یعنی «خواهر و برادر داری؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe einen Bruder.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid hat ein Fahrrad.» یعنی «زید یک بایسکل دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid hat ein Fahrrad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دارد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hat"
+      ]
+    }
+  ]
+}

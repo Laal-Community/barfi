@@ -1,0 +1,115 @@
+{
+  "title": "خبر او رسنۍ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د سرچینې د ویلو لپاره: laut + Dativ یا Genitiv (laut einer Studie)، او nach Angaben ... . خبرونه ډېر ځله مجهول وي: Es wurde berichtet, dass ...",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "die Nachricht",
+      "meaning": "خبر",
+      "plural": "die Nachrichten"
+    },
+    {
+      "emoji": "📊",
+      "term": "laut einer Studie",
+      "meaning": "د یوې څېړنې له مخې"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "die Regierung",
+      "meaning": "حکومت",
+      "plural": "die Regierungen"
+    },
+    {
+      "emoji": "🧐",
+      "term": "die Quelle",
+      "meaning": "سرچینه",
+      "plural": "die Quellen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Laut einer Studie lesen junge Leute weniger Zeitung.",
+          "meaning": "د یوې څېړنې له مخې، ځوانان لږ ورځپاڼې لولي."
+        },
+        {
+          "text": "Ich habe die Nachricht im Radio gehört.",
+          "meaning": "خبر مې په راډیو کې واورېد."
+        },
+        {
+          "text": "Man sollte immer die Quelle prüfen.",
+          "meaning": "تل باید سرچینه وڅېړل شي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Nachricht» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د یوې څېړنې له مخې",
+      "حکومت",
+      "خبر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د یوې څېړنې له مخې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "laut einer Studie",
+        "die Regierung",
+        "die Quelle"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Quelle",
+      "options": [
+        "سرچینه",
+        "خبر",
+        "د یوې څېړنې له مخې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Laut einer Studie lesen junge Leute weniger Zeitung.» یعنې «خبر مې په راډیو کې واورېد.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Laut einer Studie lesen junge Leute weniger Zeitung.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Man sollte immer die Quelle prüfen.» یعنې «تل باید سرچینه وڅېړل شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Man sollte immer die Quelle prüfen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «حکومت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die regierung"
+      ]
+    }
+  ]
+}

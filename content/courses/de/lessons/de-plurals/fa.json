@@ -1,0 +1,116 @@
+{
+  "title": "جمع بستن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جمع در آلمانی چند شکل دارد: ‑e، ‑er، ‑n/‑en، ‑s یا با Umlaut. حرف تعریف همهٔ اسم‌های جمع die است: das Buch → die Bücher.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "die Bücher",
+      "meaning": "کتاب‌ها",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🍎",
+      "term": "die Äpfel",
+      "meaning": "سیب‌ها",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🏘️",
+      "term": "die Häuser",
+      "meaning": "خانه‌ها",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🧒",
+      "term": "die Kinder",
+      "meaning": "کودکان",
+      "pluralOnly": true
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe drei Bücher.",
+          "meaning": "من سه کتاب دارم."
+        },
+        {
+          "text": "Die Kinder spielen draußen.",
+          "meaning": "کودکان بیرون بازی می‌کنند."
+        },
+        {
+          "text": "Wo sind die Äpfel?",
+          "meaning": "سیب‌ها کجا هستند؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Bücher» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتاب‌ها",
+      "سیب‌ها",
+      "خانه‌ها"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سیب‌ها» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Häuser",
+        "die Äpfel",
+        "die Kinder"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Kinder",
+      "options": [
+        "کتاب‌ها",
+        "کودکان",
+        "سیب‌ها"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe drei Bücher.» یعنی «کودکان بیرون بازی می‌کنند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe drei Bücher.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo sind die Äpfel?» یعنی «سیب‌ها کجا هستند؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wo sind die Äpfel?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خانه‌ها»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die häuser"
+      ]
+    }
+  ]
+}

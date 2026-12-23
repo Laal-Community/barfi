@@ -1,0 +1,115 @@
+{
+  "title": "سبک اسمی (Nominalstil)",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در نوشتار رسمی آلمانی به جای جملهٔ فعلی از اسم استفاده می‌کنند: weil die Preise steigen → aufgrund des Anstiegs der Preise. aufgrund و wegen با Genitiv می‌آیند.",
+  "concept": [
+    {
+      "emoji": "📉",
+      "term": "der Anstieg",
+      "meaning": "افزایش",
+      "plural": "die Anstiege"
+    },
+    {
+      "emoji": "🧾",
+      "term": "die Durchführung",
+      "meaning": "اجرا",
+      "plural": "die Durchführungen"
+    },
+    {
+      "emoji": "⚙️",
+      "term": "aufgrund",
+      "meaning": "به سبب"
+    },
+    {
+      "emoji": "🔬",
+      "term": "die Untersuchung",
+      "meaning": "بررسی",
+      "plural": "die Untersuchungen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Aufgrund des Regens fiel das Spiel aus.",
+          "meaning": "به سبب باران بازی لغو شد."
+        },
+        {
+          "text": "Nach Abschluss der Untersuchung folgt der Bericht.",
+          "meaning": "بعد از پایان بررسی، گزارش می‌آید."
+        },
+        {
+          "text": "Die Durchführung des Projekts dauerte zwei Jahre.",
+          "meaning": "اجرای پروژه دو سال طول کشید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Anstieg» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اجرا",
+      "به سبب",
+      "افزایش"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجرا» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Durchführung",
+        "aufgrund",
+        "die Untersuchung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Untersuchung",
+      "options": [
+        "بررسی",
+        "افزایش",
+        "اجرا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aufgrund des Regens fiel das Spiel aus.» یعنی «بعد از پایان بررسی، گزارش می‌آید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Aufgrund des Regens fiel das Spiel aus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Durchführung des Projekts dauerte zwei Jahre.» یعنی «اجرای پروژه دو سال طول کشید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Durchführung des Projekts dauerte zwei Jahre.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «به سبب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "aufgrund"
+      ]
+    }
+  ]
+}

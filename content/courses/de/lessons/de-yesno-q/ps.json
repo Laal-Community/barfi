@@ -1,0 +1,112 @@
+{
+  "title": "د هو یا نه پوښتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هو/نه په پوښتنه کې فعل لومړی راځي: Hast du Zeit? که منفي پوښتنې ته مثبت ځواب ورکوې، ووایه doch.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "Hast du",
+      "meaning": "ایا ته لرې"
+    },
+    {
+      "emoji": "🙋",
+      "term": "Bist du",
+      "meaning": "ایا ته یې"
+    },
+    {
+      "emoji": "👍",
+      "term": "doch",
+      "meaning": "ولې نه (منفي پوښتنې ته هو)"
+    },
+    {
+      "emoji": "🤷",
+      "term": "vielleicht",
+      "meaning": "ښايي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hast du Zeit?",
+          "meaning": "وخت لرې؟"
+        },
+        {
+          "text": "Bist du müde?",
+          "meaning": "ستړی یې؟"
+        },
+        {
+          "text": "Kommt Gulnaz heute?",
+          "meaning": "ایا ګلناز نن راځي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hast du» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ایا ته یې",
+      "ولې نه (منفي پوښتنې ته هو)",
+      "ایا ته لرې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ایا ته یې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "doch",
+        "Bist du",
+        "vielleicht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "vielleicht",
+      "options": [
+        "ایا ته لرې",
+        "ایا ته یې",
+        "ښايي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hast du Zeit?» یعنې «ستړی یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hast du Zeit?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kommt Gulnaz heute?» یعنې «ایا ګلناز نن راځي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kommt Gulnaz heute?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ولې نه (منفي پوښتنې ته هو)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "doch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "دست، بازو، پا، شکم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "der Körper یعنی بدن. ... tut weh یعنی ... درد می‌کند.",
+  "concept": [
+    {
+      "emoji": "✋",
+      "term": "die Hand",
+      "meaning": "دست",
+      "plural": "die Hände"
+    },
+    {
+      "emoji": "💪",
+      "term": "der Arm",
+      "meaning": "بازو",
+      "plural": "die Arme"
+    },
+    {
+      "emoji": "🦵",
+      "term": "das Bein",
+      "meaning": "پا",
+      "plural": "die Beine"
+    },
+    {
+      "emoji": "🫃",
+      "term": "der Bauch",
+      "meaning": "شکم",
+      "plural": "die Bäuche"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mein Bauch tut weh.",
+          "meaning": "شکمم درد می‌کند."
+        },
+        {
+          "text": "Ich habe zwei Hände.",
+          "meaning": "من دو دست دارم."
+        },
+        {
+          "text": "Der Arm ist stark.",
+          "meaning": "بازو قوی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Hand» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دست",
+      "بازو",
+      "پا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بازو» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Bein",
+        "der Arm",
+        "der Bauch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Bauch",
+      "options": [
+        "دست",
+        "بازو",
+        "شکم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Bauch tut weh.» یعنی «من دو دست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Bauch tut weh.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Arm ist stark.» یعنی «بازو قوی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Arm ist stark.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «پا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das bein"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "ستا نوم څه دی؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Ich heiße ... خپل نوم ووایه او په Wie heißt du? د نورو نوم وپوښته. heißen فعل د «نومېدل» معنا لري.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "ich",
+      "meaning": "زه"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "der Name",
+      "meaning": "نوم",
+      "plural": "die Namen"
+    },
+    {
+      "emoji": "💬",
+      "term": "heißen",
+      "meaning": "نومېدل"
+    },
+    {
+      "emoji": "❓",
+      "term": "wie",
+      "meaning": "څنګه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich heiße Zahra.",
+          "meaning": "زما نوم زهرا دی."
+        },
+        {
+          "text": "Wie heißt du?",
+          "meaning": "ستا نوم څه دی؟"
+        },
+        {
+          "text": "Mein Name ist Saad.",
+          "meaning": "نوم مې سعد دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ich» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زه",
+      "نوم",
+      "نومېدل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نوم» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "heißen",
+        "der Name",
+        "wie"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "wie",
+      "options": [
+        "زه",
+        "څنګه",
+        "نوم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich heiße Zahra.» یعنې «ستا نوم څه دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich heiße Zahra.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Name ist Saad.» یعنې «نوم مې سعد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Name ist Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «نومېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "heißen"
+      ]
+    }
+  ]
+}

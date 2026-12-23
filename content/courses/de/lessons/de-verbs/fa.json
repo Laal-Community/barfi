@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌های روزانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شکل اصلی فعل آلمانی به -en ختم می‌شود: essen، gehen، lernen.",
+  "concept": [
+    {
+      "emoji": "🍽️",
+      "term": "essen",
+      "meaning": "خوردن"
+    },
+    {
+      "emoji": "😴",
+      "term": "schlafen",
+      "meaning": "خوابیدن"
+    },
+    {
+      "emoji": "🚶",
+      "term": "gehen",
+      "meaning": "رفتن"
+    },
+    {
+      "emoji": "📖",
+      "term": "lernen",
+      "meaning": "آموختن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich lerne Deutsch.",
+          "meaning": "من آلمانی می‌آموزم."
+        },
+        {
+          "text": "Wir gehen in die Schule.",
+          "meaning": "ما به مکتب می‌رویم."
+        },
+        {
+          "text": "Das Baby schläft.",
+          "meaning": "کودک خواب است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«essen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خوردن",
+      "خوابیدن",
+      "رفتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوابیدن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "schlafen",
+        "gehen",
+        "lernen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "lernen",
+      "options": [
+        "آموختن",
+        "خوردن",
+        "خوابیدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne Deutsch.» یعنی «ما به مکتب می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich lerne Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Baby schläft.» یعنی «کودک خواب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Baby schläft.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «رفتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gehen"
+      ]
+    }
+  ]
+}

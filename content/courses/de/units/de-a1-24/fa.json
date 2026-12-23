@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: آخر هفته و برنامه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Wochenende",
+        "آخر هفته"
+      ],
+      [
+        "das Handy",
+        "موبایل"
+      ],
+      [
+        "morgen",
+        "فردا"
+      ],
+      [
+        "ausschlafen",
+        "تا دیر خوابیدن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «فردا به هرات می‌روم.»",
+    "order": [
+      "Morgen",
+      "fahre",
+      "ich",
+      "nach",
+      "Herat."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«ausschlafen» یعنی چه؟",
+      "speak": "ausschlafen",
+      "options": [
+        "تا دیر خوابیدن",
+        "دیدن رفتن",
+        "پارک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پارک» به آلمانی کدام است؟",
+      "options": [
+        "das Wochenende",
+        "der Park",
+        "besuchen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«anrufen» یعنی چه؟",
+      "speak": "anrufen",
+      "options": [
+        "پیام",
+        "شماره",
+        "زنگ زدن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شماره» به آلمانی کدام است؟",
+      "options": [
+        "das Handy",
+        "die Nummer",
+        "die Nachricht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nächste Woche» یعنی چه؟",
+      "speak": "nächste Woche",
+      "options": [
+        "شدن (فعل آینده)",
+        "بعداً",
+        "هفتهٔ آینده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بعداً» به آلمانی کدام است؟",
+      "options": [
+        "morgen",
+        "werden",
+        "später"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich werde Deutsch lernen.» یعنی «من آلمانی یاد خواهم گرفت.».",
+      "speak": "Ich werde Deutsch lernen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Am Wochenende besuche ich meine Oma.» یعنی «ما به پارک می‌رویم.».",
+      "speak": "Am Wochenende besuche ich meine Oma.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «موبایل»",
+      "answer": [
+        "das handy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "title": "es gibt: شته",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "es gibt یعنې «شته» او وروسته یې Akkusativ راځي: Es gibt einen Garten. د منفي لپاره kein وکاروه: Es gibt keinen Garten.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "es gibt",
+      "meaning": "شته"
+    },
+    {
+      "emoji": "❌",
+      "term": "kein",
+      "meaning": "نشته (هیڅ)"
+    },
+    {
+      "emoji": "🌳",
+      "term": "der Garten",
+      "meaning": "باغچه",
+      "plural": "die Gärten"
+    },
+    {
+      "emoji": "🪟",
+      "term": "das Fenster",
+      "meaning": "کړکۍ",
+      "plural": "die Fenster"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Es gibt einen Garten.",
+          "meaning": "یوه باغچه شته."
+        },
+        {
+          "text": "Es gibt zwei Fenster.",
+          "meaning": "دوې کړکۍ شته."
+        },
+        {
+          "text": "Hier gibt es kein Bad.",
+          "meaning": "دلته تشناب نشته."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«es gibt» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نشته (هیڅ)",
+      "باغچه",
+      "شته"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نشته (هیڅ)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Garten",
+        "kein",
+        "das Fenster"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Fenster",
+      "options": [
+        "شته",
+        "نشته (هیڅ)",
+        "کړکۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es gibt einen Garten.» یعنې «دوې کړکۍ شته.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Es gibt einen Garten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hier gibt es kein Bad.» یعنې «دلته تشناب نشته.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hier gibt es kein Bad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «باغچه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der garten"
+      ]
+    }
+  ]
+}

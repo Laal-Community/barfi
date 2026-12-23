@@ -1,0 +1,113 @@
+{
+  "title": "وقت ملاقات",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Termin یعنی وقت قرارشده، مثلاً نزد داکتر. برای پرسیدن بگو: Passt dir Montag? ساعت با um می‌آید: um zehn Uhr.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "der Termin",
+      "meaning": "وقت ملاقات",
+      "plural": "die Termine"
+    },
+    {
+      "emoji": "🕙",
+      "term": "um zehn Uhr",
+      "meaning": "ساعت ده"
+    },
+    {
+      "emoji": "👌",
+      "term": "passen",
+      "meaning": "مناسب بودن"
+    },
+    {
+      "emoji": "⏩",
+      "term": "verschieben",
+      "meaning": "به تعویق انداختن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Passt dir Montag um zehn?",
+          "meaning": "دوشنبه ساعت ده برایت مناسب است؟"
+        },
+        {
+          "text": "Ich habe einen Termin beim Arzt.",
+          "meaning": "نزد داکتر وقت دارم."
+        },
+        {
+          "text": "Können wir den Termin verschieben?",
+          "meaning": "می‌توانیم ملاقات را به تعویق بیندازیم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Termin» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ساعت ده",
+      "مناسب بودن",
+      "وقت ملاقات"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساعت ده» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "passen",
+        "um zehn Uhr",
+        "verschieben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "verschieben",
+      "options": [
+        "وقت ملاقات",
+        "به تعویق انداختن",
+        "ساعت ده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Passt dir Montag um zehn?» یعنی «نزد داکتر وقت دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Passt dir Montag um zehn?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Können wir den Termin verschieben?» یعنی «می‌توانیم ملاقات را به تعویق بیندازیم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Können wir den Termin verschieben?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «مناسب بودن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "passen"
+      ]
+    }
+  ]
+}

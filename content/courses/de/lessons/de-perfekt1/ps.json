@@ -1,0 +1,112 @@
+{
+  "title": "تېر وخت له haben سره",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په الماني خبرو کې د تېر وخت لپاره Perfekt وايي: haben دوهم ځای کې + Partizip د جملې په پای کې. منظم Partizip: ge + ریښه + t (machen → gemacht).",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "gemacht",
+      "meaning": "کړی"
+    },
+    {
+      "emoji": "🛍️",
+      "term": "gekauft",
+      "meaning": "اخیستی"
+    },
+    {
+      "emoji": "📚",
+      "term": "gelernt",
+      "meaning": "زده کړی"
+    },
+    {
+      "emoji": "⚽",
+      "term": "gespielt",
+      "meaning": "لوبه کړې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe Brot gekauft.",
+          "meaning": "ما ډوډۍ واخیسته."
+        },
+        {
+          "text": "Wir haben Deutsch gelernt.",
+          "meaning": "موږ الماني زده کړه."
+        },
+        {
+          "text": "Hast du Fußball gespielt?",
+          "meaning": "فوټبال دې لوبه کړه؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gemacht» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اخیستی",
+      "زده کړی",
+      "کړی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اخیستی» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gelernt",
+        "gespielt",
+        "gekauft"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gespielt",
+      "options": [
+        "کړی",
+        "اخیستی",
+        "لوبه کړې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Brot gekauft.» یعنې «موږ الماني زده کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe Brot gekauft.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hast du Fußball gespielt?» یعنې «فوټبال دې لوبه کړه؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hast du Fußball gespielt?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زده کړی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gelernt"
+      ]
+    }
+  ]
+}

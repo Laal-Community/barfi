@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Ich suche eine Wohnung, die einen Balkon hat.",
+      "meaning": {
+        "fa": "دنبال آپارتمانی هستم که بالکن داشته باشد.",
+        "ps": "داسې اپارتمان لټوم چې بالکون ولري."
+      },
+      "wrong": [
+        "Ich suche eine Wohnung, der einen Balkon hat.",
+        "Ich suche eine Wohnung, die einen Balkon haben."
+      ]
+    },
+    {
+      "text": "Die Kaution bekommen Sie beim Auszug zurück.",
+      "meaning": {
+        "fa": "پول ضمانت را وقت ترک خانه پس می‌گیرید.",
+        "ps": "د تضمین پیسې د کور پرېښودو پر مهال بېرته اخلئ."
+      },
+      "wrong": [
+        "Die Kaution bekommt Sie beim Auszug zurück.",
+        "Die Kaution bekommen Sie bei Auszug zurück."
+      ]
+    },
+    {
+      "text": "Nach 22 Uhr darf man keine laute Musik hören.",
+      "meaning": {
+        "fa": "بعد از ساعت ۲۲ نباید موسیقی بلند شنید.",
+        "ps": "له ۲۲ بجو وروسته لوړه موسیقي اورېدل منع دي."
+      },
+      "wrong": [
+        "Nach 22 Uhr darf man keinen laute Musik hören.",
+        "Nach 22 Uhr darf man keine laute Musik hört."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Saad sucht seit Wochen eine Wohnung in Berlin.",
+      "In einer Anzeige findet er eine Zwei-Zimmer-Wohnung für 750 Euro warm.",
+      "Bei der Besichtigung gefällt ihm die helle Küche.",
+      "Er unterschreibt den Mietvertrag und zahlt eine Kaution von 1.200 Euro.",
+      "Am ersten Abend klingelt eine Nachbarin und bringt Kuchen.",
+      "Sie erklärt ihm die Hausordnung: Der Müll wird getrennt, und ab 22 Uhr ist Ruhezeit."
+    ],
+    "questions": [
+      {
+        "prompt": "Wie hoch ist die Warmmiete?",
+        "options": [
+          "750 Euro",
+          "1.200 Euro",
+          "600 Euro"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was gefällt Saad bei der Besichtigung?",
+        "options": [
+          "Der Balkon",
+          "Die helle Küche",
+          "Der Garten"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was bringt die Nachbarin?",
+        "options": [
+          "Blumen",
+          "Kuchen",
+          "Tee"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

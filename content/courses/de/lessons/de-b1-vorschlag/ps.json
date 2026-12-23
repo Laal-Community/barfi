@@ -1,0 +1,113 @@
+{
+  "title": "وړاندیز او ګډ پلان",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د وړاندیز لپاره: Wollen wir ...? / Wie wäre es mit ...? / Lass uns ... ؛ د ځواب لپاره: Gute Idee! یا Das passt mir leider nicht.",
+  "concept": [
+    {
+      "emoji": "💡",
+      "term": "der Vorschlag",
+      "meaning": "وړاندیز",
+      "plural": "die Vorschläge"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Wie wäre es mit ...?",
+      "meaning": "د ... په اړه څه وایې؟"
+    },
+    {
+      "emoji": "👌",
+      "term": "Gute Idee!",
+      "meaning": "ښه مفکوره ده!"
+    },
+    {
+      "emoji": "📆",
+      "term": "Das passt mir nicht.",
+      "meaning": "ماته مناسب نه ده."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wollen wir am Samstag zusammen kochen?",
+          "meaning": "په شنبه یو ځای پخلی وکړو؟"
+        },
+        {
+          "text": "Wie wäre es mit einem Picknick in Paghman?",
+          "meaning": "په پغمان کې د یوې مېلې په اړه څه وایې؟"
+        },
+        {
+          "text": "Lass uns lieber am Sonntag gehen.",
+          "meaning": "راځه چې غوره ده په یکشنبه ولاړ شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vorschlag» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وړاندیز",
+      "د ... په اړه څه وایې؟",
+      "ښه مفکوره ده!"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ... په اړه څه وایې؟» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Gute Idee!",
+        "Wie wäre es mit ...?",
+        "Das passt mir nicht."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das passt mir nicht.",
+      "options": [
+        "ماته مناسب نه ده.",
+        "وړاندیز",
+        "د ... په اړه څه وایې؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wollen wir am Samstag zusammen kochen?» یعنې «په پغمان کې د یوې مېلې په اړه څه وایې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wollen wir am Samstag zusammen kochen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Lass uns lieber am Sonntag gehen.» یعنې «راځه چې غوره ده په یکشنبه ولاړ شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Lass uns lieber am Sonntag gehen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ښه مفکوره ده!»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gute idee!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "نام، آدرس و هجی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در فورمه (das Formular) این‌ها را می‌پرسند: Vorname (نام)، Familienname (تخلص)، Adresse و Telefonnummer. نامت را حرف به حرف بگو: buchstabieren.",
+  "concept": [
+    {
+      "emoji": "📛",
+      "term": "der Vorname",
+      "meaning": "نام",
+      "plural": "die Vornamen"
+    },
+    {
+      "emoji": "👪",
+      "term": "der Familienname",
+      "meaning": "تخلص",
+      "plural": "die Familiennamen"
+    },
+    {
+      "emoji": "🏠",
+      "term": "die Adresse",
+      "meaning": "آدرس",
+      "plural": "die Adressen"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "buchstabieren",
+      "meaning": "هجی کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Buchstabieren Sie bitte!",
+          "meaning": "لطفاً هجی کنید!"
+        },
+        {
+          "text": "Mein Familienname ist Karimi.",
+          "meaning": "تخلص من کریمی است."
+        },
+        {
+          "text": "Wie ist Ihre Telefonnummer?",
+          "meaning": "شمارهٔ تیلفون شما چند است؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vorname» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نام",
+      "تخلص",
+      "آدرس"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تخلص» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Familienname",
+        "die Adresse",
+        "buchstabieren"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "buchstabieren",
+      "options": [
+        "نام",
+        "تخلص",
+        "هجی کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Buchstabieren Sie bitte!» یعنی «تخلص من کریمی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Buchstabieren Sie bitte!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie ist Ihre Telefonnummer?» یعنی «شمارهٔ تیلفون شما چند است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wie ist Ihre Telefonnummer?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آدرس»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die adresse"
+      ]
+    }
+  ]
+}

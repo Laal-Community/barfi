@@ -1,0 +1,116 @@
+{
+  "title": "مصاحبهٔ کاری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در مصاحبه همیشه Sie می‌گویی و فعل Sie مثل جمع صرف می‌شود. اسم‌ها با حرف بزرگ و جنس‌شان: die Bewerbung، der Lebenslauf، das Vorstellungsgespräch.",
+  "concept": [
+    {
+      "emoji": "📄",
+      "term": "die Bewerbung",
+      "meaning": "درخواست کار",
+      "plural": "die Bewerbungen"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "der Lebenslauf",
+      "meaning": "سوانح، رزومه",
+      "plural": "die Lebensläufe"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "das Vorstellungsgespräch",
+      "meaning": "مصاحبهٔ کاری",
+      "plural": "die Vorstellungsgespräche"
+    },
+    {
+      "emoji": "💶",
+      "term": "das Gehalt",
+      "meaning": "معاش",
+      "plural": "die Gehälter"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Warum möchten Sie bei uns arbeiten?",
+          "meaning": "چرا می‌خواهید نزد ما کار کنید؟"
+        },
+        {
+          "text": "Ich habe drei Jahre als Lehrerin gearbeitet.",
+          "meaning": "سه سال به حیث معلم کار کرده‌ام."
+        },
+        {
+          "text": "Meine Stärke ist die Arbeit im Team.",
+          "meaning": "نقطهٔ قوت من کار گروهی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Bewerbung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سوانح، رزومه",
+      "درخواست کار",
+      "مصاحبهٔ کاری"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوانح، رزومه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Vorstellungsgespräch",
+        "das Gehalt",
+        "der Lebenslauf"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Gehalt",
+      "options": [
+        "درخواست کار",
+        "سوانح، رزومه",
+        "معاش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Warum möchten Sie bei uns arbeiten?» یعنی «سه سال به حیث معلم کار کرده‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Warum möchten Sie bei uns arbeiten?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Stärke ist die Arbeit im Team.» یعنی «نقطهٔ قوت من کار گروهی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Meine Stärke ist die Arbeit im Team.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «مصاحبهٔ کاری»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das vorstellungsgespräch"
+      ]
+    }
+  ]
+}

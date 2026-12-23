@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: کولای شم او غواړم",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "können",
+        "توانېدل"
+      ],
+      [
+        "wollen",
+        "غوښتل"
+      ],
+      [
+        "bitte",
+        "مهرباني وکړه"
+      ],
+      [
+        "sprechen",
+        "خبرې کول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «مهرباني وکړئ، له ما سره مرسته کولای شئ؟»",
+    "order": [
+      "Könnten",
+      "Sie",
+      "mir",
+      "bitte",
+      "helfen?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sprechen» څه مانا لري؟",
+      "speak": "sprechen",
+      "options": [
+        "لامبو وهل",
+        "خبرې کول",
+        "موټر چلول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«موټر چلول» په الماني کوم دی؟",
+      "options": [
+        "können",
+        "schwimmen",
+        "Auto fahren"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«möchten» څه مانا لري؟",
+      "speak": "möchten",
+      "options": [
+        "په ادب غوښتل",
+        "سفر کول",
+        "زده کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زده کول» په الماني کوم دی؟",
+      "options": [
+        "wollen",
+        "lernen",
+        "reisen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«danke» څه مانا لري؟",
+      "speak": "danke",
+      "options": [
+        "مننه",
+        "بښنه غواړم",
+        "کولای شئ ...؟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کولای شئ ...؟» په الماني کوم دی؟",
+      "options": [
+        "bitte",
+        "Entschuldigung",
+        "Könnten Sie ...?"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Entschuldigung, wo ist der Bahnhof?» یعنې «بښنه غواړم، د اورګاډي سټېشن چېرته دی؟».",
+      "speak": "Entschuldigung, wo ist der Bahnhof?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich kann Deutsch sprechen.» یعنې «زید ښه موټر چلولای شي.».",
+      "speak": "Ich kann Deutsch sprechen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «غوښتل»",
+      "answer": [
+        "wollen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich habe gestern einen Film gesehen.",
+      "meaning": {
+        "fa": "دیروز یک فلم دیدم.",
+        "ps": "پرون مې یو فلم ولید."
+      },
+      "wrong": [
+        "Ich bin gestern einen Film gesehen.",
+        "Ich habe gestern einen Film gesieht."
+      ]
+    },
+    {
+      "text": "Wir sind mit dem Bus nach Herat gefahren.",
+      "meaning": {
+        "fa": "ما با بس به هرات رفتیم.",
+        "ps": "موږ په بس کې هرات ته لاړو."
+      },
+      "wrong": [
+        "Wir haben mit dem Bus nach Herat gefahren.",
+        "Wir sind mit dem Bus nach Herat gefahrt."
+      ]
+    },
+    {
+      "text": "Hast du schon gegessen?",
+      "meaning": {
+        "fa": "نان خوردی؟",
+        "ps": "ډوډۍ دې وخوړه؟"
+      },
+      "wrong": [
+        "Bist du schon gegessen?",
+        "Hast du schon geesst?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Letztes Wochenende ist Aida nach Hamburg gefahren.",
+      "Sie hat dort ihre Tante besucht.",
+      "Am Samstag sind sie zusammen in die Stadt gegangen.",
+      "Dann haben sie Fisch gegessen.",
+      "Am Sonntag hat Aida viele Fotos gemacht."
+    ],
+    "questions": [
+      {
+        "prompt": "Wen hat Aida besucht?",
+        "options": [
+          "Ihre Tante",
+          "Ihre Freundin",
+          "Ihren Lehrer"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was haben sie gegessen?",
+        "options": [
+          "Fleisch",
+          "Fisch",
+          "Reis"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wohin ist Aida gefahren?",
+        "options": [
+          "Nach Berlin",
+          "Nach Kabul",
+          "Nach Hamburg"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

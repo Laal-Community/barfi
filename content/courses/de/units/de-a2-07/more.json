@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Mein Sohn geht in den Kindergarten.",
+      "meaning": {
+        "fa": "پسرم به کودکستان می‌رود.",
+        "ps": "زوی مې وړکتون ته ځي."
+      },
+      "wrong": [
+        "Mein Sohn geht in dem Kindergarten.",
+        "Mein Sohn gehen in den Kindergarten."
+      ]
+    },
+    {
+      "text": "Hast du die Prüfung bestanden?",
+      "meaning": {
+        "fa": "در امتحان کامیاب شدی؟",
+        "ps": "په ازموینه کې بریالی شوې؟"
+      },
+      "wrong": [
+        "Hast du die Prüfung bestehen?",
+        "Bist du die Prüfung bestanden?"
+      ]
+    },
+    {
+      "text": "Wir brauchen eine Krankenversicherung.",
+      "meaning": {
+        "fa": "ما به بیمهٔ صحی ضرورت داریم.",
+        "ps": "موږ روغتیايي بیمې ته اړتیا لرو."
+      },
+      "wrong": [
+        "Wir brauchen einen Krankenversicherung.",
+        "Wir braucht eine Krankenversicherung."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Aida studiert in Berlin Informatik.",
+      "Am Morgen bringt sie ihren Sohn in den Kindergarten.",
+      "Am Nachmittag holt ihr Mann ihn ab.",
+      "Nächste Woche hat Aida eine wichtige Prüfung.",
+      "Am Abend passt eine Babysitterin auf den Jungen auf, und Aida lernt.",
+      "Als Studentin ist Aida auch krankenversichert."
+    ],
+    "questions": [
+      {
+        "prompt": "Was studiert Aida?",
+        "options": [
+          "Medizin",
+          "Informatik",
+          "Deutsch"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wer holt den Sohn ab?",
+        "options": [
+          "Aida",
+          "Die Babysitterin",
+          "Ihr Mann"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Wann hat Aida eine Prüfung?",
+        "options": [
+          "Morgen",
+          "Nächste Woche",
+          "Im Mai"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

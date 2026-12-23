@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: عمر، رنګ، der او die او das",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "wie alt",
+        "څو کلن"
+      ],
+      [
+        "rot",
+        "سور"
+      ],
+      [
+        "der Mann",
+        "سړی"
+      ],
+      [
+        "Jahre alt",
+        "کلن"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا یو مېز دی.»",
+    "order": [
+      "Das",
+      "ist",
+      "ein",
+      "Tisch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Jahre alt» څه مانا لري؟",
+      "speak": "Jahre alt",
+      "options": [
+        "کلن",
+        "ځوان",
+        "زوړ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زوړ» په الماني کوم دی؟",
+      "options": [
+        "alt",
+        "wie alt",
+        "jung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«blau» څه مانا لري؟",
+      "speak": "blau",
+      "options": [
+        "زرغون",
+        "شین",
+        "تور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تور» په الماني کوم دی؟",
+      "options": [
+        "rot",
+        "grün",
+        "schwarz"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Frau» څه مانا لري؟",
+      "speak": "die Frau",
+      "options": [
+        "ماشوم",
+        "یوه مڼه",
+        "ښځه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یوه مڼه» په الماني کوم دی؟",
+      "options": [
+        "ein Apfel",
+        "der Mann",
+        "das Kind"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist eine Lampe.» یعنې «دا یو څراغ دی.».",
+      "speak": "Das ist eine Lampe.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie alt bist du?» یعنې «نیکه مې زوړ دی.».",
+      "speak": "Wie alt bist du?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «سور»",
+      "answer": [
+        "rot"
+      ]
+    }
+  ]
+}

@@ -108,11 +108,20 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
   return pending.get(k)!;
 }
 
-export const COURSE_IDS: CourseId[] = ["code", "en", "ds"];
+export const COURSE_IDS: CourseId[] = ["code", "en", "de"];
 /** The courses a learner picks between (English includes its A0 part). */
 export const PICK_COURSES: CourseId[] = COURSE_IDS;
-/** A saved course id as a course today: the old separate A0 course ("abc") is now the start of English. */
-export const asCourse = (id: string): CourseId => (id === "abc" ? "en" : id === "dsa" ? "code" : (COURSE_IDS as string[]).includes(id) ? (id as CourseId) : "code");
+/** A saved course id as a course today: the old separate A0 course ("abc") is now the start of English; the old DSA
+ * course is part of programming, and the data science course ("ds", removed) moved its learners to programming. */
+export const asCourse = (id: string): CourseId => (id === "abc" ? "en" : id === "dsa" || id === "ds" ? "code" : (COURSE_IDS as string[]).includes(id) ? (id as CourseId) : "code");
+/** Courses that teach a language (English, German): read aloud, with sentences, listening, speaking and words learned. */
+export const LANGUAGE_COURSES: readonly CourseId[] = ["en", "de"];
+export const isLanguageCourse = (id: string): boolean => (LANGUAGE_COURSES as readonly string[]).includes(id);
+/** The language a course teaches, by name in Dari and Pashto ("انگلیسی", "آلمانی"), for prompts such as «به … بنویس». */
+export const LANGUAGE_NAME: Partial<Record<CourseId, Record<Lang, string>>> = {
+  en: { fa: "انگلیسی", ps: "انګلیسي" },
+  de: { fa: "آلمانی", ps: "الماني" },
+};
 /** The big unit (group) a chapter belongs to. */
 export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));
 /** The section a chapter belongs to. */

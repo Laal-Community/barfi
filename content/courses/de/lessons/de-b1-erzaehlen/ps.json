@@ -1,0 +1,112 @@
+{
+  "title": "کیسه کول په Präteritum",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په کیسه، کتاب او ورځپاڼه کې تېر وخت په Präteritum لیکي: باقاعده فعل په -te (sagte، wohnte) او بې‌قاعده د غږیز توري په بدلون (ging، kam، sah).",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "ging",
+      "meaning": "ولاړ"
+    },
+    {
+      "emoji": "🚪",
+      "term": "kam",
+      "meaning": "راغی"
+    },
+    {
+      "emoji": "👁️",
+      "term": "sah",
+      "meaning": "ولید"
+    },
+    {
+      "emoji": "💬",
+      "term": "sagte",
+      "meaning": "وویل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Es war einmal ein alter Bauer.",
+          "meaning": "یو وخت یو زوړ بزګر و."
+        },
+        {
+          "text": "Er ging in den Garten und sah einen Fuchs.",
+          "meaning": "هغه باغ ته ولاړ او یوه ګیدړه یې ولیده."
+        },
+        {
+          "text": "Dann kam seine Tochter nach Hause.",
+          "meaning": "بیا یې لور کور ته راغله."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ging» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "راغی",
+      "ولید",
+      "ولاړ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راغی» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sah",
+        "sagte",
+        "kam"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "sagte",
+      "options": [
+        "وویل",
+        "ولاړ",
+        "راغی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es war einmal ein alter Bauer.» یعنې «هغه باغ ته ولاړ او یوه ګیدړه یې ولیده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Es war einmal ein alter Bauer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dann kam seine Tochter nach Hause.» یعنې «بیا یې لور کور ته راغله.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dann kam seine Tochter nach Hause.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ولید»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sah"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Wir müssen heute eine Entscheidung treffen.",
+      "meaning": {
+        "fa": "باید امروز تصمیم بگیریم.",
+        "ps": "باید نن پرېکړه وکړو."
+      },
+      "wrong": [
+        "Wir müssen heute eine Entscheidung machen.",
+        "Wir müssen heute einen Entscheidung treffen."
+      ]
+    },
+    {
+      "text": "Darf ich Ihnen eine Frage stellen?",
+      "meaning": {
+        "fa": "اجازه است از شما سؤالی بپرسم؟",
+        "ps": "اجازه ده چې یوه پوښتنه درنه وکړم؟"
+      },
+      "wrong": [
+        "Darf ich Ihnen eine Frage machen?",
+        "Darf ich Sie eine Frage stellen?"
+      ]
+    },
+    {
+      "text": "Ich drücke dir die Daumen.",
+      "meaning": {
+        "fa": "برایت آرزوی موفقیت می‌کنم.",
+        "ps": "درته د بریا هیله کوم."
+      },
+      "wrong": [
+        "Ich drücke dir die Finger.",
+        "Ich drücke dich die Daumen."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz hatte am Montag ihr Vorstellungsgespräch in Hamburg.",
+      "Ihr Bruder hatte ihr vorher die Daumen gedrückt.",
+      "Im Gespräch stellte sie selbst viele Fragen und nahm Rücksicht auf die knappe Zeit.",
+      "Mit dem Zug hatte sie Schwein: Er war ausnahmsweise pünktlich.",
+      "Am Ende sagte die Chefin, man werde ihre Bewerbung ernsthaft in Betracht ziehen."
+    ],
+    "questions": [
+      {
+        "prompt": "Was bedeutet hier Schwein haben?",
+        "options": [
+          "Glück haben",
+          "Hunger haben",
+          "Angst haben"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wie war der Zug?",
+        "options": [
+          "Verspätet",
+          "Pünktlich",
+          "Ausgefallen"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was sagte die Chefin am Ende?",
+        "options": [
+          "Gulnaz hat die Stelle sicher",
+          "Man werde die Bewerbung ernsthaft prüfen",
+          "Gulnaz soll nicht wiederkommen"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

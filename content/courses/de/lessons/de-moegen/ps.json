@@ -1,0 +1,112 @@
+{
+  "title": "خوښوم: mögen او gern",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "mögen له نوم سره راځي: Ich mag Mantu. gern له فعل وروسته راځي: Ich spiele gern. lieber یعنې ډېر یې خوښوم.",
+  "concept": [
+    {
+      "emoji": "❤️",
+      "term": "mögen",
+      "meaning": "خوښول"
+    },
+    {
+      "emoji": "😊",
+      "term": "gern",
+      "meaning": "په خوښۍ"
+    },
+    {
+      "emoji": "👍",
+      "term": "lieber",
+      "meaning": "غوره"
+    },
+    {
+      "emoji": "🙅",
+      "term": "nicht gern",
+      "meaning": "په ناخوښۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich mag Mantu.",
+          "meaning": "زه منتو خوښوم."
+        },
+        {
+          "text": "Farid spielt gern Fußball.",
+          "meaning": "فرید فوټبال لوبه خوښوي."
+        },
+        {
+          "text": "Ich trinke lieber Tee.",
+          "meaning": "زه چای ډېره خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«mögen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په خوښۍ",
+      "غوره",
+      "خوښول"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په خوښۍ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "lieber",
+        "gern",
+        "nicht gern"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "nicht gern",
+      "options": [
+        "په ناخوښۍ",
+        "خوښول",
+        "په خوښۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich mag Mantu.» یعنې «فرید فوټبال لوبه خوښوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich mag Mantu.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich trinke lieber Tee.» یعنې «زه چای ډېره خوښوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich trinke lieber Tee.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «غوره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "lieber"
+      ]
+    }
+  ]
+}

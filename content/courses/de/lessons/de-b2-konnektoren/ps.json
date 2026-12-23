@@ -1,0 +1,112 @@
+{
+  "title": "trotzdem، deshalb، je ... desto",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "trotzdem او deshalb لومړی ځای نیسي او فعل سمدستي وروسته راځي. je + تفضیلي صفت (فعل په پای کې)، desto + تفضیلي صفت (فعل وروسته).",
+  "concept": [
+    {
+      "emoji": "💪",
+      "term": "trotzdem",
+      "meaning": "سره له دې هم"
+    },
+    {
+      "emoji": "➡️",
+      "term": "deshalb",
+      "meaning": "له دې امله"
+    },
+    {
+      "emoji": "📏",
+      "term": "je ... desto",
+      "meaning": "هر څومره ... هومره"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "zwar ... aber",
+      "meaning": "که څه هم ... خو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Es war kalt, trotzdem gingen wir schwimmen.",
+          "meaning": "سړه وه، سره له دې هم لامبو ته ولاړو."
+        },
+        {
+          "text": "Je mehr du übst, desto besser sprichst du.",
+          "meaning": "هر څومره چې ډېر تمرین وکړې، هومره ښې خبرې کوې."
+        },
+        {
+          "text": "Ich war müde, deshalb bin ich früh gegangen.",
+          "meaning": "ستړی وم، له دې امله وختي ولاړم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«trotzdem» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "له دې امله",
+      "سره له دې هم",
+      "هر څومره ... هومره"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«له دې امله» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "je ... desto",
+        "zwar ... aber",
+        "deshalb"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "zwar ... aber",
+      "options": [
+        "سره له دې هم",
+        "له دې امله",
+        "که څه هم ... خو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es war kalt, trotzdem gingen wir schwimmen.» یعنې «هر څومره چې ډېر تمرین وکړې، هومره ښې خبرې کوې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Es war kalt, trotzdem gingen wir schwimmen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich war müde, deshalb bin ich früh gegangen.» یعنې «ستړی وم، له دې امله وختي ولاړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich war müde, deshalb bin ich früh gegangen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «هر څومره ... هومره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "je ... desto"
+      ]
+    }
+  ]
+}

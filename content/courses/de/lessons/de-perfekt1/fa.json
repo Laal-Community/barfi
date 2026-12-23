@@ -1,0 +1,112 @@
+{
+  "title": "گذشته با haben",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در گفتار آلمانی برای گذشته Perfekt می‌گویند: haben جای دوم + Partizip در آخر جمله. Partizip باقاعده: ge + ریشه + t (machen → gemacht).",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "gemacht",
+      "meaning": "انجام داده"
+    },
+    {
+      "emoji": "🛍️",
+      "term": "gekauft",
+      "meaning": "خریده"
+    },
+    {
+      "emoji": "📚",
+      "term": "gelernt",
+      "meaning": "یاد گرفته"
+    },
+    {
+      "emoji": "⚽",
+      "term": "gespielt",
+      "meaning": "بازی کرده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe Brot gekauft.",
+          "meaning": "من نان خریدم."
+        },
+        {
+          "text": "Wir haben Deutsch gelernt.",
+          "meaning": "ما آلمانی یاد گرفتیم."
+        },
+        {
+          "text": "Hast du Fußball gespielt?",
+          "meaning": "فوتبال بازی کردی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gemacht» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خریده",
+      "یاد گرفته",
+      "انجام داده"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خریده» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gelernt",
+        "gespielt",
+        "gekauft"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gespielt",
+      "options": [
+        "انجام داده",
+        "خریده",
+        "بازی کرده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe Brot gekauft.» یعنی «ما آلمانی یاد گرفتیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe Brot gekauft.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hast du Fußball gespielt?» یعنی «فوتبال بازی کردی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hast du Fußball gespielt?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «یاد گرفته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gelernt"
+      ]
+    }
+  ]
+}

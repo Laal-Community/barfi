@@ -1,0 +1,112 @@
+{
+  "title": "بزرگ‌ترین: am ...sten",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای «ترین» بگو am + صفت + sten: am schnellsten. بی‌قاعده‌ها: gut → besser → am besten، gern → lieber → am liebsten.",
+  "concept": [
+    {
+      "emoji": "🏆",
+      "term": "am größten",
+      "meaning": "بزرگ‌ترین"
+    },
+    {
+      "emoji": "🥇",
+      "term": "am besten",
+      "meaning": "بهترین"
+    },
+    {
+      "emoji": "👍",
+      "term": "besser",
+      "meaning": "بهتر"
+    },
+    {
+      "emoji": "💖",
+      "term": "am liebsten",
+      "meaning": "از همه بیشتر (دوست داشتن)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Zahra läuft am schnellsten.",
+          "meaning": "زهرا از همه تیزتر می‌دود."
+        },
+        {
+          "text": "Ich esse am liebsten Mantu.",
+          "meaning": "از همه بیشتر منتو را دوست دارم."
+        },
+        {
+          "text": "Wer spielt am besten Kricket?",
+          "meaning": "چه کسی از همه بهتر کرکت بازی می‌کند؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«am größten» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بزرگ‌ترین",
+      "بهترین",
+      "بهتر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بهترین» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "am besten",
+        "besser",
+        "am liebsten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "am liebsten",
+      "options": [
+        "از همه بیشتر (دوست داشتن)",
+        "بزرگ‌ترین",
+        "بهترین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra läuft am schnellsten.» یعنی «از همه بیشتر منتو را دوست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zahra läuft am schnellsten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wer spielt am besten Kricket?» یعنی «چه کسی از همه بهتر کرکت بازی می‌کند؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wer spielt am besten Kricket?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بهتر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "besser"
+      ]
+    }
+  ]
+}

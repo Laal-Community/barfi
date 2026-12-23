@@ -1,0 +1,112 @@
+{
+  "title": "نظر دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای نظر: Ich finde ... / Ich glaube ... / Meiner Meinung nach ... . بعد از Meiner Meinung nach فعل فوراً می‌آید، چون فعل همیشه جای دوم است.",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "Meiner Meinung nach",
+      "meaning": "به نظر من"
+    },
+    {
+      "emoji": "👍",
+      "term": "Ich bin dafür",
+      "meaning": "من موافقش هستم"
+    },
+    {
+      "emoji": "👎",
+      "term": "Ich bin dagegen",
+      "meaning": "من مخالفش هستم"
+    },
+    {
+      "emoji": "🤔",
+      "term": "Ich glaube",
+      "meaning": "فکر می‌کنم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Meiner Meinung nach ist das zu teuer.",
+          "meaning": "به نظر من این خیلی گران است."
+        },
+        {
+          "text": "Ich bin dagegen, dass Kinder ein Handy haben.",
+          "meaning": "من مخالفم که کودکان موبایل داشته باشند."
+        },
+        {
+          "text": "Ich glaube, du hast recht.",
+          "meaning": "فکر می‌کنم حق با توست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Meiner Meinung nach» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "من موافقش هستم",
+      "به نظر من",
+      "من مخالفش هستم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«من موافقش هستم» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ich bin dagegen",
+        "Ich glaube",
+        "Ich bin dafür"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich glaube",
+      "options": [
+        "به نظر من",
+        "فکر می‌کنم",
+        "من موافقش هستم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meiner Meinung nach ist das zu teuer.» یعنی «من مخالفم که کودکان موبایل داشته باشند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Meiner Meinung nach ist das zu teuer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich glaube, du hast recht.» یعنی «فکر می‌کنم حق با توست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich glaube, du hast recht.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «من مخالفش هستم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ich bin dagegen"
+      ]
+    }
+  ]
+}

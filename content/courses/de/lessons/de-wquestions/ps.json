@@ -1,0 +1,112 @@
+{
+  "title": "د W پوښتنیزې کلمې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پوښتنیزه کلمه لومړی راځي او فعل دویم: Wo wohnst du? ډېری پوښتنیزې کلمې په W پیلېږي.",
+  "concept": [
+    {
+      "emoji": "👤",
+      "term": "wer",
+      "meaning": "څوک"
+    },
+    {
+      "emoji": "❓",
+      "term": "was",
+      "meaning": "څه"
+    },
+    {
+      "emoji": "📍",
+      "term": "wo",
+      "meaning": "چېرته"
+    },
+    {
+      "emoji": "⏳",
+      "term": "wann",
+      "meaning": "کله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wer ist das?",
+          "meaning": "دا څوک دی؟"
+        },
+        {
+          "text": "Wo ist der Bahnhof?",
+          "meaning": "د اورګاډي تمځای چېرته دی؟"
+        },
+        {
+          "text": "Wann kommst du nach Hause?",
+          "meaning": "کله کور ته راځې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څه",
+      "څوک",
+      "چېرته"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«څه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "wo",
+        "wann",
+        "was"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "wann",
+      "options": [
+        "کله",
+        "څوک",
+        "څه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wer ist das?» یعنې «د اورګاډي تمځای چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wer ist das?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wann kommst du nach Hause?» یعنې «کله کور ته راځې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wann kommst du nach Hause?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «چېرته»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "wo"
+      ]
+    }
+  ]
+}

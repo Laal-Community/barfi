@@ -1,0 +1,116 @@
+{
+  "title": "اعضای خانواده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اعضای خانواده را با حرف تعریفشان یاد بگیر: der Vater، die Mutter. die Eltern یعنی پدر و مادر و die Geschwister یعنی خواهر و برادرها.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "die Mutter",
+      "meaning": "مادر",
+      "plural": "die Mütter"
+    },
+    {
+      "emoji": "👨",
+      "term": "der Vater",
+      "meaning": "پدر",
+      "plural": "die Väter"
+    },
+    {
+      "emoji": "👦",
+      "term": "der Bruder",
+      "meaning": "برادر",
+      "plural": "die Brüder"
+    },
+    {
+      "emoji": "👧",
+      "term": "die Schwester",
+      "meaning": "خواهر",
+      "plural": "die Schwestern"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das ist meine Mutter.",
+          "meaning": "این مادر من است."
+        },
+        {
+          "text": "Meine Schwester ist verheiratet.",
+          "meaning": "خواهرم عروسی کرده است (متأهل است)."
+        },
+        {
+          "text": "Ich habe eine Schwester.",
+          "meaning": "من یک خواهر دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Mutter» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مادر",
+      "پدر",
+      "برادر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پدر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Vater",
+        "der Bruder",
+        "die Schwester"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Schwester",
+      "options": [
+        "مادر",
+        "پدر",
+        "خواهر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist meine Mutter.» یعنی «خواهرم عروسی کرده است (متأهل است).».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das ist meine Mutter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe eine Schwester.» یعنی «من یک خواهر دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe eine Schwester.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «برادر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der bruder"
+      ]
+    }
+  ]
+}

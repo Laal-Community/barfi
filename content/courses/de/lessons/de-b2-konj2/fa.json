@@ -1,0 +1,112 @@
+{
+  "title": "Konjunktiv II: اگر ... بودم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای حالت خیالی در حال: wäre، hätte، könnte، یا würde + مصدر در آخر جمله: Wenn ich reich wäre, würde ich reisen. همین شکل‌ها درخواست را مؤدب می‌کنند.",
+  "concept": [
+    {
+      "emoji": "🌈",
+      "term": "wäre",
+      "meaning": "می‌بود (خیالی)"
+    },
+    {
+      "emoji": "💰",
+      "term": "hätte",
+      "meaning": "می‌داشت (خیالی)"
+    },
+    {
+      "emoji": "🔮",
+      "term": "würde",
+      "meaning": "می‌... (فعل کمکی خیالی)"
+    },
+    {
+      "emoji": "🙋",
+      "term": "könnte",
+      "meaning": "می‌توانست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wenn ich Zeit hätte, würde ich dir helfen.",
+          "meaning": "اگر وقت داشتم، کمکت می‌کردم."
+        },
+        {
+          "text": "An deiner Stelle wäre ich vorsichtig.",
+          "meaning": "اگر جای تو بودم، محتاط می‌بودم."
+        },
+        {
+          "text": "Könnten Sie mir bitte helfen?",
+          "meaning": "ممکن است لطفاً کمکم کنید؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wäre» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "می‌داشت (خیالی)",
+      "می‌... (فعل کمکی خیالی)",
+      "می‌بود (خیالی)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«می‌داشت (خیالی)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "hätte",
+        "würde",
+        "könnte"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "könnte",
+      "options": [
+        "می‌بود (خیالی)",
+        "می‌توانست",
+        "می‌داشت (خیالی)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wenn ich Zeit hätte, würde ich dir helfen.» یعنی «اگر جای تو بودم، محتاط می‌بودم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wenn ich Zeit hätte, würde ich dir helfen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Könnten Sie mir bitte helfen?» یعنی «ممکن است لطفاً کمکم کنید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Könnten Sie mir bitte helfen?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «می‌... (فعل کمکی خیالی)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "würde"
+      ]
+    }
+  ]
+}

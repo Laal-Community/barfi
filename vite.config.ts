@@ -52,7 +52,7 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: "برفی · Barfi",
         short_name: "برفی",
-        description: "برنامه‌نویسی و زبان انگلیسی را به فارسی و پښتو یاد بگیر. Learn programming and English in Persian and Pashto.",
+        description: "برنامه‌نویسی، زبان انگلیسی و آلمانی را به فارسی و پښتو یاد بگیر. Learn programming, English and German in Persian and Pashto.",
         lang: "fa",
         dir: "rtl",
         start_url: base,

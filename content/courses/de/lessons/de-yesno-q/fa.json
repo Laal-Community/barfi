@@ -1,0 +1,112 @@
+{
+  "title": "سؤال بلی یا نخیر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در سؤال بلی/نخیر فعل اول می‌آید: Hast du Zeit? اگر به سؤال منفی جواب مثبت بدهی، بگو doch.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "Hast du",
+      "meaning": "آیا تو داری"
+    },
+    {
+      "emoji": "🙋",
+      "term": "Bist du",
+      "meaning": "آیا تو هستی"
+    },
+    {
+      "emoji": "👍",
+      "term": "doch",
+      "meaning": "چرا (جواب مثبت به سؤال منفی)"
+    },
+    {
+      "emoji": "🤷",
+      "term": "vielleicht",
+      "meaning": "شاید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Hast du Zeit?",
+          "meaning": "وقت داری؟"
+        },
+        {
+          "text": "Bist du müde?",
+          "meaning": "خسته هستی؟"
+        },
+        {
+          "text": "Kommt Gulnaz heute?",
+          "meaning": "آیا گلناز امروز می‌آید؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hast du» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آیا تو هستی",
+      "چرا (جواب مثبت به سؤال منفی)",
+      "آیا تو داری"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آیا تو هستی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "doch",
+        "Bist du",
+        "vielleicht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "vielleicht",
+      "options": [
+        "آیا تو داری",
+        "آیا تو هستی",
+        "شاید"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hast du Zeit?» یعنی «خسته هستی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hast du Zeit?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kommt Gulnaz heute?» یعنی «آیا گلناز امروز می‌آید؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kommt Gulnaz heute?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «چرا (جواب مثبت به سؤال منفی)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "doch"
+      ]
+    }
+  ]
+}

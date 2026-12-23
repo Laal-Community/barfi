@@ -1,0 +1,112 @@
+{
+  "title": "war، hatte و فعل‌های وجهی در گذشته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای sein، haben و Modalverben در گفتار هم معمولاً Präteritum می‌گویند، نه Perfekt: war، hatte، konnte، musste، wollte.",
+  "concept": [
+    {
+      "emoji": "🕰️",
+      "term": "war",
+      "meaning": "بود"
+    },
+    {
+      "emoji": "🎒",
+      "term": "hatte",
+      "meaning": "داشت"
+    },
+    {
+      "emoji": "💪",
+      "term": "konnte",
+      "meaning": "توانست"
+    },
+    {
+      "emoji": "⚠️",
+      "term": "musste",
+      "meaning": "مجبور بود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Als Kind war ich oft krank.",
+          "meaning": "در کودکی اغلب مریض بودم."
+        },
+        {
+          "text": "Zahra konnte gestern nicht kommen.",
+          "meaning": "زهرا دیروز نتوانست بیاید."
+        },
+        {
+          "text": "Wir mussten lange auf den Arzt warten.",
+          "meaning": "مجبور شدیم مدت زیادی منتظر داکتر بمانیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«war» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داشت",
+      "بود",
+      "توانست"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«داشت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "konnte",
+        "hatte",
+        "musste"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "musste",
+      "options": [
+        "مجبور بود",
+        "بود",
+        "داشت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Als Kind war ich oft krank.» یعنی «زهرا دیروز نتوانست بیاید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Als Kind war ich oft krank.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir mussten lange auf den Arzt warten.» یعنی «مجبور شدیم مدت زیادی منتظر داکتر بمانیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir mussten lange auf den Arzt warten.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «توانست»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "konnte"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: مکتب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Buch",
+        "کتاب"
+      ],
+      [
+        "der Lehrer",
+        "معلم (مرد)"
+      ],
+      [
+        "lesen",
+        "خواندن"
+      ],
+      [
+        "das Heft",
+        "کتابچه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من یک کتاب می‌خوانم.»",
+    "order": [
+      "Ich",
+      "lese",
+      "ein",
+      "Buch."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Heft» یعنی چه؟",
+      "speak": "das Heft",
+      "options": [
+        "قلم",
+        "کتابچه",
+        "بکس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بکس» به آلمانی کدام است؟",
+      "options": [
+        "das Buch",
+        "die Tasche",
+        "der Kugelschreiber"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Lehrerin» یعنی چه؟",
+      "speak": "die Lehrerin",
+      "options": [
+        "شاگرد",
+        "تخته",
+        "معلم (زن)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تخته» به آلمانی کدام است؟",
+      "options": [
+        "der Lehrer",
+        "der Schüler",
+        "die Tafel"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«schreiben» یعنی چه؟",
+      "speak": "schreiben",
+      "options": [
+        "شنیدن",
+        "گپ زدن",
+        "نوشتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گپ زدن» به آلمانی کدام است؟",
+      "options": [
+        "lesen",
+        "sprechen",
+        "hören"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich schreibe meinen Namen.» یعنی «من نامم را می‌نویسم.».",
+      "speak": "Ich schreibe meinen Namen.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist mein Heft.» یعنی «کتاب در بکس است.».",
+      "speak": "Das ist mein Heft.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «معلم (مرد)»",
+      "answer": [
+        "der lehrer"
+      ]
+    }
+  ]
+}

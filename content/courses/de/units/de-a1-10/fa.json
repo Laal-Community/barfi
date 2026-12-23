@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: سبزی، وعده و بازار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "die Kartoffel",
+        "کچالو"
+      ],
+      [
+        "das Frühstück",
+        "صبحانه"
+      ],
+      [
+        "Ich möchte",
+        "من می‌خواهم (مؤدبانه)"
+      ],
+      [
+        "die Tomate",
+        "بادنجان رومی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من یک کیلو سیب می‌خواهم.»",
+    "order": [
+      "Ich",
+      "möchte",
+      "ein",
+      "Kilo",
+      "Äpfel."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Tomate» یعنی چه؟",
+      "speak": "die Tomate",
+      "options": [
+        "سبزی",
+        "بادنجان رومی",
+        "سلاته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سلاته» به آلمانی کدام است؟",
+      "options": [
+        "der Salat",
+        "die Kartoffel",
+        "das Gemüse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«das Mittagessen» یعنی چه؟",
+      "speak": "das Mittagessen",
+      "options": [
+        "نان شب",
+        "گرسنگی",
+        "نان چاشت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گرسنگی» به آلمانی کدام است؟",
+      "options": [
+        "der Hunger",
+        "das Frühstück",
+        "das Abendessen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Was kostet» یعنی چه؟",
+      "speak": "Was kostet",
+      "options": [
+        "قیمتش چند است",
+        "بازار",
+        "پول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پول» به آلمانی کدام است؟",
+      "options": [
+        "Ich möchte",
+        "der Markt",
+        "das Geld"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was kostet das Brot?» یعنی «نان چند است؟».",
+      "speak": "Was kostet das Brot?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir kaufen Kartoffeln und Gemüse.» یعنی «مادر سلاته درست می‌کند.».",
+      "speak": "Wir kaufen Kartoffeln und Gemüse.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «صبحانه»",
+      "answer": [
+        "das frühstück"
+      ]
+    }
+  ]
+}

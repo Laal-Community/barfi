@@ -1,0 +1,112 @@
+{
+  "title": "خیالي تېر وخت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هغه تېر وخت لپاره چې نه دی پېښ شوی: hätte یا wäre + Partizip II: Wenn ich gelernt hätte, hätte ich bestanden. له وجهي فعل سره دوه مصدرونه پای ته راځي: hätte ... machen sollen.",
+  "concept": [
+    {
+      "emoji": "⏪",
+      "term": "hätte gemacht",
+      "meaning": "کړی مې وای"
+    },
+    {
+      "emoji": "🚌",
+      "term": "wäre gekommen",
+      "meaning": "راغلی وای"
+    },
+    {
+      "emoji": "😔",
+      "term": "Hätte ich das gewusst!",
+      "meaning": "کاشکې پرې پوهېدلی وای!"
+    },
+    {
+      "emoji": "📝",
+      "term": "hätte lernen sollen",
+      "meaning": "باید مې زده کړه کړې وای"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wenn du angerufen hättest, wäre ich gekommen.",
+          "meaning": "که دې زنګ وهلی وای، زه به راغلی وای."
+        },
+        {
+          "text": "Hätte ich das gewusst, wäre ich geblieben.",
+          "meaning": "که پرې پوهېدلی وای، پاتې به شوی وای."
+        },
+        {
+          "text": "Ich hätte früher anfangen sollen.",
+          "meaning": "باید مې وختي پیل کړی وای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hätte gemacht» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کړی مې وای",
+      "راغلی وای",
+      "کاشکې پرې پوهېدلی وای!"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راغلی وای» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Hätte ich das gewusst!",
+        "wäre gekommen",
+        "hätte lernen sollen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "hätte lernen sollen",
+      "options": [
+        "کړی مې وای",
+        "راغلی وای",
+        "باید مې زده کړه کړې وای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wenn du angerufen hättest, wäre ich gekommen.» یعنې «که پرې پوهېدلی وای، پاتې به شوی وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wenn du angerufen hättest, wäre ich gekommen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich hätte früher anfangen sollen.» یعنې «باید مې وختي پیل کړی وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich hätte früher anfangen sollen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کاشکې پرې پوهېدلی وای!»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hätte ich das gewusst!"
+      ]
+    }
+  ]
+}

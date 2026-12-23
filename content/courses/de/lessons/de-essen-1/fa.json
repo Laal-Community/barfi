@@ -1,0 +1,113 @@
+{
+  "title": "نان، برنج، گوشت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ich esse یعنی می‌خورم. das Essen یعنی غذا.",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "das Brot",
+      "meaning": "نان",
+      "plural": "die Brote"
+    },
+    {
+      "emoji": "🍚",
+      "term": "der Reis",
+      "meaning": "برنج"
+    },
+    {
+      "emoji": "🍖",
+      "term": "das Fleisch",
+      "meaning": "گوشت"
+    },
+    {
+      "emoji": "🧈",
+      "term": "die Butter",
+      "meaning": "مسکه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich esse Brot.",
+          "meaning": "من نان می‌خورم."
+        },
+        {
+          "text": "Der Reis schmeckt gut.",
+          "meaning": "برنج مزه‌دار است."
+        },
+        {
+          "text": "Wir essen Reis mit Fleisch.",
+          "meaning": "ما برنج با گوشت می‌خوریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Brot» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "برنج",
+      "گوشت",
+      "نان"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«برنج» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Reis",
+        "das Fleisch",
+        "die Butter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Butter",
+      "options": [
+        "نان",
+        "مسکه",
+        "برنج"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot.» یعنی «برنج مزه‌دار است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich esse Brot.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir essen Reis mit Fleisch.» یعنی «ما برنج با گوشت می‌خوریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir essen Reis mit Fleisch.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «گوشت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das fleisch"
+      ]
+    }
+  ]
+}

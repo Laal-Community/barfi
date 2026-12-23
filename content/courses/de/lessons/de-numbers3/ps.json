@@ -1,0 +1,112 @@
+{
+  "title": "لویې شمېرې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په جرمني کې یوګونه د لسګونو مخکې راځي: 21 = einundzwanzig (یو او شل). 30 = dreißig او 100 = hundert.",
+  "concept": [
+    {
+      "emoji": "🎂",
+      "term": "einundzwanzig",
+      "meaning": "یوویشت"
+    },
+    {
+      "emoji": "📅",
+      "term": "dreißig",
+      "meaning": "دېرش"
+    },
+    {
+      "emoji": "💵",
+      "term": "fünfzig",
+      "meaning": "پنځوس"
+    },
+    {
+      "emoji": "💯",
+      "term": "hundert",
+      "meaning": "سل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das kostet dreißig Euro.",
+          "meaning": "دا دېرش یورو بیه لري."
+        },
+        {
+          "text": "Mein Vater ist fünfzig Jahre alt.",
+          "meaning": "پلار مې پنځوس کلن دی."
+        },
+        {
+          "text": "Hundert Schüler lernen hier.",
+          "meaning": "سل زده‌کوونکي دلته زده کړه کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«einundzwanzig» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دېرش",
+      "پنځوس",
+      "یوویشت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دېرش» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "fünfzig",
+        "hundert",
+        "dreißig"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "hundert",
+      "options": [
+        "یوویشت",
+        "دېرش",
+        "سل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das kostet dreißig Euro.» یعنې «پلار مې پنځوس کلن دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das kostet dreißig Euro.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hundert Schüler lernen hier.» یعنې «سل زده‌کوونکي دلته زده کړه کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hundert Schüler lernen hier.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پنځوس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fünfzig"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich heiße Zahra.",
+      "meaning": {
+        "fa": "نام من زهرا است.",
+        "ps": "زما نوم زهرا دی."
+      },
+      "wrong": [
+        "Ich heißt Zahra.",
+        "Du heiße Zahra."
+      ]
+    },
+    {
+      "text": "Wie geht es dir?",
+      "meaning": {
+        "fa": "حالت چطور است؟",
+        "ps": "ته څنګه یې؟"
+      },
+      "wrong": [
+        "Wie geht es du?",
+        "Wo geht es dir?"
+      ]
+    },
+    {
+      "text": "Guten Morgen, Frau Ahmadi!",
+      "meaning": {
+        "fa": "صبح بخیر، خانم احمدی!",
+        "ps": "سهار مو پخیر، اغلې احمدي!"
+      },
+      "wrong": [
+        "Gute Morgen, Frau Ahmadi!",
+        "Guten Morgens, Frau Ahmadi!"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Hallo! Ich heiße Farid.",
+      "Mein Freund heißt Saad.",
+      "Saad sagt: Guten Morgen, Farid! Wie geht's?",
+      "Farid sagt: Gut, danke! Und dir?",
+      "Saad sagt: Es geht."
+    ],
+    "questions": [
+      {
+        "prompt": "Wie heißt der Freund?",
+        "options": [
+          "Farid",
+          "Saad",
+          "Zaid"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie geht es Farid?",
+        "options": [
+          "Gut",
+          "Schlecht",
+          "Es geht"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wie geht es Saad?",
+        "options": [
+          "Gut",
+          "Es geht",
+          "Schlecht"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

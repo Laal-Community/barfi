@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: وړکتون، زده کړه او بیمه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Kindergarten",
+        "وړکتون"
+      ],
+      [
+        "die Prüfung",
+        "ازموینه"
+      ],
+      [
+        "die Versicherung",
+        "بیمه"
+      ],
+      [
+        "der Babysitter",
+        "د ماشوم ساتونکی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «بیمه یاست؟»",
+    "order": [
+      "Sind",
+      "Sie",
+      "versichert?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Babysitter» څه مانا لري؟",
+      "speak": "der Babysitter",
+      "options": [
+        "راوستل (څوک له یو ځای)",
+        "پاملرنه کول",
+        "د ماشوم ساتونکی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاملرنه کول» په الماني کوم دی؟",
+      "options": [
+        "der Kindergarten",
+        "abholen",
+        "aufpassen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bestehen» څه مانا لري؟",
+      "speak": "bestehen",
+      "options": [
+        "په پوهنتون کې لوستل",
+        "بریالی کېدل",
+        "نومره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نومره» په الماني کوم دی؟",
+      "options": [
+        "die Prüfung",
+        "die Note",
+        "studieren"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Krankenversicherung» څه مانا لري؟",
+      "speak": "die Krankenversicherung",
+      "options": [
+        "بیمه شوی",
+        "د موټر بیمه",
+        "روغتیايي بیمه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د موټر بیمه» په الماني کوم دی؟",
+      "options": [
+        "die Versicherung",
+        "versichert",
+        "die Autoversicherung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Versicherung kostet 20 Euro im Monat.» یعنې «بیمه په میاشت کې ۲۰ یورو کېږي.».",
+      "speak": "Die Versicherung kostet 20 Euro im Monat.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Tochter geht in den Kindergarten.» یعنې «نن شپه د ماشوم ساتونکی د ماشومانو پاملرنه کوي.».",
+      "speak": "Meine Tochter geht in den Kindergarten.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ازموینه»",
+      "answer": [
+        "die prüfung"
+      ]
+    }
+  ]
+}

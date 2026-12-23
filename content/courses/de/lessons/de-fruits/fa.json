@@ -1,0 +1,115 @@
+{
+  "title": "میوه‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "نام میوه‌ها را با آرتیکل یاد بگیر. جمع آلمانی شکل‌های مختلف دارد: Apfel ← Äpfel.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "der Apfel",
+      "meaning": "سیب",
+      "plural": "die Äpfel"
+    },
+    {
+      "emoji": "🍌",
+      "term": "die Banane",
+      "meaning": "کیله",
+      "plural": "die Bananen"
+    },
+    {
+      "emoji": "🧺",
+      "term": "das Obst",
+      "meaning": "میوه"
+    },
+    {
+      "emoji": "🍊",
+      "term": "die Orange",
+      "meaning": "مالته",
+      "plural": "die Orangen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Herat hat gutes Obst.",
+          "meaning": "هرات میوهٔ خوب دارد."
+        },
+        {
+          "text": "Der Apfel ist rot.",
+          "meaning": "سیب سرخ است."
+        },
+        {
+          "text": "Ich esse gern Bananen.",
+          "meaning": "من کیله را با خوشی می‌خورم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Apfel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سیب",
+      "کیله",
+      "میوه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیله» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Banane",
+        "das Obst",
+        "die Orange"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Orange",
+      "options": [
+        "سیب",
+        "کیله",
+        "مالته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Herat hat gutes Obst.» یعنی «سیب سرخ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Herat hat gutes Obst.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse gern Bananen.» یعنی «من کیله را با خوشی می‌خورم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich esse gern Bananen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «میوه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das obst"
+      ]
+    }
+  ]
+}

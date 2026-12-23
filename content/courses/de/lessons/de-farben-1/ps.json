@@ -1,0 +1,112 @@
+{
+  "title": "سور، آبي، زرغون، ژېړ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "رنګونه له ist وروسته بڼه نه بدلوي: Der Ball ist rot. Die Blume ist rot.",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "rot",
+      "meaning": "سور"
+    },
+    {
+      "emoji": "🔵",
+      "term": "blau",
+      "meaning": "آبي"
+    },
+    {
+      "emoji": "🟢",
+      "term": "grün",
+      "meaning": "زرغون"
+    },
+    {
+      "emoji": "🟡",
+      "term": "gelb",
+      "meaning": "ژېړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Der Himmel ist blau.",
+          "meaning": "آسمان آبي دی."
+        },
+        {
+          "text": "Die Banane ist gelb.",
+          "meaning": "کېله ژېړه ده."
+        },
+        {
+          "text": "Der Baum ist grün.",
+          "meaning": "ونه زرغونه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«rot» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "آبي",
+      "زرغون",
+      "سور"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آبي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "grün",
+        "gelb",
+        "blau"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "gelb",
+      "options": [
+        "ژېړ",
+        "سور",
+        "آبي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Himmel ist blau.» یعنې «کېله ژېړه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Himmel ist blau.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Baum ist grün.» یعنې «ونه زرغونه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Baum ist grün.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زرغون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "grün"
+      ]
+    }
+  ]
+}

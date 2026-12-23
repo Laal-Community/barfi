@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: قونسلګري، پېښه او بانک",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Konsulat",
+        "قونسلګري"
+      ],
+      [
+        "der Unfall",
+        "پېښه"
+      ],
+      [
+        "das Konto",
+        "بانکي حساب"
+      ],
+      [
+        "das Visum",
+        "ویزه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «غواړم یو حساب پرانیزم.»",
+    "order": [
+      "Ich",
+      "möchte",
+      "ein",
+      "Konto",
+      "eröffnen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Visum» څه مانا لري؟",
+      "speak": "das Visum",
+      "options": [
+        "پاسپورت",
+        "ویزه",
+        "غوښتنه کول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غوښتنه کول» په الماني کوم دی؟",
+      "options": [
+        "beantragen",
+        "das Konsulat",
+        "der Reisepass"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Krankenwagen» څه مانا لري؟",
+      "speak": "der Krankenwagen",
+      "options": [
+        "امبولانس",
+        "مرسته!",
+        "ټپي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ټپي» په الماني کوم دی؟",
+      "options": [
+        "verletzt",
+        "der Unfall",
+        "Hilfe!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«eröffnen» څه مانا لري؟",
+      "speak": "eröffnen",
+      "options": [
+        "د پیسو ماشین (ATM)",
+        "پیسې لېږدول",
+        "پرانیستل (حساب)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیسې لېږدول» په الماني کوم دی؟",
+      "options": [
+        "das Konto",
+        "der Geldautomat",
+        "überweisen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist der nächste Geldautomat?» یعنې «تر ټولو نږدې د پیسو ماشین چېرې دی؟».",
+      "speak": "Wo ist der nächste Geldautomat?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte ein Visum beantragen.» یعنې «ټول اسناد درسره دي؟».",
+      "speak": "Ich möchte ein Visum beantragen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پېښه»",
+      "answer": [
+        "der unfall"
+      ]
+    }
+  ]
+}

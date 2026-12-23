@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: جامې او هوا",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Hemd",
+        "کمیس"
+      ],
+      [
+        "tragen",
+        "په تن لرل"
+      ],
+      [
+        "die Sonne",
+        "لمر"
+      ],
+      [
+        "die Hose",
+        "پتلون"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن هوا څنګه ده؟»",
+    "order": [
+      "Wie",
+      "ist",
+      "das",
+      "Wetter",
+      "heute?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Hose» څه مانا لري؟",
+      "speak": "die Hose",
+      "options": [
+        "پتلون",
+        "بوټونه",
+        "جاکټ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جاکټ» په الماني کوم دی؟",
+      "options": [
+        "die Jacke",
+        "das Hemd",
+        "die Schuhe"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«anziehen» څه مانا لري؟",
+      "speak": "anziehen",
+      "options": [
+        "جامې اغوستل",
+        "کوټ",
+        "خولۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خولۍ» په الماني کوم دی؟",
+      "options": [
+        "tragen",
+        "der Mantel",
+        "die Mütze"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Regen» څه مانا لري؟",
+      "speak": "der Regen",
+      "options": [
+        "واوره",
+        "هوا",
+        "باران"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هوا» په الماني کوم دی؟",
+      "options": [
+        "die Sonne",
+        "der Schnee",
+        "das Wetter"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es regnet in Hamburg.» یعنې «په هامبورګ کې باران وریږي.».",
+      "speak": "Es regnet in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Hemd ist weiß.» یعنې «جاکټ ډېر لوی دی.».",
+      "speak": "Das Hemd ist weiß.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «په تن لرل»",
+      "answer": [
+        "tragen"
+      ]
+    }
+  ]
+}

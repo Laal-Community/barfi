@@ -1,0 +1,114 @@
+{
+  "title": "اغوستل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "tragen یعنې په تن لرل او غږ یې بدلېږي: du trägst، er trägt. anziehen بېلېدونکی دی: Ich ziehe die Jacke an.",
+  "concept": [
+    {
+      "emoji": "👕",
+      "term": "tragen",
+      "meaning": "په تن لرل"
+    },
+    {
+      "emoji": "🧤",
+      "term": "anziehen",
+      "meaning": "جامې اغوستل"
+    },
+    {
+      "emoji": "🧥",
+      "term": "der Mantel",
+      "meaning": "کوټ",
+      "plural": "die Mäntel"
+    },
+    {
+      "emoji": "🧢",
+      "term": "die Mütze",
+      "meaning": "خولۍ",
+      "plural": "die Mützen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Zahra trägt einen blauen Mantel.",
+          "meaning": "زهرا شین کوټ اغوستی دی."
+        },
+        {
+          "text": "Zieh deine Jacke an!",
+          "meaning": "خپل جاکټ واغونده!"
+        },
+        {
+          "text": "Was trägst du heute?",
+          "meaning": "نن دې څه اغوستي دي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«tragen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جامې اغوستل",
+      "په تن لرل",
+      "کوټ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جامې اغوستل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Mantel",
+        "die Mütze",
+        "anziehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Mütze",
+      "options": [
+        "خولۍ",
+        "په تن لرل",
+        "جامې اغوستل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra trägt einen blauen Mantel.» یعنې «خپل جاکټ واغونده!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra trägt einen blauen Mantel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was trägst du heute?» یعنې «نن دې څه اغوستي دي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was trägst du heute?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کوټ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der mantel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: هر روز و چند وقت یک بار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "aufstehen",
+        "بیدار شدن (برخاستن)"
+      ],
+      [
+        "aufräumen",
+        "جمع و جور کردن"
+      ],
+      [
+        "immer",
+        "همیشه"
+      ],
+      [
+        "anfangen",
+        "شروع شدن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من همیشه چای سبز می‌نوشم.»",
+    "order": [
+      "Ich",
+      "trinke",
+      "immer",
+      "grünen",
+      "Tee."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«anfangen» یعنی چه؟",
+      "speak": "anfangen",
+      "options": [
+        "شروع شدن",
+        "خرید کردن",
+        "تلویزیون دیدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تلویزیون دیدن» به آلمانی کدام است؟",
+      "options": [
+        "aufstehen",
+        "einkaufen",
+        "fernsehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«mitkommen» یعنی چه؟",
+      "speak": "mitkommen",
+      "options": [
+        "برگشتن",
+        "همراه آمدن",
+        "رفتن دنبال کسی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«رفتن دنبال کسی» به آلمانی کدام است؟",
+      "options": [
+        "aufräumen",
+        "zurückkommen",
+        "abholen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«oft» یعنی چه؟",
+      "speak": "oft",
+      "options": [
+        "گاهی",
+        "اکثراً",
+        "هرگز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هرگز» به آلمانی کدام است؟",
+      "options": [
+        "nie",
+        "immer",
+        "manchmal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra kommt nie zu spät.» یعنی «زهرا هرگز دیر نمی‌آید.».",
+      "speak": "Zahra kommt nie zu spät.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich stehe um sechs Uhr auf.» یعنی «روز شنبه خرید می‌کنم.».",
+      "speak": "Ich stehe um sechs Uhr auf.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «جمع و جور کردن»",
+      "answer": [
+        "aufräumen"
+      ]
+    }
+  ]
+}

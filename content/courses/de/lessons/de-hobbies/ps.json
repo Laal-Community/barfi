@@ -1,0 +1,112 @@
+{
+  "title": "سرګرمۍ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د وزګار وخت په اړه خبرې وکړه. که جمله په بله کلمه پیل شي، فعل بیا هم دوهم ځای کې دی: In meiner Freizeit male ich.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "lesen",
+      "meaning": "لوستل"
+    },
+    {
+      "emoji": "🎨",
+      "term": "malen",
+      "meaning": "انځور کښل"
+    },
+    {
+      "emoji": "🎵",
+      "term": "die Musik",
+      "meaning": "موسیقي"
+    },
+    {
+      "emoji": "🧑‍🍳",
+      "term": "kochen",
+      "meaning": "پخلی کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Was ist dein Hobby?",
+          "meaning": "ستا سرګرمي څه ده؟"
+        },
+        {
+          "text": "Aida liest gern Bücher.",
+          "meaning": "آیدا کتابونه لوستل خوښوي."
+        },
+        {
+          "text": "In meiner Freizeit male ich.",
+          "meaning": "په وزګار وخت کې انځورونه کښم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«lesen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "انځور کښل",
+      "موسیقي",
+      "لوستل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«انځور کښل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "malen",
+        "die Musik",
+        "kochen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "kochen",
+      "options": [
+        "لوستل",
+        "پخلی کول",
+        "انځور کښل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was ist dein Hobby?» یعنې «آیدا کتابونه لوستل خوښوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was ist dein Hobby?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In meiner Freizeit male ich.» یعنې «په وزګار وخت کې انځورونه کښم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "In meiner Freizeit male ich.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «موسیقي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die musik"
+      ]
+    }
+  ]
+}

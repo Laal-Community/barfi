@@ -1,0 +1,112 @@
+{
+  "title": "wenn یا als؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "als = وقتی، برای یک بار در گذشته (Als ich klein war ...). wenn = وقتی/اگر، برای هر بار، حال یا آینده (Wenn ich Zeit habe ...). هر دو فعل را به آخر می‌برند.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "als",
+      "meaning": "وقتی (یک بار در گذشته)"
+    },
+    {
+      "emoji": "🔁",
+      "term": "wenn",
+      "meaning": "وقتی، اگر (هر بار یا آینده)"
+    },
+    {
+      "emoji": "🔄",
+      "term": "immer wenn",
+      "meaning": "هر وقت که"
+    },
+    {
+      "emoji": "👶",
+      "term": "als Kind",
+      "meaning": "در کودکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Als ich in Kabul ankam, regnete es.",
+          "meaning": "وقتی به کابل رسیدم، باران می‌بارید."
+        },
+        {
+          "text": "Wenn ich Zeit habe, lese ich.",
+          "meaning": "وقتی وقت داشته باشم، کتاب می‌خوانم."
+        },
+        {
+          "text": "Immer wenn er kommt, bringt er Blumen mit.",
+          "meaning": "هر وقت که می‌آید، گل با خود می‌آورد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«als» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "وقتی (یک بار در گذشته)",
+      "وقتی، اگر (هر بار یا آینده)",
+      "هر وقت که"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وقتی، اگر (هر بار یا آینده)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "immer wenn",
+        "wenn",
+        "als Kind"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "als Kind",
+      "options": [
+        "در کودکی",
+        "وقتی (یک بار در گذشته)",
+        "وقتی، اگر (هر بار یا آینده)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Als ich in Kabul ankam, regnete es.» یعنی «وقتی وقت داشته باشم، کتاب می‌خوانم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Als ich in Kabul ankam, regnete es.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Immer wenn er kommt, bringt er Blumen mit.» یعنی «هر وقت که می‌آید، گل با خود می‌آورد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Immer wenn er kommt, bringt er Blumen mit.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «هر وقت که»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "immer wenn"
+      ]
+    }
+  ]
+}

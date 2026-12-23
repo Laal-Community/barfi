@@ -1,0 +1,112 @@
+{
+  "title": "گذشته با sein",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل‌هایی که رفتن از جایی به جایی را می‌گویند Perfekt را با sein می‌سازند: Ich bin gegangen. بسیاری از آن‌ها Partizip بی‌قاعده دارند (-en).",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "gegangen",
+      "meaning": "رفته (پیاده)"
+    },
+    {
+      "emoji": "🚗",
+      "term": "gefahren",
+      "meaning": "رفته (با موتر)"
+    },
+    {
+      "emoji": "🏃",
+      "term": "gekommen",
+      "meaning": "آمده"
+    },
+    {
+      "emoji": "✈️",
+      "term": "geflogen",
+      "meaning": "پرواز کرده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich bin nach Hause gegangen.",
+          "meaning": "من به خانه رفتم."
+        },
+        {
+          "text": "Zahra ist nach Herat gefahren.",
+          "meaning": "زهرا به هرات رفت."
+        },
+        {
+          "text": "Wann bist du gekommen?",
+          "meaning": "کی آمدی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«gegangen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رفته (با موتر)",
+      "رفته (پیاده)",
+      "آمده"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رفته (با موتر)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gefahren",
+        "gekommen",
+        "geflogen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "geflogen",
+      "options": [
+        "رفته (پیاده)",
+        "پرواز کرده",
+        "رفته (با موتر)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin nach Hause gegangen.» یعنی «زهرا به هرات رفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich bin nach Hause gegangen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wann bist du gekommen?» یعنی «کی آمدی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wann bist du gekommen?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آمده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gekommen"
+      ]
+    }
+  ]
+}

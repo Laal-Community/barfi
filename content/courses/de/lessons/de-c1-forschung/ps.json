@@ -1,0 +1,115 @@
+{
+  "title": "څېړنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په علمي متن کې ډېر ځله مجهول او دقیق فعلونه راځي: belegen، bestätigen، untersuchen. «Die Hypothese wurde bestätigt» یعنې فرضیه تایید شوه.",
+  "concept": [
+    {
+      "emoji": "🔬",
+      "term": "die Studie",
+      "meaning": "مطالعه",
+      "plural": "die Studien"
+    },
+    {
+      "emoji": "📏",
+      "term": "die Ergebnisse",
+      "meaning": "پایلې",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "❓",
+      "term": "die Hypothese",
+      "meaning": "فرضیه",
+      "plural": "die Hypothesen"
+    },
+    {
+      "emoji": "🧑‍🔬",
+      "term": "belegen",
+      "meaning": "په شواهدو ثابتول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Ergebnisse belegen einen klaren Zusammenhang.",
+          "meaning": "پایلې یوه روښانه اړیکه ثابتوي."
+        },
+        {
+          "text": "Die Hypothese konnte nicht bestätigt werden.",
+          "meaning": "فرضیه تایید نه شوه."
+        },
+        {
+          "text": "Laut der Studie schlafen Studierende zu wenig.",
+          "meaning": "د دې مطالعې له مخې محصلین ډېر لږ ویده کېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Studie» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پایلې",
+      "فرضیه",
+      "مطالعه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پایلې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Ergebnisse",
+        "die Hypothese",
+        "belegen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "belegen",
+      "options": [
+        "په شواهدو ثابتول",
+        "مطالعه",
+        "پایلې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Ergebnisse belegen einen klaren Zusammenhang.» یعنې «فرضیه تایید نه شوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Ergebnisse belegen einen klaren Zusammenhang.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Laut der Studie schlafen Studierende zu wenig.» یعنې «د دې مطالعې له مخې محصلین ډېر لږ ویده کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Laut der Studie schlafen Studierende zu wenig.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «فرضیه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die hypothese"
+      ]
+    }
+  ]
+}

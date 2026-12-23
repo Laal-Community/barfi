@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: منفي او پوښتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "kein",
+        "هېڅ (د نوم لپاره)"
+      ],
+      [
+        "Hast du",
+        "ایا ته لرې"
+      ],
+      [
+        "wer",
+        "څوک"
+      ],
+      [
+        "nicht",
+        "نه (د فعل او صفت لپاره)"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا څوک دی؟»",
+    "order": [
+      "Wer",
+      "ist",
+      "das?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«nicht» څه مانا لري؟",
+      "speak": "nicht",
+      "options": [
+        "هو",
+        "نه، نه",
+        "نه (د فعل او صفت لپاره)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه، نه» په الماني کوم دی؟",
+      "options": [
+        "kein",
+        "ja",
+        "nein"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bist du» څه مانا لري؟",
+      "speak": "Bist du",
+      "options": [
+        "ایا ته یې",
+        "ولې نه (منفي پوښتنې ته هو)",
+        "ښايي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښايي» په الماني کوم دی؟",
+      "options": [
+        "Hast du",
+        "vielleicht",
+        "doch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«was» څه مانا لري؟",
+      "speak": "was",
+      "options": [
+        "چېرته",
+        "کله",
+        "څه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کله» په الماني کوم دی؟",
+      "options": [
+        "wer",
+        "wann",
+        "wo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist der Bahnhof?» یعنې «د اورګاډي تمځای چېرته دی؟».",
+      "speak": "Wo ist der Bahnhof?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe kein Auto.» یعنې «نه، زه قهوه نه څښم.».",
+      "speak": "Ich habe kein Auto.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ایا ته لرې»",
+      "answer": [
+        "hast du"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: پرتله او بیانول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "größer",
+        "لوی تر"
+      ],
+      [
+        "am größten",
+        "تر ټولو لوی"
+      ],
+      [
+        "groß",
+        "جګ"
+      ],
+      [
+        "kleiner",
+        "کوچنی تر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «سعد جګ او ډېر خوش اخلاقه دی.»",
+    "order": [
+      "Saad",
+      "ist",
+      "groß",
+      "und",
+      "sehr",
+      "freundlich."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«kleiner» څه مانا لري؟",
+      "speak": "kleiner",
+      "options": [
+        "کوچنی تر",
+        "مشر تر",
+        "تر (په پرتله کې)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تر (په پرتله کې)» په الماني کوم دی؟",
+      "options": [
+        "größer",
+        "älter",
+        "als"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«am besten» څه مانا لري؟",
+      "speak": "am besten",
+      "options": [
+        "ښه تر",
+        "تر ټولو ډېر خوښ",
+        "تر ټولو ښه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تر ټولو ډېر خوښ» په الماني کوم دی؟",
+      "options": [
+        "am größten",
+        "am liebsten",
+        "besser"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Haare» څه مانا لري؟",
+      "speak": "die Haare",
+      "options": [
+        "ښکلی",
+        "وېښتان",
+        "خوش اخلاقه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوش اخلاقه» په الماني کوم دی؟",
+      "options": [
+        "groß",
+        "hübsch",
+        "freundlich"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sie hat lange schwarze Haare.» یعنې «هغه اوږده تور وېښتان لري.».",
+      "speak": "Sie hat lange schwarze Haare.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul ist größer als Herat.» یعنې «اورګاډی تر بس ګړندی دی.».",
+      "speak": "Kabul ist größer als Herat.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «تر ټولو لوی»",
+      "answer": [
+        "am größten"
+      ]
+    }
+  ]
+}

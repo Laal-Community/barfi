@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۱۱ تر ۲۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "elf او zwölf ځانګړی شکل لري. له ۱۳ تر ۱۹ لومړی کوچنۍ شمېره راځي: dreizehn = drei + zehn. zwanzig یعنې شل.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "elf",
+      "meaning": "یوولس"
+    },
+    {
+      "emoji": "🔢",
+      "term": "zwölf",
+      "meaning": "دولس"
+    },
+    {
+      "emoji": "⭐",
+      "term": "fünfzehn",
+      "meaning": "پنځلس"
+    },
+    {
+      "emoji": "🎯",
+      "term": "zwanzig",
+      "meaning": "شل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Meine Schwester ist zwölf.",
+          "meaning": "خور مې دولس کلنه ده."
+        },
+        {
+          "text": "Wir sind zwanzig Schüler.",
+          "meaning": "موږ شل زده‌کوونکي یو."
+        },
+        {
+          "text": "Der Bus kommt um elf.",
+          "meaning": "بس په یوولسو بجو راځي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«elf» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دولس",
+      "یوولس",
+      "پنځلس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دولس» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "fünfzehn",
+        "zwölf",
+        "zwanzig"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "zwanzig",
+      "options": [
+        "شل",
+        "یوولس",
+        "دولس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Schwester ist zwölf.» یعنې «موږ شل زده‌کوونکي یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Schwester ist zwölf.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Bus kommt um elf.» یعنې «بس په یوولسو بجو راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Bus kommt um elf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پنځلس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fünfzehn"
+      ]
+    }
+  ]
+}

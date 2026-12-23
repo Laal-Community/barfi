@@ -1,0 +1,112 @@
+{
+  "title": "د کور لټون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کور له موصولي جملې (Relativsatz) سره بیان کړه: Ich suche eine Wohnung, die einen Balkon hat. der/die/das ضمیر د نوم له جنس سره یو دی او فعل پای ته ځي. Kaltmiete = بې لګښتونو کرایه، Warmmiete = له تودوخې او اوبو سره کرایه.",
+  "concept": [
+    {
+      "emoji": "🔎",
+      "term": "die Wohnungssuche",
+      "meaning": "د کور لټون"
+    },
+    {
+      "emoji": "📰",
+      "term": "die Anzeige",
+      "meaning": "اعلان"
+    },
+    {
+      "emoji": "👀",
+      "term": "die Besichtigung",
+      "meaning": "د کور لیدنه"
+    },
+    {
+      "emoji": "🔥",
+      "term": "die Nebenkosten",
+      "meaning": "اضافي لګښتونه (اوبه، برېښنا، تودوخه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich suche eine Wohnung, die nicht so teuer ist.",
+          "meaning": "داسې اپارتمان لټوم چې ډېر ګران نه وي."
+        },
+        {
+          "text": "Wann kann ich die Wohnung besichtigen?",
+          "meaning": "کله کولای شم اپارتمان وګورم؟"
+        },
+        {
+          "text": "Sind die Nebenkosten in der Miete enthalten?",
+          "meaning": "ایا اضافي لګښتونه په کرایه کې شامل دي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Wohnungssuche» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اعلان",
+      "د کور لیدنه",
+      "د کور لټون"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اعلان» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Anzeige",
+        "die Besichtigung",
+        "die Nebenkosten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Nebenkosten",
+      "options": [
+        "د کور لټون",
+        "اضافي لګښتونه (اوبه، برېښنا، تودوخه)",
+        "اعلان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich suche eine Wohnung, die nicht so teuer ist.» یعنې «کله کولای شم اپارتمان وګورم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich suche eine Wohnung, die nicht so teuer ist.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sind die Nebenkosten in der Miete enthalten?» یعنې «ایا اضافي لګښتونه په کرایه کې شامل دي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sind die Nebenkosten in der Miete enthalten?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د کور لیدنه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die besichtigung"
+      ]
+    }
+  ]
+}

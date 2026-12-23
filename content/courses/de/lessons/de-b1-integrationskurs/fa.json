@@ -1,0 +1,112 @@
+{
+  "title": "کورس ادغام و تست «زندگی در آلمان»",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "der Integrationskurs یک بخش زبان و یک der Orientierungskurs دارد که با تست «Leben in Deutschland» تمام می‌شود. کلمه‌های مهم تست: die Demokratie، das Grundgesetz، die Wahl، die Gleichberechtigung. اسم‌هایی که با -ung تمام می‌شوند همیشه die هستند.",
+  "concept": [
+    {
+      "emoji": "🗳️",
+      "term": "die Wahl",
+      "meaning": "انتخابات"
+    },
+    {
+      "emoji": "📕",
+      "term": "das Grundgesetz",
+      "meaning": "قانون اساسی آلمان"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "die Gleichberechtigung",
+      "meaning": "برابری حقوق"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "die Demokratie",
+      "meaning": "دموکراسی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich besuche einen Integrationskurs in Hamburg.",
+          "meaning": "در هامبورگ در کورس ادغام شرکت می‌کنم."
+        },
+        {
+          "text": "Männer und Frauen sind gleichberechtigt.",
+          "meaning": "مردان و زنان حقوق برابر دارند."
+        },
+        {
+          "text": "In Deutschland gilt das Grundgesetz für alle.",
+          "meaning": "در آلمان قانون اساسی برای همه اعتبار دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Wahl» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "قانون اساسی آلمان",
+      "انتخابات",
+      "برابری حقوق"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قانون اساسی آلمان» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Grundgesetz",
+        "die Gleichberechtigung",
+        "die Demokratie"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Demokratie",
+      "options": [
+        "انتخابات",
+        "دموکراسی",
+        "قانون اساسی آلمان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich besuche einen Integrationskurs in Hamburg.» یعنی «مردان و زنان حقوق برابر دارند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich besuche einen Integrationskurs in Hamburg.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Deutschland gilt das Grundgesetz für alle.» یعنی «در آلمان قانون اساسی برای همه اعتبار دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In Deutschland gilt das Grundgesetz für alle.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «برابری حقوق»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die gleichberechtigung"
+      ]
+    }
+  ]
+}

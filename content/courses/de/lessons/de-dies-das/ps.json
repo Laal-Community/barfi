@@ -1,0 +1,112 @@
+{
+  "title": "دا او هغه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Das ist ... یعنې «دا ... دی» او د هر جنس لپاره یو شان دی. dieser/diese/dieses یعنې «دا» او د نوم له جنس سره بدلېږي. hier یعنې دلته او dort یعنې هلته.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "das ist",
+      "meaning": "دا دی"
+    },
+    {
+      "emoji": "👇",
+      "term": "hier",
+      "meaning": "دلته"
+    },
+    {
+      "emoji": "👆",
+      "term": "dort",
+      "meaning": "هلته"
+    },
+    {
+      "emoji": "📍",
+      "term": "dieser",
+      "meaning": "دا (نارینه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das ist mein Zimmer.",
+          "meaning": "دا زما کوټه ده."
+        },
+        {
+          "text": "Dieser Stuhl ist neu.",
+          "meaning": "دا چوکۍ نوې ده."
+        },
+        {
+          "text": "Dort ist die Tür.",
+          "meaning": "هلته دروازه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das ist» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دا دی",
+      "دلته",
+      "هلته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دلته» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "dort",
+        "hier",
+        "dieser"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "dieser",
+      "options": [
+        "دا (نارینه)",
+        "دا دی",
+        "دلته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist mein Zimmer.» یعنې «دا چوکۍ نوې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das ist mein Zimmer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dort ist die Tür.» یعنې «هلته دروازه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dort ist die Tür.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «هلته»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "dort"
+      ]
+    }
+  ]
+}

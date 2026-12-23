@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: هر روز",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "essen",
+        "خوردن"
+      ],
+      [
+        "ich wohne",
+        "من زندگی می‌کنم"
+      ],
+      [
+        "aufstehen",
+        "برخاستن"
+      ],
+      [
+        "schlafen",
+        "خوابیدن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ساعت شش برمی‌خیزم.»",
+    "order": [
+      "Um",
+      "sechs",
+      "Uhr",
+      "stehe",
+      "ich",
+      "auf."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«schlafen» یعنی چه؟",
+      "speak": "schlafen",
+      "options": [
+        "رفتن",
+        "خوابیدن",
+        "آموختن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آموختن» به آلمانی کدام است؟",
+      "options": [
+        "essen",
+        "lernen",
+        "gehen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«du wohnst» یعنی چه؟",
+      "speak": "du wohnst",
+      "options": [
+        "تو زندگی می‌کنی",
+        "او زندگی می‌کند",
+        "ما زندگی می‌کنیم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ما زندگی می‌کنیم» به آلمانی کدام است؟",
+      "options": [
+        "wir wohnen",
+        "ich wohne",
+        "er wohnt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Zähne putzen» یعنی چه؟",
+      "speak": "Zähne putzen",
+      "options": [
+        "با موتر رفتن",
+        "دندان شستن",
+        "به خانه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به خانه» به آلمانی کدام است؟",
+      "options": [
+        "aufstehen",
+        "nach Hause",
+        "fahren"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dann putze ich die Zähne.» یعنی «بعد دندان‌هایم را می‌شویم.».",
+      "speak": "Dann putze ich die Zähne.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne Deutsch.» یعنی «کودک خواب است.».",
+      "speak": "Ich lerne Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «من زندگی می‌کنم»",
+      "answer": [
+        "ich wohne"
+      ]
+    }
+  ]
+}

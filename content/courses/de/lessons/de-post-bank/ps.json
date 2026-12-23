@@ -1,0 +1,114 @@
+{
+  "title": "پوسته‌خانه، بانک او پولیس",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په پوسته‌خانه (die Post) کې لیک او پارسل لېږې او په بانک (die Bank) کې حساب (das Konto) لرې. که مرستې ته اړتیا وه، پولیس (die Polizei) راوغواړه؛ په جرمني کې د پولیسو شمېره ۱۱۰ ده.",
+  "concept": [
+    {
+      "emoji": "📮",
+      "term": "die Post",
+      "meaning": "پوسته‌خانه"
+    },
+    {
+      "emoji": "✉️",
+      "term": "die Briefmarke",
+      "meaning": "د پوستې ټکټ",
+      "plural": "die Briefmarken"
+    },
+    {
+      "emoji": "🏦",
+      "term": "die Bank",
+      "meaning": "بانک",
+      "plural": "die Banken"
+    },
+    {
+      "emoji": "🚓",
+      "term": "die Polizei",
+      "meaning": "پولیس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich brauche eine Briefmarke.",
+          "meaning": "ما ته د پوستې یو ټکټ پکار دی."
+        },
+        {
+          "text": "Wo ist die Bank?",
+          "meaning": "بانک چېرته دی؟"
+        },
+        {
+          "text": "Ich habe ein Konto bei der Bank.",
+          "meaning": "زه په بانک کې حساب لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Post» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د پوستې ټکټ",
+      "بانک",
+      "پوسته‌خانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د پوستې ټکټ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Bank",
+        "die Briefmarke",
+        "die Polizei"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Polizei",
+      "options": [
+        "پولیس",
+        "پوسته‌خانه",
+        "د پوستې ټکټ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche eine Briefmarke.» یعنې «بانک چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich brauche eine Briefmarke.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe ein Konto bei der Bank.» یعنې «زه په بانک کې حساب لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe ein Konto bei der Bank.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بانک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die bank"
+      ]
+    }
+  ]
+}

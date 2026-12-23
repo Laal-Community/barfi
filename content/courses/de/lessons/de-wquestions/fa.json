@@ -1,0 +1,112 @@
+{
+  "title": "کلمه‌های سؤالی W",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمهٔ سؤالی اول می‌آید و فعل دوم: Wo wohnst du? بیشتر کلمه‌های سؤالی با W شروع می‌شوند.",
+  "concept": [
+    {
+      "emoji": "👤",
+      "term": "wer",
+      "meaning": "کی"
+    },
+    {
+      "emoji": "❓",
+      "term": "was",
+      "meaning": "چه"
+    },
+    {
+      "emoji": "📍",
+      "term": "wo",
+      "meaning": "کجا"
+    },
+    {
+      "emoji": "⏳",
+      "term": "wann",
+      "meaning": "چه وقت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wer ist das?",
+          "meaning": "این کیست؟"
+        },
+        {
+          "text": "Wo ist der Bahnhof?",
+          "meaning": "ایستگاه قطار کجاست؟"
+        },
+        {
+          "text": "Wann kommst du nach Hause?",
+          "meaning": "چه وقت به خانه می‌آیی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wer» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چه",
+      "کی",
+      "کجا"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "wo",
+        "wann",
+        "was"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "wann",
+      "options": [
+        "چه وقت",
+        "کی",
+        "چه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wer ist das?» یعنی «ایستگاه قطار کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wer ist das?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wann kommst du nach Hause?» یعنی «چه وقت به خانه می‌آیی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wann kommst du nach Hause?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کجا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "wo"
+      ]
+    }
+  ]
+}

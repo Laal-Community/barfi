@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Der Klimawandel ist ein großes Problem.",
+      "meaning": {
+        "fa": "تغییر اقلیم مشکل بزرگی است.",
+        "ps": "د اقلیم بدلون یوه لویه ستونزه ده."
+      },
+      "wrong": [
+        "Die Klimawandel ist ein großes Problem.",
+        "Der Klimawandel ist ein große Problem."
+      ]
+    },
+    {
+      "text": "Laut einer Studie nutzen viele Kinder soziale Medien.",
+      "meaning": {
+        "fa": "طبق یک تحقیق، بسیاری از کودکان از رسانه‌های اجتماعی استفاده می‌کنند.",
+        "ps": "د یوې څېړنې له مخې ډېر ماشومان ټولنیزې رسنۍ کاروي."
+      },
+      "wrong": [
+        "Laut eine Studie nutzen viele Kinder soziale Medien.",
+        "Laut einer Studie nutzt viele Kinder soziale Medien."
+      ]
+    },
+    {
+      "text": "Einerseits ist das praktisch, andererseits ist es teuer.",
+      "meaning": {
+        "fa": "از یک طرف کاربردی است، از طرف دیگر گران است.",
+        "ps": "له یوې خوا ګټور دی، له بلې خوا ګران دی."
+      },
+      "wrong": [
+        "Einerseits ist das praktisch, andererseits sind es teuer.",
+        "Einerseits ist das praktisch, anderseits ist es teuer."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "In vielen Städten wird die Luft im Winter immer schlechter.",
+      "Auch in Kabul heizen viele Familien mit Kohle und Holz.",
+      "Experten fordern deshalb sauberere Öfen und mehr öffentliche Verkehrsmittel.",
+      "Laut einer Umfrage wären viele Menschen bereit, weniger Auto zu fahren.",
+      "Allerdings fehlen oft gute Busverbindungen."
+    ],
+    "questions": [
+      {
+        "prompt": "Wann ist die Luft besonders schlecht?",
+        "options": [
+          "Im Sommer",
+          "Im Winter",
+          "Im Frühling"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was fordern die Experten?",
+        "options": [
+          "Mehr Autos",
+          "Sauberere Öfen und mehr öffentliche Verkehrsmittel",
+          "Mehr Kohle"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was ist ein Problem?",
+        "options": [
+          "Es gibt oft keine guten Busverbindungen",
+          "Niemand will weniger fahren",
+          "Es gibt zu viele Busse"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

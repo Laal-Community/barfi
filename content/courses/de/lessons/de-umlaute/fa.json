@@ -1,0 +1,119 @@
+{
+  "title": "ä، ö، ü و ß",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دو نقطه بالای a، o و u صدا را عوض می‌کند: ä مثل «اِ»، ö و ü صداهای تازه‌اند. ß «اِس‌تسِت» مثل «س» قوی است.",
+  "concept": [
+    {
+      "emoji": "🧀",
+      "term": "ä – Käse",
+      "meaning": "ä: پنیر",
+      "article": "der"
+    },
+    {
+      "emoji": "🫒",
+      "term": "ö – Öl",
+      "meaning": "ö: روغن",
+      "plural": "die Öle",
+      "article": "das"
+    },
+    {
+      "emoji": "🚪",
+      "term": "ü – Tür",
+      "meaning": "ü: دروازه",
+      "plural": "die Türen",
+      "article": "die"
+    },
+    {
+      "emoji": "🛣️",
+      "term": "ß – Straße",
+      "meaning": "ß: سرک",
+      "plural": "die Straßen",
+      "article": "die"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Der Käse ist gut.",
+          "meaning": "پنیر خوب است."
+        },
+        {
+          "text": "Die Tür ist zu.",
+          "meaning": "دروازه بسته است."
+        },
+        {
+          "text": "Die Straße ist lang.",
+          "meaning": "سرک دراز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ä – Käse» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ä: پنیر",
+      "ö: روغن",
+      "ü: دروازه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ö: روغن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ü – Tür",
+        "ö – Öl",
+        "ß – Straße"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ß – Straße",
+      "options": [
+        "ä: پنیر",
+        "ß: سرک",
+        "ö: روغن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Käse ist gut.» یعنی «دروازه بسته است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Käse ist gut.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Straße ist lang.» یعنی «سرک دراز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Straße ist lang.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «ü: دروازه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ü – tür"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Kabul ist größer als Herat.",
+      "meaning": {
+        "fa": "کابل از هرات بزرگ‌تر است.",
+        "ps": "کابل تر هرات لوی دی."
+      },
+      "wrong": [
+        "Kabul ist großer als Herat.",
+        "Kabul ist größer wie Herat."
+      ]
+    },
+    {
+      "text": "Meine Schwester ist älter als ich.",
+      "meaning": {
+        "fa": "خواهرم از من بزرگ‌تر است.",
+        "ps": "زما خور تر ما مشره ده."
+      },
+      "wrong": [
+        "Meine Schwester ist alter als ich.",
+        "Meine Schwester ist älter als mich."
+      ]
+    },
+    {
+      "text": "Das ist das schönste Haus in der Straße.",
+      "meaning": {
+        "fa": "این زیباترین خانهٔ این سرک است.",
+        "ps": "دا د دې سړک تر ټولو ښکلی کور دی."
+      },
+      "wrong": [
+        "Das ist das schöner Haus in der Straße.",
+        "Das ist der schönste Haus in der Straße."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Saad und Omid sind Brüder.",
+      "Saad ist älter als Omid, aber Omid ist größer.",
+      "Saad hat kurze schwarze Haare.",
+      "Omid hat lange Haare und ist sehr freundlich.",
+      "Omid ist der beste Schüler in seiner Klasse."
+    ],
+    "questions": [
+      {
+        "prompt": "Wer ist größer?",
+        "options": [
+          "Saad",
+          "Omid",
+          "Beide sind gleich groß"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Welche Haare hat Omid?",
+        "options": [
+          "Kurze schwarze Haare",
+          "Lange Haare",
+          "Blonde Haare"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wer ist älter?",
+        "options": [
+          "Omid",
+          "Saad",
+          "Beide sind gleich alt"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

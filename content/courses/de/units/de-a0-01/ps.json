@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: توري له A تر I",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "A – Apfel",
+        "A (آ): مڼه"
+      ],
+      [
+        "D – Dorf",
+        "D (دې): کلی"
+      ],
+      [
+        "G – Garten",
+        "G (ګې): باغ"
+      ],
+      [
+        "B – Ball",
+        "B (بې): توپ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «H لکه Haus (کور).»",
+    "order": [
+      "H",
+      "wie",
+      "Haus."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«B – Ball» څه مانا لري؟",
+      "speak": "B – Ball",
+      "options": [
+        "B (بې): توپ",
+        "C (تسې): کمپیوټر",
+        "A (آ): موټر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«A (آ): موټر» په الماني کوم دی؟",
+      "options": [
+        "A – Apfel",
+        "A – Auto",
+        "C – Computer"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«E – Ei» څه مانا لري؟",
+      "speak": "E – Ei",
+      "options": [
+        "F (اِف): کب",
+        "F (اِف): کړکۍ",
+        "E (اې): هګۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«F (اِف): کړکۍ» په الماني کوم دی؟",
+      "options": [
+        "D – Dorf",
+        "F – Fenster",
+        "F – Fisch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«H – Haus» څه مانا لري؟",
+      "speak": "H – Haus",
+      "options": [
+        "I (ای): انټرنېټ",
+        "H (ها): کور",
+        "H (ها): لاس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«H (ها): لاس» په الماني کوم دی؟",
+      "options": [
+        "G – Garten",
+        "I – Internet",
+        "H – Hand"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Haus ist groß.» یعنې «کور لوی دی.».",
+      "speak": "Das Haus ist groß.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«A wie Apfel.» یعنې «کمپیوټر نوی دی.».",
+      "speak": "A wie Apfel.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «D (دې): کلی»",
+      "answer": [
+        "d – dorf"
+      ]
+    }
+  ]
+}

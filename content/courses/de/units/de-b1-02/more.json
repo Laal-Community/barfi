@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich komme nicht, weil ich arbeiten muss.",
+      "meaning": {
+        "fa": "نمی‌آیم، چون باید کار کنم.",
+        "ps": "نه راځم، ځکه چې باید کار وکړم."
+      },
+      "wrong": [
+        "Ich komme nicht, weil ich arbeiten musst.",
+        "Ich komme nicht, obwohl ich arbeiten muss."
+      ]
+    },
+    {
+      "text": "Meiner Meinung nach ist das eine gute Idee.",
+      "meaning": {
+        "fa": "به نظر من این فکر خوبی است.",
+        "ps": "زما په نظر دا ښه مفکوره ده."
+      },
+      "wrong": [
+        "Meine Meinung nach ist das eine gute Idee.",
+        "Meiner Meinung nach ist das eine gutes Idee."
+      ]
+    },
+    {
+      "text": "Wie wäre es mit einem Ausflug?",
+      "meaning": {
+        "fa": "نظرت دربارهٔ یک گردش چیست؟",
+        "ps": "د یوې سیل په اړه څه وایې؟"
+      },
+      "wrong": [
+        "Wie wäre es für einem Ausflug?",
+        "Wie wäre es mit einen Ausflug?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz und Aida wollen am Wochenende etwas zusammen machen.",
+      "Gulnaz schlägt einen Ausflug nach Paghman vor, weil das Wetter schön sein soll.",
+      "Aida findet die Idee gut, obwohl sie am Samstag arbeiten muss.",
+      "Deshalb fahren sie erst am Sonntag.",
+      "Aida bringt das Essen mit, und Gulnaz kümmert sich um das Auto."
+    ],
+    "questions": [
+      {
+        "prompt": "Wohin wollen die beiden fahren?",
+        "options": [
+          "Nach Herat",
+          "Nach Paghman",
+          "Nach Berlin"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Warum fahren sie erst am Sonntag?",
+        "options": [
+          "Weil Aida am Samstag arbeitet",
+          "Weil es am Samstag regnet",
+          "Weil Gulnaz kein Auto hat"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wer bringt das Essen mit?",
+        "options": [
+          "Gulnaz",
+          "Aida",
+          "Niemand"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "سیاه، سفید، قهوه‌ای، خاکستری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چهار رنگ دیگر. «und» یعنی «و»: schwarz und weiß.",
+  "concept": [
+    {
+      "emoji": "⚫",
+      "term": "schwarz",
+      "meaning": "سیاه"
+    },
+    {
+      "emoji": "⚪",
+      "term": "weiß",
+      "meaning": "سفید"
+    },
+    {
+      "emoji": "🟤",
+      "term": "braun",
+      "meaning": "قهوه‌ای"
+    },
+    {
+      "emoji": "🩶",
+      "term": "grau",
+      "meaning": "خاکستری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Katze ist schwarz.",
+          "meaning": "پشک سیاه است."
+        },
+        {
+          "text": "Der Schnee ist weiß.",
+          "meaning": "برف سفید است."
+        },
+        {
+          "text": "Mein Hund ist braun.",
+          "meaning": "سگ من قهوه‌ای است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«schwarz» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سفید",
+      "قهوه‌ای",
+      "سیاه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سفید» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "braun",
+        "grau",
+        "weiß"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "grau",
+      "options": [
+        "سیاه",
+        "خاکستری",
+        "سفید"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Katze ist schwarz.» یعنی «برف سفید است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Katze ist schwarz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Hund ist braun.» یعنی «سگ من قهوه‌ای است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Hund ist braun.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قهوه‌ای»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "braun"
+      ]
+    }
+  ]
+}

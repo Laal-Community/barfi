@@ -1,0 +1,113 @@
+{
+  "title": "ډوډۍ، وریجې، غوښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ich esse یعنې خورم. das Essen یعنې خواړه.",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "das Brot",
+      "meaning": "ډوډۍ",
+      "plural": "die Brote"
+    },
+    {
+      "emoji": "🍚",
+      "term": "der Reis",
+      "meaning": "وریجې"
+    },
+    {
+      "emoji": "🍖",
+      "term": "das Fleisch",
+      "meaning": "غوښه"
+    },
+    {
+      "emoji": "🧈",
+      "term": "die Butter",
+      "meaning": "کوچ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich esse Brot.",
+          "meaning": "زه ډوډۍ خورم."
+        },
+        {
+          "text": "Der Reis schmeckt gut.",
+          "meaning": "وریجې خوندورې دي."
+        },
+        {
+          "text": "Wir essen Reis mit Fleisch.",
+          "meaning": "موږ وریجې له غوښې سره خورو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Brot» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وریجې",
+      "غوښه",
+      "ډوډۍ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وریجې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Reis",
+        "das Fleisch",
+        "die Butter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Butter",
+      "options": [
+        "ډوډۍ",
+        "کوچ",
+        "وریجې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot.» یعنې «وریجې خوندورې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich esse Brot.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir essen Reis mit Fleisch.» یعنې «موږ وریجې له غوښې سره خورو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir essen Reis mit Fleisch.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «غوښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das fleisch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "title": "فناوری و ارتباطات",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای سنجیدن فناوری: Einerseits ..., andererseits ... و die Vor- und Nachteile (مزایا و معایب). بعد از einerseits فعل فوراً می‌آید.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "die künstliche Intelligenz",
+      "meaning": "هوش مصنوعی"
+    },
+    {
+      "emoji": "🔒",
+      "term": "der Datenschutz",
+      "meaning": "حفاظت از معلومات شخصی"
+    },
+    {
+      "emoji": "📱",
+      "term": "die sozialen Medien",
+      "meaning": "رسانه‌های اجتماعی",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "⚖️",
+      "term": "der Nachteil",
+      "meaning": "عیب، ضرر",
+      "plural": "die Nachteile"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Einerseits ist das Handy praktisch, andererseits lenkt es ab.",
+          "meaning": "از یک طرف موبایل کاربردی است، از طرف دیگر حواس را پرت می‌کند."
+        },
+        {
+          "text": "Datenschutz ist mir sehr wichtig.",
+          "meaning": "حفاظت معلومات برایم خیلی مهم است."
+        },
+        {
+          "text": "Künstliche Intelligenz verändert die Arbeitswelt.",
+          "meaning": "هوش مصنوعی دنیای کار را تغییر می‌دهد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die künstliche Intelligenz» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "حفاظت از معلومات شخصی",
+      "رسانه‌های اجتماعی",
+      "هوش مصنوعی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«حفاظت از معلومات شخصی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die sozialen Medien",
+        "der Datenschutz",
+        "der Nachteil"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Nachteil",
+      "options": [
+        "عیب، ضرر",
+        "هوش مصنوعی",
+        "حفاظت از معلومات شخصی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Einerseits ist das Handy praktisch, andererseits lenkt es ab.» یعنی «حفاظت معلومات برایم خیلی مهم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Einerseits ist das Handy praktisch, andererseits lenkt es ab.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Künstliche Intelligenz verändert die Arbeitswelt.» یعنی «هوش مصنوعی دنیای کار را تغییر می‌دهد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Künstliche Intelligenz verändert die Arbeitswelt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «رسانه‌های اجتماعی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die sozialen medien"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "تأکید",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای تأکید: ausgerechnet، gerade، in der Tat؛ یا ساختار Es war ..., die/der ... ؛ و بخش مهم را پیش از فعل جای اول می‌گذارند.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "ausgerechnet",
+      "meaning": "درست همین (برخلاف انتظار)"
+    },
+    {
+      "emoji": "❗",
+      "term": "gerade",
+      "meaning": "دقیقاً، مخصوصاً"
+    },
+    {
+      "emoji": "💯",
+      "term": "in der Tat",
+      "meaning": "در واقع"
+    },
+    {
+      "emoji": "👉",
+      "term": "Es war ..., die",
+      "meaning": "... بود که"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ausgerechnet heute ist mein Auto kaputt.",
+          "meaning": "درست امروز موترم خراب است."
+        },
+        {
+          "text": "Es war Zahra, die das Problem gelöst hat.",
+          "meaning": "زهرا بود که مشکل را حل کرد."
+        },
+        {
+          "text": "Gerade deshalb müssen wir jetzt handeln.",
+          "meaning": "درست به همین دلیل باید حالا اقدام کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ausgerechnet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دقیقاً، مخصوصاً",
+      "در واقع",
+      "درست همین (برخلاف انتظار)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دقیقاً، مخصوصاً» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gerade",
+        "in der Tat",
+        "Es war ..., die"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Es war ..., die",
+      "options": [
+        "... بود که",
+        "درست همین (برخلاف انتظار)",
+        "دقیقاً، مخصوصاً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ausgerechnet heute ist mein Auto kaputt.» یعنی «زهرا بود که مشکل را حل کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ausgerechnet heute ist mein Auto kaputt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gerade deshalb müssen wir jetzt handeln.» یعنی «درست به همین دلیل باید حالا اقدام کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gerade deshalb müssen wir jetzt handeln.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «در واقع»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "in der tat"
+      ]
+    }
+  ]
+}

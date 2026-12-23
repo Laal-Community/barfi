@@ -1,0 +1,114 @@
+{
+  "title": "ورزش",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له توپ لوبو سره spielen فعل راځي: Fußball spielen. ورځې له am سره راځي: am Freitag.",
+  "concept": [
+    {
+      "emoji": "⚽",
+      "term": "der Fußball",
+      "meaning": "فوټبال",
+      "plural": "die Fußbälle"
+    },
+    {
+      "emoji": "🏅",
+      "term": "der Sport",
+      "meaning": "ورزش"
+    },
+    {
+      "emoji": "🏃",
+      "term": "laufen",
+      "meaning": "منډې وهل"
+    },
+    {
+      "emoji": "🎲",
+      "term": "das Spiel",
+      "meaning": "لوبه",
+      "plural": "die Spiele"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wir spielen am Freitag Fußball.",
+          "meaning": "موږ د جمعې په ورځ فوټبال لوبه کوو."
+        },
+        {
+          "text": "Kricket ist in Afghanistan beliebt.",
+          "meaning": "کرکټ په افغانستان کې ډېر خوښېږي."
+        },
+        {
+          "text": "Ich laufe jeden Morgen.",
+          "meaning": "زه هر سهار منډې وهم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Fußball» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "فوټبال",
+      "ورزش",
+      "منډې وهل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ورزش» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "laufen",
+        "das Spiel",
+        "der Sport"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "das Spiel",
+      "options": [
+        "فوټبال",
+        "ورزش",
+        "لوبه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir spielen am Freitag Fußball.» یعنې «کرکټ په افغانستان کې ډېر خوښېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wir spielen am Freitag Fußball.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich laufe jeden Morgen.» یعنې «زه هر سهار منډې وهم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich laufe jeden Morgen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «منډې وهل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "laufen"
+      ]
+    }
+  ]
+}

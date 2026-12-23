@@ -1,0 +1,112 @@
+{
+  "title": "تر ... لوی: als",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د پرتلې لپاره صفت ته -er ورزیات کړه او als ووایه: klein → kleiner als. په لنډو صفتونو کې a او o او u معمولاً ä او ö او ü کېږي: groß → größer، alt → älter.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "größer",
+      "meaning": "لوی تر"
+    },
+    {
+      "emoji": "🐭",
+      "term": "kleiner",
+      "meaning": "کوچنی تر"
+    },
+    {
+      "emoji": "👴",
+      "term": "älter",
+      "meaning": "مشر تر"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "als",
+      "meaning": "تر (په پرتله کې)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kabul ist größer als Herat.",
+          "meaning": "کابل تر هرات لوی دی."
+        },
+        {
+          "text": "Mein Bruder ist älter als ich.",
+          "meaning": "زما ورور تر ما مشر دی."
+        },
+        {
+          "text": "Der Zug ist schneller als der Bus.",
+          "meaning": "اورګاډی تر بس ګړندی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«größer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کوچنی تر",
+      "لوی تر",
+      "مشر تر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوچنی تر» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "älter",
+        "als",
+        "kleiner"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "als",
+      "options": [
+        "لوی تر",
+        "تر (په پرتله کې)",
+        "کوچنی تر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul ist größer als Herat.» یعنې «زما ورور تر ما مشر دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabul ist größer als Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Zug ist schneller als der Bus.» یعنې «اورګاډی تر بس ګړندی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Zug ist schneller als der Bus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مشر تر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "älter"
+      ]
+    }
+  ]
+}

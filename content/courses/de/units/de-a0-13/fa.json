@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: بدن و اعداد ۱۱ تا ۲۰",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Kopf",
+        "سر"
+      ],
+      [
+        "die Hand",
+        "دست"
+      ],
+      [
+        "elf",
+        "یازده"
+      ],
+      [
+        "das Auge",
+        "چشم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من چهارده ساله هستم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "vierzehn",
+      "Jahre",
+      "alt."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Auge» یعنی چه؟",
+      "speak": "das Auge",
+      "options": [
+        "چشم",
+        "گوش",
+        "دهن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دهن» به آلمانی کدام است؟",
+      "options": [
+        "der Kopf",
+        "der Mund",
+        "das Ohr"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Arm» یعنی چه؟",
+      "speak": "der Arm",
+      "options": [
+        "پا",
+        "شکم",
+        "بازو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شکم» به آلمانی کدام است؟",
+      "options": [
+        "der Bauch",
+        "die Hand",
+        "das Bein"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zwölf» یعنی چه؟",
+      "speak": "zwölf",
+      "options": [
+        "پانزده",
+        "دوازده",
+        "بیست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیست» به آلمانی کدام است؟",
+      "options": [
+        "elf",
+        "fünfzehn",
+        "zwanzig"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«In der Klasse sind zwanzig Schüler.» یعنی «در صنف بیست شاگرد است.».",
+      "speak": "In der Klasse sind zwanzig Schüler.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Kopf tut weh.» یعنی «دهنت را باز کن.».",
+      "speak": "Mein Kopf tut weh.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دست»",
+      "answer": [
+        "die hand"
+      ]
+    }
+  ]
+}

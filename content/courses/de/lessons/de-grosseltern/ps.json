@@ -1,0 +1,116 @@
+{
+  "title": "نیکه، انا، زوی او لور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "Opa او Oma د نیکه او انا لپاره مینه‌ناکې کلمې دي. die Familie یعنې کورنۍ.",
+  "concept": [
+    {
+      "emoji": "👴",
+      "term": "der Opa",
+      "meaning": "نیکه",
+      "plural": "die Opas"
+    },
+    {
+      "emoji": "👵",
+      "term": "die Oma",
+      "meaning": "انا",
+      "plural": "die Omas"
+    },
+    {
+      "emoji": "👶",
+      "term": "der Sohn",
+      "meaning": "زوی",
+      "plural": "die Söhne"
+    },
+    {
+      "emoji": "👧",
+      "term": "die Tochter",
+      "meaning": "لور",
+      "plural": "die Töchter"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Meine Oma wohnt in Herat.",
+          "meaning": "انا مې په هرات کې اوسېږي."
+        },
+        {
+          "text": "Mein Opa ist alt.",
+          "meaning": "نیکه مې زوړ دی."
+        },
+        {
+          "text": "Meine Familie ist groß.",
+          "meaning": "زما کورنۍ لویه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Opa» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "انا",
+      "نیکه",
+      "زوی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«انا» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Sohn",
+        "die Tochter",
+        "die Oma"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Tochter",
+      "options": [
+        "لور",
+        "نیکه",
+        "انا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Oma wohnt in Herat.» یعنې «نیکه مې زوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Oma wohnt in Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Familie ist groß.» یعنې «زما کورنۍ لویه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Meine Familie ist groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زوی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der sohn"
+      ]
+    }
+  ]
+}

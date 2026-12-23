@@ -1,0 +1,112 @@
+{
+  "title": "کې، پر، لاندې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "in، auf او unter چې د یو شي ځای ښيي له Dativ سره راځي: der او das → dem، die → der. in dem = im.",
+  "concept": [
+    {
+      "emoji": "📥",
+      "term": "in",
+      "meaning": "کې"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "auf",
+      "meaning": "پر"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "unter",
+      "meaning": "لاندې"
+    },
+    {
+      "emoji": "🏠",
+      "term": "im Haus",
+      "meaning": "په کور کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Das Buch liegt auf dem Tisch.",
+          "meaning": "کتاب پر مېز پروت دی."
+        },
+        {
+          "text": "Die Katze ist unter dem Bett.",
+          "meaning": "پیشو د کټ لاندې ده."
+        },
+        {
+          "text": "Farid ist in der Schule.",
+          "meaning": "فرید په ښوونځي کې دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«in» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کې",
+      "پر",
+      "لاندې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پر» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "auf",
+        "unter",
+        "im Haus"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "im Haus",
+      "options": [
+        "کې",
+        "په کور کې",
+        "پر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch liegt auf dem Tisch.» یعنې «پیشو د کټ لاندې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Buch liegt auf dem Tisch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Farid ist in der Schule.» یعنې «فرید په ښوونځي کې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Farid ist in der Schule.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لاندې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "unter"
+      ]
+    }
+  ]
+}

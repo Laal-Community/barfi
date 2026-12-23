@@ -1,0 +1,112 @@
+{
+  "title": "په بانک کې: حساب پرانیستل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "das Konto یعنې بانکي حساب. ein Konto eröffnen = حساب پرانیستل (Akkusativ: ein Konto، einen Termin). abheben جلا کېږي: Ich hebe Geld ab. د چا حساب ته د پیسو لېږلو لپاره: überweisen.",
+  "concept": [
+    {
+      "emoji": "🏦",
+      "term": "das Konto",
+      "meaning": "بانکي حساب"
+    },
+    {
+      "emoji": "🆕",
+      "term": "eröffnen",
+      "meaning": "پرانیستل (حساب)"
+    },
+    {
+      "emoji": "🏧",
+      "term": "der Geldautomat",
+      "meaning": "د پیسو ماشین (ATM)"
+    },
+    {
+      "emoji": "💸",
+      "term": "überweisen",
+      "meaning": "پیسې لېږدول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich möchte ein Konto eröffnen.",
+          "meaning": "غواړم یو حساب پرانیزم."
+        },
+        {
+          "text": "Wo ist der nächste Geldautomat?",
+          "meaning": "تر ټولو نږدې د پیسو ماشین چېرې دی؟"
+        },
+        {
+          "text": "Ich überweise die Miete jeden Monat.",
+          "meaning": "کرایه هره میاشت لېږدوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Konto» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پرانیستل (حساب)",
+      "بانکي حساب",
+      "د پیسو ماشین (ATM)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پرانیستل (حساب)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Geldautomat",
+        "überweisen",
+        "eröffnen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "überweisen",
+      "options": [
+        "بانکي حساب",
+        "پیسې لېږدول",
+        "پرانیستل (حساب)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte ein Konto eröffnen.» یعنې «تر ټولو نږدې د پیسو ماشین چېرې دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich möchte ein Konto eröffnen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich überweise die Miete jeden Monat.» یعنې «کرایه هره میاشت لېږدوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich überweise die Miete jeden Monat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د پیسو ماشین (ATM)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der geldautomat"
+      ]
+    }
+  ]
+}

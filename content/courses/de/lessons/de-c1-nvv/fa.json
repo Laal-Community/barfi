@@ -1,0 +1,112 @@
+{
+  "title": "اسم + فعل ثابت (Nomen-Verb-Verbindungen)",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در زبان رسمی به جای یک فعل ساده، اسم + فعل ثابت می‌آید: entscheiden → eine Entscheidung treffen؛ berücksichtigen → in Betracht ziehen. فعل را نمی‌شود عوض کرد.",
+  "concept": [
+    {
+      "emoji": "🗳️",
+      "term": "eine Entscheidung treffen",
+      "meaning": "تصمیم گرفتن"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "in Betracht ziehen",
+      "meaning": "در نظر گرفتن"
+    },
+    {
+      "emoji": "🎁",
+      "term": "zur Verfügung stellen",
+      "meaning": "در اختیار گذاشتن"
+    },
+    {
+      "emoji": "🗯️",
+      "term": "Kritik üben",
+      "meaning": "انتقاد کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wir müssen bald eine Entscheidung treffen.",
+          "meaning": "باید به زودی تصمیم بگیریم."
+        },
+        {
+          "text": "Die Firma stellt uns einen Raum zur Verfügung.",
+          "meaning": "شرکت یک اتاق در اختیار ما می‌گذارد."
+        },
+        {
+          "text": "Man sollte alle Möglichkeiten in Betracht ziehen.",
+          "meaning": "باید همهٔ امکان‌ها را در نظر گرفت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«eine Entscheidung treffen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تصمیم گرفتن",
+      "در نظر گرفتن",
+      "در اختیار گذاشتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«در نظر گرفتن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "zur Verfügung stellen",
+        "in Betracht ziehen",
+        "Kritik üben"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kritik üben",
+      "options": [
+        "تصمیم گرفتن",
+        "در نظر گرفتن",
+        "انتقاد کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wir müssen bald eine Entscheidung treffen.» یعنی «شرکت یک اتاق در اختیار ما می‌گذارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wir müssen bald eine Entscheidung treffen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Man sollte alle Möglichkeiten in Betracht ziehen.» یعنی «باید همهٔ امکان‌ها را در نظر گرفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Man sollte alle Möglichkeiten in Betracht ziehen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «در اختیار گذاشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "zur verfügung stellen"
+      ]
+    }
+  ]
+}

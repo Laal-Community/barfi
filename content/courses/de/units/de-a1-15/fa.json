@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: لباس و هوا",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Hemd",
+        "پیراهن"
+      ],
+      [
+        "tragen",
+        "به تن داشتن"
+      ],
+      [
+        "die Sonne",
+        "آفتاب"
+      ],
+      [
+        "die Hose",
+        "پتلون"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز هوا چطور است؟»",
+    "order": [
+      "Wie",
+      "ist",
+      "das",
+      "Wetter",
+      "heute?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Hose» یعنی چه؟",
+      "speak": "die Hose",
+      "options": [
+        "پتلون",
+        "بوت‌ها",
+        "جاکت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جاکت» به آلمانی کدام است؟",
+      "options": [
+        "die Jacke",
+        "das Hemd",
+        "die Schuhe"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«anziehen» یعنی چه؟",
+      "speak": "anziehen",
+      "options": [
+        "لباس پوشیدن",
+        "بالاپوش",
+        "کلاه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کلاه» به آلمانی کدام است؟",
+      "options": [
+        "tragen",
+        "der Mantel",
+        "die Mütze"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Regen» یعنی چه؟",
+      "speak": "der Regen",
+      "options": [
+        "برف",
+        "هوا (آب و هوا)",
+        "باران"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هوا (آب و هوا)» به آلمانی کدام است؟",
+      "options": [
+        "die Sonne",
+        "der Schnee",
+        "das Wetter"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es regnet in Hamburg.» یعنی «در هامبورگ باران می‌بارد.».",
+      "speak": "Es regnet in Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Hemd ist weiß.» یعنی «جاکت بسیار کلان است.».",
+      "speak": "Das Hemd ist weiß.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «به تن داشتن»",
+      "answer": [
+        "tragen"
+      ]
+    }
+  ]
+}

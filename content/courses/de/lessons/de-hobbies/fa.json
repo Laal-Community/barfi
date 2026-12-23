@@ -1,0 +1,112 @@
+{
+  "title": "سرگرمی‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دربارهٔ وقت آزاد حرف بزن. اگر جمله با کلمهٔ دیگری شروع شود، فعل باز هم جای دوم است: In meiner Freizeit male ich.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "lesen",
+      "meaning": "خواندن"
+    },
+    {
+      "emoji": "🎨",
+      "term": "malen",
+      "meaning": "نقاشی کردن"
+    },
+    {
+      "emoji": "🎵",
+      "term": "die Musik",
+      "meaning": "موسیقی"
+    },
+    {
+      "emoji": "🧑‍🍳",
+      "term": "kochen",
+      "meaning": "آشپزی کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Was ist dein Hobby?",
+          "meaning": "سرگرمی تو چیست؟"
+        },
+        {
+          "text": "Aida liest gern Bücher.",
+          "meaning": "آیدا کتاب خواندن را دوست دارد."
+        },
+        {
+          "text": "In meiner Freizeit male ich.",
+          "meaning": "در وقت آزادم نقاشی می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«lesen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نقاشی کردن",
+      "موسیقی",
+      "خواندن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نقاشی کردن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "malen",
+        "die Musik",
+        "kochen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "kochen",
+      "options": [
+        "خواندن",
+        "آشپزی کردن",
+        "نقاشی کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was ist dein Hobby?» یعنی «آیدا کتاب خواندن را دوست دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Was ist dein Hobby?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In meiner Freizeit male ich.» یعنی «در وقت آزادم نقاشی می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In meiner Freizeit male ich.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «موسیقی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die musik"
+      ]
+    }
+  ]
+}

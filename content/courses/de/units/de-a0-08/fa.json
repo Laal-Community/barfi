@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: در خانه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "das Haus",
+        "خانه"
+      ],
+      [
+        "der Tisch",
+        "میز"
+      ],
+      [
+        "die Tasse",
+        "پیاله"
+      ],
+      [
+        "die Tür",
+        "دروازه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «پیاله پُر است.»",
+    "order": [
+      "Die",
+      "Tasse",
+      "ist",
+      "voll."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Tür» یعنی چه؟",
+      "speak": "die Tür",
+      "options": [
+        "کلکین",
+        "دروازه",
+        "اتاق"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اتاق» به آلمانی کدام است؟",
+      "options": [
+        "das Zimmer",
+        "das Haus",
+        "das Fenster"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Stuhl» یعنی چه؟",
+      "speak": "der Stuhl",
+      "options": [
+        "چوکی",
+        "بستر",
+        "چراغ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چراغ» به آلمانی کدام است؟",
+      "options": [
+        "die Lampe",
+        "der Tisch",
+        "das Bett"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Teller» یعنی چه؟",
+      "speak": "der Teller",
+      "options": [
+        "قاشق",
+        "بشقاب",
+        "کارد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کارد» به آلمانی کدام است؟",
+      "options": [
+        "die Tasse",
+        "der Löffel",
+        "das Messer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Teller ist in der Küche.» یعنی «بشقاب در آشپزخانه است.».",
+      "speak": "Der Teller ist in der Küche.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Haus ist klein.» یعنی «لطفاً کلکین را باز کن.».",
+      "speak": "Mein Haus ist klein.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «میز»",
+      "answer": [
+        "der tisch"
+      ]
+    }
+  ]
+}

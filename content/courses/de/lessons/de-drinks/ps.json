@@ -1,0 +1,114 @@
+{
+  "title": "څښاکونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له trinken (څښل) سره ووایه چې څه څښې. Möchtest du...? یعنې «غواړې...؟».",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "das Wasser",
+      "meaning": "اوبه"
+    },
+    {
+      "emoji": "🍵",
+      "term": "der Tee",
+      "meaning": "چای",
+      "plural": "die Tees"
+    },
+    {
+      "emoji": "🥛",
+      "term": "die Milch",
+      "meaning": "شيدې"
+    },
+    {
+      "emoji": "🧃",
+      "term": "der Saft",
+      "meaning": "د مېوې اوبه",
+      "plural": "die Säfte"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich trinke grünen Tee.",
+          "meaning": "زه شین چای څښم."
+        },
+        {
+          "text": "Möchtest du Wasser?",
+          "meaning": "اوبه غواړې؟"
+        },
+        {
+          "text": "Die Milch ist kalt.",
+          "meaning": "شيدې سړې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Wasser» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اوبه",
+      "چای",
+      "شيدې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چای» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Milch",
+        "der Tee",
+        "der Saft"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Saft",
+      "options": [
+        "د مېوې اوبه",
+        "اوبه",
+        "چای"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich trinke grünen Tee.» یعنې «اوبه غواړې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich trinke grünen Tee.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Milch ist kalt.» یعنې «شيدې سړې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Milch ist kalt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «شيدې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die milch"
+      ]
+    }
+  ]
+}

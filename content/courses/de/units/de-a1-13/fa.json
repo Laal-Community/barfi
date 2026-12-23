@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: منفی و سؤال",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "kein",
+        "هیچ (برای اسم)"
+      ],
+      [
+        "Hast du",
+        "آیا تو داری"
+      ],
+      [
+        "wer",
+        "کی"
+      ],
+      [
+        "nicht",
+        "نَه (برای فعل و صفت)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این کیست؟»",
+    "order": [
+      "Wer",
+      "ist",
+      "das?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«nicht» یعنی چه؟",
+      "speak": "nicht",
+      "options": [
+        "بلی",
+        "نخیر",
+        "نَه (برای فعل و صفت)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نخیر» به آلمانی کدام است؟",
+      "options": [
+        "kein",
+        "ja",
+        "nein"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bist du» یعنی چه؟",
+      "speak": "Bist du",
+      "options": [
+        "آیا تو هستی",
+        "چرا (جواب مثبت به سؤال منفی)",
+        "شاید"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شاید» به آلمانی کدام است؟",
+      "options": [
+        "Hast du",
+        "vielleicht",
+        "doch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«was» یعنی چه؟",
+      "speak": "was",
+      "options": [
+        "کجا",
+        "چه وقت",
+        "چه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چه وقت» به آلمانی کدام است؟",
+      "options": [
+        "wer",
+        "wann",
+        "wo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist der Bahnhof?» یعنی «ایستگاه قطار کجاست؟».",
+      "speak": "Wo ist der Bahnhof?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe kein Auto.» یعنی «نخیر، من قهوه نمی‌نوشم.».",
+      "speak": "Ich habe kein Auto.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آیا تو داری»",
+      "answer": [
+        "hast du"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "روزهای هفته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "روزهای هفته همه der هستند. برای «در روز...» می‌گوییم am: am Montag.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "der Montag",
+      "meaning": "دوشنبه",
+      "plural": "die Montage"
+    },
+    {
+      "emoji": "🕌",
+      "term": "der Freitag",
+      "meaning": "جمعه",
+      "plural": "die Freitage"
+    },
+    {
+      "emoji": "🎉",
+      "term": "das Wochenende",
+      "meaning": "آخر هفته",
+      "plural": "die Wochenenden"
+    },
+    {
+      "emoji": "📅",
+      "term": "heute",
+      "meaning": "امروز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Heute ist Montag.",
+          "meaning": "امروز دوشنبه است."
+        },
+        {
+          "text": "Am Freitag besuchen wir Oma.",
+          "meaning": "روز جمعه به دیدن مادرکلان می‌رویم."
+        },
+        {
+          "text": "Was machst du am Wochenende?",
+          "meaning": "آخر هفته چه کار می‌کنی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Montag» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دوشنبه",
+      "جمعه",
+      "آخر هفته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جمعه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Wochenende",
+        "heute",
+        "der Freitag"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "heute",
+      "options": [
+        "امروز",
+        "دوشنبه",
+        "جمعه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute ist Montag.» یعنی «روز جمعه به دیدن مادرکلان می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Heute ist Montag.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was machst du am Wochenende?» یعنی «آخر هفته چه کار می‌کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Was machst du am Wochenende?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «آخر هفته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das wochenende"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "title": "G، H، I",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "G «ګې» تل د «ګ» په شان دی، H «ها» او I «ای». H له غږیز توري وروسته نه لوستل کېږي او غږ اوږدوي.",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "G – Garten",
+      "meaning": "G (ګې): باغ",
+      "plural": "die Gärten",
+      "article": "der"
+    },
+    {
+      "emoji": "🏡",
+      "term": "H – Haus",
+      "meaning": "H (ها): کور",
+      "plural": "die Häuser",
+      "article": "das"
+    },
+    {
+      "emoji": "🌐",
+      "term": "I – Internet",
+      "meaning": "I (ای): انټرنېټ",
+      "article": "das"
+    },
+    {
+      "emoji": "✋",
+      "term": "H – Hand",
+      "meaning": "H (ها): لاس",
+      "plural": "die Hände",
+      "article": "die"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "H wie Haus.",
+          "meaning": "H لکه Haus (کور)."
+        },
+        {
+          "text": "Das Haus ist groß.",
+          "meaning": "کور لوی دی."
+        },
+        {
+          "text": "Das Internet ist schnell.",
+          "meaning": "انټرنېټ چټک دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«G – Garten» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "H (ها): کور",
+      "I (ای): انټرنېټ",
+      "G (ګې): باغ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«H (ها): کور» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "H – Haus",
+        "I – Internet",
+        "H – Hand"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "H – Hand",
+      "options": [
+        "G (ګې): باغ",
+        "H (ها): کور",
+        "H (ها): لاس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«H wie Haus.» یعنې «کور لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "H wie Haus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Internet ist schnell.» یعنې «انټرنېټ چټک دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Internet ist schnell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «I (ای): انټرنېټ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "i – internet"
+      ]
+    }
+  ]
+}

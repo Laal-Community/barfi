@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: زما کور",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Küche",
+        "پخلنځی"
+      ],
+      [
+        "es gibt",
+        "شته"
+      ],
+      [
+        "das ist",
+        "دا دی"
+      ],
+      [
+        "das Bad",
+        "تشناب"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا زما کوټه ده.»",
+    "order": [
+      "Das",
+      "ist",
+      "mein",
+      "Zimmer."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Bad» څه مانا لري؟",
+      "speak": "das Bad",
+      "options": [
+        "د خوب کوټه",
+        "د ناستې کوټه",
+        "تشناب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ناستې کوټه» په الماني کوم دی؟",
+      "options": [
+        "das Wohnzimmer",
+        "die Küche",
+        "das Schlafzimmer"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kein» څه مانا لري؟",
+      "speak": "kein",
+      "options": [
+        "باغچه",
+        "کړکۍ",
+        "نشته (هیڅ)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کړکۍ» په الماني کوم دی؟",
+      "options": [
+        "es gibt",
+        "das Fenster",
+        "der Garten"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hier» څه مانا لري؟",
+      "speak": "hier",
+      "options": [
+        "دلته",
+        "هلته",
+        "دا (نارینه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دا (نارینه)» په الماني کوم دی؟",
+      "options": [
+        "dieser",
+        "das ist",
+        "dort"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dieser Stuhl ist neu.» یعنې «دا چوکۍ نوې ده.».",
+      "speak": "Dieser Stuhl ist neu.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mama ist in der Küche.» یعنې «زموږ د ناستې کوټه روښانه ده.».",
+      "speak": "Mama ist in der Küche.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «شته»",
+      "answer": [
+        "es gibt"
+      ]
+    }
+  ]
+}

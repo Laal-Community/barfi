@@ -1,0 +1,116 @@
+{
+  "title": "د بدن غړي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د بدن غړي له آرتیکل سره. د درد لپاره ووایه: ... tut weh (خوږېږي).",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "der Kopf",
+      "meaning": "سر",
+      "plural": "die Köpfe"
+    },
+    {
+      "emoji": "✋",
+      "term": "die Hand",
+      "meaning": "لاس",
+      "plural": "die Hände"
+    },
+    {
+      "emoji": "👁️",
+      "term": "das Auge",
+      "meaning": "سترګه",
+      "plural": "die Augen"
+    },
+    {
+      "emoji": "🫃",
+      "term": "der Bauch",
+      "meaning": "خېټه",
+      "plural": "die Bäuche"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich habe zwei Hände.",
+          "meaning": "زه دوه لاسونه لرم."
+        },
+        {
+          "text": "Mein Kopf tut weh.",
+          "meaning": "سر مې خوږېږي."
+        },
+        {
+          "text": "Aida hat braune Augen.",
+          "meaning": "عایده نسواري سترګې لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Kopf» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لاس",
+      "سر",
+      "سترګه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لاس» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Auge",
+        "die Hand",
+        "der Bauch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Bauch",
+      "options": [
+        "خېټه",
+        "سر",
+        "لاس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe zwei Hände.» یعنې «سر مې خوږېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe zwei Hände.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Aida hat braune Augen.» یعنې «عایده نسواري سترګې لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Aida hat braune Augen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «سترګه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das auge"
+      ]
+    }
+  ]
+}

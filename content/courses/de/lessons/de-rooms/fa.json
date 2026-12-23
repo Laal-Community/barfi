@@ -1,0 +1,116 @@
+{
+  "title": "اتاق‌های خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Zimmer یعنی اتاق. Schlafzimmer = Schlaf (خواب) + Zimmer. در کلمهٔ مرکب، حرف تعریف را کلمهٔ آخر تعیین می‌کند: das Zimmer → das Schlafzimmer.",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "die Küche",
+      "meaning": "آشپزخانه",
+      "plural": "die Küchen"
+    },
+    {
+      "emoji": "🛁",
+      "term": "das Bad",
+      "meaning": "تشناب",
+      "plural": "die Bäder"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "das Schlafzimmer",
+      "meaning": "اتاق خواب",
+      "plural": "die Schlafzimmer"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "das Wohnzimmer",
+      "meaning": "اتاق نشیمن",
+      "plural": "die Wohnzimmer"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mama ist in der Küche.",
+          "meaning": "مادر در آشپزخانه است."
+        },
+        {
+          "text": "Das Bad ist klein.",
+          "meaning": "تشناب کوچک است."
+        },
+        {
+          "text": "Unser Wohnzimmer ist hell.",
+          "meaning": "اتاق نشیمن ما روشن است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Küche» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تشناب",
+      "اتاق خواب",
+      "آشپزخانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشناب» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Schlafzimmer",
+        "das Wohnzimmer",
+        "das Bad"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Wohnzimmer",
+      "options": [
+        "آشپزخانه",
+        "تشناب",
+        "اتاق نشیمن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mama ist in der Küche.» یعنی «تشناب کوچک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mama ist in der Küche.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Unser Wohnzimmer ist hell.» یعنی «اتاق نشیمن ما روشن است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Unser Wohnzimmer ist hell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «اتاق خواب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das schlafzimmer"
+      ]
+    }
+  ]
+}

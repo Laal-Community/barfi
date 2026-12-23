@@ -11,22 +11,26 @@ import { Live3D } from "../three/Live3D";
 import type { CodeEx } from "../lib/codeExercises";
 import { tier } from "../lib/haptics";
 
+/** The three parts of a Goethe practice exam (lib/goethe). */
+export type GoethePart = "lesen" | "hoeren" | "schreiben";
+
 export type Step =
   | { kind: "intro" | "concept"; lesson: Lesson }
   | { kind: "section"; section: Lesson["sections"][number] }
   | { kind: "tryit"; html: string; chapter?: string }
-  | { kind: "question"; q: Question; id?: string; exam?: boolean; retry?: boolean }
+  | { kind: "question"; q: Question; id?: string; exam?: boolean; retry?: boolean; part?: GoethePart }
+  | { kind: "part"; part: GoethePart; index: number; count: number }
   | { kind: "match" | "order"; data: UnitFile["review"] }
   | { kind: "pairs"; id: string; pairs: [string, string][] }
   | { kind: "arrange"; id: string; phrase: Phrase; words: string[]; extra: string[] }
   | { kind: "listen"; id: string; phrase: Phrase }
   | { kind: "reorder"; id: string; sentences: string[] }
   | { kind: "speak"; id: string; phrase: Phrase }
-  | { kind: "flash"; id: string; front: string; back: string; english?: boolean }
+  | { kind: "flash"; id: string; front: string; back: string; english?: boolean; concept?: Lesson["concept"][number] }
   | { kind: "code"; ex: CodeEx };
 
 /** Answers that count for combo, energy and accuracy. */
-export const isExercise = (s: Step) => !["intro", "concept", "section", "tryit"].includes(s.kind) && !(s.kind === "code" && s.ex.type === "run");
+export const isExercise = (s: Step) => !["intro", "concept", "section", "tryit", "part"].includes(s.kind) && !(s.kind === "code" && s.ex.type === "run");
 
 export interface StepProps {
   frame(body: ReactNode, footer: ReactNode, opts?: { mood?: "good" | "bad" }): ReactNode;

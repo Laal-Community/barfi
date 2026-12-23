@@ -1,0 +1,112 @@
+{
+  "title": "غواړم: wollen او möchten",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "wollen کلک غوښتل دي او möchten په ادب. دوهم فعل پای ته ځي: Ich will Deutsch lernen. ich will، du willst، er will.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "wollen",
+      "meaning": "غوښتل"
+    },
+    {
+      "emoji": "🙏",
+      "term": "möchten",
+      "meaning": "په ادب غوښتل"
+    },
+    {
+      "emoji": "🌍",
+      "term": "reisen",
+      "meaning": "سفر کول"
+    },
+    {
+      "emoji": "📚",
+      "term": "lernen",
+      "meaning": "زده کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich will Deutsch lernen.",
+          "meaning": "غواړم الماني زده کړم."
+        },
+        {
+          "text": "Wir wollen nach Berlin reisen.",
+          "meaning": "غواړو برلین ته سفر وکړو."
+        },
+        {
+          "text": "Ich möchte einen Tee, bitte.",
+          "meaning": "یو چای غواړم، مهرباني."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«wollen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "غوښتل",
+      "په ادب غوښتل",
+      "سفر کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په ادب غوښتل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "möchten",
+        "reisen",
+        "lernen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "lernen",
+      "options": [
+        "غوښتل",
+        "په ادب غوښتل",
+        "زده کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich will Deutsch lernen.» یعنې «غواړو برلین ته سفر وکړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich will Deutsch lernen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich möchte einen Tee, bitte.» یعنې «یو چای غواړم، مهرباني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich möchte einen Tee, bitte.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «سفر کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "reisen"
+      ]
+    }
+  ]
+}

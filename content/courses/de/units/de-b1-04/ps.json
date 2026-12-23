@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: کله چې، کیسه او مجهول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "als",
+        "کله چې (یو ځل په تېر کې)"
+      ],
+      [
+        "ging",
+        "ولاړ"
+      ],
+      [
+        "wird gebaut",
+        "جوړېږي"
+      ],
+      [
+        "wenn",
+        "کله چې، که (هر ځل یا راتلونکی)"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په افغانستان کې دري او پښتو ویل کېږي.»",
+    "order": [
+      "In",
+      "Afghanistan",
+      "werden",
+      "Dari",
+      "und",
+      "Paschto",
+      "gesprochen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«wenn» څه مانا لري؟",
+      "speak": "wenn",
+      "options": [
+        "کله چې، که (هر ځل یا راتلونکی)",
+        "هر کله چې",
+        "په ماشومتوب کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په ماشومتوب کې» په الماني کوم دی؟",
+      "options": [
+        "als",
+        "immer wenn",
+        "als Kind"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«kam» څه مانا لري؟",
+      "speak": "kam",
+      "options": [
+        "ولید",
+        "راغی",
+        "وویل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وویل» په الماني کوم دی؟",
+      "options": [
+        "ging",
+        "sah",
+        "sagte"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«wurde geliefert» څه مانا لري؟",
+      "speak": "wurde geliefert",
+      "options": [
+        "له خوا",
+        "ویل کېږي",
+        "وسپارل شو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویل کېږي» په الماني کوم دی؟",
+      "options": [
+        "wird gebaut",
+        "wird gesprochen",
+        "von"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die neue Schule wird gerade gebaut.» یعنې «نوی ښوونځی اوس جوړېږي.».",
+      "speak": "Die neue Schule wird gerade gebaut.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Als ich in Kabul ankam, regnete es.» یعنې «هر کله چې راځي، ګلان له ځان سره راوړي.».",
+      "speak": "Als ich in Kabul ankam, regnete es.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ولاړ»",
+      "answer": [
+        "ging"
+      ]
+    }
+  ]
+}

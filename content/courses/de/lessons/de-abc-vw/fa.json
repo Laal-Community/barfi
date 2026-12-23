@@ -1,0 +1,119 @@
+{
+  "title": "V و W",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مواظب باش: V «فاو» بیشتر مثل «ف» خوانده می‌شود و W «وې» مثل «و».",
+  "concept": [
+    {
+      "emoji": "🐦",
+      "term": "V – Vogel",
+      "meaning": "V (فاو): پرنده",
+      "plural": "die Vögel",
+      "article": "der"
+    },
+    {
+      "emoji": "👨",
+      "term": "V – Vater",
+      "meaning": "V (فاو): پدر",
+      "plural": "die Väter",
+      "article": "der"
+    },
+    {
+      "emoji": "💧",
+      "term": "W – Wasser",
+      "meaning": "W (وې): آب",
+      "article": "das"
+    },
+    {
+      "emoji": "☁️",
+      "term": "W – Wolke",
+      "meaning": "W (وې): ابر",
+      "plural": "die Wolken",
+      "article": "die"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "V wie Vater.",
+          "meaning": "V مثل Vater (پدر)."
+        },
+        {
+          "text": "Der Vogel singt.",
+          "meaning": "پرنده آواز می‌خواند."
+        },
+        {
+          "text": "Das Wasser ist kalt.",
+          "meaning": "آب سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«V – Vogel» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "V (فاو): پدر",
+      "V (فاو): پرنده",
+      "W (وې): آب"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«V (فاو): پدر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "W – Wasser",
+        "W – Wolke",
+        "V – Vater"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "W – Wolke",
+      "options": [
+        "V (فاو): پرنده",
+        "W (وې): ابر",
+        "V (فاو): پدر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«V wie Vater.» یعنی «پرنده آواز می‌خواند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "V wie Vater.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Wasser ist kalt.» یعنی «آب سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Wasser ist kalt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «W (وې): آب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "w – wasser"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "د کرایې تړون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له لاسلیک مخکې der Mietvertrag په دقت ولوله. die Kaution (د تضمین پیسې) معمولاً تر درېیو میاشتو کرایې پورې وي. د تړون د پای لپاره: kündigen + Akkusativ: Ich kündige die Wohnung. die Kündigungsfrist د کرایه ناست لپاره معمولاً درې میاشتې ده.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "der Mietvertrag",
+      "meaning": "د کرایې تړون"
+    },
+    {
+      "emoji": "💰",
+      "term": "die Kaution",
+      "meaning": "د تضمین پیسې"
+    },
+    {
+      "emoji": "✂️",
+      "term": "kündigen",
+      "meaning": "فسخ کول (تړون)"
+    },
+    {
+      "emoji": "📆",
+      "term": "die Kündigungsfrist",
+      "meaning": "د فسخ موده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Kaution beträgt zwei Monatsmieten.",
+          "meaning": "د تضمین پیسې د دوو میاشتو کرایه ده."
+        },
+        {
+          "text": "Bitte lesen Sie den Mietvertrag genau.",
+          "meaning": "مهرباني وکړئ د کرایې تړون په دقت ولولئ."
+        },
+        {
+          "text": "Ich habe die Wohnung zum Ende März gekündigt.",
+          "meaning": "ما د اپارتمان تړون د مارچ تر پایه فسخ کړی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Mietvertrag» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د تضمین پیسې",
+      "د کرایې تړون",
+      "فسخ کول (تړون)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د تضمین پیسې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Kaution",
+        "kündigen",
+        "die Kündigungsfrist"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Kündigungsfrist",
+      "options": [
+        "د فسخ موده",
+        "د کرایې تړون",
+        "د تضمین پیسې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Kaution beträgt zwei Monatsmieten.» یعنې «مهرباني وکړئ د کرایې تړون په دقت ولولئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Kaution beträgt zwei Monatsmieten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe die Wohnung zum Ende März gekündigt.» یعنې «ما د اپارتمان تړون د مارچ تر پایه فسخ کړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich habe die Wohnung zum Ende März gekündigt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «فسخ کول (تړون)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "kündigen"
+      ]
+    }
+  ]
+}

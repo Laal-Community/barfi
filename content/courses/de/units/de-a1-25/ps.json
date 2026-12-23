@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: کمپیوټر او انټرنېټ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Computer",
+        "کمپیوټر"
+      ],
+      [
+        "das Internet",
+        "انټرنېټ"
+      ],
+      [
+        "speichern",
+        "خوندي کول"
+      ],
+      [
+        "drucken",
+        "چاپول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه فایل خوندي کوم.»",
+    "order": [
+      "Ich",
+      "speichere",
+      "die",
+      "Datei."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«drucken» څه مانا لري؟",
+      "speak": "drucken",
+      "options": [
+        "فایل",
+        "سکرین",
+        "چاپول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سکرین» په الماني کوم دی؟",
+      "options": [
+        "der Computer",
+        "die Datei",
+        "der Bildschirm"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die E-Mail» څه مانا لري؟",
+      "speak": "die E-Mail",
+      "options": [
+        "برېښنالیک",
+        "پټنوم",
+        "آنلاین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آنلاین» په الماني کوم دی؟",
+      "options": [
+        "das Internet",
+        "das Passwort",
+        "online"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«herunterladen» څه مانا لري؟",
+      "speak": "herunterladen",
+      "options": [
+        "لټول",
+        "انټرنېټي پاڼه",
+        "ښکته کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انټرنېټي پاڼه» په الماني کوم دی؟",
+      "options": [
+        "speichern",
+        "suchen",
+        "die Seite"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Seite ist auf Deutsch.» یعنې «دا پاڼه په الماني ده.».",
+      "speak": "Die Seite ist auf Deutsch.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Computer ist neu.» یعنې «مهرباني وکړه کمپیوټر روښانه کړه.».",
+      "speak": "Mein Computer ist neu.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «انټرنېټ»",
+      "answer": [
+        "das internet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Die steigenden Mieten sind ein großes Problem.",
+      "meaning": {
+        "fa": "کرایه‌های رو به افزایش مشکل بزرگی است.",
+        "ps": "لوړېدونکي کرایې یوه لویه ستونزه ده."
+      },
+      "wrong": [
+        "Die gestiegen Mieten sind ein großes Problem.",
+        "Die steigende Mieten sind ein großes Problem."
+      ]
+    },
+    {
+      "text": "Aufgrund des Streiks fielen viele Züge aus.",
+      "meaning": {
+        "fa": "به سبب اعتصاب بسیاری از قطارها لغو شدند.",
+        "ps": "د اعتصاب له امله ډېر اورګاډي ونه چلېدل."
+      },
+      "wrong": [
+        "Aufgrund dem Streiks fielen viele Züge aus.",
+        "Aufgrund des Streiks fiel viele Züge aus."
+      ]
+    },
+    {
+      "text": "Der Forscher betonte, die Ergebnisse seien vorläufig.",
+      "meaning": {
+        "fa": "پژوهشگر تأکید کرد که نتیجه‌ها موقتی هستند.",
+        "ps": "څېړونکي ټینګار وکړ چې پایلې لنډمهاله دي."
+      },
+      "wrong": [
+        "Der Forscher betonte, die Ergebnisse sei vorläufig.",
+        "Der Forscher betonte, die Ergebnisse seid vorläufig."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Die vor zwei Jahren eingeführte Regel sorgt weiterhin für Diskussionen.",
+      "Nach Angaben des Ministeriums ist die Zahl der Unfälle seit der Einführung gesunken.",
+      "Ein Verkehrsexperte räumte ein, der Rückgang sei deutlich.",
+      "Er betonte jedoch, die Ursachen seien noch nicht ausreichend untersucht.",
+      "Eine umfassende Untersuchung soll im nächsten Jahr folgen."
+    ],
+    "questions": [
+      {
+        "prompt": "Wann wurde die Regel eingeführt?",
+        "options": [
+          "Vor zwei Jahren",
+          "Letzten Monat",
+          "Vor zehn Jahren"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was ist seit der Einführung passiert?",
+        "options": [
+          "Es gab mehr Unfälle",
+          "Die Zahl der Unfälle ist gesunken",
+          "Nichts hat sich geändert"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was kritisiert der Experte?",
+        "options": [
+          "Dass die Ursachen nicht genug untersucht sind",
+          "Dass die Regel zu streng ist",
+          "Dass das Ministerium lügt"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

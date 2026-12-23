@@ -8,9 +8,12 @@ import { canRecognize, canSpeak } from "../lib/speech";
 import { pathItems } from "../lib/path";
 import { fd, today } from "../lib/text";
 import { PRACTICE_SESSIONS_PER_DAY } from "../lib/rewards";
-import { groupOf, type Course } from "../content";
+import { groupOf, isLanguageCourse, type Course } from "../content";
 import { Barfi } from "../mascot";
 import { PRON_TEXT } from "../lib/pronunciation";
+import { GoetheList } from "../components/Goethe";
+import { goetheExam, goetheItems, goetheLevels } from "../lib/goethe";
+import { isGermanCourse } from "../lib/german";
 import "./pronunciation.css";
 
 const Pronunciation = lazy(() => import("./Pronunciation"));
@@ -28,18 +31,22 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
   const counts = useMemo(() => practiceCounts(course, s, today(), opts), [course, s.completed, s.srs, s.mistakes]); // eslint-disable-line react-hooks/exhaustive-deps
   const done = pathItems(course).filter((it) => it.kind === "lesson" && s.completed.includes(it.id));
   const why = (m: PracticeMode) => {
-    if ((m === "listening" || m === "speaking") && !course.speech) return t.englishOnly;
+    if ((m === "listening" || m === "speaking") && !course.speech) return t.languageOnly;
     if (m === "speaking" && !opts.speaking) return t.speakingUnsupported;
     if ((m === "mistakes" || m === "hard") && done.length) return t.nothingDue;
     return t.needLessons;
   };
+  const german = isGermanCourse(course);
+  const levels = useMemo(() => (german ? goetheLevels(course) : []), [course, german]);
+  // How many items each level's exam asks (the same for every attempt; only which items changes).
+  const goetheCounts = useMemo(() => Object.fromEntries(levels.map((l) => [l, goetheItems(goetheExam(course, l, { speech: opts.speech, rand: () => 0.5 }))])), [course, levels]); // eslint-disable-line react-hooks/exhaustive-deps
   if (pron) return <Suspense fallback={<Loading />}><Pronunciation onBack={() => setPron(false)} /></Suspense>;
   const px = PRON_TEXT[s.language ?? "fa"];
   return (
     <>
       <div className="page-hero"><Barfi state="think" /><div><h1 className="page-title">{t.practiceTitle} · {t.courses[course.id][1]}</h1><p className="page-sub">{t.practiceSub}</p></div></div>
-      {course.id === "en" && (s.wordsLearned ?? 0) > 0 && <p className="hint-line"><Art name="letters" className="art-lead" />{t.learnedWords(fd(s.wordsLearned))}</p>}
-      {!!course.speech && (
+      {isLanguageCourse(course.id) && (s.wordsLearned ?? 0) > 0 && <p className="hint-line"><Art name="letters" className="art-lead" />{t.learnedWords(fd(s.wordsLearned))}</p>}
+      {course.id === "en" && (
         <button type="button" className="card pron-entry" onClick={() => { setPron(true); window.scrollTo({ top: 0 }); }}>
           <span className="pron-entry-ic" aria-hidden="true"><Art name="speaker" /></span>
           <span><strong>{px.title}</strong><small>{px.cardSub}</small></span>
@@ -58,6 +65,7 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
         })}
       </div>
       <p className="hint-line"><Art name="bolt" className="art-lead" />{t.practiceXpNote} ({fd(Math.min(PRACTICE_SESSIONS_PER_DAY, s.daily?.date === today() ? s.daily.practice : 0))}/{fd(PRACTICE_SESSIONS_PER_DAY)})</p>
+      {german && <GoetheList levels={levels} completed={s.completed} counts={goetheCounts} onStart={onStart} />}
       <h2 className="section-title"><Art name={t.modes.repeat[0]} className="art-lead" />{t.modes.repeat[1]}</h2>
       {done.length === 0 ? <p className="page-sub">{t.needLessons}</p> : (
         <div className="card repeat-list">

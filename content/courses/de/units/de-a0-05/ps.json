@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: هجې او شمېرې له ۰ تر ۱۰",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Name",
+        "نوم"
+      ],
+      [
+        "null",
+        "صفر"
+      ],
+      [
+        "sechs",
+        "شپږ"
+      ],
+      [
+        "buchstabieren",
+        "هجې کول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه لس کلن یم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "zehn",
+      "Jahre",
+      "alt."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«buchstabieren» څه مانا لري؟",
+      "speak": "buchstabieren",
+      "options": [
+        "بښنه، څه مو وویل؟",
+        "لیکل",
+        "هجې کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لیکل» په الماني کوم دی؟",
+      "options": [
+        "schreiben",
+        "der Name",
+        "Wie bitte?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«eins» څه مانا لري؟",
+      "speak": "eins",
+      "options": [
+        "درې",
+        "یو",
+        "پنځه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پنځه» په الماني کوم دی؟",
+      "options": [
+        "null",
+        "fünf",
+        "drei"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sieben» څه مانا لري؟",
+      "speak": "sieben",
+      "options": [
+        "نهه",
+        "لس",
+        "اووه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لس» په الماني کوم دی؟",
+      "options": [
+        "sechs",
+        "zehn",
+        "neun"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Schule beginnt um acht.» یعنې «ښوونځی په اتو بجو پیلېږي.».",
+      "speak": "Die Schule beginnt um acht.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie schreibt man das?» یعنې «ز – آ – ها – اِر – آ.».",
+      "speak": "Wie schreibt man das?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «صفر»",
+      "answer": [
+        "null"
+      ]
+    }
+  ]
+}

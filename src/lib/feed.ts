@@ -41,7 +41,7 @@ const COVERED_BY: Record<string, (d: FeedDraft) => boolean> = {
   level10: (d) => d.kind === "level" && d.value === 10,
   xp1000: (d) => d.kind === "xp" && d.value === 1000,
   graduate: (d) => d.kind === "course",
-  "code-expert": (d) => d.kind === "course" && (d.meta.course === "code" || d.meta.course === "ds"),
+  "code-expert": (d) => d.kind === "course" && d.meta.course === "code",
 };
 
 const crossed = (list: readonly number[], before: number, after: number) => list.filter((m) => before < m && after >= m);

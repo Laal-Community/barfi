@@ -1,0 +1,112 @@
+{
+  "title": "بیمه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "die Versicherung یعنی بیمه. در آلمان بیمهٔ صحی (die Krankenversicherung) برای همه لازم است. بگو: Ich bin versichert. کلمهٔ مرکب جنس کلمهٔ آخر را می‌گیرد: das Auto + die Versicherung = die Autoversicherung.",
+  "concept": [
+    {
+      "emoji": "🛡️",
+      "term": "die Versicherung",
+      "meaning": "بیمه"
+    },
+    {
+      "emoji": "🏥",
+      "term": "die Krankenversicherung",
+      "meaning": "بیمهٔ صحی"
+    },
+    {
+      "emoji": "📇",
+      "term": "versichert",
+      "meaning": "بیمه‌شده"
+    },
+    {
+      "emoji": "🚗",
+      "term": "die Autoversicherung",
+      "meaning": "بیمهٔ موتر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Sind Sie versichert?",
+          "meaning": "بیمه هستید؟"
+        },
+        {
+          "text": "Die Versicherung kostet 20 Euro im Monat.",
+          "meaning": "بیمه ماهانه ۲۰ یورو است."
+        },
+        {
+          "text": "In Deutschland braucht jeder eine Krankenversicherung.",
+          "meaning": "در آلمان هر کس به بیمهٔ صحی ضرورت دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Versicherung» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیمه",
+      "بیمهٔ صحی",
+      "بیمه‌شده"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیمهٔ صحی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "versichert",
+        "die Autoversicherung",
+        "die Krankenversicherung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Autoversicherung",
+      "options": [
+        "بیمهٔ موتر",
+        "بیمه",
+        "بیمهٔ صحی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sind Sie versichert?» یعنی «بیمه ماهانه ۲۰ یورو است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sind Sie versichert?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Deutschland braucht jeder eine Krankenversicherung.» یعنی «در آلمان هر کس به بیمهٔ صحی ضرورت دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In Deutschland braucht jeder eine Krankenversicherung.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بیمه‌شده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "versichert"
+      ]
+    }
+  ]
+}

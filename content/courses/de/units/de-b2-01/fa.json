@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: اگرهای خیالی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "wäre",
+        "می‌بود (خیالی)"
+      ],
+      [
+        "Ich wünschte",
+        "کاش (آرزو داشتم که)"
+      ],
+      [
+        "hätte gemacht",
+        "انجام داده بودم (اما نکردم)"
+      ],
+      [
+        "hätte",
+        "می‌داشت (خیالی)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «اگر زنگ زده بودی، می‌آمدم.»",
+    "order": [
+      "Wenn",
+      "du",
+      "angerufen",
+      "hättest,",
+      "wäre",
+      "ich",
+      "gekommen."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«hätte» یعنی چه؟",
+      "speak": "hätte",
+      "options": [
+        "می‌... (فعل کمکی خیالی)",
+        "می‌توانست",
+        "می‌داشت (خیالی)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌توانست» به آلمانی کدام است؟",
+      "options": [
+        "wäre",
+        "würde",
+        "könnte"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«wenn doch nur» یعنی چه؟",
+      "speak": "wenn doch nur",
+      "options": [
+        "بهتر است تو ...",
+        "ای کاش فقط",
+        "دلم می‌خواست ..."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دلم می‌خواست ...» به آلمانی کدام است؟",
+      "options": [
+        "Ich wünschte",
+        "Ich würde gern",
+        "Du solltest"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«wäre gekommen» یعنی چه؟",
+      "speak": "wäre gekommen",
+      "options": [
+        "آمده بودم (اما نیامدم)",
+        "کاش این را می‌دانستم!",
+        "باید درس می‌خواندم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باید درس می‌خواندم» به آلمانی کدام است؟",
+      "options": [
+        "hätte lernen sollen",
+        "hätte gemacht",
+        "Hätte ich das gewusst!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hätte ich das gewusst, wäre ich geblieben.» یعنی «اگر این را می‌دانستم، می‌ماندم.».",
+      "speak": "Hätte ich das gewusst, wäre ich geblieben.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wenn ich Zeit hätte, würde ich dir helfen.» یعنی «ممکن است لطفاً کمکم کنید؟».",
+      "speak": "Wenn ich Zeit hätte, würde ich dir helfen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کاش (آرزو داشتم که)»",
+      "answer": [
+        "ich wünschte"
+      ]
+    }
+  ]
+}

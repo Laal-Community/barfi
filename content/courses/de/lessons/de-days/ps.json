@@ -1,0 +1,115 @@
+{
+  "title": "د اونۍ ورځې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د اونۍ ټولې ورځې der دي. د «په ... ورځ» لپاره وایو am: am Montag.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "der Montag",
+      "meaning": "دوشنبه",
+      "plural": "die Montage"
+    },
+    {
+      "emoji": "🕌",
+      "term": "der Freitag",
+      "meaning": "جمعه",
+      "plural": "die Freitage"
+    },
+    {
+      "emoji": "🎉",
+      "term": "das Wochenende",
+      "meaning": "د اونۍ پای",
+      "plural": "die Wochenenden"
+    },
+    {
+      "emoji": "📅",
+      "term": "heute",
+      "meaning": "نن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Heute ist Montag.",
+          "meaning": "نن دوشنبه ده."
+        },
+        {
+          "text": "Am Freitag besuchen wir Oma.",
+          "meaning": "په جمعه انا ته ورځو."
+        },
+        {
+          "text": "Was machst du am Wochenende?",
+          "meaning": "د اونۍ په پای څه کوې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Montag» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دوشنبه",
+      "جمعه",
+      "د اونۍ پای"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جمعه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "das Wochenende",
+        "heute",
+        "der Freitag"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "heute",
+      "options": [
+        "نن",
+        "دوشنبه",
+        "جمعه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Heute ist Montag.» یعنې «په جمعه انا ته ورځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Heute ist Montag.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was machst du am Wochenende?» یعنې «د اونۍ په پای څه کوې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was machst du am Wochenende?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د اونۍ پای»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das wochenende"
+      ]
+    }
+  ]
+}

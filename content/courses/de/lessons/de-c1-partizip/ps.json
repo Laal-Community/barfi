@@ -1,0 +1,116 @@
+{
+  "title": "فعلي صفت (Partizipialattribut)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په علمي متن کې موصولي جمله لنډوي او له نوم مخکې یې راوړي: das Buch, das 2020 erschienen ist → das 2020 erschienene Buch. Partizip I (-end) فاعلي دی، Partizip II مجهول یا بشپړ شوی.",
+  "concept": [
+    {
+      "emoji": "📖",
+      "term": "das erschienene Buch",
+      "meaning": "چاپ شوی کتاب",
+      "plural": "die erschienenen Bücher"
+    },
+    {
+      "emoji": "📈",
+      "term": "die steigenden Preise",
+      "meaning": "لوړېدونکې بیې",
+      "pluralOnly": true
+    },
+    {
+      "emoji": "🏛️",
+      "term": "die geplante Reform",
+      "meaning": "پلان شوی اصلاح",
+      "plural": "die geplanten Reformen"
+    },
+    {
+      "emoji": "👥",
+      "term": "die wachsende Zahl",
+      "meaning": "زیاتېدونکی شمېر",
+      "plural": "die wachsenden Zahlen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die steigenden Preise belasten viele Familien.",
+          "meaning": "لوړېدونکې بیې پر ډېرو کورنیو بار اچوي."
+        },
+        {
+          "text": "Das 2020 erschienene Buch wurde viel gelesen.",
+          "meaning": "هغه کتاب چې په ۲۰۲۰ کې چاپ شو، ډېر ولوستل شو."
+        },
+        {
+          "text": "Die von der Regierung geplante Reform ist umstritten.",
+          "meaning": "هغه اصلاح چې حکومت پلان کړی، د شخړې وړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das erschienene Buch» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "چاپ شوی کتاب",
+      "لوړېدونکې بیې",
+      "پلان شوی اصلاح"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لوړېدونکې بیې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die geplante Reform",
+        "die wachsende Zahl",
+        "die steigenden Preise"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die wachsende Zahl",
+      "options": [
+        "چاپ شوی کتاب",
+        "لوړېدونکې بیې",
+        "زیاتېدونکی شمېر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die steigenden Preise belasten viele Familien.» یعنې «هغه کتاب چې په ۲۰۲۰ کې چاپ شو، ډېر ولوستل شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die steigenden Preise belasten viele Familien.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die von der Regierung geplante Reform ist umstritten.» یعنې «هغه اصلاح چې حکومت پلان کړی، د شخړې وړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die von der Regierung geplante Reform ist umstritten.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «پلان شوی اصلاح»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die geplante reform"
+      ]
+    }
+  ]
+}

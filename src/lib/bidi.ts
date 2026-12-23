@@ -1,12 +1,12 @@
-// Right-to-left lesson text with left-to-right pieces in it (English words, code such as print(2 + 3)).
+// Right-to-left lesson text with left-to-right pieces in it (English or German words, code such as print(2 + 3)).
 // Each Latin piece is cut out as its own run, so the page can show it in an isolated LTR box and the
 // question marks, quotes and brackets around it stay on the side where the sentence put them.
 
 const RTL_CHARS = "\\u0590-\\u08FF\\uFB1D-\\uFDFF\\uFE70-\\uFEFF";
 const RTL = new RegExp(`[${RTL_CHARS}]`);
-/** A Latin piece: starts at a letter (with an opening quote or bracket, or digits glued to it, in front)
- * and runs until the next right-to-left letter or Persian guillemet. */
-const LTR_RUN = new RegExp(`["'“‘(\\[{<]?[0-9]*[A-Za-z_][^${RTL_CHARS}«»]*`, "g");
+/** A Latin piece: starts at a letter (with an opening quote or bracket, or digits glued to it, in front; German Ä Ö Ü
+ * and other accented Latin letters count) and runs until the next right-to-left letter or Persian guillemet. */
+const LTR_RUN = new RegExp(`["'“‘„(\\[{<]?[0-9]*[A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u024F][^${RTL_CHARS}«»]*`, "g");
 
 export interface BidiRun { text: string; ltr: boolean }
 

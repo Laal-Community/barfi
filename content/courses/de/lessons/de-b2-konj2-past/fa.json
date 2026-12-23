@@ -1,0 +1,112 @@
+{
+  "title": "گذشتهٔ خیالی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای گذشته‌ای که اتفاق نیفتاد: hätte یا wäre + Partizip II: Wenn ich gelernt hätte, hätte ich bestanden. با فعل وجهی دو مصدر در آخر می‌آید: hätte ... machen sollen.",
+  "concept": [
+    {
+      "emoji": "⏪",
+      "term": "hätte gemacht",
+      "meaning": "انجام داده بودم (اما نکردم)"
+    },
+    {
+      "emoji": "🚌",
+      "term": "wäre gekommen",
+      "meaning": "آمده بودم (اما نیامدم)"
+    },
+    {
+      "emoji": "😔",
+      "term": "Hätte ich das gewusst!",
+      "meaning": "کاش این را می‌دانستم!"
+    },
+    {
+      "emoji": "📝",
+      "term": "hätte lernen sollen",
+      "meaning": "باید درس می‌خواندم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Wenn du angerufen hättest, wäre ich gekommen.",
+          "meaning": "اگر زنگ زده بودی، می‌آمدم."
+        },
+        {
+          "text": "Hätte ich das gewusst, wäre ich geblieben.",
+          "meaning": "اگر این را می‌دانستم، می‌ماندم."
+        },
+        {
+          "text": "Ich hätte früher anfangen sollen.",
+          "meaning": "باید زودتر شروع می‌کردم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«hätte gemacht» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "انجام داده بودم (اما نکردم)",
+      "آمده بودم (اما نیامدم)",
+      "کاش این را می‌دانستم!"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آمده بودم (اما نیامدم)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Hätte ich das gewusst!",
+        "wäre gekommen",
+        "hätte lernen sollen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "hätte lernen sollen",
+      "options": [
+        "انجام داده بودم (اما نکردم)",
+        "آمده بودم (اما نیامدم)",
+        "باید درس می‌خواندم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wenn du angerufen hättest, wäre ich gekommen.» یعنی «اگر این را می‌دانستم، می‌ماندم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wenn du angerufen hättest, wäre ich gekommen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich hätte früher anfangen sollen.» یعنی «باید زودتر شروع می‌کردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich hätte früher anfangen sollen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کاش این را می‌دانستم!»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hätte ich das gewusst!"
+      ]
+    }
+  ]
+}

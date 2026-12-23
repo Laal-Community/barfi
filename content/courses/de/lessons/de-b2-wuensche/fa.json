@@ -1,0 +1,112 @@
+{
+  "title": "آرزو و توصیه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آرزو: Ich wünschte, ... / Wenn ... doch nur ...! با فعل Konjunktiv II. توصیه: Du solltest ... (Konjunktiv II از sollen).",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "Ich wünschte",
+      "meaning": "کاش (آرزو داشتم که)"
+    },
+    {
+      "emoji": "✨",
+      "term": "wenn doch nur",
+      "meaning": "ای کاش فقط"
+    },
+    {
+      "emoji": "👉",
+      "term": "Du solltest",
+      "meaning": "بهتر است تو ..."
+    },
+    {
+      "emoji": "🫶",
+      "term": "Ich würde gern",
+      "meaning": "دلم می‌خواست ..."
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich wünschte, ich könnte besser schlafen.",
+          "meaning": "کاش می‌توانستم بهتر بخوابم."
+        },
+        {
+          "text": "Wenn ich doch nur mehr Geld hätte!",
+          "meaning": "ای کاش فقط پول بیشتری داشتم!"
+        },
+        {
+          "text": "Du solltest mehr Wasser trinken.",
+          "meaning": "بهتر است بیشتر آب بنوشی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ich wünschte» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ای کاش فقط",
+      "بهتر است تو ...",
+      "کاش (آرزو داشتم که)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ای کاش فقط» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Du solltest",
+        "wenn doch nur",
+        "Ich würde gern"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich würde gern",
+      "options": [
+        "کاش (آرزو داشتم که)",
+        "دلم می‌خواست ...",
+        "ای کاش فقط"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich wünschte, ich könnte besser schlafen.» یعنی «ای کاش فقط پول بیشتری داشتم!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich wünschte, ich könnte besser schlafen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Du solltest mehr Wasser trinken.» یعنی «بهتر است بیشتر آب بنوشی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Du solltest mehr Wasser trinken.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بهتر است تو ...»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "du solltest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "دلیل او بېلګه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هره برخه: یوه ادعا، یو دلیل، یوه بېلګه. د مخالف لیدلوري لپاره: Kritiker meinen ..., dem lässt sich jedoch entgegenhalten, dass ... .",
+  "concept": [
+    {
+      "emoji": "📌",
+      "term": "Ein wichtiges Argument ist",
+      "meaning": "یو مهم دلیل دا دی"
+    },
+    {
+      "emoji": "🧪",
+      "term": "zum Beispiel",
+      "meaning": "د بېلګې په توګه"
+    },
+    {
+      "emoji": "🔄",
+      "term": "Dem lässt sich entgegenhalten",
+      "meaning": "د دې په ځواب کې ویلای شو"
+    },
+    {
+      "emoji": "🙌",
+      "term": "die Befürworter",
+      "meaning": "پلویان",
+      "pluralOnly": true
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Befürworter betonen die niedrigen Kosten.",
+          "meaning": "پلویان پر ټیټ لګښت ټینګار کوي."
+        },
+        {
+          "text": "Ein wichtiges Argument ist die Zeitersparnis.",
+          "meaning": "یو مهم دلیل د وخت سپما ده."
+        },
+        {
+          "text": "Kritiker meinen hingegen, die Qualität leide darunter.",
+          "meaning": "خو نیوکه کوونکي وايي چې کیفیت ترې زیانمنېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Ein wichtiges Argument ist» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د بېلګې په توګه",
+      "د دې په ځواب کې ویلای شو",
+      "یو مهم دلیل دا دی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د بېلګې په توګه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "zum Beispiel",
+        "Dem lässt sich entgegenhalten",
+        "die Befürworter"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Befürworter",
+      "options": [
+        "یو مهم دلیل دا دی",
+        "د بېلګې په توګه",
+        "پلویان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Befürworter betonen die niedrigen Kosten.» یعنې «یو مهم دلیل د وخت سپما ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Befürworter betonen die niedrigen Kosten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kritiker meinen hingegen, die Qualität leide darunter.» یعنې «خو نیوکه کوونکي وايي چې کیفیت ترې زیانمنېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kritiker meinen hingegen, die Qualität leide darunter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د دې په ځواب کې ویلای شو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "dem lässt sich entgegenhalten"
+      ]
+    }
+  ]
+}

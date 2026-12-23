@@ -142,7 +142,7 @@ export const ACHIEVEMENT_TEXT_EN: Record<string, [string, string]> = {
   "three-days": ["Three days", "Learn 3 days in a row"], xp100: ["100 XP", "Collect 100 XP"], "unit-champion": ["Unit champion", "Pass a unit exam"],
   "combo-starter": ["Spark", "Reach a 5 combo"], streak7: ["A full week", "Learn 7 days in a row"], "code-beginner": ["New coder", "Finish 5 programming lessons"],
   explorer: ["Explorer", "Study in all three courses"], xp1000: ["1000 XP", "Collect 1000 XP"], "combo-master": ["Combo master", "Reach a 15 combo"],
-  "vocab-explorer": ["Word explorer", "Learn 50 English words"], "perfect-week": ["Perfect week", "Meet your goal every day of a week (Mon–Sun)"],
+  "vocab-explorer": ["Word explorer", "Learn 50 new words (English or German)"], "perfect-week": ["Perfect week", "Meet your goal every day of a week (Mon–Sun)"],
   "quest-hunter": ["Quest hunter", "Finish 10 quests"], level10: ["Tenth peak", "Reach level 10"], streak30: ["Volcano", "Learn 30 days in a row"],
   graduate: ["Graduate", "Finish a whole course"], "code-expert": ["Seasoned coder", "Finish a whole programming course"],
   streak14: ["Two fiery weeks", "Reach a 14-day streak"], lessons50: ["Fifty lessons", "Finish 50 lessons"],

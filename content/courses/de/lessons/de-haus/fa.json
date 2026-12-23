@@ -1,0 +1,116 @@
+{
+  "title": "خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "das Haus، die Tür، das Fenster، das Zimmer. حرف تعریف را با کلمه حفظ کن، چون قاعدهٔ ساده ندارد.",
+  "concept": [
+    {
+      "emoji": "🏡",
+      "term": "das Haus",
+      "meaning": "خانه",
+      "plural": "die Häuser"
+    },
+    {
+      "emoji": "🚪",
+      "term": "die Tür",
+      "meaning": "دروازه",
+      "plural": "die Türen"
+    },
+    {
+      "emoji": "🪟",
+      "term": "das Fenster",
+      "meaning": "کلکین",
+      "plural": "die Fenster"
+    },
+    {
+      "emoji": "🛋️",
+      "term": "das Zimmer",
+      "meaning": "اتاق",
+      "plural": "die Zimmer"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mein Haus ist klein.",
+          "meaning": "خانهٔ من کوچک است."
+        },
+        {
+          "text": "Das Zimmer ist schön.",
+          "meaning": "اتاق زیباست."
+        },
+        {
+          "text": "Mach bitte das Fenster auf.",
+          "meaning": "لطفاً کلکین را باز کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Haus» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دروازه",
+      "کلکین",
+      "خانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "das Fenster",
+        "das Zimmer",
+        "die Tür"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "das Zimmer",
+      "options": [
+        "خانه",
+        "دروازه",
+        "اتاق"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Haus ist klein.» یعنی «اتاق زیباست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Haus ist klein.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mach bitte das Fenster auf.» یعنی «لطفاً کلکین را باز کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mach bitte das Fenster auf.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «کلکین»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das fenster"
+      ]
+    }
+  ]
+}

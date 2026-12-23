@@ -1,0 +1,112 @@
+{
+  "title": "فردا و هفتهٔ آینده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای آینده آلمانی‌ها بیشتر حال + کلمهٔ زمان می‌گویند: Morgen fahre ich. werden + فعل در آخر هم آینده را می‌سازد: Ich werde lernen.",
+  "concept": [
+    {
+      "emoji": "🔜",
+      "term": "morgen",
+      "meaning": "فردا"
+    },
+    {
+      "emoji": "📅",
+      "term": "nächste Woche",
+      "meaning": "هفتهٔ آینده"
+    },
+    {
+      "emoji": "🔮",
+      "term": "werden",
+      "meaning": "شدن (فعل آینده)"
+    },
+    {
+      "emoji": "⏰",
+      "term": "später",
+      "meaning": "بعداً"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Morgen fahre ich nach Herat.",
+          "meaning": "فردا به هرات می‌روم."
+        },
+        {
+          "text": "Ich werde Deutsch lernen.",
+          "meaning": "من آلمانی یاد خواهم گرفت."
+        },
+        {
+          "text": "Nächste Woche besuchen wir Hamburg.",
+          "meaning": "هفتهٔ آینده به هامبورگ می‌رویم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«morgen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هفتهٔ آینده",
+      "شدن (فعل آینده)",
+      "فردا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هفتهٔ آینده» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "werden",
+        "nächste Woche",
+        "später"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "später",
+      "options": [
+        "فردا",
+        "هفتهٔ آینده",
+        "بعداً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Morgen fahre ich nach Herat.» یعنی «من آلمانی یاد خواهم گرفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Morgen fahre ich nach Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nächste Woche besuchen wir Hamburg.» یعنی «هفتهٔ آینده به هامبورگ می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nächste Woche besuchen wir Hamburg.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شدن (فعل آینده)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "werden"
+      ]
+    }
+  ]
+}

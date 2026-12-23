@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: ادغام او ورځنی ژوند",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Wahl",
+        "ټاکنې"
+      ],
+      [
+        "der Hausarzt",
+        "د کورنۍ ډاکټر"
+      ],
+      [
+        "die Kita",
+        "وړکتون (کیتا)"
+      ],
+      [
+        "das Grundgesetz",
+        "د آلمان اساسي قانون"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زموږ د زوی لپاره په وړکتون کې ځای لټوو.»",
+    "order": [
+      "Wir",
+      "suchen",
+      "einen",
+      "Kita-Platz",
+      "für",
+      "unseren",
+      "Sohn."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«das Grundgesetz» څه مانا لري؟",
+      "speak": "das Grundgesetz",
+      "options": [
+        "د حقونو برابري",
+        "ولسواکي",
+        "د آلمان اساسي قانون"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ولسواکي» په الماني کوم دی؟",
+      "options": [
+        "die Wahl",
+        "die Gleichberechtigung",
+        "die Demokratie"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Versichertenkarte» څه مانا لري؟",
+      "speak": "die Versichertenkarte",
+      "options": [
+        "متخصص ډاکټر ته معرفي لیک",
+        "نسخه",
+        "د روغتیايي بیمې کارت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نسخه» په الماني کوم دی؟",
+      "options": [
+        "der Hausarzt",
+        "das Rezept",
+        "die Überweisung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Kita-Platz» څه مانا لري؟",
+      "speak": "der Kita-Platz",
+      "options": [
+        "په وړکتون کې ځای",
+        "د ښوونځي اجباري توب",
+        "د والدینو غونډه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د والدینو غونډه» په الماني کوم دی؟",
+      "options": [
+        "der Elternabend",
+        "die Kita",
+        "die Schulpflicht"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«In Deutschland gibt es eine Schulpflicht.» یعنې «په آلمان کې ښوونځی اجباري دی.».",
+      "speak": "In Deutschland gibt es eine Schulpflicht.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich besuche einen Integrationskurs in Hamburg.» یعنې «په آلمان کې اساسي قانون پر ټولو تطبیقېږي.».",
+      "speak": "Ich besuche einen Integrationskurs in Hamburg.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د کورنۍ ډاکټر»",
+      "answer": [
+        "der hausarzt"
+      ]
+    }
+  ]
+}

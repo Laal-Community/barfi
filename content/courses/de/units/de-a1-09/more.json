@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Ich trinke jeden Morgen Tee.",
+      "meaning": {
+        "fa": "من هر صبح چای می‌نوشم.",
+        "ps": "زه هر سهار چای څښم."
+      },
+      "wrong": [
+        "Ich trinkst jeden Morgen Tee.",
+        "Ich trinkt jeden Morgen Tee."
+      ]
+    },
+    {
+      "text": "Wir essen Reis mit Fleisch.",
+      "meaning": {
+        "fa": "ما برنج با گوشت می‌خوریم.",
+        "ps": "موږ وريجې له غوښې سره خورو."
+      },
+      "wrong": [
+        "Wir isst Reis mit Fleisch.",
+        "Wir esse Reis mit Fleisch."
+      ]
+    },
+    {
+      "text": "Der Apfel ist süß.",
+      "meaning": {
+        "fa": "سیب شیرین است.",
+        "ps": "مڼه خوږه ده."
+      },
+      "wrong": [
+        "Die Apfel ist süß.",
+        "Das Apfel ist süß."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid wohnt in Herat.",
+      "Am Morgen isst er Brot und ein Ei.",
+      "Er trinkt schwarzen Tee.",
+      "Am Mittag isst er Reis mit Fleisch.",
+      "Dann isst er Obst aus Herat."
+    ],
+    "questions": [
+      {
+        "prompt": "Was trinkt Farid am Morgen?",
+        "options": [
+          "Saft",
+          "Schwarzen Tee",
+          "Wasser"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Was isst Farid am Mittag?",
+        "options": [
+          "Brot und ein Ei",
+          "Reis mit Fleisch",
+          "Bananen"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Woher ist das Obst?",
+        "options": [
+          "Aus Kabul",
+          "Aus Berlin",
+          "Aus Herat"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

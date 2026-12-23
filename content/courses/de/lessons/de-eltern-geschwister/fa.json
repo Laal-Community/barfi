@@ -1,0 +1,116 @@
+{
+  "title": "پدر، مادر، برادر، خواهر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "mein پیش از اسم der و das، و meine پیش از اسم die: mein Vater، meine Mutter.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "der Vater",
+      "meaning": "پدر",
+      "plural": "die Väter"
+    },
+    {
+      "emoji": "👩",
+      "term": "die Mutter",
+      "meaning": "مادر",
+      "plural": "die Mütter"
+    },
+    {
+      "emoji": "👦",
+      "term": "der Bruder",
+      "meaning": "برادر",
+      "plural": "die Brüder"
+    },
+    {
+      "emoji": "👧",
+      "term": "die Schwester",
+      "meaning": "خواهر",
+      "plural": "die Schwestern"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das ist meine Mutter.",
+          "meaning": "این مادر من است."
+        },
+        {
+          "text": "Mein Bruder heißt Saad.",
+          "meaning": "نام برادرم سعد است."
+        },
+        {
+          "text": "Ich habe eine Schwester.",
+          "meaning": "من یک خواهر دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vater» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پدر",
+      "مادر",
+      "برادر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مادر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Mutter",
+        "der Bruder",
+        "die Schwester"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Schwester",
+      "options": [
+        "پدر",
+        "خواهر",
+        "مادر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist meine Mutter.» یعنی «نام برادرم سعد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das ist meine Mutter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe eine Schwester.» یعنی «من یک خواهر دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe eine Schwester.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «برادر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der bruder"
+      ]
+    }
+  ]
+}

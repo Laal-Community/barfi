@@ -1,0 +1,112 @@
+{
+  "title": "راسره ځې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له مرستندوي فعل سره، جلا کېدونکی فعل یوځای د جملې په پای کې راځي: Ich muss aufräumen. په پوښتنه کې هم مختاړی په پای کې دی: Kommst du mit?",
+  "concept": [
+    {
+      "emoji": "🧹",
+      "term": "aufräumen",
+      "meaning": "سمول"
+    },
+    {
+      "emoji": "🚶‍♂️",
+      "term": "mitkommen",
+      "meaning": "ورسره تلل"
+    },
+    {
+      "emoji": "↩️",
+      "term": "zurückkommen",
+      "meaning": "بېرته راتلل"
+    },
+    {
+      "emoji": "🚘",
+      "term": "abholen",
+      "meaning": "چا پسې تلل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kommst du mit?",
+          "meaning": "راسره ځې؟"
+        },
+        {
+          "text": "Ich hole dich um fünf ab.",
+          "meaning": "په پنځو بجو درپسې راځم."
+        },
+        {
+          "text": "Ich muss heute mein Zimmer aufräumen.",
+          "meaning": "نن باید خپله کوټه سمه کړم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«aufräumen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ورسره تلل",
+      "سمول",
+      "بېرته راتلل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ورسره تلل» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "zurückkommen",
+        "mitkommen",
+        "abholen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "abholen",
+      "options": [
+        "چا پسې تلل",
+        "سمول",
+        "ورسره تلل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kommst du mit?» یعنې «په پنځو بجو درپسې راځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kommst du mit?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich muss heute mein Zimmer aufräumen.» یعنې «نن باید خپله کوټه سمه کړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich muss heute mein Zimmer aufräumen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بېرته راتلل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "zurückkommen"
+      ]
+    }
+  ]
+}

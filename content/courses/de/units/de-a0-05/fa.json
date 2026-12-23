@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: هجی و اعداد ۰ تا ۱۰",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Name",
+        "نام"
+      ],
+      [
+        "null",
+        "صفر"
+      ],
+      [
+        "sechs",
+        "شش"
+      ],
+      [
+        "buchstabieren",
+        "هجی کردن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من ده ساله هستم.»",
+    "order": [
+      "Ich",
+      "bin",
+      "zehn",
+      "Jahre",
+      "alt."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«buchstabieren» یعنی چه؟",
+      "speak": "buchstabieren",
+      "options": [
+        "ببخشید، چه گفتید؟",
+        "نوشتن",
+        "هجی کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشتن» به آلمانی کدام است؟",
+      "options": [
+        "schreiben",
+        "der Name",
+        "Wie bitte?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«eins» یعنی چه؟",
+      "speak": "eins",
+      "options": [
+        "سه",
+        "یک",
+        "پنج"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پنج» به آلمانی کدام است؟",
+      "options": [
+        "null",
+        "fünf",
+        "drei"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«sieben» یعنی چه؟",
+      "speak": "sieben",
+      "options": [
+        "نُه",
+        "ده",
+        "هفت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ده» به آلمانی کدام است؟",
+      "options": [
+        "sechs",
+        "zehn",
+        "neun"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Schule beginnt um acht.» یعنی «مکتب ساعت هشت شروع می‌شود.».",
+      "speak": "Die Schule beginnt um acht.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wie schreibt man das?» یعنی «ز – آ – ها – اِر – آ.».",
+      "speak": "Wie schreibt man das?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «صفر»",
+      "answer": [
+        "null"
+      ]
+    }
+  ]
+}

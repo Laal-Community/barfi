@@ -1,0 +1,112 @@
+{
+  "title": "kein و nicht",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای اسم بدون آرتیکل یا با ein از kein استفاده کن (Ich habe kein Auto). برای فعل و صفت nicht (Das ist nicht teuer).",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "kein",
+      "meaning": "هیچ (برای اسم)"
+    },
+    {
+      "emoji": "❌",
+      "term": "nicht",
+      "meaning": "نَه (برای فعل و صفت)"
+    },
+    {
+      "emoji": "✅",
+      "term": "ja",
+      "meaning": "بلی"
+    },
+    {
+      "emoji": "🙅",
+      "term": "nein",
+      "meaning": "نخیر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich habe kein Auto.",
+          "meaning": "من موتر ندارم."
+        },
+        {
+          "text": "Das ist nicht teuer.",
+          "meaning": "این گران نیست."
+        },
+        {
+          "text": "Nein, ich trinke keinen Kaffee.",
+          "meaning": "نخیر، من قهوه نمی‌نوشم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«kein» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نَه (برای فعل و صفت)",
+      "هیچ (برای اسم)",
+      "بلی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نَه (برای فعل و صفت)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "ja",
+        "nicht",
+        "nein"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "nein",
+      "options": [
+        "نخیر",
+        "هیچ (برای اسم)",
+        "نَه (برای فعل و صفت)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe kein Auto.» یعنی «این گران نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe kein Auto.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nein, ich trinke keinen Kaffee.» یعنی «نخیر، من قهوه نمی‌نوشم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nein, ich trinke keinen Kaffee.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بلی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ja"
+      ]
+    }
+  ]
+}

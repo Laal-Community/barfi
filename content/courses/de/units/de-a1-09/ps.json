@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: خواړه او څښاک",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "das Brot",
+        "ډوډۍ"
+      ],
+      [
+        "das Wasser",
+        "اوبه"
+      ],
+      [
+        "der Apfel",
+        "مڼه"
+      ],
+      [
+        "der Reis",
+        "وريجې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «هرات ښه مېوه لري.»",
+    "order": [
+      "Herat",
+      "hat",
+      "gutes",
+      "Obst."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Reis» څه مانا لري؟",
+      "speak": "der Reis",
+      "options": [
+        "غوښه",
+        "وريجې",
+        "هګۍ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هګۍ» په الماني کوم دی؟",
+      "options": [
+        "das Ei",
+        "das Brot",
+        "das Fleisch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Tee» څه مانا لري؟",
+      "speak": "der Tee",
+      "options": [
+        "شيدې",
+        "چای",
+        "د مېوې اوبه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د مېوې اوبه» په الماني کوم دی؟",
+      "options": [
+        "der Saft",
+        "das Wasser",
+        "die Milch"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Banane» څه مانا لري؟",
+      "speak": "die Banane",
+      "options": [
+        "کېله",
+        "مېوه",
+        "مالټه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مالټه» په الماني کوم دی؟",
+      "options": [
+        "die Orange",
+        "der Apfel",
+        "das Obst"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Apfel ist rot.» یعنې «مڼه سره ده.».",
+      "speak": "Der Apfel ist rot.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich esse Brot und Reis.» یعنې «زهرا یوه هګۍ خوري.».",
+      "speak": "Ich esse Brot und Reis.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «اوبه»",
+      "answer": [
+        "das wasser"
+      ]
+    }
+  ]
+}

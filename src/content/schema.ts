@@ -9,7 +9,7 @@ const both = z.object({ fa: text, ps: text });
 
 const feedback = {
   prompt: text, intro: text.optional(), success: text.optional(), retry: text.optional(), speak: text.optional(),
-  /** The sentence the question is about, shown on its own line (its own text direction, so English stays LTR in a Dari or Pashto question). */
+  /** The sentence the question is about, shown on its own line (its own text direction, so English or German stays LTR in a Dari or Pashto question). */
   quote: text.optional(),
   /** A short text to read before answering (reading comprehension). */
   passage: z.array(text).min(1).optional(),
@@ -47,7 +47,15 @@ export const SectionSchema = z.object({
 
 export const LessonSchema = z.object({
   title: text, duration: text, lead: text,
-  concept: z.array(z.object({ emoji: text, term: text, meaning: text })),
+  concept: z.array(z.object({
+    emoji: text, term: text, meaning: text,
+    /** German nouns: the plural with its article («die Tische»), from scripts/de_plurals.py. */
+    plural: text.optional(),
+    /** German nouns: the term is itself a plural («die Bücher»). */
+    pluralOnly: z.boolean().optional(),
+    /** German nouns shown without an article («A – Apfel»): their article, for the der/die/das colours. */
+    article: z.enum(["der", "die", "das"]).optional(),
+  })),
   sections: z.array(SectionSchema),
   demo: DemoSchema.optional(),
   challenge: McqSchema.optional(),
@@ -64,10 +72,10 @@ export const UnitFileSchema = z.object({
 });
 
 // Sentence and paragraph material for a unit's harder exercises (content/courses/<course>/units/<unit>/more.json).
-// One file serves both languages: a plain string is the same in every language (English text), {fa, ps} is translated.
+// One file serves both languages: a plain string is the same in every language (English or German text), {fa, ps} is translated.
 const loc = z.union([text, both]);
 export const UnitMoreSchema = z.object({
-  /** Sentences with wrong versions. In English courses every wrong version changes exactly one word of the right one. */
+  /** Sentences with wrong versions. In language courses (English, German) every wrong version changes exactly one word of the right one. */
   sentences: z.array(z.object({ text: loc, meaning: both.optional(), wrong: z.array(loc).min(2).max(3) })).optional(),
   /** A short text (one sentence per entry, in reading order) and questions about it. */
   reading: z.object({
@@ -81,11 +89,11 @@ type L<T> = T extends string | { fa: string; ps: string } ? string : T extends (
 /** A unit's extra material with every text in one language. */
 export type UnitMoreText = L<UnitMore>;
 
-export const COURSE_ID_LIST = ["code", "en", "ds", "abc"] as const;
+export const COURSE_ID_LIST = ["code", "en", "de", "abc"] as const;
 
 // A course's units are its chapters (each with lessons, a review and an exam). Optional groups show
 // several chapters together as one big unit on the path, for example programming and DSA in one course.
-// Sections are the big levels of a course (English by CEFR level, coding from basics to advanced). Each
+// Sections are the big levels of a course (English and German by CEFR level, coding from basics to advanced). Each
 // section after the first stays locked until the one before it is finished (or jumped over with its exam).
 export const CourseSchema = z.object({
   id: z.enum(COURSE_ID_LIST),

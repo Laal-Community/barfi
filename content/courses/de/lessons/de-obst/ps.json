@@ -1,0 +1,116 @@
+{
+  "title": "مېوې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "das Obst یعنې مېوه. ich mag یعنې خوښوم.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "der Apfel",
+      "meaning": "مڼه",
+      "plural": "die Äpfel"
+    },
+    {
+      "emoji": "🍌",
+      "term": "die Banane",
+      "meaning": "کېله",
+      "plural": "die Bananen"
+    },
+    {
+      "emoji": "🍐",
+      "term": "die Birne",
+      "meaning": "ناک",
+      "plural": "die Birnen"
+    },
+    {
+      "emoji": "🍊",
+      "term": "die Orange",
+      "meaning": "مالټه",
+      "plural": "die Orangen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich mag Äpfel.",
+          "meaning": "زه مڼې خوښوم."
+        },
+        {
+          "text": "Das Obst aus Herat ist gut.",
+          "meaning": "د هرات مېوه ښه ده."
+        },
+        {
+          "text": "Die Birne ist gelb.",
+          "meaning": "ناک ژېړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Apfel» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کېله",
+      "ناک",
+      "مڼه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کېله» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "die Birne",
+        "die Banane",
+        "die Orange"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Orange",
+      "options": [
+        "مڼه",
+        "کېله",
+        "مالټه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich mag Äpfel.» یعنې «د هرات مېوه ښه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich mag Äpfel.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Birne ist gelb.» یعنې «ناک ژېړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Birne ist gelb.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ناک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die birne"
+      ]
+    }
+  ]
+}

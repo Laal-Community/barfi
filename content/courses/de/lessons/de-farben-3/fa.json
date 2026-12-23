@@ -1,0 +1,112 @@
+{
+  "title": "چه رنگ است؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بپرس: Welche Farbe hat ...? یعنی ... چه رنگ دارد؟ die Farbe یعنی رنگ.",
+  "concept": [
+    {
+      "emoji": "🟠",
+      "term": "orange",
+      "meaning": "نارنجی"
+    },
+    {
+      "emoji": "🩷",
+      "term": "rosa",
+      "meaning": "گلابی"
+    },
+    {
+      "emoji": "🟣",
+      "term": "lila",
+      "meaning": "بنفش"
+    },
+    {
+      "emoji": "🌈",
+      "term": "bunt",
+      "meaning": "رنگارنگ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Welche Farbe hat das Auto?",
+          "meaning": "موتر چه رنگ است؟"
+        },
+        {
+          "text": "Das Auto ist orange.",
+          "meaning": "موتر نارنجی است."
+        },
+        {
+          "text": "Meine Tasche ist bunt.",
+          "meaning": "بکس من رنگارنگ است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«orange» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نارنجی",
+      "گلابی",
+      "بنفش"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گلابی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "rosa",
+        "lila",
+        "bunt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "bunt",
+      "options": [
+        "نارنجی",
+        "رنگارنگ",
+        "گلابی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Welche Farbe hat das Auto?» یعنی «موتر نارنجی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Welche Farbe hat das Auto?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Tasche ist bunt.» یعنی «بکس من رنگارنگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Meine Tasche ist bunt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بنفش»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "lila"
+      ]
+    }
+  ]
+}

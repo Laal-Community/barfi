@@ -1,0 +1,116 @@
+{
+  "title": "ښوونځی، روغتون او سټېشن",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چېرته یې او چېرته ځې. in dem لنډېږي: im Supermarkt.",
+  "concept": [
+    {
+      "emoji": "🏫",
+      "term": "die Schule",
+      "meaning": "ښوونځی",
+      "plural": "die Schulen"
+    },
+    {
+      "emoji": "🛒",
+      "term": "der Supermarkt",
+      "meaning": "سوپرمارکېټ",
+      "plural": "die Supermärkte"
+    },
+    {
+      "emoji": "🏥",
+      "term": "das Krankenhaus",
+      "meaning": "روغتون",
+      "plural": "die Krankenhäuser"
+    },
+    {
+      "emoji": "🚉",
+      "term": "der Bahnhof",
+      "meaning": "د اورګاډي سټېشن",
+      "plural": "die Bahnhöfe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich bin im Supermarkt.",
+          "meaning": "زه په سوپرمارکېټ کې یم."
+        },
+        {
+          "text": "Das Krankenhaus ist neben der Moschee.",
+          "meaning": "روغتون د جومات څنګ ته دی."
+        },
+        {
+          "text": "Der Bahnhof in Hamburg ist sehr groß.",
+          "meaning": "د هامبورګ د اورګاډي سټېشن ډېر لوی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Schule» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سوپرمارکېټ",
+      "ښوونځی",
+      "روغتون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوپرمارکېټ» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Supermarkt",
+        "das Krankenhaus",
+        "der Bahnhof"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "der Bahnhof",
+      "options": [
+        "ښوونځی",
+        "د اورګاډي سټېشن",
+        "سوپرمارکېټ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich bin im Supermarkt.» یعنې «روغتون د جومات څنګ ته دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich bin im Supermarkt.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Bahnhof in Hamburg ist sehr groß.» یعنې «د هامبورګ د اورګاډي سټېشن ډېر لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Der Bahnhof in Hamburg ist sehr groß.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «روغتون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "das krankenhaus"
+      ]
+    }
+  ]
+}

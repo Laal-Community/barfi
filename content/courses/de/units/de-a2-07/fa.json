@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "مرور: کودکستان، درس و بیمه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "der Kindergarten",
+        "کودکستان"
+      ],
+      [
+        "die Prüfung",
+        "امتحان"
+      ],
+      [
+        "die Versicherung",
+        "بیمه"
+      ],
+      [
+        "der Babysitter",
+        "پرستار کودک"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «بیمه هستید؟»",
+    "order": [
+      "Sind",
+      "Sie",
+      "versichert?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Babysitter» یعنی چه؟",
+      "speak": "der Babysitter",
+      "options": [
+        "آوردن (کسی از جایی)",
+        "مواظبت کردن",
+        "پرستار کودک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مواظبت کردن» به آلمانی کدام است؟",
+      "options": [
+        "der Kindergarten",
+        "abholen",
+        "aufpassen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bestehen» یعنی چه؟",
+      "speak": "bestehen",
+      "options": [
+        "در پوهنتون درس خواندن",
+        "کامیاب شدن",
+        "نمره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نمره» به آلمانی کدام است؟",
+      "options": [
+        "die Prüfung",
+        "die Note",
+        "studieren"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«die Krankenversicherung» یعنی چه؟",
+      "speak": "die Krankenversicherung",
+      "options": [
+        "بیمه‌شده",
+        "بیمهٔ موتر",
+        "بیمهٔ صحی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیمهٔ موتر» به آلمانی کدام است؟",
+      "options": [
+        "die Versicherung",
+        "versichert",
+        "die Autoversicherung"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Versicherung kostet 20 Euro im Monat.» یعنی «بیمه ماهانه ۲۰ یورو است.».",
+      "speak": "Die Versicherung kostet 20 Euro im Monat.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Meine Tochter geht in den Kindergarten.» یعنی «امشب پرستار کودک از بچه‌ها مواظبت می‌کند.».",
+      "speak": "Meine Tochter geht in den Kindergarten.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «امتحان»",
+      "answer": [
+        "die prüfung"
+      ]
+    }
+  ]
+}

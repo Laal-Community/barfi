@@ -1,0 +1,116 @@
+{
+  "title": "په ټولګي کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "نارینه ښوونکی der Lehrer او ښځینه ښوونکې die Lehrerin ده. ډېری دندې د ښځو لپاره -in اخلي.",
+  "concept": [
+    {
+      "emoji": "👨‍🏫",
+      "term": "der Lehrer",
+      "meaning": "ښوونکی",
+      "plural": "die Lehrer"
+    },
+    {
+      "emoji": "👩‍🏫",
+      "term": "die Lehrerin",
+      "meaning": "ښوونکې",
+      "plural": "die Lehrerinnen"
+    },
+    {
+      "emoji": "🧑‍🎓",
+      "term": "der Schüler",
+      "meaning": "زده‌کوونکی",
+      "plural": "die Schüler"
+    },
+    {
+      "emoji": "⬛",
+      "term": "die Tafel",
+      "meaning": "تخته",
+      "plural": "die Tafeln"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Lehrerin heißt Frau Aida.",
+          "meaning": "د ښوونکې نوم مېرمن عایده ده."
+        },
+        {
+          "text": "Ich bin Schüler.",
+          "meaning": "زه زده‌کوونکی یم."
+        },
+        {
+          "text": "Das Wort ist an der Tafel.",
+          "meaning": "کلمه پر تخته ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Lehrer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښوونکې",
+      "ښوونکی",
+      "زده‌کوونکی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښوونکې» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "der Schüler",
+        "die Lehrerin",
+        "die Tafel"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Tafel",
+      "options": [
+        "تخته",
+        "ښوونکی",
+        "ښوونکې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Lehrerin heißt Frau Aida.» یعنې «زه زده‌کوونکی یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Lehrerin heißt Frau Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Wort ist an der Tafel.» یعنې «کلمه پر تخته ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Das Wort ist an der Tafel.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زده‌کوونکی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "der schüler"
+      ]
+    }
+  ]
+}

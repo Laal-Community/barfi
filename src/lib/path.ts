@@ -9,7 +9,7 @@ import { shapeExam, tierOf, TIER_RULES, unitExam } from "./curve";
 export type PathItem =
   | { kind: "lesson"; id: string; unit: number; chapter: string; section: number; index: number; count: number }
   | { kind: "review"; id: string; unit: number; chapter: string; section: number }
-  | { kind: "exam"; id: string; unit: number; chapter: string; section: number; scope?: "final" | "jump"; covers?: string[]; units?: number[] };
+  | { kind: "exam"; id: string; unit: number; chapter: string; section: number; scope?: "final" | "jump" | "goethe"; covers?: string[]; units?: number[] };
 
 export const FINAL_PREFIX = "final-";
 export const JUMP_PREFIX = "jump-";

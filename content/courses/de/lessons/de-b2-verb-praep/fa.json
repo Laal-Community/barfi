@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌ها با حرف اضافهٔ ثابت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بسیاری فعل‌ها حرف اضافهٔ ثابت دارند: warten auf + Akkusativ، teilnehmen an + Dativ. سؤال با wo(r)- (Worauf?) و جواب کوتاه با da(r)- (darauf).",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "warten auf",
+      "meaning": "منتظر ... بودن"
+    },
+    {
+      "emoji": "🎨",
+      "term": "sich interessieren für",
+      "meaning": "علاقه داشتن به"
+    },
+    {
+      "emoji": "🏅",
+      "term": "teilnehmen an",
+      "meaning": "شرکت کردن در"
+    },
+    {
+      "emoji": "🤔",
+      "term": "nachdenken über",
+      "meaning": "فکر کردن دربارهٔ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich warte schon lange auf den Bus.",
+          "meaning": "مدتی است منتظر بس هستم."
+        },
+        {
+          "text": "Aida interessiert sich für Politik.",
+          "meaning": "آیدا به سیاست علاقه دارد."
+        },
+        {
+          "text": "Worüber denkst du nach?",
+          "meaning": "دربارهٔ چه فکر می‌کنی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«warten auf» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "علاقه داشتن به",
+      "منتظر ... بودن",
+      "شرکت کردن در"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«علاقه داشتن به» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sich interessieren für",
+        "teilnehmen an",
+        "nachdenken über"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "nachdenken über",
+      "options": [
+        "فکر کردن دربارهٔ",
+        "منتظر ... بودن",
+        "علاقه داشتن به"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich warte schon lange auf den Bus.» یعنی «آیدا به سیاست علاقه دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich warte schon lange auf den Bus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Worüber denkst du nach?» یعنی «دربارهٔ چه فکر می‌کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Worüber denkst du nach?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «شرکت کردن در»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "teilnehmen an"
+      ]
+    }
+  ]
+}

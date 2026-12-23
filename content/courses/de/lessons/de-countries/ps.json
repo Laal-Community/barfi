@@ -1,0 +1,116 @@
+{
+  "title": "له کومه ځایه یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Woher kommst du? وپوښته او په Ich komme aus ... ځواب ورکړه. Ich wohne in ... یعنې «په ... کې اوسېږم».",
+  "concept": [
+    {
+      "emoji": "🇦🇫",
+      "term": "Afghanistan",
+      "meaning": "افغانستان",
+      "article": "das"
+    },
+    {
+      "emoji": "🇩🇪",
+      "term": "Deutschland",
+      "meaning": "جرمني",
+      "article": "das"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "die Sprache",
+      "meaning": "ژبه",
+      "plural": "die Sprachen"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "die Stadt",
+      "meaning": "ښار",
+      "plural": "die Städte"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Woher kommst du?",
+          "meaning": "ته له کومه یې؟"
+        },
+        {
+          "text": "Ich komme aus Afghanistan.",
+          "meaning": "زه له افغانستانه یم."
+        },
+        {
+          "text": "Ich wohne in Berlin.",
+          "meaning": "زه په برلین کې اوسېږم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Afghanistan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "افغانستان",
+      "جرمني",
+      "ژبه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جرمني» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Deutschland",
+        "die Sprache",
+        "die Stadt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "die Stadt",
+      "options": [
+        "افغانستان",
+        "جرمني",
+        "ښار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Woher kommst du?» یعنې «زه له افغانستانه یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Woher kommst du?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich wohne in Berlin.» یعنې «زه په برلین کې اوسېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich wohne in Berlin.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ژبه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die sprache"
+      ]
+    }
+  ]
+}

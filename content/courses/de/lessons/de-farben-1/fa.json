@@ -1,0 +1,112 @@
+{
+  "title": "سرخ، آبی، سبز، زرد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "رنگ‌ها بعد از ist شکلشان عوض نمی‌شود: Der Ball ist rot. Die Blume ist rot.",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "rot",
+      "meaning": "سرخ"
+    },
+    {
+      "emoji": "🔵",
+      "term": "blau",
+      "meaning": "آبی"
+    },
+    {
+      "emoji": "🟢",
+      "term": "grün",
+      "meaning": "سبز"
+    },
+    {
+      "emoji": "🟡",
+      "term": "gelb",
+      "meaning": "زرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Der Himmel ist blau.",
+          "meaning": "آسمان آبی است."
+        },
+        {
+          "text": "Die Banane ist gelb.",
+          "meaning": "کیله زرد است."
+        },
+        {
+          "text": "Der Baum ist grün.",
+          "meaning": "درخت سبز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«rot» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آبی",
+      "سبز",
+      "سرخ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آبی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "grün",
+        "gelb",
+        "blau"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "gelb",
+      "options": [
+        "زرد",
+        "سرخ",
+        "آبی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Himmel ist blau.» یعنی «کیله زرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Himmel ist blau.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Baum ist grün.» یعنی «درخت سبز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Baum ist grün.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «سبز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "grün"
+      ]
+    }
+  ]
+}

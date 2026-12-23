@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: هره ورځ او څو ځله",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "aufstehen",
+        "پاڅېدل"
+      ],
+      [
+        "aufräumen",
+        "سمول"
+      ],
+      [
+        "immer",
+        "تل"
+      ],
+      [
+        "anfangen",
+        "پیلېدل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه تل شنه چای څښم.»",
+    "order": [
+      "Ich",
+      "trinke",
+      "immer",
+      "grünen",
+      "Tee."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«anfangen» څه مانا لري؟",
+      "speak": "anfangen",
+      "options": [
+        "پیلېدل",
+        "سودا کول",
+        "تلویزیون کتل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تلویزیون کتل» په الماني کوم دی؟",
+      "options": [
+        "aufstehen",
+        "einkaufen",
+        "fernsehen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«mitkommen» څه مانا لري؟",
+      "speak": "mitkommen",
+      "options": [
+        "بېرته راتلل",
+        "ورسره تلل",
+        "چا پسې تلل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چا پسې تلل» په الماني کوم دی؟",
+      "options": [
+        "aufräumen",
+        "zurückkommen",
+        "abholen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«oft» څه مانا لري؟",
+      "speak": "oft",
+      "options": [
+        "کله کله",
+        "ډېر ځله",
+        "هېڅکله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هېڅکله» په الماني کوم دی؟",
+      "options": [
+        "nie",
+        "immer",
+        "manchmal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra kommt nie zu spät.» یعنې «زهرا هېڅکله ناوخته نه راځي.».",
+      "speak": "Zahra kommt nie zu spät.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich stehe um sechs Uhr auf.» یعنې «د شنبې په ورځ سودا کوم.».",
+      "speak": "Ich stehe um sechs Uhr auf.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «سمول»",
+      "answer": [
+        "aufräumen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "قصه‌گویی با Präteritum",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در قصه، کتاب و روزنامه گذشته را با Präteritum می‌نویسند: فعل باقاعده با -te (sagte، wohnte) و بی‌قاعده با تغییر حرف صدادار (ging، kam، sah).",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "ging",
+      "meaning": "رفت"
+    },
+    {
+      "emoji": "🚪",
+      "term": "kam",
+      "meaning": "آمد"
+    },
+    {
+      "emoji": "👁️",
+      "term": "sah",
+      "meaning": "دید"
+    },
+    {
+      "emoji": "💬",
+      "term": "sagte",
+      "meaning": "گفت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Es war einmal ein alter Bauer.",
+          "meaning": "یکی بود یکی نبود، دهقان پیری بود."
+        },
+        {
+          "text": "Er ging in den Garten und sah einen Fuchs.",
+          "meaning": "او به باغ رفت و یک روباه دید."
+        },
+        {
+          "text": "Dann kam seine Tochter nach Hause.",
+          "meaning": "بعد دخترش به خانه آمد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ging» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آمد",
+      "دید",
+      "رفت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آمد» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sah",
+        "sagte",
+        "kam"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "sagte",
+      "options": [
+        "گفت",
+        "رفت",
+        "آمد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Es war einmal ein alter Bauer.» یعنی «او به باغ رفت و یک روباه دید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Es war einmal ein alter Bauer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dann kam seine Tochter nach Hause.» یعنی «بعد دخترش به خانه آمد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dann kam seine Tochter nach Hause.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «دید»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sah"
+      ]
+    }
+  ]
+}

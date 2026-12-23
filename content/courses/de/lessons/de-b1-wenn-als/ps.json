@@ -1,0 +1,112 @@
+{
+  "title": "wenn که als؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "als = کله چې، په تېر وخت کې د یو ځل لپاره (Als ich klein war ...). wenn = کله چې/که، د هر ځل، اوس یا راتلونکي لپاره (Wenn ich Zeit habe ...). دواړه فعل پای ته وړي.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "als",
+      "meaning": "کله چې (یو ځل په تېر کې)"
+    },
+    {
+      "emoji": "🔁",
+      "term": "wenn",
+      "meaning": "کله چې، که (هر ځل یا راتلونکی)"
+    },
+    {
+      "emoji": "🔄",
+      "term": "immer wenn",
+      "meaning": "هر کله چې"
+    },
+    {
+      "emoji": "👶",
+      "term": "als Kind",
+      "meaning": "په ماشومتوب کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Als ich in Kabul ankam, regnete es.",
+          "meaning": "کله چې کابل ته ورسېدم، باران اورېده."
+        },
+        {
+          "text": "Wenn ich Zeit habe, lese ich.",
+          "meaning": "کله چې وخت ولرم، لوست کوم."
+        },
+        {
+          "text": "Immer wenn er kommt, bringt er Blumen mit.",
+          "meaning": "هر کله چې راځي، ګلان له ځان سره راوړي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«als» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کله چې (یو ځل په تېر کې)",
+      "کله چې، که (هر ځل یا راتلونکی)",
+      "هر کله چې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کله چې، که (هر ځل یا راتلونکی)» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "immer wenn",
+        "wenn",
+        "als Kind"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "als Kind",
+      "options": [
+        "په ماشومتوب کې",
+        "کله چې (یو ځل په تېر کې)",
+        "کله چې، که (هر ځل یا راتلونکی)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Als ich in Kabul ankam, regnete es.» یعنې «کله چې وخت ولرم، لوست کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Als ich in Kabul ankam, regnete es.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Immer wenn er kommt, bringt er Blumen mit.» یعنې «هر کله چې راځي، ګلان له ځان سره راوړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Immer wenn er kommt, bringt er Blumen mit.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «هر کله چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "immer wenn"
+      ]
+    }
+  ]
+}

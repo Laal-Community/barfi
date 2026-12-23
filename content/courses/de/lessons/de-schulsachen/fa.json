@@ -1,0 +1,116 @@
+{
+  "title": "کتاب، کتابچه، قلم، بکس",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وسایل مکتب. das ist یعنی این ... است، das sind یعنی این‌ها ... هستند.",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "das Buch",
+      "meaning": "کتاب",
+      "plural": "die Bücher"
+    },
+    {
+      "emoji": "📓",
+      "term": "das Heft",
+      "meaning": "کتابچه",
+      "plural": "die Hefte"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "der Kugelschreiber",
+      "meaning": "قلم",
+      "plural": "die Kugelschreiber"
+    },
+    {
+      "emoji": "🎒",
+      "term": "die Tasche",
+      "meaning": "بکس",
+      "plural": "die Taschen"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Das ist mein Heft.",
+          "meaning": "این کتابچهٔ من است."
+        },
+        {
+          "text": "Mein Kugelschreiber ist blau.",
+          "meaning": "قلم من آبی است."
+        },
+        {
+          "text": "Das Buch ist in der Tasche.",
+          "meaning": "کتاب در بکس است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Buch» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کتابچه",
+      "قلم",
+      "کتاب"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کتابچه» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Kugelschreiber",
+        "das Heft",
+        "die Tasche"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Tasche",
+      "options": [
+        "بکس",
+        "کتاب",
+        "کتابچه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist mein Heft.» یعنی «قلم من آبی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das ist mein Heft.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das Buch ist in der Tasche.» یعنی «کتاب در بکس است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Das Buch ist in der Tasche.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «قلم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "der kugelschreiber"
+      ]
+    }
+  ]
+}

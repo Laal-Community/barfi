@@ -1,0 +1,114 @@
+{
+  "title": "فورمه و امضا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در اداره، مثلاً برای Anmeldung (ثبت آدرس)، فورمه پر می‌کنی: ein Formular ausfüllen. ausfüllen جدا می‌شود: Füllen Sie das Formular aus. در آخر امضا کن: unterschreiben.",
+  "concept": [
+    {
+      "emoji": "📄",
+      "term": "das Formular",
+      "meaning": "فورمه",
+      "plural": "die Formulare"
+    },
+    {
+      "emoji": "✍️",
+      "term": "ausfüllen",
+      "meaning": "خانه‌پری کردن"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "unterschreiben",
+      "meaning": "امضا کردن"
+    },
+    {
+      "emoji": "🪪",
+      "term": "der Ausweis",
+      "meaning": "تذکره",
+      "plural": "die Ausweise"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Füllen Sie bitte das Formular aus.",
+          "meaning": "لطفاً فورمه را خانه‌پری کنید."
+        },
+        {
+          "text": "Unterschreiben Sie bitte hier.",
+          "meaning": "لطفاً این‌جا امضا کنید."
+        },
+        {
+          "text": "Ich brauche einen Termin für die Anmeldung.",
+          "meaning": "برای ثبت آدرس یک وقت ملاقات لازم دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Formular» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فورمه",
+      "خانه‌پری کردن",
+      "امضا کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خانه‌پری کردن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "unterschreiben",
+        "der Ausweis",
+        "ausfüllen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Ausweis",
+      "options": [
+        "تذکره",
+        "فورمه",
+        "خانه‌پری کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Füllen Sie bitte das Formular aus.» یعنی «لطفاً این‌جا امضا کنید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Füllen Sie bitte das Formular aus.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche einen Termin für die Anmeldung.» یعنی «برای ثبت آدرس یک وقت ملاقات لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich brauche einen Termin für die Anmeldung.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «امضا کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "unterschreiben"
+      ]
+    }
+  ]
+}

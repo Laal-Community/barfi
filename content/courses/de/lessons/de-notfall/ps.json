@@ -1,0 +1,112 @@
+{
+  "title": "پېښه او ۱۱۲",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په آلمان کې د بیړني حالت شمېره ۱۱۲ ده (امبولانس او اور وژونکي) او پولیس ۱۱۰. passieren په Perfekt کې له sein سره راځي: Was ist passiert? لومړی ووایه چې چېرې یې او څه شوي دي.",
+  "concept": [
+    {
+      "emoji": "💥",
+      "term": "der Unfall",
+      "meaning": "پېښه"
+    },
+    {
+      "emoji": "🚑",
+      "term": "der Krankenwagen",
+      "meaning": "امبولانس"
+    },
+    {
+      "emoji": "🆘",
+      "term": "Hilfe!",
+      "meaning": "مرسته!"
+    },
+    {
+      "emoji": "🩹",
+      "term": "verletzt",
+      "meaning": "ټپي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Rufen Sie bitte einen Krankenwagen!",
+          "meaning": "مهرباني وکړئ امبولانس راوغواړئ!"
+        },
+        {
+          "text": "Ein Mann ist verletzt.",
+          "meaning": "یو سړی ټپي دی."
+        },
+        {
+          "text": "Was ist passiert?",
+          "meaning": "څه شوي دي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Unfall» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پېښه",
+      "امبولانس",
+      "مرسته!"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«امبولانس» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Hilfe!",
+        "verletzt",
+        "der Krankenwagen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "verletzt",
+      "options": [
+        "پېښه",
+        "ټپي",
+        "امبولانس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Rufen Sie bitte einen Krankenwagen!» یعنې «یو سړی ټپي دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Rufen Sie bitte einen Krankenwagen!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Was ist passiert?» یعنې «څه شوي دي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was ist passiert?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مرسته!»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hilfe!"
+      ]
+    }
+  ]
+}

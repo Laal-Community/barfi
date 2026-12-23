@@ -1,0 +1,112 @@
+{
+  "title": "په علمي متن کې نقل قول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په راپور او مقاله کې د نورو نظر په Konjunktiv I او د نقل فعلونو لکه behaupten، betonen او einräumen راوړي. تېر وخت: er habe ... gemacht / sie sei ... gegangen.",
+  "concept": [
+    {
+      "emoji": "📣",
+      "term": "behaupten",
+      "meaning": "ادعا کول"
+    },
+    {
+      "emoji": "🔊",
+      "term": "betonen",
+      "meaning": "ټینګار کول"
+    },
+    {
+      "emoji": "🤲",
+      "term": "einräumen",
+      "meaning": "منل (په نازړه)"
+    },
+    {
+      "emoji": "🧾",
+      "term": "er habe gesagt",
+      "meaning": "(نقل) هغه ویلي دي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Die Autorin betont, die Daten seien unvollständig.",
+          "meaning": "لیکواله ټینګار کوي چې معلومات نیمګړي دي."
+        },
+        {
+          "text": "Er räumte ein, er habe sich geirrt.",
+          "meaning": "هغه ومنله چې تېروتنه یې کړې ده."
+        },
+        {
+          "text": "Kritiker behaupten, das Gesetz sei unfair.",
+          "meaning": "نیوکه کوونکي ادعا کوي چې قانون ناعادلانه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«behaupten» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ټینګار کول",
+      "ادعا کول",
+      "منل (په نازړه)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ټینګار کول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "betonen",
+        "einräumen",
+        "er habe gesagt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "er habe gesagt",
+      "options": [
+        "(نقل) هغه ویلي دي",
+        "ادعا کول",
+        "ټینګار کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Autorin betont, die Daten seien unvollständig.» یعنې «هغه ومنله چې تېروتنه یې کړې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Die Autorin betont, die Daten seien unvollständig.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kritiker behaupten, das Gesetz sei unfair.» یعنې «نیوکه کوونکي ادعا کوي چې قانون ناعادلانه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kritiker behaupten, das Gesetz sei unfair.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «منل (په نازړه)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "einräumen"
+      ]
+    }
+  ]
+}

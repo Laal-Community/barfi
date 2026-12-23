@@ -1,0 +1,112 @@
+{
+  "title": "ثبت آدرس در Bürgeramt",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بعد از کوچ کردن باید در ظرف دو هفته آدرست را در das Bürgeramt ثبت کنی. sich anmelden هم انعکاسی است و هم جدا می‌شود: Ich melde mich an. بعد از ثبت، die Meldebescheinigung می‌گیری.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "das Bürgeramt",
+      "meaning": "ادارهٔ خدمات شهری"
+    },
+    {
+      "emoji": "📍",
+      "term": "sich anmelden",
+      "meaning": "ثبت آدرس کردن"
+    },
+    {
+      "emoji": "🧾",
+      "term": "die Meldebescheinigung",
+      "meaning": "تصدیق‌نامهٔ ثبت آدرس"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "innerhalb von zwei Wochen",
+      "meaning": "در ظرف دو هفته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich muss mich beim Bürgeramt anmelden.",
+          "meaning": "باید آدرسم را در ادارهٔ خدمات شهری ثبت کنم."
+        },
+        {
+          "text": "Ich habe online einen Termin gebucht.",
+          "meaning": "آنلاین وقت گرفته‌ام."
+        },
+        {
+          "text": "Nach der Anmeldung bekommen Sie eine Meldebescheinigung.",
+          "meaning": "بعد از ثبت، یک تصدیق‌نامه می‌گیرید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Bürgeramt» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ثبت آدرس کردن",
+      "ادارهٔ خدمات شهری",
+      "تصدیق‌نامهٔ ثبت آدرس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ثبت آدرس کردن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "sich anmelden",
+        "die Meldebescheinigung",
+        "innerhalb von zwei Wochen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "innerhalb von zwei Wochen",
+      "options": [
+        "ادارهٔ خدمات شهری",
+        "در ظرف دو هفته",
+        "ثبت آدرس کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich muss mich beim Bürgeramt anmelden.» یعنی «آنلاین وقت گرفته‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich muss mich beim Bürgeramt anmelden.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nach der Anmeldung bekommen Sie eine Meldebescheinigung.» یعنی «بعد از ثبت، یک تصدیق‌نامه می‌گیرید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nach der Anmeldung bekommen Sie eine Meldebescheinigung.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «تصدیق‌نامهٔ ثبت آدرس»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die meldebescheinigung"
+      ]
+    }
+  ]
+}

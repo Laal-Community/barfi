@@ -22,6 +22,7 @@ import { EndSequence } from "../celebrate/EndSequence";
 import { stepsFor } from "../celebrate/sequence";
 import { recordAccuracy } from "../celebrate/accuracy";
 import { useC } from "../i18n/celebrate";
+import { useDe } from "../i18n/german";
 
 // The share sheet (card drawing, file export) loads only when a milestone offers it.
 const ShareMoments = lazy(() => import("../share/ShareMoments"));
@@ -37,6 +38,8 @@ export interface SessionResult {
   summary: FinishSummary;
   /** Share cards / certificates this run earned and that were not offered before (see share/milestones). */
   shares?: ShareMoment[];
+  /** A Goethe practice exam: its level and pass mark. */
+  goethe?: { level: string; passPercent: number };
 }
 
 export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { result: SessionResult; onExit(): void; onAgain(): void; onAskTeacher?(): void }) {
@@ -44,10 +47,11 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
   const s = useStore();
   const { passed, summary: sum } = result;
   const r = sum.rewards;
-  const unit = passed && result.kind === "exam" && sum.firstTime;
+  const unit = passed && result.kind === "exam" && sum.firstTime && !result.goethe;
+  const d = useDe();
   const perfect = passed && r.perfectRun && result.kind !== "practice";
   const tier = !passed ? "fail" : unit ? "unit" : perfect ? "perfect" : "normal";
-  const title = !passed ? t.examFailed : unit ? t.unitComplete : perfect ? t.perfectLesson
+  const title = result.goethe ? (passed ? d.goetheResultPass(result.goethe.level) : t.examFailed) : !passed ? t.examFailed : unit ? t.unitComplete : perfect ? t.perfectLesson
     : result.kind === "exam" ? t.examPassed : result.kind === "review" ? t.reviewDone : t.lessonDone;
   const c = useC();
   // The sequence: results, then XP into the level, then the streak (see celebrate/sequence.ts for which show when).
@@ -111,7 +115,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
     const course = (t.courses as Record<string, readonly string[] | undefined>)[s.course]?.[1] ?? "";
     return (
       <EndSequence steps={steps} big={tier === "unit" || tier === "perfect"}
-        title={tier === "unit" ? t.unitComplete : tier === "perfect" ? c.perfectTitle : c.titles[(r.total + result.correct) % c.titles.length]}
+        title={result.goethe ? d.goetheResultPass(result.goethe.level) : tier === "unit" ? t.unitComplete : tier === "perfect" ? c.perfectTitle : c.titles[(r.total + result.correct) % c.titles.length]}
         xp={r.total} accuracy={result.accuracy} secs={result.secs} xpBefore={Math.max(0, xpAfter - r.total)} xpAfter={xpAfter}
         avgAccuracy={avgAccuracy} courseName={course} streakBefore={sum.streakFrom} streakAfter={sum.streakAfter}
         milestoneGems={sum.milestoneGems} history={s.history ?? {}} firstName={first}
@@ -127,6 +131,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       <Character className={`end-mascot ${passed ? "dance" : "sad"}`} src={mascotImg(passed ? "celebrate" : "think")} state={passed ? "complete" : "wrong"} />
       <h1 className="end-title">{title}</h1>
       {result.kind === "exam" && <p>{t.score(fd(result.correct), fd(result.answered))}</p>}
+      {result.goethe && !passed && <p className="goethe-note">{d.goetheResultFail(fd(result.goethe.passPercent))}</p>}
       {sum.goalHit && <p className="goal-hit"><GoalRing size={28} /> {t.goalDone}</p>}
       {sum.usedFreeze && <p className="goal-hit"><Art name="shield" className="art-lead" />{t.freezeUsed}</p>}
 

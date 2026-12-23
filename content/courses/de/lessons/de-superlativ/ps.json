@@ -1,0 +1,112 @@
+{
+  "title": "تر ټولو لوی: am ...sten",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د «تر ټولو» لپاره ووایه am + صفت + sten: am schnellsten. نامنظم: gut → besser → am besten، gern → lieber → am liebsten.",
+  "concept": [
+    {
+      "emoji": "🏆",
+      "term": "am größten",
+      "meaning": "تر ټولو لوی"
+    },
+    {
+      "emoji": "🥇",
+      "term": "am besten",
+      "meaning": "تر ټولو ښه"
+    },
+    {
+      "emoji": "👍",
+      "term": "besser",
+      "meaning": "ښه تر"
+    },
+    {
+      "emoji": "💖",
+      "term": "am liebsten",
+      "meaning": "تر ټولو ډېر خوښ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Zahra läuft am schnellsten.",
+          "meaning": "زهرا تر ټولو ګړندۍ منډه وهي."
+        },
+        {
+          "text": "Ich esse am liebsten Mantu.",
+          "meaning": "منتو مې تر ټولو ډېر خوښ دي."
+        },
+        {
+          "text": "Wer spielt am besten Kricket?",
+          "meaning": "څوک تر ټولو ښه کرکټ لوبه کوي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«am größten» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر ټولو لوی",
+      "تر ټولو ښه",
+      "ښه تر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تر ټولو ښه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "am besten",
+        "besser",
+        "am liebsten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "am liebsten",
+      "options": [
+        "تر ټولو ډېر خوښ",
+        "تر ټولو لوی",
+        "تر ټولو ښه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zahra läuft am schnellsten.» یعنې «منتو مې تر ټولو ډېر خوښ دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zahra läuft am schnellsten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wer spielt am besten Kricket?» یعنې «څوک تر ټولو ښه کرکټ لوبه کوي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wer spielt am besten Kricket?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «ښه تر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "besser"
+      ]
+    }
+  ]
+}

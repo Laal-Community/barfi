@@ -1,0 +1,112 @@
+{
+  "title": "تل، کله کله، هېڅکله",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې یو کار څو ځله کوې. دا کلمې له فعل وروسته راځي: Ich trinke immer Tee. که د جملې په سر کې وي، فعل دوهم ځای کې دی.",
+  "concept": [
+    {
+      "emoji": "💯",
+      "term": "immer",
+      "meaning": "تل"
+    },
+    {
+      "emoji": "🔁",
+      "term": "oft",
+      "meaning": "ډېر ځله"
+    },
+    {
+      "emoji": "🌗",
+      "term": "manchmal",
+      "meaning": "کله کله"
+    },
+    {
+      "emoji": "🚫",
+      "term": "nie",
+      "meaning": "هېڅکله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich trinke immer grünen Tee.",
+          "meaning": "زه تل شنه چای څښم."
+        },
+        {
+          "text": "Zahra kommt nie zu spät.",
+          "meaning": "زهرا هېڅکله ناوخته نه راځي."
+        },
+        {
+          "text": "Manchmal sehe ich am Abend fern.",
+          "meaning": "کله کله ماښام تلویزیون ګورم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«immer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ډېر ځله",
+      "تل",
+      "کله کله"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ډېر ځله» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "manchmal",
+        "oft",
+        "nie"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "nie",
+      "options": [
+        "هېڅکله",
+        "تل",
+        "ډېر ځله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich trinke immer grünen Tee.» یعنې «زهرا هېڅکله ناوخته نه راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich trinke immer grünen Tee.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Manchmal sehe ich am Abend fern.» یعنې «کله کله ماښام تلویزیون ګورم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Manchmal sehe ich am Abend fern.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «کله کله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "manchmal"
+      ]
+    }
+  ]
+}

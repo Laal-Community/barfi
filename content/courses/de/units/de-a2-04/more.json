@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Hast du am Freitag Zeit?",
+      "meaning": {
+        "fa": "روز جمعه وقت داری؟",
+        "ps": "د جمعې په ورځ وخت لرې؟"
+      },
+      "wrong": [
+        "Hat du am Freitag Zeit?",
+        "Hast du im Freitag Zeit?"
+      ]
+    },
+    {
+      "text": "Ich lade dich zu meinem Geburtstag ein.",
+      "meaning": {
+        "fa": "تو را به روز تولدم دعوت می‌کنم.",
+        "ps": "تا خپلې کلیزې ته رابولم."
+      },
+      "wrong": [
+        "Ich lädt dich zu meinem Geburtstag ein.",
+        "Ich lade dich zu meiner Geburtstag ein."
+      ]
+    },
+    {
+      "text": "Können wir uns um drei Uhr treffen?",
+      "meaning": {
+        "fa": "می‌توانیم ساعت سه همدیگر را ببینیم؟",
+        "ps": "کولای شو چې په درېیو بجو سره ووینو؟"
+      },
+      "wrong": [
+        "Kann wir uns um drei Uhr treffen?",
+        "Können wir uns um drei Uhr treffe?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Gulnaz schreibt ihrer Freundin Aida eine Nachricht.",
+      "Sie möchte am Samstag ins Kino gehen.",
+      "Aida hat am Samstag leider einen Termin beim Arzt.",
+      "Sie fragt: Passt dir Sonntag um vier Uhr?",
+      "Gulnaz sagt ja und freut sich."
+    ],
+    "questions": [
+      {
+        "prompt": "Was möchte Gulnaz machen?",
+        "options": [
+          "Ins Kino gehen",
+          "Einkaufen",
+          "Fußball spielen"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Warum kann Aida am Samstag nicht?",
+        "options": [
+          "Sie arbeitet.",
+          "Sie hat einen Termin beim Arzt.",
+          "Sie ist in Berlin."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wann treffen sie sich?",
+        "options": [
+          "Am Samstag um vier Uhr",
+          "Am Sonntag um vier Uhr",
+          "Am Freitag um drei Uhr"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

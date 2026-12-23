@@ -1,0 +1,112 @@
+{
+  "title": "کولای شم: können",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "können مرستندوی فعل دی: پخپله دوهم ځای کې وي او اصلي فعل د جملې پای ته ځي: Ich kann gut schwimmen. ich kann، du kannst، er kann.",
+  "concept": [
+    {
+      "emoji": "💪",
+      "term": "können",
+      "meaning": "توانېدل"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "sprechen",
+      "meaning": "خبرې کول"
+    },
+    {
+      "emoji": "🏊",
+      "term": "schwimmen",
+      "meaning": "لامبو وهل"
+    },
+    {
+      "emoji": "🚗",
+      "term": "Auto fahren",
+      "meaning": "موټر چلول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich kann Deutsch sprechen.",
+          "meaning": "زه کولای شم الماني خبرې وکړم."
+        },
+        {
+          "text": "Kannst du schwimmen?",
+          "meaning": "لامبو وهلای شې؟"
+        },
+        {
+          "text": "Zaid kann gut Auto fahren.",
+          "meaning": "زید ښه موټر چلولای شي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«können» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خبرې کول",
+      "توانېدل",
+      "لامبو وهل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خبرې کول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sprechen",
+        "schwimmen",
+        "Auto fahren"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Auto fahren",
+      "options": [
+        "موټر چلول",
+        "توانېدل",
+        "خبرې کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich kann Deutsch sprechen.» یعنې «لامبو وهلای شې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich kann Deutsch sprechen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid kann gut Auto fahren.» یعنې «زید ښه موټر چلولای شي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Zaid kann gut Auto fahren.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لامبو وهل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "schwimmen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "ارائه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در سطح C1 یک ارائهٔ کوتاه دربارهٔ موضوعی پیچیده می‌دهی: موضوع را معرفی کن، ساختار را بگو، نمودار را توضیح بده و آخر به سؤال‌ها جواب بده.",
+  "concept": [
+    {
+      "emoji": "🎤",
+      "term": "der Vortrag",
+      "meaning": "سخنرانی، ارائه",
+      "plural": "die Vorträge"
+    },
+    {
+      "emoji": "📊",
+      "term": "die Grafik zeigt",
+      "meaning": "نمودار نشان می‌دهد"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "gliedern",
+      "meaning": "بخش‌بندی کردن"
+    },
+    {
+      "emoji": "🙋",
+      "term": "Gibt es Fragen?",
+      "meaning": "سؤالی هست؟"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mein Vortrag gliedert sich in drei Teile.",
+          "meaning": "ارائهٔ من سه بخش دارد."
+        },
+        {
+          "text": "Die Grafik zeigt einen deutlichen Anstieg.",
+          "meaning": "نمودار افزایش آشکاری نشان می‌دهد."
+        },
+        {
+          "text": "Damit komme ich zum Schluss.",
+          "meaning": "با این به پایان می‌رسم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vortrag» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نمودار نشان می‌دهد",
+      "سخنرانی، ارائه",
+      "بخش‌بندی کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نمودار نشان می‌دهد» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "gliedern",
+        "die Grafik zeigt",
+        "Gibt es Fragen?"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gibt es Fragen?",
+      "options": [
+        "سؤالی هست؟",
+        "سخنرانی، ارائه",
+        "نمودار نشان می‌دهد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Vortrag gliedert sich in drei Teile.» یعنی «نمودار افزایش آشکاری نشان می‌دهد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Vortrag gliedert sich in drei Teile.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Damit komme ich zum Schluss.» یعنی «با این به پایان می‌رسم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Damit komme ich zum Schluss.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بخش‌بندی کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "gliedern"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Es gibt einen Garten.",
+      "meaning": {
+        "fa": "یک باغچه هست.",
+        "ps": "یوه باغچه شته."
+      },
+      "wrong": [
+        "Es gibt ein Garten.",
+        "Es gebt einen Garten."
+      ]
+    },
+    {
+      "text": "Das ist mein Zimmer.",
+      "meaning": {
+        "fa": "این اتاق من است.",
+        "ps": "دا زما کوټه ده."
+      },
+      "wrong": [
+        "Das ist meine Zimmer.",
+        "Das sind mein Zimmer."
+      ]
+    },
+    {
+      "text": "Mama ist in der Küche.",
+      "meaning": {
+        "fa": "مادر در آشپزخانه است.",
+        "ps": "مور په پخلنځي کې ده."
+      },
+      "wrong": [
+        "Mama ist in die Küche.",
+        "Mama sind in der Küche."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Wir wohnen in Kabul.",
+      "Unser Haus hat vier Zimmer.",
+      "Es gibt eine Küche und ein Bad.",
+      "Das Wohnzimmer ist groß und hell.",
+      "Hinter dem Haus gibt es einen Garten."
+    ],
+    "questions": [
+      {
+        "prompt": "Wo wohnt die Familie?",
+        "options": [
+          "In Herat",
+          "In Kabul",
+          "In Berlin"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie viele Zimmer hat das Haus?",
+        "options": [
+          "Drei",
+          "Vier",
+          "Fünf"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wie ist das Wohnzimmer?",
+        "options": [
+          "Klein und dunkel",
+          "Groß und hell"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

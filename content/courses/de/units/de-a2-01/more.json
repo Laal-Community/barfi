@@ -1,0 +1,76 @@
+{
+  "sentences": [
+    {
+      "text": "Ich stehe jeden Tag um sechs Uhr auf.",
+      "meaning": {
+        "fa": "من هر روز ساعت شش بیدار می‌شوم.",
+        "ps": "زه هره ورځ په شپږو بجو پاڅېږم."
+      },
+      "wrong": [
+        "Ich stehen jeden Tag um sechs Uhr auf.",
+        "Ich steht jeden Tag um sechs Uhr auf."
+      ]
+    },
+    {
+      "text": "Zahra kommt nie zu spät.",
+      "meaning": {
+        "fa": "زهرا هرگز دیر نمی‌آید.",
+        "ps": "زهرا هېڅکله ناوخته نه راځي."
+      },
+      "wrong": [
+        "Zahra komme nie zu spät.",
+        "Zahra kommst nie zu spät."
+      ]
+    },
+    {
+      "text": "Wir sehen am Abend manchmal fern.",
+      "meaning": {
+        "fa": "ما گاهی شب‌ها تلویزیون می‌بینیم.",
+        "ps": "موږ کله کله ماښام تلویزیون ګورو."
+      },
+      "wrong": [
+        "Wir sehen am Abend manchmal fernsehen.",
+        "Wir seht am Abend manchmal fern."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid ist Student in Berlin.",
+      "Er steht jeden Morgen um sieben Uhr auf.",
+      "Er frühstückt oft in einem kleinen Café.",
+      "Der Unterricht fängt um neun Uhr an.",
+      "Am Abend ruft er manchmal seine Familie in Kabul an.",
+      "Er kommt nie zu spät."
+    ],
+    "questions": [
+      {
+        "prompt": "Wann steht Farid auf?",
+        "options": [
+          "Um sechs Uhr",
+          "Um sieben Uhr",
+          "Um neun Uhr"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wen ruft Farid manchmal an?",
+        "options": [
+          "Seine Familie in Kabul",
+          "Seinen Lehrer",
+          "Seinen Chef"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wann fängt der Unterricht an?",
+        "options": [
+          "Um acht Uhr",
+          "Um sieben Uhr",
+          "Um neun Uhr"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

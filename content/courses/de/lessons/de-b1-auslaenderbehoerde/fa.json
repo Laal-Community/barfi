@@ -1,0 +1,112 @@
+{
+  "title": "ادارهٔ امور خارجیان",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در die Ausländerbehörde اجازهٔ اقامت (der Aufenthaltstitel) را تمدید می‌کنی. با lassen می‌گویی که کار را کسی دیگر برایت انجام می‌دهد؛ lassen دوم است و مصدر به آخر می‌رود: Ich lasse meinen Aufenthaltstitel verlängern.",
+  "concept": [
+    {
+      "emoji": "🏛️",
+      "term": "die Ausländerbehörde",
+      "meaning": "ادارهٔ امور خارجیان"
+    },
+    {
+      "emoji": "🪪",
+      "term": "der Aufenthaltstitel",
+      "meaning": "اجازهٔ اقامت"
+    },
+    {
+      "emoji": "⏳",
+      "term": "verlängern",
+      "meaning": "تمدید کردن"
+    },
+    {
+      "emoji": "📑",
+      "term": "die Unterlagen",
+      "meaning": "اسناد و مدارک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Mein Aufenthaltstitel läuft im Mai ab.",
+          "meaning": "اجازهٔ اقامتم در ماه می تمام می‌شود."
+        },
+        {
+          "text": "Ich möchte meinen Aufenthaltstitel verlängern lassen.",
+          "meaning": "می‌خواهم اجازهٔ اقامتم را تمدید کنم."
+        },
+        {
+          "text": "Welche Unterlagen muss ich mitbringen?",
+          "meaning": "کدام اسناد را باید با خود بیاورم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Ausländerbehörde» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اجازهٔ اقامت",
+      "ادارهٔ امور خارجیان",
+      "تمدید کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اجازهٔ اقامت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "der Aufenthaltstitel",
+        "verlängern",
+        "die Unterlagen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Unterlagen",
+      "options": [
+        "اسناد و مدارک",
+        "ادارهٔ امور خارجیان",
+        "اجازهٔ اقامت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Aufenthaltstitel läuft im Mai ab.» یعنی «می‌خواهم اجازهٔ اقامتم را تمدید کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Aufenthaltstitel läuft im Mai ab.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Welche Unterlagen muss ich mitbringen?» یعنی «کدام اسناد را باید با خود بیاورم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Welche Unterlagen muss ich mitbringen?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «تمدید کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "verlängern"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "مهرباني او مننه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ادب لرونکې غوښتنې لپاره Könnten Sie ...? او bitte وکاروه. له ناآشنا سره Sie ووایه، نه du.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "bitte",
+      "meaning": "مهرباني وکړه"
+    },
+    {
+      "emoji": "🙌",
+      "term": "danke",
+      "meaning": "مننه"
+    },
+    {
+      "emoji": "😔",
+      "term": "Entschuldigung",
+      "meaning": "بښنه غواړم"
+    },
+    {
+      "emoji": "❓",
+      "term": "Könnten Sie ...?",
+      "meaning": "کولای شئ ...؟"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Könnten Sie mir bitte helfen?",
+          "meaning": "مهرباني وکړئ، له ما سره مرسته کولای شئ؟"
+        },
+        {
+          "text": "Entschuldigung, wo ist der Bahnhof?",
+          "meaning": "بښنه غواړم، د اورګاډي سټېشن چېرته دی؟"
+        },
+        {
+          "text": "Vielen Dank für Ihre Hilfe.",
+          "meaning": "ستاسې له مرستې ډېره مننه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«bitte» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مننه",
+      "بښنه غواړم",
+      "مهرباني وکړه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مننه» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "danke",
+        "Entschuldigung",
+        "Könnten Sie ...?"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Könnten Sie ...?",
+      "options": [
+        "کولای شئ ...؟",
+        "مهرباني وکړه",
+        "مننه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Könnten Sie mir bitte helfen?» یعنې «بښنه غواړم، د اورګاډي سټېشن چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Könnten Sie mir bitte helfen?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Vielen Dank für Ihre Hilfe.» یعنې «ستاسې له مرستې ډېره مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Vielen Dank für Ihre Hilfe.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «بښنه غواړم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "entschuldigung"
+      ]
+    }
+  ]
+}

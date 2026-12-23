@@ -1,0 +1,116 @@
+{
+  "title": "مضمون‌های مکتب",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "نام مضمون‌ها معمولاً بدون حرف تعریف می‌آید: Ich lerne Mathematik. Mein Lieblingsfach ist ... یعنی «مضمون دلخواهم ... است».",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "Mathematik",
+      "meaning": "ریاضی",
+      "article": "die"
+    },
+    {
+      "emoji": "🔬",
+      "term": "Biologie",
+      "meaning": "بیولوژی",
+      "article": "die"
+    },
+    {
+      "emoji": "🇬🇧",
+      "term": "Englisch",
+      "meaning": "زبان انگلیسی",
+      "article": "das"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Deutsch",
+      "meaning": "زبان آلمانی",
+      "article": "das"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich lerne gern Deutsch.",
+          "meaning": "من آلمانی را با علاقه یاد می‌گیرم."
+        },
+        {
+          "text": "Mathematik ist nicht schwer.",
+          "meaning": "ریاضی سخت نیست."
+        },
+        {
+          "text": "Mein Lieblingsfach ist Biologie.",
+          "meaning": "مضمون دلخواهم بیولوژی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mathematik» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیولوژی",
+      "ریاضی",
+      "زبان انگلیسی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیولوژی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Englisch",
+        "Biologie",
+        "Deutsch"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Deutsch",
+      "options": [
+        "ریاضی",
+        "بیولوژی",
+        "زبان آلمانی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne gern Deutsch.» یعنی «ریاضی سخت نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich lerne gern Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Lieblingsfach ist Biologie.» یعنی «مضمون دلخواهم بیولوژی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Lieblingsfach ist Biologie.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «زبان انگلیسی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "englisch"
+      ]
+    }
+  ]
+}

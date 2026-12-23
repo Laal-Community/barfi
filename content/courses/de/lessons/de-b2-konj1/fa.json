@@ -1,0 +1,112 @@
+{
+  "title": "نقل قول غیرمستقیم: Konjunktiv I",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در خبر، حرف دیگران را با Konjunktiv I نقل می‌کنند: Er sagt, er sei krank / er habe keine Zeit. اگر Konjunktiv I مثل زمان حال باشد، Konjunktiv II به کار می‌رود.",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "er sei",
+      "meaning": "او ... است (نقل قول)"
+    },
+    {
+      "emoji": "📢",
+      "term": "sie habe",
+      "meaning": "او دارد (نقل قول)"
+    },
+    {
+      "emoji": "🎙️",
+      "term": "er werde",
+      "meaning": "او خواهد ... (نقل قول)"
+    },
+    {
+      "emoji": "❔",
+      "term": "ob",
+      "meaning": "آیا (در سؤال غیرمستقیم)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Der Minister sagte, er sei zufrieden.",
+          "meaning": "وزیر گفت که راضی است."
+        },
+        {
+          "text": "Sie erklärte, sie habe keine Zeit.",
+          "meaning": "او توضیح داد که وقت ندارد."
+        },
+        {
+          "text": "Er fragte, ob ich mitkomme.",
+          "meaning": "او پرسید که آیا من هم می‌آیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«er sei» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "او دارد (نقل قول)",
+      "او خواهد ... (نقل قول)",
+      "او ... است (نقل قول)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«او دارد (نقل قول)» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "er werde",
+        "sie habe",
+        "ob"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "ob",
+      "options": [
+        "آیا (در سؤال غیرمستقیم)",
+        "او ... است (نقل قول)",
+        "او دارد (نقل قول)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Minister sagte, er sei zufrieden.» یعنی «او توضیح داد که وقت ندارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Minister sagte, er sei zufrieden.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er fragte, ob ich mitkomme.» یعنی «او پرسید که آیا من هم می‌آیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Er fragte, ob ich mitkomme.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «او خواهد ... (نقل قول)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "er werde"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "وړاندې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په C1 کچه کې د یوې پېچلې موضوع په اړه لنډه وینا کوې: موضوع ور وپېژنه، جوړښت ووایه، ګراف تشریح کړه او په پای کې پوښتنو ته ځواب ورکړه.",
+  "concept": [
+    {
+      "emoji": "🎤",
+      "term": "der Vortrag",
+      "meaning": "وینا",
+      "plural": "die Vorträge"
+    },
+    {
+      "emoji": "📊",
+      "term": "die Grafik zeigt",
+      "meaning": "ګراف ښيي"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "gliedern",
+      "meaning": "برخو ته وېشل"
+    },
+    {
+      "emoji": "🙋",
+      "term": "Gibt es Fragen?",
+      "meaning": "پوښتنې شته؟"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mein Vortrag gliedert sich in drei Teile.",
+          "meaning": "زما وینا په درې برخو وېشل شوې ده."
+        },
+        {
+          "text": "Die Grafik zeigt einen deutlichen Anstieg.",
+          "meaning": "ګراف یو ښکاره زیاتوالی ښيي."
+        },
+        {
+          "text": "Damit komme ich zum Schluss.",
+          "meaning": "په دې سره پای ته رسېږم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Vortrag» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ګراف ښيي",
+      "وینا",
+      "برخو ته وېشل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ګراف ښيي» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "gliedern",
+        "die Grafik zeigt",
+        "Gibt es Fragen?"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gibt es Fragen?",
+      "options": [
+        "پوښتنې شته؟",
+        "وینا",
+        "ګراف ښيي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Vortrag gliedert sich in drei Teile.» یعنې «ګراف یو ښکاره زیاتوالی ښيي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mein Vortrag gliedert sich in drei Teile.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Damit komme ich zum Schluss.» یعنې «په دې سره پای ته رسېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Damit komme ich zum Schluss.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «برخو ته وېشل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "gliedern"
+      ]
+    }
+  ]
+}

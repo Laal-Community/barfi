@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: کورنۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "die Mutter",
+        "مور"
+      ],
+      [
+        "habe",
+        "لرم"
+      ],
+      [
+        "mein",
+        "زما"
+      ],
+      [
+        "der Vater",
+        "پلار"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما کورنۍ لویه ده.»",
+    "order": [
+      "Meine",
+      "Familie",
+      "ist",
+      "groß."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«der Vater» څه مانا لري؟",
+      "speak": "der Vater",
+      "options": [
+        "ورور",
+        "پلار",
+        "خور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خور» په الماني کوم دی؟",
+      "options": [
+        "die Mutter",
+        "der Bruder",
+        "die Schwester"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«hast» څه مانا لري؟",
+      "speak": "hast",
+      "options": [
+        "لرې",
+        "لري",
+        "یو ورور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یو ورور» په الماني کوم دی؟",
+      "options": [
+        "habe",
+        "hat",
+        "einen Bruder"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«meine» څه مانا لري؟",
+      "speak": "meine",
+      "options": [
+        "ستا",
+        "کورنۍ",
+        "زما (له die سره)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کورنۍ» په الماني کوم دی؟",
+      "options": [
+        "mein",
+        "die Familie",
+        "dein"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wo ist dein Vater?» یعنې «پلار دې چېرته دی؟».",
+      "speak": "Wo ist dein Vater?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Das ist meine Mutter.» یعنې «زه یوه خور لرم.».",
+      "speak": "Das ist meine Mutter.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «لرم»",
+      "answer": [
+        "habe"
+      ]
+    }
+  ]
+}

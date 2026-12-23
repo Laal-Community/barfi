@@ -1,0 +1,114 @@
+{
+  "review": {
+    "title": "بیاکتنه: زه یم، ته یې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "er",
+        "هغه (نارینه)"
+      ],
+      [
+        "bin",
+        "یم"
+      ],
+      [
+        "ja",
+        "هو"
+      ],
+      [
+        "sie",
+        "هغه (ښځینه)"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ایا ته ستړی یې؟»",
+    "order": [
+      "Bist",
+      "du",
+      "müde?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«sie» څه مانا لري؟",
+      "speak": "sie",
+      "options": [
+        "موږ",
+        "تاسو (ملګري)",
+        "هغه (ښځینه)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تاسو (ملګري)» په الماني کوم دی؟",
+      "options": [
+        "er",
+        "wir",
+        "ihr"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«bist» څه مانا لري؟",
+      "speak": "bist",
+      "options": [
+        "دی",
+        "یو / دي",
+        "یې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یو / دي» په الماني کوم دی؟",
+      "options": [
+        "bin",
+        "ist",
+        "sind"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«nein» څه مانا لري؟",
+      "speak": "nein",
+      "options": [
+        "نه (د فعل منفي)",
+        "ستړی",
+        "نه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ستړی» په الماني کوم دی؟",
+      "options": [
+        "ja",
+        "müde",
+        "nicht"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nein, ich bin nicht müde.» یعنې «نه، زه ستړی نه یم.».",
+      "speak": "Nein, ich bin nicht müde.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Er ist mein Bruder.» یعنې «موږ په کابل کې یو.».",
+      "speak": "Er ist mein Bruder.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «یم»",
+      "answer": [
+        "bin"
+      ]
+    }
+  ]
+}

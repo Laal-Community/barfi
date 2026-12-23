@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: ټولنه او نړۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "der Klimawandel",
+        "د اقلیم بدلون"
+      ],
+      [
+        "die künstliche Intelligenz",
+        "مصنوعي ځیرکتیا"
+      ],
+      [
+        "die Nachricht",
+        "خبر"
+      ],
+      [
+        "die Nachhaltigkeit",
+        "پایښت"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «خبر مې په راډیو کې واورېد.»",
+    "order": [
+      "Ich",
+      "habe",
+      "die",
+      "Nachricht",
+      "im",
+      "Radio",
+      "gehört."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«die Nachhaltigkeit» څه مانا لري؟",
+      "speak": "die Nachhaltigkeit",
+      "options": [
+        "پایښت",
+        "د هوا ککړتیا",
+        "وچکالي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وچکالي» په الماني کوم دی؟",
+      "options": [
+        "der Klimawandel",
+        "die Dürre",
+        "die Luftverschmutzung"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«der Datenschutz» څه مانا لري؟",
+      "speak": "der Datenschutz",
+      "options": [
+        "د معلوماتو ساتنه",
+        "ټولنیزې رسنۍ",
+        "زیان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زیان» په الماني کوم دی؟",
+      "options": [
+        "der Nachteil",
+        "die künstliche Intelligenz",
+        "die sozialen Medien"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«laut einer Studie» څه مانا لري؟",
+      "speak": "laut einer Studie",
+      "options": [
+        "د یوې څېړنې له مخې",
+        "حکومت",
+        "سرچینه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سرچینه» په الماني کوم دی؟",
+      "options": [
+        "die Quelle",
+        "die Nachricht",
+        "die Regierung"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe die Nachricht im Radio gehört.» یعنې «خبر مې په راډیو کې واورېد.».",
+      "speak": "Ich habe die Nachricht im Radio gehört.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Im Winter ist die Luftverschmutzung in Kabul schlimm.» یعنې «د وچکالۍ له امله بزګرانو ته اوبه نه رسېږي.».",
+      "speak": "Im Winter ist die Luftverschmutzung in Kabul schlimm.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «مصنوعي ځیرکتیا»",
+      "answer": [
+        "die künstliche intelligenz"
+      ]
+    }
+  ]
+}

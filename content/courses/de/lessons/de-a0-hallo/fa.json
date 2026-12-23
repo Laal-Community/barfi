@@ -1,0 +1,112 @@
+{
+  "title": "سلام و خداحافظ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "Hallo برای همه است. Guten Morgen صبح‌ها گفته می‌شود. Tschüss یعنی خداحافظ (خودمانی).",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Hallo",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Guten Morgen",
+      "meaning": "صبح بخیر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Tschüss",
+      "meaning": "خداحافظ"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Danke",
+      "meaning": "تشکر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Hallo, ich bin Aida.",
+          "meaning": "سلام، من آیدا هستم."
+        },
+        {
+          "text": "Guten Morgen, Herr Zaid!",
+          "meaning": "صبح بخیر، آقای زید!"
+        },
+        {
+          "text": "Danke und tschüss!",
+          "meaning": "تشکر و خداحافظ!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hallo» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صبح بخیر",
+      "سلام",
+      "خداحافظ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صبح بخیر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Tschüss",
+        "Danke",
+        "Guten Morgen"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Danke",
+      "options": [
+        "تشکر",
+        "سلام",
+        "صبح بخیر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hallo, ich bin Aida.» یعنی «صبح بخیر، آقای زید!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hallo, ich bin Aida.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Danke und tschüss!» یعنی «تشکر و خداحافظ!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Danke und tschüss!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «خداحافظ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tschüss"
+      ]
+    }
+  ]
+}

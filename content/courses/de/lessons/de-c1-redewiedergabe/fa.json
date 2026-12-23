@@ -1,0 +1,112 @@
+{
+  "title": "نقل قول در متن علمی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در گزارش و مقاله، نظر دیگران را با Konjunktiv I و فعل‌های نقل مثل behaupten، betonen و einräumen می‌آورند. گذشته: er habe ... gemacht / sie sei ... gegangen.",
+  "concept": [
+    {
+      "emoji": "📣",
+      "term": "behaupten",
+      "meaning": "ادعا کردن"
+    },
+    {
+      "emoji": "🔊",
+      "term": "betonen",
+      "meaning": "تأکید کردن"
+    },
+    {
+      "emoji": "🤲",
+      "term": "einräumen",
+      "meaning": "اعتراف کردن (با اکراه)"
+    },
+    {
+      "emoji": "🧾",
+      "term": "er habe gesagt",
+      "meaning": "(نقل) او گفته است"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Autorin betont, die Daten seien unvollständig.",
+          "meaning": "نویسنده تأکید می‌کند که داده‌ها ناقص هستند."
+        },
+        {
+          "text": "Er räumte ein, er habe sich geirrt.",
+          "meaning": "او اعتراف کرد که اشتباه کرده است."
+        },
+        {
+          "text": "Kritiker behaupten, das Gesetz sei unfair.",
+          "meaning": "منتقدان ادعا می‌کنند که قانون ناعادلانه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«behaupten» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تأکید کردن",
+      "ادعا کردن",
+      "اعتراف کردن (با اکراه)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تأکید کردن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "betonen",
+        "einräumen",
+        "er habe gesagt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "er habe gesagt",
+      "options": [
+        "(نقل) او گفته است",
+        "ادعا کردن",
+        "تأکید کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Autorin betont, die Daten seien unvollständig.» یعنی «او اعتراف کرد که اشتباه کرده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Autorin betont, die Daten seien unvollständig.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kritiker behaupten, das Gesetz sei unfair.» یعنی «منتقدان ادعا می‌کنند که قانون ناعادلانه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kritiker behaupten, das Gesetz sei unfair.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «اعتراف کردن (با اکراه)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "einräumen"
+      ]
+    }
+  ]
+}

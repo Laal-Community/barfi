@@ -1,0 +1,116 @@
+{
+  "title": "مرد، زن و طفل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "هر اسم آلمانی یک حرف تعریف دارد: der (مذکر)، die (مؤنث)، das (خنثی). اسم را همیشه با der، die یا das یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "👨",
+      "term": "der Mann",
+      "meaning": "مرد",
+      "plural": "die Männer"
+    },
+    {
+      "emoji": "👩",
+      "term": "die Frau",
+      "meaning": "زن",
+      "plural": "die Frauen"
+    },
+    {
+      "emoji": "🧒",
+      "term": "das Kind",
+      "meaning": "طفل",
+      "plural": "die Kinder"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "der Freund",
+      "meaning": "دوست",
+      "plural": "die Freunde"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Der Mann ist groß.",
+          "meaning": "مرد قدبلند است."
+        },
+        {
+          "text": "Das Kind spielt.",
+          "meaning": "طفل بازی می‌کند."
+        },
+        {
+          "text": "Zaid ist mein Freund.",
+          "meaning": "زید دوست من است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Mann» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مرد",
+      "زن",
+      "طفل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Frau",
+        "das Kind",
+        "der Freund"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "der Freund",
+      "options": [
+        "دوست",
+        "مرد",
+        "زن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Mann ist groß.» یعنی «طفل بازی می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Mann ist groß.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Zaid ist mein Freund.» یعنی «زید دوست من است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Zaid ist mein Freund.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «طفل»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "das kind"
+      ]
+    }
+  ]
+}

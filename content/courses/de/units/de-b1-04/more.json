@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Als ich klein war, wohnten wir in Mazar.",
+      "meaning": {
+        "fa": "وقتی کوچک بودم، در مزار زندگی می‌کردیم.",
+        "ps": "کله چې کوچنی وم، په مزار کې اوسېدو."
+      },
+      "wrong": [
+        "Wenn ich klein war, wohnten wir in Mazar.",
+        "Als ich klein war, wohnten wir im Mazar."
+      ]
+    },
+    {
+      "text": "Das Haus wurde 1990 gebaut.",
+      "meaning": {
+        "fa": "این خانه در ۱۹۹۰ ساخته شد.",
+        "ps": "دا کور په ۱۹۹۰ کې جوړ شو."
+      },
+      "wrong": [
+        "Das Haus wurde 1990 bauen.",
+        "Das Haus wird 1990 gebaut."
+      ]
+    },
+    {
+      "text": "Dann ging er nach Hause.",
+      "meaning": {
+        "fa": "بعد او به خانه رفت.",
+        "ps": "بیا هغه کور ته ولاړ."
+      },
+      "wrong": [
+        "Dann gehte er nach Hause.",
+        "Dann ging er zu Hause."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Als Saad zum ersten Mal nach Berlin kam, war es sehr kalt.",
+      "Er kannte niemanden und sprach nur wenig Deutsch.",
+      "Jeden Tag ging er in einen Sprachkurs, der von einer Schule organisiert wurde.",
+      "Nach einem Jahr fand er Arbeit in einer Bäckerei.",
+      "Heute sagt er: Wenn ich an den ersten Winter denke, muss ich lachen."
+    ],
+    "questions": [
+      {
+        "prompt": "Wie war das Wetter, als Saad ankam?",
+        "options": [
+          "Sehr warm",
+          "Sehr kalt",
+          "Regnerisch"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wer organisierte den Sprachkurs?",
+        "options": [
+          "Eine Schule",
+          "Eine Bäckerei",
+          "Saad selbst"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wo fand Saad Arbeit?",
+        "options": [
+          "In einer Bank",
+          "In einer Schule",
+          "In einer Bäckerei"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

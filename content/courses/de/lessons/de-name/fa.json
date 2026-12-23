@@ -1,0 +1,113 @@
+{
+  "title": "نام تو چیست؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Ich heiße ... نامت را بگو و با Wie heißt du? نام دیگران را بپرس. فعل heißen یعنی «نام داشتن».",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "ich",
+      "meaning": "من"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "der Name",
+      "meaning": "نام",
+      "plural": "die Namen"
+    },
+    {
+      "emoji": "💬",
+      "term": "heißen",
+      "meaning": "نام داشتن"
+    },
+    {
+      "emoji": "❓",
+      "term": "wie",
+      "meaning": "چطور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich heiße Zahra.",
+          "meaning": "نام من زهرا است."
+        },
+        {
+          "text": "Wie heißt du?",
+          "meaning": "نامت چیست؟"
+        },
+        {
+          "text": "Mein Name ist Saad.",
+          "meaning": "نامم سعد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«ich» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "من",
+      "نام",
+      "نام داشتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نام» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "heißen",
+        "der Name",
+        "wie"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "wie",
+      "options": [
+        "من",
+        "چطور",
+        "نام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich heiße Zahra.» یعنی «نامت چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich heiße Zahra.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mein Name ist Saad.» یعنی «نامم سعد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mein Name ist Saad.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «نام داشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "heißen"
+      ]
+    }
+  ]
+}

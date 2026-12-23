@@ -1,4 +1,4 @@
-// Speaking: say one of the lesson's English phrases. Uses SpeechRecognition where the browser has it;
+// Speaking: say one of the lesson's phrases (English or German). Uses SpeechRecognition where the browser has it;
 // the step is only added when it is supported, and "I can't speak now" always skips it without a penalty.
 import { useEffect, useRef, useState } from "react";
 import { Speech, useT, Art } from "../components/ui";
@@ -16,7 +16,7 @@ export function SpeakStep({ phrase, frame, guide, onAnswer, onNext, broke }: Ste
   useEffect(() => () => stop.current?.(), []);
   const start = () => {
     setState("listening");
-    const h = hear("en-US");
+    const h = hear();
     stop.current = h.stop;
     h.result.then((alts) => {
       const best = alts.map((a) => ({ a, r: sameSentence(a, phrase.text) })).find((x) => x.r.ok) ?? { a: alts[0], r: sameSentence(alts[0], phrase.text) };

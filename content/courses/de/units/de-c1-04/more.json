@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Darüber hinaus spielt der Preis eine wichtige Rolle.",
+      "meaning": {
+        "fa": "علاوه بر این قیمت نقش مهمی دارد.",
+        "ps": "سربېره پر دې بیه مهم رول لوبوي."
+      },
+      "wrong": [
+        "Darüber hinaus spielt der Preis eine wichtige Rollen.",
+        "Darüber hinaus spielt der Preis eine wichtigen Rolle."
+      ]
+    },
+    {
+      "text": "Meines Erachtens überwiegen die Nachteile.",
+      "meaning": {
+        "fa": "به عقیدهٔ من معایب بیشتر است.",
+        "ps": "زما په اند زیانونه ډېر دي."
+      },
+      "wrong": [
+        "Meines Erachtens überwiegt die Nachteile.",
+        "Meines Erachten überwiegen die Nachteile."
+      ]
+    },
+    {
+      "text": "Zusammenfassend lässt sich sagen, dass beide Seiten recht haben.",
+      "meaning": {
+        "fa": "به طور خلاصه می‌توان گفت که هر دو طرف حق دارند.",
+        "ps": "په لنډه توګه ویلای شو چې دواړه خواوې سمې دي."
+      },
+      "wrong": [
+        "Zusammenfassend lässt sich sagen, dass beide Seiten recht hat.",
+        "Zusammenfassend lässt sich sagen, ob beide Seiten recht haben."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Im Forum wird diskutiert, ob ein Studium der einzige Weg zu einem guten Beruf ist.",
+      "Zahra schreibt, eine Ausbildung biete oft mehr Praxis und frühes Einkommen.",
+      "Darüber hinaus fehlten in vielen Ländern Fachkräfte im Handwerk.",
+      "Kritiker meinen hingegen, ein Studium eröffne langfristig mehr Möglichkeiten.",
+      "Zahras Fazit: Entscheidend seien die eigenen Interessen, nicht das Ansehen eines Abschlusses."
+    ],
+    "questions": [
+      {
+        "prompt": "Worum geht es in der Diskussion?",
+        "options": [
+          "Um Studium oder Ausbildung",
+          "Um Urlaub",
+          "Um Mieten"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Welchen Vorteil der Ausbildung nennt Zahra?",
+        "options": [
+          "Mehr Praxis und frühes Einkommen",
+          "Längere Ferien",
+          "Höheres Ansehen"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Was ist nach Zahra entscheidend?",
+        "options": [
+          "Das Ansehen des Abschlusses",
+          "Die eigenen Interessen",
+          "Die Meinung der Eltern"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

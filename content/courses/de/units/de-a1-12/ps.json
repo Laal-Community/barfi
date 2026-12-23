@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: هره ورځ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "essen",
+        "خوړل"
+      ],
+      [
+        "ich wohne",
+        "زه اوسېږم"
+      ],
+      [
+        "aufstehen",
+        "پاڅېدل"
+      ],
+      [
+        "schlafen",
+        "ویده کېدل"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په شپږو بجو پاڅېږم.»",
+    "order": [
+      "Um",
+      "sechs",
+      "Uhr",
+      "stehe",
+      "ich",
+      "auf."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«schlafen» څه مانا لري؟",
+      "speak": "schlafen",
+      "options": [
+        "تلل",
+        "ویده کېدل",
+        "زده کول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زده کول» په الماني کوم دی؟",
+      "options": [
+        "essen",
+        "lernen",
+        "gehen"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«du wohnst» څه مانا لري؟",
+      "speak": "du wohnst",
+      "options": [
+        "ته اوسېږې",
+        "هغه اوسېږي",
+        "موږ اوسېږو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«موږ اوسېږو» په الماني کوم دی؟",
+      "options": [
+        "wir wohnen",
+        "ich wohne",
+        "er wohnt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Zähne putzen» څه مانا لري؟",
+      "speak": "Zähne putzen",
+      "options": [
+        "په موټر تلل",
+        "غاښونه مینځل",
+        "کور ته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کور ته» په الماني کوم دی؟",
+      "options": [
+        "aufstehen",
+        "nach Hause",
+        "fahren"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dann putze ich die Zähne.» یعنې «بیا غاښونه مینځم.».",
+      "speak": "Dann putze ich die Zähne.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lerne Deutsch.» یعنې «ماشوم ویده دی.».",
+      "speak": "Ich lerne Deutsch.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «زه اوسېږم»",
+      "answer": [
+        "ich wohne"
+      ]
+    }
+  ]
+}

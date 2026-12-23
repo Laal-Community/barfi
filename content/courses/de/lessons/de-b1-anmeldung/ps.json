@@ -1,0 +1,112 @@
+{
+  "title": "په Bürgeramt کې د پتې ثبت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له کډې وروسته باید د دوو اونیو په ترڅ کې خپله پته په das Bürgeramt کې ثبت کړې. sich anmelden انعکاسي هم دی او جلا کېږي هم: Ich melde mich an. له ثبت وروسته die Meldebescheinigung اخلې.",
+  "concept": [
+    {
+      "emoji": "🏢",
+      "term": "das Bürgeramt",
+      "meaning": "د ښار د خدمتونو اداره"
+    },
+    {
+      "emoji": "📍",
+      "term": "sich anmelden",
+      "meaning": "پته ثبتول"
+    },
+    {
+      "emoji": "🧾",
+      "term": "die Meldebescheinigung",
+      "meaning": "د پتې د ثبت تصدیق"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "innerhalb von zwei Wochen",
+      "meaning": "د دوو اونیو په ترڅ کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "الماني جمله او مانا",
+      "phrases": [
+        {
+          "text": "Ich muss mich beim Bürgeramt anmelden.",
+          "meaning": "باید خپله پته د ښار د خدمتونو په اداره کې ثبت کړم."
+        },
+        {
+          "text": "Ich habe online einen Termin gebucht.",
+          "meaning": "ما آنلاین وخت نیولی دی."
+        },
+        {
+          "text": "Nach der Anmeldung bekommen Sie eine Meldebescheinigung.",
+          "meaning": "له ثبت وروسته یو تصدیق ترلاسه کوئ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«das Bürgeramt» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پته ثبتول",
+      "د ښار د خدمتونو اداره",
+      "د پتې د ثبت تصدیق"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پته ثبتول» په الماني کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "sich anmelden",
+        "die Meldebescheinigung",
+        "innerhalb von zwei Wochen"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "innerhalb von zwei Wochen",
+      "options": [
+        "د ښار د خدمتونو اداره",
+        "د دوو اونیو په ترڅ کې",
+        "پته ثبتول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich muss mich beim Bürgeramt anmelden.» یعنې «ما آنلاین وخت نیولی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Ich muss mich beim Bürgeramt anmelden.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nach der Anmeldung bekommen Sie eine Meldebescheinigung.» یعنې «له ثبت وروسته یو تصدیق ترلاسه کوئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nach der Anmeldung bekommen Sie eine Meldebescheinigung.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په الماني یې ولیکه: «د پتې د ثبت تصدیق»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "die meldebescheinigung"
+      ]
+    }
+  ]
+}

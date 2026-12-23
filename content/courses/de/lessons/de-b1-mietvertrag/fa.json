@@ -1,0 +1,112 @@
+{
+  "title": "قرارداد کرایه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "قبل از امضا der Mietvertrag را دقیق بخوان. die Kaution (پول ضمانت) معمولاً تا سه ماه کرایه است. برای ختم قرارداد: kündigen + Akkusativ: Ich kündige die Wohnung. die Kündigungsfrist برای کرایه‌نشین معمولاً سه ماه است.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "der Mietvertrag",
+      "meaning": "قرارداد کرایه"
+    },
+    {
+      "emoji": "💰",
+      "term": "die Kaution",
+      "meaning": "پول ضمانت"
+    },
+    {
+      "emoji": "✂️",
+      "term": "kündigen",
+      "meaning": "فسخ کردن (قرارداد)"
+    },
+    {
+      "emoji": "📆",
+      "term": "die Kündigungsfrist",
+      "meaning": "مهلت فسخ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Die Kaution beträgt zwei Monatsmieten.",
+          "meaning": "پول ضمانت به اندازهٔ دو ماه کرایه است."
+        },
+        {
+          "text": "Bitte lesen Sie den Mietvertrag genau.",
+          "meaning": "لطفاً قرارداد کرایه را دقیق بخوانید."
+        },
+        {
+          "text": "Ich habe die Wohnung zum Ende März gekündigt.",
+          "meaning": "قرارداد آپارتمان را برای آخر ماه مارچ فسخ کرده‌ام."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«der Mietvertrag» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پول ضمانت",
+      "قرارداد کرایه",
+      "فسخ کردن (قرارداد)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پول ضمانت» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Kaution",
+        "kündigen",
+        "die Kündigungsfrist"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Kündigungsfrist",
+      "options": [
+        "مهلت فسخ",
+        "قرارداد کرایه",
+        "پول ضمانت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Die Kaution beträgt zwei Monatsmieten.» یعنی «لطفاً قرارداد کرایه را دقیق بخوانید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Die Kaution beträgt zwei Monatsmieten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe die Wohnung zum Ende März gekündigt.» یعنی «قرارداد آپارتمان را برای آخر ماه مارچ فسخ کرده‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe die Wohnung zum Ende März gekündigt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «فسخ کردن (قرارداد)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "kündigen"
+      ]
+    }
+  ]
+}

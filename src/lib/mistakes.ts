@@ -2,6 +2,7 @@
 import type { Course } from "../content";
 import type { Question } from "../content/schema";
 import { generatedQuestions } from "./curve";
+import { articleQuestions, isGermanCourse } from "./german";
 
 export const MAX_MISTAKES = 200;
 
@@ -25,6 +26,8 @@ export function unitQuestions(course: Course, unit: number): Map<string, Questio
     if (!l) continue;
     if (l.challenge) out.set(questionId(id, "c"), l.challenge);
     l.practice.forEach((q, i) => out.set(questionId(id, i), q));
+    // German "Which article?" items (the most a lesson asks), so a missed article comes back in reviews and practice.
+    if (isGermanCourse(course)) for (const a of articleQuestions(id, l, course.lang ?? "fa", 2)) out.set(a.id, a.q);
   }
   course.unitFiles[u.id]?.exam.forEach((q, i) => out.set(questionId(`exam-${u.id}`, i), q));
   // Sentence and text questions the difficulty curve adds to harder units (lib/curve).

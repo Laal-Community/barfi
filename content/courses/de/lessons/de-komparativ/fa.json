@@ -1,0 +1,112 @@
+{
+  "title": "بزرگ‌تر از: als",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای مقایسه به صفت -er اضافه کن و als بگو: klein → kleiner als. در صفت‌های کوتاه a و o و u معمولاً ä و ö و ü می‌شوند: groß → größer، alt → älter.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "größer",
+      "meaning": "بزرگ‌تر"
+    },
+    {
+      "emoji": "🐭",
+      "term": "kleiner",
+      "meaning": "کوچک‌تر"
+    },
+    {
+      "emoji": "👴",
+      "term": "älter",
+      "meaning": "مسن‌تر"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "als",
+      "meaning": "از (در مقایسه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Kabul ist größer als Herat.",
+          "meaning": "کابل از هرات بزرگ‌تر است."
+        },
+        {
+          "text": "Mein Bruder ist älter als ich.",
+          "meaning": "برادرم از من بزرگ‌تر است."
+        },
+        {
+          "text": "Der Zug ist schneller als der Bus.",
+          "meaning": "قطار از بس تیزتر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«größer» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کوچک‌تر",
+      "بزرگ‌تر",
+      "مسن‌تر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوچک‌تر» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "älter",
+        "als",
+        "kleiner"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "als",
+      "options": [
+        "بزرگ‌تر",
+        "از (در مقایسه)",
+        "کوچک‌تر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul ist größer als Herat.» یعنی «برادرم از من بزرگ‌تر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabul ist größer als Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Der Zug ist schneller als der Bus.» یعنی «قطار از بس تیزتر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Der Zug ist schneller als der Bus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «مسن‌تر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "älter"
+      ]
+    }
+  ]
+}

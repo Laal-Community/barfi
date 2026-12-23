@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Heute ist Freitag.",
+      "meaning": {
+        "fa": "امروز جمعه است.",
+        "ps": "نن جمعه ده."
+      },
+      "wrong": [
+        "Heute bist Freitag.",
+        "Heute sind Freitag."
+      ]
+    },
+    {
+      "text": "Es ist halb acht.",
+      "meaning": {
+        "fa": "ساعت هفت و نیم است.",
+        "ps": "اووه نیمې بجې دي."
+      },
+      "wrong": [
+        "Es bin halb acht.",
+        "Es sind halb acht."
+      ]
+    },
+    {
+      "text": "Im Juli ist es heiß.",
+      "meaning": {
+        "fa": "در جولای هوا گرم است.",
+        "ps": "په جولای کې ګرمي وي."
+      },
+      "wrong": [
+        "Am Juli ist es heiß.",
+        "Um Juli ist es heiß."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Heute ist Samstag.",
+      "Saad steht um acht Uhr auf.",
+      "Um halb zehn spielt er Fußball.",
+      "Am Montag geht er wieder in die Schule.",
+      "Sein Geburtstag ist im März."
+    ],
+    "questions": [
+      {
+        "prompt": "Welcher Tag ist heute?",
+        "options": [
+          "Montag",
+          "Samstag",
+          "Freitag"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Wann steht Saad auf?",
+        "options": [
+          "Um acht Uhr",
+          "Um halb zehn",
+          "Um sechs Uhr"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Wann hat Saad Geburtstag?",
+        "options": [
+          "Im Juli",
+          "Im Januar",
+          "Im März"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

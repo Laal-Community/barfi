@@ -1,0 +1,113 @@
+{
+  "title": "ذخیره، دانلود، جستجو",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل‌های تکنالوژی. herunterladen جدا می‌شود: Ich lade die Datei herunter.",
+  "concept": [
+    {
+      "emoji": "💾",
+      "term": "speichern",
+      "meaning": "ذخیره کردن"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "herunterladen",
+      "meaning": "دانلود کردن"
+    },
+    {
+      "emoji": "🔍",
+      "term": "suchen",
+      "meaning": "جستجو کردن"
+    },
+    {
+      "emoji": "🔗",
+      "term": "die Seite",
+      "meaning": "صفحهٔ انترنت",
+      "plural": "die Seiten"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich speichere die Datei.",
+          "meaning": "من فایل را ذخیره می‌کنم."
+        },
+        {
+          "text": "Die Seite ist auf Deutsch.",
+          "meaning": "این صفحه به آلمانی است."
+        },
+        {
+          "text": "Ich lade die Datei herunter.",
+          "meaning": "من فایل را دانلود می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«speichern» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ذخیره کردن",
+      "دانلود کردن",
+      "جستجو کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دانلود کردن» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "suchen",
+        "herunterladen",
+        "die Seite"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Seite",
+      "options": [
+        "ذخیره کردن",
+        "صفحهٔ انترنت",
+        "دانلود کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich speichere die Datei.» یعنی «این صفحه به آلمانی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich speichere die Datei.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich lade die Datei herunter.» یعنی «من فایل را دانلود می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich lade die Datei herunter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «جستجو کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "suchen"
+      ]
+    }
+  ]
+}

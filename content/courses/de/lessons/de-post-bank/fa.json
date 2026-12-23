@@ -1,0 +1,114 @@
+{
+  "title": "پسته‌خانه، بانک و پولیس",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در پسته‌خانه (die Post) نامه و بسته می‌فرستی و در بانک (die Bank) حساب (das Konto) داری. اگر کمک لازم بود، پولیس (die Polizei) را صدا کن؛ در آلمان شمارهٔ پولیس ۱۱۰ است.",
+  "concept": [
+    {
+      "emoji": "📮",
+      "term": "die Post",
+      "meaning": "پسته‌خانه"
+    },
+    {
+      "emoji": "✉️",
+      "term": "die Briefmarke",
+      "meaning": "تکت پستی",
+      "plural": "die Briefmarken"
+    },
+    {
+      "emoji": "🏦",
+      "term": "die Bank",
+      "meaning": "بانک",
+      "plural": "die Banken"
+    },
+    {
+      "emoji": "🚓",
+      "term": "die Polizei",
+      "meaning": "پولیس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ آلمانی و معنی",
+      "phrases": [
+        {
+          "text": "Ich brauche eine Briefmarke.",
+          "meaning": "من یک تکت پستی لازم دارم."
+        },
+        {
+          "text": "Wo ist die Bank?",
+          "meaning": "بانک کجاست؟"
+        },
+        {
+          "text": "Ich habe ein Konto bei der Bank.",
+          "meaning": "من در بانک حساب دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«die Post» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تکت پستی",
+      "بانک",
+      "پسته‌خانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تکت پستی» به آلمانی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "die Bank",
+        "die Briefmarke",
+        "die Polizei"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "die Polizei",
+      "options": [
+        "پولیس",
+        "پسته‌خانه",
+        "تکت پستی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich brauche eine Briefmarke.» یعنی «بانک کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich brauche eine Briefmarke.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ich habe ein Konto bei der Bank.» یعنی «من در بانک حساب دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Ich habe ein Konto bei der Bank.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به آلمانی بنویس: «بانک»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "die bank"
+      ]
+    }
+  ]
+}
