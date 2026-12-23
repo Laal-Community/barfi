@@ -53,8 +53,10 @@ export function formatRange(start: string, end: string, lang: CardLang): string 
 }
 
 // Track (level) names in English: the app's content names courses and levels only in Dari and Pashto.
-const COURSE_EN: Record<string, string> = { code: "Python", en: "English", de: "German", tr: "Turkish" };
-const LEVEL_EN: Record<string, string> = { "مقدماتی": "Basics", "متوسط": "Intermediate", "پیشرفته": "Advanced" };
+const COURSE_EN: Record<string, string> = { code: "Software Engineering", en: "English", de: "German", tr: "Turkish" };
+const LEVEL_EN: Record<string, string> = { "مقدماتی": "Basics", "متوسط": "Intermediate", "پیشرفته": "Advanced",
+  // Software engineering sub-courses (their Dari titles)
+  "مقدمهٔ برنامه‌نویسی": "Foundations", "ساختن صفحهٔ وب": "Web", "Python در عمل": "Python", "ساختار داده": "Data Structures", "الگوریتم": "Algorithms" };
 export const courseNameEn = (course: string) => COURSE_EN[course] ?? "Barfi";
 /** "Python Basics", "English A1", "German B1". `levelFa` is the level's Dari name (or a CEFR code). */
 export const trackNameEn = (course: string, levelFa: string) => `${courseNameEn(course)} ${LEVEL_EN[levelFa] ?? levelFa}`.trim();

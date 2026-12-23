@@ -1,0 +1,33 @@
+/* Sub-courses (TrackPicker): a row of cards over the home path. Swipe sideways on a phone, wraps on a wide screen. */
+.track-picker { margin: 0 0 var(--sp-4); }
+.track-row { display: flex; gap: var(--sp-2); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin: 0 -2px; scrollbar-width: none; }
+.track-row::-webkit-scrollbar { display: none; }
+.track-card { --tc: var(--blue); flex: 0 0 auto; width: 138px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start;
+  padding: 10px 12px 12px; border-radius: 18px; background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; color: var(--ink); cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .9, .3, 1.3), border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  animation: track-in .36s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--i) * 45ms); }
+.track-card:nth-child(5n + 2) { --tc: #2f9c95; } .track-card:nth-child(5n + 3) { --tc: #d99a2b; } .track-card:nth-child(5n + 4) { --tc: #7a5bd6; } .track-card:nth-child(5n + 5) { --tc: #d2545f; }
+.track-card:active { transform: translateY(2px) scale(.98); border-bottom-width: 2px; }
+.track-card.active { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 10%, var(--card)); box-shadow: 0 8px 20px -12px var(--tc); }
+.track-card[data-state="locked"] { color: var(--muted); }
+.track-card[data-state="locked"] .track-ic { background: var(--soft); color: var(--faint); }
+.track-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--tc); color: #fff; margin-bottom: 4px; }
+.track-ic svg { width: 18px; height: 18px; }
+.track-card[data-state="done"] .track-ic { background: #3aa35a; }
+.track-level { font-size: var(--fs-xs); font-weight: 800; color: var(--faint); }
+.track-card strong { font-size: .95rem; line-height: 1.35; font-weight: 900; }
+.track-meta { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); line-height: 1.5; min-height: 1.5em; }
+.track-bar { display: block; width: 100%; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 6px; }
+.track-bar i { display: block; height: 100%; border-radius: inherit; background: var(--tc); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.track-hint { margin: 2px 4px 0; font-size: var(--fs-xs); color: var(--faint); font-weight: 700; }
+@media (min-width: 700px) { .track-row { flex-wrap: wrap; overflow: visible; } .track-card { width: calc((100% - 2 * var(--sp-2)) / 3); } }
+@keyframes track-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+
+/* A locked sub-course: what it needs, then the jump exam. */
+.track-locked { text-align: center; padding: var(--sp-5) var(--sp-4); }
+.track-locked .track-lock-ic { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 22px; background: var(--soft); color: var(--faint); margin-bottom: var(--sp-3); }
+.track-locked .track-lock-ic svg { width: 30px; height: 30px; }
+.track-locked h3 { margin: 0 0 var(--sp-2); }
+.track-locked p { color: var(--muted); margin: 0 0 var(--sp-4); line-height: 1.9; }
+.track-locked .btn { margin: 0 var(--sp-1) var(--sp-2); }
+@media (prefers-reduced-motion: reduce) { .track-card { animation: none; transition: none; } .track-bar i { transition: none; } }

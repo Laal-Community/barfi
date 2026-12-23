@@ -37,10 +37,11 @@ describe("tracks", () => {
     expect(a1.key).toBe("en:a1-1");
     expect(a1.sections).toEqual(["a1-1", "a1-2", "a1-3"]);
     expect(a1.finals).toEqual(["final-a1-1", "final-a1-2", "final-a1-3"]);
-    expect(tracksOf(code)[0].sections).toEqual(["basics-1", "basics-2", "web"]);
+    expect(tracksOf(code).map((t) => t.sections)).toEqual([["intro"], ["web"], ["python"], ["ds"], ["algo"]]);
     expect(trackNameEn("en", a1.level)).toBe("English A1");
     expect(trackNameEn("en", tracksOf(en)[0].level)).toBe("English A0");
-    expect(trackNameEn("code", tracksOf(code)[0].level)).toBe("Python Basics");
+    expect(trackNameEn("code", tracksOf(code)[0].level)).toBe("Software Engineering Foundations");
+    expect(trackNameEn("code", tracksOf(code)[4].level)).toBe("Software Engineering Algorithms");
   });
   it("is done only when every section final in it is passed", () => {
     expect(doneTracks(en, ["final-a1-1", "final-a1-2"]).map((t) => t.key)).toEqual([]);

@@ -13,7 +13,15 @@ export interface Unit { id: string; title: string; description: string; lessons:
 /** One big unit on the path: one or more chapters (units) shown together. */
 export interface UnitGroup { id: string; title: string; description: string; units: number[] }
 /** One level of the course (for example English A1): its units by index and its big units (groups) by index. */
-export interface Section { id: string; level: string; title: string; description: string; units: number[]; groups: number[] }
+export interface Section {
+  id: string; level: string; title: string; description: string; units: number[]; groups: number[];
+  /** Sub-courses only: the indexes of the sections to finish before this one opens (empty: open from the start). */
+  requires?: number[];
+  /** Older ids of this section (see CourseSchema). */
+  aliases?: string[];
+}
+/** Whether a course is made of sub-courses (its sections say what they require), so several can be open at once. */
+export const hasTracks = (c: Pick<CourseOutline, "sections">) => c.sections.some((s) => s.requires);
 export interface CourseOutline {
   id: CourseId; name: string; speech?: string; units: Unit[]; groups: UnitGroup[]; sections: Section[];
   /** Whether the course has real big units (course.json `groups`). Without them every chapter is its own group, so a
@@ -70,7 +78,9 @@ export function getOutline(id: CourseId, lang: Lang): CourseOutline {
       ? meta.sections.map((sec) => {
           const units = sec.units.map(unitIndex);
           return { id: sec.id, level: sec.level[lang], title: sec.title[lang], description: sec.description[lang], units,
-            groups: o.groups.map((g, gi) => (units.includes(g.units[0]) ? gi : -1)).filter((gi) => gi >= 0) };
+            groups: o.groups.map((g, gi) => (units.includes(g.units[0]) ? gi : -1)).filter((gi) => gi >= 0),
+            ...(sec.requires ? { requires: sec.requires.map((r) => meta.sections!.findIndex((x) => x.id === r)) } : {}),
+            ...(sec.aliases ? { aliases: sec.aliases } : {}) };
         })
       : [{ id: "all", level: "", title: o.name, description: "", units: meta.units.map((_, i) => i), groups: o.groups.map((_, gi) => gi) }];
   }

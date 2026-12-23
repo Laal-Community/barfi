@@ -100,15 +100,17 @@ def read(path):
 def build_course(root, course_id, name, sections, specs, speech=None, keep_units=()):
     """Write lessons from specs, course.json with sections, and unit files for chapters not in keep_units.
 
-    sections: [(id, level(fa,ps), title(fa,ps), description(fa,ps), [(unit id, title(fa,ps), description(fa,ps), [3 lesson ids])])]
+    sections: [(id, level(fa,ps), title(fa,ps), description(fa,ps), [(unit id, title(fa,ps), description(fa,ps), [3 lesson ids])], extras?)]
+    extras (optional dict) is copied onto the section as is, for example {"requires": [...], "aliases": [...]} of a course
+    made of sub-courses.
     """
     by_id = {s["id"]: s for s in specs}
     for s in specs:
         for lang in LANGS: write(f"{root}/lessons/{s['id']}/{lang}.json", lesson_json(s, lang))
     units, secs = [], []
-    for sid, level, title, desc, chapters in sections:
+    for sid, level, title, desc, chapters, *extras in sections:
         secs.append({"id": sid, "level": {"fa": tr(level, "fa"), "ps": tr(level, "ps")}, "title": {"fa": title[0], "ps": title[1]},
-                     "description": {"fa": desc[0], "ps": desc[1]}, "units": [c[0] for c in chapters]})
+                     "description": {"fa": desc[0], "ps": desc[1]}, "units": [c[0] for c in chapters], **(extras[0] if extras else {})})
         for uid, ut, ud, lessons in chapters:
             assert len(lessons) == 3, f"{uid} must have exactly three lessons"
             units.append({"id": uid, "title": {"fa": ut[0], "ps": ut[1]}, "description": {"fa": ud[0], "ps": ud[1]}, "lessons": lessons})

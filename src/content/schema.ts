@@ -99,13 +99,21 @@ export const CourseSchema = z.object({
   id: z.enum(COURSE_ID_LIST),
   name: both,
   speech: z.string().optional(),
-  sections: z.array(z.object({ id: text, level: both, title: both, description: both, units: z.array(text).min(1) })).min(1).optional(),
+  // A course made of sub-courses gives each section "requires" (the ids of earlier sections that must be finished
+  // first; empty for one that is open from the start). Sub-courses that are open can be taken side by side. "aliases"
+  // are older ids of a section: passing an alias's final plus every chapter exam of the section finishes it.
+  sections: z.array(z.object({ id: text, level: both, title: both, description: both, units: z.array(text).min(1),
+    requires: z.array(text).optional(), aliases: z.array(text).optional() })).min(1).optional(),
   groups: z.array(z.object({ id: text, title: both, description: both, units: z.array(text).min(1) })).min(1).optional(),
   units: z.array(z.object({ id: text, title: both, description: both, lessons: z.array(text).min(1) })).min(1),
 }).refine((c) => !c.groups || JSON.stringify(c.groups.flatMap((g) => g.units)) === JSON.stringify(c.units.map((u) => u.id)), {
   message: "groups must list every unit once, in the same order as units",
 }).refine((c) => !c.sections || JSON.stringify(c.sections.flatMap((s) => s.units)) === JSON.stringify(c.units.map((u) => u.id)), {
   message: "sections must list every unit once, in the same order as units",
+}).refine((c) => !c.sections || c.sections.every((s, i) => (s.requires ?? []).every((r) => c.sections!.slice(0, i).some((x) => x.id === r))), {
+  message: "a section can only require sections that come before it",
+}).refine((c) => !c.sections || c.sections.every((s) => s.requires) || c.sections.every((s) => !s.requires), {
+  message: "either every section has requires (sub-courses) or none does",
 }).refine((c) => !c.sections || !c.groups || c.groups.every((g) => new Set(g.units.map((u) => c.sections!.findIndex((s) => s.units.includes(u)))).size === 1), {
   message: "a group must sit inside one section",
 });

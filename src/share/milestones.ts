@@ -17,7 +17,7 @@ export const reachedStreaks = (best: number) => SHARE_STREAKS.filter((m) => best
 export interface Track { key: string; course: string; level: string; sections: string[]; finals: string[] }
 
 /**
- * A course's tracks: consecutive sections sharing a level ("مقدماتی", "A1", …). A course without sections is one
+ * A course's tracks: consecutive sections sharing a level ("مقدماتی", "A1", …), or each sub-course of a course made of them. A course without sections is one
  * track that ends with its last unit exam.
  */
 export function tracksOf(course: CourseOutline): Track[] {
@@ -31,6 +31,8 @@ export function tracksOf(course: CourseOutline): Track[] {
     const prev = out[out.length - 1];
     // The final exam of a section (multi-section courses), or its last unit exam when the course has one section.
     const final = course.sections.length > 1 ? `${FINAL_PREFIX}${sec.id}` : `exam-${course.units[sec.units[sec.units.length - 1]].id}`;
+    // Sub-courses (software engineering) are each a track of their own, named by the sub-course.
+    if (sec.requires) { out.push({ key: `${course.id}:${sec.id}`, course: course.id, level: sec.title, sections: [sec.id], finals: [final] }); return; }
     if (prev && i > 0 && course.sections[i - 1].level === sec.level) { prev.sections.push(sec.id); prev.finals.push(final); }
     else out.push({ key: `${course.id}:${sec.id}`, course: course.id, level: sec.level, sections: [sec.id], finals: [final] });
   });

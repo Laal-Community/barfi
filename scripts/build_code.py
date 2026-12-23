@@ -1,4 +1,4 @@
-"""Builds the programming course outline: sections from basics to advanced, chapters of exactly three lessons.
+"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms), chapters of exactly three lessons.
 
 New lessons come from code_more_data.py; the hand-written chapters keep their own reviews and exams.
 Run from the repo root: python3 scripts/build_code.py
@@ -24,26 +24,29 @@ def chapter(uid, lessons=None):
     return (uid, (u["title"]["fa"], u["title"]["ps"]), (u["description"]["fa"], u["description"]["ps"]), lessons or u["lessons"])
 
 BEGIN, MID, ADV = ("مقدماتی", "لومړنی"), ("متوسط", "منځنی"), ("پیشرفته", "پرمختللی")
+# Software engineering is made of sub-courses. The introduction comes first; Web, Python and Data structures each need
+# it, and Algorithms needs Data structures. Sub-courses that are open can be taken side by side (Python and Algorithms
+# at once). "aliases" are the old section ids (the course was one straight line before): a learner who passed the old
+# final of that section and every chapter exam here counts as having finished this sub-course.
+by_sid = {sec[0]: sec for sec in web.WEB_SECTIONS + getattr(data, "PYTHON_SECTIONS", [])}
 SECTIONS = [
-  ("basics-1", BEGIN, ("اولین برنامه‌ها", "لومړني پروګرامونه"),
-   ("از اینکه برنامه چیست تا متغیر، شرط، حلقه و تابع.", "له دې چې پروګرام څه دی تر متغیر، شرط، حلقې او فنکشن پورې."),
-   [chapter("chapter-01", ["what-is-programming", "instructions-sequence", "programming-languages"]), chapter("chapter-02"), chapter("chapter-03"), chapter("chapter-04")]),
-  ("basics-2", BEGIN, ("داده، متن و اشکال‌یابی", "ډېټا، متن او د تېروتنو موندل"),
-   ("آرایه، رشتهٔ متنی، ورودی و خروجی، خطاها و طراحی راه‌حل.", "ارې، متني سلسله، ننوت او وتنه، تېروتنې او د حل ډیزاین."),
-   [chapter("chapter-05"), chapter("chapter-06"), chapter("chapter-07"), chapter("chapter-08")]),
-] + web.WEB_SECTIONS + getattr(data, "PYTHON_SECTIONS", []) + [
-  ("dsa-1", MID, ("ساختار داده: پایه‌ها", "ډېټا جوړښت: بنسټونه"),
-   ("Big O، فهرست پیوندی، پشته و صف، جست‌وجو و مرتب‌سازی، درخت و گراف.", "Big O، تړلی لړلیک، ستک او کتار، لټون او ترتیب، ونه او ګراف."),
-   [chapter(f"dsa-{i:02d}") for i in range(1, 7)]),
-  ("dsa-2", MID, ("الگوهای حل مسئله", "د ستونزو د حل بېلګې"),
-   ("دو اشاره‌گر، پنجرهٔ لغزان، مرتب‌سازی‌های بیشتر، مجموعه و heap.", "دوه اشاره ګر، ښوییدونکې کړکۍ، نور ترتیبونه، سېټ او heap."),
-   [chapter(f"dsa-{i:02d}") for i in range(7, 12)]),
-  ("dsa-3", ADV, ("الگوریتم‌های پیشرفته", "پرمختللي الګوریتمونه"),
-   ("گراف‌های وزن‌دار، backtracking، الگوریتم حریصانه، برنامه‌نویسی پویا و آمادگی مصاحبه.", "وزن لرونکي ګرافونه، backtracking، حریص الګوریتم، ډینامیک پروګرام‌لیکنه او د مرکې چمتووالی."),
-   [chapter(f"dsa-{i:02d}") for i in range(12, 18)]),
+  ("intro", BEGIN, ("مقدمهٔ برنامه‌نویسی", "د پروګرام‌لیکنې پیلامه"),
+   ("از اینکه برنامه چیست تا متغیر، شرط، حلقه، تابع، آرایه، متن و اشکال‌یابی.", "له دې چې پروګرام څه دی تر متغیر، شرط، حلقې، فنکشن، ارې، متن او د تېروتنو موندلو پورې."),
+   [chapter("chapter-01", ["what-is-programming", "instructions-sequence", "programming-languages"])] + [chapter(f"chapter-{i:02d}") for i in range(2, 9)],
+   {"requires": [], "aliases": ["basics-2"]}),
+  (*by_sid["web"][:5], {"requires": ["intro"]}),
+  (*by_sid["python"][:5], {"requires": ["intro"]}),
+  ("ds", MID, ("ساختار داده", "ډېټا جوړښتونه"),
+   ("Big O، آرایه و فهرست پیوندی، پشته و صف، هش، درخت و heap.", "Big O، ارې او تړلی لړلیک، ستک او کتار، هش، ونه او heap."),
+   [chapter(f"dsa-{i:02d}") for i in (1, 2, 4, 9, 10, 11)],
+   {"requires": ["intro"], "aliases": ["dsa-2"]}),
+  ("algo", ADV, ("الگوریتم", "الګوریتمونه"),
+   ("جست‌وجو و مرتب‌سازی، بازگشت، گراف، دو اشاره‌گر، backtracking، حریصانه و برنامه‌نویسی پویا.", "لټون او ترتیب، بیا راګرځېدنه، ګراف، دوه اشاره ګر، backtracking، حریص او ډینامیک پروګرام‌لیکنه."),
+   [chapter(f"dsa-{i:02d}") for i in (3, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17)],
+   {"requires": ["ds"], "aliases": ["dsa-3"]}),
 ]
 keep = set(old_units) - {"chapter-01"} - set(new_units)
-units, secs = build_course(ROOT, "code", (old["name"]["fa"], old["name"]["ps"]), SECTIONS, specs, keep_units=keep | {"chapter-01"})
+units, secs = build_course(ROOT, "code", ("مهندسی نرم‌افزار", "د سافټویر انجینري"), SECTIONS, specs, keep_units=keep | {"chapter-01"})
 
 # chapter-01 keeps its hand-written review and exam; the new lesson adds its questions and one pair.
 for lang in LANGS:

@@ -6,7 +6,7 @@
 .hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 
 /* ---------- 9. profile: the trophy shelf ---------- */
-.trophy-shelf { position: relative; margin: 0 0 var(--sp-4); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--line);
+.trophy-shelf { position: relative; margin: var(--sp-5) 0 var(--sp-4); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--line);
   background: linear-gradient(180deg, #fbf6ef 0%, #f1e6d6 100%); }
 :root[data-theme="dark"] .trophy-shelf { background: radial-gradient(90% 70% at 50% 0%, rgba(255, 210, 140, .10), transparent 70%), linear-gradient(180deg, #17223a, #101a2e); }
 .ts-stage { position: relative; height: 150px; }
@@ -68,8 +68,13 @@
 .section-title { font-size: var(--fs-lg); }
 
 /* ---------- 10. motion budget: screen changes under 300 ms, entrances short, nothing with reduced motion ---------- */
-.content { animation: view-in var(--t-screen) ease-out both; }
-@keyframes view-in { from { opacity: 0; } }
+/* Screen changes: a quick spring slide from the side of the tab tapped (the nav runs right to left), a short rise for
+   a page inside the same tab. Transform and opacity only, so it stays smooth on cheap phones. */
+.content { animation: view-in .34s cubic-bezier(.2, .9, .25, 1.15) both; --dx: 0px; --dy: 10px; }
+.content[data-enter="next"] { --dx: -42px; --dy: 0px; }
+.content[data-enter="prev"] { --dx: 42px; --dy: 0px; }
+.content[data-enter="up"] { --dx: 0px; --dy: 22px; animation-duration: .3s; }
+@keyframes view-in { from { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(.985); } 60% { opacity: 1; } }
 .stat-box, .badge, .practice-card, .lt-row, .bg-badge, .concept, .choices .choice { animation-duration: .24s; }
 .btn { transition: filter var(--t-fast), transform 50ms; }
 @media (prefers-reduced-motion: reduce) { .content { animation: none; } }
