@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- مهندسی نرم‌افزار: برگهٔ دوره به‌جای مباحث، دوره‌های فرعی را با تصویر نشان می‌دهد (زدن بازش می‌کند، نگه‌داشتن جزئیاتش را نشان می‌دهد: چه یاد می‌دهد، چه پیش‌نیازی دارد و فصل‌هایش با پیشرفت)؛ کارت دورهٔ فرعی بالای مسیر برداشته شد.
+- Software engineering: the course sheet lists the sub-courses as picture cards in place of topics (a tap opens one, a long press shows its details: what it teaches, what it needs, its chapters with progress); the sub-course card above the path is gone.
+
 ## [0.18.0] - 2026-12-24
 
 نسخهٔ اندروید ۰.۱۸.۰: مهندسی نرم‌افزار در شش دورهٔ فرعی، محیط برنامه‌نویسی پایتون، ۳۰ درس تازهٔ پایتون، دورهٔ دسترس‌پذیری، و برگشت علم داده.

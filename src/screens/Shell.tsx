@@ -9,7 +9,7 @@ import { levelOf } from "../lib/levels";
 import { pathItems, currentItemId, isUnlocked, doneChecker, sectionUnlocked, JUMP_PREFIX, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
 import { groupOf, hasTracks, type Course } from "../content";
-import { TrackHeader, trackText, needsList, TRACK_ART } from "../components/TrackPicker";
+import { trackText, needsList, TRACK_ART } from "../components/TrackPicker";
 import { useTrack, setTrack } from "../lib/track";
 import { Avatar } from "../components/Avatar";
 import { Character } from "../components/Character";
@@ -342,7 +342,6 @@ function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Cour
         <MissionPill onAll={onQuests} className="mobile-quests-pill" />
       </div>
       <WeeklyRecapSlot course={course} />
-      {tracks && <TrackHeader course={course} items={items} done={done} active={active} onPick={(si) => { setTrack(course.id, course.sections[si].id); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
       {tracks && course.sections[active]?.id === "python" && onIde && (
         <button type="button" className="ide-card" onClick={onIde}>
           <span className="ide-card-ic">&gt;_</span>

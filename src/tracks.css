@@ -1,4 +1,4 @@
-/* Software engineering sub-courses: a header card for the one shown, and a sheet of them all (TrackPicker). */
+/* Software engineering sub-courses: picture cards in the course sheet, and a details sheet on a long press (TrackPicker). */
 .track-head { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-4); padding: 12px 14px; border-radius: 22px; background: var(--card);
   border: 2px solid var(--line); border-bottom-width: 4px; animation: track-in .4s cubic-bezier(.2, .9, .3, 1.2) both; }
 .track-head-art { width: 74px; height: 74px; flex: 0 0 auto; filter: drop-shadow(0 6px 10px rgba(20, 40, 80, .18)); }
@@ -56,3 +56,27 @@
 .ide-card small { display: block; opacity: .8; font-size: var(--fs-xs); line-height: 1.7; }
 .ide-card .ide-go { margin-inline-start: auto; font-size: 1.3rem; opacity: .8; }
 @media (prefers-reduced-motion: reduce) { .track-card, .track-head { animation: none; transition: none; } .track-bar i { transition: none; } }
+
+/* The sub-course cards in the course sheet, and the details a long press opens. */
+.cs-tracks { padding-top: var(--sp-2); }
+.cs-tracks .track-card { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.track-info-backdrop { z-index: 70; }
+.track-info { position: relative; max-height: 86vh; overflow-y: auto; }
+.track-info .cs-close { position: absolute; top: 14px; inset-inline-end: 14px; }
+.track-info-head { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-2) 0 var(--sp-3); padding-inline-end: 40px; }
+.track-info-head .track-card-art { width: 108px; flex: 0 0 auto; }
+.track-info-head > div { flex: 1; min-width: 0; }
+.track-info-head h2 { margin: 2px 0 8px; font-size: 1.3rem; line-height: 1.35; }
+.track-info[data-state="locked"] .track-info-head .art { filter: grayscale(.85) opacity(.55); }
+.track-info[data-state="done"] .track-badge { background: #3aa35a; color: #fff; }
+.track-info-desc { margin: 0 0 var(--sp-3); line-height: 1.9; color: var(--ink); }
+.track-info-needs { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 var(--sp-3); padding: 10px 12px; border-radius: 14px; background: var(--soft); color: var(--muted); font-weight: 700; line-height: 1.8; }
+.track-info-needs .icon { width: 18px; height: 18px; flex: none; margin-top: 4px; }
+.track-info h3 { margin: 0 0 var(--sp-2); font-size: 1rem; }
+.track-info-units { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: grid; gap: 6px; counter-reset: u; }
+.track-info-units li { counter-increment: u; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; border: 2px solid var(--line); font-weight: 700; line-height: 1.6; }
+.track-info-units li::before { content: counter(u, persian); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); font-size: var(--fs-xs); font-weight: 900; color: var(--muted); }
+.track-info-units li span { flex: 1; min-width: 0; }
+.track-info-units li small { color: var(--faint); font-weight: 800; }
+.track-info-units li.done { border-color: color-mix(in srgb, #3aa35a 45%, var(--line)); }
+.track-info-units li.done::before { content: "✓"; background: #3aa35a; color: #fff; }
