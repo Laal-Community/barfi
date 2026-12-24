@@ -1,0 +1,89 @@
+{
+  "title": "پرسش درون پرسش",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "گاهی جواب یک پرسش را در پرسش دیگر لازم داری، مثلاً «شاگردهایی که سنشان از میانگین بیشتر است». این را subquery می‌گویند.",
+  "concept": [
+    {
+      "emoji": "🪆",
+      "term": "subquery",
+      "meaning": "یک SELECT داخل پرانتز در پرسش دیگر"
+    },
+    {
+      "emoji": "📥",
+      "term": "IN (SELECT ...)",
+      "meaning": "مقایسه با فهرستی که یک پرسش دیگر می‌دهد"
+    },
+    {
+      "emoji": "🧱",
+      "term": "WITH (CTE)",
+      "meaning": "نام دادن به یک پرسش موقت تا پرسش اصلی خواناتر شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "با یک عدد مقایسه کن",
+      "text": "پرسش داخلی اول اجرا می‌شود و میانگین را می‌دهد. پرسش بیرونی با آن عدد مقایسه می‌کند. IN با فهرستی کار می‌کند که پرسش داخلی می‌دهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT name FROM students",
+        "WHERE age > (SELECT AVG(age) FROM students);",
+        "SELECT name FROM students",
+        "WHERE id IN (SELECT student_id FROM enrollments WHERE course_id = 3);"
+      ]
+    },
+    {
+      "title": "WITH برای خوانایی",
+      "text": "WITH یک پرسش را نام‌گذاری می‌کند تا بعداً مثل جدول از آن استفاده کنی. پرسش‌های بلند با WITH خیلی خواناتر می‌شوند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "WITH city_counts AS (",
+        "  SELECT city, COUNT(*) AS n FROM students GROUP BY city",
+        ")",
+        "SELECT city FROM city_counts WHERE n > 50;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در یک subquery کدام پرسش اول اجرا می‌شود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "پرسش بیرونی",
+      "هیچ‌کدام",
+      "پرسش داخلی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "WITH می‌تواند پرسش‌های بلند را خواناتر کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای مقایسه با فهرستی که یک پرسش دیگر می‌دهد، کدام کلمه مناسب است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "IN",
+        "LIMIT",
+        "AS"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه به یک پرسش موقت نام می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "WITH",
+        "with"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "شمېرل او حساب: COUNT، SUM، AVG",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ټولیز فنکشنونه څو قطارونه په یوه شمېره اړوي: څو زده‌کوونکي؟ منځنی عمر؟ ترټولو لوړه نمره؟",
+  "concept": [
+    {
+      "emoji": "🔢",
+      "term": "COUNT",
+      "meaning": "د قطارونو شمېرل؛ COUNT(*) ټول، COUNT(ستون) یوازې نه تش"
+    },
+    {
+      "emoji": "➗",
+      "term": "AVG / SUM",
+      "meaning": "د یوه شمېریز ستون منځنی او ټولګه"
+    },
+    {
+      "emoji": "📈",
+      "term": "MIN / MAX",
+      "meaning": "د یوه ستون ترټولو کوچنی او لوی ارزښت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د ټول جدول یوه شمېره",
+      "text": "COUNT(*) د ټولو قطارونو شمېر ورکوي. له WHERE سره لومړی قطارونه فلټر او بیا شمېرل کېږي. ROUND شمېره ګردوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT COUNT(*) FROM students;",
+        "SELECT COUNT(*) FROM students WHERE city = 'Kabul';",
+        "SELECT ROUND(AVG(age), 1) AS avg_age FROM students;"
+      ]
+    },
+    {
+      "title": "نمرې",
+      "text": "د scores په جدول کې هر قطار د یوه زده‌کوونکي نمره په یوه ازموینه کې ده. MAX ترټولو لوړه نمره، MIN ترټولو ټیټه او SUM ټولګه ورکوي. ټولیز فنکشنونه تش ارزښتونه (NULL) نه حسابوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT MAX(score), MIN(score), SUM(score) FROM scores;",
+        "-- 98 | 41 | 1730"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم فنکشن منځنی ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "SUM",
+      "COUNT",
+      "AVG"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ټولیز فنکشنونه NULL ارزښتونه نه حسابوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "COUNT(*) څه شمېري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوازې د id ستون",
+        "ټول قطارونه",
+        "یوازې تش قطارونه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن ترټولو لوی ارزښت ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "MAX",
+        "max"
+      ]
+    }
+  ]
+}

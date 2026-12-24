@@ -1,0 +1,90 @@
+{
+  "title": "JOIN: د جدولونو یوځای کول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "INNER JOIN د دوو جدولونو هغه قطارونه څنګ پر څنګ ږدي چې سره برابر کېږي، د بېلګې په توګه د زده‌کوونکي نوم د هغه د کورس تر نوم څنګ.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "INNER JOIN",
+      "meaning": "یوازې هغه قطارونه چې په دواړو جدولونو کې جوړه لري"
+    },
+    {
+      "emoji": "🎯",
+      "term": "ON",
+      "meaning": "هغه شرط چې وايي قطارونه په کومو ستونونو جوړه شي"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "د جدول لنډ نوم (alias)",
+      "meaning": "لنډ نوم لکه s د students لپاره څو پوښتنه لنډه شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "دوه جدولونه",
+      "text": "ON وايي چې enrollments.course_id باید له courses.id سره برابر وي. کله چې دوه جدولونه هم‌نومه ستون ولري، د جدول نوم یا لنډ نوم د ستون مخې ته ولیکه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT c.title, e.student_id",
+        "FROM enrollments e",
+        "JOIN courses c ON e.course_id = c.id;"
+      ]
+    },
+    {
+      "title": "درې جدولونه",
+      "text": "څو JOIN پرله‌پسې لیکل کېږي. دا پوښتنه د هر زده‌کوونکي نوم د هغه د کورسونو تر نوم څنګ ورکوي. یوازې JOIN همغه INNER JOIN دی.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT s.name, c.title",
+        "FROM students s",
+        "JOIN enrollments e ON e.student_id = s.id",
+        "JOIN courses c     ON c.id = e.course_id",
+        "ORDER BY s.name;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "INNER JOIN کوم قطارونه راګرځوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "یوازې هغه قطارونه چې په دواړو جدولونو کې جوړه لري",
+      "د دواړو جدولونو ټول قطارونه",
+      "یوازې بې‌جوړې قطارونه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یوازې د JOIN لیکل همغه INNER JOIN دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په JOIN کې د جوړه کېدو شرط په کومه کلمه راځي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "ON",
+        "WHERE",
+        "AS"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "په FROM students s کې د s توری څه دی؟ (د جدول ... نوم)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "alias",
+        "مستعار",
+        "لنډ"
+      ]
+    }
+  ]
+}

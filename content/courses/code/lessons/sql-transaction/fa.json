@@ -1,0 +1,88 @@
+{
+  "title": "تراکنش: همه یا هیچ",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "تراکنش چند تغییر را یک‌جا انجام می‌دهد: یا همه با هم ثبت می‌شوند یا هیچ‌کدام. مثل انتقال پول از یک حساب به حساب دیگر.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "تراکنش (transaction)",
+      "meaning": "گروهی از دستورها که با هم ثبت یا با هم لغو می‌شوند"
+    },
+    {
+      "emoji": "✅",
+      "term": "COMMIT",
+      "meaning": "ثبت نهایی همهٔ تغییرهای تراکنش"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "ROLLBACK",
+      "meaning": "لغو همهٔ تغییرهای تراکنش و برگشت به قبل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "انتقال پول",
+      "text": "اگر بعد از کم کردن از حساب اول، برق برود و به حساب دوم اضافه نشود، پول گم می‌شود. با BEGIN و COMMIT هر دو تغییر با هم ثبت می‌شوند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "BEGIN;",
+        "UPDATE accounts SET balance = balance - 500 WHERE id = 1;",
+        "UPDATE accounts SET balance = balance + 500 WHERE id = 2;",
+        "COMMIT;"
+      ]
+    },
+    {
+      "title": "وقتی چیزی خراب شد",
+      "text": "اگر وسط تراکنش خطا دیدی، ROLLBACK همه چیز را به قبل از BEGIN برمی‌گرداند. پایگاه داده‌های خوب ACID هستند: تراکنش کامل (Atomic)، سازگار، جدا از بقیه و ماندگار است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "BEGIN;",
+        "DELETE FROM students WHERE city = 'Kabull';   -- typo, 0 rows",
+        "ROLLBACK;                                      -- nothing changed"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "ROLLBACK چه می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "همهٔ تغییرهای تراکنش را لغو می‌کند",
+      "تغییرها را ثبت نهایی می‌کند",
+      "جدول تازه می‌سازد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در تراکنش یا همهٔ تغییرها ثبت می‌شوند یا هیچ‌کدام.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف A در ACID یعنی چه؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "Average",
+        "Atomic",
+        "Alias"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور تغییرهای تراکنش را ثبت نهایی می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "COMMIT",
+        "commit"
+      ]
+    }
+  ]
+}

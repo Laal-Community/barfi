@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ډېټا جوړول او بدلول",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "CREATE TABLE",
+        "د نوي جدول له ستونونو سره د جوړولو امر"
+      ],
+      [
+        "INSERT INTO",
+        "په جدول کې د یوه یا څو نویو قطارونو ایښودل"
+      ],
+      [
+        "NULL",
+        "د ارزښت نشتوالی؛ نه صفر دی نه تش متن"
+      ],
+      [
+        "د ډېټا ډول",
+        "INTEGER د بشپړې شمېرې لپاره، TEXT د متن لپاره، REAL د اعشاري شمېرې لپاره"
+      ],
+      [
+        "UPDATE ... SET",
+        "په هغو قطارونو کې د ستونونو د ارزښت بدلول چې شرط لري"
+      ],
+      [
+        "قید (constraint)",
+        "پر ستون قاعده چې ناسمه ډېټا ردوي"
+      ]
+    ],
+    "orderTitle": "د «له NULL سره کار» ګامونه په ترتیب کېږده.",
+    "order": [
+      "SELECT name FROM students WHERE phone IS NULL;",
+      "SELECT name FROM students WHERE phone = NULL;   -- always empty: wrong",
+      "SELECT name, COALESCE(phone, 'no phone') FROM students;"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د نوم د ستون لپاره کوم ډول مناسب دی؟",
+      "options": [
+        "INTEGER",
+        "REAL",
+        "TEXT"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "DROP TABLE جدول او ډېټا یې د تل لپاره پاکوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر موجود جدول ته نوی ستون ورزیاتوي؟",
+      "options": [
+        "ALTER TABLE ... ADD COLUMN",
+        "DROP TABLE",
+        "SELECT *"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "UPDATE پرته له WHERE څه کوي؟",
+      "options": [
+        "ټول قطارونه بدلوي",
+        "هېڅ کار نه کوي",
+        "یوازې لومړی قطار بدلوي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې له DELETE مخکې همغه شرط له SELECT سره وازمایو.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر نوی قطار ږدي؟",
+      "options": [
+        "INSERT INTO",
+        "UPDATE",
+        "DELETE FROM"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم شرط بې‌تلیفونه زده‌کوونکي سم مومي؟",
+      "options": [
+        "WHERE phone = NULL",
+        "WHERE phone = 0",
+        "WHERE phone IS NULL"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "NULL همغه صفر شمېره ده.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم قید نه پرېږدي دوه کاروونکي یو برېښنالیک ولري؟",
+      "options": [
+        "DEFAULT",
+        "CHECK",
+        "UNIQUE"
+      ],
+      "answer": 2
+    }
+  ]
+}

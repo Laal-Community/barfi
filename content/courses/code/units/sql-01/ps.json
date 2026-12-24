@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "بیاکتنه: ډېټابېس او SELECT",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "ډېټابېس (database)",
+        "د ډېټا منظمه ټولګه چې پروګرامونه یې لولي او لیکي"
+      ],
+      [
+        "SELECT",
+        "هغه امر چې غوښتل شوي ستونونه راګرځوي"
+      ],
+      [
+        "WHERE",
+        "هغه شرط چې وايي کوم قطارونه په پایله کې راشي"
+      ],
+      [
+        "جدول، قطار او ستون",
+        "هر جدول د یوه شي په اړه دی؛ هر قطار یو توکی او هر ستون یوه ځانګړنه"
+      ],
+      [
+        "FROM",
+        "هغه برخه چې وايي ډېټا له کوم جدول څخه راشي"
+      ],
+      [
+        "AND / OR",
+        "AND یعنې دواړه شرطونه سم، OR یعنې لږ تر لږه یو"
+      ]
+    ],
+    "orderTitle": "د «ساده شرط» ګامونه په ترتیب کېږده.",
+    "order": [
+      "SELECT name FROM students WHERE city = 'Kabul';",
+      "SELECT name FROM students WHERE age >= 18;",
+      "SELECT name FROM students WHERE city = 'Herat' AND age > 18;"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د students په جدول کې هر زده‌کوونکی څه دی؟",
+      "options": [
+        "یو ستون",
+        "یو قطار",
+        "یو جلا جدول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "SQLite یوازې یو فایل دی او جلا سرور نه غواړي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم ستون د هر قطار لپاره ځانګړی دی؟",
+      "options": [
+        "id",
+        "city",
+        "age"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه پوښتنه د ټولو زده‌کوونکو نوم او ښار ورکوي؟",
+      "options": [
+        "SELECT name, city FROM students;",
+        "FROM students SELECT name;",
+        "GET name, city IN students;"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "په SQL کې SELECT او select یوه مانا لري.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په SELECT کې AS څه کوي؟",
+      "options": [
+        "جدول پاکوي",
+        "د پایلې ستون ته نوی نوم ورکوي",
+        "نوی قطار جوړوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه پوښتنه د کابل زده‌کوونکي ورکوي؟",
+      "options": [
+        "SELECT name FROM students IF city = Kabul;",
+        "SELECT Kabul FROM students;",
+        "SELECT name FROM students WHERE city = 'Kabul';"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "په LIKE کې د 'M%' بڼه هغه نومونه ورکوي چې په M پیلېږي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "AND یعنې لږ تر لږه یو له دوو شرطونو سم وي.",
+      "answer": false
+    }
+  ]
+}

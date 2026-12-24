@@ -1,0 +1,89 @@
+{
+  "title": "په Python کې SQL له sqlite3 سره",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د sqlite3 کتابتون له Python سره راځي. په هغه ډېټابېس خلاص کړه، پوښتنه وچلوه او پایله په خپل پروګرام کې وکاروه.",
+  "concept": [
+    {
+      "emoji": "🐍",
+      "term": "sqlite3",
+      "meaning": "د SQLite ډېټابېس سره د کار لپاره د Python دننی کتابتون"
+    },
+    {
+      "emoji": "🔌",
+      "term": "نښلونه (connection)",
+      "meaning": "هغه شی چې ډېټابېس خلاص ساتي"
+    },
+    {
+      "emoji": "❓",
+      "term": "? پارامتر",
+      "meaning": "په پوښتنه کې تش ځای چې ارزښت یې جلا ورکول کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لوستل",
+      "text": "connect د ډېټابېس فایل خلاصوي (که نه وي جوړوي یې). execute پوښتنه چلوي او fetchall ټول قطارونه د tuple د لړلیک په بڼه راګرځوي. with نښلونه منظمه ساتي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import sqlite3",
+        "con = sqlite3.connect(\"school.db\")",
+        "rows = con.execute(\"SELECT name, age FROM students WHERE age >= ?\", (18,)).fetchall()",
+        "for name, age in rows:",
+        "    print(name, age)"
+      ]
+    },
+    {
+      "title": "لیکل",
+      "text": "د INSERT او UPDATE لپاره ارزښتونه له ? او یوه tuple سره ورکړه، نه د متن په نښلولو. بیا commit ووهه؛ پرته له commit بدلونونه نه ساتل کېږي. with con: پخپله په پای کې commit یا په تېروتنه کې rollback کوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "with con:",
+        "    con.execute(\"INSERT INTO students (name, city, age) VALUES (?, ?, ?)\",",
+        "                (\"Sahar\", \"Mazar\", 16))",
+        "con.close()"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "پرته له commit پر INSERT څه پېښېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "دوه ځله ساتل کېږي",
+      "جدول پاکېږي",
+      "بدلون نه ساتل کېږي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د sqlite3 کتابتون پخپله له Python سره دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "fetchall() څه راګرځوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوازې یوه شمېره",
+        "د tuple په بڼه د قطارونو لړلیک",
+        "د جدول نوم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "په sqlite3 کې په پوښتنه کې د ارزښت تش ځای په کومه نښه لیکل کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "?"
+      ]
+    }
+  ]
+}

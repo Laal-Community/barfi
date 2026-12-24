@@ -1,0 +1,82 @@
+{
+  "title": "SQL injection و پرسش امن",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "اگر متن کاربر را مستقیم به پرسش بچسبانی، کاربر می‌تواند دستور SQL خودش را اجرا کند. همیشه از پارامتر استفاده کن.",
+  "concept": [
+    {
+      "emoji": "💉",
+      "term": "SQL injection",
+      "meaning": "حمله‌ای که با متن دست‌کاری‌شده، پرسش را عوض می‌کند"
+    },
+    {
+      "emoji": "🧷",
+      "term": "پرسش پارامتری",
+      "meaning": "پرسشی که مقدارها را جدا از متن SQL می‌فرستد"
+    },
+    {
+      "emoji": "🔐",
+      "term": "کمترین دسترسی",
+      "meaning": "کاربر پایگاه دادهٔ برنامه فقط اجازه‌های لازم را داشته باشد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کد خطرناک",
+      "text": "اگر کسی به جای نام بنویسد ' OR '1'='1، شرط همیشه درست می‌شود و همهٔ کاربرها برمی‌گردند. بدتر از آن، می‌شود دستور پاک کردن جدول را هم فرستاد. f-string یا + برای ساختن SQL از ورودی کاربر هرگز امن نیست.",
+      "exampleTitle": "هرگز این‌طور ننویس",
+      "steps": [
+        "name = input(\"Name? \")          # user types:  ' OR '1'='1",
+        "sql = f\"SELECT * FROM users WHERE name = '{name}'\"",
+        "# SELECT * FROM users WHERE name = '' OR '1'='1'   -> every user!"
+      ]
+    },
+    {
+      "title": "کد امن",
+      "text": "با ? متن کاربر فقط مقدار حساب می‌شود، نه بخشی از دستور. این کار در همهٔ زبان‌ها هست (prepared statement). رمزها را هم هرگز ساده ذخیره نکن؛ hash کن.",
+      "exampleTitle": "همیشه این‌طور",
+      "steps": [
+        "con.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+        "# the input is data, never SQL"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام روش جلوی SQL injection را می‌گیرد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "ساختن SQL با f-string",
+      "پرسش پارامتری با ?",
+      "چسباندن متن با +"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ساختن SQL با f-string از ورودی کاربر امن است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "کاربر پایگاه دادهٔ برنامه بهتر است فقط اجازه‌های لازم را داشته باشد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "نام دیگر پرسش پارامتری در زبان‌های برنامه‌نویسی: prepared ...",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "statement",
+        "statements",
+        "prepared statement"
+      ]
+    }
+  ]
+}

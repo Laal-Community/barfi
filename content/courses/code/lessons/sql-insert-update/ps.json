@@ -1,0 +1,89 @@
+{
+  "title": "INSERT، UPDATE او DELETE",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "INSERT نوی قطار ږدي، UPDATE قطار بدلوي او DELETE یې پاکوي. له UPDATE او DELETE سره تل WHERE ولیکه.",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "INSERT INTO",
+      "meaning": "په جدول کې د یوه یا څو نویو قطارونو ایښودل"
+    },
+    {
+      "emoji": "✏️",
+      "term": "UPDATE ... SET",
+      "meaning": "په هغو قطارونو کې د ستونونو د ارزښت بدلول چې شرط لري"
+    },
+    {
+      "emoji": "🗑️",
+      "term": "DELETE FROM",
+      "meaning": "د هغو قطارونو پاکول چې شرط لري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "نوی قطار",
+      "text": "د ستونونو نومونه ولیکه او ارزښتونه په همغه ترتیب ورکړه. id مه لیکه څو پخپله جوړ شي. په یوه INSERT کې څو قطارونه ایښودل کېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "INSERT INTO students (name, city, age) VALUES ('Sahar', 'Mazar', 16);",
+        "INSERT INTO students (name, city, age) VALUES",
+        "  ('Nabi', 'Kabul', 18),",
+        "  ('Laila', 'Bamyan', 17);"
+      ]
+    },
+    {
+      "title": "بدلول او پاکول",
+      "text": "UPDATE یا DELETE پرته له WHERE پر ټولو قطارونو اغېز کوي؛ دا یوه له ترټولو خطرناکو تېروتنو ده. لومړی همغه WHERE له SELECT سره وازمایه څو وګورې چې کوم قطارونه بدلېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT * FROM students WHERE id = 2;      -- check first",
+        "UPDATE students SET city = 'Kabul' WHERE id = 2;",
+        "DELETE FROM students WHERE id = 7;",
+        "-- DELETE FROM students;   <- deletes every row!"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "UPDATE پرته له WHERE څه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "ټول قطارونه بدلوي",
+      "هېڅ کار نه کوي",
+      "یوازې لومړی قطار بدلوي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې له DELETE مخکې همغه شرط له SELECT سره وازمایو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر نوی قطار ږدي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "INSERT INTO",
+        "UPDATE",
+        "DELETE FROM"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "په UPDATE کې د جدول له نوم وروسته کومه کلمه نوی ارزښت وايي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "SET",
+        "set"
+      ]
+    }
+  ]
+}

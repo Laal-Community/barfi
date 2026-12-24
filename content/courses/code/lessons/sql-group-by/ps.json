@@ -1,0 +1,85 @@
+{
+  "title": "GROUP BY او HAVING",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "GROUP BY قطارونه ډلې کوي څو د هرې ډلې لپاره جلا حساب وکړې، د بېلګې په توګه د هر ښار د زده‌کوونکو شمېر. HAVING ډلې فلټر کوي.",
+  "concept": [
+    {
+      "emoji": "🗃️",
+      "term": "GROUP BY",
+      "meaning": "د هغو قطارونو ډلې کول چې یو ګډ ارزښت لري"
+    },
+    {
+      "emoji": "🚦",
+      "term": "HAVING",
+      "meaning": "پر ډلو شرط، له GROUP BY وروسته"
+    },
+    {
+      "emoji": "🧭",
+      "term": "د چلولو ترتیب",
+      "meaning": "FROM، WHERE، GROUP BY، HAVING، SELECT، ORDER BY، LIMIT"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د هر ښار لپاره",
+      "text": "هر هغه ستون چې په SELECT کې راځي او ټولیز فنکشن نه دی باید په GROUP BY کې هم وي. دلته د هر ښار لپاره یو قطار د هغه د زده‌کوونکو له شمېر سره اخلو.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT city, COUNT(*) AS n FROM students GROUP BY city ORDER BY n DESC;",
+        "-- Kabul    | 120",
+        "-- Herat    | 85",
+        "-- Kandahar | 40"
+      ]
+    },
+    {
+      "title": "WHERE که HAVING؟",
+      "text": "WHERE قطارونه له ډلې کولو مخکې فلټر کوي او HAVING ډلې له هغې وروسته. پر COUNT یا AVG د شرط لپاره باید HAVING ولیکې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT city, AVG(age) FROM students",
+        "WHERE age >= 15",
+        "GROUP BY city",
+        "HAVING COUNT(*) >= 50;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د COUNT(*) > 50 شرط چېرته لیکو؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "WHERE",
+      "FROM",
+      "HAVING"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "WHERE له ډلې کولو مخکې او HAVING له هغې وروسته چلېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "په GROUP BY کې هر ستون په SELECT کې راتلای شي، که څه هم په GROUP BY کې نه وي او ټولیز فنکشن هم نه وي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه برخه قطارونه د یوه ستون له مخې ډلې کوي؟ (GROUP ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "BY",
+        "GROUP BY",
+        "by"
+      ]
+    }
+  ]
+}

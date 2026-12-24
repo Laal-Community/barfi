@@ -1,0 +1,83 @@
+{
+  "title": "انډکس او چټکتیا",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "انډکس د کتاب د پای د لړلیک په څېر دی: ډېټابېس د ټولو قطارونو له لوستلو پرته د ډېټا ځای مومي.",
+  "concept": [
+    {
+      "emoji": "📇",
+      "term": "انډکس (index)",
+      "meaning": "د جدول تر څنګ جوړښت چې پر یوه ستون لټون چټکوي"
+    },
+    {
+      "emoji": "🐌",
+      "term": "بشپړه کتنه (full scan)",
+      "meaning": "د څو قطارونو د موندلو لپاره د جدول د ټولو قطارونو لوستل"
+    },
+    {
+      "emoji": "🩺",
+      "term": "EXPLAIN QUERY PLAN",
+      "meaning": "ښيي چې ډېټابېس پوښتنه څنګه چلوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د انډکس جوړول",
+      "text": "پر هغو ستونونو انډکس جوړ کړه چې ډېر په WHERE یا JOIN کې راځي. PRIMARY KEY پخپله انډکس لري. په EXPLAIN QUERY PLAN وګوره چې ډېټابېس له انډکس کار اخلي که ټول جدول لولي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "EXPLAIN QUERY PLAN SELECT * FROM students WHERE city = 'Kabul';",
+        "-- SCAN students              <- reads every row",
+        "CREATE INDEX idx_students_city ON students(city);",
+        "-- SEARCH students USING INDEX idx_students_city (city=?)"
+      ]
+    },
+    {
+      "title": "انډکس وړیا نه دی",
+      "text": "هر انډکس ځای نیسي او INSERT او UPDATE لږ ورو کوي، ځکه انډکس هم باید تازه شي. نو یوازې د هغو پوښتنو لپاره یې جوړ کړه چې په رښتیا ورو او ډېر تکراري دي. LIKE '%abc' چې په % پیل شي له عادي انډکس کار نه اخلي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "CREATE INDEX idx_enroll_course ON enrollments(course_id);   -- used by JOIN",
+        "DROP INDEX idx_unused;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "انډکس پر کوم ستون ډېره مرسته کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "هغه ستون چې هېڅکله نه لوستل کېږي",
+      "هغه ستون چې تل NULL وي",
+      "هغه ستون چې ډېر په WHERE کې راځي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هر انډکس INSERT او UPDATE لږ ورو کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "PRIMARY KEY هېڅ انډکس نه لري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر نوی انډکس جوړوي؟ (CREATE ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "INDEX",
+        "CREATE INDEX",
+        "index"
+      ]
+    }
+  ]
+}

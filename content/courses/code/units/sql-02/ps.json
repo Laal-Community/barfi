@@ -1,0 +1,111 @@
+{
+  "review": {
+    "title": "بیاکتنه: ترتیبول او لنډول",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "ORDER BY",
+        "د پایلې ترتیب؛ ASC له کوچني نه لوی ته او DESC له لوی نه کوچني ته"
+      ],
+      [
+        "COUNT",
+        "د قطارونو شمېرل؛ COUNT(*) ټول، COUNT(ستون) یوازې نه تش"
+      ],
+      [
+        "GROUP BY",
+        "د هغو قطارونو ډلې کول چې یو ګډ ارزښت لري"
+      ],
+      [
+        "LIMIT",
+        "د پایلې یوازې لومړي څو قطارونه راګرځوي"
+      ],
+      [
+        "AVG / SUM",
+        "د یوه شمېریز ستون منځنی او ټولګه"
+      ],
+      [
+        "HAVING",
+        "پر ډلو شرط، له GROUP BY وروسته"
+      ]
+    ],
+    "orderTitle": "د «د هر ښار لپاره» ګامونه په ترتیب کېږده.",
+    "order": [
+      "SELECT city, COUNT(*) AS n FROM students GROUP BY city ORDER BY n DESC;",
+      "-- Kabul    | 120",
+      "-- Herat    | 85",
+      "-- Kandahar | 40"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "له لوی نه کوچني ته د ترتیب لپاره کوم لیکو؟",
+      "options": [
+        "DESC",
+        "ASC",
+        "LIMIT"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "DISTINCT تکراري ارزښتونه لرې کوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "SELECT name FROM students ORDER BY age DESC LIMIT 1; څه ورکوي؟",
+      "options": [
+        "د ترټولو کشر زده‌کوونکي نوم",
+        "ټول نومونه",
+        "د ترټولو مشر زده‌کوونکي نوم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم فنکشن منځنی ورکوي؟",
+      "options": [
+        "SUM",
+        "COUNT",
+        "AVG"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "ټولیز فنکشنونه NULL ارزښتونه نه حسابوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "COUNT(*) څه شمېري؟",
+      "options": [
+        "یوازې د id ستون",
+        "ټول قطارونه",
+        "یوازې تش قطارونه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "د COUNT(*) > 50 شرط چېرته لیکو؟",
+      "options": [
+        "WHERE",
+        "FROM",
+        "HAVING"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "WHERE له ډلې کولو مخکې او HAVING له هغې وروسته چلېږي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "په GROUP BY کې هر ستون په SELECT کې راتلای شي، که څه هم په GROUP BY کې نه وي او ټولیز فنکشن هم نه وي.",
+      "answer": false
+    }
+  ]
+}

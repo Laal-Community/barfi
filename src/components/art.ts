@@ -126,6 +126,12 @@ const ART = {
     line("M22 17v30M22 24c0 8 20 6 20 14v2", "#6b1608", 3.2, ' opacity=".3" transform="translate(0 2.5)"') +
     line("M22 17v30M22 24c0 8 20 6 20 14v2", "#fff", 3.2) +
     circle(22, 18, 4.2, "#fff") + circle(22, 46, 4.2, "#fff") + circle(42, 40, 4.6, "#ffd43b")),
+  // SQL: a database cylinder of three stacked discs.
+  trackSql: courseCard(["#7fd3ff", "#2a8fd6"], "#145e96",
+    `<g fill="#0b3a5e" opacity=".3" transform="translate(0 2.5)"><rect x="20" y="19" width="24" height="27" rx="3"/></g>` +
+    `<rect x="20" y="20" width="24" height="25" fill="#fff"/>` +
+    `<ellipse cx="32" cy="45" rx="12" ry="4" fill="#fff"/><ellipse cx="32" cy="20" rx="12" ry="4" fill="#d6efff"/>` +
+    line("M20 28.5c0 2.2 5.4 4 12 4s12-1.8 12-4M20 36.5c0 2.2 5.4 4 12 4s12-1.8 12-4", "#2a8fd6", 2.2)),
   // SEO: a magnifying glass over three rising result bars.
   trackSeo: courseCard(["#ffd36b", "#f08a1a"], "#a85400",
     `<g fill="#6b3400" opacity=".3" transform="translate(0 2.5)"><rect x="12" y="38" width="6" height="9" rx="2"/><rect x="20.5" y="32" width="6" height="15" rx="2"/><rect x="29" y="26" width="6" height="21" rx="2"/></g>` +

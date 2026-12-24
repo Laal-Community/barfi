@@ -1,0 +1,90 @@
+{
+  "title": "JOIN: یکی کردن جدول‌ها",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "INNER JOIN سطرهای دو جدول را که با هم جور می‌شوند کنار هم می‌گذارد، مثلاً نام شاگرد کنار نام دوره‌اش.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "INNER JOIN",
+      "meaning": "فقط سطرهایی که در هر دو جدول جفت دارند"
+    },
+    {
+      "emoji": "🎯",
+      "term": "ON",
+      "meaning": "شرطی که می‌گوید سطرها با کدام ستون‌ها جفت شوند"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "نام مستعار جدول",
+      "meaning": "نام کوتاه مثل s برای students تا پرسش کوتاه‌تر شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "دو جدول",
+      "text": "ON می‌گوید enrollments.course_id باید با courses.id برابر باشد. وقتی دو جدول ستون هم‌نام دارند، نام جدول یا نام مستعار را جلوی ستون بنویس.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT c.title, e.student_id",
+        "FROM enrollments e",
+        "JOIN courses c ON e.course_id = c.id;"
+      ]
+    },
+    {
+      "title": "سه جدول",
+      "text": "می‌شود چند JOIN پشت هم نوشت. این پرسش نام هر شاگرد را کنار نام دوره‌هایش می‌دهد. JOIN تنها همان INNER JOIN است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT s.name, c.title",
+        "FROM students s",
+        "JOIN enrollments e ON e.student_id = s.id",
+        "JOIN courses c     ON c.id = e.course_id",
+        "ORDER BY s.name;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "INNER JOIN کدام سطرها را برمی‌گرداند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "فقط سطرهایی که در هر دو جدول جفت دارند",
+      "همهٔ سطرهای هر دو جدول",
+      "فقط سطرهای بی‌جفت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نوشتن JOIN تنها همان INNER JOIN است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "در JOIN، شرط جفت شدن با کدام کلمه می‌آید؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "ON",
+        "WHERE",
+        "AS"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "در FROM students s، حرف s چیست؟ (نام ... جدول)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "alias",
+        "مستعار",
+        "لنډ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "ORDER BY، LIMIT و DISTINCT",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "نتیجه را با ORDER BY مرتب کن، با LIMIT تعدادش را کم کن و با DISTINCT تکراری‌ها را بردار.",
+  "concept": [
+    {
+      "emoji": "↕️",
+      "term": "ORDER BY",
+      "meaning": "مرتب کردن نتیجه؛ ASC کوچک به بزرگ و DESC بزرگ به کوچک"
+    },
+    {
+      "emoji": "✂️",
+      "term": "LIMIT",
+      "meaning": "فقط چند سطر اول نتیجه را برمی‌گرداند"
+    },
+    {
+      "emoji": "🧬",
+      "term": "DISTINCT",
+      "meaning": "فقط مقدارهای غیرتکراری را نشان می‌دهد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مرتب کردن",
+      "text": "ORDER BY بعد از WHERE می‌آید. پیش‌فرض ASC است. می‌شود بر اساس چند ستون مرتب کرد: اول شهر، بعد سن از بزرگ به کوچک.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT name, age FROM students ORDER BY age DESC;",
+        "SELECT name, city, age FROM students ORDER BY city, age DESC;"
+      ]
+    },
+    {
+      "title": "چند تای اول و غیرتکراری",
+      "text": "LIMIT 3 سه سطر اول را می‌دهد؛ با ORDER BY معنا پیدا می‌کند، مثلاً سه شاگرد بزرگ‌تر. OFFSET چند سطر اول را رد می‌کند و برای صفحه‌بندی خوب است. DISTINCT city فهرست شهرها را بدون تکرار می‌دهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT name FROM students ORDER BY age DESC LIMIT 3;",
+        "SELECT name FROM students ORDER BY id LIMIT 10 OFFSET 20;",
+        "SELECT DISTINCT city FROM students;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای مرتب کردن از بزرگ به کوچک کدام را می‌نویسیم؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "DESC",
+      "ASC",
+      "LIMIT"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "DISTINCT مقدارهای تکراری را برمی‌دارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "SELECT name FROM students ORDER BY age DESC LIMIT 1; چه می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "نام کوچک‌ترین شاگرد",
+        "همهٔ نام‌ها",
+        "نام بزرگ‌ترین شاگرد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه چند سطر اول را رد می‌کند و برای صفحه‌بندی است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "OFFSET",
+        "offset"
+      ]
+    }
+  ]
+}

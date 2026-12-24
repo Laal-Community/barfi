@@ -1,0 +1,89 @@
+{
+  "title": "پوښتنه د پوښتنې دننه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله کله د یوې پوښتنې ځواب په بله پوښتنه کې ته اړتیا لرې، د بېلګې په توګه «هغه زده‌کوونکي چې عمر یې له منځني زیات دی». دې ته subquery وايي.",
+  "concept": [
+    {
+      "emoji": "🪆",
+      "term": "subquery",
+      "meaning": "په بله پوښتنه کې د قوس دننه یو SELECT"
+    },
+    {
+      "emoji": "📥",
+      "term": "IN (SELECT ...)",
+      "meaning": "له هغه لړلیک سره پرتله چې بله پوښتنه یې ورکوي"
+    },
+    {
+      "emoji": "🧱",
+      "term": "WITH (CTE)",
+      "meaning": "یوې لنډمهالې پوښتنې ته نوم ورکول څو اصلي پوښتنه د لوستلو وړ شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له یوې شمېرې سره پرتله کړه",
+      "text": "دننۍ پوښتنه لومړی چلېږي او منځنی ورکوي. بهرنۍ پوښتنه له هغې شمېرې سره پرتله کوي. IN له هغه لړلیک سره کار کوي چې دننۍ پوښتنه یې ورکوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name FROM students",
+        "WHERE age > (SELECT AVG(age) FROM students);",
+        "SELECT name FROM students",
+        "WHERE id IN (SELECT student_id FROM enrollments WHERE course_id = 3);"
+      ]
+    },
+    {
+      "title": "WITH د لوستلو لپاره",
+      "text": "WITH یوه پوښتنه نوموي څو وروسته ترې د جدول په څېر کار واخلې. اوږدې پوښتنې له WITH سره ډېرې د لوستلو وړ کېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "WITH city_counts AS (",
+        "  SELECT city, COUNT(*) AS n FROM students GROUP BY city",
+        ")",
+        "SELECT city FROM city_counts WHERE n > 50;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په یوه subquery کې کومه پوښتنه لومړی چلېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "بهرنۍ پوښتنه",
+      "هېڅ یوه",
+      "دننۍ پوښتنه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "WITH کولای شي اوږدې پوښتنې د لوستلو وړ کړي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "له هغه لړلیک سره د پرتلې لپاره چې بله پوښتنه یې ورکوي، کومه کلمه مناسبه ده؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "IN",
+        "LIMIT",
+        "AS"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلمه یوې لنډمهالې پوښتنې ته نوم ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "WITH",
+        "with"
+      ]
+    }
+  ]
+}

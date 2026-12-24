@@ -1,0 +1,90 @@
+{
+  "title": "NULL او قیدونه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "NULL یعنې «نامعلوم ارزښت». قیدونه لکه NOT NULL، UNIQUE، DEFAULT او CHECK د غلطې ډېټا مخه نیسي.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "NULL",
+      "meaning": "د ارزښت نشتوالی؛ نه صفر دی نه تش متن"
+    },
+    {
+      "emoji": "🛡️",
+      "term": "قید (constraint)",
+      "meaning": "پر ستون قاعده چې ناسمه ډېټا ردوي"
+    },
+    {
+      "emoji": "🥇",
+      "term": "UNIQUE",
+      "meaning": "هغه قید چې نه پرېږدي دوه قطارونه یو ارزښت ولري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له NULL سره کار",
+      "text": "NULL له = سره نه پرتله کېږي؛ IS NULL او IS NOT NULL ولیکه. COALESCE د NULL پر ځای یو اصلي ارزښت ښيي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name FROM students WHERE phone IS NULL;",
+        "SELECT name FROM students WHERE phone = NULL;   -- always empty: wrong",
+        "SELECT name, COALESCE(phone, 'no phone') FROM students;"
+      ]
+    },
+    {
+      "title": "د جدول د جوړولو پر مهال قیدونه",
+      "text": "NOT NULL یعنې دا ستون باید تش پاتې نه شي، UNIQUE یعنې تکراري نه وي، DEFAULT اصلي ارزښت ورکوي او CHECK یو شرط ږدي. ډېټابېس ناسم INSERT له تېروتنې سره ردوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "CREATE TABLE users (",
+        "  id      INTEGER PRIMARY KEY,",
+        "  email   TEXT NOT NULL UNIQUE,",
+        "  age     INTEGER CHECK (age >= 0),",
+        "  country TEXT DEFAULT 'AF'",
+        ");"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم شرط بې‌تلیفونه زده‌کوونکي سم مومي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "WHERE phone = NULL",
+      "WHERE phone = 0",
+      "WHERE phone IS NULL"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "NULL همغه صفر شمېره ده.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم قید نه پرېږدي دوه کاروونکي یو برېښنالیک ولري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "DEFAULT",
+        "CHECK",
+        "UNIQUE"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن د NULL پر ځای اصلي ارزښت ښيي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "COALESCE",
+        "coalesce"
+      ]
+    }
+  ]
+}

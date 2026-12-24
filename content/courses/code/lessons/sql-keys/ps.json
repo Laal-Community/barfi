@@ -1,0 +1,84 @@
+{
+  "title": "بهرنی کلید او اړیکې",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د هر شي ډېټا په خپل جدول کې کېږده او جدولونه په بهرني کلید (FOREIGN KEY) سره ونښلوه.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "FOREIGN KEY",
+      "meaning": "هغه ستون چې د بل جدول PRIMARY KEY ته اشاره کوي"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "یو په څو",
+      "meaning": "په لومړي جدول کې یو قطار په دوهم جدول کې له څو قطارونو سره، لکه یو ښوونکی او څو ټولګي"
+    },
+    {
+      "emoji": "🔀",
+      "term": "څو په څو",
+      "meaning": "هغه اړیکه چې په منځګړي جدول جوړېږي، لکه زده‌کوونکی او کورس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "منځګړی جدول",
+      "text": "هر زده‌کوونکی څو کورسونه اخلي او هر کورس څو زده‌کوونکي لري. د enrollments جدول د هرې نوم لیکنې لپاره یو قطار لري له student_id او course_id سره چې هر یو خپل جدول ته اشاره کوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "CREATE TABLE enrollments (",
+        "  student_id INTEGER REFERENCES students(id),",
+        "  course_id  INTEGER REFERENCES courses(id),",
+        "  PRIMARY KEY (student_id, course_id)",
+        ");"
+      ]
+    },
+    {
+      "title": "ولې جلا جدول؟",
+      "text": "که د کورس نوم د هر زده‌کوونکي په قطار کې تکرار کړې، د نوم په بدلېدو باید سلګونه قطارونه سم کړې او کېدای شي یو پاتې شي. له بهرني کلید سره نوم یوازې یو ځای لیکل کېږي. په SQLite کې د قید د چلولو لپاره باید PRAGMA foreign_keys روښانه کړې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "PRAGMA foreign_keys = ON;",
+        "INSERT INTO enrollments VALUES (1, 99);",
+        "-- Error: FOREIGN KEY constraint failed (no course 99)"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د زده‌کوونکي او کورس اړیکه له کوم ډول ده؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "یو په یو",
+      "څو په څو",
+      "هېڅ اړیکه نه لري"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بهرنی کلید د بل جدول PRIMARY KEY ته اشاره کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "د زده‌کوونکي په هر قطار کې د کورس د نوم تکرار ترټولو ښه ډیزاین دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "د ستون په تعریف کې کومه کلمه د بهرني کلید د موخې جدول او ستون وايي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "REFERENCES",
+        "references"
+      ]
+    }
+  ]
+}

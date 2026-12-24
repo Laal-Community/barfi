@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور: پایگاه داده و SELECT",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "پایگاه داده (database)",
+        "مجموعهٔ منظم داده که برنامه‌ها آن را می‌خوانند و می‌نویسند"
+      ],
+      [
+        "SELECT",
+        "دستوری که ستون‌های خواسته‌شده را برمی‌گرداند"
+      ],
+      [
+        "WHERE",
+        "شرطی که می‌گوید کدام سطرها در نتیجه بیایند"
+      ],
+      [
+        "جدول، سطر و ستون",
+        "هر جدول دربارهٔ یک چیز است؛ هر سطر یک مورد و هر ستون یک ویژگی"
+      ],
+      [
+        "FROM",
+        "بخشی که می‌گوید داده از کدام جدول بیاید"
+      ],
+      [
+        "AND / OR",
+        "AND یعنی هر دو شرط درست، OR یعنی دست‌کم یکی"
+      ]
+    ],
+    "orderTitle": "قدم‌های «شرط ساده» را به ترتیب بچین.",
+    "order": [
+      "SELECT name FROM students WHERE city = 'Kabul';",
+      "SELECT name FROM students WHERE age >= 18;",
+      "SELECT name FROM students WHERE city = 'Herat' AND age > 18;"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "در جدول students، هر شاگرد چیست؟",
+      "options": [
+        "یک ستون",
+        "یک سطر",
+        "یک جدول جدا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "SQLite فقط یک فایل است و سرور جدا نمی‌خواهد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام ستون برای هر سطر یکتاست؟",
+      "options": [
+        "id",
+        "city",
+        "age"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام پرسش نام و شهر همهٔ شاگردها را می‌دهد؟",
+      "options": [
+        "SELECT name, city FROM students;",
+        "FROM students SELECT name;",
+        "GET name, city IN students;"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "در SQL، SELECT و select یک معنا دارند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "AS در SELECT چه می‌کند؟",
+      "options": [
+        "جدول را پاک می‌کند",
+        "به ستون نتیجه نام تازه می‌دهد",
+        "سطر تازه می‌سازد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام پرسش شاگردهای کابل را می‌دهد؟",
+      "options": [
+        "SELECT name FROM students IF city = Kabul;",
+        "SELECT Kabul FROM students;",
+        "SELECT name FROM students WHERE city = 'Kabul';"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "در LIKE، الگوی 'M%' نام‌هایی را می‌دهد که با M شروع می‌شوند.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "AND یعنی دست‌کم یکی از دو شرط درست باشد.",
+      "answer": false
+    }
+  ]
+}

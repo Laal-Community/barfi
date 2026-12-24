@@ -264,6 +264,32 @@
       "requires": [
         "intro"
       ]
+    },
+    {
+      "id": "sql",
+      "level": {
+        "fa": "متوسط",
+        "ps": "منځنی"
+      },
+      "title": {
+        "fa": "SQL و پایگاه داده",
+        "ps": "SQL او ډېټابېس"
+      },
+      "description": {
+        "fa": "پرسیدن از پایگاه داده با SQL: SELECT و WHERE، مرتب کردن و GROUP BY، ساختن جدول و تغییر داده، JOIN، پرسش درون پرسش، ایندکس، تراکنش، طراحی جدول، sqlite3 در Python و پرهیز از SQL injection.",
+        "ps": "له ډېټابېس څخه په SQL پوښتنه: SELECT او WHERE، ترتیبول او GROUP BY، د جدول جوړول او د ډېټا بدلول، JOIN، پوښتنه د پوښتنې دننه، انډکس، لېږد، د جدول ډیزاین، په Python کې sqlite3 او له SQL injection ډډه."
+      },
+      "units": [
+        "sql-01",
+        "sql-02",
+        "sql-03",
+        "sql-04",
+        "sql-05",
+        "sql-06"
+      ],
+      "requires": [
+        "intro"
+      ]
     }
   ],
   "units": [
@@ -1433,6 +1459,102 @@
         "git-undo",
         "git-stash-tags",
         "git-actions"
+      ]
+    },
+    {
+      "id": "sql-01",
+      "title": {
+        "fa": "پایگاه داده و SELECT",
+        "ps": "ډېټابېس او SELECT"
+      },
+      "description": {
+        "fa": "جدول و سطر و ستون، خواندن داده با SELECT، و فیلتر با WHERE.",
+        "ps": "جدول، قطار او ستون، په SELECT د ډېټا لوستل، او په WHERE فلټر."
+      },
+      "lessons": [
+        "sql-what-db",
+        "sql-select",
+        "sql-where"
+      ]
+    },
+    {
+      "id": "sql-02",
+      "title": {
+        "fa": "مرتب کردن و خلاصه کردن",
+        "ps": "ترتیبول او لنډول"
+      },
+      "description": {
+        "fa": "ORDER BY و LIMIT و DISTINCT، COUNT و AVG و MAX، و GROUP BY و HAVING.",
+        "ps": "ORDER BY، LIMIT او DISTINCT، COUNT، AVG او MAX، او GROUP BY او HAVING."
+      },
+      "lessons": [
+        "sql-order-limit",
+        "sql-aggregate",
+        "sql-group-by"
+      ]
+    },
+    {
+      "id": "sql-03",
+      "title": {
+        "fa": "ساختن و تغییر داده",
+        "ps": "د ډېټا جوړول او بدلول"
+      },
+      "description": {
+        "fa": "CREATE TABLE و نوع داده، INSERT و UPDATE و DELETE، و NULL و قیدها.",
+        "ps": "CREATE TABLE او د ډېټا ډول، INSERT، UPDATE او DELETE، او NULL او قیدونه."
+      },
+      "lessons": [
+        "sql-create-table",
+        "sql-insert-update",
+        "sql-null-constraints"
+      ]
+    },
+    {
+      "id": "sql-04",
+      "title": {
+        "fa": "چند جدول با هم",
+        "ps": "څو جدولونه یوځای"
+      },
+      "description": {
+        "fa": "کلید خارجی و رابطه‌ها، INNER JOIN، و LEFT JOIN برای پیدا کردن جاافتاده‌ها.",
+        "ps": "بهرنی کلید او اړیکې، INNER JOIN، او د پاتې شویو د موندلو لپاره LEFT JOIN."
+      },
+      "lessons": [
+        "sql-keys",
+        "sql-join",
+        "sql-left-join"
+      ]
+    },
+    {
+      "id": "sql-05",
+      "title": {
+        "fa": "SQL پیشرفته",
+        "ps": "پرمختللی SQL"
+      },
+      "description": {
+        "fa": "پرسش درون پرسش و WITH، ایندکس و سرعت، و تراکنش.",
+        "ps": "پوښتنه د پوښتنې دننه او WITH، انډکس او چټکتیا، او لېږد."
+      },
+      "lessons": [
+        "sql-subquery",
+        "sql-index",
+        "sql-transaction"
+      ]
+    },
+    {
+      "id": "sql-06",
+      "title": {
+        "fa": "SQL در برنامه",
+        "ps": "SQL په پروګرام کې"
+      },
+      "description": {
+        "fa": "طراحی جدول و نرمال‌سازی، sqlite3 در Python، و SQL injection و پرسش امن.",
+        "ps": "د جدول ډیزاین او نورمال کول، په Python کې sqlite3، او SQL injection او خوندي پوښتنه."
+      },
+      "lessons": [
+        "sql-design",
+        "sql-python",
+        "sql-injection"
       ]
     }
   ]

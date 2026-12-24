@@ -1,0 +1,85 @@
+{
+  "title": "GROUP BY و HAVING",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "GROUP BY سطرها را دسته می‌کند تا برای هر دسته جدا حساب کنی، مثلاً تعداد شاگرد هر شهر. HAVING دسته‌ها را فیلتر می‌کند.",
+  "concept": [
+    {
+      "emoji": "🗃️",
+      "term": "GROUP BY",
+      "meaning": "دسته کردن سطرهایی که یک مقدار مشترک دارند"
+    },
+    {
+      "emoji": "🚦",
+      "term": "HAVING",
+      "meaning": "شرط روی دسته‌ها، بعد از GROUP BY"
+    },
+    {
+      "emoji": "🧭",
+      "term": "ترتیب اجرا",
+      "meaning": "FROM، WHERE، GROUP BY، HAVING، SELECT، ORDER BY، LIMIT"
+    }
+  ],
+  "sections": [
+    {
+      "title": "برای هر شهر",
+      "text": "هر ستونی که در SELECT می‌آید و تابع جمعی نیست باید در GROUP BY هم باشد. این‌جا برای هر شهر یک سطر با تعداد شاگردهایش می‌گیریم.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT city, COUNT(*) AS n FROM students GROUP BY city ORDER BY n DESC;",
+        "-- Kabul    | 120",
+        "-- Herat    | 85",
+        "-- Kandahar | 40"
+      ]
+    },
+    {
+      "title": "WHERE یا HAVING؟",
+      "text": "WHERE سطرها را قبل از دسته کردن فیلتر می‌کند و HAVING دسته‌ها را بعد از آن. برای شرط روی COUNT یا AVG باید HAVING بنویسی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT city, AVG(age) FROM students",
+        "WHERE age >= 15",
+        "GROUP BY city",
+        "HAVING COUNT(*) >= 50;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "شرط COUNT(*) > 50 را کجا می‌نویسیم؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "WHERE",
+      "FROM",
+      "HAVING"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "WHERE قبل از دسته کردن و HAVING بعد از آن اجرا می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "در GROUP BY هر ستونی می‌تواند در SELECT بیاید، حتی اگر در GROUP BY نباشد و تابع جمعی هم نباشد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام بخش سطرها را بر اساس یک ستون دسته می‌کند؟ (GROUP ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "BY",
+        "GROUP BY",
+        "by"
+      ]
+    }
+  ]
+}

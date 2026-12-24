@@ -1,0 +1,82 @@
+{
+  "title": "SQL injection او خوندي پوښتنه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "که د کاروونکي متن نېغ پوښتنې ته ونښلوې، کاروونکی کولای شي خپل SQL امر وچلوي. تل له پارامتر کار واخله.",
+  "concept": [
+    {
+      "emoji": "💉",
+      "term": "SQL injection",
+      "meaning": "هغه برید چې په لاسوهل شوي متن پوښتنه بدلوي"
+    },
+    {
+      "emoji": "🧷",
+      "term": "پارامتري پوښتنه",
+      "meaning": "هغه پوښتنه چې ارزښتونه د SQL له متن جلا لېږي"
+    },
+    {
+      "emoji": "🔐",
+      "term": "لږترلږه لاسرسی",
+      "meaning": "د پروګرام د ډېټابېس کاروونکی یوازې اړینې اجازې ولري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "خطرناک کوډ",
+      "text": "که څوک د نوم پر ځای ' OR '1'='1 ولیکي، شرط تل سم کېږي او ټول کاروونکي راګرځي. له دې بدتر، د جدول د پاکولو امر هم لېږل کېدای شي. د کاروونکي له ننوت څخه د SQL جوړولو لپاره f-string یا + هېڅکله خوندي نه دي.",
+      "exampleTitle": "هېڅکله داسې مه لیکه",
+      "steps": [
+        "name = input(\"Name? \")          # user types:  ' OR '1'='1",
+        "sql = f\"SELECT * FROM users WHERE name = '{name}'\"",
+        "# SELECT * FROM users WHERE name = '' OR '1'='1'   -> every user!"
+      ]
+    },
+    {
+      "title": "خوندي کوډ",
+      "text": "له ? سره د کاروونکي متن یوازې ارزښت ګڼل کېږي، نه د امر برخه. دا کار په ټولو ژبو کې شته (prepared statement). پټنومونه هم هېڅکله ساده مه ساته؛ hash یې کړه.",
+      "exampleTitle": "تل داسې",
+      "steps": [
+        "con.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+        "# the input is data, never SQL"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه طریقه د SQL injection مخه نیسي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "په f-string د SQL جوړول",
+      "له ? سره پارامتري پوښتنه",
+      "په + د متن نښلول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د کاروونکي له ننوت څخه په f-string د SQL جوړول خوندي دي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د پروګرام د ډېټابېس کاروونکی یوازې اړینې اجازې ولري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په پروګرام‌لیکنې ژبو کې د پارامتري پوښتنې بل نوم: prepared ...",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "statement",
+        "statements",
+        "prepared statement"
+      ]
+    }
+  ]
+}

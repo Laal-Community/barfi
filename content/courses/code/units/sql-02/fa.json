@@ -1,0 +1,111 @@
+{
+  "review": {
+    "title": "مرور: مرتب کردن و خلاصه کردن",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "ORDER BY",
+        "مرتب کردن نتیجه؛ ASC کوچک به بزرگ و DESC بزرگ به کوچک"
+      ],
+      [
+        "COUNT",
+        "شمردن سطرها؛ COUNT(*) همه، COUNT(ستون) فقط غیر خالی‌ها"
+      ],
+      [
+        "GROUP BY",
+        "دسته کردن سطرهایی که یک مقدار مشترک دارند"
+      ],
+      [
+        "LIMIT",
+        "فقط چند سطر اول نتیجه را برمی‌گرداند"
+      ],
+      [
+        "AVG / SUM",
+        "میانگین و جمع یک ستون عددی"
+      ],
+      [
+        "HAVING",
+        "شرط روی دسته‌ها، بعد از GROUP BY"
+      ]
+    ],
+    "orderTitle": "قدم‌های «برای هر شهر» را به ترتیب بچین.",
+    "order": [
+      "SELECT city, COUNT(*) AS n FROM students GROUP BY city ORDER BY n DESC;",
+      "-- Kabul    | 120",
+      "-- Herat    | 85",
+      "-- Kandahar | 40"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "برای مرتب کردن از بزرگ به کوچک کدام را می‌نویسیم؟",
+      "options": [
+        "DESC",
+        "ASC",
+        "LIMIT"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "DISTINCT مقدارهای تکراری را برمی‌دارد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "SELECT name FROM students ORDER BY age DESC LIMIT 1; چه می‌دهد؟",
+      "options": [
+        "نام کوچک‌ترین شاگرد",
+        "همهٔ نام‌ها",
+        "نام بزرگ‌ترین شاگرد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام تابع میانگین می‌دهد؟",
+      "options": [
+        "SUM",
+        "COUNT",
+        "AVG"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "تابع‌های جمعی مقدارهای NULL را حساب نمی‌کنند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "COUNT(*) چه می‌شمارد؟",
+      "options": [
+        "فقط ستون id",
+        "همهٔ سطرها",
+        "فقط سطرهای خالی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "شرط COUNT(*) > 50 را کجا می‌نویسیم؟",
+      "options": [
+        "WHERE",
+        "FROM",
+        "HAVING"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "WHERE قبل از دسته کردن و HAVING بعد از آن اجرا می‌شود.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "در GROUP BY هر ستونی می‌تواند در SELECT بیاید، حتی اگر در GROUP BY نباشد و تابع جمعی هم نباشد.",
+      "answer": false
+    }
+  ]
+}

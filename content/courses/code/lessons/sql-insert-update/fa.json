@@ -1,0 +1,89 @@
+{
+  "title": "INSERT، UPDATE و DELETE",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "INSERT سطر تازه می‌گذارد، UPDATE سطر را عوض می‌کند و DELETE پاکش می‌کند. با UPDATE و DELETE همیشه WHERE بنویس.",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "INSERT INTO",
+      "meaning": "گذاشتن یک یا چند سطر تازه در جدول"
+    },
+    {
+      "emoji": "✏️",
+      "term": "UPDATE ... SET",
+      "meaning": "عوض کردن مقدار ستون‌ها در سطرهایی که شرط را دارند"
+    },
+    {
+      "emoji": "🗑️",
+      "term": "DELETE FROM",
+      "meaning": "پاک کردن سطرهایی که شرط را دارند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سطر تازه",
+      "text": "نام ستون‌ها را بنویس و مقدارها را به همان ترتیب بده. id را ننویس تا خودش ساخته شود. با یک INSERT می‌شود چند سطر گذاشت.",
+      "exampleTitle": "کد",
+      "steps": [
+        "INSERT INTO students (name, city, age) VALUES ('Sahar', 'Mazar', 16);",
+        "INSERT INTO students (name, city, age) VALUES",
+        "  ('Nabi', 'Kabul', 18),",
+        "  ('Laila', 'Bamyan', 17);"
+      ]
+    },
+    {
+      "title": "عوض کردن و پاک کردن",
+      "text": "UPDATE یا DELETE بدون WHERE روی همهٔ سطرها اثر می‌گذارد؛ این یکی از خطرناک‌ترین اشتباه‌هاست. اول همان WHERE را با SELECT امتحان کن تا ببینی کدام سطرها عوض می‌شوند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT * FROM students WHERE id = 2;      -- check first",
+        "UPDATE students SET city = 'Kabul' WHERE id = 2;",
+        "DELETE FROM students WHERE id = 7;",
+        "-- DELETE FROM students;   <- deletes every row!"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "UPDATE بدون WHERE چه می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "همهٔ سطرها را عوض می‌کند",
+      "هیچ کاری نمی‌کند",
+      "فقط سطر اول را عوض می‌کند"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بهتر است قبل از DELETE همان شرط را با SELECT امتحان کنیم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور سطر تازه می‌گذارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "INSERT INTO",
+        "UPDATE",
+        "DELETE FROM"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "در UPDATE بعد از نام جدول کدام کلمه مقدار تازه را می‌گوید؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "SET",
+        "set"
+      ]
+    }
+  ]
+}

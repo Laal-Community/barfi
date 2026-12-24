@@ -1,0 +1,87 @@
+{
+  "title": "SELECT: خواندن داده",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با SELECT می‌گویی کدام ستون‌ها را می‌خواهی و با FROM از کدام جدول.",
+  "concept": [
+    {
+      "emoji": "🔎",
+      "term": "SELECT",
+      "meaning": "دستوری که ستون‌های خواسته‌شده را برمی‌گرداند"
+    },
+    {
+      "emoji": "📂",
+      "term": "FROM",
+      "meaning": "بخشی که می‌گوید داده از کدام جدول بیاید"
+    },
+    {
+      "emoji": "✳️",
+      "term": "SELECT *",
+      "meaning": "گرفتن همهٔ ستون‌ها؛ برای دیدن سریع خوب است، در برنامه کمتر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "اولین پرسش",
+      "text": "هر پرسش SQL با ; تمام می‌شود. نام ستون‌ها را با ویرگول جدا کن. کلمه‌های SQL را معمولاً با حروف بزرگ می‌نویسند تا خوانا باشد، اما بزرگ و کوچک فرقی نمی‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT name, city FROM students;",
+        "-- name   | city",
+        "-- Zahra  | Kabul",
+        "-- Ahmad  | Herat"
+      ]
+    },
+    {
+      "title": "نام تازه و حساب",
+      "text": "با AS به ستون نتیجه نام تازه بده. در SELECT می‌شود حساب هم کرد، مثلاً سن سال بعد. -- یادداشت است و اجرا نمی‌شود.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT name, age + 1 AS next_year FROM students;",
+        "-- name  | next_year",
+        "-- Zahra | 18"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام پرسش نام و شهر همهٔ شاگردها را می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "SELECT name, city FROM students;",
+      "FROM students SELECT name;",
+      "GET name, city IN students;"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در SQL، SELECT و select یک معنا دارند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "AS در SELECT چه می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "جدول را پاک می‌کند",
+        "به ستون نتیجه نام تازه می‌دهد",
+        "سطر تازه می‌سازد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "یادداشت یک‌خطی در SQL با چه شروع می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "--"
+      ]
+    }
+  ]
+}

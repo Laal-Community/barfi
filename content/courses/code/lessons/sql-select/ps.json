@@ -1,0 +1,87 @@
+{
+  "title": "SELECT: د ډېټا لوستل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په SELECT وايې چې کوم ستونونه غواړې او په FROM له کوم جدول څخه.",
+  "concept": [
+    {
+      "emoji": "🔎",
+      "term": "SELECT",
+      "meaning": "هغه امر چې غوښتل شوي ستونونه راګرځوي"
+    },
+    {
+      "emoji": "📂",
+      "term": "FROM",
+      "meaning": "هغه برخه چې وايي ډېټا له کوم جدول څخه راشي"
+    },
+    {
+      "emoji": "✳️",
+      "term": "SELECT *",
+      "meaning": "د ټولو ستونونو اخیستل؛ د چټکې کتنې لپاره ښه دی، په پروګرام کې لږ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لومړۍ پوښتنه",
+      "text": "هره SQL پوښتنه په ; پای ته رسېږي. د ستونونو نومونه په کامه جلا کړه. د SQL کلمې معمولاً په لویو تورو لیکل کېږي څو د لوستلو وړ وي، خو لوی او کوچني توپیر نه کوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name, city FROM students;",
+        "-- name   | city",
+        "-- Zahra  | Kabul",
+        "-- Ahmad  | Herat"
+      ]
+    },
+    {
+      "title": "نوی نوم او حساب",
+      "text": "په AS د پایلې ستون ته نوی نوم ورکړه. په SELECT کې حساب هم کېدای شي، د بېلګې په توګه د راتلونکي کال عمر. -- یادښت دی او نه چلېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name, age + 1 AS next_year FROM students;",
+        "-- name  | next_year",
+        "-- Zahra | 18"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه پوښتنه د ټولو زده‌کوونکو نوم او ښار ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "SELECT name, city FROM students;",
+      "FROM students SELECT name;",
+      "GET name, city IN students;"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په SQL کې SELECT او select یوه مانا لري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په SELECT کې AS څه کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "جدول پاکوي",
+        "د پایلې ستون ته نوی نوم ورکوي",
+        "نوی قطار جوړوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "په SQL کې یوکرښیز یادښت په څه پیلېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "--"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "WHERE: فلټر کول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په WHERE یوازې هغه قطارونه واخله چې شرط لري. په AND، OR، IN، BETWEEN او LIKE دقیق شرطونه ولیکه.",
+  "concept": [
+    {
+      "emoji": "🧹",
+      "term": "WHERE",
+      "meaning": "هغه شرط چې وايي کوم قطارونه په پایله کې راشي"
+    },
+    {
+      "emoji": "🔗",
+      "term": "AND / OR",
+      "meaning": "AND یعنې دواړه شرطونه سم، OR یعنې لږ تر لږه یو"
+    },
+    {
+      "emoji": "🔤",
+      "term": "LIKE",
+      "meaning": "د متن لټون له بڼې سره؛ % یعنې هر څو توري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ساده شرط",
+      "text": "متن په '' کې کېږده او شمېره پرته له هغو. د پرتلې لپاره =، <>، <، >، <= او >= لرو.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name FROM students WHERE city = 'Kabul';",
+        "SELECT name FROM students WHERE age >= 18;",
+        "SELECT name FROM students WHERE city = 'Herat' AND age > 18;"
+      ]
+    },
+    {
+      "title": "IN، BETWEEN او LIKE",
+      "text": "IN د څو ارزښتونو لپاره، BETWEEN د یوې بازې لپاره (دواړه سرونه یې هم حسابېږي) او LIKE د متن د بڼې لپاره. 'M%' یعنې هر نوم چې په M پیل شي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name FROM students WHERE city IN ('Kabul', 'Herat');",
+        "SELECT name FROM students WHERE age BETWEEN 17 AND 19;",
+        "SELECT name FROM students WHERE name LIKE 'M%';"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه پوښتنه د کابل زده‌کوونکي ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "SELECT name FROM students IF city = Kabul;",
+      "SELECT Kabul FROM students;",
+      "SELECT name FROM students WHERE city = 'Kabul';"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په LIKE کې د 'M%' بڼه هغه نومونه ورکوي چې په M پیلېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "AND یعنې لږ تر لږه یو له دوو شرطونو سم وي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلمه د یوې بازې لکه ۱۷ تر ۱۹ لپاره کارېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "BETWEEN",
+        "between"
+      ]
+    }
+  ]
+}

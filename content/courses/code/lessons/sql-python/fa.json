@@ -1,0 +1,89 @@
+{
+  "title": "SQL در Python با sqlite3",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "کتابخانهٔ sqlite3 همراه Python است. با آن پایگاه داده را باز کن، پرسش اجرا کن و نتیجه را در برنامه‌ات به کار ببر.",
+  "concept": [
+    {
+      "emoji": "🐍",
+      "term": "sqlite3",
+      "meaning": "کتابخانهٔ داخلی Python برای کار با پایگاه دادهٔ SQLite"
+    },
+    {
+      "emoji": "🔌",
+      "term": "اتصال (connection)",
+      "meaning": "شیئی که پایگاه داده را باز نگه می‌دارد"
+    },
+    {
+      "emoji": "❓",
+      "term": "پارامتر ?",
+      "meaning": "جای خالی در پرسش که مقدارش جدا داده می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "خواندن",
+      "text": "connect فایل پایگاه داده را باز می‌کند (اگر نباشد می‌سازد). execute پرسش را اجرا می‌کند و fetchall همهٔ سطرها را به شکل فهرستی از tuple برمی‌گرداند. with اتصال را مرتب نگه می‌دارد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import sqlite3",
+        "con = sqlite3.connect(\"school.db\")",
+        "rows = con.execute(\"SELECT name, age FROM students WHERE age >= ?\", (18,)).fetchall()",
+        "for name, age in rows:",
+        "    print(name, age)"
+      ]
+    },
+    {
+      "title": "نوشتن",
+      "text": "برای INSERT و UPDATE مقدارها را با ? و یک tuple بده، نه با چسباندن متن. بعد commit بزن؛ بدون commit تغییرها ذخیره نمی‌شوند. with con: خودش در پایان commit یا در خطا rollback می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "with con:",
+        "    con.execute(\"INSERT INTO students (name, city, age) VALUES (?, ?, ?)\",",
+        "                (\"Sahar\", \"Mazar\", 16))",
+        "con.close()"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "بدون commit چه اتفاقی برای INSERT می‌افتد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "دو بار ذخیره می‌شود",
+      "جدول پاک می‌شود",
+      "تغییر ذخیره نمی‌شود"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کتابخانهٔ sqlite3 همراه خود Python است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "fetchall() چه برمی‌گرداند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "فقط یک عدد",
+        "فهرستی از سطرها به شکل tuple",
+        "نام جدول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "در sqlite3 جای خالی مقدار در پرسش با چه نشانه‌ای نوشته می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "?"
+      ]
+    }
+  ]
+}

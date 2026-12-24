@@ -1,0 +1,86 @@
+{
+  "title": "شمردن و حساب: COUNT، SUM، AVG",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "تابع‌های جمعی چند سطر را به یک عدد تبدیل می‌کنند: چند شاگرد؟ میانگین سن؟ بیشترین نمره؟",
+  "concept": [
+    {
+      "emoji": "🔢",
+      "term": "COUNT",
+      "meaning": "شمردن سطرها؛ COUNT(*) همه، COUNT(ستون) فقط غیر خالی‌ها"
+    },
+    {
+      "emoji": "➗",
+      "term": "AVG / SUM",
+      "meaning": "میانگین و جمع یک ستون عددی"
+    },
+    {
+      "emoji": "📈",
+      "term": "MIN / MAX",
+      "meaning": "کوچک‌ترین و بزرگ‌ترین مقدار یک ستون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک عدد از کل جدول",
+      "text": "COUNT(*) تعداد همهٔ سطرها را می‌دهد. با WHERE اول سطرها فیلتر و بعد شمرده می‌شوند. ROUND عدد را گرد می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT COUNT(*) FROM students;",
+        "SELECT COUNT(*) FROM students WHERE city = 'Kabul';",
+        "SELECT ROUND(AVG(age), 1) AS avg_age FROM students;"
+      ]
+    },
+    {
+      "title": "نمره‌ها",
+      "text": "در جدول scores هر سطر نمرهٔ یک شاگرد در یک امتحان است. MAX بیشترین نمره، MIN کمترین و SUM جمع را می‌دهد. تابع‌های جمعی مقدارهای خالی (NULL) را حساب نمی‌کنند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT MAX(score), MIN(score), SUM(score) FROM scores;",
+        "-- 98 | 41 | 1730"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام تابع میانگین می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "SUM",
+      "COUNT",
+      "AVG"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "تابع‌های جمعی مقدارهای NULL را حساب نمی‌کنند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "COUNT(*) چه می‌شمارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "فقط ستون id",
+        "همهٔ سطرها",
+        "فقط سطرهای خالی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع بزرگ‌ترین مقدار را می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "MAX",
+        "max"
+      ]
+    }
+  ]
+}

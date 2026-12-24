@@ -1,0 +1,88 @@
+{
+  "title": "لېږد (transaction): ټول یا هېڅ",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "لېږد څو بدلونونه یوځای کوي: یا ټول یوځای ثبتېږي یا هېڅ یو. لکه له یوه حساب څخه بل حساب ته د پیسو لېږد.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "لېږد (transaction)",
+      "meaning": "د امرونو یوه ډله چې یوځای ثبت یا یوځای لغوه کېږي"
+    },
+    {
+      "emoji": "✅",
+      "term": "COMMIT",
+      "meaning": "د لېږد د ټولو بدلونونو وروستی ثبت"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "ROLLBACK",
+      "meaning": "د لېږد د ټولو بدلونونو لغوه او مخکني حالت ته ستنېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د پیسو لېږد",
+      "text": "که له لومړي حساب د کمولو وروسته برېښنا لاړه شي او دوهم حساب ته ور زیات نه شي، پیسې ورکېږي. له BEGIN او COMMIT سره دواړه بدلونونه یوځای ثبتېږي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "BEGIN;",
+        "UPDATE accounts SET balance = balance - 500 WHERE id = 1;",
+        "UPDATE accounts SET balance = balance + 500 WHERE id = 2;",
+        "COMMIT;"
+      ]
+    },
+    {
+      "title": "کله چې یو څه خراب شي",
+      "text": "که د لېږد په منځ کې دې تېروتنه ولیده، ROLLBACK هر څه د BEGIN مخکې حالت ته ستنوي. ښه ډېټابېسونه ACID دي: لېږد بشپړ (Atomic)، سمون‌خوړونکی، له نورو جلا او تلپاتې دی.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "BEGIN;",
+        "DELETE FROM students WHERE city = 'Kabull';   -- typo, 0 rows",
+        "ROLLBACK;                                      -- nothing changed"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "ROLLBACK څه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "د لېږد ټول بدلونونه لغوه کوي",
+      "بدلونونه وروستی ثبتوي",
+      "نوی جدول جوړوي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په لېږد کې یا ټول بدلونونه ثبتېږي یا هېڅ یو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په ACID کې د A توری څه مانا لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "Average",
+        "Atomic",
+        "Alias"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر د لېږد بدلونونه وروستي ثبتوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "COMMIT",
+        "commit"
+      ]
+    }
+  ]
+}

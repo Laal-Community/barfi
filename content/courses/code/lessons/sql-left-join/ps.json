@@ -1,0 +1,84 @@
+{
+  "title": "LEFT JOIN او د پاتې شویو موندل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "LEFT JOIN د کیڼ جدول ټول قطارونه ساتي، که څه هم په ښي جدول کې جوړه ونه لري. دا د پاتې شویو شیانو د موندلو لار ده.",
+  "concept": [
+    {
+      "emoji": "⬅️",
+      "term": "LEFT JOIN",
+      "meaning": "د کیڼ جدول ټول قطارونه، له ښي جوړې سره که وي"
+    },
+    {
+      "emoji": "🕳️",
+      "term": "تش ځای NULL",
+      "meaning": "کله چې جوړه نه وي، د ښي جدول ستونونه NULL کېږي"
+    },
+    {
+      "emoji": "🔍",
+      "term": "د بې‌جوړو موندل",
+      "meaning": "LEFT JOIN له WHERE ... IS NULL سره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ټول، حتی بې‌کورسه",
+      "text": "له INNER JOIN سره هغه زده‌کوونکی چې هېڅ کورس نه لري په پایله کې نه راځي. له LEFT JOIN سره راځي او د کورس ستون یې NULL وي. COUNT(e.course_id) د هغه لپاره صفر ورکوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT s.name, COUNT(e.course_id) AS courses",
+        "FROM students s",
+        "LEFT JOIN enrollments e ON e.student_id = s.id",
+        "GROUP BY s.id;"
+      ]
+    },
+    {
+      "title": "چا نوم نه دی لیکلی؟",
+      "text": "د هغو زده‌کوونکو د موندلو لپاره چې په هېڅ کورس کې نه دي، LEFT JOIN ووهه او یوازې هغه قطارونه وساته چې ښي خوا یې NULL وي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT s.name",
+        "FROM students s",
+        "LEFT JOIN enrollments e ON e.student_id = s.id",
+        "WHERE e.student_id IS NULL;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د ټولو زده‌کوونکو د لیدو لپاره، حتی بې‌کورسه، کوم لیکو؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "INNER JOIN",
+      "DISTINCT",
+      "LEFT JOIN"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په LEFT JOIN کې کله چې جوړه نه وي، د ښي جدول ستونونه NULL کېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "INNER JOIN بې‌کورسه زده‌کوونکي هم ښيي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "د بې‌جوړو د موندلو لپاره له LEFT JOIN وروسته کوم شرط لیکو؟ (WHERE ستون IS ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "NULL",
+        "null"
+      ]
+    }
+  ]
+}

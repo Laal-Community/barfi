@@ -1,0 +1,91 @@
+{
+  "title": "د جدول جوړول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په CREATE TABLE نوی جدول جوړ کړه: د هر ستون نوم، د ډېټا ډول یې او اصلي کلید.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "CREATE TABLE",
+      "meaning": "د نوي جدول له ستونونو سره د جوړولو امر"
+    },
+    {
+      "emoji": "🔤",
+      "term": "د ډېټا ډول",
+      "meaning": "INTEGER د بشپړې شمېرې لپاره، TEXT د متن لپاره، REAL د اعشاري شمېرې لپاره"
+    },
+    {
+      "emoji": "🔑",
+      "term": "PRIMARY KEY",
+      "meaning": "هغه ستون چې هر قطار په ځانګړي ډول ټاکي، معمولاً id"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د students جدول",
+      "text": "په SQLite کې INTEGER PRIMARY KEY پخپله د هر نوي قطار لپاره راتلونکې شمېره ږدي. د جدول او ستون نوم کوچنی او انګرېزي ولیکه او د تشې پر ځای _ کېږده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "CREATE TABLE students (",
+        "  id    INTEGER PRIMARY KEY,",
+        "  name  TEXT NOT NULL,",
+        "  city  TEXT,",
+        "  age   INTEGER",
+        ");"
+      ]
+    },
+    {
+      "title": "د جدول بدلول او پاکول",
+      "text": "ALTER TABLE یو نوی ستون ورزیاتوي. DROP TABLE ټول جدول او ټوله ډېټا یې د تل لپاره پاکوي؛ مخکې یې بېک‌اپ واخله. IF NOT EXISTS د تېروتنې مخه نیسي کله چې جدول له مخکې شته.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "CREATE TABLE IF NOT EXISTS courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL);",
+        "ALTER TABLE students ADD COLUMN phone TEXT;",
+        "DROP TABLE old_logs;   -- gone forever"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د نوم د ستون لپاره کوم ډول مناسب دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "INTEGER",
+      "REAL",
+      "TEXT"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "DROP TABLE جدول او ډېټا یې د تل لپاره پاکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر موجود جدول ته نوی ستون ورزیاتوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "ALTER TABLE ... ADD COLUMN",
+        "DROP TABLE",
+        "SELECT *"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه ستون چې هر قطار په ځانګړي ډول ټاکي څه نومېږي؟ (PRIMARY ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "KEY",
+        "PRIMARY KEY",
+        "key"
+      ]
+    }
+  ]
+}

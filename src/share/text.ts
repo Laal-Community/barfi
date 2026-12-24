@@ -56,7 +56,7 @@ export function formatRange(start: string, end: string, lang: CardLang): string 
 const COURSE_EN: Record<string, string> = { code: "Software Engineering", en: "English", de: "German", tr: "Turkish" };
 const LEVEL_EN: Record<string, string> = { "مقدماتی": "Basics", "متوسط": "Intermediate", "پیشرفته": "Advanced",
   // Software engineering sub-courses (their Dari titles)
-  "مقدمهٔ برنامه‌نویسی": "Foundations", "وب": "Web", "Python": "Python", "ساختار داده": "Data Structures", "الگوریتم": "Algorithms", "علم داده": "Data Science", "دسترسی‌پذیری": "Accessibility", "SEO": "SEO", "Git و GitHub": "Git and GitHub" };
+  "مقدمهٔ برنامه‌نویسی": "Foundations", "وب": "Web", "Python": "Python", "ساختار داده": "Data Structures", "الگوریتم": "Algorithms", "علم داده": "Data Science", "دسترسی‌پذیری": "Accessibility", "SEO": "SEO", "Git و GitHub": "Git and GitHub", "SQL و پایگاه داده": "SQL and Databases" };
 export const courseNameEn = (course: string) => COURSE_EN[course] ?? "Barfi";
 /** "Python Basics", "English A1", "German B1". `levelFa` is the level's Dari name (or a CEFR code). */
 export const trackNameEn = (course: string, levelFa: string) => `${courseNameEn(course)} ${LEVEL_EN[levelFa] ?? levelFa}`.trim();

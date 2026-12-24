@@ -1,0 +1,84 @@
+{
+  "title": "کلید خارجی و رابطه‌ها",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "دادهٔ هر چیز را در جدول خودش بگذار و جدول‌ها را با کلید خارجی (FOREIGN KEY) به هم وصل کن.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "FOREIGN KEY",
+      "meaning": "ستونی که به PRIMARY KEY جدول دیگر اشاره می‌کند"
+    },
+    {
+      "emoji": "1️⃣",
+      "term": "یک به چند",
+      "meaning": "یک سطر در جدول اول با چند سطر در جدول دوم، مثل یک معلم و چند صنف"
+    },
+    {
+      "emoji": "🔀",
+      "term": "چند به چند",
+      "meaning": "رابطه‌ای که با جدول واسط ساخته می‌شود، مثل شاگرد و دوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جدول واسط",
+      "text": "هر شاگرد چند دوره می‌گیرد و هر دوره چند شاگرد دارد. جدول enrollments برای هر ثبت‌نام یک سطر دارد با student_id و course_id که هر کدام به جدول خودش اشاره می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "CREATE TABLE enrollments (",
+        "  student_id INTEGER REFERENCES students(id),",
+        "  course_id  INTEGER REFERENCES courses(id),",
+        "  PRIMARY KEY (student_id, course_id)",
+        ");"
+      ]
+    },
+    {
+      "title": "چرا جدول جدا؟",
+      "text": "اگر نام دوره را در هر سطر شاگرد تکرار کنی، با عوض شدن نام باید صدها سطر را درست کنی و ممکن است یکی جا بماند. با کلید خارجی نام فقط یک جا نوشته می‌شود. در SQLite برای اجرای قید باید PRAGMA foreign_keys را روشن کنی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "PRAGMA foreign_keys = ON;",
+        "INSERT INTO enrollments VALUES (1, 99);",
+        "-- Error: FOREIGN KEY constraint failed (no course 99)"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "رابطهٔ شاگرد و دوره از چه نوعی است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "یک به یک",
+      "چند به چند",
+      "هیچ رابطه‌ای ندارند"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کلید خارجی به PRIMARY KEY جدول دیگر اشاره می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "تکرار نام دوره در هر سطر شاگرد بهترین طراحی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "در تعریف ستون، کدام کلمه جدول و ستون مقصد کلید خارجی را می‌گوید؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "REFERENCES",
+        "references"
+      ]
+    }
+  ]
+}

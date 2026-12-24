@@ -1,0 +1,90 @@
+{
+  "title": "NULL و قیدها",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "NULL یعنی «مقدار نامعلوم». قیدهایی مثل NOT NULL، UNIQUE، DEFAULT و CHECK جلوی دادهٔ غلط را می‌گیرند.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "NULL",
+      "meaning": "نبودن مقدار؛ نه صفر است نه متن خالی"
+    },
+    {
+      "emoji": "🛡️",
+      "term": "قید (constraint)",
+      "meaning": "قاعده‌ای روی ستون که دادهٔ نادرست را رد می‌کند"
+    },
+    {
+      "emoji": "🥇",
+      "term": "UNIQUE",
+      "meaning": "قیدی که نمی‌گذارد دو سطر یک مقدار داشته باشند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کار با NULL",
+      "text": "NULL را با = نمی‌شود مقایسه کرد؛ IS NULL و IS NOT NULL بنویس. COALESCE به جای NULL یک مقدار پیش‌فرض نشان می‌دهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT name FROM students WHERE phone IS NULL;",
+        "SELECT name FROM students WHERE phone = NULL;   -- always empty: wrong",
+        "SELECT name, COALESCE(phone, 'no phone') FROM students;"
+      ]
+    },
+    {
+      "title": "قیدها هنگام ساختن جدول",
+      "text": "NOT NULL یعنی این ستون نباید خالی بماند، UNIQUE یعنی تکراری نباشد، DEFAULT مقدار پیش‌فرض می‌دهد و CHECK یک شرط می‌گذارد. پایگاه داده INSERT نادرست را با خطا رد می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "CREATE TABLE users (",
+        "  id      INTEGER PRIMARY KEY,",
+        "  email   TEXT NOT NULL UNIQUE,",
+        "  age     INTEGER CHECK (age >= 0),",
+        "  country TEXT DEFAULT 'AF'",
+        ");"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام شرط شاگردهای بدون تلفن را درست پیدا می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "WHERE phone = NULL",
+      "WHERE phone = 0",
+      "WHERE phone IS NULL"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "NULL همان عدد صفر است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام قید نمی‌گذارد دو کاربر یک ایمیل داشته باشند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "DEFAULT",
+        "CHECK",
+        "UNIQUE"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع به جای NULL مقدار پیش‌فرض نشان می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "COALESCE",
+        "coalesce"
+      ]
+    }
+  ]
+}

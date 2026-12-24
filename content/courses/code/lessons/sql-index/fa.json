@@ -1,0 +1,83 @@
+{
+  "title": "ایندکس و سرعت",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "ایندکس مثل فهرست آخر کتاب است: پایگاه داده بدون خواندن همهٔ سطرها جای داده را پیدا می‌کند.",
+  "concept": [
+    {
+      "emoji": "📇",
+      "term": "ایندکس (index)",
+      "meaning": "ساختاری کنار جدول که جست‌وجو روی یک ستون را سریع می‌کند"
+    },
+    {
+      "emoji": "🐌",
+      "term": "پیمایش کامل (full scan)",
+      "meaning": "خواندن همهٔ سطرهای جدول برای پیدا کردن چند سطر"
+    },
+    {
+      "emoji": "🩺",
+      "term": "EXPLAIN QUERY PLAN",
+      "meaning": "نشان می‌دهد پایگاه داده پرسش را چطور اجرا می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ساختن ایندکس",
+      "text": "روی ستون‌هایی ایندکس بساز که زیاد در WHERE یا JOIN می‌آیند. PRIMARY KEY خودش ایندکس دارد. با EXPLAIN QUERY PLAN ببین پایگاه داده از ایندکس استفاده می‌کند یا همهٔ جدول را می‌خواند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "EXPLAIN QUERY PLAN SELECT * FROM students WHERE city = 'Kabul';",
+        "-- SCAN students              <- reads every row",
+        "CREATE INDEX idx_students_city ON students(city);",
+        "-- SEARCH students USING INDEX idx_students_city (city=?)"
+      ]
+    },
+    {
+      "title": "ایندکس رایگان نیست",
+      "text": "هر ایندکس جا می‌گیرد و INSERT و UPDATE را کمی کندتر می‌کند، چون ایندکس هم باید به‌روز شود. پس فقط برای پرسش‌هایی بساز که واقعاً کند و پرتکرارند. LIKE '%abc' که با % شروع شود از ایندکس معمولی استفاده نمی‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "CREATE INDEX idx_enroll_course ON enrollments(course_id);   -- used by JOIN",
+        "DROP INDEX idx_unused;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "ایندکس روی کدام ستون بیشتر کمک می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "ستونی که هیچ‌وقت خوانده نمی‌شود",
+      "ستونی که همیشه NULL است",
+      "ستونی که زیاد در WHERE می‌آید"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هر ایندکس INSERT و UPDATE را کمی کندتر می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "PRIMARY KEY هیچ ایندکسی ندارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور ایندکس تازه می‌سازد؟ (CREATE ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "INDEX",
+        "CREATE INDEX",
+        "index"
+      ]
+    }
+  ]
+}

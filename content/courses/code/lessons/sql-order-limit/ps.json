@@ -1,0 +1,86 @@
+{
+  "title": "ORDER BY، LIMIT او DISTINCT",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "پایله په ORDER BY ترتیب کړه، په LIMIT یې شمېر کم کړه او په DISTINCT تکراري وباسه.",
+  "concept": [
+    {
+      "emoji": "↕️",
+      "term": "ORDER BY",
+      "meaning": "د پایلې ترتیب؛ ASC له کوچني نه لوی ته او DESC له لوی نه کوچني ته"
+    },
+    {
+      "emoji": "✂️",
+      "term": "LIMIT",
+      "meaning": "د پایلې یوازې لومړي څو قطارونه راګرځوي"
+    },
+    {
+      "emoji": "🧬",
+      "term": "DISTINCT",
+      "meaning": "یوازې نه تکراري ارزښتونه ښيي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ترتیبول",
+      "text": "ORDER BY له WHERE وروسته راځي. اصلي حالت ASC دی. کېدای شي د څو ستونونو له مخې ترتیب شي: لومړی ښار، بیا عمر له لوی نه کوچني ته.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name, age FROM students ORDER BY age DESC;",
+        "SELECT name, city, age FROM students ORDER BY city, age DESC;"
+      ]
+    },
+    {
+      "title": "لومړني څو او نه تکراري",
+      "text": "LIMIT 3 لومړي درې قطارونه ورکوي؛ له ORDER BY سره مانا پیدا کوي، د بېلګې په توګه درې مشر زده‌کوونکي. OFFSET لومړي څو قطارونه پرېږدي او د پاڼه‌بندۍ لپاره ښه دی. DISTINCT city د ښارونو لړلیک پرته له تکراره ورکوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "SELECT name FROM students ORDER BY age DESC LIMIT 3;",
+        "SELECT name FROM students ORDER BY id LIMIT 10 OFFSET 20;",
+        "SELECT DISTINCT city FROM students;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "له لوی نه کوچني ته د ترتیب لپاره کوم لیکو؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "DESC",
+      "ASC",
+      "LIMIT"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "DISTINCT تکراري ارزښتونه لرې کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "SELECT name FROM students ORDER BY age DESC LIMIT 1; څه ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د ترټولو کشر زده‌کوونکي نوم",
+        "ټول نومونه",
+        "د ترټولو مشر زده‌کوونکي نوم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلمه لومړي څو قطارونه پرېږدي او د پاڼه‌بندۍ لپاره ده؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "OFFSET",
+        "offset"
+      ]
+    }
+  ]
+}

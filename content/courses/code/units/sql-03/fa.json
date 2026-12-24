@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: ساختن و تغییر داده",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "CREATE TABLE",
+        "دستور ساختن جدول تازه با ستون‌هایش"
+      ],
+      [
+        "INSERT INTO",
+        "گذاشتن یک یا چند سطر تازه در جدول"
+      ],
+      [
+        "NULL",
+        "نبودن مقدار؛ نه صفر است نه متن خالی"
+      ],
+      [
+        "نوع داده",
+        "INTEGER برای عدد صحیح، TEXT برای متن، REAL برای عدد اعشاری"
+      ],
+      [
+        "UPDATE ... SET",
+        "عوض کردن مقدار ستون‌ها در سطرهایی که شرط را دارند"
+      ],
+      [
+        "قید (constraint)",
+        "قاعده‌ای روی ستون که دادهٔ نادرست را رد می‌کند"
+      ]
+    ],
+    "orderTitle": "قدم‌های «کار با NULL» را به ترتیب بچین.",
+    "order": [
+      "SELECT name FROM students WHERE phone IS NULL;",
+      "SELECT name FROM students WHERE phone = NULL;   -- always empty: wrong",
+      "SELECT name, COALESCE(phone, 'no phone') FROM students;"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "برای ستون نام چه نوعی مناسب است؟",
+      "options": [
+        "INTEGER",
+        "REAL",
+        "TEXT"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "DROP TABLE جدول و داده‌اش را برای همیشه پاک می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور به جدول موجود ستون تازه اضافه می‌کند؟",
+      "options": [
+        "ALTER TABLE ... ADD COLUMN",
+        "DROP TABLE",
+        "SELECT *"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "UPDATE بدون WHERE چه می‌کند؟",
+      "options": [
+        "همهٔ سطرها را عوض می‌کند",
+        "هیچ کاری نمی‌کند",
+        "فقط سطر اول را عوض می‌کند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است قبل از DELETE همان شرط را با SELECT امتحان کنیم.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور سطر تازه می‌گذارد؟",
+      "options": [
+        "INSERT INTO",
+        "UPDATE",
+        "DELETE FROM"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام شرط شاگردهای بدون تلفن را درست پیدا می‌کند؟",
+      "options": [
+        "WHERE phone = NULL",
+        "WHERE phone = 0",
+        "WHERE phone IS NULL"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "NULL همان عدد صفر است.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام قید نمی‌گذارد دو کاربر یک ایمیل داشته باشند؟",
+      "options": [
+        "DEFAULT",
+        "CHECK",
+        "UNIQUE"
+      ],
+      "answer": 2
+    }
+  ]
+}

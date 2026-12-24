@@ -1,0 +1,84 @@
+{
+  "title": "LEFT JOIN و پیدا کردن جاافتاده‌ها",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "LEFT JOIN همهٔ سطرهای جدول چپ را نگه می‌دارد، حتی اگر در جدول راست جفت نداشته باشند. این راه پیدا کردن چیزهای جاافتاده است.",
+  "concept": [
+    {
+      "emoji": "⬅️",
+      "term": "LEFT JOIN",
+      "meaning": "همهٔ سطرهای جدول چپ، با جفت از راست اگر باشد"
+    },
+    {
+      "emoji": "🕳️",
+      "term": "جای خالی NULL",
+      "meaning": "وقتی جفتی نیست، ستون‌های جدول راست NULL می‌شوند"
+    },
+    {
+      "emoji": "🔍",
+      "term": "پیدا کردن بی‌جفت‌ها",
+      "meaning": "LEFT JOIN همراه با WHERE ... IS NULL"
+    }
+  ],
+  "sections": [
+    {
+      "title": "همه، حتی بدون دوره",
+      "text": "با INNER JOIN شاگردی که هیچ دوره‌ای ندارد در نتیجه نمی‌آید. با LEFT JOIN می‌آید و ستون دوره‌اش NULL است. COUNT(e.course_id) برای او صفر می‌دهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT s.name, COUNT(e.course_id) AS courses",
+        "FROM students s",
+        "LEFT JOIN enrollments e ON e.student_id = s.id",
+        "GROUP BY s.id;"
+      ]
+    },
+    {
+      "title": "چه کسی ثبت‌نام نکرده؟",
+      "text": "برای پیدا کردن شاگردهایی که در هیچ دوره‌ای نیستند، LEFT JOIN بزن و فقط سطرهایی را نگه دار که طرف راستشان NULL است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "SELECT s.name",
+        "FROM students s",
+        "LEFT JOIN enrollments e ON e.student_id = s.id",
+        "WHERE e.student_id IS NULL;"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای دیدن همهٔ شاگردها، حتی بدون دوره، کدام را می‌نویسیم؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "INNER JOIN",
+      "DISTINCT",
+      "LEFT JOIN"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در LEFT JOIN وقتی جفتی نیست، ستون‌های جدول راست NULL می‌شوند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "INNER JOIN شاگردهای بدون دوره را هم نشان می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "برای پیدا کردن بی‌جفت‌ها بعد از LEFT JOIN چه شرطی می‌نویسیم؟ (WHERE ستون IS ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "NULL",
+        "null"
+      ]
+    }
+  ]
+}

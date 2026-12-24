@@ -1,0 +1,91 @@
+{
+  "title": "ساختن جدول",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با CREATE TABLE جدول تازه بساز: نام هر ستون، نوع داده‌اش و کلید اصلی.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "CREATE TABLE",
+      "meaning": "دستور ساختن جدول تازه با ستون‌هایش"
+    },
+    {
+      "emoji": "🔤",
+      "term": "نوع داده",
+      "meaning": "INTEGER برای عدد صحیح، TEXT برای متن، REAL برای عدد اعشاری"
+    },
+    {
+      "emoji": "🔑",
+      "term": "PRIMARY KEY",
+      "meaning": "ستونی که هر سطر را یکتا مشخص می‌کند، معمولاً id"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جدول students",
+      "text": "در SQLite، INTEGER PRIMARY KEY خودش برای هر سطر تازه عدد بعدی را می‌گذارد. نام جدول و ستون را کوچک و انگلیسی بنویس و به جای فاصله _ بگذار.",
+      "exampleTitle": "کد",
+      "steps": [
+        "CREATE TABLE students (",
+        "  id    INTEGER PRIMARY KEY,",
+        "  name  TEXT NOT NULL,",
+        "  city  TEXT,",
+        "  age   INTEGER",
+        ");"
+      ]
+    },
+    {
+      "title": "تغییر و پاک کردن جدول",
+      "text": "ALTER TABLE یک ستون تازه اضافه می‌کند. DROP TABLE کل جدول و همهٔ داده‌اش را برای همیشه پاک می‌کند؛ قبلش پشتیبان بگیر. IF NOT EXISTS خطا را وقتی جدول از قبل هست جلوگیری می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "CREATE TABLE IF NOT EXISTS courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL);",
+        "ALTER TABLE students ADD COLUMN phone TEXT;",
+        "DROP TABLE old_logs;   -- gone forever"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای ستون نام چه نوعی مناسب است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "INTEGER",
+      "REAL",
+      "TEXT"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "DROP TABLE جدول و داده‌اش را برای همیشه پاک می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور به جدول موجود ستون تازه اضافه می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "ALTER TABLE ... ADD COLUMN",
+        "DROP TABLE",
+        "SELECT *"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "ستونی که هر سطر را یکتا مشخص می‌کند چه نام دارد؟ (PRIMARY ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "KEY",
+        "PRIMARY KEY",
+        "key"
+      ]
+    }
+  ]
+}

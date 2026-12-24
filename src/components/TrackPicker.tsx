@@ -41,7 +41,7 @@ export const needsList = (course: Course, si: number, lang: string) =>
 
 /** Each sub-course's picture (components/art), by section id. */
 export const TRACK_ART: Record<string, string> = {
-  intro: "trackIntro", web: "trackWeb", python: "trackPython", dsa: "trackDsa", algo: "trackAlgo", datasci: "trackDatasci", a11y: "trackA11y", seo: "trackSeo", git: "trackGit",
+  intro: "trackIntro", web: "trackWeb", python: "trackPython", dsa: "trackDsa", algo: "trackAlgo", datasci: "trackDatasci", a11y: "trackA11y", seo: "trackSeo", git: "trackGit", sql: "trackSql",
 };
 const artOf = (id: string) => TRACK_ART[id] ?? "courseCode";
 
