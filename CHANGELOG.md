@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **تب «محتوا» در پنل ادمین**: همهٔ دوره‌ها را بدون گذراندن بخوان؛ انتخاب دوره و زبان (دری/پشتو)، زیردوره ← فصل ← درس، متن کامل هر درس با جواب درست مشخص، مرور و امتحان و جمله‌ها و متن خواندنی هر فصل، جست‌وجو و قبلی/بعدی. پیشرفت ادمین تغییر نمی‌کند.
+- Admin Content tab: read every course without taking it (course and language picker, sub-course, chapter and lesson tree, full lessons with right answers marked, chapter review, exam and extras, search, previous/next).
 - **دورهٔ SEO** (۶ فصل، ۱۸ درس، بعد از وب باز می‌شود): کار موتور جست‌وجو، کلمهٔ کلیدی و قصد جست‌وجو، title و meta description، سرخط و محتوای مفید، پیوند و تصویر، robots.txt و sitemap، نشانی تمیز و canonical و ریدایرکت، Core Web Vitals، اول موبایل، hreflang برای دری و پشتو، HTTPS و noindex، JSON-LD و نتیجه‌های پیشرفته، Open Graph، بک‌لینک، جست‌وجوی محلی و Search Console.
 - **دورهٔ هوش مصنوعی برای همه** (۱۲ فصل، ۳۶ درس، بدون برنامه‌نویسی و از اول باز): AI و یادگیری ماشین، AI در زندگی روزمره، چت‌بات و LLM، عکس و صدا و ترجمه، نوشتن prompt، AI در درس و کار، توهم و سوگیری و دیپ‌فیک، حریم خصوصی، استفادهٔ درست و آیندهٔ کار، بینایی ماشین و دستیار صوتی و AI چندحالته، رزومه و مصاحبه و اکسل و جلسه، سلامت و کشاورزی و آموزش، نوشتن و طراحی و ویدیو، دستیار شخصی و agent و خودکارسازی، کلاهبرداری و خانواده و انرژی و قانون.
 - **دورهٔ SQL و پایگاه داده** (۶ فصل، ۱۸ درس، بعد از مقدمه باز می‌شود): جدول و SELECT و WHERE، ORDER BY و تابع‌های جمعی و GROUP BY، CREATE TABLE و INSERT و UPDATE و DELETE، NULL و قیدها، کلید خارجی و JOIN و LEFT JOIN، پرسش درون پرسش و WITH، ایندکس، تراکنش، طراحی جدول، sqlite3 در پایتون و پرهیز از SQL injection.

@@ -170,3 +170,38 @@
 .adm-tabs .adm-seg { overflow-x: auto; scrollbar-width: none; }
 .adm-tabs .adm-seg::-webkit-scrollbar { display: none; }
 .adm-tabs .adm-seg button { flex: 1 0 auto; padding: .3rem .6rem; }
+
+/* Content tab (ContentPanel): read every lesson, question and chapter extra without taking the course. */
+.adm-content-ctl { display: grid; gap: .5rem; margin: .75rem 0; }
+.adm-sections { display: grid; gap: .5rem; }
+.adm-sec, .adm-unit { padding: .2rem .7rem; }
+.adm-sec > summary, .adm-unit > summary { display: grid; gap: .1rem; padding: .55rem 0; cursor: pointer; list-style-position: inside; }
+.adm-unit { border-top: 1px solid var(--line); }
+.adm-lesson-list { list-style: none; margin: 0 0 .4rem; padding: 0; display: grid; }
+.adm-lesson-list li + li { border-top: 1px dashed var(--line); }
+.adm-lesson-link { width: 100%; text-align: start; padding: .5rem .2rem; font-size: .95rem; }
+.adm-card.adm-lesson-list { padding: .2rem .7rem; }
+.adm-extras { margin: .3rem 0 .7rem; padding: .4rem .6rem; background: var(--soft); border-radius: 12px; }
+.adm-extras > summary { cursor: pointer; font-weight: 800; font-size: .9rem; }
+.adm-lnav { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: .6rem 0; }
+.adm-lnav small { flex: 1; text-align: center; }
+.adm-lesson { padding: .9rem 1rem; display: grid; gap: .35rem; }
+.adm-lesson h3 { margin: 0; font-size: 1.2rem; font-weight: 900; }
+.adm-lesson h4, .adm-extras h4 { margin: .8rem 0 .25rem; font-size: 1rem; font-weight: 900; color: var(--blue-d); }
+.adm-lesson p, .adm-extras p { margin: .2rem 0; line-height: 1.9; }
+.adm-lead { font-weight: 700; }
+.adm-concepts { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.adm-concepts li { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; padding: .4rem .5rem; background: var(--soft); border-radius: 10px; }
+.adm-concepts li > span:last-child { grid-column: 2; color: var(--muted); font-size: .9rem; }
+.adm-lsec { border-top: 1px solid var(--line); padding-top: .3rem; }
+.adm-lesson pre { margin: .3rem 0; padding: .6rem .7rem; background: #1e2433; color: #e8ecf5; border-radius: 10px; font-size: .82rem; line-height: 1.6; overflow-x: auto; white-space: pre; text-align: left; }
+.adm-phrases { margin: .2rem 0; padding-inline-start: 1.1rem; }
+.adm-qs { margin: 0; padding-inline-start: 0; list-style: none; display: grid; gap: .45rem; }
+.adm-cq { padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.adm-cq-prompt { font-weight: 800; }
+.adm-cq-quote, .adm-cq-passage { padding: .35rem .6rem; background: var(--soft); border-radius: 8px; margin: .25rem 0; }
+.adm-cq-opts { margin: .2rem 0 0; padding-inline-start: 1.3rem; }
+.adm-cq-opts li { padding: .1rem 0; }
+.adm-cq-opts li.ok, .adm-cq-ans.ok, .adm-sents .ok { color: var(--green-d); font-weight: 800; }
+.adm-sents { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.adm-sents .bad { color: var(--red-d); }

@@ -18,10 +18,11 @@ import SalesPanel from "./admin/SalesPanel";
 import ErrorsPanel from "./admin/ErrorsPanel";
 import { Seg } from "./admin/controls";
 import AdminsList from "./admin/AdminsList";
+import ContentPanel, { contentTabLabel } from "./admin/ContentPanel";
 import { isProtectedAdmin } from "../lib/adminConfig";
 import "./admin/admin.css";
 
-type Tab = "overview" | "users" | "sales" | "errors" | "admins";
+type Tab = "overview" | "users" | "sales" | "errors" | "content" | "admins";
 
 export default function Admin({ onBack }: { onBack(): void }) {
   const t = useT(), x = useX().admin, ops = useOps(), lang = useLang();
@@ -87,7 +88,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
 
       <div className="adm-tabs">
         <Seg label={x.title} value={tab} onChange={(v) => setTab(v as Tab)}
-          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["sales", ops.sales.tab], ["errors", ops.errors.tab], ["admins", x.admins]]} />
+          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["sales", ops.sales.tab], ["errors", ops.errors.tab], ["content", contentTabLabel(lang)], ["admins", x.admins]]} />
       </div>
 
       {tab === "overview" && (
@@ -121,6 +122,8 @@ export default function Admin({ onBack }: { onBack(): void }) {
       {tab === "sales" && <SalesPanel s={ops.sales} locale={locale} failedText={x.failed} retryText={x.retry} loadingText={x.loading} reload={reload} />}
 
       {tab === "errors" && <ErrorsPanel e={ops.errors} locale={locale} failedText={x.failed} retryText={x.retry} loadingText={x.loading} reload={reload} />}
+
+      {tab === "content" && <ContentPanel />}
 
       {tab === "admins" && (
         <>
