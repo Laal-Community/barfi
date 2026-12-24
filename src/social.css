@@ -116,7 +116,14 @@ strong.fc-name { cursor: default; }
 .learner-hero .follow-btn.on { --c: rgba(255,255,255,.18); --s: rgba(255,255,255,.35); --t: #fff; }
 .learner-hero .follow-btn.primary { --c: #fff; --s: rgba(0,0,0,.15); --t: var(--green); }
 .learner-hero :focus-visible { outline-color: #fff; }
-.learner-stats { margin-top: .75rem; }
+.stat-grid.learner-stats { margin-top: .75rem; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .5rem; }
+/* On a learner's page the boxes stand upright (picture over number) so three or four fill one row with no empty cell. */
+.learner-stats .stat-box { grid-template-columns: 1fr; grid-template-rows: auto auto auto; justify-items: center; text-align: center; row-gap: .15rem; padding: .7rem .4rem; }
+.learner-stats .stat-box > .art { grid-row: auto; width: 2.2rem; height: 2.2rem; }
+.learner-stats .stat-box strong { font-size: var(--fs-lg); overflow-wrap: anywhere; line-height: 1.3; }
+.learner-stats .stat-box span { font-size: var(--fs-xs); line-height: 1.4; }
+/* A learner with no avatar yet: the paw fills the circle instead of floating small in an empty disc. */
+.lt-avatar-ph .art { width: 60%; height: 60%; }
 .stat-box > .art { grid-row: span 2; width: 2rem; height: 2rem; }
 
 /* Followers / following on the learner's own profile */

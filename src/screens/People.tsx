@@ -168,7 +168,7 @@ function LearnerPage({ id, onOpen }: { id: string; onOpen(id: string): void }) {
           {!p.me && <StartFriendStreak friendId={p.id} following={p.iFollow} />}
         </div>
       </div>
-      <div className="stat-grid learner-stats">
+      <div className="stat-grid learner-stats" style={{ "--n": p.league && isLeague(p.league) ? 4 : 3 } as React.CSSProperties}>
         <div className="card stat-box fire"><Art name="flame" /><strong>{fd(p.streak)}</strong><span>{t.social.streakDays}</span></div>
         <div className="card stat-box gem"><Art name="bolt" /><strong>{fd(p.totalXp)}</strong><span>{t.totalXpLabel}</span></div>
         <div className="card stat-box star"><Art name="mountain" /><strong>{fd(p.level)}</strong><span>{t.level}</span></div>

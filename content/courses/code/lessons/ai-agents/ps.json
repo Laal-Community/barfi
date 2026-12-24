@@ -1,0 +1,86 @@
+{
+  "title": "agent ونه: هغه AI چې کار کوي",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "agent یوه AI ده چې یوازې ځواب نه ورکوي، بلکې ګام په ګام کار کوي: سایټ خلاصوي، فورمه ډکوي، فایل جوړوي. پیاوړې ده او څارنه غواړي.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "agent",
+      "meaning": "هغه AI چې د یوه هدف د ترلاسه کولو لپاره څو کارونه پرله‌پسې کوي"
+    },
+    {
+      "emoji": "🔧",
+      "term": "وسیله (tool)",
+      "meaning": "هغه شیان چې agent یې کارولای شي، لکه براوزر، برېښنالیک یا جنتري"
+    },
+    {
+      "emoji": "🙋",
+      "term": "د انسان تایید",
+      "meaning": "له تا پوښتل د مهمو کارونو لکه تادیې یا پیغام لېږلو مخکې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "چټ‌باټ او agent",
+      "text": "چټ‌باټ وايي چې څنګه ټکټ واخلې؛ agent کولای شي سایټ خلاص کړي، الوتنه ومومي او د تادیې تر پاڼې پورې لاړ شي. هر څومره چې agent ډېر کار وکړي، په لار کې د تېروتنې احتمال هم ډېرېږي.",
+      "exampleTitle": "د agent ګامونه",
+      "steps": [
+        "goal: book the cheapest Kabul -> Dubai flight on 10 March",
+        "1. open airline sites",
+        "2. compare prices",
+        "3. fill passenger details",
+        "4. STOP and ask you before paying"
+      ]
+    },
+    {
+      "title": "چېرته پام وکړو",
+      "text": "د تادیې، د برېښنالیک لېږلو یا د فایل پاکولو مخکې، agent باید له تا وپوښتي. یوازې هغو وسیلو او حسابونو ته لاسرسی ورکړه چې اړین دي. بدې پاڼې کېدای شي په پټ متن هڅه وکړي چې agent وغولوي؛ پایله تل پخپله وګوره.",
+      "exampleTitle": "درې قاعدې",
+      "steps": [
+        "ask before paying, sending or deleting",
+        "give the least access needed",
+        "check the result yourself"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د agent او عادي چټ‌باټ اصلي توپیر څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "agent یوازې انځور جوړوي",
+      "agent پخپله ګام په ګام کار کوي",
+      "agent هېڅ وسیله نه لري"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "agent باید د پیسو له تادیې مخکې له تا تایید واخلي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې agent ته خپلو ټولو حسابونو او پټنومونو ته بشپړ لاسرسی ورکړې.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه شیان لکه براوزر یا جنتري چې agent یې کاروي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "پیکسل",
+        "توکن",
+        "وسیله (tool)"
+      ],
+      "answer": 2
+    }
+  ]
+}

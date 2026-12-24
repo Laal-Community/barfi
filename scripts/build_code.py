@@ -38,8 +38,9 @@ try:
 except ImportError:
     SQL, SQL_UNITS = [], {}
 try:
-    import code_ai_data_a as aia, code_ai_data_b as aib  # AI for Everybody (v0.19)
-    AI, AI_UNITS = aia.AI_A + aib.AI_B, {**aia.AI_A_UNITS, **aib.AI_B_UNITS}
+    import code_ai_data_a as aia, code_ai_data_b as aib, code_ai_data_c as aic, code_ai_data_d as aid  # AI for Everybody (v0.19)
+    AI = aia.AI_A + aib.AI_B + aic.AI_C + aid.AI_D
+    AI_UNITS = {**aia.AI_A_UNITS, **aib.AI_B_UNITS, **aic.AI_C_UNITS, **aid.AI_D_UNITS}
 except ImportError:
     AI, AI_UNITS = [], {}
 
@@ -101,8 +102,8 @@ SECTIONS = [
    ("پرسیدن از پایگاه داده با SQL: SELECT و WHERE، مرتب کردن و GROUP BY، ساختن جدول و تغییر داده، JOIN، پرسش درون پرسش، ایندکس، تراکنش، طراحی جدول، sqlite3 در Python و پرهیز از SQL injection.",
     "له ډېټابېس څخه په SQL پوښتنه: SELECT او WHERE، ترتیبول او GROUP BY، د جدول جوړول او د ډېټا بدلول، JOIN، پوښتنه د پوښتنې دننه، انډکس، لېږد، د جدول ډیزاین، په Python کې sqlite3 او له SQL injection ډډه."),
    [chapter(u) for u in SQL_UNITS], {"requires": ["intro"]})] if SQL else []) + ([("ai", BEGIN, ("هوش مصنوعی برای همه", "مصنوعي ځیرکتیا د ټولو لپاره"),
-   ("بدون برنامه‌نویسی: AI چیست و چطور یاد می‌گیرد، چت‌بات و LLM، نوشتن prompt خوب، AI در درس و کار، توهم و سوگیری و دیپ‌فیک، حریم خصوصی، استفادهٔ درست و آیندهٔ کار.",
-    "پرته له پروګرام‌لیکنې: AI څه ده او څنګه زده کوي، چټ‌باټ او LLM، د ښه prompt لیکل، AI په زده کړه او کار کې، وهم، تعصب او ډیپ‌فېک، شخصي حریم، سم کارول او د کار راتلونکی."),
+   ("بدون برنامه‌نویسی: AI چیست، چت‌بات و LLM، نوشتن prompt، AI در درس و کار، توهم و سوگیری و دیپ‌فیک، حریم خصوصی، AI که می‌بیند و می‌شنود، رزومه و اکسل، سلامت و کشاورزی، خلاقیت، agent ها، کلاهبرداری، خانواده و قانون.",
+    "پرته له پروګرام‌لیکنې: AI څه ده، چټ‌باټ او LLM، د prompt لیکل، AI په زده کړه او کار کې، وهم، تعصب او ډیپ‌فېک، شخصي حریم، هغه AI چې ویني او اوري، سوانح او اکسل، روغتیا او کرنه، خلاقیت، agent ونه، درغلي، کورنۍ او قانون."),
    [chapter(u) for u in AI_UNITS], {"requires": []})] if AI else [])
 keep = set(old_units) - {"chapter-01"} - set(new_units)
 units, secs = build_course(ROOT, "code", ("مهندسی نرم‌افزار", "د سافټویر انجینري"), SECTIONS, specs, keep_units=keep | {"chapter-01"})
