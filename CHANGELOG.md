@@ -6,7 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-24
+
+نسخهٔ اندروید ۰.۱۸.۰: مهندسی نرم‌افزار در شش دورهٔ فرعی، محیط برنامه‌نویسی پایتون، ۳۰ درس تازهٔ پایتون، دورهٔ دسترس‌پذیری، و برگشت علم داده.
+
 ### Added
+- **مهندسی نرم‌افزار (پیش‌تر «برنامه‌نویسی») در شش دورهٔ فرعی جدا** با تصویر خودشان: مقدمه، وب، پایتون، ساختمان داده، الگوریتم و علم داده. وب، پایتون و ساختمان داده بعد از مقدمه باز می‌شوند، الگوریتم بعد از ساختمان داده و علم داده بعد از پایتون؛ دوره‌های باز را می‌شود هم‌زمان پیش برد.
+- **۳۰ درس تازهٔ پایتون** در ۱۰ فصل تازه (رشته‌ها، لیست‌ها، تاپل و مجموعه و دیکشنری، حلقه‌ها، تابع‌ها، خطاها، فایل و JSON، کتابخانهٔ استاندارد، کلاس‌ها، جنریتورها و یک پروژه)؛ روی‌هم ۳۹ درس.
+- **محیط برنامه‌نویسی پایتون**: نوشتن، دادن ورودی و اجرای برنامه با پایتون ۳ واقعی (Pyodide، همراه خود برنامه و بدون CDN)، با رنگ‌بندی کد، شمارهٔ خط، ردیف کلیدهای نشانه، فایل‌های ذخیره‌شده روی دستگاه و مثال‌های آماده. در WebView های قدیمی مفسر کوچک خود برفی کار می‌کند.
+- **دورهٔ دسترس‌پذیری** (۶ فصل، ۱۸ درس، بعد از وب باز می‌شود): WCAG و POUR، فناوری‌های کمکی، HTML معنایی، lang/dir، متن جایگزین و زیرنویس، کنتراست و رنگ، صفحه‌کلید و فوکوس، ARIA، فرم‌ها، حرکت، موبایل و شبکهٔ کند، و آزمایش.
+- **علم داده دوباره آمد**، این بار به شکل دورهٔ فرعی (۱۳ فصل، ۳۹ درس)؛ پیشرفت قبلی علم داده دوباره حساب می‌شود.
 - Software Engineering (was Programming) is made of six independent sub-courses, each with its own picture: Introduction, Web, Python, Data Structures, Algorithms and Data Science. Web, Python and Data Structures open after the Introduction, Algorithms after Data Structures, Data Science after Python; open sub-courses run side by side.
 - Python sub-course: 30 new lessons in 10 new chapters (strings, lists, tuples/sets/dicts, loops, functions, errors, files and JSON, the standard library, classes, generators and a project): 39 lessons in all.
 - Python IDE: write, give input to and run programs in real Python 3 (Pyodide, shipped with the app, no CDN), with syntax colours, line numbers, a symbol key row, files kept on the device and starter examples. Old WebViews fall back to Barfi's small interpreter.
@@ -14,6 +23,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Data Science is back, as a sub-course (13 chapters, 39 lessons); old data science progress counts again.
 
 ### Changed
+- **شبکهٔ ضعیف** (صرفه‌جویی داده، 2G/3G، اتصال کند یا دانلود کند سه‌بعدی): کاراکترهای سه‌بعدی فوراً تصویرشان را نشان می‌دهند، صفحهٔ شروع و ورود بدون سه‌بعدی باز می‌شوند و بستهٔ آفلاین صبر می‌کند؛ در هر شبکه اگر مدل سه‌بعدی تا ۱.۲ ثانیه نرسد تصویرش دیده می‌شود. فونت‌های صفحهٔ شروع دیگر جلوی متن را نمی‌گیرند.
+- نشان‌های تیک و قفل دوره‌های فرعی وسط‌چین شدند.
+- تغییر زبانه‌ها از سمتی که لمس شده می‌لغزد؛ کد همهٔ زبانه‌ها در وقت بیکاری از پیش بار می‌شود.
+- پروفایل: فاصله میان کارت نام و قفسهٔ جایزه‌ها.
 - Weak network (data saver, 2G/3G, a slow link, or a slow 3D download this session): 3D characters show their picture at once instead of an empty box, the splash and sign-in gate skip the 3D, and the offline pack waits; on any network a 3D moment shows its picture after 1.2 s if its model is still loading. Splash fonts no longer block text.
 - The sub-course tick and lock badges are centred.
 - Tab changes slide in from the tapped side; every tab's code preloads while idle.
