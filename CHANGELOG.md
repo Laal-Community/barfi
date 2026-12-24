@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-25
+
 ### Added
 - **تب «محتوا» در پنل ادمین**: همهٔ دوره‌ها را بدون گذراندن بخوان؛ انتخاب دوره و زبان (دری/پشتو)، زیردوره ← فصل ← درس، متن کامل هر درس با جواب درست مشخص، مرور و امتحان و جمله‌ها و متن خواندنی هر فصل، جست‌وجو و قبلی/بعدی. پیشرفت ادمین تغییر نمی‌کند.
 - Admin Content tab: read every course without taking it (course and language picker, sub-course, chapter and lesson tree, full lessons with right answers marked, chapter review, exam and extras, search, previous/next).
