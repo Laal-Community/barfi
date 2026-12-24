@@ -1,0 +1,85 @@
+{
+  "title": "بېلګه ورکړه، ګام په ګام وغواړه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "که د خپل غوښتل شوي ځواب یوه دوه بېلګې ورکړې، AI ښه پوهېږي. د ستونزمنو مسئلو لپاره ترې وغواړه چې ګام په ګام فکر وکړي.",
+  "concept": [
+    {
+      "emoji": "🧪",
+      "term": "له بېلګې سره prompt (few-shot)",
+      "meaning": "په prompt کې د غوښتل شوي ننوت او وتو د څو نمونو ایښودل"
+    },
+    {
+      "emoji": "🪜",
+      "term": "ګام په ګام",
+      "meaning": "غوښتل چې AI حل پړاو په پړاو ولیکي"
+    },
+    {
+      "emoji": "🎭",
+      "term": "رول ورکول",
+      "meaning": "ویل چې AI د چا له نظره ځواب ورکړي، لکه ښوونکی یا سلاکار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له بېلګې سره",
+      "text": "کله چې ځانګړې بڼه غواړې، یوه یا دوه نمونې ولیکه او پرېږده چې AI نور د هغو په څېر جوړ کړي. دا د ازموینې د پوښتنو، ډلبندۍ یا یو شان متنونو د جوړولو لپاره ډېر ښه دی.",
+      "exampleTitle": "few-shot",
+      "steps": [
+        "Turn each word into a quiz question.",
+        "apple -> What red or green fruit grows on trees?",
+        "river -> What do we call a large natural stream of water?",
+        "mountain ->"
+      ]
+    },
+    {
+      "title": "ګام په ګام",
+      "text": "د حساب، پلان جوړونې یا منطقي مسئلې لپاره ولیکه «ګام په ګام تشرېح کړه». په دې ډول تېروتنه کمېږي او پخپله هم کولای شې هر ګام وګورې.",
+      "exampleTitle": "یوه مسئله",
+      "steps": [
+        "I have 1,200 afghanis. Notebooks cost 85 each and pens 15 each.",
+        "I need 6 notebooks. How many pens can I buy with the rest?",
+        "Explain step by step and show the maths."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کله چې په prompt کې د غوښتل شوي ځواب څو نمونې ږدې، دې ته څه وايي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "few-shot",
+      "token",
+      "deepfake"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د ګام په ګام ځواب غوښتل د ځواب کتل اسانوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "په prompt کې د بېلګې ورکول AI ګډوډوي او تل بد دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ته یو کاري سلاکار یې» د prompt کومه برخه ده؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "رول ورکول",
+        "د ځواب بڼه",
+        "بېلګه"
+      ],
+      "answer": 0
+    }
+  ]
+}

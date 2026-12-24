@@ -37,7 +37,7 @@ describe("tracks", () => {
     expect(a1.key).toBe("en:a1-1");
     expect(a1.sections).toEqual(["a1-1", "a1-2", "a1-3"]);
     expect(a1.finals).toEqual(["final-a1-1", "final-a1-2", "final-a1-3"]);
-    expect(tracksOf(code).map((t) => t.sections)).toEqual([["intro"], ["web"], ["python"], ["dsa"], ["algo"], ["datasci"], ["a11y"], ["seo"], ["git"], ["sql"]]);
+    expect(tracksOf(code).map((t) => t.sections)).toEqual([["intro"], ["web"], ["python"], ["dsa"], ["algo"], ["datasci"], ["a11y"], ["seo"], ["git"], ["sql"], ["ai"]]);
     expect(trackNameEn("en", a1.level)).toBe("English A1");
     expect(trackNameEn("en", tracksOf(en)[0].level)).toBe("English A0");
     expect(trackNameEn("code", tracksOf(code)[0].level)).toBe("Software Engineering Foundations");

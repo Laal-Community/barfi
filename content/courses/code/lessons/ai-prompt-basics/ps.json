@@ -1,0 +1,81 @@
+{
+  "title": "د ښه prompt لیکل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "prompt یعنې هغه څه چې AI ته یې لیکې. هر څومره چې روښانه ووایې څه غواړې، د چا لپاره او په کومه بڼه، ځواب ښه کېږي.",
+  "concept": [
+    {
+      "emoji": "✍️",
+      "term": "prompt",
+      "meaning": "هغه لارښوونه یا پوښتنه چې AI ته یې ورکوې"
+    },
+    {
+      "emoji": "🧾",
+      "term": "شالید (context)",
+      "meaning": "هغه معلومات چې AI یې د ښه ځواب لپاره اړتیا لري: ته څوک یې، د څه لپاره، کوم شیان مهم دي"
+    },
+    {
+      "emoji": "📐",
+      "term": "بڼه (format)",
+      "meaning": "د ځواب بڼه: لړلیک، جدول، څو کرښې یا یو برېښنالیک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "څلور برخې",
+      "text": "یو ښه prompt معمولاً دا لري: رول (ته یو ښوونکی یې)، کار (تشرېح کړه)، شالید (د اووم ټولګي زده‌کوونکي لپاره) او بڼه (په ۵ ساده کرښو کې). اړینه نه ده چې تل ټول ولیکې، خو هر څومره ډېر، هغومره ښه.",
+      "exampleTitle": "کمزوری او پیاوړی",
+      "steps": [
+        "weak:   explain gravity",
+        "strong: You are a friendly science teacher. Explain gravity to a",
+        "        12-year-old in Kabul in 5 short lines, with one everyday example."
+      ]
+    },
+    {
+      "title": "مشخص اوسه",
+      "text": "د «یو ښه متن ولیکه» پر ځای ووایه څومره اوږد، په کوم لحن او د چا لپاره. که یو شی نه غواړې، هغه هم ووایه. کولای شې په دري یا پښتو هم prompt ولیکې، خو د ځینو کارونو لپاره انګرېزي دقیق ځواب ورکوي.",
+      "exampleTitle": "یو بشپړ prompt",
+      "steps": [
+        "Write a short, polite message to my teacher asking for one more day",
+        "for my homework because I was sick. Under 60 words. No emojis."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم prompt ښه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "جاذبه د ۱۲ کلن ماشوم لپاره په ۵ ساده کرښو کې له یوې ورځنۍ بېلګې سره تشرېح کړه",
+      "جاذبه",
+      "یو څه ووایه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د ځواب د بڼې ویل (د بېلګې په توګه ۵ توکیز لړلیک) د ښه ځواب په اخیستو کې مرسته کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "لنډ او مبهم prompt تل ترټولو ښه ځواب ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه لارښوونه یا پوښتنه چې AI ته یې ورکوو په انګرېزي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "prompt",
+        "Prompt"
+      ]
+    }
+  ]
+}

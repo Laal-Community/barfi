@@ -1,0 +1,81 @@
+{
+  "title": "نوشتن prompt خوب",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "prompt یعنی چیزی که به AI می‌نویسی. هر چه روشن‌تر بگویی چه می‌خواهی، برای چه کسی و به چه شکلی، جواب بهتر می‌شود.",
+  "concept": [
+    {
+      "emoji": "✍️",
+      "term": "prompt",
+      "meaning": "دستور یا سؤالی که به AI می‌دهی"
+    },
+    {
+      "emoji": "🧾",
+      "term": "زمینه (context)",
+      "meaning": "اطلاعاتی که AI برای جواب خوب لازم دارد: تو کیستی، برای چیست، چه چیزهایی مهم است"
+    },
+    {
+      "emoji": "📐",
+      "term": "قالب (format)",
+      "meaning": "شکل جواب: فهرست، جدول، چند خط یا یک ایمیل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "چهار جزء",
+      "text": "یک prompt خوب معمولاً این‌ها را دارد: نقش (تو یک معلم هستی)، کار (توضیح بده)، زمینه (برای شاگرد صنف هفتم) و قالب (در ۵ خط ساده). لازم نیست همیشه همه را بنویسی، اما هر چه بیشتر، بهتر.",
+      "exampleTitle": "ضعیف و قوی",
+      "steps": [
+        "weak:   explain gravity",
+        "strong: You are a friendly science teacher. Explain gravity to a",
+        "        12-year-old in Kabul in 5 short lines, with one everyday example."
+      ]
+    },
+    {
+      "title": "مشخص باش",
+      "text": "به جای «یک متن خوب بنویس» بگو چقدر طولانی، با چه لحنی و برای چه کسی. اگر چیزی را نمی‌خواهی، آن را هم بگو. می‌توانی به دری یا پشتو هم prompt بنویسی، اما برای بعضی کارها انگلیسی جواب دقیق‌تری می‌دهد.",
+      "exampleTitle": "یک prompt کامل",
+      "steps": [
+        "Write a short, polite message to my teacher asking for one more day",
+        "for my homework because I was sick. Under 60 words. No emojis."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام prompt بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "جاذبه را برای یک بچهٔ ۱۲ ساله در ۵ خط ساده با یک مثال روزمره توضیح بده",
+      "جاذبه",
+      "یک چیز بگو"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "گفتن قالب جواب (مثلاً فهرست ۵ موردی) به گرفتن جواب بهتر کمک می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "prompt کوتاه و مبهم همیشه بهترین جواب را می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "دستور یا سؤالی که به AI می‌دهیم به انگلیسی چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "prompt",
+        "Prompt"
+      ]
+    }
+  ]
+}

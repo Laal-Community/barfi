@@ -1,4 +1,4 @@
-"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms, data science, accessibility, SEO, Git and GitHub, SQL), chapters of exactly three lessons.
+"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms, data science, accessibility, SEO, Git and GitHub, SQL, AI for Everybody), chapters of exactly three lessons.
 
 New lessons come from code_more_data.py; the hand-written chapters keep their own reviews and exams.
 Run from the repo root: python3 scripts/build_code.py
@@ -37,14 +37,19 @@ try:
     SQL, SQL_UNITS = sqla.SQL_A + sqlb.SQL_B, {**sqla.SQL_A_UNITS, **sqlb.SQL_B_UNITS}
 except ImportError:
     SQL, SQL_UNITS = [], {}
+try:
+    import code_ai_data_a as aia, code_ai_data_b as aib  # AI for Everybody (v0.19)
+    AI, AI_UNITS = aia.AI_A + aib.AI_B, {**aia.AI_A_UNITS, **aib.AI_B_UNITS}
+except ImportError:
+    AI, AI_UNITS = [], {}
 
 ROOT = "content/courses/code"
 old = read(f"{ROOT}/course.json")
 old_units = {u["id"]: u for u in old["units"]}
 PY_MORE = (pya.PY_A if pya else []) + (pyb.PY_B if pyb else [])
 PY_MORE_UNITS = {**(pya.PY_A_UNITS if pya else {}), **(pyb.PY_B_UNITS if pyb else {})}
-specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB + PY_MORE + A11Y + SEO + GIT + SQL + ds1.L + ds2.L + ds3.L
-new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS, **PY_MORE_UNITS, **A11Y_UNITS, **SEO_UNITS, **GIT_UNITS, **SQL_UNITS}  # unit id -> (title, description, lessons) for new chapters
+specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB + PY_MORE + A11Y + SEO + GIT + SQL + AI + ds1.L + ds2.L + ds3.L
+new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS, **PY_MORE_UNITS, **A11Y_UNITS, **SEO_UNITS, **GIT_UNITS, **SQL_UNITS, **AI_UNITS}  # unit id -> (title, description, lessons) for new chapters
 
 
 def chapter(uid, lessons=None):
@@ -57,7 +62,7 @@ def chapter(uid, lessons=None):
 BEGIN, MID, ADV = ("مقدماتی", "لومړنی"), ("متوسط", "منځنی"), ("پیشرفته", "پرمختللی")
 # Software engineering is made of sub-courses, each a part of its own (not one line like a language course). The
 # introduction comes first; Web, Python and Data structures each need it, Algorithms needs Data structures and Data
-# science needs Python, Accessibility and SEO need Web; Git and GitHub and SQL need the introduction. Sub-courses that are open can be taken side by side (Python and Algorithms at once).
+# science needs Python, Accessibility and SEO need Web; Git and GitHub and SQL need the introduction; AI for Everybody needs nothing and is open from the start. Sub-courses that are open can be taken side by side (Python and Algorithms at once).
 # "aliases" are old section ids (the course was one straight line before): a learner who passed the old final of that
 # section and every chapter exam here counts as having finished this sub-course.
 by_sid = {sec[0]: sec for sec in web.WEB_SECTIONS + getattr(data, "PYTHON_SECTIONS", [])}
@@ -95,7 +100,10 @@ SECTIONS = [
    [chapter(u) for u in GIT_UNITS], {"requires": ["intro"]})] if GIT else []) + ([("sql", MID, ("SQL و پایگاه داده", "SQL او ډېټابېس"),
    ("پرسیدن از پایگاه داده با SQL: SELECT و WHERE، مرتب کردن و GROUP BY، ساختن جدول و تغییر داده، JOIN، پرسش درون پرسش، ایندکس، تراکنش، طراحی جدول، sqlite3 در Python و پرهیز از SQL injection.",
     "له ډېټابېس څخه په SQL پوښتنه: SELECT او WHERE، ترتیبول او GROUP BY، د جدول جوړول او د ډېټا بدلول، JOIN، پوښتنه د پوښتنې دننه، انډکس، لېږد، د جدول ډیزاین، په Python کې sqlite3 او له SQL injection ډډه."),
-   [chapter(u) for u in SQL_UNITS], {"requires": ["intro"]})] if SQL else [])
+   [chapter(u) for u in SQL_UNITS], {"requires": ["intro"]})] if SQL else []) + ([("ai", BEGIN, ("هوش مصنوعی برای همه", "مصنوعي ځیرکتیا د ټولو لپاره"),
+   ("بدون برنامه‌نویسی: AI چیست و چطور یاد می‌گیرد، چت‌بات و LLM، نوشتن prompt خوب، AI در درس و کار، توهم و سوگیری و دیپ‌فیک، حریم خصوصی، استفادهٔ درست و آیندهٔ کار.",
+    "پرته له پروګرام‌لیکنې: AI څه ده او څنګه زده کوي، چټ‌باټ او LLM، د ښه prompt لیکل، AI په زده کړه او کار کې، وهم، تعصب او ډیپ‌فېک، شخصي حریم، سم کارول او د کار راتلونکی."),
+   [chapter(u) for u in AI_UNITS], {"requires": []})] if AI else [])
 keep = set(old_units) - {"chapter-01"} - set(new_units)
 units, secs = build_course(ROOT, "code", ("مهندسی نرم‌افزار", "د سافټویر انجینري"), SECTIONS, specs, keep_units=keep | {"chapter-01"})
 

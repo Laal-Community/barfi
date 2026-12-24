@@ -132,6 +132,12 @@ const ART = {
     `<rect x="20" y="20" width="24" height="25" fill="#fff"/>` +
     `<ellipse cx="32" cy="45" rx="12" ry="4" fill="#fff"/><ellipse cx="32" cy="20" rx="12" ry="4" fill="#d6efff"/>` +
     line("M20 28.5c0 2.2 5.4 4 12 4s12-1.8 12-4M20 36.5c0 2.2 5.4 4 12 4s12-1.8 12-4", "#2a8fd6", 2.2)),
+  // AI for Everybody: a friendly robot head with an antenna and a speech spark.
+  trackAi: courseCard(["#b38cff", "#6a3fe0"], "#3f1f9e",
+    `<rect x="18" y="23" width="28" height="22" rx="7" fill="#26106b" opacity=".3" transform="translate(0 2.5)"/>` +
+    `<rect x="18" y="23" width="28" height="22" rx="7" fill="#fff"/>` + line("M32 23v-5", "#fff", 2.6) + circle(32, 16.5, 2.6, "#ffd43b") +
+    circle(26, 33, 3, "#6a3fe0") + circle(38, 33, 3, "#6a3fe0") + line("M27 39.5c3 2 7 2 10 0", "#6a3fe0", 2.2) +
+    line("M14 30v6M50 30v6", "#fff", 3)),
   // SEO: a magnifying glass over three rising result bars.
   trackSeo: courseCard(["#ffd36b", "#f08a1a"], "#a85400",
     `<g fill="#6b3400" opacity=".3" transform="translate(0 2.5)"><rect x="12" y="38" width="6" height="9" rx="2"/><rect x="20.5" y="32" width="6" height="15" rx="2"/><rect x="29" y="26" width="6" height="21" rx="2"/></g>` +

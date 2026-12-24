@@ -1,0 +1,85 @@
+{
+  "title": "مثال بده، قدم به قدم بخواه",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "اگر یکی دو مثال از جواب دلخواهت بدهی، AI بهتر می‌فهمد. برای مسئله‌های سخت از او بخواه قدم به قدم فکر کند.",
+  "concept": [
+    {
+      "emoji": "🧪",
+      "term": "prompt با مثال (few-shot)",
+      "meaning": "گذاشتن چند نمونه از ورودی و خروجی دلخواه در prompt"
+    },
+    {
+      "emoji": "🪜",
+      "term": "قدم به قدم",
+      "meaning": "خواستن اینکه AI راه حل را مرحله به مرحله بنویسد"
+    },
+    {
+      "emoji": "🎭",
+      "term": "نقش دادن",
+      "meaning": "گفتن اینکه AI از دید چه کسی جواب دهد، مثل معلم یا مشاور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "با مثال",
+      "text": "وقتی شکل خاصی می‌خواهی، یک یا دو نمونه بنویس و بگذار AI بقیه را مثل آن بسازد. این برای ساختن سؤال امتحانی، دسته‌بندی یا متن‌های هم‌شکل خیلی خوب است.",
+      "exampleTitle": "few-shot",
+      "steps": [
+        "Turn each word into a quiz question.",
+        "apple -> What red or green fruit grows on trees?",
+        "river -> What do we call a large natural stream of water?",
+        "mountain ->"
+      ]
+    },
+    {
+      "title": "قدم به قدم",
+      "text": "برای حساب، برنامه‌ریزی یا مسئلهٔ منطقی بنویس «قدم به قدم توضیح بده». این‌طوری اشتباه کمتر می‌شود و خودت هم می‌توانی هر قدم را بررسی کنی.",
+      "exampleTitle": "یک مسئله",
+      "steps": [
+        "I have 1,200 afghanis. Notebooks cost 85 each and pens 15 each.",
+        "I need 6 notebooks. How many pens can I buy with the rest?",
+        "Explain step by step and show the maths."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "وقتی چند نمونه از جواب دلخواه را در prompt می‌گذاری، به آن چه می‌گویند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "few-shot",
+      "token",
+      "deepfake"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "خواستن جواب قدم به قدم بررسی کردن جواب را آسان‌تر می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "دادن مثال در prompt AI را گیج می‌کند و همیشه بد است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تو یک مشاور کاری هستی» چه نوع بخشی از prompt است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "نقش دادن",
+        "قالب جواب",
+        "مثال"
+      ],
+      "answer": 0
+    }
+  ]
+}
