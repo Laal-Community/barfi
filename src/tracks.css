@@ -63,7 +63,7 @@
 .track-info-backdrop { z-index: 70; }
 .track-info { position: relative; max-height: 86vh; overflow-y: auto; }
 .track-info .cs-close { position: absolute; top: 14px; inset-inline-end: 14px; }
-.track-info-head { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-2) 0 var(--sp-3); padding-inline-end: 40px; }
+.track-info-head { display: flex; align-items: center; gap: var(--sp-3); margin: 34px 0 var(--sp-3); }
 .track-info-head .track-card-art { width: 108px; flex: 0 0 auto; }
 .track-info-head > div { flex: 1; min-width: 0; }
 .track-info-head h2 { margin: 2px 0 8px; font-size: 1.3rem; line-height: 1.35; }
