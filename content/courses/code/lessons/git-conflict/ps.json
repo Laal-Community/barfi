@@ -1,0 +1,86 @@
+{
+  "title": "د ټکر (conflict) حل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "که دوو څانګو یوه کرښه په بل ډول بدله کړې وي، Git نه پوهېږي چې کومه سمه ده او له تا پوښتنه کوي. مه وېرېږه؛ حل یې اسانه دی.",
+  "concept": [
+    {
+      "emoji": "⚔️",
+      "term": "ټکر (conflict)",
+      "meaning": "کله چې د فایل پر یوه ځای دوه بدلونونه سره برابر نه شي"
+    },
+    {
+      "emoji": "🚧",
+      "term": "د ټکر نښې",
+      "meaning": "د <<<<<<< او ======= او >>>>>>> کرښې چې Git یې په فایل کې ږدي"
+    },
+    {
+      "emoji": "🛑",
+      "term": "git merge --abort",
+      "meaning": "د merge لغوه کول او مخکني حالت ته ستنېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د ټکر بڼه",
+      "text": "د ======= پورته د اوسنۍ څانګې (HEAD) نسخه ده او لاندې یې د هغې څانګې نسخه چې merge یې کوې. فایل خلاص کړه، سمه نسخه وساته یا دواړه یوځای کړه او ټولې نښې پاکې کړه.",
+      "exampleTitle": "فایل له ټکر سره",
+      "steps": [
+        "<<<<<<< HEAD",
+        "<h1>Welcome</h1>",
+        "=======",
+        "<h1>Salam!</h1>",
+        ">>>>>>> feature/greeting"
+      ]
+    },
+    {
+      "title": "پای ته رسول",
+      "text": "د فایل له سمولو وروسته، add یې کړه او commit ووهه. که ګډوډ شوې، git merge --abort هر څه د merge مخکې حالت ته ستنوي. کوچني commit ونه او ژر ژر merge ټکر کموي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "# edit index.html, keep: <h1>Salam! Welcome</h1>",
+        "git add index.html",
+        "git commit -m \"Merge greeting branch\"",
+        "# or give up: git merge --abort"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په ټکر کې د ======= پورته کومه نسخه ده؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "د GitHub نسخه",
+      "د اوسنۍ څانګې نسخه (HEAD)",
+      "پاکه شوې نسخه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د ټکر له حل وروسته باید د <<<<<<< نښې له فایل پاکې کړو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ټکر یعنې زېرمه د تل لپاره خرابه شوې ده.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر نیمګړی merge لغوه کوي؟ (git merge ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "--abort",
+        "git merge --abort",
+        "abort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "review": {
+    "title": "بیاکتنه: په GitHub کې همکاري",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "Pull Request",
+        "په GitHub کې د یوې څانګې د بدلونونو بلې څانګې ته د راوړو غوښتنه"
+      ],
+      [
+        "کتنه (review)",
+        "د PR د بدلونونو لوستل او له merge مخکې نظر ورکول"
+      ],
+      [
+        "fork",
+        "ستا د GitHub په حساب کې د نورو د زېرمې کاپي"
+      ],
+      [
+        "چکونه (checks)",
+        "هغه خپلکاره ازموینې چې پر هر PR چلېږي"
+      ],
+      [
+        "Approve",
+        "د کتونکي تایید چې PR د merge لپاره چمتو دی"
+      ],
+      [
+        "upstream",
+        "د هغې اصلي زېرمې د remote عام نوم چې fork دې ترې کړی"
+      ]
+    ],
+    "orderTitle": "د «د مرستې لار» ګامونه په ترتیب کېږده.",
+    "order": [
+      "git clone https://github.com/you/barfi.git",
+      "cd barfi",
+      "git remote add upstream https://github.com/Laal-Community/barfi.git",
+      "git switch -c fix/typo"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "په PR کې د Closes #12 لیکل څه کوي؟",
+      "options": [
+        "PR پاکوي",
+        "۱۲ commit ونه جوړوي",
+        "له merge وروسته د ۱۲ شمېرې Issue تړي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "کوچنی PR معمولاً ژر کتل کېږي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه کار چې لا بشپړ شوی نه دی څنګه PR کوو؟",
+      "options": [
+        "د Draft په بڼه",
+        "نېغ یې merge کوو",
+        "هېڅ یې push نه کوو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "د کتنې کوم نظر ښه دی؟",
+      "options": [
+        "دا غلط دی.",
+        "بد کوډ دې لیکلی.",
+        "دا حلقه دوه ځله چلېږي؛ کولای شو له map() کار واخلو؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "په branch protection کېدای شي main ته نېغ push وتړل شي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "د کوډ کتنه یوازې د خلکو د تېروتنې موندلو لپاره ده، نه زده کړې.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کله چې یوې پروژې ته د push اجازه نه لرې، څه کوې؟",
+      "options": [
+        "fork یې کوم او PR لېږم",
+        "د پروژې د خاوند پټنوم پوښتم",
+        "هېڅ کار نه شي کېدای"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "upstream د اصلي زېرمې د remote عام نوم دی.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "له خلاصې سرچینې سره د مرستې د پیل لپاره، کومه نښه لرونکې Issue ګانې ښې دي؟",
+      "options": [
+        "wontfix",
+        "duplicate",
+        "good first issue"
+      ],
+      "answer": 2
+    }
+  ]
+}

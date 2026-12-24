@@ -1,0 +1,90 @@
+{
+  "title": "یکی کردن شاخه‌ها (merge)",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی کار روی شاخه تمام شد، با git merge آن را به main می‌آوری.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "git merge",
+      "meaning": "آوردن commit های یک شاخه به شاخهٔ فعلی"
+    },
+    {
+      "emoji": "⏩",
+      "term": "fast-forward",
+      "meaning": "وقتی main تغییری نداشته و فقط جلو کشیده می‌شود"
+    },
+    {
+      "emoji": "🗑️",
+      "term": "git branch -d",
+      "meaning": "پاک کردن شاخه‌ای که merge شده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "merge قدم به قدم",
+      "text": "اول به شاخه‌ای برو که می‌خواهی تغییرها به آن بیایند (معمولاً main)، بعد نام شاخهٔ دیگر را به git merge بده. اگر main در این مدت عوض نشده باشد، merge از نوع fast-forward است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git switch main",
+        "git merge feature/login",
+        "# Fast-forward",
+        "git branch -d feature/login"
+      ]
+    },
+    {
+      "title": "merge commit",
+      "text": "اگر هر دو شاخه commit تازه داشته باشند، Git یک commit تازه به نام merge commit می‌سازد که دو خط را به هم وصل می‌کند. git log --graph این را خوب نشان می‌دهد.",
+      "exampleTitle": "دو خط که یکی می‌شوند",
+      "steps": [
+        "*   f1e2d3c Merge branch 'feature/login'",
+        "|\\",
+        "| * c4b5a6d Add login form",
+        "* | 7a8b9c0 Fix footer",
+        "|/"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای آوردن feature/login به main، اول کجا باید باشی؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "روی feature/login",
+      "روی شاخهٔ main",
+      "خارج از مخزن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "وقتی main در این مدت عوض نشده، merge از نوع fast-forward است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از merge، شاخهٔ تمام‌شده را چطور پاک می‌کنیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "git init -d",
+        "git log -d",
+        "git branch -d feature/login"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "commit تازه‌ای که دو شاخه را به هم وصل می‌کند چه نام دارد؟ (... commit)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "merge",
+        "merge commit"
+      ]
+    }
+  ]
+}

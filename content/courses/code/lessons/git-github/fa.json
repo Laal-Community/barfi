@@ -1,0 +1,90 @@
+{
+  "title": "آشنایی با GitHub",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "در GitHub حساب بساز، یک مخزن تازه با README بساز و بخش‌های اصلی صفحهٔ مخزن را بشناس.",
+  "concept": [
+    {
+      "emoji": "📘",
+      "term": "README.md",
+      "meaning": "فایل معرفی پروژه که GitHub آن را در صفحهٔ اول مخزن نشان می‌دهد"
+    },
+    {
+      "emoji": "🌍",
+      "term": "مخزن عمومی و خصوصی",
+      "meaning": "عمومی را همه می‌بینند؛ خصوصی را فقط کسانی که اجازه داری"
+    },
+    {
+      "emoji": "🐞",
+      "term": "Issues",
+      "meaning": "بخشی برای گزارش خطا، پیشنهاد و فهرست کارها"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مخزن تازه در GitHub",
+      "text": "در github.com دکمهٔ New repository را بزن، نام کوتاه بگذار، عمومی یا خصوصی را انتخاب کن و README اضافه کن. README را با Markdown می‌نویسند: # برای سرخط و - برای فهرست.",
+      "exampleTitle": "README.md",
+      "steps": [
+        "# My Site",
+        "A small website about Kabul's history.",
+        "## How to run",
+        "- open index.html in a browser"
+      ]
+    },
+    {
+      "title": "بخش‌های صفحهٔ مخزن",
+      "text": "Code فایل‌ها و commit ها را نشان می‌دهد، Issues کارها و خطاها را، Pull requests پیشنهادهای تغییر را و Actions کارهای خودکار را. با Star می‌توانی پروژه‌ای را که دوست داری نشان کنی.",
+      "exampleTitle": "یک Issue خوب",
+      "steps": [
+        "Title: Menu does not open on Android",
+        "Steps: 1. open the site on a phone  2. tap the menu icon",
+        "Expected: the menu opens",
+        "Actual: nothing happens"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "GitHub کدام فایل را در صفحهٔ اول مخزن نشان می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      ".gitignore",
+      "package-lock.json",
+      "README.md"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "مخزن خصوصی را همهٔ مردم می‌توانند ببینند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گزارش یک خطا را در کدام بخش GitHub می‌نویسیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "Actions",
+        "Settings",
+        "Issues"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "README با چه زبانی نوشته می‌شود؟ (Mark...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Markdown",
+        "markdown",
+        "down"
+      ]
+    }
+  ]
+}

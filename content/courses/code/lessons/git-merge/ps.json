@@ -1,0 +1,90 @@
+{
+  "title": "د څانګو یوځای کول (merge)",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې پر څانګې کار پای ته ورسېد، په git merge یې main ته راوړې.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "git merge",
+      "meaning": "د یوې څانګې commit ونه اوسنۍ څانګې ته راوړل"
+    },
+    {
+      "emoji": "⏩",
+      "term": "fast-forward",
+      "meaning": "کله چې main بدلون نه وي لرلی او یوازې مخ ته کش کېږي"
+    },
+    {
+      "emoji": "🗑️",
+      "term": "git branch -d",
+      "meaning": "د هغې څانګې پاکول چې merge شوې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "merge ګام په ګام",
+      "text": "لومړی هغې څانګې ته لاړ شه چې غواړې بدلونونه ورته راشي (معمولاً main)، بیا د بلې څانګې نوم git merge ته ورکړه. که main په دې موده کې نه وي بدل شوی، merge د fast-forward ډول دی.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git switch main",
+        "git merge feature/login",
+        "# Fast-forward",
+        "git branch -d feature/login"
+      ]
+    },
+    {
+      "title": "merge commit",
+      "text": "که دواړو څانګو نوي commit ونه درلودل، Git یو نوی commit د merge commit په نوم جوړوي چې دوې کرښې سره نښلوي. git log --graph دا ښه ښيي.",
+      "exampleTitle": "دوې کرښې چې یوځای کېږي",
+      "steps": [
+        "*   f1e2d3c Merge branch 'feature/login'",
+        "|\\",
+        "| * c4b5a6d Add login form",
+        "* | 7a8b9c0 Fix footer",
+        "|/"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د دې لپاره چې feature/login و main ته راوړې، لومړی باید چېرته اوسې؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "پر feature/login",
+      "پر main څانګه",
+      "له زېرمې بهر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کله چې main په دې موده کې نه وي بدل شوی، merge د fast-forward ډول دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "له merge وروسته پای ته رسېدلې څانګه څنګه پاکوو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "git init -d",
+        "git log -d",
+        "git branch -d feature/login"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه نوی commit چې دوې څانګې سره نښلوي څه نومېږي؟ (... commit)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "merge",
+        "merge commit"
+      ]
+    }
+  ]
+}

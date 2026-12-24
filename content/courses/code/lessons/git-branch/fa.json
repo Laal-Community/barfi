@@ -1,0 +1,82 @@
+{
+  "title": "شاخه (branch)",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "شاخه یک خط کار جداست. روی شاخهٔ تازه یک ویژگی را بساز بدون اینکه main خراب شود.",
+  "concept": [
+    {
+      "emoji": "🌿",
+      "term": "شاخه (branch)",
+      "meaning": "یک خط جدای commit ها که از یک نقطه جدا شده"
+    },
+    {
+      "emoji": "🏠",
+      "term": "main",
+      "meaning": "شاخهٔ اصلی که نسخهٔ سالم و آمادهٔ پروژه است"
+    },
+    {
+      "emoji": "🔀",
+      "term": "git switch",
+      "meaning": "رفتن از یک شاخه به شاخهٔ دیگر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ساختن و رفتن",
+      "text": "git switch -c یک شاخهٔ تازه می‌سازد و به آن می‌رود. نام شاخه را معنادار بگذار، مثل feature/login یا fix/menu. git branch همهٔ شاخه‌ها را نشان می‌دهد و * کنار شاخهٔ فعلی است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git switch -c feature/login",
+        "git branch",
+        "* feature/login",
+        "  main",
+        "git switch main"
+      ]
+    },
+    {
+      "title": "چرا شاخه؟",
+      "text": "اگر مستقیم روی main کار کنی و کارت نیمه‌کاره بماند، نسخهٔ اصلی خراب می‌شود. با شاخه، چند نفر هم‌زمان روی چند ویژگی کار می‌کنند و هر وقت کاری آماده شد آن را به main می‌آورند.",
+      "exampleTitle": "دو شاخه کنار هم",
+      "steps": [
+        "main:           A --- B --------- E",
+        "feature/login:        \\--- C --- D"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام دستور شاخهٔ تازه می‌سازد و به آن می‌رود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "git log feature/login",
+      "git init feature/login",
+      "git switch -c feature/login"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در خروجی git branch، ستاره کنار شاخهٔ فعلی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "کار روی شاخهٔ تازه همیشه main را خراب می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "نام رایج شاخهٔ اصلی در مخزن‌های تازه چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "main"
+      ]
+    }
+  ]
+}

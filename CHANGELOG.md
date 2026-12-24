@@ -8,7 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - **دورهٔ SEO** (۶ فصل، ۱۸ درس، بعد از وب باز می‌شود): کار موتور جست‌وجو، کلمهٔ کلیدی و قصد جست‌وجو، title و meta description، سرخط و محتوای مفید، پیوند و تصویر، robots.txt و sitemap، نشانی تمیز و canonical و ریدایرکت، Core Web Vitals، اول موبایل، hreflang برای دری و پشتو، HTTPS و noindex، JSON-LD و نتیجه‌های پیشرفته، Open Graph، بک‌لینک، جست‌وجوی محلی و Search Console.
+- **دورهٔ Git و GitHub** (۶ فصل، ۱۸ درس، بعد از مقدمه باز می‌شود): کنترل نسخه، سه جای Git، commit و پیام خوب، git log و diff، .gitignore، شاخه و merge و حل تداخل، GitHub و README و Issues، push و clone و pull، Pull Request، بازبینی کد و محافظت main، fork و متن‌باز، restore و revert و reset، stash و tag و SemVer، و GitHub Actions.
 - SEO sub-course (6 chapters, 18 lessons, opens after Web): how search works, keywords and intent, title and meta description, headings and helpful content, links and images, robots.txt and sitemaps, clean URLs, canonical and redirects, Core Web Vitals, mobile-first, hreflang for Dari and Pashto, HTTPS and noindex, JSON-LD and rich results, Open Graph, backlinks, local search and Search Console.
+- Git and GitHub sub-course (6 chapters, 18 lessons, opens after the Introduction): version control, Git's three areas, commits and messages, log and diff, .gitignore, branches, merging and conflicts, GitHub, README and issues, push, clone and pull, pull requests, code review and branch protection, forks and open source, restore/revert/reset, stash, tags and SemVer, GitHub Actions.
 
 ### Changed
 - مهندسی نرم‌افزار: برگهٔ دوره به‌جای مباحث، دوره‌های فرعی را با تصویر نشان می‌دهد (زدن بازش می‌کند، نگه‌داشتن جزئیاتش را نشان می‌دهد: چه یاد می‌دهد، چه پیش‌نیازی دارد و فصل‌هایش با پیشرفت)؛ کارت دورهٔ فرعی بالای مسیر برداشته شد.

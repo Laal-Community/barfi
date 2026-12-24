@@ -1,0 +1,93 @@
+{
+  "title": "GitHub Actions: خپلکاره کار",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "GitHub Actions له هر push یا PR سره کارونه لکه د ازموینو چلول په خپلکاره ډول کوي څو خراب کوډ main ته ونه رسېږي.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "GitHub Actions",
+      "meaning": "پر زېرمه د خپلکاره کارونو د چلولو لپاره د GitHub خدمت"
+    },
+    {
+      "emoji": "📄",
+      "term": "workflow",
+      "meaning": "په .github/workflows فولډر کې YAML فایل چې وايي کله او کوم کار وچلېږي"
+    },
+    {
+      "emoji": "🔁",
+      "term": "CI",
+      "meaning": "پرله‌پسې یوځای کول: د هر بدلون خپلکاره ازموینه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یو ساده workflow",
+      "text": "on وايي کله وچلېږي (push او pull_request)، jobs کارونه، او steps ګامونه. actions/checkout کوډ راوړي او بیا ستا خپل امرونه چلېږي. پایله د هر PR تر څنګ شنه نښه یا سور ضربدر وي.",
+      "exampleTitle": ".github/workflows/test.yml",
+      "steps": [
+        "name: Tests",
+        "on: [push, pull_request]",
+        "jobs:",
+        "  test:",
+        "    runs-on: ubuntu-latest",
+        "    steps:",
+        "      - uses: actions/checkout@v4",
+        "      - run: npm ci && npm test"
+      ]
+    },
+    {
+      "title": "په Actions کې پټنومونه",
+      "text": "کلید او پټنوم هېڅکله د workflow په فایل کې مه لیکه. په Settings › Secrets and variables › Actions کې یې وساته او په ${{ secrets.NAME }} یې ولوله. GitHub یې ارزښت په راپورونو کې پټوي.",
+      "exampleTitle": "د secret کارول",
+      "steps": [
+        "      - run: npm run deploy",
+        "        env:",
+        "          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د workflow فایلونه د زېرمې په کوم ځای کې وي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      ".github/workflows",
+      "src/workflows",
+      "node_modules/workflows"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د workflow په فایل کې د پټنوم نېغ لیکل خوندي کار دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "on: [push, pull_request] څه مانا لري؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوازې په کال کې یو ځل وچلېږي",
+        "له هر push او هر PR سره وچلېږي",
+        "هېڅکله ونه چلېږي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د workflow فایل په کومه بڼه لیکل کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "YAML",
+        "yaml",
+        "yml"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "بیاکتنه: څانګې",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "څانګه (branch)",
+        "د commit ونو یوه جلا کرښه چې له یوې نقطې جلا شوې"
+      ],
+      [
+        "git merge",
+        "د یوې څانګې commit ونه اوسنۍ څانګې ته راوړل"
+      ],
+      [
+        "ټکر (conflict)",
+        "کله چې د فایل پر یوه ځای دوه بدلونونه سره برابر نه شي"
+      ],
+      [
+        "main",
+        "اصلي څانګه چې د پروژې روغه او چمتو نسخه ده"
+      ],
+      [
+        "fast-forward",
+        "کله چې main بدلون نه وي لرلی او یوازې مخ ته کش کېږي"
+      ],
+      [
+        "د ټکر نښې",
+        "د <<<<<<< او ======= او >>>>>>> کرښې چې Git یې په فایل کې ږدي"
+      ]
+    ],
+    "orderTitle": "د «د ټکر بڼه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "<<<<<<< HEAD",
+      "<h1>Welcome</h1>",
+      "=======",
+      "<h1>Salam!</h1>",
+      ">>>>>>> feature/greeting"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم امر نوې څانګه جوړوي او هغې ته ځي؟",
+      "options": [
+        "git log feature/login",
+        "git init feature/login",
+        "git switch -c feature/login"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "د git branch په پایله کې ستوری د اوسنۍ څانګې تر څنګ وي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "پر نوې څانګې کار تل main خرابوي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د دې لپاره چې feature/login و main ته راوړې، لومړی باید چېرته اوسې؟",
+      "options": [
+        "پر feature/login",
+        "پر main څانګه",
+        "له زېرمې بهر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "کله چې main په دې موده کې نه وي بدل شوی، merge د fast-forward ډول دی.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "له merge وروسته پای ته رسېدلې څانګه څنګه پاکوو؟",
+      "options": [
+        "git init -d",
+        "git log -d",
+        "git branch -d feature/login"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "په ټکر کې د ======= پورته کومه نسخه ده؟",
+      "options": [
+        "د GitHub نسخه",
+        "د اوسنۍ څانګې نسخه (HEAD)",
+        "پاکه شوې نسخه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "د ټکر له حل وروسته باید د <<<<<<< نښې له فایل پاکې کړو.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ټکر یعنې زېرمه د تل لپاره خرابه شوې ده.",
+      "answer": false
+    }
+  ]
+}

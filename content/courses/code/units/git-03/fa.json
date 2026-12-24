@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "مرور: شاخه‌ها",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "شاخه (branch)",
+        "یک خط جدای commit ها که از یک نقطه جدا شده"
+      ],
+      [
+        "git merge",
+        "آوردن commit های یک شاخه به شاخهٔ فعلی"
+      ],
+      [
+        "تداخل (conflict)",
+        "وقتی دو تغییر روی یک جای فایل با هم جور نمی‌شوند"
+      ],
+      [
+        "main",
+        "شاخهٔ اصلی که نسخهٔ سالم و آمادهٔ پروژه است"
+      ],
+      [
+        "fast-forward",
+        "وقتی main تغییری نداشته و فقط جلو کشیده می‌شود"
+      ],
+      [
+        "نشانه‌های تداخل",
+        "خط‌های <<<<<<< و ======= و >>>>>>> که Git در فایل می‌گذارد"
+      ]
+    ],
+    "orderTitle": "قدم‌های «شکل تداخل» را به ترتیب بچین.",
+    "order": [
+      "<<<<<<< HEAD",
+      "<h1>Welcome</h1>",
+      "=======",
+      "<h1>Salam!</h1>",
+      ">>>>>>> feature/greeting"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور شاخهٔ تازه می‌سازد و به آن می‌رود؟",
+      "options": [
+        "git log feature/login",
+        "git init feature/login",
+        "git switch -c feature/login"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "در خروجی git branch، ستاره کنار شاخهٔ فعلی است.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "کار روی شاخهٔ تازه همیشه main را خراب می‌کند.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای آوردن feature/login به main، اول کجا باید باشی؟",
+      "options": [
+        "روی feature/login",
+        "روی شاخهٔ main",
+        "خارج از مخزن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "وقتی main در این مدت عوض نشده، merge از نوع fast-forward است.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از merge، شاخهٔ تمام‌شده را چطور پاک می‌کنیم؟",
+      "options": [
+        "git init -d",
+        "git log -d",
+        "git branch -d feature/login"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "بالای ======= در تداخل کدام نسخه است؟",
+      "options": [
+        "نسخهٔ GitHub",
+        "نسخهٔ شاخهٔ فعلی (HEAD)",
+        "نسخهٔ پاک‌شده"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "بعد از حل تداخل باید نشانه‌های <<<<<<< را از فایل پاک کنیم.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "تداخل یعنی مخزن برای همیشه خراب شده است.",
+      "answer": false
+    }
+  ]
+}

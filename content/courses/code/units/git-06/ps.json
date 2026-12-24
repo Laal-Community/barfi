@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "بیاکتنه: مسلکي Git",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "git restore",
+        "فایل وروستۍ commit شوې نسخې ته ستنول یا له staging ایستل"
+      ],
+      [
+        "git stash",
+        "د نه commit شویو بدلونونو لنډمهاله یو طرف ته ایښودل"
+      ],
+      [
+        "GitHub Actions",
+        "پر زېرمه د خپلکاره کارونو د چلولو لپاره د GitHub خدمت"
+      ],
+      [
+        "git revert",
+        "د نوي commit جوړول چې د یوه مخکني commit کار سرچپه کوي"
+      ],
+      [
+        "git tag",
+        "د یوه commit لپاره تلپاتې نوم، معمولاً د نسخې شمېره"
+      ],
+      [
+        "workflow",
+        "په .github/workflows فولډر کې YAML فایل چې وايي کله او کوم کار وچلېږي"
+      ]
+    ],
+    "orderTitle": "د «په Actions کې پټنومونه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "      - run: npm run deploy",
+      "        env:",
+      "          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د هغه commit د بې‌اغېزه کولو لپاره چې push شوی، کوم خوندي دی؟",
+      "options": [
+        "git revert",
+        "git reset --hard",
+        "git init"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "git reset --hard نه ساتل شوي بدلونونه د تل لپاره پاکوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه فایل چې په غلطۍ add شوی څنګه له staging باسو؟",
+      "options": [
+        "git restore --staged notes.txt",
+        "git push notes.txt",
+        "git clone notes.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "په SemVer کې د یوې کوچنۍ تېروتنې د سمون لپاره کومه شمېره لوړېږي؟",
+      "options": [
+        "MAJOR",
+        "PATCH",
+        "MINOR"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "tag ونه په عادي git push پخپله GitHub ته ځي.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "git stash pop یو طرف ته ایښي بدلونونه بېرته راولي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د workflow فایلونه د زېرمې په کوم ځای کې وي؟",
+      "options": [
+        ".github/workflows",
+        "src/workflows",
+        "node_modules/workflows"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "د workflow په فایل کې د پټنوم نېغ لیکل خوندي کار دی.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "on: [push, pull_request] څه مانا لري؟",
+      "options": [
+        "یوازې په کال کې یو ځل وچلېږي",
+        "له هر push او هر PR سره وچلېږي",
+        "هېڅکله ونه چلېږي"
+      ],
+      "answer": 1
+    }
+  ]
+}

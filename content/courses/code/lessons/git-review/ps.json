@@ -1,0 +1,83 @@
+{
+  "title": "د کوډ کتنه (code review)",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "له merge مخکې، یو بل کس کوډ لولي. کتنه تېروتنه ژر مومي او ټول له یو بل زده کوي.",
+  "concept": [
+    {
+      "emoji": "🧐",
+      "term": "کتنه (review)",
+      "meaning": "د PR د بدلونونو لوستل او له merge مخکې نظر ورکول"
+    },
+    {
+      "emoji": "👍",
+      "term": "Approve",
+      "meaning": "د کتونکي تایید چې PR د merge لپاره چمتو دی"
+    },
+    {
+      "emoji": "✏️",
+      "term": "Request changes",
+      "meaning": "له merge مخکې د بدلون لپاره د کتونکي غوښتنه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ښه نظر",
+      "text": "د Files changed په ټب کې پر اړونده کرښه نظر ولیکه. مهربان او دقیق اوسه: د کوډ په اړه وغږېږه، نه د انسان، او ووایه ولې. پوښتنه کول هم یو ډول ښه نظر دی.",
+      "exampleTitle": "بد او ښه",
+      "steps": [
+        "bad : This is wrong.",
+        "good: This loop runs twice for each item; can we use one map() here?",
+        "good: Nice fix! Could you add a test for an empty list?"
+      ]
+    },
+    {
+      "title": "د ټیم قاعدې",
+      "text": "د زېرمې په تنظیماتو کې کېدای شي main خوندي شي (branch protection): هېڅوک نېغ push ونه کړي، هر PR لږ تر لږه یو Approve او شنه چکونه وغواړي. په دې ډول main تل روغ پاتې کېږي.",
+      "exampleTitle": "د خوندیتوب یوه قاعده",
+      "steps": [
+        "Branch: main",
+        "[x] Require a pull request before merging",
+        "[x] Require 1 approval",
+        "[x] Require status checks to pass"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د کتنې کوم نظر ښه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "دا غلط دی.",
+      "بد کوډ دې لیکلی.",
+      "دا حلقه دوه ځله چلېږي؛ کولای شو له map() کار واخلو؟"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په branch protection کېدای شي main ته نېغ push وتړل شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "د کوډ کتنه یوازې د خلکو د تېروتنې موندلو لپاره ده، نه زده کړې.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه تڼۍ چې کتونکی پرې PR تاییدوي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Approve",
+        "approve"
+      ]
+    }
+  ]
+}

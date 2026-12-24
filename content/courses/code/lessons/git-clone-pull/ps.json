@@ -1,0 +1,83 @@
+{
+  "title": "git clone او git pull",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په git clone یوه آنلاین زېرمه بشپړه پر خپل کمپیوټر راوړه او په git pull د نورو نوي بدلونونه واخله.",
+  "concept": [
+    {
+      "emoji": "📥",
+      "term": "git clone",
+      "meaning": "پر کمپیوټر د یوې زېرمې بشپړه کاپي له ټولې تاریخچې سره"
+    },
+    {
+      "emoji": "🔄",
+      "term": "git pull",
+      "meaning": "له remote څخه د نویو commit ونو اخیستل او له اوسنۍ څانګې سره یوځای کول"
+    },
+    {
+      "emoji": "👀",
+      "term": "git fetch",
+      "meaning": "یوازې د نویو commit ونو اخیستل پرته له یوځای کولو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کاپي اخیستل",
+      "text": "git clone د زېرمې په نوم نوی فولډر جوړوي او د origin په نوم remote پخپله تنظیموي. له clone وروسته کولای شې نېغ کار وکړې، commit ووهې او (که اجازه لرې) push وکړې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git clone https://github.com/Laal-Community/barfi.git",
+        "cd barfi",
+        "git log --oneline -3"
+      ]
+    },
+    {
+      "title": "هره ورځ لومړی pull",
+      "text": "د کار له پیله مخکې، git pull ووهه څو پر وروستۍ نسخې کار وکړې؛ په دې ډول ټکر کمېږي. git pull په اصل کې git fetch او بیا git merge دی. که یوازې غواړې وګورې چې څه نوي راغلي، لومړی fetch ووهه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git switch main",
+        "git pull",
+        "git fetch",
+        "git log --oneline main..origin/main   # what is new on GitHub"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "git pull په اصل کې کوم دوه کارونه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "init + commit",
+      "add + push",
+      "fetch + merge"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "git clone د زېرمې ټوله تاریخچه هم راوړي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "git fetch نوي بدلونونه پخپله له اوسنۍ څانګې سره یوځای کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر یوه آنلاین زېرمه بشپړه پر کمپیوټر راوړي؟ (git ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "clone",
+        "git clone"
+      ]
+    }
+  ]
+}

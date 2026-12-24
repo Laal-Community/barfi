@@ -1,0 +1,89 @@
+{
+  "title": "د نسخې کنټرول څه شی دی؟",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Git د پروژې ټول بدلونونه له نېټې او تشرېح سره ساتي څو هر وخت چې وغواړې مخکنۍ نسخې ته ستون شې یا له نورو سره یو ځای کار وکړې.",
+  "concept": [
+    {
+      "emoji": "🕰️",
+      "term": "د نسخې کنټرول",
+      "meaning": "د فایلونو د ټولو بدلونونو ثبت څو هرې مخکنۍ نسخې ته ستنېدل شوني وي"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Git",
+      "meaning": "د نسخې کنټرول وړیا وسیله چې ستا پر خپل کمپیوټر کار کوي"
+    },
+    {
+      "emoji": "☁️",
+      "term": "GitHub",
+      "meaning": "هغه سایټ چې د Git زېرمې آنلاین ساتي او همکاري اسانوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پرته له Git او له Git سره",
+      "text": "پرته له Git فایلونه داسې ساتو: final، final2، final-new. نه معلومېږي چې څه کله بدل شول. له Git سره هر ځل چې کار دې سم شو یو commit جوړوې: د پروژې یو انځور له لنډ پیغام سره.",
+      "exampleTitle": "ناسم او سم",
+      "steps": [
+        "report-final.docx  report-final2.docx  report-new-final.docx   <- no history",
+        "git log --oneline",
+        "a1b2c3d Add chart to report",
+        "9f8e7d6 Fix spelling in intro"
+      ]
+    },
+    {
+      "title": "Git او GitHub یو نه دي",
+      "text": "Git ستا پر کمپیوټر یو پروګرام دی او پرته له انټرنېټه هم کار کوي. GitHub یو سایټ دی چې د زېرمې یوه نسخه آنلاین ساتي څو نور یې وویني او مرسته وکړي. GitLab او Bitbucket هم ورته کار کوي.",
+      "exampleTitle": "څه چېرته کار کوي",
+      "steps": [
+        "git commit   -> on your computer, works offline",
+        "git push     -> sends commits to GitHub",
+        "github.com   -> repository online, issues, pull requests"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د Git او GitHub توپیر څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "Git پر کمپیوټر وسیله ده او GitHub د زېرمې د آنلاین ساتلو سایټ",
+      "دواړه یو شی دي",
+      "GitHub پرته له انټرنېټه کار کوي او Git نه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Git پرته له انټرنېټه هم کار کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په Git کې د پروژې یوه انځور له لنډ پیغام سره څه وايي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "branch",
+        "clone",
+        "commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د GitHub په څېر یو بل سایټ نوم واخله: Git...",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "GitLab",
+        "gitlab",
+        "Lab"
+      ]
+    }
+  ]
+}

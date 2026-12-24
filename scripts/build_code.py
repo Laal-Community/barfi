@@ -1,4 +1,4 @@
-"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms, data science, accessibility, SEO), chapters of exactly three lessons.
+"""Builds the software engineering course outline: sub-courses (introduction, web, Python, data structures, algorithms, data science, accessibility, SEO, Git and GitHub), chapters of exactly three lessons.
 
 New lessons come from code_more_data.py; the hand-written chapters keep their own reviews and exams.
 Run from the repo root: python3 scripts/build_code.py
@@ -27,14 +27,19 @@ try:
     SEO, SEO_UNITS = seoa.SEO_A + seob.SEO_B, {**seoa.SEO_A_UNITS, **seob.SEO_B_UNITS}
 except ImportError:
     SEO, SEO_UNITS = [], {}
+try:
+    import code_git_data_a as gita, code_git_data_b as gitb  # Git and GitHub (v0.19)
+    GIT, GIT_UNITS = gita.GIT_A + gitb.GIT_B, {**gita.GIT_A_UNITS, **gitb.GIT_B_UNITS}
+except ImportError:
+    GIT, GIT_UNITS = [], {}
 
 ROOT = "content/courses/code"
 old = read(f"{ROOT}/course.json")
 old_units = {u["id"]: u for u in old["units"]}
 PY_MORE = (pya.PY_A if pya else []) + (pyb.PY_B if pyb else [])
 PY_MORE_UNITS = {**(pya.PY_A_UNITS if pya else {}), **(pyb.PY_B_UNITS if pyb else {})}
-specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB + PY_MORE + A11Y + SEO + ds1.L + ds2.L + ds3.L
-new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS, **PY_MORE_UNITS, **A11Y_UNITS, **SEO_UNITS}  # unit id -> (title, description, lessons) for new chapters
+specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB + PY_MORE + A11Y + SEO + GIT + ds1.L + ds2.L + ds3.L
+new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS, **PY_MORE_UNITS, **A11Y_UNITS, **SEO_UNITS, **GIT_UNITS}  # unit id -> (title, description, lessons) for new chapters
 
 
 def chapter(uid, lessons=None):
@@ -47,7 +52,7 @@ def chapter(uid, lessons=None):
 BEGIN, MID, ADV = ("مقدماتی", "لومړنی"), ("متوسط", "منځنی"), ("پیشرفته", "پرمختللی")
 # Software engineering is made of sub-courses, each a part of its own (not one line like a language course). The
 # introduction comes first; Web, Python and Data structures each need it, Algorithms needs Data structures and Data
-# science needs Python, Accessibility and SEO need Web. Sub-courses that are open can be taken side by side (Python and Algorithms at once).
+# science needs Python, Accessibility and SEO need Web; Git and GitHub needs the introduction. Sub-courses that are open can be taken side by side (Python and Algorithms at once).
 # "aliases" are old section ids (the course was one straight line before): a learner who passed the old final of that
 # section and every chapter exam here counts as having finished this sub-course.
 by_sid = {sec[0]: sec for sec in web.WEB_SECTIONS + getattr(data, "PYTHON_SECTIONS", [])}
@@ -79,7 +84,10 @@ SECTIONS = [
    [chapter(u) for u in A11Y_UNITS], {"requires": ["web"]})] if A11Y else []) + ([("seo", MID, ("SEO", "SEO"),
    ("دیده شدن در موتور جست‌وجو: کار Google، کلمهٔ کلیدی، title و محتوا، robots و sitemap و canonical، سرعت، موبایل و hreflang، JSON-LD و Open Graph، پیوند، جست‌وجوی محلی و Search Console.",
     "د لټون په انجن کې ښکارېدل: د Google کار، کلیدي کلمه، title او منځپانګه، robots، sitemap او canonical، چټکتیا، موبایل او hreflang، JSON-LD او Open Graph، لېنک، سیمه‌ییز لټون او Search Console."),
-   [chapter(u) for u in SEO_UNITS], {"requires": ["web"]})] if SEO else [])
+   [chapter(u) for u in SEO_UNITS], {"requires": ["web"]})] if SEO else []) + ([("git", BEGIN, ("Git و GitHub", "Git او GitHub"),
+   ("کنترل نسخه با Git: commit و تاریخچه، .gitignore، شاخه و merge و تداخل، GitHub و push و pull، Pull Request و بازبینی، fork و متن‌باز، برگرداندن تغییر، tag و GitHub Actions.",
+    "د Git په مرسته د نسخې کنټرول: commit او تاریخچه، .gitignore، څانګه، merge او ټکر، GitHub، push او pull، Pull Request او کتنه، fork او خلاصه سرچینه، د بدلون بېرته اړول، tag او GitHub Actions."),
+   [chapter(u) for u in GIT_UNITS], {"requires": ["intro"]})] if GIT else [])
 keep = set(old_units) - {"chapter-01"} - set(new_units)
 units, secs = build_course(ROOT, "code", ("مهندسی نرم‌افزار", "د سافټویر انجینري"), SECTIONS, specs, keep_units=keep | {"chapter-01"})
 

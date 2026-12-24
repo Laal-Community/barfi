@@ -1,0 +1,90 @@
+{
+  "title": "له GitHub سره پېژندنه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په GitHub کې حساب جوړ کړه، یوه نوې زېرمه له README سره جوړه کړه او د زېرمې د پاڼې اصلي برخې وپېژنه.",
+  "concept": [
+    {
+      "emoji": "📘",
+      "term": "README.md",
+      "meaning": "د پروژې د پېژندنې فایل چې GitHub یې د زېرمې په لومړۍ پاڼه کې ښيي"
+    },
+    {
+      "emoji": "🌍",
+      "term": "عامه او شخصي زېرمه",
+      "meaning": "عامه ټول ویني؛ شخصي یوازې هغه کسان چې اجازه ورکړې"
+    },
+    {
+      "emoji": "🐞",
+      "term": "Issues",
+      "meaning": "د تېروتنې راپور، وړاندیز او د کارونو لړلیک لپاره برخه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "په GitHub کې نوې زېرمه",
+      "text": "په github.com کې د New repository تڼۍ ووهه، لنډ نوم کېږده، عامه یا شخصي وټاکه او README ورزیات کړه. README په Markdown لیکل کېږي: # د سرخط لپاره او - د لړلیک لپاره.",
+      "exampleTitle": "README.md",
+      "steps": [
+        "# My Site",
+        "A small website about Kabul's history.",
+        "## How to run",
+        "- open index.html in a browser"
+      ]
+    },
+    {
+      "title": "د زېرمې د پاڼې برخې",
+      "text": "Code فایلونه او commit ونه ښيي، Issues کارونه او تېروتنې، Pull requests د بدلون وړاندیزونه او Actions خپلکاره کارونه. په Star کولای شې هغه پروژه نښه کړې چې خوښه دې ده.",
+      "exampleTitle": "یوه ښه Issue",
+      "steps": [
+        "Title: Menu does not open on Android",
+        "Steps: 1. open the site on a phone  2. tap the menu icon",
+        "Expected: the menu opens",
+        "Actual: nothing happens"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "GitHub کوم فایل د زېرمې په لومړۍ پاڼه کې ښيي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      ".gitignore",
+      "package-lock.json",
+      "README.md"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "شخصي زېرمه ټول خلک لیدلای شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د یوې تېروتنې راپور د GitHub په کومه برخه کې لیکو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "Actions",
+        "Settings",
+        "Issues"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "README په کومه ژبه لیکل کېږي؟ (Mark...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Markdown",
+        "markdown",
+        "down"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "title": "تاریخچه په git log او git diff",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "git log د commit ونو لړلیک ښيي او git diff په دقیق ډول وايي چې کومې کرښې ورزیاتې یا پاکې شوې دي.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "git log",
+      "meaning": "د commit ونو لړلیک له نوي نه تر زاړه"
+    },
+    {
+      "emoji": "➕",
+      "term": "git diff",
+      "meaning": "د دوو نسخو ترمنځ کرښه په کرښه توپیر؛ + یعنې ورزیات او - یعنې پاک"
+    },
+    {
+      "emoji": "🔍",
+      "term": "git show",
+      "meaning": "د یوه commit د جزییاتو او بدلونونو ښودل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د تاریخچې لیدل",
+      "text": "git log --oneline هر commit په یوه کرښه کې له لنډ hash سره ښيي. --graph څانګې هم په کرښه انځوروي. په git show او د یوه commit په hash سره، وینې چې په دقیق ډول څه بدل شول.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git log --oneline --graph",
+        "* a1b2c3d Add contact form",
+        "* 9f8e7d6 Add home page",
+        "git show a1b2c3d"
+      ]
+    },
+    {
+      "title": "د diff لوستل",
+      "text": "git diff هغه بدلونونه ښيي چې لا add شوي نه دي او git diff --staged چمتو بدلونونه. شنه کرښه له + سره ورزیاته شوې او سره کرښه له - سره پاکه شوې ده.",
+      "exampleTitle": "یو کوچنی diff",
+      "steps": [
+        "--- a/index.html",
+        "+++ b/index.html",
+        "-<h1>Welcome</h1>",
+        "+<h1>Welcome to Barfi</h1>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په diff کې هغه کرښه چې په + پیلېږي څه مانا لري؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "هغه کرښه چې ورزیاته شوې",
+      "هغه کرښه چې پاکه شوې",
+      "د پروګرام تېروتنه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "git log --oneline هر commit په یوه کرښه کې ښيي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر چمتو (staged) بدلونونه ښيي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "git log",
+        "git init",
+        "git diff --staged"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر د یوه commit جزییات د هغه په hash ښيي؟ (git ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "show",
+        "git show"
+      ]
+    }
+  ]
+}

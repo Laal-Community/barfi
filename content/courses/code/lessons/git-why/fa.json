@@ -1,0 +1,89 @@
+{
+  "title": "کنترل نسخه چیست؟",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Git همهٔ تغییرهای پروژه را با تاریخ و توضیح نگه می‌دارد تا هر وقت خواستی به نسخهٔ قبلی برگردی یا با دیگران با هم کار کنی.",
+  "concept": [
+    {
+      "emoji": "🕰️",
+      "term": "کنترل نسخه",
+      "meaning": "ثبت همهٔ تغییرهای فایل‌ها تا بشود به هر نسخهٔ قبلی برگشت"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Git",
+      "meaning": "ابزار رایگان کنترل نسخه که روی کمپیوتر خودت کار می‌کند"
+    },
+    {
+      "emoji": "☁️",
+      "term": "GitHub",
+      "meaning": "سایتی که مخزن‌های Git را آنلاین نگه می‌دارد و همکاری را ساده می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "بدون Git و با Git",
+      "text": "بدون Git فایل‌ها را این‌طور نگه می‌داریم: final، final2، final-new. معلوم نیست چه چیزی کی عوض شد. با Git هر بار که کارت درست شد یک commit می‌سازی: یک عکس از پروژه با یک پیام کوتاه.",
+      "exampleTitle": "نادرست و درست",
+      "steps": [
+        "report-final.docx  report-final2.docx  report-new-final.docx   <- no history",
+        "git log --oneline",
+        "a1b2c3d Add chart to report",
+        "9f8e7d6 Fix spelling in intro"
+      ]
+    },
+    {
+      "title": "Git با GitHub یکی نیست",
+      "text": "Git برنامه‌ای روی کمپیوتر توست و بدون انترنت هم کار می‌کند. GitHub یک سایت است که نسخه‌ای از مخزن را آنلاین نگه می‌دارد تا دیگران ببینند و کمک کنند. GitLab و Bitbucket هم کار مشابه می‌کنند.",
+      "exampleTitle": "کجا چه کار می‌کند",
+      "steps": [
+        "git commit   -> on your computer, works offline",
+        "git push     -> sends commits to GitHub",
+        "github.com   -> repository online, issues, pull requests"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "فرق Git و GitHub چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "Git ابزار روی کمپیوتر است و GitHub سایتی برای نگه‌داشتن مخزن آنلاین",
+      "هر دو یک چیزند",
+      "GitHub بدون انترنت کار می‌کند و Git نه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Git بدون انترنت هم کار می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "به یک عکس از پروژه با پیام کوتاه در Git چه می‌گویند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "branch",
+        "clone",
+        "commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "یک سایت دیگر شبیه GitHub نام ببر: Git...",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "GitLab",
+        "gitlab",
+        "Lab"
+      ]
+    }
+  ]
+}

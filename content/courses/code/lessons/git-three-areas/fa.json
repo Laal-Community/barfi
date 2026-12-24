@@ -1,0 +1,85 @@
+{
+  "title": "سه جای Git و git status",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "هر تغییر از سه جا رد می‌شود: پوشهٔ کار، منطقهٔ آماده (staging) و مخزن. git status همیشه می‌گوید هر فایل کجاست.",
+  "concept": [
+    {
+      "emoji": "📝",
+      "term": "پوشهٔ کار (working directory)",
+      "meaning": "فایل‌هایی که الان روی آن‌ها کار می‌کنی"
+    },
+    {
+      "emoji": "📦",
+      "term": "منطقهٔ آماده (staging area)",
+      "meaning": "جایی که تغییرهای آمادهٔ commit بعدی را می‌گذاری"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "مخزن (.git)",
+      "meaning": "جایی که commit ها برای همیشه ذخیره می‌شوند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مسیر یک تغییر",
+      "text": "فایل را عوض می‌کنی (پوشهٔ کار)، با git add آن را آماده می‌کنی (staging) و با git commit ثبتش می‌کنی (مخزن). این‌طوری می‌توانی از ده فایل عوض‌شده فقط دو تا را در یک commit بگذاری.",
+      "exampleTitle": "سه قدم",
+      "steps": [
+        "edit index.html            # working directory",
+        "git add index.html         # staging area",
+        "git commit -m \"Add title\"  # repository"
+      ]
+    },
+    {
+      "title": "git status را بخوان",
+      "text": "git status فایل‌های تازه را Untracked، فایل‌های عوض‌شده را modified و فایل‌های آماده را زیر Changes to be committed نشان می‌دهد. قبل از هر commit یک بار status بزن.",
+      "exampleTitle": "خروجی git status",
+      "steps": [
+        "Changes to be committed:",
+        "        modified:   index.html",
+        "Changes not staged for commit:",
+        "        modified:   style.css",
+        "Untracked files:",
+        "        notes.txt"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "git add فایل را به کجا می‌برد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "مستقیم به GitHub",
+      "منطقهٔ آماده (staging)",
+      "سطل زباله"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "فایل تازه‌ای که Git هنوز نمی‌شناسد Untracked نشان داده می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "همهٔ فایل‌های عوض‌شده باید همیشه در یک commit بروند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور می‌گوید هر فایل در کدام جاست؟ (git ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "status",
+        "git status"
+      ]
+    }
+  ]
+}

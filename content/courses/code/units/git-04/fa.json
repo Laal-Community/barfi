@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور: GitHub و remote",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "README.md",
+        "فایل معرفی پروژه که GitHub آن را در صفحهٔ اول مخزن نشان می‌دهد"
+      ],
+      [
+        "remote",
+        "نشانی یک مخزن دیگر، معمولاً روی GitHub، که نامش origin است"
+      ],
+      [
+        "git clone",
+        "کپی کامل یک مخزن با همهٔ تاریخچه روی کمپیوتر"
+      ],
+      [
+        "مخزن عمومی و خصوصی",
+        "عمومی را همه می‌بینند؛ خصوصی را فقط کسانی که اجازه داری"
+      ],
+      [
+        "git push",
+        "فرستادن commit های تازه به remote"
+      ],
+      [
+        "git pull",
+        "گرفتن commit های تازه از remote و یکی کردن با شاخهٔ فعلی"
+      ]
+    ],
+    "orderTitle": "قدم‌های «کپی گرفتن» را به ترتیب بچین.",
+    "order": [
+      "git clone https://github.com/Laal-Community/barfi.git",
+      "cd barfi",
+      "git log --oneline -3"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "GitHub کدام فایل را در صفحهٔ اول مخزن نشان می‌دهد؟",
+      "options": [
+        ".gitignore",
+        "package-lock.json",
+        "README.md"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "مخزن خصوصی را همهٔ مردم می‌توانند ببینند.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گزارش یک خطا را در کدام بخش GitHub می‌نویسیم؟",
+      "options": [
+        "Actions",
+        "Settings",
+        "Issues"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "نام معمول remote اصلی چیست؟",
+      "options": [
+        "main",
+        "master",
+        "origin"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "GitHub هنوز پسورد حساب را برای git push قبول می‌کند.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گزینهٔ -u در git push -u origin main چه می‌کند؟",
+      "options": [
+        "شاخهٔ محلی را به شاخهٔ remote وصل می‌کند",
+        "همه چیز را پاک می‌کند",
+        "مخزن را خصوصی می‌کند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "git pull در واقع کدام دو کار را می‌کند؟",
+      "options": [
+        "init + commit",
+        "add + push",
+        "fetch + merge"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "git clone همهٔ تاریخچهٔ مخزن را هم می‌آورد.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "git fetch تغییرهای تازه را خودش با شاخهٔ فعلی یکی می‌کند.",
+      "answer": false
+    }
+  ]
+}

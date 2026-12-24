@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "مرور: commit و تاریخچه",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "commit",
+        "ثبت آنچه در staging است، با نویسنده، تاریخ و پیام"
+      ],
+      [
+        "git log",
+        "فهرست commit ها از تازه‌ترین به قدیمی‌ترین"
+      ],
+      [
+        ".gitignore",
+        "فایلی که الگوی فایل‌هایی را می‌گوید که Git باید نادیده بگیرد"
+      ],
+      [
+        "پیام commit",
+        "یک جملهٔ کوتاه که می‌گوید این commit چه کار می‌کند"
+      ],
+      [
+        "git diff",
+        "تفاوت خط‌به‌خط بین دو نسخه؛ + یعنی اضافه و - یعنی پاک"
+      ],
+      [
+        ".env",
+        "فایل رمزها و کلیدهای API که هرگز نباید commit شود"
+      ]
+    ],
+    "orderTitle": "قدم‌های «یک .gitignore ساده» را به ترتیب بچین.",
+    "order": [
+      "node_modules/",
+      "dist/",
+      ".env",
+      "*.log",
+      ".DS_Store"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کدام پیام commit بهتر است؟",
+      "options": [
+        "changes",
+        "stuff",
+        "Fix login button on mobile"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "هر commit یک شناسهٔ یکتا (hash) دارد.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است همهٔ کار یک هفته را در یک commit بزرگ بگذاریم.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "در diff، خطی که با + شروع می‌شود یعنی چه؟",
+      "options": [
+        "خطی که اضافه شده",
+        "خطی که پاک شده",
+        "خطای برنامه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "git log --oneline هر commit را در یک خط نشان می‌دهد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور تغییرهای آماده (staged) را نشان می‌دهد؟",
+      "options": [
+        "git log",
+        "git init",
+        "git diff --staged"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام فایل هرگز نباید commit شود؟",
+      "options": [
+        "README.md",
+        ".env",
+        "index.html"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "پاک کردن رمز در commit بعدی آن را از تاریخچه هم پاک می‌کند.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "خود فایل .gitignore را هم commit می‌کنیم.",
+      "answer": true
+    }
+  ]
+}

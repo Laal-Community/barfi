@@ -1,0 +1,93 @@
+{
+  "title": "GitHub Actions: کار خودکار",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "GitHub Actions با هر push یا PR کارهایی مثل اجرای آزمون‌ها را خودکار انجام می‌دهد تا کد خراب به main نرسد.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "GitHub Actions",
+      "meaning": "سرویس GitHub برای اجرای کارهای خودکار روی مخزن"
+    },
+    {
+      "emoji": "📄",
+      "term": "workflow",
+      "meaning": "فایل YAML در پوشهٔ .github/workflows که می‌گوید کی و چه کاری اجرا شود"
+    },
+    {
+      "emoji": "🔁",
+      "term": "CI",
+      "meaning": "یکپارچه‌سازی پیوسته: آزمودن خودکار هر تغییر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک workflow ساده",
+      "text": "on می‌گوید کی اجرا شود (push و pull_request)، jobs کارها را، و steps قدم‌ها را. actions/checkout کد را می‌آورد و بعد دستورهای خودت اجرا می‌شوند. نتیجه کنار هر PR تیک سبز یا ضربدر قرمز است.",
+      "exampleTitle": ".github/workflows/test.yml",
+      "steps": [
+        "name: Tests",
+        "on: [push, pull_request]",
+        "jobs:",
+        "  test:",
+        "    runs-on: ubuntu-latest",
+        "    steps:",
+        "      - uses: actions/checkout@v4",
+        "      - run: npm ci && npm test"
+      ]
+    },
+    {
+      "title": "رمزها در Actions",
+      "text": "کلید و رمز را هرگز در فایل workflow ننویس. در Settings › Secrets and variables › Actions آن را ذخیره کن و با ${{ secrets.NAME }} بخوان. GitHub مقدارش را در گزارش‌ها پنهان می‌کند.",
+      "exampleTitle": "استفاده از secret",
+      "steps": [
+        "      - run: npm run deploy",
+        "        env:",
+        "          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "فایل‌های workflow کجای مخزن قرار می‌گیرند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      ".github/workflows",
+      "src/workflows",
+      "node_modules/workflows"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نوشتن رمز مستقیم در فایل workflow کار امنی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "on: [push, pull_request] یعنی چه؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "فقط یک بار در سال اجرا شود",
+        "با هر push و هر PR اجرا شود",
+        "هرگز اجرا نشود"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "فایل workflow با چه قالبی نوشته می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "YAML",
+        "yaml",
+        "yml"
+      ]
+    }
+  ]
+}

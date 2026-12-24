@@ -1,0 +1,89 @@
+{
+  "title": "remote او git push",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "پر کمپیوټر خپله زېرمه د GitHub له زېرمې سره ونښلوه او خپل commit ونه په git push ولېږه.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "remote",
+      "meaning": "د بلې زېرمې پته، معمولاً پر GitHub، چې نوم یې origin دی"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "git push",
+      "meaning": "remote ته د نویو commit ونو لېږل"
+    },
+    {
+      "emoji": "🎫",
+      "term": "د لاسرسي توکن (token)",
+      "meaning": "ځانګړی پټنوم چې GitHub د push لپاره د پاسورډ پر ځای غواړي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "نښلول او لېږل",
+      "text": "د زېرمې پته په GitHub کې د Code له تڼۍ کاپي کړه. -u یو ځل محلي څانګه د remote له څانګې سره نښلوي څو وروسته یوازې git push ولیکې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git remote add origin https://github.com/zahra/my-site.git",
+        "git remote -v",
+        "git push -u origin main",
+        "git push"
+      ]
+    },
+    {
+      "title": "خوندي ننوتل",
+      "text": "GitHub نور د حساب پاسورډ د push لپاره نه مني. یا یو Personal Access Token جوړ کړه او د پاسورډ پر ځای یې ورکړه، یا SSH کلید جوړ کړه او خپل حساب ته یې ورزیات کړه. توکن د پټنوم په څېر وساته او هېڅکله یې په کوډ کې مه ږده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "ssh-keygen -t ed25519 -C \"zahra@example.com\"",
+        "cat ~/.ssh/id_ed25519.pub   # paste into GitHub > Settings > SSH keys",
+        "git remote set-url origin git@github.com:zahra/my-site.git"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د اصلي remote عام نوم څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "main",
+      "master",
+      "origin"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "GitHub لا هم د git push لپاره د حساب پاسورډ مني.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "په git push -u origin main کې -u انتخاب څه کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "محلي څانګه د remote له څانګې سره نښلوي",
+        "هر څه پاکوي",
+        "زېرمه شخصي کوي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر remote ونه له پتو سره ښيي؟ (git remote ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "-v",
+        "git remote -v",
+        "v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "title": "fork و کمک به متن‌باز",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "برای پروژه‌ای که اجازهٔ push نداری، آن را fork کن، تغییر بده و PR بفرست. این راه کمک به پروژه‌های متن‌باز است.",
+  "concept": [
+    {
+      "emoji": "🍴",
+      "term": "fork",
+      "meaning": "کپی یک مخزن دیگران در حساب GitHub خودت"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "upstream",
+      "meaning": "نام رایج remote مخزن اصلی که از آن fork کردی"
+    },
+    {
+      "emoji": "📄",
+      "term": "CONTRIBUTING.md",
+      "meaning": "فایلی که می‌گوید چطور به پروژه کمک کنی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مسیر کمک",
+      "text": "روی دکمهٔ Fork بزن، fork خودت را clone کن، شاخه بساز، تغییر بده و به fork خودت push کن. بعد GitHub پیشنهاد می‌دهد به مخزن اصلی PR بفرستی. اول CONTRIBUTING.md و قاعده‌های پروژه را بخوان.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git clone https://github.com/you/barfi.git",
+        "cd barfi",
+        "git remote add upstream https://github.com/Laal-Community/barfi.git",
+        "git switch -c fix/typo"
+      ]
+    },
+    {
+      "title": "به‌روز ماندن",
+      "text": "مخزن اصلی جلو می‌رود و fork تو عقب می‌ماند. هر چند وقت از upstream بگیر و main خودت را به‌روز کن. برای شروع، Issue هایی با برچسب good first issue را پیدا کن.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git fetch upstream",
+        "git switch main",
+        "git merge upstream/main",
+        "git push origin main"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "وقتی اجازهٔ push به یک پروژه نداری، چه می‌کنی؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "fork می‌کنم و PR می‌فرستم",
+      "رمز صاحب پروژه را می‌پرسم",
+      "هیچ کاری نمی‌شود کرد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "upstream نام رایج remote مخزن اصلی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای شروع کمک به متن‌باز، Issue هایی با کدام برچسب خوب‌اند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "wontfix",
+        "duplicate",
+        "good first issue"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کپی یک مخزن دیگران در حساب خودت چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "fork",
+        "Fork"
+      ]
+    }
+  ]
+}

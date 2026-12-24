@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "بیاکتنه: commit او تاریخچه",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "commit",
+        "د هغه څه ثبت چې په staging کې دي، له لیکوال، نېټې او پیغام سره"
+      ],
+      [
+        "git log",
+        "د commit ونو لړلیک له نوي نه تر زاړه"
+      ],
+      [
+        ".gitignore",
+        "هغه فایل چې د هغو فایلونو بڼه وايي چې Git باید یې له پامه وغورځوي"
+      ],
+      [
+        "د commit پیغام",
+        "یوه لنډه جمله چې وايي دا commit څه کار کوي"
+      ],
+      [
+        "git diff",
+        "د دوو نسخو ترمنځ کرښه په کرښه توپیر؛ + یعنې ورزیات او - یعنې پاک"
+      ],
+      [
+        ".env",
+        "د پټنومونو او API کلیدونو فایل چې هېڅکله باید commit نه شي"
+      ]
+    ],
+    "orderTitle": "د «یو ساده .gitignore» ګامونه په ترتیب کېږده.",
+    "order": [
+      "node_modules/",
+      "dist/",
+      ".env",
+      "*.log",
+      ".DS_Store"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د commit کوم پیغام ښه دی؟",
+      "options": [
+        "changes",
+        "stuff",
+        "Fix login button on mobile"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "هر commit یو ځانګړی پېژند (hash) لري.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د یوې اونۍ ټول کار په یوه لوی commit کې کېږدو.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "په diff کې هغه کرښه چې په + پیلېږي څه مانا لري؟",
+      "options": [
+        "هغه کرښه چې ورزیاته شوې",
+        "هغه کرښه چې پاکه شوې",
+        "د پروګرام تېروتنه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "git log --oneline هر commit په یوه کرښه کې ښيي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر چمتو (staged) بدلونونه ښيي؟",
+      "options": [
+        "git log",
+        "git init",
+        "git diff --staged"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم فایل هېڅکله باید commit نه شي؟",
+      "options": [
+        "README.md",
+        ".env",
+        "index.html"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "په راتلونکي commit کې د پټنوم پاکول هغه له تاریخچې هم پاکوي.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "پخپله د .gitignore فایل هم commit کوو.",
+      "answer": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "بازبینی کد (code review)",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "قبل از merge، یک نفر دیگر کد را می‌خواند. بازبینی خطا را زود پیدا می‌کند و همه از هم یاد می‌گیرند.",
+  "concept": [
+    {
+      "emoji": "🧐",
+      "term": "بازبینی (review)",
+      "meaning": "خواندن تغییرهای PR و نظر دادن پیش از merge"
+    },
+    {
+      "emoji": "👍",
+      "term": "Approve",
+      "meaning": "تأیید بازبین که PR آمادهٔ merge است"
+    },
+    {
+      "emoji": "✏️",
+      "term": "Request changes",
+      "meaning": "درخواست بازبین برای تغییر پیش از merge"
+    }
+  ],
+  "sections": [
+    {
+      "title": "نظر خوب",
+      "text": "در زبانهٔ Files changed روی خط مورد نظر نظر بنویس. مهربان و دقیق باش: دربارهٔ کد حرف بزن، نه آدم، و بگو چرا. سؤال پرسیدن هم نوعی نظر خوب است.",
+      "exampleTitle": "بد و خوب",
+      "steps": [
+        "bad : This is wrong.",
+        "good: This loop runs twice for each item; can we use one map() here?",
+        "good: Nice fix! Could you add a test for an empty list?"
+      ]
+    },
+    {
+      "title": "قاعده‌های تیم",
+      "text": "در تنظیم‌های مخزن می‌شود main را محافظت کرد (branch protection): هیچ‌کس مستقیم push نکند، هر PR دست‌کم یک Approve و چک‌های سبز بخواهد. این‌طوری main همیشه سالم می‌ماند.",
+      "exampleTitle": "یک قاعدهٔ محافظت",
+      "steps": [
+        "Branch: main",
+        "[x] Require a pull request before merging",
+        "[x] Require 1 approval",
+        "[x] Require status checks to pass"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام نظر بازبینی بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "این غلط است.",
+      "کد بدی نوشتی.",
+      "این حلقه دو بار اجرا می‌شود؛ می‌شود از map() استفاده کنیم؟"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "با branch protection می‌شود push مستقیم به main را بست.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "بازبینی کد فقط برای پیدا کردن اشتباه آدم‌هاست، نه یاد گرفتن.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "دکمه‌ای که بازبین با آن PR را تأیید می‌کند چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Approve",
+        "approve"
+      ]
+    }
+  ]
+}

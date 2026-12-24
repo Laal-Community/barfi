@@ -1,0 +1,85 @@
+{
+  "title": "د Git درې ځایونه او git status",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "هر بدلون له درېیو ځایونو تېرېږي: د کار فولډر، چمتو سیمه (staging) او زېرمه. git status تل وايي چې هر فایل چېرته دی.",
+  "concept": [
+    {
+      "emoji": "📝",
+      "term": "د کار فولډر (working directory)",
+      "meaning": "هغه فایلونه چې اوس پرې کار کوې"
+    },
+    {
+      "emoji": "📦",
+      "term": "چمتو سیمه (staging area)",
+      "meaning": "هغه ځای چې د راتلونکي commit لپاره چمتو بدلونونه پکې ږدې"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "زېرمه (.git)",
+      "meaning": "هغه ځای چې commit ونه د تل لپاره پکې ساتل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د یوه بدلون لار",
+      "text": "فایل بدلوې (د کار فولډر)، په git add یې چمتو کوې (staging) او په git commit یې ثبتوې (زېرمه). په دې ډول کولای شې له لسو بدل شویو فایلونو یوازې دوه په یوه commit کې کېږدې.",
+      "exampleTitle": "درې ګامه",
+      "steps": [
+        "edit index.html            # working directory",
+        "git add index.html         # staging area",
+        "git commit -m \"Add title\"  # repository"
+      ]
+    },
+    {
+      "title": "git status ولوله",
+      "text": "git status نوي فایلونه Untracked، بدل شوي فایلونه modified او چمتو فایلونه د Changes to be committed لاندې ښيي. له هر commit مخکې یو ځل status ووهه.",
+      "exampleTitle": "د git status پایله",
+      "steps": [
+        "Changes to be committed:",
+        "        modified:   index.html",
+        "Changes not staged for commit:",
+        "        modified:   style.css",
+        "Untracked files:",
+        "        notes.txt"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "git add فایل چېرته وړي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "نېغ GitHub ته",
+      "چمتو سیمه (staging)",
+      "د کثافاتو سطل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نوی فایل چې Git یې لا نه پېژني Untracked ښودل کېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ټول بدل شوي فایلونه باید تل په یوه commit کې لاړ شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر وايي چې هر فایل په کوم ځای کې دی؟ (git ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "status",
+        "git status"
+      ]
+    }
+  ]
+}

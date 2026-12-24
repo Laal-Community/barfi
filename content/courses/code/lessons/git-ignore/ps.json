@@ -1,0 +1,86 @@
+{
+  "title": ".gitignore: څه لاړ نه شي",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ځینې فایلونه باید زېرمې ته ونه ځي: پټنومونه، جوړ شوي فایلونه او لوی فولډرونه لکه node_modules. نومونه یې په .gitignore کې ولیکه.",
+  "concept": [
+    {
+      "emoji": "🙈",
+      "term": ".gitignore",
+      "meaning": "هغه فایل چې د هغو فایلونو بڼه وايي چې Git باید یې له پامه وغورځوي"
+    },
+    {
+      "emoji": "🔑",
+      "term": ".env",
+      "meaning": "د پټنومونو او API کلیدونو فایل چې هېڅکله باید commit نه شي"
+    },
+    {
+      "emoji": "📦",
+      "term": "node_modules",
+      "meaning": "د کتابتونونو لوی فولډر چې په npm install بیا جوړېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یو ساده .gitignore",
+      "text": "هره کرښه یوه بڼه ده. * یعنې هر شی او په پای کې / یعنې فولډر. .gitignore پخپله commit کړه څو ټول د ټیم ملګري همغه قاعده ولري.",
+      "exampleTitle": ".gitignore",
+      "steps": [
+        "node_modules/",
+        "dist/",
+        ".env",
+        "*.log",
+        ".DS_Store"
+      ]
+    },
+    {
+      "title": "که دې پټنوم commit کړ",
+      "text": "که دې یو ځل پټنوم یا کلید commit او push کړ، په راتلونکي commit کې یې پاکول بس نه دي، ځکه په تاریخچه کې پاتې کېږي. لومړی کلید باطل کړه او نوی کلید جوړ کړه. هغه فایلونه چې مخکې track شوي، یوازې په .gitignore نه وځي؛ git rm --cached ته اړتیا ده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "echo .env >> .gitignore",
+        "git rm --cached .env",
+        "git commit -m \"Stop tracking .env\"",
+        "# then revoke the leaked key and create a new one"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم فایل هېڅکله باید commit نه شي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "README.md",
+      ".env",
+      "index.html"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په راتلونکي commit کې د پټنوم پاکول هغه له تاریخچې هم پاکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "پخپله د .gitignore فایل هم commit کوو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر فایل له Git وباسي خو پر ډیسک یې ساتي؟ (git rm ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "--cached",
+        "git rm --cached",
+        "cached"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": ".gitignore: چه چیزی نرود",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "بعضی فایل‌ها نباید وارد مخزن شوند: رمزها، فایل‌های ساخته‌شده و پوشه‌های بزرگ مثل node_modules. نامشان را در .gitignore بنویس.",
+  "concept": [
+    {
+      "emoji": "🙈",
+      "term": ".gitignore",
+      "meaning": "فایلی که الگوی فایل‌هایی را می‌گوید که Git باید نادیده بگیرد"
+    },
+    {
+      "emoji": "🔑",
+      "term": ".env",
+      "meaning": "فایل رمزها و کلیدهای API که هرگز نباید commit شود"
+    },
+    {
+      "emoji": "📦",
+      "term": "node_modules",
+      "meaning": "پوشهٔ بزرگ کتابخانه‌ها که با npm install دوباره ساخته می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک .gitignore ساده",
+      "text": "هر خط یک الگوست. * یعنی هر چیزی و / در آخر یعنی پوشه. .gitignore خودش را commit کن تا همهٔ هم‌تیمی‌ها همان قاعده را داشته باشند.",
+      "exampleTitle": ".gitignore",
+      "steps": [
+        "node_modules/",
+        "dist/",
+        ".env",
+        "*.log",
+        ".DS_Store"
+      ]
+    },
+    {
+      "title": "اگر رمز را commit کردی",
+      "text": "اگر یک بار رمز یا کلید را commit و push کردی، پاک کردنش در commit بعدی کافی نیست، چون در تاریخچه می‌ماند. اول کلید را باطل کن و کلید تازه بساز. فایل‌هایی که قبلاً track شده‌اند با .gitignore خودشان بیرون نمی‌روند؛ git rm --cached لازم است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "echo .env >> .gitignore",
+        "git rm --cached .env",
+        "git commit -m \"Stop tracking .env\"",
+        "# then revoke the leaked key and create a new one"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام فایل هرگز نباید commit شود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "README.md",
+      ".env",
+      "index.html"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "پاک کردن رمز در commit بعدی آن را از تاریخچه هم پاک می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "خود فایل .gitignore را هم commit می‌کنیم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور فایل را از Git بیرون می‌برد ولی روی دیسک نگه می‌دارد؟ (git rm ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "--cached",
+        "git rm --cached",
+        "cached"
+      ]
+    }
+  ]
+}

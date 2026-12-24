@@ -1,0 +1,89 @@
+{
+  "title": "تاریخچه با git log و git diff",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "git log فهرست commit ها را نشان می‌دهد و git diff دقیقاً می‌گوید کدام خط‌ها اضافه یا پاک شده‌اند.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "git log",
+      "meaning": "فهرست commit ها از تازه‌ترین به قدیمی‌ترین"
+    },
+    {
+      "emoji": "➕",
+      "term": "git diff",
+      "meaning": "تفاوت خط‌به‌خط بین دو نسخه؛ + یعنی اضافه و - یعنی پاک"
+    },
+    {
+      "emoji": "🔍",
+      "term": "git show",
+      "meaning": "نشان دادن جزئیات و تغییرهای یک commit"
+    }
+  ],
+  "sections": [
+    {
+      "title": "دیدن تاریخچه",
+      "text": "git log --oneline هر commit را در یک خط با hash کوتاه نشان می‌دهد. --graph شاخه‌ها را هم با خط می‌کشد. با git show و hash یک commit، می‌بینی دقیقاً چه چیزی عوض شد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git log --oneline --graph",
+        "* a1b2c3d Add contact form",
+        "* 9f8e7d6 Add home page",
+        "git show a1b2c3d"
+      ]
+    },
+    {
+      "title": "خواندن diff",
+      "text": "git diff تغییرهایی را نشان می‌دهد که هنوز add نشده‌اند و git diff --staged تغییرهای آماده را. خط سبز با + اضافه شده و خط قرمز با - پاک شده است.",
+      "exampleTitle": "یک diff کوچک",
+      "steps": [
+        "--- a/index.html",
+        "+++ b/index.html",
+        "-<h1>Welcome</h1>",
+        "+<h1>Welcome to Barfi</h1>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در diff، خطی که با + شروع می‌شود یعنی چه؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "خطی که اضافه شده",
+      "خطی که پاک شده",
+      "خطای برنامه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "git log --oneline هر commit را در یک خط نشان می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور تغییرهای آماده (staged) را نشان می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "git log",
+        "git init",
+        "git diff --staged"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور جزئیات یک commit را با hash آن نشان می‌دهد؟ (git ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "show",
+        "git show"
+      ]
+    }
+  ]
+}

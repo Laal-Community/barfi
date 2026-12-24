@@ -1,0 +1,88 @@
+{
+  "title": "د بدلون بېرته اړول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په Git کې نږدې هره تېروتنه بېرته اوړي. restore فایل بېرته راګرځوي، revert یو commit بې‌اغېزه کوي او reset څانګه شاته وړي.",
+  "concept": [
+    {
+      "emoji": "↩️",
+      "term": "git restore",
+      "meaning": "فایل وروستۍ commit شوې نسخې ته ستنول یا له staging ایستل"
+    },
+    {
+      "emoji": "🔁",
+      "term": "git revert",
+      "meaning": "د نوي commit جوړول چې د یوه مخکني commit کار سرچپه کوي"
+    },
+    {
+      "emoji": "⏪",
+      "term": "git reset",
+      "meaning": "یوه مخکني commit ته د څانګې شاته وړل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لا دې commit نه دی کړی",
+      "text": "که دې فایل خراب کړ او لا دې commit نه دی کړی، git restore هغه وروستي commit ته ستنوي (بدلونونه له منځه ځي). که دې په غلطۍ add کړ، git restore --staged هغه له staging باسي. که د وروستي commit پیغام غلط وي، --amend.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git restore style.css",
+        "git restore --staged notes.txt",
+        "git commit --amend -m \"Fix menu on Android\""
+      ]
+    },
+    {
+      "title": "له push وروسته",
+      "text": "هغه commit چې push کړی دې په reset مه پاکوه، ځکه د نورو تاریخچه خرابېږي. پر ځای یې git revert ووهه چې نوی commit جوړوي او مخکنی کار سرچپه کوي. reset --hard نه ساتل شوي بدلونونه د تل لپاره پاکوي؛ په احتیاط.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git revert a1b2c3d          # safe: new commit, history kept",
+        "git push",
+        "git reset --soft HEAD~1     # local only: undo last commit, keep changes",
+        "git reflog                  # find lost commits"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د هغه commit د بې‌اغېزه کولو لپاره چې push شوی، کوم خوندي دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "git revert",
+      "git reset --hard",
+      "git init"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "git reset --hard نه ساتل شوي بدلونونه د تل لپاره پاکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه فایل چې په غلطۍ add شوی څنګه له staging باسو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "git restore --staged notes.txt",
+        "git push notes.txt",
+        "git clone notes.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د git commit کوم انتخاب د وروستي commit پیغام بدلوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "--amend",
+        "amend"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "بیاکتنه: GitHub او remote",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "README.md",
+        "د پروژې د پېژندنې فایل چې GitHub یې د زېرمې په لومړۍ پاڼه کې ښيي"
+      ],
+      [
+        "remote",
+        "د بلې زېرمې پته، معمولاً پر GitHub، چې نوم یې origin دی"
+      ],
+      [
+        "git clone",
+        "پر کمپیوټر د یوې زېرمې بشپړه کاپي له ټولې تاریخچې سره"
+      ],
+      [
+        "عامه او شخصي زېرمه",
+        "عامه ټول ویني؛ شخصي یوازې هغه کسان چې اجازه ورکړې"
+      ],
+      [
+        "git push",
+        "remote ته د نویو commit ونو لېږل"
+      ],
+      [
+        "git pull",
+        "له remote څخه د نویو commit ونو اخیستل او له اوسنۍ څانګې سره یوځای کول"
+      ]
+    ],
+    "orderTitle": "د «کاپي اخیستل» ګامونه په ترتیب کېږده.",
+    "order": [
+      "git clone https://github.com/Laal-Community/barfi.git",
+      "cd barfi",
+      "git log --oneline -3"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "GitHub کوم فایل د زېرمې په لومړۍ پاڼه کې ښيي؟",
+      "options": [
+        ".gitignore",
+        "package-lock.json",
+        "README.md"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "شخصي زېرمه ټول خلک لیدلای شي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د یوې تېروتنې راپور د GitHub په کومه برخه کې لیکو؟",
+      "options": [
+        "Actions",
+        "Settings",
+        "Issues"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "د اصلي remote عام نوم څه دی؟",
+      "options": [
+        "main",
+        "master",
+        "origin"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "GitHub لا هم د git push لپاره د حساب پاسورډ مني.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "په git push -u origin main کې -u انتخاب څه کوي؟",
+      "options": [
+        "محلي څانګه د remote له څانګې سره نښلوي",
+        "هر څه پاکوي",
+        "زېرمه شخصي کوي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "git pull په اصل کې کوم دوه کارونه کوي؟",
+      "options": [
+        "init + commit",
+        "add + push",
+        "fetch + merge"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "git clone د زېرمې ټوله تاریخچه هم راوړي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "git fetch نوي بدلونونه پخپله له اوسنۍ څانګې سره یوځای کوي.",
+      "answer": false
+    }
+  ]
+}

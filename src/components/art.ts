@@ -121,6 +121,11 @@ const ART = {
   trackA11y: courseCard(["#5ee6d0", "#0f9e8a"], "#0a6b5e",
     `<circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="3"/>` + circle(32, 22.5, 3, "#fff") +
     line("M22 28.5c6.5 1.6 13.5 1.6 20 0M32 30v8M32 38l-5 8.5M32 38l5 8.5", "#fff", 3)),
+  // Git and GitHub: a branch that splits off and merges back, three commit dots.
+  trackGit: courseCard(["#ff8f6b", "#e0442a"], "#9c2a16",
+    line("M22 17v30M22 24c0 8 20 6 20 14v2", "#6b1608", 3.2, ' opacity=".3" transform="translate(0 2.5)"') +
+    line("M22 17v30M22 24c0 8 20 6 20 14v2", "#fff", 3.2) +
+    circle(22, 18, 4.2, "#fff") + circle(22, 46, 4.2, "#fff") + circle(42, 40, 4.6, "#ffd43b")),
   // SEO: a magnifying glass over three rising result bars.
   trackSeo: courseCard(["#ffd36b", "#f08a1a"], "#a85400",
     `<g fill="#6b3400" opacity=".3" transform="translate(0 2.5)"><rect x="12" y="38" width="6" height="9" rx="2"/><rect x="20.5" y="32" width="6" height="15" rx="2"/><rect x="29" y="26" width="6" height="21" rx="2"/></g>` +

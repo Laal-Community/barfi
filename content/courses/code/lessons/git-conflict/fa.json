@@ -1,0 +1,86 @@
+{
+  "title": "حل تداخل (conflict)",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "اگر دو شاخه یک خط را جور دیگری عوض کرده باشند، Git نمی‌داند کدام درست است و از تو می‌پرسد. نترس؛ حلش ساده است.",
+  "concept": [
+    {
+      "emoji": "⚔️",
+      "term": "تداخل (conflict)",
+      "meaning": "وقتی دو تغییر روی یک جای فایل با هم جور نمی‌شوند"
+    },
+    {
+      "emoji": "🚧",
+      "term": "نشانه‌های تداخل",
+      "meaning": "خط‌های <<<<<<< و ======= و >>>>>>> که Git در فایل می‌گذارد"
+    },
+    {
+      "emoji": "🛑",
+      "term": "git merge --abort",
+      "meaning": "لغو merge و برگشتن به حالت قبل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "شکل تداخل",
+      "text": "بالای ======= نسخهٔ شاخهٔ فعلی (HEAD) است و پایینش نسخهٔ شاخه‌ای که merge می‌کنی. فایل را باز کن، نسخهٔ درست را نگه دار یا هر دو را یکی کن و همهٔ نشانه‌ها را پاک کن.",
+      "exampleTitle": "فایل با تداخل",
+      "steps": [
+        "<<<<<<< HEAD",
+        "<h1>Welcome</h1>",
+        "=======",
+        "<h1>Salam!</h1>",
+        ">>>>>>> feature/greeting"
+      ]
+    },
+    {
+      "title": "تمام کردن",
+      "text": "بعد از درست کردن فایل، آن را add کن و commit بزن. اگر گیج شدی، git merge --abort همه چیز را به قبل از merge برمی‌گرداند. commit های کوچک و merge زود به زود تداخل را کم می‌کنند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "# edit index.html, keep: <h1>Salam! Welcome</h1>",
+        "git add index.html",
+        "git commit -m \"Merge greeting branch\"",
+        "# or give up: git merge --abort"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "بالای ======= در تداخل کدام نسخه است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "نسخهٔ GitHub",
+      "نسخهٔ شاخهٔ فعلی (HEAD)",
+      "نسخهٔ پاک‌شده"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بعد از حل تداخل باید نشانه‌های <<<<<<< را از فایل پاک کنیم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "تداخل یعنی مخزن برای همیشه خراب شده است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور merge نیمه‌کاره را لغو می‌کند؟ (git merge ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "--abort",
+        "git merge --abort",
+        "abort"
+      ]
+    }
+  ]
+}

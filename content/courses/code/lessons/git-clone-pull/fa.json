@@ -1,0 +1,83 @@
+{
+  "title": "git clone و git pull",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با git clone یک مخزن آنلاین را کامل روی کمپیوترت بیاور و با git pull تغییرهای تازهٔ دیگران را بگیر.",
+  "concept": [
+    {
+      "emoji": "📥",
+      "term": "git clone",
+      "meaning": "کپی کامل یک مخزن با همهٔ تاریخچه روی کمپیوتر"
+    },
+    {
+      "emoji": "🔄",
+      "term": "git pull",
+      "meaning": "گرفتن commit های تازه از remote و یکی کردن با شاخهٔ فعلی"
+    },
+    {
+      "emoji": "👀",
+      "term": "git fetch",
+      "meaning": "فقط گرفتن commit های تازه بدون یکی کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کپی گرفتن",
+      "text": "git clone یک پوشهٔ تازه با نام مخزن می‌سازد و remote به نام origin را خودش تنظیم می‌کند. بعد از clone می‌توانی مستقیم کار کنی، commit بزنی و (اگر اجازه داری) push کنی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git clone https://github.com/Laal-Community/barfi.git",
+        "cd barfi",
+        "git log --oneline -3"
+      ]
+    },
+    {
+      "title": "هر روز اول pull",
+      "text": "قبل از شروع کار، git pull بزن تا روی آخرین نسخه کار کنی؛ این‌طوری تداخل کمتر می‌شود. git pull در واقع git fetch و بعد git merge است. اگر فقط می‌خواهی ببینی چه چیز تازه آمده، اول fetch بزن.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git switch main",
+        "git pull",
+        "git fetch",
+        "git log --oneline main..origin/main   # what is new on GitHub"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "git pull در واقع کدام دو کار را می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "init + commit",
+      "add + push",
+      "fetch + merge"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "git clone همهٔ تاریخچهٔ مخزن را هم می‌آورد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "git fetch تغییرهای تازه را خودش با شاخهٔ فعلی یکی می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور یک مخزن آنلاین را کامل روی کمپیوتر می‌آورد؟ (git ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "clone",
+        "git clone"
+      ]
+    }
+  ]
+}

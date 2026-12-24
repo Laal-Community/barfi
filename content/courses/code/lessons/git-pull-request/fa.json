@@ -1,0 +1,89 @@
+{
+  "title": "Pull Request",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Pull Request (PR) یعنی پیشنهاد می‌کنی تغییرهای یک شاخه به main بیاید. دیگران می‌بینند، نظر می‌دهند و بعد merge می‌شود.",
+  "concept": [
+    {
+      "emoji": "📬",
+      "term": "Pull Request",
+      "meaning": "درخواست آوردن تغییرهای یک شاخه به شاخهٔ دیگر در GitHub"
+    },
+    {
+      "emoji": "✅",
+      "term": "چک‌ها (checks)",
+      "meaning": "آزمون‌های خودکاری که روی هر PR اجرا می‌شوند"
+    },
+    {
+      "emoji": "🔗",
+      "term": "Closes #12",
+      "meaning": "نوشتنی در PR که بعد از merge، Issue شمارهٔ ۱۲ را خودکار می‌بندد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "از شاخه تا PR",
+      "text": "روی شاخهٔ تازه کار کن، push کن و در GitHub دکمهٔ Compare & pull request را بزن. عنوان روشن و توضیح بنویس: چه کردی، چرا و چطور آزمایشش کردی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git switch -c fix/menu-android",
+        "git commit -am \"Fix menu on Android\"",
+        "git push -u origin fix/menu-android",
+        "# GitHub: Compare & pull request"
+      ]
+    },
+    {
+      "title": "توضیح خوب PR",
+      "text": "PR کوچک زودتر بررسی می‌شود. اگر PR یک Issue را حل می‌کند، Closes و شمارهٔ آن را بنویس. اگر کار هنوز تمام نیست، PR را Draft باز کن تا کسی آن را merge نکند.",
+      "exampleTitle": "متن یک PR",
+      "steps": [
+        "Title: Fix menu on Android",
+        "The menu button had no click handler on touch screens.",
+        "Tested on Chrome Android and Firefox.",
+        "Closes #12"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "نوشتن Closes #12 در PR چه می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "PR را پاک می‌کند",
+      "۱۲ commit می‌سازد",
+      "بعد از merge، Issue شمارهٔ ۱۲ را می‌بندد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "PR کوچک معمولاً زودتر بررسی می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کاری که هنوز تمام نشده را چطور PR می‌کنیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "به شکل Draft",
+        "مستقیم merge می‌کنیم",
+        "اصلاً push نمی‌کنیم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "نام کوتاه Pull Request چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "PR",
+        "pr"
+      ]
+    }
+  ]
+}

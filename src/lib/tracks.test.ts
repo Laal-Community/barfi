@@ -8,19 +8,19 @@ const idx = (id: string) => code.sections.findIndex((s) => s.id === id);
 const all = (sec: string) => items.filter((it) => it.section === idx(sec)).map((it) => it.id);
 
 describe("software engineering sub-courses", () => {
-  it("is eight independent sub-courses with what each needs", () => {
+  it("is nine independent sub-courses with what each needs", () => {
     expect(hasTracks(code)).toBe(true);
-    expect(code.sections.map((s) => s.id)).toEqual(["intro", "web", "python", "dsa", "algo", "datasci", "a11y", "seo"]);
-    expect(code.sections.map((s) => (s.requires ?? []).map((r) => code.sections[r].id))).toEqual([[], ["intro"], ["intro"], ["intro"], ["dsa"], ["python"], ["web"], ["web"]]);
+    expect(code.sections.map((s) => s.id)).toEqual(["intro", "web", "python", "dsa", "algo", "datasci", "a11y", "seo", "git"]);
+    expect(code.sections.map((s) => (s.requires ?? []).map((r) => code.sections[r].id))).toEqual([[], ["intro"], ["intro"], ["intro"], ["dsa"], ["python"], ["web"], ["web"], ["intro"]]);
   });
   it("keeps everything but the introduction locked until it is finished", () => {
     const done = doneChecker(items, []);
-    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, false, false, false, false, false, false, false]);
+    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, false, false, false, false, false, false, false, false]);
     expect(currentItemId(items, done)).toBe(items[0].id);
   });
   it("opens web, Python and data structures together after the introduction, algorithms after data structures", () => {
     const done = doneChecker(items, all("intro"));
-    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, true, true, true, false, false, false, false]);
+    expect(code.sections.map((_, i) => sectionUnlocked(items, i, done))).toEqual([true, true, true, true, false, false, false, false, true]);
     const both = doneChecker(items, [...all("intro"), ...all("dsa")]);
     expect(sectionUnlocked(items, idx("algo"), both)).toBe(true);
   });

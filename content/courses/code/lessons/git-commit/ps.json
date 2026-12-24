@@ -1,0 +1,83 @@
+{
+  "title": "commit او ښه پیغام",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "هر commit یو کوچنی او بشپړ ګام دی. پیغام یې لنډ او روښانه ولیکه څو وروسته پوه شې چې ولې دې هغه بدلون ورکړ.",
+  "concept": [
+    {
+      "emoji": "📸",
+      "term": "commit",
+      "meaning": "د هغه څه ثبت چې په staging کې دي، له لیکوال، نېټې او پیغام سره"
+    },
+    {
+      "emoji": "💬",
+      "term": "د commit پیغام",
+      "meaning": "یوه لنډه جمله چې وايي دا commit څه کار کوي"
+    },
+    {
+      "emoji": "🔖",
+      "term": "hash",
+      "meaning": "د هر commit ځانګړی پېژند لکه a1b2c3d"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د commit جوړول",
+      "text": "په git add . د فولډر ټول بدلونونه چمتو کېږي، خو ښه دا ده چې فایلونه جلا ورزیات کړې څو هر commit یوازې یو کار وکړي. -m پیغام همهلته اخلي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git add index.html style.css",
+        "git commit -m \"Add contact form to home page\"",
+        "# [main a1b2c3d] Add contact form to home page",
+        "#  2 files changed, 24 insertions(+)"
+      ]
+    },
+    {
+      "title": "ښه پیغام",
+      "text": "پیغام په امري فعل پیل کړه (Add، Fix، Remove)، د شاوخوا ۵۰ تورو لاندې یې وساته او ووایه چې څه وشول، نه «بدلونونه» یا «سم شو». کوچني commit ونه وروسته د تېروتنې موندل اسانوي.",
+      "exampleTitle": "بد او ښه",
+      "steps": [
+        "git commit -m \"changes\"                      # vague",
+        "git commit -m \"stuff\"                        # vague",
+        "git commit -m \"Fix login button on mobile\"   # clear"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د commit کوم پیغام ښه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "changes",
+      "stuff",
+      "Fix login button on mobile"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هر commit یو ځانګړی پېژند (hash) لري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د یوې اونۍ ټول کار په یوه لوی commit کې کېږدو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "د git commit کوم انتخاب پیغام همهلته اخلي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "-m",
+        "m"
+      ]
+    }
+  ]
+}

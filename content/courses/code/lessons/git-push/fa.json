@@ -1,0 +1,89 @@
+{
+  "title": "remote و git push",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "مخزن روی کمپیوترت را به مخزن GitHub وصل کن و commit هایت را با git push بفرست.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "remote",
+      "meaning": "نشانی یک مخزن دیگر، معمولاً روی GitHub، که نامش origin است"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "git push",
+      "meaning": "فرستادن commit های تازه به remote"
+    },
+    {
+      "emoji": "🎫",
+      "term": "توکن دسترسی (token)",
+      "meaning": "رمز مخصوص که GitHub به جای پسورد برای push می‌خواهد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "وصل کردن و فرستادن",
+      "text": "نشانی مخزن را از دکمهٔ Code در GitHub کپی کن. -u یک بار شاخهٔ محلی را به شاخهٔ remote وصل می‌کند تا بعداً فقط git push بنویسی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git remote add origin https://github.com/zahra/my-site.git",
+        "git remote -v",
+        "git push -u origin main",
+        "git push"
+      ]
+    },
+    {
+      "title": "ورود امن",
+      "text": "GitHub دیگر پسورد حساب را برای push قبول نمی‌کند. یا یک Personal Access Token بساز و به جای پسورد بده، یا کلید SSH بساز و به حسابت اضافه کن. توکن را مثل رمز نگه دار و هرگز در کد نگذار.",
+      "exampleTitle": "کد",
+      "steps": [
+        "ssh-keygen -t ed25519 -C \"zahra@example.com\"",
+        "cat ~/.ssh/id_ed25519.pub   # paste into GitHub > Settings > SSH keys",
+        "git remote set-url origin git@github.com:zahra/my-site.git"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "نام معمول remote اصلی چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "main",
+      "master",
+      "origin"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "GitHub هنوز پسورد حساب را برای git push قبول می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گزینهٔ -u در git push -u origin main چه می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "شاخهٔ محلی را به شاخهٔ remote وصل می‌کند",
+        "همه چیز را پاک می‌کند",
+        "مخزن را خصوصی می‌کند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور remote ها را با نشانی‌شان نشان می‌دهد؟ (git remote ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "-v",
+        "git remote -v",
+        "v"
+      ]
+    }
+  ]
+}

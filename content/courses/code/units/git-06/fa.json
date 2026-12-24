@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور: Git حرفه‌ای",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "git restore",
+        "برگرداندن فایل به آخرین نسخهٔ commit شده یا بیرون آوردن از staging"
+      ],
+      [
+        "git stash",
+        "کنار گذاشتن موقت تغییرهای commit نشده"
+      ],
+      [
+        "GitHub Actions",
+        "سرویس GitHub برای اجرای کارهای خودکار روی مخزن"
+      ],
+      [
+        "git revert",
+        "ساختن commit تازه‌ای که کار یک commit قبلی را برعکس می‌کند"
+      ],
+      [
+        "git tag",
+        "نام ماندگار برای یک commit، معمولاً شمارهٔ نسخه"
+      ],
+      [
+        "workflow",
+        "فایل YAML در پوشهٔ .github/workflows که می‌گوید کی و چه کاری اجرا شود"
+      ]
+    ],
+    "orderTitle": "قدم‌های «رمزها در Actions» را به ترتیب بچین.",
+    "order": [
+      "      - run: npm run deploy",
+      "        env:",
+      "          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "برای خنثی کردن commit ای که push شده، کدام امن‌تر است؟",
+      "options": [
+        "git revert",
+        "git reset --hard",
+        "git init"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "git reset --hard تغییرهای ذخیره‌نشده را برای همیشه پاک می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "فایلی که اشتباهی add شده را چطور از staging بیرون می‌آوریم؟",
+      "options": [
+        "git restore --staged notes.txt",
+        "git push notes.txt",
+        "git clone notes.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "در SemVer، برای رفع یک خطای کوچک کدام عدد بالا می‌رود؟",
+      "options": [
+        "MAJOR",
+        "PATCH",
+        "MINOR"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "tag ها با git push عادی خودشان به GitHub می‌روند.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "git stash pop تغییرهای کنار گذاشته را برمی‌گرداند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "فایل‌های workflow کجای مخزن قرار می‌گیرند؟",
+      "options": [
+        ".github/workflows",
+        "src/workflows",
+        "node_modules/workflows"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "نوشتن رمز مستقیم در فایل workflow کار امنی است.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "on: [push, pull_request] یعنی چه؟",
+      "options": [
+        "فقط یک بار در سال اجرا شود",
+        "با هر push و هر PR اجرا شود",
+        "هرگز اجرا نشود"
+      ],
+      "answer": 1
+    }
+  ]
+}

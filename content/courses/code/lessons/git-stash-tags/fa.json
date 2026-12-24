@@ -1,0 +1,85 @@
+{
+  "title": "stash، tag و نسخه‌ها",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با stash کار نیمه‌کاره را کنار بگذار و با tag روی commit های مهم مثل v1.0.0 نام بگذار.",
+  "concept": [
+    {
+      "emoji": "🧺",
+      "term": "git stash",
+      "meaning": "کنار گذاشتن موقت تغییرهای commit نشده"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "git tag",
+      "meaning": "نام ماندگار برای یک commit، معمولاً شمارهٔ نسخه"
+    },
+    {
+      "emoji": "🔢",
+      "term": "نسخه‌گذاری معنایی (SemVer)",
+      "meaning": "شمارهٔ MAJOR.MINOR.PATCH مثل 0.18.0"
+    }
+  ],
+  "sections": [
+    {
+      "title": "stash برای وقت‌های فوری",
+      "text": "وسط کاری و یک خطای فوری روی main پیدا شده؟ git stash تغییرهایت را کنار می‌گذارد و پوشه را تمیز می‌کند. بعد از درست کردن خطا، git stash pop کارت را برمی‌گرداند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git stash",
+        "git switch main",
+        "# fix the bug, commit, push",
+        "git switch feature/login",
+        "git stash pop"
+      ]
+    },
+    {
+      "title": "tag و Release",
+      "text": "tag برای علامت زدن نسخه‌هاست. در SemVer عدد PATCH برای رفع خطا، MINOR برای ویژگی تازهٔ سازگار و MAJOR برای تغییر ناسازگار بالا می‌رود. tag ها با push عادی نمی‌روند؛ جدا push کن. در GitHub از یک tag می‌شود Release با توضیح ساخت.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git tag -a v0.19.0 -m \"SEO and Git sub-courses\"",
+        "git push origin v0.19.0",
+        "git tag",
+        "# 1.4.2 -> 1.4.3 bug fix, 1.5.0 new feature, 2.0.0 breaking change"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در SemVer، برای رفع یک خطای کوچک کدام عدد بالا می‌رود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "MAJOR",
+      "PATCH",
+      "MINOR"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "tag ها با git push عادی خودشان به GitHub می‌روند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "git stash pop تغییرهای کنار گذاشته را برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور تغییرهای commit نشده را موقتاً کنار می‌گذارد؟ (git ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "stash",
+        "git stash"
+      ]
+    }
+  ]
+}

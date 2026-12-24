@@ -1,0 +1,85 @@
+{
+  "title": "stash، tag او نسخې",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په stash نیمګړی کار یو طرف ته کېږده او په tag پر مهمو commit ونو لکه v1.0.0 نوم کېږده.",
+  "concept": [
+    {
+      "emoji": "🧺",
+      "term": "git stash",
+      "meaning": "د نه commit شویو بدلونونو لنډمهاله یو طرف ته ایښودل"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "git tag",
+      "meaning": "د یوه commit لپاره تلپاتې نوم، معمولاً د نسخې شمېره"
+    },
+    {
+      "emoji": "🔢",
+      "term": "معنايي نسخه‌ګذاري (SemVer)",
+      "meaning": "د MAJOR.MINOR.PATCH شمېره لکه 0.18.0"
+    }
+  ],
+  "sections": [
+    {
+      "title": "stash د بیړنیو وختونو لپاره",
+      "text": "د کار په منځ کې یې او پر main یوه بیړنۍ تېروتنه پیدا شوې؟ git stash ستا بدلونونه یو طرف ته ږدي او فولډر پاکوي. د تېروتنې له سمولو وروسته، git stash pop ستا کار بېرته راولي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git stash",
+        "git switch main",
+        "# fix the bug, commit, push",
+        "git switch feature/login",
+        "git stash pop"
+      ]
+    },
+    {
+      "title": "tag او Release",
+      "text": "tag د نسخو د نښه کولو لپاره دی. په SemVer کې د PATCH شمېره د تېروتنې د سمون لپاره، MINOR د نوې سمون‌خوړونکې ځانګړنې لپاره او MAJOR د ناسمون‌خوړونکي بدلون لپاره لوړېږي. tag ونه په عادي push نه ځي؛ جلا یې push کړه. په GitHub کې له یوه tag څخه Release له تشرېح سره جوړېدای شي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git tag -a v0.19.0 -m \"SEO and Git sub-courses\"",
+        "git push origin v0.19.0",
+        "git tag",
+        "# 1.4.2 -> 1.4.3 bug fix, 1.5.0 new feature, 2.0.0 breaking change"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په SemVer کې د یوې کوچنۍ تېروتنې د سمون لپاره کومه شمېره لوړېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "MAJOR",
+      "PATCH",
+      "MINOR"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "tag ونه په عادي git push پخپله GitHub ته ځي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "git stash pop یو طرف ته ایښي بدلونونه بېرته راولي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم امر نه commit شوي بدلونونه لنډمهاله یو طرف ته ږدي؟ (git ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "stash",
+        "git stash"
+      ]
+    }
+  ]
+}

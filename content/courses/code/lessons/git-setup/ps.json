@@ -1,0 +1,89 @@
+{
+  "title": "نصب، تنظیم او git init",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Git نصب کړه، خپل نوم او برېښنالیک یو ځل تنظیم کړه او په git init د پروژې په فولډر کې نوې زېرمه جوړه کړه.",
+  "concept": [
+    {
+      "emoji": "⚙️",
+      "term": "git config",
+      "meaning": "هغه امر چې تنظیمات لکه نوم او برېښنالیک ساتي"
+    },
+    {
+      "emoji": "📁",
+      "term": "زېرمه (repository)",
+      "meaning": "د پروژې فولډر چې Git یې تاریخچه ساتي"
+    },
+    {
+      "emoji": "🆕",
+      "term": "git init",
+      "meaning": "هغه امر چې اوسنی فولډر د Git زېرمه کوي او پټ .git فولډر جوړوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یو ځل د تل لپاره",
+      "text": "له git-scm.com څخه د Git له نصب وروسته، خپل نوم او برېښنالیک په --global تنظیم کړه. دا نوم ستا پر ټولو commit ونو لیکل کېږي. د لومړۍ څانګې نوم هم main کېږده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git config --global user.name \"Zahra Ahmadi\"",
+        "git config --global user.email \"zahra@example.com\"",
+        "git config --global init.defaultBranch main",
+        "git --version"
+      ]
+    },
+    {
+      "title": "د زېرمې جوړول",
+      "text": "د پروژې فولډر ته لاړ شه او git init ووهه. Git یو پټ فولډر د .git په نوم جوړوي چې ټوله تاریخچه هلته ده؛ هغه په لاس مه پاکوه یا مه بدلوه.",
+      "exampleTitle": "له تش فولډر نه تر زېرمې",
+      "steps": [
+        "mkdir my-site",
+        "cd my-site",
+        "git init",
+        "# Initialized empty Git repository in .../my-site/.git/"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم امر اوسنی فولډر د Git زېرمه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "git config",
+      "git init",
+      "git log"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د .git فولډر په لاس سم کړو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "نوم او برېښنالیک پر څه لیکل کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "پر هر فایل",
+        "پر کیبورډ",
+        "پر هر commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د ټولو زېرمو لپاره د تنظیم لپاره git config ته کوم انتخاب ورکوو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "--global",
+        "global"
+      ]
+    }
+  ]
+}

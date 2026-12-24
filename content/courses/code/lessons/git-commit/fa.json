@@ -1,0 +1,83 @@
+{
+  "title": "commit و پیام خوب",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "هر commit یک قدم کوچک و کامل است. پیامش را کوتاه و روشن بنویس تا بعداً بفهمی چرا آن تغییر را دادی.",
+  "concept": [
+    {
+      "emoji": "📸",
+      "term": "commit",
+      "meaning": "ثبت آنچه در staging است، با نویسنده، تاریخ و پیام"
+    },
+    {
+      "emoji": "💬",
+      "term": "پیام commit",
+      "meaning": "یک جملهٔ کوتاه که می‌گوید این commit چه کار می‌کند"
+    },
+    {
+      "emoji": "🔖",
+      "term": "hash",
+      "meaning": "شناسهٔ یکتای هر commit مثل a1b2c3d"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ساختن commit",
+      "text": "با git add . همهٔ تغییرهای پوشه آماده می‌شوند، اما بهتر است فایل‌ها را جدا اضافه کنی تا هر commit فقط یک کار بکند. -m پیام را همان‌جا می‌گیرد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git add index.html style.css",
+        "git commit -m \"Add contact form to home page\"",
+        "# [main a1b2c3d] Add contact form to home page",
+        "#  2 files changed, 24 insertions(+)"
+      ]
+    },
+    {
+      "title": "پیام خوب",
+      "text": "پیام را با فعل امر شروع کن (Add، Fix، Remove)، زیر حدود ۵۰ نویسه نگه دار و بگو چه شد، نه «تغییرات» یا «درست شد». commit های کوچک بعداً پیدا کردن خطا را ساده می‌کنند.",
+      "exampleTitle": "بد و خوب",
+      "steps": [
+        "git commit -m \"changes\"                      # vague",
+        "git commit -m \"stuff\"                        # vague",
+        "git commit -m \"Fix login button on mobile\"   # clear"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام پیام commit بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "changes",
+      "stuff",
+      "Fix login button on mobile"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هر commit یک شناسهٔ یکتا (hash) دارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است همهٔ کار یک هفته را در یک commit بزرگ بگذاریم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام گزینهٔ git commit پیام را همان‌جا می‌گیرد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "-m",
+        "m"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "title": "fork او له خلاصې سرچینې سره مرسته",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د هغې پروژې لپاره چې د push اجازه نه لرې، fork یې کړه، بدلون ورکړه او PR ولېږه. دا له خلاصې سرچینې پروژو سره د مرستې لار ده.",
+  "concept": [
+    {
+      "emoji": "🍴",
+      "term": "fork",
+      "meaning": "ستا د GitHub په حساب کې د نورو د زېرمې کاپي"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "upstream",
+      "meaning": "د هغې اصلي زېرمې د remote عام نوم چې fork دې ترې کړی"
+    },
+    {
+      "emoji": "📄",
+      "term": "CONTRIBUTING.md",
+      "meaning": "هغه فایل چې وايي څنګه له پروژې سره مرسته وکړې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د مرستې لار",
+      "text": "د Fork تڼۍ ووهه، خپل fork clone کړه، څانګه جوړه کړه، بدلون ورکړه او خپل fork ته push کړه. بیا GitHub وړاندیز کوي چې اصلي زېرمې ته PR ولېږې. لومړی CONTRIBUTING.md او د پروژې قاعدې ولوله.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git clone https://github.com/you/barfi.git",
+        "cd barfi",
+        "git remote add upstream https://github.com/Laal-Community/barfi.git",
+        "git switch -c fix/typo"
+      ]
+    },
+    {
+      "title": "تازه پاتې کېدل",
+      "text": "اصلي زېرمه مخ ته ځي او ستا fork شاته پاتې کېږي. هر څو وخت وروسته له upstream واخله او خپل main تازه کړه. د پیل لپاره، هغه Issue ګانې ومومه چې good first issue نښه لري.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git fetch upstream",
+        "git switch main",
+        "git merge upstream/main",
+        "git push origin main"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کله چې یوې پروژې ته د push اجازه نه لرې، څه کوې؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "fork یې کوم او PR لېږم",
+      "د پروژې د خاوند پټنوم پوښتم",
+      "هېڅ کار نه شي کېدای"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "upstream د اصلي زېرمې د remote عام نوم دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "له خلاصې سرچینې سره د مرستې د پیل لپاره، کومه نښه لرونکې Issue ګانې ښې دي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "wontfix",
+        "duplicate",
+        "good first issue"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "په خپل حساب کې د نورو د زېرمې کاپي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "fork",
+        "Fork"
+      ]
+    }
+  ]
+}

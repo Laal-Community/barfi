@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور: Git چیست؟",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "کنترل نسخه",
+        "ثبت همهٔ تغییرهای فایل‌ها تا بشود به هر نسخهٔ قبلی برگشت"
+      ],
+      [
+        "git config",
+        "دستوری که تنظیم‌هایی مثل نام و ایمیل را ذخیره می‌کند"
+      ],
+      [
+        "پوشهٔ کار (working directory)",
+        "فایل‌هایی که الان روی آن‌ها کار می‌کنی"
+      ],
+      [
+        "Git",
+        "ابزار رایگان کنترل نسخه که روی کمپیوتر خودت کار می‌کند"
+      ],
+      [
+        "مخزن (repository)",
+        "پوشهٔ پروژه که Git تاریخچه‌اش را نگه می‌دارد"
+      ],
+      [
+        "منطقهٔ آماده (staging area)",
+        "جایی که تغییرهای آمادهٔ commit بعدی را می‌گذاری"
+      ]
+    ],
+    "orderTitle": "قدم‌های «مسیر یک تغییر» را به ترتیب بچین.",
+    "order": [
+      "edit index.html            # working directory",
+      "git add index.html         # staging area",
+      "git commit -m \"Add title\"  # repository"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "فرق Git و GitHub چیست؟",
+      "options": [
+        "Git ابزار روی کمپیوتر است و GitHub سایتی برای نگه‌داشتن مخزن آنلاین",
+        "هر دو یک چیزند",
+        "GitHub بدون انترنت کار می‌کند و Git نه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "Git بدون انترنت هم کار می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "به یک عکس از پروژه با پیام کوتاه در Git چه می‌گویند؟",
+      "options": [
+        "branch",
+        "clone",
+        "commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام دستور پوشهٔ فعلی را مخزن Git می‌کند؟",
+      "options": [
+        "git config",
+        "git init",
+        "git log"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است پوشهٔ .git را دستی ویرایش کنیم.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "نام و ایمیل روی چه چیزی نوشته می‌شود؟",
+      "options": [
+        "روی هر فایل",
+        "روی صفحهٔ کلید",
+        "روی هر commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "git add فایل را به کجا می‌برد؟",
+      "options": [
+        "مستقیم به GitHub",
+        "منطقهٔ آماده (staging)",
+        "سطل زباله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "فایل تازه‌ای که Git هنوز نمی‌شناسد Untracked نشان داده می‌شود.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "همهٔ فایل‌های عوض‌شده باید همیشه در یک commit بروند.",
+      "answer": false
+    }
+  ]
+}

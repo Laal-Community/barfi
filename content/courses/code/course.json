@@ -238,6 +238,32 @@
       "requires": [
         "web"
       ]
+    },
+    {
+      "id": "git",
+      "level": {
+        "fa": "مقدماتی",
+        "ps": "لومړنی"
+      },
+      "title": {
+        "fa": "Git و GitHub",
+        "ps": "Git او GitHub"
+      },
+      "description": {
+        "fa": "کنترل نسخه با Git: commit و تاریخچه، .gitignore، شاخه و merge و تداخل، GitHub و push و pull، Pull Request و بازبینی، fork و متن‌باز، برگرداندن تغییر، tag و GitHub Actions.",
+        "ps": "د Git په مرسته د نسخې کنټرول: commit او تاریخچه، .gitignore، څانګه، merge او ټکر، GitHub، push او pull، Pull Request او کتنه، fork او خلاصه سرچینه، د بدلون بېرته اړول، tag او GitHub Actions."
+      },
+      "units": [
+        "git-01",
+        "git-02",
+        "git-03",
+        "git-04",
+        "git-05",
+        "git-06"
+      ],
+      "requires": [
+        "intro"
+      ]
     }
   ],
   "units": [
@@ -1311,6 +1337,102 @@
         "seo-backlinks",
         "seo-local",
         "seo-measure"
+      ]
+    },
+    {
+      "id": "git-01",
+      "title": {
+        "fa": "Git چیست؟",
+        "ps": "Git څه شی دی؟"
+      },
+      "description": {
+        "fa": "کنترل نسخه و فرق Git و GitHub، نصب و git init، و سه جای Git با git status.",
+        "ps": "د نسخې کنټرول او د Git او GitHub توپیر، نصب او git init، او د Git درې ځایونه له git status سره."
+      },
+      "lessons": [
+        "git-why",
+        "git-setup",
+        "git-three-areas"
+      ]
+    },
+    {
+      "id": "git-02",
+      "title": {
+        "fa": "commit و تاریخچه",
+        "ps": "commit او تاریخچه"
+      },
+      "description": {
+        "fa": "ساختن commit و پیام خوب، git log و git diff، و .gitignore.",
+        "ps": "د commit جوړول او ښه پیغام، git log او git diff، او .gitignore."
+      },
+      "lessons": [
+        "git-commit",
+        "git-log-diff",
+        "git-ignore"
+      ]
+    },
+    {
+      "id": "git-03",
+      "title": {
+        "fa": "شاخه‌ها",
+        "ps": "څانګې"
+      },
+      "description": {
+        "fa": "ساختن شاخه، merge و حل تداخل.",
+        "ps": "د څانګې جوړول، merge او د ټکر حل."
+      },
+      "lessons": [
+        "git-branch",
+        "git-merge",
+        "git-conflict"
+      ]
+    },
+    {
+      "id": "git-04",
+      "title": {
+        "fa": "GitHub و remote",
+        "ps": "GitHub او remote"
+      },
+      "description": {
+        "fa": "مخزن و README و Issues در GitHub، remote و git push، و git clone و git pull.",
+        "ps": "په GitHub کې زېرمه، README او Issues، remote او git push، او git clone او git pull."
+      },
+      "lessons": [
+        "git-github",
+        "git-push",
+        "git-clone-pull"
+      ]
+    },
+    {
+      "id": "git-05",
+      "title": {
+        "fa": "همکاری در GitHub",
+        "ps": "په GitHub کې همکاري"
+      },
+      "description": {
+        "fa": "Pull Request، بازبینی کد و محافظت main، و fork و کمک به متن‌باز.",
+        "ps": "Pull Request، د کوډ کتنه او د main خوندیتوب، او fork او له خلاصې سرچینې سره مرسته."
+      },
+      "lessons": [
+        "git-pull-request",
+        "git-review",
+        "git-fork"
+      ]
+    },
+    {
+      "id": "git-06",
+      "title": {
+        "fa": "Git حرفه‌ای",
+        "ps": "مسلکي Git"
+      },
+      "description": {
+        "fa": "برگرداندن تغییر، stash و tag و SemVer، و GitHub Actions.",
+        "ps": "د بدلون بېرته اړول، stash، tag او SemVer، او GitHub Actions."
+      },
+      "lessons": [
+        "git-undo",
+        "git-stash-tags",
+        "git-actions"
       ]
     }
   ]

@@ -1,0 +1,88 @@
+{
+  "title": "برگرداندن تغییر",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "در Git تقریباً هر اشتباهی برمی‌گردد. restore فایل را برمی‌گرداند، revert یک commit را خنثی می‌کند و reset شاخه را عقب می‌برد.",
+  "concept": [
+    {
+      "emoji": "↩️",
+      "term": "git restore",
+      "meaning": "برگرداندن فایل به آخرین نسخهٔ commit شده یا بیرون آوردن از staging"
+    },
+    {
+      "emoji": "🔁",
+      "term": "git revert",
+      "meaning": "ساختن commit تازه‌ای که کار یک commit قبلی را برعکس می‌کند"
+    },
+    {
+      "emoji": "⏪",
+      "term": "git reset",
+      "meaning": "عقب بردن شاخه به یک commit قبلی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "هنوز commit نکرده‌ای",
+      "text": "اگر فایل را خراب کردی و هنوز commit نکرده‌ای، git restore آن را به آخرین commit برمی‌گرداند (تغییرها از بین می‌روند). اگر اشتباهی add کردی، git restore --staged آن را از staging بیرون می‌آورد. اگر پیام آخرین commit غلط است، --amend.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git restore style.css",
+        "git restore --staged notes.txt",
+        "git commit --amend -m \"Fix menu on Android\""
+      ]
+    },
+    {
+      "title": "بعد از push",
+      "text": "commit ای را که push کرده‌ای با reset پاک نکن، چون تاریخچهٔ دیگران خراب می‌شود. به جایش git revert بزن که یک commit تازه می‌سازد و کار قبلی را برعکس می‌کند. reset --hard تغییرهای ذخیره‌نشده را برای همیشه پاک می‌کند؛ با احتیاط.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git revert a1b2c3d          # safe: new commit, history kept",
+        "git push",
+        "git reset --soft HEAD~1     # local only: undo last commit, keep changes",
+        "git reflog                  # find lost commits"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای خنثی کردن commit ای که push شده، کدام امن‌تر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "git revert",
+      "git reset --hard",
+      "git init"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "git reset --hard تغییرهای ذخیره‌نشده را برای همیشه پاک می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "فایلی که اشتباهی add شده را چطور از staging بیرون می‌آوریم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "git restore --staged notes.txt",
+        "git push notes.txt",
+        "git clone notes.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام گزینهٔ git commit پیام آخرین commit را عوض می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "--amend",
+        "amend"
+      ]
+    }
+  ]
+}

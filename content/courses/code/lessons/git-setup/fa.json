@@ -1,0 +1,89 @@
+{
+  "title": "نصب، تنظیم و git init",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Git را نصب کن، نام و ایمیلت را یک بار تنظیم کن و با git init در پوشهٔ پروژه یک مخزن تازه بساز.",
+  "concept": [
+    {
+      "emoji": "⚙️",
+      "term": "git config",
+      "meaning": "دستوری که تنظیم‌هایی مثل نام و ایمیل را ذخیره می‌کند"
+    },
+    {
+      "emoji": "📁",
+      "term": "مخزن (repository)",
+      "meaning": "پوشهٔ پروژه که Git تاریخچه‌اش را نگه می‌دارد"
+    },
+    {
+      "emoji": "🆕",
+      "term": "git init",
+      "meaning": "دستوری که پوشهٔ فعلی را مخزن Git می‌کند و پوشهٔ پنهان .git می‌سازد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک بار برای همیشه",
+      "text": "بعد از نصب Git از git-scm.com، نام و ایمیلت را با --global تنظیم کن. این نام روی همهٔ commit هایت نوشته می‌شود. نام شاخهٔ اول را هم main بگذار.",
+      "exampleTitle": "کد",
+      "steps": [
+        "git config --global user.name \"Zahra Ahmadi\"",
+        "git config --global user.email \"zahra@example.com\"",
+        "git config --global init.defaultBranch main",
+        "git --version"
+      ]
+    },
+    {
+      "title": "ساختن مخزن",
+      "text": "به پوشهٔ پروژه برو و git init بزن. Git یک پوشهٔ پنهان به نام .git می‌سازد که همهٔ تاریخچه آنجاست؛ آن را دستی پاک یا عوض نکن.",
+      "exampleTitle": "از پوشهٔ خالی تا مخزن",
+      "steps": [
+        "mkdir my-site",
+        "cd my-site",
+        "git init",
+        "# Initialized empty Git repository in .../my-site/.git/"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام دستور پوشهٔ فعلی را مخزن Git می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "git config",
+      "git init",
+      "git log"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "بهتر است پوشهٔ .git را دستی ویرایش کنیم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "نام و ایمیل روی چه چیزی نوشته می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "روی هر فایل",
+        "روی صفحهٔ کلید",
+        "روی هر commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "برای تنظیم برای همهٔ مخزن‌ها کدام گزینه را به git config می‌دهیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "--global",
+        "global"
+      ]
+    }
+  ]
+}

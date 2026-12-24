@@ -1,0 +1,111 @@
+{
+  "review": {
+    "title": "مرور: همکاری در GitHub",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "Pull Request",
+        "درخواست آوردن تغییرهای یک شاخه به شاخهٔ دیگر در GitHub"
+      ],
+      [
+        "بازبینی (review)",
+        "خواندن تغییرهای PR و نظر دادن پیش از merge"
+      ],
+      [
+        "fork",
+        "کپی یک مخزن دیگران در حساب GitHub خودت"
+      ],
+      [
+        "چک‌ها (checks)",
+        "آزمون‌های خودکاری که روی هر PR اجرا می‌شوند"
+      ],
+      [
+        "Approve",
+        "تأیید بازبین که PR آمادهٔ merge است"
+      ],
+      [
+        "upstream",
+        "نام رایج remote مخزن اصلی که از آن fork کردی"
+      ]
+    ],
+    "orderTitle": "قدم‌های «مسیر کمک» را به ترتیب بچین.",
+    "order": [
+      "git clone https://github.com/you/barfi.git",
+      "cd barfi",
+      "git remote add upstream https://github.com/Laal-Community/barfi.git",
+      "git switch -c fix/typo"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "نوشتن Closes #12 در PR چه می‌کند؟",
+      "options": [
+        "PR را پاک می‌کند",
+        "۱۲ commit می‌سازد",
+        "بعد از merge، Issue شمارهٔ ۱۲ را می‌بندد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "PR کوچک معمولاً زودتر بررسی می‌شود.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کاری که هنوز تمام نشده را چطور PR می‌کنیم؟",
+      "options": [
+        "به شکل Draft",
+        "مستقیم merge می‌کنیم",
+        "اصلاً push نمی‌کنیم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام نظر بازبینی بهتر است؟",
+      "options": [
+        "این غلط است.",
+        "کد بدی نوشتی.",
+        "این حلقه دو بار اجرا می‌شود؛ می‌شود از map() استفاده کنیم؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "با branch protection می‌شود push مستقیم به main را بست.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "بازبینی کد فقط برای پیدا کردن اشتباه آدم‌هاست، نه یاد گرفتن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "وقتی اجازهٔ push به یک پروژه نداری، چه می‌کنی؟",
+      "options": [
+        "fork می‌کنم و PR می‌فرستم",
+        "رمز صاحب پروژه را می‌پرسم",
+        "هیچ کاری نمی‌شود کرد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "upstream نام رایج remote مخزن اصلی است.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای شروع کمک به متن‌باز، Issue هایی با کدام برچسب خوب‌اند؟",
+      "options": [
+        "wontfix",
+        "duplicate",
+        "good first issue"
+      ],
+      "answer": 2
+    }
+  ]
+}

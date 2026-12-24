@@ -1,0 +1,89 @@
+{
+  "title": "Pull Request",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Pull Request (PR) یعنې وړاندیز کوې چې د یوې څانګې بدلونونه main ته راشي. نور یې ویني، نظر ورکوي او بیا merge کېږي.",
+  "concept": [
+    {
+      "emoji": "📬",
+      "term": "Pull Request",
+      "meaning": "په GitHub کې د یوې څانګې د بدلونونو بلې څانګې ته د راوړو غوښتنه"
+    },
+    {
+      "emoji": "✅",
+      "term": "چکونه (checks)",
+      "meaning": "هغه خپلکاره ازموینې چې پر هر PR چلېږي"
+    },
+    {
+      "emoji": "🔗",
+      "term": "Closes #12",
+      "meaning": "په PR کې لیکنه چې له merge وروسته د ۱۲ شمېرې Issue پخپله تړي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له څانګې نه تر PR",
+      "text": "پر نوې څانګې کار وکړه، push کړه او په GitHub کې د Compare & pull request تڼۍ ووهه. روښانه سرلیک او تشرېح ولیکه: څه دې وکړل، ولې او څنګه دې وازمایل.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "git switch -c fix/menu-android",
+        "git commit -am \"Fix menu on Android\"",
+        "git push -u origin fix/menu-android",
+        "# GitHub: Compare & pull request"
+      ]
+    },
+    {
+      "title": "د PR ښه تشرېح",
+      "text": "کوچنی PR ژر کتل کېږي. که PR یوه Issue حلوي، Closes او شمېره یې ولیکه. که کار لا بشپړ نه دی، PR د Draft په توګه خلاص کړه څو څوک یې merge نه کړي.",
+      "exampleTitle": "د یوه PR متن",
+      "steps": [
+        "Title: Fix menu on Android",
+        "The menu button had no click handler on touch screens.",
+        "Tested on Chrome Android and Firefox.",
+        "Closes #12"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په PR کې د Closes #12 لیکل څه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "PR پاکوي",
+      "۱۲ commit ونه جوړوي",
+      "له merge وروسته د ۱۲ شمېرې Issue تړي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "کوچنی PR معمولاً ژر کتل کېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه کار چې لا بشپړ شوی نه دی څنګه PR کوو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د Draft په بڼه",
+        "نېغ یې merge کوو",
+        "هېڅ یې push نه کوو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د Pull Request لنډ نوم څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "PR",
+        "pr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "بیاکتنه: Git څه شی دی؟",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "د نسخې کنټرول",
+        "د فایلونو د ټولو بدلونونو ثبت څو هرې مخکنۍ نسخې ته ستنېدل شوني وي"
+      ],
+      [
+        "git config",
+        "هغه امر چې تنظیمات لکه نوم او برېښنالیک ساتي"
+      ],
+      [
+        "د کار فولډر (working directory)",
+        "هغه فایلونه چې اوس پرې کار کوې"
+      ],
+      [
+        "Git",
+        "د نسخې کنټرول وړیا وسیله چې ستا پر خپل کمپیوټر کار کوي"
+      ],
+      [
+        "زېرمه (repository)",
+        "د پروژې فولډر چې Git یې تاریخچه ساتي"
+      ],
+      [
+        "چمتو سیمه (staging area)",
+        "هغه ځای چې د راتلونکي commit لپاره چمتو بدلونونه پکې ږدې"
+      ]
+    ],
+    "orderTitle": "د «د یوه بدلون لار» ګامونه په ترتیب کېږده.",
+    "order": [
+      "edit index.html            # working directory",
+      "git add index.html         # staging area",
+      "git commit -m \"Add title\"  # repository"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د Git او GitHub توپیر څه دی؟",
+      "options": [
+        "Git پر کمپیوټر وسیله ده او GitHub د زېرمې د آنلاین ساتلو سایټ",
+        "دواړه یو شی دي",
+        "GitHub پرته له انټرنېټه کار کوي او Git نه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "Git پرته له انټرنېټه هم کار کوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په Git کې د پروژې یوه انځور له لنډ پیغام سره څه وايي؟",
+      "options": [
+        "branch",
+        "clone",
+        "commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم امر اوسنی فولډر د Git زېرمه کوي؟",
+      "options": [
+        "git config",
+        "git init",
+        "git log"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د .git فولډر په لاس سم کړو.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "نوم او برېښنالیک پر څه لیکل کېږي؟",
+      "options": [
+        "پر هر فایل",
+        "پر کیبورډ",
+        "پر هر commit"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "git add فایل چېرته وړي؟",
+      "options": [
+        "نېغ GitHub ته",
+        "چمتو سیمه (staging)",
+        "د کثافاتو سطل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "نوی فایل چې Git یې لا نه پېژني Untracked ښودل کېږي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ټول بدل شوي فایلونه باید تل په یوه commit کې لاړ شي.",
+      "answer": false
+    }
+  ]
+}
