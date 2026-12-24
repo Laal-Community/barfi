@@ -1,0 +1,89 @@
+{
+  "title": "اول موبایل",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Google صفحه را بیشتر از دید موبایل می‌خواند و می‌سنجد (mobile-first indexing). صفحه‌ات باید روی گوشی کامل و راحت باشد.",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "mobile-first indexing",
+      "meaning": "Google نسخهٔ موبایل صفحه را برای فهرست و رتبه به کار می‌برد"
+    },
+    {
+      "emoji": "🖥️",
+      "term": "viewport",
+      "meaning": "تگ meta که می‌گوید صفحه به اندازهٔ صفحهٔ گوشی نشان داده شود"
+    },
+    {
+      "emoji": "📲",
+      "term": "طراحی واکنش‌گرا (responsive)",
+      "meaning": "یک صفحه که خودش را با هر اندازهٔ صفحه جور می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "viewport و چیدمان",
+      "text": "بدون تگ viewport، گوشی صفحه را مثل کمپیوتر کوچک نشان می‌دهد و متن ریز می‌شود. با CSS و media query چیدمان را برای صفحهٔ کوچک ساده کن.",
+      "exampleTitle": "موبایل‌پسند",
+      "steps": [
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        ".cards { display: grid; grid-template-columns: repeat(3, 1fr); }",
+        "@media (max-width: 600px) {",
+        "  .cards { grid-template-columns: 1fr; }",
+        "}"
+      ]
+    },
+    {
+      "title": "همان محتوا روی موبایل",
+      "text": "چون Google نسخهٔ موبایل را می‌خواند، متن، سرخط، تصویر و داده‌های ساخت‌یافته را روی موبایل پنهان نکن. دکمه‌ها را بزرگ بگذار (حدود ۴۸ پیکسل) و پنجرهٔ بازشوی بزرگی که کل صفحه را می‌پوشاند نیاور.",
+      "exampleTitle": "نادرست",
+      "steps": [
+        "@media (max-width: 600px) {",
+        "  .lesson-text { display: none; }   /* hides content Google reads */",
+        "}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در mobile-first indexing، Google کدام نسخه را بیشتر می‌خواند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "نسخهٔ چاپی",
+      "نسخهٔ موبایل",
+      "فقط نسخهٔ کمپیوتر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "پنهان کردن بخشی از متن روی موبایل هیچ اثری روی جست‌وجو ندارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام تگ صفحه را به اندازهٔ گوشی نشان می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "<meta name=\"viewport\">",
+        "<meta name=\"robots\">",
+        "<link rel=\"canonical\">"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "در CSS برای نوشتن قاعده برای صفحه‌های کوچک از @... query استفاده می‌کنیم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "media",
+        "@media"
+      ]
+    }
+  ]
+}

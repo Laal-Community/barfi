@@ -121,6 +121,11 @@ const ART = {
   trackA11y: courseCard(["#5ee6d0", "#0f9e8a"], "#0a6b5e",
     `<circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="3"/>` + circle(32, 22.5, 3, "#fff") +
     line("M22 28.5c6.5 1.6 13.5 1.6 20 0M32 30v8M32 38l-5 8.5M32 38l5 8.5", "#fff", 3)),
+  // SEO: a magnifying glass over three rising result bars.
+  trackSeo: courseCard(["#ffd36b", "#f08a1a"], "#a85400",
+    `<g fill="#6b3400" opacity=".3" transform="translate(0 2.5)"><rect x="12" y="38" width="6" height="9" rx="2"/><rect x="20.5" y="32" width="6" height="15" rx="2"/><rect x="29" y="26" width="6" height="21" rx="2"/></g>` +
+    `<rect x="12" y="38" width="6" height="9" rx="2" fill="#fff"/><rect x="20.5" y="32" width="6" height="15" rx="2" fill="#fff"/><rect x="29" y="26" width="6" height="21" rx="2" fill="#fff"/>` +
+    circle(42, 27, 8, "none", ' stroke="#fff" stroke-width="3"') + line("M47.8 32.8l5.7 5.7", "#fff", 3.6) + circle(42, 27, 4.2, "#ffe9b8")),
   // The language courses wear their country's flag on the same glossy badge: English the United Kingdom's.
   courseEn: flagCard("#0a1747", UNION_JACK),
   // Three toy blocks with A, B and C (the children's alphabet course).

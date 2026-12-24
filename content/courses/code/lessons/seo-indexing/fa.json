@@ -1,0 +1,89 @@
+{
+  "title": "HTTPS، noindex و کنترل فهرست",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "سایت را با HTTPS امن کن و با meta robots بگو کدام صفحه‌ها در نتیجه‌ها نیایند، مثل صفحهٔ ورود یا نتیجهٔ جست‌وجوی داخلی.",
+  "concept": [
+    {
+      "emoji": "🔒",
+      "term": "HTTPS",
+      "meaning": "اتصال رمزگذاری‌شده که Google آن را نشانهٔ تجربهٔ خوب می‌داند"
+    },
+    {
+      "emoji": "🙈",
+      "term": "noindex",
+      "meaning": "دستوری که می‌گوید این صفحه را در نتیجه‌ها نشان نده"
+    },
+    {
+      "emoji": "🚷",
+      "term": "nofollow",
+      "meaning": "دستوری که می‌گوید پیوندهای این صفحه را دنبال نکن یا به آن‌ها اعتبار نده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "noindex درست",
+      "text": "noindex را در head بگذار. یک نکتهٔ مهم: اگر همان صفحه را در robots.txt با Disallow بسته باشی، ربات هرگز آن را نمی‌خواند و noindex را نمی‌بیند. پس برای noindex، خزیدن را باز بگذار.",
+      "exampleTitle": "صفحه‌هایی که نباید در نتیجه‌ها بیایند",
+      "steps": [
+        "<!-- /login, /search?q=..., /thank-you -->",
+        "<meta name=\"robots\" content=\"noindex\">",
+        "# for PDFs and other files: an HTTP header",
+        "X-Robots-Tag: noindex"
+      ]
+    },
+    {
+      "title": "همه چیز روی HTTPS",
+      "text": "همهٔ صفحه‌ها، تصویرها و اسکریپت‌ها باید از https بیایند. نشانی‌های http را با 301 به https بفرست تا یک نسخهٔ اصلی بماند. Let's Encrypt گواهی رایگان می‌دهد و میزبان‌هایی مثل Vercel خودشان HTTPS می‌گذارند.",
+      "exampleTitle": "بد و خوب",
+      "steps": [
+        "<img src=\"http://barfi.af/logo.png\">    <!-- mixed content -->",
+        "<img src=\"https://barfi.af/logo.png\">   <!-- secure -->",
+        "<img src=\"/logo.png\">                   <!-- same site, follows the page -->"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای اینکه صفحهٔ ورود در نتیجه‌ها نیاید، کدام بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "<meta name=\"robots\" content=\"noindex\">",
+      "<title>login</title>",
+      "<h1>secret</h1>"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "اگر صفحه با Disallow بسته باشد، ربات noindex آن را نمی‌بیند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "نشانی‌های http را با کدام کد به https می‌فرستیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "404",
+        "500",
+        "301"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام سرآیند HTTP برای noindex کردن فایل PDF به کار می‌رود؟ (X-Robots-...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Tag",
+        "X-Robots-Tag",
+        "tag"
+      ]
+    }
+  ]
+}

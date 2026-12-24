@@ -212,6 +212,32 @@
       "requires": [
         "web"
       ]
+    },
+    {
+      "id": "seo",
+      "level": {
+        "fa": "متوسط",
+        "ps": "منځنی"
+      },
+      "title": {
+        "fa": "SEO",
+        "ps": "SEO"
+      },
+      "description": {
+        "fa": "دیده شدن در موتور جست‌وجو: کار Google، کلمهٔ کلیدی، title و محتوا، robots و sitemap و canonical، سرعت، موبایل و hreflang، JSON-LD و Open Graph، پیوند، جست‌وجوی محلی و Search Console.",
+        "ps": "د لټون په انجن کې ښکارېدل: د Google کار، کلیدي کلمه، title او منځپانګه، robots، sitemap او canonical، چټکتیا، موبایل او hreflang، JSON-LD او Open Graph، لېنک، سیمه‌ییز لټون او Search Console."
+      },
+      "units": [
+        "seo-01",
+        "seo-02",
+        "seo-03",
+        "seo-04",
+        "seo-05",
+        "seo-06"
+      ],
+      "requires": [
+        "web"
+      ]
     }
   ],
   "units": [
@@ -1189,6 +1215,102 @@
         "a11y-motion",
         "a11y-mobile",
         "a11y-testing"
+      ]
+    },
+    {
+      "id": "seo-01",
+      "title": {
+        "fa": "SEO چیست؟",
+        "ps": "SEO څه شی دی؟"
+      },
+      "description": {
+        "fa": "SEO و نتیجه‌های طبیعی، کار موتور جست‌وجو (crawl، index، rank)، و کلمهٔ کلیدی و قصد جست‌وجو.",
+        "ps": "SEO او طبیعي پایلې، د لټون انجن کار (crawl، index، rank)، او کلیدي کلمه او د لټون موخه."
+      },
+      "lessons": [
+        "seo-what",
+        "seo-how-search",
+        "seo-keywords"
+      ]
+    },
+    {
+      "id": "seo-02",
+      "title": {
+        "fa": "SEO درون صفحه",
+        "ps": "د پاڼې دننه SEO"
+      },
+      "description": {
+        "fa": "title و meta description، سرخط‌ها و محتوای مفید، و پیوند درونی و تصویر.",
+        "ps": "title او meta description، سرخطونه او ګټوره منځپانګه، او دننني لېنک او انځور."
+      },
+      "lessons": [
+        "seo-title-meta",
+        "seo-headings-content",
+        "seo-links-images"
+      ]
+    },
+    {
+      "id": "seo-03",
+      "title": {
+        "fa": "SEO فنی",
+        "ps": "تخنیکي SEO"
+      },
+      "description": {
+        "fa": "robots.txt و sitemap، نشانی تمیز و canonical و ریدایرکت، و سرعت و Core Web Vitals.",
+        "ps": "robots.txt او sitemap، پاکه پته، canonical او ریډایرکټ، او چټکتیا او Core Web Vitals."
+      },
+      "lessons": [
+        "seo-robots-sitemap",
+        "seo-urls-canonical",
+        "seo-speed"
+      ]
+    },
+    {
+      "id": "seo-04",
+      "title": {
+        "fa": "موبایل، زبان‌ها و فهرست",
+        "ps": "موبایل، ژبې او لړلیک"
+      },
+      "description": {
+        "fa": "mobile-first indexing و viewport، سایت دری و پشتو با hreflang، و HTTPS و noindex.",
+        "ps": "mobile-first indexing او viewport، دري او پښتو سایټ په hreflang، او HTTPS او noindex."
+      },
+      "lessons": [
+        "seo-mobile",
+        "seo-hreflang",
+        "seo-indexing"
+      ]
+    },
+    {
+      "id": "seo-05",
+      "title": {
+        "fa": "داده‌های ساخت‌یافته و پیش‌نمایش",
+        "ps": "جوړښتي ډېټا او مخکتنه"
+      },
+      "description": {
+        "fa": "JSON-LD و schema.org، نتیجه‌های پیشرفته، و Open Graph برای شبکه‌های اجتماعی.",
+        "ps": "JSON-LD او schema.org، پرمختللې پایلې، او Open Graph د ټولنیزو شبکو لپاره."
+      },
+      "lessons": [
+        "seo-schema",
+        "seo-rich-results",
+        "seo-social"
+      ]
+    },
+    {
+      "id": "seo-06",
+      "title": {
+        "fa": "پیوند، جست‌وجوی محلی و سنجش",
+        "ps": "لېنک، سیمه‌ییز لټون او اندازه کول"
+      },
+      "description": {
+        "fa": "بک‌لینک و rel، Google Business Profile و NAP، و سنجیدن با Search Console.",
+        "ps": "بیک‌لېنک او rel، Google Business Profile او NAP، او په Search Console اندازه کول."
+      },
+      "lessons": [
+        "seo-backlinks",
+        "seo-local",
+        "seo-measure"
       ]
     }
   ]

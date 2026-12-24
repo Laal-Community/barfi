@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: تخنیکي SEO",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "robots.txt",
+        "د سایټ په ریښه کې متني فایل چې وايي روبوټونه په کومو لارو ونه ګرځي"
+      ],
+      [
+        "پاکه پته (clean URL)",
+        "لنډه پته له مانالرونکو کلمو او ډش سره، د بې‌مانا شمېرو پر ځای"
+      ],
+      [
+        "LCP",
+        "د پاڼې د ترټولو لویې برخې د لیدو وخت؛ ښه یعنې ۲٫۵ ثانیې یا لږ"
+      ],
+      [
+        "sitemap.xml",
+        "د هغو پاڼو د پتو لړلیک چې غواړې د لټون انجن یې وپېژني"
+      ],
+      [
+        "rel=canonical",
+        "هغه نښه چې د ورته پاڼو د اصلي نسخې پته وايي"
+      ],
+      [
+        "INP",
+        "پر کلیک او لمس د پاڼې د ځواب وخت؛ ښه یعنې ۲۰۰ میلي‌ثانیې یا لږ"
+      ]
+    ],
+    "orderTitle": "د «چټکول» ګامونه په ترتیب کېږده.",
+    "order": [
+      "<img src=\"hero.webp\" width=\"1200\" height=\"600\" fetchpriority=\"high\" alt=\"Students\">",
+      "<img src=\"footer.webp\" width=\"400\" height=\"200\" loading=\"lazy\" alt=\"Logo\">",
+      "<script src=\"app.js\" defer></script>",
+      "@font-face { font-family: Vazir; src: url(vazir.woff2); font-display: swap; }"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "په robots.txt کې Disallow څه کوي؟",
+      "options": [
+        "پاڼه د تل لپاره پاکوي",
+        "پاڼه چټکه کوي",
+        "د روبوټونو لپاره د هغې لارې ګرځېدل منع کوي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "Disallow ډاډ ورکوي چې پاڼه به هېڅکله په پایلو کې ونه لیدل شي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "robots.txt د سایټ په کوم ځای کې وي؟",
+      "options": [
+        "/robots.txt",
+        "/img/robots.txt",
+        "/admin/robots.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کله چې پاڼه د تل لپاره نوې پتې ته تللې، کوم کوډ سم دی؟",
+      "options": [
+        "302",
+        "301",
+        "404"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "په پتو کې ښه دا ده چې د تشې پر ځای ډش (-) کېږدو.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "canonical څه وايي؟",
+      "options": [
+        "پاڼه څومره چټکه ده",
+        "کومه پته د پاڼې اصلي نسخه ده",
+        "د پاڼې لیکوال څوک دی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه شمېره د پاڼې ټوپ او ځای بدلون اندازه کوي؟",
+      "options": [
+        "LCP",
+        "CLS",
+        "INP"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه LCP یعنې ۲٫۵ ثانیې یا لږ.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د پاڼې د ښکته برخې د انځورونو لپاره کومه ځانګړنه ښه ده؟",
+      "options": [
+        "fetchpriority=\"high\"",
+        "loading=\"lazy\"",
+        "autoplay"
+      ],
+      "answer": 1
+    }
+  ]
+}

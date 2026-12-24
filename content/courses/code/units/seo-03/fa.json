@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: SEO فنی",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "robots.txt",
+        "فایل متنی در ریشهٔ سایت که می‌گوید ربات‌ها کدام مسیرها را نخزند"
+      ],
+      [
+        "نشانی تمیز (clean URL)",
+        "نشانی کوتاه با کلمه‌های معنادار و خط تیره به جای عددهای بی‌معنی"
+      ],
+      [
+        "LCP",
+        "زمان دیده شدن بزرگ‌ترین بخش صفحه؛ خوب یعنی ۲٫۵ ثانیه یا کمتر"
+      ],
+      [
+        "sitemap.xml",
+        "فهرست نشانی صفحه‌هایی که می‌خواهی موتور جست‌وجو بشناسد"
+      ],
+      [
+        "rel=canonical",
+        "برچسبی که نشانی نسخهٔ اصلی صفحه‌های مشابه را می‌گوید"
+      ],
+      [
+        "INP",
+        "زمان پاسخ صفحه به کلیک و لمس؛ خوب یعنی ۲۰۰ میلی‌ثانیه یا کمتر"
+      ]
+    ],
+    "orderTitle": "قدم‌های «سریع‌تر کردن» را به ترتیب بچین.",
+    "order": [
+      "<img src=\"hero.webp\" width=\"1200\" height=\"600\" fetchpriority=\"high\" alt=\"Students\">",
+      "<img src=\"footer.webp\" width=\"400\" height=\"200\" loading=\"lazy\" alt=\"Logo\">",
+      "<script src=\"app.js\" defer></script>",
+      "@font-face { font-family: Vazir; src: url(vazir.woff2); font-display: swap; }"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "Disallow در robots.txt چه می‌کند؟",
+      "options": [
+        "صفحه را برای همیشه پاک می‌کند",
+        "صفحه را سریع‌تر می‌کند",
+        "خزیدن آن مسیر را برای ربات‌ها منع می‌کند"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "Disallow تضمین می‌کند که صفحه هرگز در نتیجه‌ها دیده نشود.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "robots.txt کجای سایت قرار می‌گیرد؟",
+      "options": [
+        "/robots.txt",
+        "/img/robots.txt",
+        "/admin/robots.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "وقتی صفحه برای همیشه به نشانی تازه رفته، کدام کد درست است؟",
+      "options": [
+        "302",
+        "301",
+        "404"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "در نشانی‌ها بهتر است به جای فاصله خط تیره (-) بگذاریم.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "canonical چه می‌گوید؟",
+      "options": [
+        "صفحه چقدر سریع است",
+        "کدام نشانی نسخهٔ اصلی صفحه است",
+        "نویسندهٔ صفحه کیست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام عدد پریدن و جابه‌جا شدن صفحه را می‌سنجد؟",
+      "options": [
+        "LCP",
+        "CLS",
+        "INP"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "LCP خوب یعنی ۲٫۵ ثانیه یا کمتر.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای تصویرهای پایین صفحه کدام ویژگی بهتر است؟",
+      "options": [
+        "fetchpriority=\"high\"",
+        "loading=\"lazy\"",
+        "autoplay"
+      ],
+      "answer": 1
+    }
+  ]
+}

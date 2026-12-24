@@ -1,0 +1,89 @@
+{
+  "title": "په Search Console اندازه کول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Google Search Console وړیا دی او ښيي چې خلک ستا پاڼه په کومو کلمو ویني، څو ځله کلیک کوي او کومې پاڼې ستونزه لري.",
+  "concept": [
+    {
+      "emoji": "👁️",
+      "term": "ښودنې (impressions)",
+      "meaning": "د هغو ځلو شمېر چې پاڼه په پایلو کې لیدل شوې"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "د کلیک کچه (CTR)",
+      "meaning": "کلیک تقسیم پر ښودنو؛ ښيي چې سرلیک او تشرېح څومره زړه‌راښکونکي دي"
+    },
+    {
+      "emoji": "🧪",
+      "term": "URL Inspection",
+      "meaning": "هغه وسیله چې وايي Google یوه پته څنګه لیدلې او ایا په index کې ده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د کړنې راپور",
+      "text": "د Performance په راپور کې د هرې کلمې او پاڼې لپاره کلیک، ښودنې، CTR او منځنی ځای وینې. هغه پاڼه چې ډېرې ښودنې خو لږ CTR لري، ښه سرلیک یا تشرېح غواړي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "impressions = 2000",
+        "clicks      = 40",
+        "CTR = clicks / impressions = 40 / 2000 = 2%",
+        "# low CTR -> rewrite the title and description"
+      ]
+    },
+    {
+      "title": "لړلیک او یوه‌پاڼه‌یز اپونه",
+      "text": "د Pages راپور وايي چې کومې پاڼې په index کې دي او نورې ولې نه دي. که ستا سایټ په React یا Vite جوړ شوی او منځپانګه یوازې په JavaScript راځي، په URL Inspection وګوره چې Google متن ویني که نه؛ مخکې رنډر (prerender) یا د سرور خوا رنډر (SSR) مرسته کوي. هر بدلون ولیکه او څو اونۍ وروسته پایله اندازه کړه.",
+      "exampleTitle": "د بدلون یو یادښت",
+      "steps": [
+        "2026-12-24  /courses/seo  new title and description",
+        "2027-01-21  CTR 2% -> 3.5%, clicks +60%",
+        "# change one thing at a time, then compare"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که ۲۰۰۰ ښودنې او ۴۰ کلیکونه ولرې، CTR څومره دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "20%",
+      "40%",
+      "2%"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Google Search Console پولي دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه پاڼه چې ډېرې ښودنې او لږ CTR لري څه غواړي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "د پاڼې بشپړ لرې کول",
+        "ښه سرلیک او تشرېح",
+        "د شا نوی رنګ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د Search Console کومه وسیله وايي Google یوه پته څنګه لیدلې؟ (URL ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Inspection",
+        "URL Inspection",
+        "inspection"
+      ]
+    }
+  ]
+}

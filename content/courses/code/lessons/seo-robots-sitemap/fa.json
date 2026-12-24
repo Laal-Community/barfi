@@ -1,0 +1,90 @@
+{
+  "title": "robots.txt و نقشهٔ سایت",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با robots.txt به ربات‌ها بگو کجا نروند و با sitemap.xml فهرست صفحه‌های مهمت را به آن‌ها بده.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "robots.txt",
+      "meaning": "فایل متنی در ریشهٔ سایت که می‌گوید ربات‌ها کدام مسیرها را نخزند"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "sitemap.xml",
+      "meaning": "فهرست نشانی صفحه‌هایی که می‌خواهی موتور جست‌وجو بشناسد"
+    },
+    {
+      "emoji": "🚫",
+      "term": "Disallow",
+      "meaning": "دستوری در robots.txt که خزیدن یک مسیر را منع می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک robots.txt ساده",
+      "text": "robots.txt همیشه در نشانی /robots.txt است. Disallow فقط خزیدن را منع می‌کند، نه نشان دادن را: اگر جای دیگری به آن صفحه پیوند داده باشد، ممکن است باز هم در نتیجه‌ها بیاید. برای پنهان کردن صفحه از نتیجه‌ها noindex لازم است.",
+      "exampleTitle": "https://barfi.af/robots.txt",
+      "steps": [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "Disallow: /search?",
+        "Sitemap: https://barfi.af/sitemap.xml"
+      ]
+    },
+    {
+      "title": "نقشهٔ سایت",
+      "text": "sitemap.xml برای هر صفحه یک loc دارد و می‌تواند lastmod (آخرین تغییر) هم داشته باشد. فقط صفحه‌هایی را بگذار که می‌خواهی در نتیجه‌ها بیایند. نشانی نقشه را در robots.txt بنویس و در Search Console بفرست.",
+      "exampleTitle": "sitemap.xml",
+      "steps": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+        "  <url><loc>https://barfi.af/courses/seo</loc><lastmod>2026-12-24</lastmod></url>",
+        "  <url><loc>https://barfi.af/courses/web</loc></url>",
+        "</urlset>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "Disallow در robots.txt چه می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "صفحه را برای همیشه پاک می‌کند",
+      "صفحه را سریع‌تر می‌کند",
+      "خزیدن آن مسیر را برای ربات‌ها منع می‌کند"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Disallow تضمین می‌کند که صفحه هرگز در نتیجه‌ها دیده نشود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "robots.txt کجای سایت قرار می‌گیرد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "/robots.txt",
+        "/img/robots.txt",
+        "/admin/robots.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "در sitemap.xml نشانی هر صفحه داخل کدام تگ می‌آید؟ (بدون < >)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "loc",
+        "<loc>"
+      ]
+    }
+  ]
+}

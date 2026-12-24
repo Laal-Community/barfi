@@ -1,0 +1,89 @@
+{
+  "title": "جست‌وجوی محلی",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "برای مغازه، مکتب یا کلینیک، مردم «نزدیک من» جست‌وجو می‌کنند. با Google Business Profile و نام، نشانی و تلفن یکسان در همه جا دیده شو.",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "Google Business Profile",
+      "meaning": "صفحهٔ رایگان کسب‌وکار تو در Google Search و Maps"
+    },
+    {
+      "emoji": "☎️",
+      "term": "NAP",
+      "meaning": "نام، نشانی و تلفن که باید همه جا یکسان نوشته شود"
+    },
+    {
+      "emoji": "⭐",
+      "term": "نظرها (reviews)",
+      "meaning": "امتیاز و نظر مشتری‌ها که روی اعتماد و رتبهٔ محلی اثر دارد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پروفایل کسب‌وکار",
+      "text": "در Google Business Profile دستهٔ درست، ساعت کار، عکس واقعی و نشانی دقیق روی نقشه را بنویس. به نظرها مؤدبانه جواب بده، حتی نظرهای بد. هرگز برای خودت نظر جعلی ننویس.",
+      "exampleTitle": "NAP یکسان",
+      "steps": [
+        "Barfi Learning Center",
+        "Street 4, Karte Char, Kabul",
+        "+93 70 000 0000",
+        "# the same on the website, the profile and directories"
+      ]
+    },
+    {
+      "title": "داده‌های محلی در سایت",
+      "text": "روی سایت هم نام، نشانی و تلفن را بنویس و نوع LocalBusiness (یا زیرنوعی مثل School) را با JSON-LD اضافه کن. یک صفحه برای هر شعبه بساز، نه یک صفحه با ده نشانی.",
+      "exampleTitle": "LocalBusiness",
+      "steps": [
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"LocalBusiness\",",
+        "  \"name\": \"Barfi Learning Center\", \"telephone\": \"+93700000000\",",
+        "  \"address\": { \"@type\": \"PostalAddress\", \"addressLocality\": \"Kabul\", \"addressCountry\": \"AF\" },",
+        "  \"openingHours\": \"Sa-Th 08:00-16:00\" }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "NAP مخفف چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "نام، نشانی، تلفن",
+      "شبکه، برنامه، صفحه",
+      "خبر، مقاله، پست"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نوشتن نظر جعلی برای کسب‌وکار خودت کار درستی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای سه شعبه بهتر است چه کنیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "یک صفحه با هر سه نشانی",
+        "هیچ نشانی ننویسیم",
+        "برای هر شعبه یک صفحهٔ جدا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "صفحهٔ رایگان کسب‌وکار در Google Maps: Google Business ...",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Profile",
+        "profile"
+      ]
+    }
+  ]
+}

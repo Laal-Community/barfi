@@ -1,0 +1,87 @@
+{
+  "title": "نتیجه‌های پیشرفته (rich results)",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با داده‌های ساخت‌یافتهٔ درست، Google ممکن است نتیجه‌ات را با چیزهای بیشتر نشان دهد، مثل مسیر صفحه (breadcrumb) یا تاریخ و نویسندهٔ مقاله.",
+  "concept": [
+    {
+      "emoji": "✨",
+      "term": "rich result",
+      "meaning": "نتیجهٔ جست‌وجو با اطلاعات اضافه مثل ستاره، تصویر یا مسیر"
+    },
+    {
+      "emoji": "🍞",
+      "term": "BreadcrumbList",
+      "meaning": "نوعی که مسیر صفحه در سایت را نشان می‌دهد: خانه › دوره‌ها › SEO"
+    },
+    {
+      "emoji": "📰",
+      "term": "Article",
+      "meaning": "نوعی برای مقاله با عنوان، نویسنده و تاریخ انتشار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مسیر صفحه",
+      "text": "BreadcrumbList فهرستی از ListItem است که هر کدام position، name و item دارند. Google ممکن است به جای نشانی بلند، همین مسیر خوانا را در نتیجه نشان دهد.",
+      "exampleTitle": "BreadcrumbList",
+      "steps": [
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [",
+        "  { \"@type\": \"ListItem\", \"position\": 1, \"name\": \"Courses\", \"item\": \"https://barfi.af/courses\" },",
+        "  { \"@type\": \"ListItem\", \"position\": 2, \"name\": \"SEO\", \"item\": \"https://barfi.af/courses/seo\" } ] }"
+      ]
+    },
+    {
+      "title": "تضمینی نیست",
+      "text": "داده‌های ساخت‌یافته شانس نتیجهٔ پیشرفته را بالا می‌برد، اما Google قول نمی‌دهد آن را نشان دهد. بعضی نوع‌ها فقط برای سایت‌های خاص است؛ مثلاً از ۲۰۲۳ نتیجهٔ FAQ بیشتر برای سایت‌های دولتی و صحی نشان داده می‌شود. همیشه قاعده‌های تازهٔ Search Central را بخوان.",
+      "exampleTitle": "Article",
+      "steps": [
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"Article\",",
+        "  \"headline\": \"What is SEO?\", \"datePublished\": \"2026-12-24\",",
+        "  \"author\": { \"@type\": \"Person\", \"name\": \"Farid Ahmadi\" } }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام نوع مسیر صفحه در سایت را نشان می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "Article",
+      "Organization",
+      "BreadcrumbList"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Google قول می‌دهد برای هر داده‌ٔ ساخت‌یافتهٔ درست، نتیجهٔ پیشرفته نشان دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "در Article تاریخ انتشار با کدام فیلد نوشته می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "datePublished",
+        "lastmod",
+        "position"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "هر بخش BreadcrumbList از چه نوعی است؟ (List...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "ListItem",
+        "listitem"
+      ]
+    }
+  ]
+}

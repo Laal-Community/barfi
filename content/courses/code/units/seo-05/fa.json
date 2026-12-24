@@ -1,0 +1,112 @@
+{
+  "review": {
+    "title": "مرور: داده‌های ساخت‌یافته و پیش‌نمایش",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "داده‌های ساخت‌یافته",
+        "اطلاعات صفحه به شکلی که ماشین دقیق بفهمد"
+      ],
+      [
+        "rich result",
+        "نتیجهٔ جست‌وجو با اطلاعات اضافه مثل ستاره، تصویر یا مسیر"
+      ],
+      [
+        "Open Graph",
+        "تگ‌های og: که عنوان، توضیح و تصویر پیش‌نمایش پیوند را می‌گویند"
+      ],
+      [
+        "schema.org",
+        "واژه‌نامهٔ مشترک نوع‌ها مثل Course، Article و Organization"
+      ],
+      [
+        "BreadcrumbList",
+        "نوعی که مسیر صفحه در سایت را نشان می‌دهد: خانه › دوره‌ها › SEO"
+      ],
+      [
+        "twitter:card",
+        "تگی که شکل کارت پیوند در X (Twitter) را تعیین می‌کند"
+      ]
+    ],
+    "orderTitle": "قدم‌های «تگ‌های Open Graph» را به ترتیب بچین.",
+    "order": [
+      "<meta property=\"og:title\" content=\"SEO for beginners | Barfi\">",
+      "<meta property=\"og:description\" content=\"Free SEO course in Dari and Pashto.\">",
+      "<meta property=\"og:image\" content=\"https://barfi.af/img/seo-card.png\">",
+      "<meta property=\"og:url\" content=\"https://barfi.af/courses/seo\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "در JSON-LD، @context معمولاً چیست؟",
+      "options": [
+        "https://google.com",
+        "https://json.org",
+        "https://schema.org"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "داده‌های ساخت‌یافته می‌توانند چیزی بگویند که در صفحه نیست.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام @type برای یک دورهٔ آموزشی است؟",
+      "options": [
+        "Recipe",
+        "Product",
+        "Course"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام نوع مسیر صفحه در سایت را نشان می‌دهد؟",
+      "options": [
+        "Article",
+        "Organization",
+        "BreadcrumbList"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "Google قول می‌دهد برای هر داده‌ٔ ساخت‌یافتهٔ درست، نتیجهٔ پیشرفته نشان دهد.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "در Article تاریخ انتشار با کدام فیلد نوشته می‌شود؟",
+      "options": [
+        "datePublished",
+        "lastmod",
+        "position"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام تگ تصویر پیش‌نمایش پیوند را می‌گوید؟",
+      "options": [
+        "og:url",
+        "twitter:site",
+        "og:image"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "تگ‌های Open Graph مستقیم رتبهٔ Google را بالا می‌برند.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "نشانی og:image باید کامل و با https باشد.",
+      "answer": true
+    }
+  ]
+}

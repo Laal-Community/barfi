@@ -1,0 +1,89 @@
+{
+  "title": "سیمه‌ییز لټون",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د دوکان، ښوونځي یا کلینیک لپاره، خلک «ما ته نږدې» لټوي. په Google Business Profile او په هر ځای کې په یو شان نوم، پته او تلیفون ښکاره شه.",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "Google Business Profile",
+      "meaning": "په Google Search او Maps کې ستا د کاروبار وړیا پاڼه"
+    },
+    {
+      "emoji": "☎️",
+      "term": "NAP",
+      "meaning": "نوم، پته او تلیفون چې باید په هر ځای کې یو شان ولیکل شي"
+    },
+    {
+      "emoji": "⭐",
+      "term": "نظرونه (reviews)",
+      "meaning": "د پېرېدونکو نمره او نظر چې پر باور او سیمه‌ییزه درجه اغېز لري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د کاروبار پروفایل",
+      "text": "په Google Business Profile کې سمه ډله، د کار ساعتونه، رښتیني انځورونه او په نقشه کې دقیقه پته ولیکه. نظرونو ته په ادب ځواب ورکړه، حتی بدو نظرونو ته. هېڅکله ځان ته جعلي نظر مه لیکه.",
+      "exampleTitle": "یو شان NAP",
+      "steps": [
+        "Barfi Learning Center",
+        "Street 4, Karte Char, Kabul",
+        "+93 70 000 0000",
+        "# the same on the website, the profile and directories"
+      ]
+    },
+    {
+      "title": "په سایټ کې سیمه‌ییزه ډېټا",
+      "text": "په سایټ کې هم نوم، پته او تلیفون ولیکه او د LocalBusiness ډول (یا فرعي ډول لکه School) په JSON-LD ورزیات کړه. د هرې څانګې لپاره یوه پاڼه جوړه کړه، نه یوه پاڼه له لسو پتو سره.",
+      "exampleTitle": "LocalBusiness",
+      "steps": [
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"LocalBusiness\",",
+        "  \"name\": \"Barfi Learning Center\", \"telephone\": \"+93700000000\",",
+        "  \"address\": { \"@type\": \"PostalAddress\", \"addressLocality\": \"Kabul\", \"addressCountry\": \"AF\" },",
+        "  \"openingHours\": \"Sa-Th 08:00-16:00\" }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "NAP د څه لنډون دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "نوم، پته، تلیفون",
+      "شبکه، پروګرام، پاڼه",
+      "خبر، مقاله، پوسټ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د خپل کاروبار لپاره د جعلي نظر لیکل سم کار دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د درېیو څانګو لپاره ښه دا ده چې څه وکړو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوه پاڼه له درېیو پتو سره",
+        "هېڅ پته ونه لیکو",
+        "د هرې څانګې لپاره جلا پاڼه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "په Google Maps کې د کاروبار وړیا پاڼه: Google Business ...",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Profile",
+        "profile"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "review": {
+    "title": "بیاکتنه: جوړښتي ډېټا او مخکتنه",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "جوړښتي ډېټا",
+        "د پاڼې معلومات په داسې بڼه چې ماشین یې دقیق وپوهېږي"
+      ],
+      [
+        "rich result",
+        "د لټون پایله له اضافي معلوماتو لکه ستوري، انځور یا لار سره"
+      ],
+      [
+        "Open Graph",
+        "د og: ټګونه چې د لېنک د مخکتنې سرلیک، تشرېح او انځور وايي"
+      ],
+      [
+        "schema.org",
+        "د ډولونو ګډ قاموس لکه Course، Article او Organization"
+      ],
+      [
+        "BreadcrumbList",
+        "هغه ډول چې په سایټ کې د پاڼې لار ښيي: کور › کورسونه › SEO"
+      ],
+      [
+        "twitter:card",
+        "هغه ټګ چې په X (Twitter) کې د لېنک د کارت بڼه ټاکي"
+      ]
+    ],
+    "orderTitle": "د «د Open Graph ټګونه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "<meta property=\"og:title\" content=\"SEO for beginners | Barfi\">",
+      "<meta property=\"og:description\" content=\"Free SEO course in Dari and Pashto.\">",
+      "<meta property=\"og:image\" content=\"https://barfi.af/img/seo-card.png\">",
+      "<meta property=\"og:url\" content=\"https://barfi.af/courses/seo\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "په JSON-LD کې @context معمولاً څه دی؟",
+      "options": [
+        "https://google.com",
+        "https://json.org",
+        "https://schema.org"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "جوړښتي ډېټا کولای شي داسې څه ووايي چې په پاڼه کې نشته.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم @type د یوه زده کړیز کورس لپاره دی؟",
+      "options": [
+        "Recipe",
+        "Product",
+        "Course"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم ډول په سایټ کې د پاڼې لار ښيي؟",
+      "options": [
+        "Article",
+        "Organization",
+        "BreadcrumbList"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "Google ژمنه کوي چې د هرې سمې جوړښتي ډېټا لپاره پرمختللې پایله وښيي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "په Article کې د خپرېدو نېټه په کوم فیلډ لیکل کېږي؟",
+      "options": [
+        "datePublished",
+        "lastmod",
+        "position"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم ټګ د لېنک د مخکتنې انځور وايي؟",
+      "options": [
+        "og:url",
+        "twitter:site",
+        "og:image"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "د Open Graph ټګونه په مستقیم ډول د Google درجه لوړوي.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "د og:image پته باید بشپړه او له https سره وي.",
+      "answer": true
+    }
+  ]
+}

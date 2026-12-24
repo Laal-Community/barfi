@@ -1,0 +1,90 @@
+{
+  "title": "داده‌های ساخت‌یافته با JSON-LD",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "داده‌های ساخت‌یافته به موتور جست‌وجو می‌گویند صفحه دقیقاً چیست: یک دوره، یک مقاله یا یک سازمان. Google شکل JSON-LD را پیشنهاد می‌کند.",
+  "concept": [
+    {
+      "emoji": "🧱",
+      "term": "داده‌های ساخت‌یافته",
+      "meaning": "اطلاعات صفحه به شکلی که ماشین دقیق بفهمد"
+    },
+    {
+      "emoji": "📚",
+      "term": "schema.org",
+      "meaning": "واژه‌نامهٔ مشترک نوع‌ها مثل Course، Article و Organization"
+    },
+    {
+      "emoji": "🧾",
+      "term": "JSON-LD",
+      "meaning": "نوشتن داده‌های ساخت‌یافته در یک script جدا با شکل JSON"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک دوره با JSON-LD",
+      "text": "JSON-LD را در یک script با type=\"application/ld+json\" می‌گذاری. @context همیشه https://schema.org است و @type نوع چیز را می‌گوید. داده‌ها باید با چیزی که کاربر در صفحه می‌بیند یکی باشد.",
+      "exampleTitle": "Course",
+      "steps": [
+        "<script type=\"application/ld+json\">",
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"Course\",",
+        "  \"name\": \"SEO for beginners\", \"description\": \"Free SEO course in Dari and Pashto.\",",
+        "  \"provider\": { \"@type\": \"Organization\", \"name\": \"Barfi\", \"sameAs\": \"https://barfi.af\" } }",
+        "</script>"
+      ]
+    },
+    {
+      "title": "سازمان و لوگو",
+      "text": "روی صفحهٔ اصلی، Organization با نام، نشانی و لوگو به Google کمک می‌کند سایتت را بشناسد. بعد از نوشتن، کد را با Rich Results Test یا Schema Markup Validator بیازما.",
+      "exampleTitle": "Organization",
+      "steps": [
+        "<script type=\"application/ld+json\">",
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"Organization\",",
+        "  \"name\": \"Barfi\", \"url\": \"https://barfi.af\", \"logo\": \"https://barfi.af/logo.png\" }",
+        "</script>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در JSON-LD، @context معمولاً چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "https://google.com",
+      "https://json.org",
+      "https://schema.org"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "داده‌های ساخت‌یافته می‌توانند چیزی بگویند که در صفحه نیست.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام @type برای یک دورهٔ آموزشی است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "Recipe",
+        "Product",
+        "Course"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "type مقدار script برای JSON-LD چیست؟ (application/...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "ld+json",
+        "application/ld+json"
+      ]
+    }
+  ]
+}

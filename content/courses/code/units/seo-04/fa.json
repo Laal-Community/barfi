@@ -1,0 +1,111 @@
+{
+  "review": {
+    "title": "مرور: موبایل، زبان‌ها و فهرست",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "mobile-first indexing",
+        "Google نسخهٔ موبایل صفحه را برای فهرست و رتبه به کار می‌برد"
+      ],
+      [
+        "lang",
+        "ویژگی html که زبان صفحه را می‌گوید، مثل fa یا ps"
+      ],
+      [
+        "HTTPS",
+        "اتصال رمزگذاری‌شده که Google آن را نشانهٔ تجربهٔ خوب می‌داند"
+      ],
+      [
+        "viewport",
+        "تگ meta که می‌گوید صفحه به اندازهٔ صفحهٔ گوشی نشان داده شود"
+      ],
+      [
+        "hreflang",
+        "پیوندی که نسخهٔ همین صفحه به زبان دیگر را نشان می‌دهد"
+      ],
+      [
+        "noindex",
+        "دستوری که می‌گوید این صفحه را در نتیجه‌ها نشان نده"
+      ]
+    ],
+    "orderTitle": "قدم‌های «noindex درست» را به ترتیب بچین.",
+    "order": [
+      "<!-- /login, /search?q=..., /thank-you -->",
+      "<meta name=\"robots\" content=\"noindex\">",
+      "# for PDFs and other files: an HTTP header",
+      "X-Robots-Tag: noindex"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "در mobile-first indexing، Google کدام نسخه را بیشتر می‌خواند؟",
+      "options": [
+        "نسخهٔ چاپی",
+        "نسخهٔ موبایل",
+        "فقط نسخهٔ کمپیوتر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "پنهان کردن بخشی از متن روی موبایل هیچ اثری روی جست‌وجو ندارد.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام تگ صفحه را به اندازهٔ گوشی نشان می‌دهد؟",
+      "options": [
+        "<meta name=\"viewport\">",
+        "<meta name=\"robots\">",
+        "<link rel=\"canonical\">"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کد زبان پشتو در hreflang چیست؟",
+      "options": [
+        "pk",
+        "pa",
+        "ps"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "پیوندهای hreflang باید دوطرفه باشند.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است زبان صفحه را از روی IP کاربر به زور عوض کنیم.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای اینکه صفحهٔ ورود در نتیجه‌ها نیاید، کدام بهتر است؟",
+      "options": [
+        "<meta name=\"robots\" content=\"noindex\">",
+        "<title>login</title>",
+        "<h1>secret</h1>"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "اگر صفحه با Disallow بسته باشد، ربات noindex آن را نمی‌بیند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "نشانی‌های http را با کدام کد به https می‌فرستیم؟",
+      "options": [
+        "404",
+        "500",
+        "301"
+      ],
+      "answer": 2
+    }
+  ]
+}

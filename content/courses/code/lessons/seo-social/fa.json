@@ -1,0 +1,85 @@
+{
+  "title": "پیش‌نمایش در شبکه‌های اجتماعی",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی کسی پیوند صفحه‌ات را در WhatsApp، Telegram یا Facebook می‌فرستد، تگ‌های Open Graph تعیین می‌کنند چه عنوان و تصویری دیده شود.",
+  "concept": [
+    {
+      "emoji": "🪧",
+      "term": "Open Graph",
+      "meaning": "تگ‌های og: که عنوان، توضیح و تصویر پیش‌نمایش پیوند را می‌گویند"
+    },
+    {
+      "emoji": "🐦",
+      "term": "twitter:card",
+      "meaning": "تگی که شکل کارت پیوند در X (Twitter) را تعیین می‌کند"
+    },
+    {
+      "emoji": "🖼️",
+      "term": "og:image",
+      "meaning": "تصویر پیش‌نمایش؛ اندازهٔ رایج ۱۲۰۰ در ۶۳۰ پیکسل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "تگ‌های Open Graph",
+      "text": "og:title، og:description، og:image و og:url چهار تگ اصلی‌اند. نشانی تصویر باید کامل باشد (با https). این تگ‌ها رتبهٔ Google را مستقیم بالا نمی‌برند، اما پیوند زیباتر کلیک و بازدید بیشتری می‌آورد.",
+      "exampleTitle": "درون head",
+      "steps": [
+        "<meta property=\"og:title\" content=\"SEO for beginners | Barfi\">",
+        "<meta property=\"og:description\" content=\"Free SEO course in Dari and Pashto.\">",
+        "<meta property=\"og:image\" content=\"https://barfi.af/img/seo-card.png\">",
+        "<meta property=\"og:url\" content=\"https://barfi.af/courses/seo\">",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+      ]
+    },
+    {
+      "title": "آزمایش پیش‌نمایش",
+      "text": "شبکه‌ها پیش‌نمایش را ذخیره می‌کنند. اگر تصویر را عوض کردی، با ابزار Sharing Debugger فیسبوک دوباره بخوانش. تصویر را سبک نگه دار تا روی انترنت کند هم زود بیاید.",
+      "exampleTitle": "فهرست بررسی",
+      "steps": [
+        "[x] og:image is an absolute https URL",
+        "[x] image about 1200 x 630, small file",
+        "[x] og:title differs per page",
+        "[x] re-scrape after changing the image"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام تگ تصویر پیش‌نمایش پیوند را می‌گوید؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "og:url",
+      "twitter:site",
+      "og:image"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "تگ‌های Open Graph مستقیم رتبهٔ Google را بالا می‌برند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "نشانی og:image باید کامل و با https باشد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "تگ‌های Open Graph با چه پیشوندی شروع می‌شوند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "og:",
+        "og"
+      ]
+    }
+  ]
+}

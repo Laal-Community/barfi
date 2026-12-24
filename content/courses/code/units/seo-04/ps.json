@@ -1,0 +1,111 @@
+{
+  "review": {
+    "title": "بیاکتنه: موبایل، ژبې او لړلیک",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "mobile-first indexing",
+        "Google د پاڼې موبایل نسخه د لړلیک او درجې لپاره کاروي"
+      ],
+      [
+        "lang",
+        "د html ځانګړنه چې د پاڼې ژبه وايي، لکه fa یا ps"
+      ],
+      [
+        "HTTPS",
+        "کوډ شوې نښلونه چې Google یې د ښې تجربې نښه ګڼي"
+      ],
+      [
+        "viewport",
+        "د meta ټګ چې وايي پاڼه د تلیفون د پردې په اندازه وښودل شي"
+      ],
+      [
+        "hreflang",
+        "هغه لېنک چې په بله ژبه د همدې پاڼې نسخه ښيي"
+      ],
+      [
+        "noindex",
+        "هغه لارښوونه چې وايي دا پاڼه په پایلو کې مه ښیه"
+      ]
+    ],
+    "orderTitle": "د «سم noindex» ګامونه په ترتیب کېږده.",
+    "order": [
+      "<!-- /login, /search?q=..., /thank-you -->",
+      "<meta name=\"robots\" content=\"noindex\">",
+      "# for PDFs and other files: an HTTP header",
+      "X-Robots-Tag: noindex"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "په mobile-first indexing کې Google کومه نسخه زیاتره لولي؟",
+      "options": [
+        "چاپي نسخه",
+        "موبایل نسخه",
+        "یوازې د کمپیوټر نسخه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "په موبایل کې د متن د یوې برخې پټول پر لټون هېڅ اغېز نه لري.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم ټګ پاڼه د تلیفون په اندازه ښيي؟",
+      "options": [
+        "<meta name=\"viewport\">",
+        "<meta name=\"robots\">",
+        "<link rel=\"canonical\">"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "په hreflang کې د پښتو ژبې کوډ څه دی؟",
+      "options": [
+        "pk",
+        "pa",
+        "ps"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "د hreflang لېنکونه باید دواړو خواوو ته وي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د پاڼې ژبه د کاروونکي له IP سره په زور بدله کړو.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د دې لپاره چې د ننوتو پاڼه په پایلو کې رانه شي، کوم ښه دی؟",
+      "options": [
+        "<meta name=\"robots\" content=\"noindex\">",
+        "<title>login</title>",
+        "<h1>secret</h1>"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "که پاڼه په Disallow تړلې وي، روبوټ یې noindex نه ویني.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د http پتې په کوم کوډ https ته لېږو؟",
+      "options": [
+        "404",
+        "500",
+        "301"
+      ],
+      "answer": 2
+    }
+  ]
+}

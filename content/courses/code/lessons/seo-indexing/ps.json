@@ -1,0 +1,89 @@
+{
+  "title": "HTTPS، noindex او د لړلیک کنټرول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "سایټ په HTTPS خوندي کړه او په meta robots ووایه چې کومې پاڼې په پایلو کې رانه شي، لکه د ننوتو پاڼه یا د دننني لټون پایله.",
+  "concept": [
+    {
+      "emoji": "🔒",
+      "term": "HTTPS",
+      "meaning": "کوډ شوې نښلونه چې Google یې د ښې تجربې نښه ګڼي"
+    },
+    {
+      "emoji": "🙈",
+      "term": "noindex",
+      "meaning": "هغه لارښوونه چې وايي دا پاڼه په پایلو کې مه ښیه"
+    },
+    {
+      "emoji": "🚷",
+      "term": "nofollow",
+      "meaning": "هغه لارښوونه چې وايي د دې پاڼې لېنکونه مه تعقیبوه یا اعتبار ورته مه ورکوه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سم noindex",
+      "text": "noindex په head کې کېږده. یوه مهمه خبره: که همغه پاڼه دې په robots.txt کې په Disallow تړلې وي، روبوټ به یې هېڅکله ونه لولي او noindex به ونه ویني. نو د noindex لپاره ګرځېدل خلاص پرېږده.",
+      "exampleTitle": "هغه پاڼې چې باید په پایلو کې رانه شي",
+      "steps": [
+        "<!-- /login, /search?q=..., /thank-you -->",
+        "<meta name=\"robots\" content=\"noindex\">",
+        "# for PDFs and other files: an HTTP header",
+        "X-Robots-Tag: noindex"
+      ]
+    },
+    {
+      "title": "هر څه پر HTTPS",
+      "text": "ټولې پاڼې، انځورونه او سکرېپټونه باید له https راشي. د http پتې په 301 سره https ته ولېږه څو یوه اصلي نسخه پاتې شي. Let's Encrypt وړیا سند ورکوي او کوربه لکه Vercel پخپله HTTPS لګوي.",
+      "exampleTitle": "بد او ښه",
+      "steps": [
+        "<img src=\"http://barfi.af/logo.png\">    <!-- mixed content -->",
+        "<img src=\"https://barfi.af/logo.png\">   <!-- secure -->",
+        "<img src=\"/logo.png\">                   <!-- same site, follows the page -->"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د دې لپاره چې د ننوتو پاڼه په پایلو کې رانه شي، کوم ښه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "<meta name=\"robots\" content=\"noindex\">",
+      "<title>login</title>",
+      "<h1>secret</h1>"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "که پاڼه په Disallow تړلې وي، روبوټ یې noindex نه ویني.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د http پتې په کوم کوډ https ته لېږو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "404",
+        "500",
+        "301"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم HTTP سرلیک د PDF فایل د noindex لپاره کارېږي؟ (X-Robots-...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Tag",
+        "X-Robots-Tag",
+        "tag"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "سایت چندزبانه: lang و hreflang",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی صفحه به دری و پشتو هست، با lang زبان صفحه را بگو و با hreflang نسخه‌های زبان‌های دیگر را به موتور جست‌وجو معرفی کن.",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "lang",
+      "meaning": "ویژگی html که زبان صفحه را می‌گوید، مثل fa یا ps"
+    },
+    {
+      "emoji": "🌐",
+      "term": "hreflang",
+      "meaning": "پیوندی که نسخهٔ همین صفحه به زبان دیگر را نشان می‌دهد"
+    },
+    {
+      "emoji": "🏠",
+      "term": "x-default",
+      "meaning": "نسخه‌ای که وقتی هیچ زبانی جور نیست نشان داده می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک صفحه، دو زبان",
+      "text": "هر نسخهٔ زبانی نشانی خودش را دارد. در head هر نسخه، به همهٔ نسخه‌ها پیوند hreflang بده، حتی به خودش. پیوندها باید دوطرفه باشند: اگر fa به ps اشاره می‌کند، ps هم باید به fa اشاره کند.",
+      "exampleTitle": "درون head هر دو نسخه",
+      "steps": [
+        "<html lang=\"fa\" dir=\"rtl\">",
+        "<link rel=\"alternate\" hreflang=\"fa\" href=\"https://barfi.af/fa/courses/seo\">",
+        "<link rel=\"alternate\" hreflang=\"ps\" href=\"https://barfi.af/ps/courses/seo\">",
+        "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://barfi.af/courses/seo\">"
+      ]
+    },
+    {
+      "title": "ترجمهٔ واقعی",
+      "text": "نسخهٔ هر زبان باید واقعاً به همان زبان باشد، نه فقط منو. زبان را از روی IP کاربر به زور عوض نکن؛ بگذار خودش انتخاب کند، چون ربات Google بیشتر از آمریکا می‌خزد و ممکن است نسخه‌های دیگر را نبیند.",
+      "exampleTitle": "دکمهٔ تغییر زبان",
+      "steps": [
+        "<nav aria-label=\"Language\">",
+        "  <a href=\"/fa/courses/seo\" hreflang=\"fa\" lang=\"fa\">دری</a>",
+        "  <a href=\"/ps/courses/seo\" hreflang=\"ps\" lang=\"ps\">پښتو</a>",
+        "</nav>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کد زبان پشتو در hreflang چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "pk",
+      "pa",
+      "ps"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "پیوندهای hreflang باید دوطرفه باشند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است زبان صفحه را از روی IP کاربر به زور عوض کنیم.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام مقدار hreflang برای نسخهٔ پیش‌فرض است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "x-default"
+      ]
+    }
+  ]
+}

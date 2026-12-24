@@ -1,0 +1,87 @@
+{
+  "title": "د لټون انجن څنګه کار کوي؟",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "د لټون انجن درې کارونه کوي: پاڼې مومي (crawl)، په خپل لړلیک کې یې ساتي (index) او د هرې پوښتنې لپاره یې ترتیبوي (rank).",
+  "concept": [
+    {
+      "emoji": "🕷️",
+      "term": "ګرځېدل (crawl)",
+      "meaning": "یو روبوټ لکه Googlebot لېنکونه تعقیبوي او نوې پاڼې مومي"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "لړلیک (index)",
+      "meaning": "لوی ګودام چې د لټون انجن پکې پوهېدلې پاڼې ساتي"
+    },
+    {
+      "emoji": "🏆",
+      "term": "درجه‌بندي (ranking)",
+      "meaning": "د هر لټون لپاره د پاڼو ترتیب د ګټورتیا او نورو نښو له مخې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له لېنک نه تر لړلیک",
+      "text": "روبوټ له هغې پاڼې پیل کوي چې پېژني یې او د a href لېنکونه تعقیبوي. که ستا پاڼې ته هېڅ لېنک نه وي، روبوټ کېدای شي هېڅکله یې ونه مومي. بیا پاڼه لولي، متن او سرلیک یې پېژني او په index کې یې ږدي.",
+      "exampleTitle": "هغه لېنک چې روبوټ یې تعقیبولای شي",
+      "steps": [
+        "<a href=\"/courses/seo\">SEO course</a>       <!-- crawlable -->",
+        "<span onclick=\"go('/courses/seo')\">SEO</span>  <!-- not a real link -->"
+      ]
+    },
+    {
+      "title": "درجه په څه پورې اړه لري؟",
+      "text": "د لټون انجن سلګونه نښې ګوري: ایا پاڼه پوښتنې ته ځواب ورکوي؟ منځپانګه نوې او د باور وړ ده؟ پاڼه په موبایل کې ښه او چټکه خلاصېږي؟ نورو سایټونو ورته لېنک ورکړی؟ هېڅوک د دې نښو بشپړ لړلیک نه لري.",
+      "exampleTitle": "څو مهمې نښې",
+      "steps": [
+        "relevance   : does the page answer the search?",
+        "quality     : is it helpful, accurate, trustworthy?",
+        "experience  : fast, mobile friendly, HTTPS?",
+        "links       : do other good sites link to it?"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د لټون انجن د کار سم ترتیب کوم دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "rank → crawl → index",
+      "crawl → index → rank",
+      "index → rank → crawl"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هغه پاڼه چې هېڅ لېنک ورته نه وي، کېدای شي هېڅ ونه موندل شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د Google ګرځنده روبوټ څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "Chromebot",
+        "Pagebot",
+        "Googlebot"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د لټون انجن د پوهېدلو پاڼو ګودام په انګرېزي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "index",
+        "Index"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "په ټولنیزو شبکو کې مخکتنه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې څوک ستا د پاڼې لېنک په WhatsApp، Telegram یا Facebook کې لېږي، د Open Graph ټګونه ټاکي چې کوم سرلیک او انځور وښودل شي.",
+  "concept": [
+    {
+      "emoji": "🪧",
+      "term": "Open Graph",
+      "meaning": "د og: ټګونه چې د لېنک د مخکتنې سرلیک، تشرېح او انځور وايي"
+    },
+    {
+      "emoji": "🐦",
+      "term": "twitter:card",
+      "meaning": "هغه ټګ چې په X (Twitter) کې د لېنک د کارت بڼه ټاکي"
+    },
+    {
+      "emoji": "🖼️",
+      "term": "og:image",
+      "meaning": "د مخکتنې انځور؛ عامه اندازه ۱۲۰۰ په ۶۳۰ پیکسله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د Open Graph ټګونه",
+      "text": "og:title، og:description، og:image او og:url څلور اصلي ټګونه دي. د انځور پته باید بشپړه وي (له https سره). دا ټګونه د Google درجه په مستقیم ډول نه لوړوي، خو ښکلی لېنک ډېر کلیک او لیدونه راوړي.",
+      "exampleTitle": "د head دننه",
+      "steps": [
+        "<meta property=\"og:title\" content=\"SEO for beginners | Barfi\">",
+        "<meta property=\"og:description\" content=\"Free SEO course in Dari and Pashto.\">",
+        "<meta property=\"og:image\" content=\"https://barfi.af/img/seo-card.png\">",
+        "<meta property=\"og:url\" content=\"https://barfi.af/courses/seo\">",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+      ]
+    },
+    {
+      "title": "د مخکتنې ازموینه",
+      "text": "شبکې مخکتنه ساتي. که دې انځور بدل کړ، د فېسبوک په Sharing Debugger وسیله یې بیا ولوله. انځور سپک وساته څو په ورو انټرنېټ هم ژر راشي.",
+      "exampleTitle": "د کتنې لړلیک",
+      "steps": [
+        "[x] og:image is an absolute https URL",
+        "[x] image about 1200 x 630, small file",
+        "[x] og:title differs per page",
+        "[x] re-scrape after changing the image"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم ټګ د لېنک د مخکتنې انځور وايي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "og:url",
+      "twitter:site",
+      "og:image"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د Open Graph ټګونه په مستقیم ډول د Google درجه لوړوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "د og:image پته باید بشپړه او له https سره وي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "د Open Graph ټګونه په کوم مختاړي پیلېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "og:",
+        "og"
+      ]
+    }
+  ]
+}

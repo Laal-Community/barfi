@@ -1,0 +1,84 @@
+{
+  "title": "د پاڼې سرلیک او میټا تشرېح",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "title او meta description لومړني شیان دي چې خلک یې په پایلو کې ویني. لنډ، روښانه او د هرې پاڼې لپاره ځانګړي یې ولیکه.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "<title>",
+      "meaning": "د پاڼې سرلیک چې د براوزر په ټب او د لټون په پایله کې ښکاري"
+    },
+    {
+      "emoji": "📝",
+      "term": "meta description",
+      "meaning": "یوه یا دوه لنډې جملې چې کېدای شي په پایلو کې د سرلیک لاندې راشي"
+    },
+    {
+      "emoji": "📏",
+      "term": "مناسب اوږدوالی",
+      "meaning": "سرلیک شاوخوا ۵۰ تر ۶۰ توري، تشرېح شاوخوا ۱۵۰ تر ۱۶۰ توري چې پرې نه شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ښه سرلیک",
+      "text": "سرلیک باید ووايي پاڼه د څه په اړه ده او اصلي کلمه یې پیل ته نږدې وي. د سایټ نوم په پای کې کېږده. هره پاڼه خپل سرلیک غواړي؛ لس پاڼې د «کور» په سرلیک د لټون انجن ته څه نه وايي.",
+      "exampleTitle": "د head دننه",
+      "steps": [
+        "<head>",
+        "  <title>SEO for beginners: free course in Dari | Barfi</title>",
+        "  <meta name=\"description\" content=\"Learn how search engines work and how to make",
+        "        your page easy to find, with short lessons and exercises.\">",
+        "</head>"
+      ]
+    },
+    {
+      "title": "میټا تشرېح درجه نه ورکوي، کلیک راوړي",
+      "text": "Google وايي meta description په مستقیم ډول درجه نه لوړوي، خو ښه تشرېح خلک کلیک ته هڅوي. کله کله Google د هغې پر ځای د پاڼې د متن یوه ټوټه ښيي چې لټون ته نږدې وي.",
+      "exampleTitle": "بد او ښه",
+      "steps": [
+        "<title>Home</title>                                <!-- too vague -->",
+        "<title>Python lesson 3: loops with for | Barfi</title>  <!-- clear -->",
+        "<meta name=\"description\" content=\"Page\">          <!-- useless -->"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د یوه درس لپاره کوم سرلیک ښه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "Home",
+      "Page 3",
+      "Python lesson 3: loops with for | Barfi"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د سایټ ټولې پاڼې کولای شي یو شان title ولري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "meta description په مستقیم ډول درجه نه لوړوي، خو پر کلیک اغېز لري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "د پاڼې سرلیک په کوم ټګ کې لیکل کېږي؟ (پرته له < >)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "title",
+        "<title>"
+      ]
+    }
+  ]
+}

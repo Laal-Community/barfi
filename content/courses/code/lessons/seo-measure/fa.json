@@ -1,0 +1,89 @@
+{
+  "title": "سنجیدن با Search Console",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Google Search Console رایگان است و نشان می‌دهد مردم با چه کلمه‌هایی صفحه‌ات را می‌بینند، چند بار کلیک می‌کنند و کدام صفحه‌ها مشکل دارند.",
+  "concept": [
+    {
+      "emoji": "👁️",
+      "term": "نمایش (impressions)",
+      "meaning": "تعداد دفعه‌هایی که صفحه در نتیجه‌ها دیده شده"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "نرخ کلیک (CTR)",
+      "meaning": "کلیک تقسیم بر نمایش؛ نشان می‌دهد عنوان و توضیح چقدر جذاب‌اند"
+    },
+    {
+      "emoji": "🧪",
+      "term": "URL Inspection",
+      "meaning": "ابزاری که می‌گوید Google یک نشانی را چطور دیده و آیا در index است"
+    }
+  ],
+  "sections": [
+    {
+      "title": "گزارش عملکرد",
+      "text": "در گزارش Performance کلیک، نمایش، CTR و میانگین جایگاه را برای هر کلمه و صفحه می‌بینی. صفحه‌ای که نمایش زیاد اما CTR کم دارد، عنوان یا توضیح بهتری می‌خواهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "impressions = 2000",
+        "clicks      = 40",
+        "CTR = clicks / impressions = 40 / 2000 = 2%",
+        "# low CTR -> rewrite the title and description"
+      ]
+    },
+    {
+      "title": "فهرست و صفحه‌های تک‌صفحه‌ای",
+      "text": "گزارش Pages می‌گوید کدام صفحه‌ها در index هستند و چرا بقیه نیستند. اگر سایتت با React یا Vite ساخته شده و محتوا فقط با JavaScript می‌آید، با URL Inspection ببین Google متن را می‌بیند یا نه؛ پیش‌رندر (prerender) یا رندر سمت سرور (SSR) کمک می‌کند. هر تغییر را بنویس و چند هفته بعد نتیجه را بسنج.",
+      "exampleTitle": "یک یادداشت تغییر",
+      "steps": [
+        "2026-12-24  /courses/seo  new title and description",
+        "2027-01-21  CTR 2% -> 3.5%, clicks +60%",
+        "# change one thing at a time, then compare"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر ۲۰۰۰ نمایش و ۴۰ کلیک داشته باشی، CTR چقدر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "20%",
+      "40%",
+      "2%"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Google Search Console پولی است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "صفحه‌ای با نمایش زیاد و CTR کم چه می‌خواهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "حذف کامل صفحه",
+        "عنوان و توضیح بهتر",
+        "رنگ پس‌زمینهٔ تازه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ابزار Search Console می‌گوید Google یک نشانی را چطور دیده؟ (URL ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Inspection",
+        "URL Inspection",
+        "inspection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "له نورو سایټونو لېنک",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې ښه سایټونه ستا پاڼې ته لېنک ورکوي، د لټون انجن لپاره د باور د رایې په څېر دی. لېنک په ښې منځپانګې ترلاسه کړه، نه په پېرلو.",
+  "concept": [
+    {
+      "emoji": "🔙",
+      "term": "بیک‌لېنک (backlink)",
+      "meaning": "له یوه بل سایټ ستا سایټ ته لېنک"
+    },
+    {
+      "emoji": "💰",
+      "term": "rel=sponsored",
+      "meaning": "د هغه لېنک نښه چې پیسې یا ډالۍ ورته ورکړل شوې"
+    },
+    {
+      "emoji": "💬",
+      "term": "rel=ugc",
+      "meaning": "د هغه لېنک نښه چې کاروونکو په نظر یا فورم کې ایښی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ښه لېنک څنګه راځي",
+      "text": "داسې څه جوړ کړه چې نور یې وغواړي لېنک ورکړي: یو بشپړ لارښود، یوه وړیا وسیله یا هغه ډېټا چې بل ځای نشته. له اړوند او معتبر سایټ یو لېنک تر سلو بې‌اړیکو سایټونو ښه دی.",
+      "exampleTitle": "نورو ته سم لېنک ورکول",
+      "steps": [
+        "<a href=\"https://developers.google.com/search\">Google Search Central</a>",
+        "<a href=\"https://shop.example\" rel=\"sponsored\">Our sponsor</a>",
+        "<a href=\"https://user-site.example\" rel=\"ugc nofollow\">a comment link</a>"
+      ]
+    },
+    {
+      "title": "هغه شیان چې جریمه راوړي",
+      "text": "د لېنک پېرل، د لېنکونو ډله‌ییز تبادله او یوازې د لېنک ورکولو لپاره د لسګونو سایټونو جوړول د Google له قاعدو خلاف دي او کېدای شي سایټ له پایلو ښکته وغورځوي. پولي لېنکونه په sponsored نښه کړه.",
+      "exampleTitle": "ناسم",
+      "steps": [
+        "buy 1000 backlinks for $10        <- spam",
+        "link exchange with 200 random sites <- spam",
+        "a useful guide others cite          <- good"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "هغه لېنک چې پیسې دې ورته اخیستې، کوم rel غواړي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "canonical",
+      "alternate",
+      "sponsored"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "له اړوند او معتبر سایټ یو لېنک تر سلو بې‌اړیکو لېنکونو ښه دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "د لېنک پېرل د درجې لوړېدو ډاډمنه لار ده.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه لېنک چې کاروونکي یې په نظرونو کې ږدي په کوم rel نښه کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "ugc"
+      ]
+    }
+  ]
+}

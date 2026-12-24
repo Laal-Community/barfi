@@ -1,0 +1,81 @@
+{
+  "title": "پیوند از سایت‌های دیگر",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی سایت‌های خوب به صفحه‌ات پیوند می‌دهند، برای موتور جست‌وجو مثل یک رأی اعتماد است. پیوند را با محتوای خوب به دست بیاور، نه با خرید.",
+  "concept": [
+    {
+      "emoji": "🔙",
+      "term": "بک‌لینک (backlink)",
+      "meaning": "پیوندی از یک سایت دیگر به سایت تو"
+    },
+    {
+      "emoji": "💰",
+      "term": "rel=sponsored",
+      "meaning": "برچسب پیوندی که برایش پول یا هدیه داده شده"
+    },
+    {
+      "emoji": "💬",
+      "term": "rel=ugc",
+      "meaning": "برچسب پیوندی که کاربران در نظر یا انجمن گذاشته‌اند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پیوند خوب چطور می‌آید",
+      "text": "چیزی بساز که دیگران بخواهند به آن پیوند دهند: یک راهنمای کامل، یک ابزار رایگان یا داده‌ای که جای دیگری نیست. پیوند از سایت مرتبط و معتبر بهتر از صد پیوند از سایت‌های بی‌ربط است.",
+      "exampleTitle": "پیوند دادن درست به دیگران",
+      "steps": [
+        "<a href=\"https://developers.google.com/search\">Google Search Central</a>",
+        "<a href=\"https://shop.example\" rel=\"sponsored\">Our sponsor</a>",
+        "<a href=\"https://user-site.example\" rel=\"ugc nofollow\">a comment link</a>"
+      ]
+    },
+    {
+      "title": "چیزهایی که جریمه می‌آورند",
+      "text": "خریدن پیوند، تبادل انبوه پیوند و ساختن ده‌ها سایت فقط برای پیوند دادن خلاف قاعده‌های Google است و ممکن است سایت را از نتیجه‌ها پایین بیندازد. پیوندهای پولی را با sponsored علامت بزن.",
+      "exampleTitle": "نادرست",
+      "steps": [
+        "buy 1000 backlinks for $10        <- spam",
+        "link exchange with 200 random sites <- spam",
+        "a useful guide others cite          <- good"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "پیوندی که برایش پول گرفته‌ای کدام rel را می‌خواهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "canonical",
+      "alternate",
+      "sponsored"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "یک پیوند از سایت مرتبط و معتبر از صد پیوند بی‌ربط بهتر است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "خریدن پیوند راه مطمئنی برای بالا رفتن رتبه است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "پیوندی که کاربران در نظرها می‌گذارند با کدام rel علامت می‌خورد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "ugc"
+      ]
+    }
+  ]
+}

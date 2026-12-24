@@ -1,0 +1,87 @@
+{
+  "title": "سرعت صفحه و Core Web Vitals",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Google با سه عدد تجربهٔ کاربر را می‌سنجد: LCP برای سرعت بار شدن، INP برای پاسخ دادن و CLS برای نپریدن صفحه.",
+  "concept": [
+    {
+      "emoji": "🖼️",
+      "term": "LCP",
+      "meaning": "زمان دیده شدن بزرگ‌ترین بخش صفحه؛ خوب یعنی ۲٫۵ ثانیه یا کمتر"
+    },
+    {
+      "emoji": "👆",
+      "term": "INP",
+      "meaning": "زمان پاسخ صفحه به کلیک و لمس؛ خوب یعنی ۲۰۰ میلی‌ثانیه یا کمتر"
+    },
+    {
+      "emoji": "📐",
+      "term": "CLS",
+      "meaning": "اندازهٔ پریدن و جابه‌جا شدن بخش‌های صفحه؛ خوب یعنی ۰٫۱ یا کمتر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سنجیدن",
+      "text": "PageSpeed Insights و Lighthouse در Chrome این عددها را نشان می‌دهند. Search Console هم گزارش Core Web Vitals دارد که از کاربران واقعی جمع شده است. در افغانستان خیلی‌ها با موبایل ارزان و انترنت کند کار می‌کنند، پس صفحه را روی همان‌ها هم آزمایش کن.",
+      "exampleTitle": "کد",
+      "steps": [
+        "npx lighthouse https://barfi.af --only-categories=performance",
+        "# LCP <= 2.5 s   INP <= 200 ms   CLS <= 0.1   -> good"
+      ]
+    },
+    {
+      "title": "سریع‌تر کردن",
+      "text": "تصویرها را کوچک و WebP کن، تصویرهای پایین صفحه را lazy بار کن، JavaScript اضافه را بردار و فونت را با font-display: swap بیاور. برای تصویر و ویدیو width و height بنویس تا CLS کم شود.",
+      "exampleTitle": "چند کار ساده",
+      "steps": [
+        "<img src=\"hero.webp\" width=\"1200\" height=\"600\" fetchpriority=\"high\" alt=\"Students\">",
+        "<img src=\"footer.webp\" width=\"400\" height=\"200\" loading=\"lazy\" alt=\"Logo\">",
+        "<script src=\"app.js\" defer></script>",
+        "@font-face { font-family: Vazir; src: url(vazir.woff2); font-display: swap; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام عدد پریدن و جابه‌جا شدن صفحه را می‌سنجد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "LCP",
+      "CLS",
+      "INP"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "LCP خوب یعنی ۲٫۵ ثانیه یا کمتر.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای تصویرهای پایین صفحه کدام ویژگی بهتر است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "fetchpriority=\"high\"",
+        "loading=\"lazy\"",
+        "autoplay"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام عدد Core Web Vitals پاسخ صفحه به کلیک را می‌سنجد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "INP",
+        "inp"
+      ]
+    }
+  ]
+}

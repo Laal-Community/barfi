@@ -1,0 +1,82 @@
+{
+  "title": "پیوند درونی، متن پیوند و تصویر",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "صفحه‌هایت را با پیوندهای روشن به هم وصل کن و برای تصویرها نام فایل و alt خوب بنویس.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "پیوند درونی (internal link)",
+      "meaning": "پیوندی از یک صفحهٔ سایت تو به صفحهٔ دیگر همان سایت"
+    },
+    {
+      "emoji": "⚓",
+      "term": "متن پیوند (anchor text)",
+      "meaning": "کلمه‌هایی که روی آن‌ها کلیک می‌شود و می‌گویند پیوند به کجا می‌رود"
+    },
+    {
+      "emoji": "🖼️",
+      "term": "alt تصویر",
+      "meaning": "متنی که می‌گوید تصویر چه نشان می‌دهد و موتور جست‌وجو هم آن را می‌خواند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "متن پیوند روشن",
+      "text": "«اینجا کلیک کن» نه به آدم چیزی می‌گوید نه به موتور جست‌وجو. متن پیوند باید بگوید صفحهٔ مقصد چیست. صفحه‌های مهم را از چند جای سایت پیوند بده تا ربات و کاربر راحت پیدایشان کنند.",
+      "exampleTitle": "بد و خوب",
+      "steps": [
+        "<a href=\"/courses/seo\">click here</a>                <!-- vague -->",
+        "<a href=\"/courses/seo\">free SEO course in Dari</a>   <!-- clear -->"
+      ]
+    },
+    {
+      "title": "تصویر برای جست‌وجو",
+      "text": "نام فایل را معنادار بگذار (kabul-map.webp نه IMG_0042.jpg)، alt را دقیق بنویس و اندازهٔ تصویر را کوچک کن. width و height را هم بنویس تا صفحه هنگام بار شدن نپرد. فرمت‌های WebP و AVIF حجم کمتری دارند.",
+      "exampleTitle": "یک تصویر آماده برای جست‌وجو",
+      "steps": [
+        "<img src=\"/img/kabul-map.webp\"",
+        "     alt=\"Map of Kabul with the main roads\"",
+        "     width=\"800\" height=\"600\" loading=\"lazy\">"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام متن پیوند بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "click here",
+      "free SEO course in Dari",
+      "more"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "نام فایل IMG_0042.jpg برای جست‌وجوی تصویر بهتر از kabul-map.webp است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "نوشتن width و height جلوی پریدن صفحه هنگام بار شدن را می‌گیرد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کلمه‌هایی که روی آن‌ها کلیک می‌شود به انگلیسی چه نام دارند؟ (anchor ...)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "text",
+        "anchor text",
+        "Text"
+      ]
+    }
+  ]
+}

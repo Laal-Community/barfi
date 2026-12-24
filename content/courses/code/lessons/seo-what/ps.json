@@ -1,0 +1,90 @@
+{
+  "title": "SEO څه شی دی؟",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "SEO یعنې داسې کار وکړو چې د لټون انجن زموږ پاڼه وپېژني او هغو کسانو ته یې وښيي چې د همغه شي په لټه کې دي.",
+  "concept": [
+    {
+      "emoji": "🔎",
+      "term": "SEO",
+      "meaning": "د سایټ ښه کول څو د لټون په پایلو کې ښه ښکاره شي"
+    },
+    {
+      "emoji": "🌱",
+      "term": "طبیعي پایله (organic)",
+      "meaning": "هغه پایله چې د لټون انجن ته له پیسو ورکولو پرته ښودل کېږي"
+    },
+    {
+      "emoji": "📢",
+      "term": "اعلان (ad)",
+      "meaning": "هغه پایله چې پیسې پرې ورکړل شوې او د Sponsored له کلمې سره ښکاري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د پایلو پاڼه",
+      "text": "کله چې څوک په Google یا Bing کې یو څه لیکي، د پایلو پاڼه (SERP) ویني. ځینې پایلې اعلانونه دي او نورې طبیعي. SEO په طبیعي پایلو کار کوي: پیسې نه غواړي، خو وخت او ښه کار غواړي.",
+      "exampleTitle": "د لټون یوه پایله له څه جوړه ده",
+      "steps": [
+        "Barfi - Learn programming in Dari and Pashto     <- title",
+        "https://barfi.af/courses/code                    <- URL",
+        "Free lessons from HTML to Python, step by step.  <- description"
+      ]
+    },
+    {
+      "title": "ښه SEO د خلکو لپاره دی",
+      "text": "د لټون انجن غواړي کاروونکي ته ترټولو ښه ځواب ورکړي. نو ترټولو ښه SEO دا دی چې ګټوره، روښانه او چټکه پاڼه جوړه کړې. چلونه لکه د کلمو بې‌ځایه تکرار کار نه کوي او حتی جریمه راوړلای شي.",
+      "exampleTitle": "ناسم او سم",
+      "steps": [
+        "<!-- wrong: keyword stuffing -->",
+        "<p>python course python course best python course python</p>",
+        "<!-- right: written for people -->",
+        "<p>A free Python course in Dari, with exercises after every lesson.</p>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه پایله «طبیعي» (organic) ده؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "هغه پایله چې Sponsored نښه لري",
+      "هغه پایله چې له پیسو ورکولو پرته ښودل کېږي",
+      "هغه اعلان چې په ویډیو کې خپرېږي"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په پاڼه کې د یوې کلمې ډېر تکرار تل درجه لوړوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د لټون د پایلو د پاڼې لنډ نوم څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "SERP",
+        "HTML",
+        "CSS"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "SEO د Search Engine ... لنډه بڼه ده. (یوه کلمه)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "Optimization",
+        "optimization",
+        "Optimisation",
+        "optimisation"
+      ]
+    }
+  ]
+}

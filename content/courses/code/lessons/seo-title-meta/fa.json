@@ -1,0 +1,84 @@
+{
+  "title": "عنوان صفحه و توضیح متا",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "title و meta description اولین چیزی‌اند که مردم در نتیجه‌ها می‌بینند. کوتاه، روشن و مخصوص هر صفحه بنویسشان.",
+  "concept": [
+    {
+      "emoji": "🏷️",
+      "term": "<title>",
+      "meaning": "عنوان صفحه که در زبانهٔ مرورگر و نتیجهٔ جست‌وجو دیده می‌شود"
+    },
+    {
+      "emoji": "📝",
+      "term": "meta description",
+      "meaning": "یک یا دو جملهٔ خلاصه که ممکن است زیر عنوان در نتیجه‌ها بیاید"
+    },
+    {
+      "emoji": "📏",
+      "term": "طول مناسب",
+      "meaning": "عنوان حدود ۵۰ تا ۶۰ نویسه، توضیح حدود ۱۵۰ تا ۱۶۰ نویسه تا بریده نشود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "عنوان خوب",
+      "text": "عنوان باید بگوید صفحه دربارهٔ چیست و کلمهٔ اصلی نزدیک اولش باشد. نام سایت را آخر بگذار. هر صفحه عنوان خودش را می‌خواهد؛ ده صفحه با عنوان «خانه» به موتور جست‌وجو چیزی نمی‌گوید.",
+      "exampleTitle": "درون head",
+      "steps": [
+        "<head>",
+        "  <title>SEO for beginners: free course in Dari | Barfi</title>",
+        "  <meta name=\"description\" content=\"Learn how search engines work and how to make",
+        "        your page easy to find, with short lessons and exercises.\">",
+        "</head>"
+      ]
+    },
+    {
+      "title": "توضیح متا رتبه نمی‌دهد، کلیک می‌آورد",
+      "text": "Google می‌گوید meta description مستقیم رتبه را بالا نمی‌برد، اما توضیح خوب مردم را به کلیک تشویق می‌کند. گاهی Google به جای آن تکه‌ای از متن صفحه را نشان می‌دهد که به جست‌وجو نزدیک‌تر است.",
+      "exampleTitle": "بد و خوب",
+      "steps": [
+        "<title>Home</title>                                <!-- too vague -->",
+        "<title>Python lesson 3: loops with for | Barfi</title>  <!-- clear -->",
+        "<meta name=\"description\" content=\"Page\">          <!-- useless -->"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام عنوان برای یک درس بهتر است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "Home",
+      "Page 3",
+      "Python lesson 3: loops with for | Barfi"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "همهٔ صفحه‌های سایت می‌توانند یک title یکسان داشته باشند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "meta description مستقیم رتبه را بالا نمی‌برد، اما روی کلیک اثر دارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "عنوان صفحه داخل کدام تگ نوشته می‌شود؟ (بدون < >)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "title",
+        "<title>"
+      ]
+    }
+  ]
+}

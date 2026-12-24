@@ -1,0 +1,90 @@
+{
+  "title": "robots.txt او د سایټ نقشه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په robots.txt روبوټونو ته ووایه چې چېرته لاړ نه شي او په sitemap.xml د خپلو مهمو پاڼو لړلیک ورکړه.",
+  "concept": [
+    {
+      "emoji": "🤖",
+      "term": "robots.txt",
+      "meaning": "د سایټ په ریښه کې متني فایل چې وايي روبوټونه په کومو لارو ونه ګرځي"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "sitemap.xml",
+      "meaning": "د هغو پاڼو د پتو لړلیک چې غواړې د لټون انجن یې وپېژني"
+    },
+    {
+      "emoji": "🚫",
+      "term": "Disallow",
+      "meaning": "په robots.txt کې لارښوونه چې د یوې لارې ګرځېدل منع کوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یو ساده robots.txt",
+      "text": "robots.txt تل په /robots.txt پته کې وي. Disallow یوازې ګرځېدل منع کوي، نه ښودل: که بل ځای هغې پاڼې ته لېنک ورکړی وي، کېدای شي بیا هم په پایلو کې راشي. له پایلو د پاڼې د پټولو لپاره noindex ته اړتیا ده.",
+      "exampleTitle": "https://barfi.af/robots.txt",
+      "steps": [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "Disallow: /search?",
+        "Sitemap: https://barfi.af/sitemap.xml"
+      ]
+    },
+    {
+      "title": "د سایټ نقشه",
+      "text": "sitemap.xml د هرې پاڼې لپاره یو loc لري او lastmod (وروستی بدلون) هم لرلای شي. یوازې هغه پاڼې پکې کېږده چې غواړې په پایلو کې راشي. د نقشې پته په robots.txt کې ولیکه او Search Console ته یې ولېږه.",
+      "exampleTitle": "sitemap.xml",
+      "steps": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+        "  <url><loc>https://barfi.af/courses/seo</loc><lastmod>2026-12-24</lastmod></url>",
+        "  <url><loc>https://barfi.af/courses/web</loc></url>",
+        "</urlset>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په robots.txt کې Disallow څه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "پاڼه د تل لپاره پاکوي",
+      "پاڼه چټکه کوي",
+      "د روبوټونو لپاره د هغې لارې ګرځېدل منع کوي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Disallow ډاډ ورکوي چې پاڼه به هېڅکله په پایلو کې ونه لیدل شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "robots.txt د سایټ په کوم ځای کې وي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "/robots.txt",
+        "/img/robots.txt",
+        "/admin/robots.txt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "په sitemap.xml کې د هرې پاڼې پته په کوم ټګ کې راځي؟ (پرته له < >)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "loc",
+        "<loc>"
+      ]
+    }
+  ]
+}

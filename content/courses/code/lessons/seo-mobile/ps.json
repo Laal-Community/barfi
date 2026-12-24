@@ -1,0 +1,89 @@
+{
+  "title": "لومړی موبایل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Google پاڼه زیاتره د موبایل له نظره لولي او اندازه کوي (mobile-first indexing). ستا پاڼه باید په تلیفون کې بشپړه او اسانه وي.",
+  "concept": [
+    {
+      "emoji": "📱",
+      "term": "mobile-first indexing",
+      "meaning": "Google د پاڼې موبایل نسخه د لړلیک او درجې لپاره کاروي"
+    },
+    {
+      "emoji": "🖥️",
+      "term": "viewport",
+      "meaning": "د meta ټګ چې وايي پاڼه د تلیفون د پردې په اندازه وښودل شي"
+    },
+    {
+      "emoji": "📲",
+      "term": "غبرګوني ډیزاین (responsive)",
+      "meaning": "یوه پاڼه چې ځان له هرې اندازې پردې سره برابروي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "viewport او ترتیب",
+      "text": "د viewport ټګ پرته، تلیفون پاڼه د کمپیوټر په څېر کوچنۍ ښيي او متن وړوکی کېږي. په CSS او media query ترتیب د کوچنۍ پردې لپاره ساده کړه.",
+      "exampleTitle": "موبایل‌پسند",
+      "steps": [
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        ".cards { display: grid; grid-template-columns: repeat(3, 1fr); }",
+        "@media (max-width: 600px) {",
+        "  .cards { grid-template-columns: 1fr; }",
+        "}"
+      ]
+    },
+    {
+      "title": "همغه منځپانګه په موبایل کې",
+      "text": "ځکه Google موبایل نسخه لولي، متن، سرخط، انځور او جوړښتي ډېټا په موبایل کې مه پټوه. تڼۍ لویې کېږده (شاوخوا ۴۸ پیکسله) او لویه راښکاره کړکۍ چې ټوله پاڼه پټوي مه راوړه.",
+      "exampleTitle": "ناسم",
+      "steps": [
+        "@media (max-width: 600px) {",
+        "  .lesson-text { display: none; }   /* hides content Google reads */",
+        "}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په mobile-first indexing کې Google کومه نسخه زیاتره لولي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "چاپي نسخه",
+      "موبایل نسخه",
+      "یوازې د کمپیوټر نسخه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په موبایل کې د متن د یوې برخې پټول پر لټون هېڅ اغېز نه لري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم ټګ پاڼه د تلیفون په اندازه ښيي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "<meta name=\"viewport\">",
+        "<meta name=\"robots\">",
+        "<link rel=\"canonical\">"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "په CSS کې د کوچنیو پردو لپاره د قاعدې لیکلو ته له @... query کار اخلو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "media",
+        "@media"
+      ]
+    }
+  ]
+}

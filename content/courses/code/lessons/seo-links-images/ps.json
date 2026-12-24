@@ -1,0 +1,82 @@
+{
+  "title": "دننني لېنک، د لېنک متن او انځور",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "خپلې پاڼې په روښانه لېنکونو سره وتړه او د انځورونو لپاره ښه د فایل نوم او alt ولیکه.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "دننني لېنک (internal link)",
+      "meaning": "ستا د سایټ له یوې پاڼې د همغه سایټ بلې پاڼې ته لېنک"
+    },
+    {
+      "emoji": "⚓",
+      "term": "د لېنک متن (anchor text)",
+      "meaning": "هغه کلمې چې کلیک پرې کېږي او وايي لېنک چېرته ځي"
+    },
+    {
+      "emoji": "🖼️",
+      "term": "د انځور alt",
+      "meaning": "هغه متن چې وايي انځور څه ښيي او د لټون انجن یې هم لولي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "روښانه د لېنک متن",
+      "text": "«دلته کلیک وکړه» نه انسان ته څه وايي نه د لټون انجن ته. د لېنک متن باید ووايي چې د موخې پاڼه څه ده. مهمې پاڼې د سایټ له څو ځایونو لېنک کړه څو روبوټ او کاروونکی یې په اسانۍ ومومي.",
+      "exampleTitle": "بد او ښه",
+      "steps": [
+        "<a href=\"/courses/seo\">click here</a>                <!-- vague -->",
+        "<a href=\"/courses/seo\">free SEO course in Dari</a>   <!-- clear -->"
+      ]
+    },
+    {
+      "title": "انځور د لټون لپاره",
+      "text": "د فایل نوم مانالرونکی کېږده (kabul-map.webp نه IMG_0042.jpg)، alt دقیق ولیکه او د انځور اندازه کوچنۍ کړه. width او height هم ولیکه څو پاڼه د بارېدو پر مهال ټوپ ونه وهي. د WebP او AVIF بڼې لږ حجم لري.",
+      "exampleTitle": "د لټون لپاره چمتو انځور",
+      "steps": [
+        "<img src=\"/img/kabul-map.webp\"",
+        "     alt=\"Map of Kabul with the main roads\"",
+        "     width=\"800\" height=\"600\" loading=\"lazy\">"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د لېنک کوم متن ښه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "click here",
+      "free SEO course in Dari",
+      "more"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د IMG_0042.jpg د فایل نوم د انځور لټون لپاره تر kabul-map.webp ښه دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "د width او height لیکل د بارېدو پر مهال د پاڼې د ټوپ مخه نیسي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه کلمې چې کلیک پرې کېږي په انګرېزي څه نومېږي؟ (anchor ...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "text",
+        "anchor text",
+        "Text"
+      ]
+    }
+  ]
+}

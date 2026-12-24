@@ -1,0 +1,90 @@
+{
+  "title": "SEO چیست؟",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "SEO یعنی کاری کنیم که موتور جست‌وجو صفحهٔ ما را بفهمد و به کسانی نشان دهد که دنبال همان چیز هستند.",
+  "concept": [
+    {
+      "emoji": "🔎",
+      "term": "SEO",
+      "meaning": "بهتر کردن سایت تا در نتیجه‌های جست‌وجو بهتر دیده شود"
+    },
+    {
+      "emoji": "🌱",
+      "term": "نتیجهٔ طبیعی (organic)",
+      "meaning": "نتیجه‌ای که بدون پول دادن به موتور جست‌وجو نشان داده می‌شود"
+    },
+    {
+      "emoji": "📢",
+      "term": "آگهی (ad)",
+      "meaning": "نتیجه‌ای که برایش پول داده شده و با کلمهٔ Sponsored دیده می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "صفحهٔ نتیجه‌ها",
+      "text": "وقتی کسی در Google یا Bing چیزی می‌نویسد، صفحهٔ نتیجه‌ها (SERP) را می‌بیند. بعضی نتیجه‌ها آگهی‌اند و بقیه طبیعی. SEO روی نتیجه‌های طبیعی کار می‌کند: پول نمی‌خواهد، اما وقت و کار خوب می‌خواهد.",
+      "exampleTitle": "یک نتیجهٔ جست‌وجو از چه ساخته شده",
+      "steps": [
+        "Barfi - Learn programming in Dari and Pashto     <- title",
+        "https://barfi.af/courses/code                    <- URL",
+        "Free lessons from HTML to Python, step by step.  <- description"
+      ]
+    },
+    {
+      "title": "SEO خوب برای آدم‌هاست",
+      "text": "موتور جست‌وجو می‌خواهد بهترین جواب را به کاربر بدهد. پس بهترین SEO این است که صفحه‌ای مفید، روشن و سریع بسازی. ترفندهایی مثل تکرار بی‌جای کلمه‌ها جواب نمی‌دهد و حتی ممکن است جریمه بیاورد.",
+      "exampleTitle": "نادرست و درست",
+      "steps": [
+        "<!-- wrong: keyword stuffing -->",
+        "<p>python course python course best python course python</p>",
+        "<!-- right: written for people -->",
+        "<p>A free Python course in Dari, with exercises after every lesson.</p>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام نتیجه «طبیعی» (organic) است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "نتیجه‌ای با برچسب Sponsored",
+      "نتیجه‌ای که بدون پول دادن نشان داده می‌شود",
+      "تبلیغی که در ویدیو پخش می‌شود"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "تکرار زیاد یک کلمه در صفحه، رتبه را همیشه بالا می‌برد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "نام کوتاه صفحهٔ نتیجه‌های جست‌وجو چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "SERP",
+        "HTML",
+        "CSS"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "SEO کوتاه‌شدهٔ Search Engine ... است. (یک کلمه)",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "Optimization",
+        "optimization",
+        "Optimisation",
+        "optimisation"
+      ]
+    }
+  ]
+}

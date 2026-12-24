@@ -1,0 +1,90 @@
+{
+  "title": "جوړښتي ډېټا په JSON-LD",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "جوړښتي ډېټا د لټون انجن ته وايي چې پاڼه په دقیق ډول څه ده: یو کورس، یوه مقاله یا یوه اداره. Google د JSON-LD بڼه وړاندیز کوي.",
+  "concept": [
+    {
+      "emoji": "🧱",
+      "term": "جوړښتي ډېټا",
+      "meaning": "د پاڼې معلومات په داسې بڼه چې ماشین یې دقیق وپوهېږي"
+    },
+    {
+      "emoji": "📚",
+      "term": "schema.org",
+      "meaning": "د ډولونو ګډ قاموس لکه Course، Article او Organization"
+    },
+    {
+      "emoji": "🧾",
+      "term": "JSON-LD",
+      "meaning": "په یوه جلا script کې د JSON په بڼه د جوړښتي ډېټا لیکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یو کورس په JSON-LD",
+      "text": "JSON-LD په یوه script کې له type=\"application/ld+json\" سره ږدې. @context تل https://schema.org دی او @type د شي ډول وايي. ډېټا باید له هغه څه سره یو شان وي چې کاروونکی یې په پاڼه کې ویني.",
+      "exampleTitle": "Course",
+      "steps": [
+        "<script type=\"application/ld+json\">",
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"Course\",",
+        "  \"name\": \"SEO for beginners\", \"description\": \"Free SEO course in Dari and Pashto.\",",
+        "  \"provider\": { \"@type\": \"Organization\", \"name\": \"Barfi\", \"sameAs\": \"https://barfi.af\" } }",
+        "</script>"
+      ]
+    },
+    {
+      "title": "اداره او لوګو",
+      "text": "په اصلي پاڼه کې، Organization له نوم، پتې او لوګو سره Google سره مرسته کوي چې ستا سایټ وپېژني. له لیکلو وروسته، کوډ په Rich Results Test یا Schema Markup Validator وازمایه.",
+      "exampleTitle": "Organization",
+      "steps": [
+        "<script type=\"application/ld+json\">",
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"Organization\",",
+        "  \"name\": \"Barfi\", \"url\": \"https://barfi.af\", \"logo\": \"https://barfi.af/logo.png\" }",
+        "</script>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په JSON-LD کې @context معمولاً څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "https://google.com",
+      "https://json.org",
+      "https://schema.org"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "جوړښتي ډېټا کولای شي داسې څه ووايي چې په پاڼه کې نشته.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم @type د یوه زده کړیز کورس لپاره دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "Recipe",
+        "Product",
+        "Course"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "د JSON-LD لپاره د script د type ارزښت څه دی؟ (application/...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "ld+json",
+        "application/ld+json"
+      ]
+    }
+  ]
+}

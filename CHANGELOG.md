@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **دورهٔ SEO** (۶ فصل، ۱۸ درس، بعد از وب باز می‌شود): کار موتور جست‌وجو، کلمهٔ کلیدی و قصد جست‌وجو، title و meta description، سرخط و محتوای مفید، پیوند و تصویر، robots.txt و sitemap، نشانی تمیز و canonical و ریدایرکت، Core Web Vitals، اول موبایل، hreflang برای دری و پشتو، HTTPS و noindex، JSON-LD و نتیجه‌های پیشرفته، Open Graph، بک‌لینک، جست‌وجوی محلی و Search Console.
+- SEO sub-course (6 chapters, 18 lessons, opens after Web): how search works, keywords and intent, title and meta description, headings and helpful content, links and images, robots.txt and sitemaps, clean URLs, canonical and redirects, Core Web Vitals, mobile-first, hreflang for Dari and Pashto, HTTPS and noindex, JSON-LD and rich results, Open Graph, backlinks, local search and Search Console.
+
 ### Changed
 - مهندسی نرم‌افزار: برگهٔ دوره به‌جای مباحث، دوره‌های فرعی را با تصویر نشان می‌دهد (زدن بازش می‌کند، نگه‌داشتن جزئیاتش را نشان می‌دهد: چه یاد می‌دهد، چه پیش‌نیازی دارد و فصل‌هایش با پیشرفت)؛ کارت دورهٔ فرعی بالای مسیر برداشته شد.
 - Software engineering: the course sheet lists the sub-courses as picture cards in place of topics (a tap opens one, a long press shows its details: what it teaches, what it needs, its chapters with progress); the sub-course card above the path is gone.

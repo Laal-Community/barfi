@@ -1,0 +1,83 @@
+{
+  "title": "څوژبنی سایټ: lang او hreflang",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې پاڼه په دري او پښتو وي، په lang د پاڼې ژبه ووایه او په hreflang د نورو ژبو نسخې د لټون انجن ته ور وپېژنه.",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "lang",
+      "meaning": "د html ځانګړنه چې د پاڼې ژبه وايي، لکه fa یا ps"
+    },
+    {
+      "emoji": "🌐",
+      "term": "hreflang",
+      "meaning": "هغه لېنک چې په بله ژبه د همدې پاڼې نسخه ښيي"
+    },
+    {
+      "emoji": "🏠",
+      "term": "x-default",
+      "meaning": "هغه نسخه چې کله هېڅ ژبه برابره نه وي ښودل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یوه پاڼه، دوې ژبې",
+      "text": "د هرې ژبې نسخه خپله پته لري. د هرې نسخې په head کې ټولو نسخو ته د hreflang لېنک ورکړه، حتی ځان ته. لېنکونه باید دواړو خواوو ته وي: که fa و ps ته اشاره کوي، ps هم باید fa ته اشاره وکړي.",
+      "exampleTitle": "د دواړو نسخو د head دننه",
+      "steps": [
+        "<html lang=\"fa\" dir=\"rtl\">",
+        "<link rel=\"alternate\" hreflang=\"fa\" href=\"https://barfi.af/fa/courses/seo\">",
+        "<link rel=\"alternate\" hreflang=\"ps\" href=\"https://barfi.af/ps/courses/seo\">",
+        "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://barfi.af/courses/seo\">"
+      ]
+    },
+    {
+      "title": "رښتینې ژباړه",
+      "text": "د هرې ژبې نسخه باید په رښتیا په همغه ژبه وي، نه یوازې مینو. ژبه د کاروونکي له IP سره په زور مه بدلوه؛ پرېږده چې پخپله یې وټاکي، ځکه د Google روبوټ زیاتره له امریکا ګرځي او کېدای شي نورې نسخې ونه ویني.",
+      "exampleTitle": "د ژبې بدلولو تڼۍ",
+      "steps": [
+        "<nav aria-label=\"Language\">",
+        "  <a href=\"/fa/courses/seo\" hreflang=\"fa\" lang=\"fa\">دری</a>",
+        "  <a href=\"/ps/courses/seo\" hreflang=\"ps\" lang=\"ps\">پښتو</a>",
+        "</nav>"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په hreflang کې د پښتو ژبې کوډ څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "pk",
+      "pa",
+      "ps"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د hreflang لېنکونه باید دواړو خواوو ته وي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې د پاڼې ژبه د کاروونکي له IP سره په زور بدله کړو.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "د hreflang کوم ارزښت د اصلي (default) نسخې لپاره دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "x-default"
+      ]
+    }
+  ]
+}

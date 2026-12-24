@@ -1,0 +1,87 @@
+{
+  "title": "پرمختللې پایلې (rich results)",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په سمې جوړښتي ډېټا، Google کېدای شي ستا پایله له زیاتو شیانو سره وښيي، لکه د پاڼې لار (breadcrumb) یا د مقالې نېټه او لیکوال.",
+  "concept": [
+    {
+      "emoji": "✨",
+      "term": "rich result",
+      "meaning": "د لټون پایله له اضافي معلوماتو لکه ستوري، انځور یا لار سره"
+    },
+    {
+      "emoji": "🍞",
+      "term": "BreadcrumbList",
+      "meaning": "هغه ډول چې په سایټ کې د پاڼې لار ښيي: کور › کورسونه › SEO"
+    },
+    {
+      "emoji": "📰",
+      "term": "Article",
+      "meaning": "د مقالې لپاره ډول له سرلیک، لیکوال او د خپرېدو نېټې سره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د پاڼې لار",
+      "text": "BreadcrumbList د ListItem یو لړلیک دی چې هر یو position، name او item لري. Google کېدای شي د اوږدې پتې پر ځای همدا د لوستلو وړ لار په پایله کې وښيي.",
+      "exampleTitle": "BreadcrumbList",
+      "steps": [
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [",
+        "  { \"@type\": \"ListItem\", \"position\": 1, \"name\": \"Courses\", \"item\": \"https://barfi.af/courses\" },",
+        "  { \"@type\": \"ListItem\", \"position\": 2, \"name\": \"SEO\", \"item\": \"https://barfi.af/courses/seo\" } ] }"
+      ]
+    },
+    {
+      "title": "تضمین نشته",
+      "text": "جوړښتي ډېټا د پرمختللې پایلې چانس لوړوي، خو Google ژمنه نه کوي چې ویې ښيي. ځینې ډولونه یوازې د ځانګړو سایټونو لپاره دي؛ د بېلګې په توګه له ۲۰۲۳ راهیسې د FAQ پایله زیاتره د دولتي او روغتیایي سایټونو لپاره ښودل کېږي. تل د Search Central نوې قاعدې ولوله.",
+      "exampleTitle": "Article",
+      "steps": [
+        "{ \"@context\": \"https://schema.org\", \"@type\": \"Article\",",
+        "  \"headline\": \"What is SEO?\", \"datePublished\": \"2026-12-24\",",
+        "  \"author\": { \"@type\": \"Person\", \"name\": \"Farid Ahmadi\" } }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم ډول په سایټ کې د پاڼې لار ښيي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "Article",
+      "Organization",
+      "BreadcrumbList"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "Google ژمنه کوي چې د هرې سمې جوړښتي ډېټا لپاره پرمختللې پایله وښيي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "په Article کې د خپرېدو نېټه په کوم فیلډ لیکل کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "datePublished",
+        "lastmod",
+        "position"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د BreadcrumbList هره برخه له کوم ډول ده؟ (List...)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "ListItem",
+        "listitem"
+      ]
+    }
+  ]
+}

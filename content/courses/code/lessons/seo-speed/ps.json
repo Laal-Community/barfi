@@ -1,0 +1,87 @@
+{
+  "title": "د پاڼې چټکتیا او Core Web Vitals",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Google په درې شمېرو د کاروونکي تجربه اندازه کوي: LCP د بارېدو د چټکتیا لپاره، INP د ځواب ورکولو لپاره او CLS د پاڼې د نه ټوپ لپاره.",
+  "concept": [
+    {
+      "emoji": "🖼️",
+      "term": "LCP",
+      "meaning": "د پاڼې د ترټولو لویې برخې د لیدو وخت؛ ښه یعنې ۲٫۵ ثانیې یا لږ"
+    },
+    {
+      "emoji": "👆",
+      "term": "INP",
+      "meaning": "پر کلیک او لمس د پاڼې د ځواب وخت؛ ښه یعنې ۲۰۰ میلي‌ثانیې یا لږ"
+    },
+    {
+      "emoji": "📐",
+      "term": "CLS",
+      "meaning": "د پاڼې د برخو د ټوپ او ځای بدلون اندازه؛ ښه یعنې ۰٫۱ یا لږ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "اندازه کول",
+      "text": "PageSpeed Insights او په Chrome کې Lighthouse دا شمېرې ښيي. Search Console هم د Core Web Vitals راپور لري چې له رښتینو کاروونکو راټول شوی. په افغانستان کې ډېری خلک په ارزانه موبایل او ورو انټرنېټ کار کوي، نو پاڼه پر همغو هم وازمایه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "npx lighthouse https://barfi.af --only-categories=performance",
+        "# LCP <= 2.5 s   INP <= 200 ms   CLS <= 0.1   -> good"
+      ]
+    },
+    {
+      "title": "چټکول",
+      "text": "انځورونه کوچني او WebP کړه، د پاڼې د ښکته برخې انځورونه lazy باروه، اضافي JavaScript لرې کړه او فونټ په font-display: swap راوړه. د انځور او ویډیو لپاره width او height ولیکه څو CLS کم شي.",
+      "exampleTitle": "څو ساده کارونه",
+      "steps": [
+        "<img src=\"hero.webp\" width=\"1200\" height=\"600\" fetchpriority=\"high\" alt=\"Students\">",
+        "<img src=\"footer.webp\" width=\"400\" height=\"200\" loading=\"lazy\" alt=\"Logo\">",
+        "<script src=\"app.js\" defer></script>",
+        "@font-face { font-family: Vazir; src: url(vazir.woff2); font-display: swap; }"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه شمېره د پاڼې ټوپ او ځای بدلون اندازه کوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "LCP",
+      "CLS",
+      "INP"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "ښه LCP یعنې ۲٫۵ ثانیې یا لږ.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د پاڼې د ښکته برخې د انځورونو لپاره کومه ځانګړنه ښه ده؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "fetchpriority=\"high\"",
+        "loading=\"lazy\"",
+        "autoplay"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د Core Web Vitals کومه شمېره پر کلیک د پاڼې ځواب اندازه کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "INP",
+        "inp"
+      ]
+    }
+  ]
+}
