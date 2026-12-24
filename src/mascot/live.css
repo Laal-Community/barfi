@@ -189,5 +189,7 @@
 .welcome-friends .char-art { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--soft); border: 2px solid var(--line); }
 .welcome-friends .char-art img { height: 100%; object-fit: cover; object-position: top; }
 .fl-faces .char-art { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid var(--card); margin-inline-start: -10px; background: var(--soft); }
-.fl-faces .char-art img { height: 100%; object-fit: cover; object-position: top; }
+/* Zoom each guide to the head and centre it, so the face fills its circle with no empty crescent beside it.
+   The guide pictures are 242x320 with the head across the top ~180px, so a 120% wide picture centred on the circle frames it. */
+.fl-faces .char-art img { position: absolute; top: 0; left: -10%; width: 120%; max-width: none; height: auto; object-fit: initial; }
 .celebrate-card .streak-barfi.char-art { filter: drop-shadow(0 0 18px rgba(255, 159, 67, .55)); }

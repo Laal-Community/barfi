@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 - صفحهٔ دوستان: کارت‌های آمار حالا بدون خانهٔ خالی در یک ردیف جا می‌شوند و عکس پیش‌فرض (پنجه) دایره را پر می‌کند.
+- پروفایل: چهرهٔ دوستان برفی در کارت «دوستان برفی» حالا وسط دایره و پر است، بدون فضای خالی کنارش.
+- Profile: the Barfi friends faces now fill and centre in their circles, with no empty crescent beside them.
 - Learner page: the stat boxes now fit one row with no empty cell, and the default paw fills the avatar circle.
 
 ### Changed
