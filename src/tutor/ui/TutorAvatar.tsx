@@ -1,26 +1,28 @@
-// Barfi in the session: real 3D (Live3D / CharacterStage) playing a clip that fits the state, with the static 2D
-// portrait only where 3D cannot run (no WebGL, weak device). Lip sync: the LipSyncService is handed to the 3D stage
-// (src/tutor/stage/, Agent 4); this wrapper keeps the slot so the session screen does not change when it lands.
-import { mascotImg } from "../../components/ui";
-import { Live3D } from "../../three/Live3D";
+// Barfi in the session: the tutor's real 3D Barfi (src/tutor/stage/TutorAvatar: viseme lip sync from the
+// LipSyncService, blinks, head/ear motion, expressions), with his static 2D picture only where 3D cannot run.
+// This wrapper maps the session phase to the avatar's state and keeps the session screens unchanged.
+import { TutorAvatar as Stage, type AvatarState, type Expression } from "../stage/TutorAvatar";
 import type { Phase } from "../machine";
 import type { LipSyncService, Mood } from "../types";
 
-/** The body clip for each state (mood names from src/three/moods.ts; Barfi's GLB has idle, think, encourage, surprised, cheer, clap…). */
-export function clipFor(phase: Phase, mood: Mood): string {
-  if (phase === "thinking" || phase === "starting") return "think";
-  if (phase === "ending") return "clap";
-  if (phase === "review") return "cheer";
-  if (phase === "speaking") return mood === "encourage" ? "encourage" : mood === "confused" ? "surprised" : mood === "happy" ? "encourage" : "idle";
-  return "idle"; // ready, listening
+/** The avatar state for a session phase. */
+export function avatarStateFor(phase: Phase): AvatarState {
+  if (phase === "speaking") return "speaking";
+  if (phase === "listening") return "listening";
+  if (phase === "thinking" || phase === "starting" || phase === "ending") return "thinking";
+  return "idle"; // idle, ready, review, error
+}
+
+/** The expression for a phase and the reply's mood (the review is always a happy Barfi). */
+export function expressionFor(phase: Phase, mood: Mood): Mood | Expression {
+  if (phase === "review") return "happy";
+  if (phase === "listening") return "listening";
+  return mood;
 }
 
 export interface TutorAvatarProps { phase: Phase; mood: Mood; lipsync: LipSyncService; className?: string }
 
-export function TutorAvatar({ phase, mood, className = "" }: TutorAvatarProps) {
-  const clip = clipFor(phase, mood);
-  return (
-    <Live3D who="barfi" mood={clip} play={`${phase}-${clip}`} loop={phase !== "ending" && phase !== "review"} frame="bust" confetti={false}
-      className={`ta-barfi ${className}`} still={<img src={mascotImg(phase === "thinking" ? "think" : "wave")} alt="" className="ta-still" />} />
-  );
+export function TutorAvatar({ phase, mood, lipsync, className = "" }: TutorAvatarProps) {
+  const state = avatarStateFor(phase);
+  return <Stage state={state} mood={expressionFor(phase, mood)} lipsync={state === "speaking" ? lipsync : null} className={`ta-barfi ${className}`} label="Barfi" />;
 }

@@ -29,6 +29,8 @@ export interface TutorSceneOptions {
   lowEnd: boolean;
   /** The browser took the WebGL context away. */
   onLost?: () => void;
+  /** The dominant mouth shape changed (for data-viseme on the stage element: tests, debugging). */
+  onViseme?: (v: string) => void;
 }
 
 export interface TutorSceneHandle {
@@ -216,6 +218,7 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
   let lip: (() => LipFrame) | null = null;
   let lastLip: ReturnType<typeof mouthMix> = mouthMix({ sil: 1 });
   let blinkNow = 0;
+  let lastViseme = "";
   const blink = new BlinkClock();
   const pose = { pitch: 0, yaw: 0, roll: 0, ears: 0, open: 0 };
   let t = 0;
@@ -266,6 +269,7 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
     t += dt;
     mixer.update(dt);
     const lf = lip ? lip() : SILENT_FRAME;
+    if (lf.viseme !== lastViseme) { lastViseme = lf.viseme; opts.onViseme?.(lf.viseme); }
     const m = mouthMix(lf.weights);
     u.uMouthA.value = m.a; u.uMouthB.value = m.b; u.uMouthMix.value = m.mix; u.uMouthAmt.value = m.amount;
     lastLip = m;
