@@ -70,11 +70,16 @@ TIME_UP/END_EARLY from any active phase → `ending`; late replies are ignored.
 ## Lip sync
 
 Engines report **word starts** (Web Speech `boundary`, Android `onRangeStart`, Google TTS `<mark>` time points).
-`lipsyncVisemes.ts` maps graphemes → visemes (15-viseme set) and spreads them over each word; `LipSync` re-anchors on
-every boundary and gives per-frame `LipFrame {weights, viseme, open}`. Barfi's current GLB has **no blend shapes and
-no jaw bone** (one skinned mesh `Body`, mixamo skeleton, 30 clips; faces are full texture swaps:
-neutral/smile/grin/laugh/surprised/sad + blinks). Until Agent 4 adds morph targets/jaw, visemes map onto those
-mouth textures (`VISEME_MOUTH`) plus head motion driven by `open`.
+`lipsyncPhonemes.ts` turns spelling into phonemes (dictionary of irregular common words + letter-to-sound rules) with
+typical phoneme lengths; `lipsyncVisemes.ts` maps them to the 15-viseme set and spreads them over each word;
+`LipSync` re-anchors on every boundary and gives per-frame `LipFrame {weights, viseme, open}` with coarticulation
+(`blendAt`: overlapping fades that sum to 1, crisp lip closure for p/b/m and f/v, lip rounding ahead of o/u).
+
+The 3D stage is `src/tutor/stage/TutorAvatar.tsx` (`<TutorAvatar state mood lipsync />`, states
+idle/listening/thinking/speaking, expressions happy/encouraging/confused/thinking/listening/neutral; WebGL missing or
+lost → his still picture). Barfi's `barfi.glb` now has 14 jaw/lip **morph targets** (`viseme_PP … viseme_U`), and the
+stage lays a **mouth layer** (15 drawn mouths, two blended) and a **blink layer** over his face texture in one material
+patch; base faces (smile, neutral, confused) crossfade. Build tools and what is still missing: `art3d/tutor/README.md`.
 
 ## Environment (server only, never `VITE_`)
 
