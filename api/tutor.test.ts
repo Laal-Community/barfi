@@ -38,6 +38,7 @@ const fetchMock = vi.fn(async (url: string | URL | Request) => {
 beforeEach(() => {
   ipN++;
   vi.stubGlobal("fetch", fetchMock);
+  for (const k of ["GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "GONKA2_API_KEY", "GEMINI_API_KEY", "TUTOR_PROVIDERS", "ELEVENLABS_API_KEY"]) vi.stubEnv(k, ""); // the sandbox may have real provider vars
   vi.stubEnv("GONKA_API_KEY", "gk"); vi.stubEnv("GONKA_BASE_URL", "https://proxy.gonkabroker.com/v1"); vi.stubEnv("GEMINI_API_KEY", "");
   vi.stubEnv("TUTOR_SESSION_SECRET", "test-secret"); vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", ""); vi.stubEnv("SUPABASE_JWT_SECRET", "");
   vi.stubEnv("TUTOR_PROVIDER", ""); vi.stubEnv("TUTOR_REQUIRE_SIGNIN", ""); vi.stubEnv("GONKA_MAX_RPM", "1000");

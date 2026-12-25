@@ -117,6 +117,9 @@ export function parseTurn(raw: string, opts: TurnParseOptions): Parsed<TurnReply
   if (s.cut) issues.push("say was shortened");
   let explain = clean(x.explain, 1200) || null;
   if (explain && !ARABIC.test(explain)) { explain = null; issues.push("explain was not in Dari/Pashto"); }
+  // the voice-only copy must be the same text plus short vowels; anything else is dropped (the plain text is read then)
+  let explainTts = explain ? clean(x.explainTts, 1400) || null : null;
+  if (explainTts && explain && explainTts.replace(/[\u064B-\u065F\u0670]/g, "").replace(/\s+/g, " ").trim() !== explain.replace(/[\u064B-\u065F\u0670]/g, "").replace(/\s+/g, " ").trim()) { explainTts = null; issues.push("explainTts differed from explain"); }
   const correction = asCorrection(x.correction);
   if (x.correction && !correction) issues.push("correction dropped");
   return {
@@ -125,6 +128,7 @@ export function parseTurn(raw: string, opts: TurnParseOptions): Parsed<TurnReply
     value: {
       say: s.text,
       explain,
+      ...(explainTts ? { explainTts } : {}),
       correction,
       vocab: list(x.vocab ?? x.newWords, asVocab, 3, (v) => v.word),
       pronunciation: list(x.pronunciation, asPron, 2, (p) => p.word),

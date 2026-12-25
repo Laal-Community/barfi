@@ -19,6 +19,8 @@ export interface PronNote { word: string; tip: string }
 export interface TurnReply {
   say: string;
   explain: string | null;
+  /** The same explanation for the voice only: short vowels (zabar/zer/pesh) on ambiguous words. Never shown. */
+  explainTts?: string | null;
   correction: Correction | null;
   vocab: VocabItem[];
   pronunciation: PronNote[];

@@ -28,6 +28,7 @@ async function call(method: string, body?: unknown, headers: Record<string, stri
 }
 
 beforeAll(async () => {
+  for (const k of ["GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "GONKA2_API_KEY", "GEMINI_API_KEY", "TUTOR_PROVIDERS", "ELEVENLABS_API_KEY"]) vi.stubEnv(k, ""); // the sandbox may have real provider vars
   vi.stubEnv("GONKA_API_KEY", KEY);
   vi.stubEnv("GONKA_BASE_URL", "https://gonka.test/v1");
   vi.stubEnv("GONKA_MODEL", "test-model");
@@ -127,12 +128,13 @@ describe("api/tutor handler (QA)", () => {
     expect((await call("PUT", {}, {}, ip)).status).toBe(405);
   });
 
-  it("rate limits guests' session starts per IP (4 per hour)", async () => {
+  it("rate limits guests' session starts per IP (2 per hour, api/_lib/tutor/limits.ts)", async () => {
     const ip = freshIp();
     const codes: number[] = [];
-    for (let i = 0; i < 6; i++) codes.push((await call("POST", { action: "start", level: "beginner", lang: "fa" }, {}, ip)).status);
-    expect(codes.slice(0, 4)).toEqual([200, 200, 200, 200]);
-    expect(codes[4]).toBe(429);
+    // replace: true ends the guest's previous live session (one live session per learner/IP, else 409)
+    for (let i = 0; i < 6; i++) codes.push((await call("POST", { action: "start", level: "beginner", lang: "fa", replace: true }, {}, ip)).status);
+    expect(codes.slice(0, 2)).toEqual([200, 200]);
+    expect(codes.slice(2)).toEqual([429, 429, 429, 429]);
   });
 
   it("an LLM rate limit becomes 429 busy; an LLM outage becomes 502, never a stack trace or the key", async () => {
