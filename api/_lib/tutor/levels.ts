@@ -20,20 +20,20 @@ export interface LevelProfile {
 
 export const LEVEL_PROFILES: Record<Level, LevelProfile> = {
   beginner: {
-    level: "beginner", cefr: "A1–A2", maxSayWords: 32, rate: 0.85,
-    style: "Very short, clear sentences (5–9 words) with the most common 1000 words. Present simple mostly, some past simple. One question at a time, easy to answer in a few words. If the learner seems lost, give them a model answer to repeat.",
+    level: "beginner", cefr: "A1–A2", maxSayWords: 24, rate: 0.85,
+    style: "Very short, clear spoken sentences (5–9 words) with the most common 1000 words, said slowly and warmly. Present simple mostly, some past simple. Ask easy questions they can answer in a few words. If the learner seems lost, give them a short example answer they can copy.",
     correct: "Correct only mistakes that block meaning or are very common (verb 'to be', plural -s, past of common verbs, word order). Let small slips go.",
     openers: ["What is your name?", "Where are you from?", "What do you like to eat?", "How are you today?", "Do you have brothers or sisters?", "What is your favourite colour?"],
   },
   intermediate: {
-    level: "intermediate", cefr: "B1–B2", maxSayWords: 42, rate: 0.95,
-    style: "Natural everyday sentences (up to about 15 words), past, present perfect and future, common phrasal verbs and idioms explained by context. Ask open questions (why, how, tell me about).",
+    level: "intermediate", cefr: "B1–B2", maxSayWords: 32, rate: 0.95,
+    style: "Relaxed everyday spoken English (sentences up to about 12 words), past, present perfect and future, common phrasal verbs, the way friends talk. Ask open, curious questions (why, how, what happened, what was it like).",
     correct: "Correct tense errors, articles, prepositions, word choice and unnatural phrasing, one at a time. Offer a more natural way to say it.",
     openers: ["What did you do last weekend?", "Tell me about your city.", "What are you learning these days?", "What is a typical day like for you?", "What would you like to do in the future?"],
   },
   advanced: {
-    level: "advanced", cefr: "C1", maxSayWords: 50, rate: 1.0,
-    style: "Rich, natural English with varied structures (conditionals, passive, reported speech), idioms and precise vocabulary. Ask for opinions, reasons and comparisons; push for nuance.",
+    level: "advanced", cefr: "C1", maxSayWords: 40, rate: 1.0,
+    style: "Fluent, natural conversational English with idioms and varied structures, like two friends having a real discussion. Share a quick view of your own now and then, ask for their opinions, reasons and stories, and gently push for nuance.",
     correct: "Correct subtle errors: collocations, register, idiomatic usage, complex structures. Suggest a more precise or elegant word when it helps.",
     openers: ["What is something you changed your mind about recently?", "If you could improve one thing in your city, what would it be?", "What makes a good teacher, in your opinion?", "Which book or film affected you most, and why?"],
   },

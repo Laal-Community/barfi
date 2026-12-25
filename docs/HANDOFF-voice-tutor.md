@@ -132,3 +132,14 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
 * Barfi's GLB had no facial rig; the 3D agent added mouth atlas + morphs (see `art3d/tutor/`). Blender polish of a
   real jaw/lip rig would still improve it.
 * Pashto strings and the pronunciation rules need a native-speaker check.
+
+## Update 2026-12-25 21:50 (natural, person-like conversation)
+
+- Owner asked that the tutor feel "like someone is speaking to him". `api/_lib/tutor/prompts.ts` system prompt rewritten
+  as a friend on a voice call: 1–2 short spoken sentences, react to a real detail of what the learner said, then ONE
+  follow-up question that grows out of it; stay on the learner's thread (topic list only when it runs dry); contractions
+  and small reactions; Barfi shares a tiny bit about itself; corrections as casual recasts (still filled in `correction`);
+  misheard lines → "Sorry, did you say …?" instead of guessing. Intro is a short phone-style hello.
+- Turn prompt now names Barfi's last question so the model reacts to the learner's answer to it.
+- `schemas.ts` `oneQuestion()`: a reply keeps only its last question. `levels.ts` word caps 32/42/50 → 24/32/40.
+- Revert: `git revert` this commit (prompt/levels/schemas only; no API, UI or contract change).

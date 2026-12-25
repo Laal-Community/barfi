@@ -5,7 +5,7 @@ import { LlmError, type LlmProvider } from "../llm/index";
 import {
   ActiveSessions, RateLimiter, SESSION_MS, allowedOrigin, buildIntroMessages, buildReviewMessages, buildSystemPrompt, buildTurnMessages,
   checkSession, cleanHistory, clientIp, detectExplainRequest, estimateLevel, fallbackReview, historyMessages, nextLevel, nonEnglishShare,
-  parseReview, parseTurn, readBody, repeats, runIntro, runReview, runTurn, seeded, sessionSecret, shorten, signSession, speakable,
+  oneQuestion, parseReview, parseTurn, readBody, repeats, runIntro, runReview, runTurn, seeded, sessionSecret, shorten, signSession, speakable,
   usedPhrases, validateStart, validateTurn, verifySession, type Turn,
 } from "./engine";
 
@@ -37,7 +37,9 @@ describe("prompts", () => {
     const s = buildSystemPrompt({ level: "beginner", lang: "fa", name: "Ali", sessionId: "s1" });
     expect(s).toMatch(/snow-leopard/);
     expect(s).toMatch(/AI tutor/);
-    expect(s).toMatch(/1 to 3 short sentences/);
+    expect(s).toMatch(/1 or 2 short sentences/);
+    expect(s).toMatch(/REACT to what the learner actually said/);
+    expect(s).toMatch(/ONE short follow-up question/);
     expect(s).toMatch(/A1–A2/);
     expect(s).toMatch(/Afghan Dari/);
     expect(s).toMatch(/Ali/);
@@ -112,6 +114,16 @@ describe("schemas", () => {
     expect(parseTurn("Hello there, how are you?", { level: "beginner" }).ok).toBe(false);
     expect(parseTurn("Hello there, how are you?", { level: "beginner", allowPlain: true })).toMatchObject({ ok: true, value: { say: "Hello there, how are you?" } });
     expect(parseTurn('{"say":"سلام چطور هستی"}', { level: "beginner" }).ok).toBe(false);
+  });
+  it("a spoken turn asks only one question, its last", () => {
+    expect(oneQuestion("Oh, Herat! Do you live there? What do you like about it?")).toEqual({ text: "Oh, Herat! What do you like about it?", cut: true });
+    expect(oneQuestion("Nice. What did you eat?")).toEqual({ text: "Nice. What did you eat?", cut: false });
+    const p = parseTurn('{"say":"Wow, Bamyan! Was it cold? Did you see the lakes?"}', { level: "beginner" });
+    expect(p.ok && p.value.say).toBe("Wow, Bamyan! Did you see the lakes?");
+  });
+  it("turn messages point the model at the question the learner is answering", () => {
+    const p = buildTurnMessages({ level: "beginner", lang: "fa", history: H, text: "Yes, with my mother.", confidence: null, alternatives: [], explainIn: null, secondsLeft: 200 });
+    expect(p.messages[p.messages.length - 1].content).toMatch(/You had asked: "Do you like rice\?"/);
   });
   it("shortens long replies but keeps the question", () => {
     const s = shorten("One. Two. Three. Four. Five? ", 3, 45);

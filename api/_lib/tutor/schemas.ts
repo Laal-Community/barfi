@@ -92,6 +92,18 @@ export function shorten(say: string, maxSentences = 3, maxWords = 45): { text: s
   return { text, cut: true };
 }
 
+/**
+ * A spoken turn asks ONE question, at the end (two questions in a row is a quiz, not a conversation). Earlier
+ * questions are dropped when a later one exists; a reply that is only questions keeps its last one.
+ */
+export function oneQuestion(say: string): { text: string; cut: boolean } {
+  const parts = say.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g)?.map((s) => s.trim()).filter(Boolean) ?? [say];
+  const qs = parts.map((p, i) => (/\?["')\]]*$/.test(p) ? i : -1)).filter((i) => i >= 0);
+  if (qs.length <= 1) return { text: say, cut: false };
+  const last = qs[qs.length - 1];
+  return { text: parts.filter((_, i) => i === last || !qs.includes(i)).join(" "), cut: true };
+}
+
 export interface TurnParseOptions {
   level: Level;
   /** Accept an answer that is plain text (no JSON) as the spoken line. The engine allows this only after a repair try. */
@@ -113,7 +125,9 @@ export function parseTurn(raw: string, opts: TurnParseOptions): Parsed<TurnReply
   const sayRaw = speakable(clean(x.say ?? x.reply, 900));
   if (!sayRaw) { issues.push("say is missing"); return { ok: false, issues }; }
   if (ARABIC.test(sayRaw) && !/[a-z]{3}/i.test(sayRaw)) { issues.push("say must be English"); return { ok: false, issues }; }
-  const s = shorten(sayRaw, 3, profile(opts.level).maxSayWords);
+  const q = oneQuestion(sayRaw);
+  if (q.cut) issues.push("extra questions dropped");
+  const s = shorten(q.text, 3, profile(opts.level).maxSayWords);
   if (s.cut) issues.push("say was shortened");
   let explain = clean(x.explain, 1200) || null;
   if (explain && !ARABIC.test(explain)) { explain = null; issues.push("explain was not in Dari/Pashto"); }
