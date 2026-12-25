@@ -54,7 +54,10 @@ const reply = (say, extra = {}) => ({ say, explain: null, correction: null, voca
   await shot("1-super-barfi-home");
   await page.locator(".th-start").click();
   await page.waitForSelector(".tutor-session");
-  await page.waitForTimeout(400);
+  // let the 3D stage draw (SwiftShader is slow); falls through after 20 s with whatever is on screen
+  await page.waitForSelector('[data-testid="tutor-stage"] canvas, [data-testid="tutor-stage"][data-renderer="webgl"]', { timeout: 20000 }).catch(() => console.log("no webgl stage yet"));
+  await page.waitForTimeout(2500);
+  console.log("stage renderer:", await page.locator('[data-testid="tutor-stage"]').first().getAttribute("data-renderer").catch(() => null));
   await shot("2-session-barfi-speaking");
   await page.waitForSelector(".ts-ready", { timeout: 10000 });
   if (!(await page.locator(".ts-type input").count())) await page.locator(".ts-controls .ts-btn").nth(2).click();
