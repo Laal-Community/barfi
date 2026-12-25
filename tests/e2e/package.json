@@ -1,0 +1,15 @@
+{
+  "name": "barfi-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests for Barfi (Playwright). Kept out of the app's package.json so the app's dependencies stay unchanged.",
+  "scripts": {
+    "test": "playwright test",
+    "test:tutor": "playwright test tutor",
+    "test:smoke": "playwright test smoke",
+    "install-browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
