@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- Cloud save uses far less Supabase egress: a save is skipped when the synced progress is exactly what the cloud already holds, and a save no longer asks for the whole progress blob back. With migration `0018_save_progress.sql`, `public.save_progress` answers only with the keys the server's clock checks changed (usually `{}`); until it is run, the app falls back to the older upsert.
+
 ## [0.19.0] - 2026-12-25
 
 ### Added
