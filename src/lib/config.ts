@@ -5,3 +5,6 @@ export const XP = { lesson: 20, review: 30, exam: 50, replay: 5 } as const;
 
 /** Barfi's AI teacher is a Barfi Super (سوپر) feature that is not out yet. Its code stays; flip this to bring it back. */
 export const TEACHER_ENABLED = false;
+
+/** Barfi's voice tutor in the Super Barfi tab (src/tutor/). Off = the tab shows 'coming soon' again. */
+export const VOICE_TUTOR_ENABLED = true;

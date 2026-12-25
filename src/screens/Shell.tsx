@@ -18,7 +18,7 @@ import { AnimatedBar, CountUp, Flame } from "../components/motion";
 import { QuestList } from "../components/QuestList";
 import { burst } from "../lib/fx";
 import type { PracticeMode } from "../lib/practice";
-import { TEACHER_ENABLED } from "../lib/config";
+import { TEACHER_ENABLED, VOICE_TUTOR_ENABLED } from "../lib/config";
 import { CoursePick } from "../components/CourseSheet";
 import { StreakWidget } from "../components/StreakWidget";
 import { WeeklyRecapSlot } from "../components/WeeklyRecap";
@@ -37,13 +37,14 @@ import { Snow } from "../celebrate/Snow";
 import { now as clockNow } from "../lib/clock";
 
 const loaders = {
-  practice: () => import("./Practice"), league: () => import("./Leaderboard"), teacher: () => import("./Teacher"), profile: () => import("./Profile"),
+  practice: () => import("./Practice"), league: () => import("./Leaderboard"), teacher: () => import("./Teacher"), superBarfi: () => import("../tutor/ui/SuperBarfi"), profile: () => import("./Profile"),
   shop: () => import("./Shop"), quests: () => import("./Quests"), feed: () => import("./Feed"), people: () => import("./People"),
   ide: () => import("../ide/PythonIDE"),
 };
 const Practice = lazy(loaders.practice);
 const Leaderboard = lazy(loaders.league);
 const Teacher = lazy(loaders.teacher);
+const SuperBarfi = lazy(loaders.superBarfi);
 const Profile = lazy(loaders.profile);
 const Shop = lazy(loaders.shop);
 const Quests = lazy(loaders.quests);
@@ -156,7 +157,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
     : view === "league" ? <Leaderboard onLearner={(id) => people({ kind: "learner", id })} />
     : view === "feed" ? <Feed onPeople={people} />
     : view === "people" ? <People onExit={() => go("feed")} />
-    : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : <PremiumSoon />)
+    : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : VOICE_TUTOR_ENABLED ? <SuperBarfi /> : <PremiumSoon />)
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
     : <Profile page={view === "friends" || view === "badges" || view === "certificates" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
