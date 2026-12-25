@@ -22,7 +22,7 @@
 import { randomUUID } from "node:crypto";
 import { logServerError } from "./_lib/errlog.js";
 import { LlmError, providerFromEnv } from "./_lib/llm/index.js";
-import { synthesize, ttsProviderFromEnv } from "./_lib/tts.js";
+import { synthesize, ttsLanguages, type TtsLang } from "./_lib/tts.js";
 import { AuthVerifier } from "./_lib/tutor/auth.js";
 import { openSession } from "./_lib/tutor/store.js";
 import {
@@ -58,7 +58,7 @@ export default async function handler(req: Req, res: Res) {
 
   const llm = providerFromEnv();
   const secret = sessionSecret(process.env);
-  if (req.method === "GET") return res.status(200).json({ configured: !!(llm && secret), tts: !!ttsProviderFromEnv(), serverNow: Date.now() });
+  if (req.method === "GET") return res.status(200).json({ configured: !!(llm && secret), tts: ttsLanguages().en, voices: ttsLanguages(), serverNow: Date.now() });
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
   if (!llm || !secret) return res.status(503).json({ error: "not-configured" });
 
@@ -140,13 +140,14 @@ export default async function handler(req: Req, res: Res) {
         return res.status(200).json({ review: r.review, source: r.source });
       }
       case "tts": {
-        if (!ttsProviderFromEnv()) return res.status(404).json({ error: "no-cloud-voice" });
+        const lang: TtsLang = b.lang === "fa" || b.lang === "ps" ? b.lang : "en";
+        if (!ttsLanguages()[lang]) return res.status(404).json({ error: "no-cloud-voice" });
         const v = validateTts(b);
         if (!v.ok) return res.status(v.status).json({ error: v.error });
         const s = checkSession(v.value.token, secret, user, now, TURN_GRACE_MS);
         if (!s.ok) return res.status(s.status).json({ error: s.error });
         if (over(limits.tts, key, now)) return res.status(429).json({ error: "rate-limited" });
-        const speech = await synthesize(v.value.text, v.value.rate);
+        const speech = await synthesize(v.value.text, v.value.rate, process.env, fetch, lang);
         if (!speech) return res.status(404).json({ error: "no-cloud-voice" });
         return res.status(200).json(speech);
       }

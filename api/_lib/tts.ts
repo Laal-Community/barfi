@@ -6,6 +6,12 @@
 //   * Microsoft Azure Speech (TUTOR_TTS_PROVIDER=azure, AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, AZURE_TTS_VOICE e.g.
 //     en-US-AvaMultilingualNeural): REST returns audio only, so word timings are estimated on the device.
 //     Pricing page checked 2026-12-25: Free F0 tier, 0.5M neural characters/month.
+//   * ElevenLabs (ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID, ELEVENLABS_MODEL=eleven_v4_turbo): the voice for Barfi's
+//     Dari and Pashto explanations (language_code fa / ps), and for English too when TUTOR_TTS_PROVIDER=elevenlabs.
+//     /with-timestamps gives each character's time -> word times -> lip sync. Free plan (pricing page checked
+//     2026-12-25): 10k credits/month, 1 credit per character on v4 (0.5 on Turbo/Flash via the API), no commercial
+//     licence on Free. Repeated lines are cached; when the quota is used up the provider rests for an hour and the
+//     device voice speaks instead.
 // Adding a provider = one more function returning CloudSpeech.
 
 type Env = Record<string, string | undefined>;
@@ -14,11 +20,24 @@ type Fetch = typeof fetch;
 export interface WordTime { text: string; start: number }
 export interface CloudSpeech { provider: string; mime: string; audio: string; words: WordTime[] | null }
 
-export function ttsProviderFromEnv(env: Env = process.env): "google" | "azure" | null {
+export type TtsLang = "en" | "fa" | "ps";
+export type TtsProvider = "google" | "azure" | "elevenlabs";
+
+const elevenOn = (env: Env) => !!(env.ELEVENLABS_API_KEY ?? "").trim() || (env.ELEVENLABS_ENABLED ?? "") === "1";
+
+/** The cloud voice for English lines, or null (the device voice speaks). */
+export function ttsProviderFromEnv(env: Env = process.env): TtsProvider | null {
   const p = (env.TUTOR_TTS_PROVIDER ?? "").trim().toLowerCase();
   if (p === "google" && (env.GOOGLE_TTS_API_KEY ?? "").trim()) return "google";
   if (p === "azure" && (env.AZURE_SPEECH_KEY ?? "").trim() && (env.AZURE_SPEECH_REGION ?? "").trim()) return "azure";
+  if (p === "elevenlabs" && elevenOn(env)) return "elevenlabs";
   return null;
+}
+
+/** Which languages have a cloud voice now (Dari/Pashto only through ElevenLabs). */
+export function ttsLanguages(env: Env = process.env, now = Date.now()): Record<TtsLang, boolean> {
+  const eleven = elevenOn(env) && now >= elevenRestUntil;
+  return { en: !!ttsProviderFromEnv(env) && (ttsProviderFromEnv(env) !== "elevenlabs" || eleven), fa: eleven, ps: eleven };
 }
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -74,9 +93,60 @@ async function azure(text: string, rate: number, env: Env, f: Fetch): Promise<Cl
   return { provider: "azure", mime: "audio/mpeg", audio, words: null };
 }
 
-export async function synthesize(text: string, rate: number, env: Env = process.env, f: Fetch = fetch): Promise<CloudSpeech | null> {
+// ---- ElevenLabs
+let elevenRestUntil = 0;
+const cache = new Map<string, CloudSpeech>();
+const CACHE_MAX = 120;
+/** Tests only. */
+export function resetTtsState() { elevenRestUntil = 0; cache.clear(); }
+
+/** Word start times from ElevenLabs' character alignment. */
+export function elevenAlignmentWords(a: { characters?: string[]; character_start_times_seconds?: number[] } | null | undefined): WordTime[] | null {
+  if (!a?.characters?.length || !a.character_start_times_seconds?.length) return null;
+  const out: WordTime[] = [];
+  let cur: WordTime | null = null;
+  a.characters.forEach((ch, i) => {
+    if (/\s/.test(ch)) { if (cur) { out.push(cur); cur = null; } return; }
+    if (!cur) cur = { text: ch, start: Number(a.character_start_times_seconds![i]) || 0 }; else cur.text += ch;
+  });
+  if (cur) out.push(cur);
+  return out.length ? out : null;
+}
+
+async function eleven(text: string, rate: number, lang: TtsLang, env: Env, f: Fetch): Promise<CloudSpeech | null> {
+  if (Date.now() < elevenRestUntil) return null;
+  const voice = (env.ELEVENLABS_VOICE_ID || "hpp4J3VqNfWAUOO0d1Us").trim();
+  const model = (env.ELEVENLABS_MODEL || "eleven_v4_turbo").trim();
+  const key = `${voice}|${model}|${lang}|${rate.toFixed(2)}|${text}`;
+  const hit = cache.get(key);
+  if (hit) { cache.delete(key); cache.set(key, hit); return hit; }
+  const headers: Record<string, string> = { "content-type": "application/json", accept: "application/json" };
+  const apiKey = (env.ELEVENLABS_API_KEY ?? "").trim();
+  if (apiKey) headers["xi-api-key"] = apiKey;
+  const r = await f(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/with-timestamps?output_format=mp3_22050_32`, {
+    method: "POST", headers,
+    body: JSON.stringify({ text, model_id: model, language_code: lang, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: Math.max(0.7, Math.min(1.2, rate)) } }),
+  });
+  if (r.status === 401 || r.status === 402 || r.status === 429) {
+    // quota used up (or the key refused): rest for an hour, the device voice speaks meanwhile
+    elevenRestUntil = Date.now() + 60 * 60_000;
+    return null;
+  }
+  if (!r.ok) throw new Error(`ElevenLabs HTTP ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+  const j = (await r.json()) as { audio_base64?: string; alignment?: { characters?: string[]; character_start_times_seconds?: number[] }; normalized_alignment?: { characters?: string[]; character_start_times_seconds?: number[] } };
+  if (!j.audio_base64) throw new Error("ElevenLabs: no audio");
+  const out: CloudSpeech = { provider: "elevenlabs", mime: "audio/mpeg", audio: j.audio_base64, words: elevenAlignmentWords(j.alignment ?? j.normalized_alignment) };
+  cache.set(key, out);
+  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
+  return out;
+}
+
+/** Speaks `text` with the cloud voice for its language, or null when there is none (the device voice speaks then). */
+export async function synthesize(text: string, rate: number, env: Env = process.env, f: Fetch = fetch, lang: TtsLang = "en"): Promise<CloudSpeech | null> {
+  if (lang === "fa" || lang === "ps") return elevenOn(env) ? eleven(text, rate, lang, env, f) : null;
   const p = ttsProviderFromEnv(env);
   if (p === "google") return google(text, rate, env, f);
   if (p === "azure") return azure(text, rate, env, f);
+  if (p === "elevenlabs") return eleven(text, rate, "en", env, f);
   return null;
 }
