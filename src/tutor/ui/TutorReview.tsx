@@ -74,7 +74,6 @@ export function TutorReview({ tutor }: { tutor: ReturnType<typeof useTutor> }) {
         <section className="card tr-sec tr-next"><h2>{tt.nextPractice}</h2>{rv.nextPractice && <p>{rv.nextPractice}</p>}<small>{tt.suggestedLevel(tt.levels[rv.suggestedLevel])}</small></section>
       )}
 
-      <p className="tr-saved muted">{view.saved === "cloud" ? tt.savedCloud : tt.savedLocal}</p>
       <div className="tr-actions">
         <button className="btn primary wide" onClick={() => { tutor.reset(); void tutor.start(rv.suggestedLevel); }}>{tt.newSession}</button>
         <button className="btn ghost wide" onClick={tutor.reset}>{tt.done}</button>

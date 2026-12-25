@@ -41,6 +41,10 @@ export const saveSettings = (s: TutorSettings) => write(SETTINGS, s);
 /** Default speaking speed for a level (the learner can change it). */
 export const RATE_FOR: Record<Level, number> = { beginner: 0.82, intermediate: 0.92, advanced: 1 };
 
+/** Owner rule: no call results are kept. Erase any saved by older builds. */
+export function purgeSaved() {
+  try { localStorage.removeItem(HISTORY); localStorage.removeItem("barfi-tutor-results"); localStorage.removeItem("barfi-tutor-pending"); } catch { /* ignore */ }
+}
 export const loadHistory = (): SessionResult[] => (read<SessionResult[]>(HISTORY) ?? []).filter((r) => r && r.sessionId && r.review);
 export function addHistory(r: SessionResult): SessionResult[] {
   r = { ...r, transcript: null, review: keepableReview(r.review) };

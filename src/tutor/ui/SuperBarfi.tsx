@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useLang, useT, mascotImg, Art } from "../../components/ui";
 import { Live3D } from "../../three/Live3D";
 import { TUTOR } from "../../i18n/tutor";
-import { fd } from "../../lib/text";
 import { isNative } from "../../lib/platform";
 import { useTutor } from "./useTutor";
 import { TutorSession } from "./TutorSession";
@@ -66,21 +65,6 @@ function TutorHome({ tutor, tt, premium }: { tutor: ReturnType<typeof useTutor>;
         {view.caps.stt === false && <p className="th-privacy">{tt.noStt}</p>}
       </section>
 
-      <section className="card th-history" aria-labelledby="th-hist">
-        <h2 id="th-hist">{tt.history}</h2>
-        {view.history.length === 0 ? <p className="muted">{tt.noHistory}</p> : (
-          <ul>
-            {view.history.slice(0, 6).map((r) => (
-              <li key={r.sessionId}>
-                <span className="th-h-date">{new Date(r.startedAt).toLocaleDateString(tt === TUTOR.ps ? "ps-AF" : "fa-AF", { month: "short", day: "numeric" })}</span>
-                <span className="th-h-level">{tt.levels[r.level]}</span>
-                <span className="th-h-words" dir="ltr">{r.review.vocab.slice(0, 3).map((v) => v.word).join(" · ")}</span>
-                <strong className="th-h-score">{tt.scoreN(fd(r.review.score))}</strong>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
       <p className="th-soon muted">{tt.teacherSoon}</p>
     </div>
   );

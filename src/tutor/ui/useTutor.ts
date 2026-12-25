@@ -8,8 +8,8 @@ import { tutorPlatform } from "../platform";
 import { lastStamp } from "../conversation";
 import { WRAP_UP_MS, offsetFrom, remainingMs } from "../timer";
 import {
-  ACTIVE_KEY, RATE_FOR, addHistory, clearActive, learnerTurns, loadActive, loadHistory, loadSettings, localReview,
-  recentWords, resumeDecision, saveActive, saveSettings, type TutorSettings,
+  ACTIVE_KEY, RATE_FOR, clearActive, learnerTurns, loadActive, loadSettings, localReview,
+  purgeSaved, resumeDecision, saveActive, saveSettings, type TutorSettings,
 } from "../session";
 import type { SpeechStack } from "../speech/select";
 import { SpeechError, type ActiveSession, type HearError, type Level, type Mood, type Review, type SessionResult, type TurnReply, type TutorProblem, type UiLang } from "../types";
@@ -47,7 +47,8 @@ export function useTutor(lang: UiLang) {
   const [caps, setCaps] = useState<TutorView["caps"]>({ stt: null, voice: null, configured: null, cloud: false });
   const [result, setResult] = useState<SessionResult | null>(null);
   const [saved, setSaved] = useState<TutorView["saved"]>("none");
-  const [history, setHistory] = useState<SessionResult[]>(() => (P.progress ? [] : loadHistory()));
+  const history: SessionResult[] = [];
+  useEffect(() => { purgeSaved(); }, []);
   const [, tick] = useState(0);
 
   const lipsync = useRef(new LipSync()).current;
@@ -82,7 +83,6 @@ export function useTutor(lang: UiLang) {
       sp?.controls.setMuted(settingsRef.current.muted);
       setCaps({ stt: sp?.inputMode === "voice", voice: !!sp && sp.voiceMode !== "none", configured: st.configured, cloud: sp?.voiceMode === "cloud" });
     })();
-    if (P.progress) void P.progress.history(10).then((h) => mounted.current && setHistory(h)).catch(() => {});
     const saved = loadActive();
     const d = resumeDecision(saved);
     if (saved && d !== "none") {
@@ -255,13 +255,12 @@ export function useTutor(lang: UiLang) {
     setSettings({ level, rate: RATE_FOR[level] });
     dispatch({ type: "START" });
     setResult(null); setSaved("none"); setNotice(null); setLast(null); setMood("happy");
-    const r = await P.api.start({ level, lang, recent: recentWords(history) });
+    const r = await P.api.start({ level, lang, recent: [] });
     if (!mounted.current) return;
     if (!r.ok) { dispatch({ type: "START_FAILED", problem: r.problem }); setNotice(r.problem); return; }
     const v = r.value;
     const offset = offsetFrom({ serverNow: v.serverNow, ...lastStamp });
     setActive({ sessionId: v.sessionId, token: v.token, startedAt: v.startedAt, deadline: v.deadline, offset, level, lang, history: [], notes: [], vocab: [], pronunciation: [], levelHint: null });
-    void P.progress?.open({ sessionId: v.sessionId, level }).catch(() => null);
     applyReply(v.reply);
     dispatch({ type: "STARTED" });
     void speak(v.reply.say);
@@ -317,18 +316,14 @@ export function useTutor(lang: UiLang) {
         sessionId: a.sessionId, status, level: a.level, startedAt: a.startedAt,
         endedAt: Math.min(a.deadline, Date.now() + a.offset), turns: learnerTurns(a.history),
         review: review ?? { ...localReview(a), summary: "" },
-        transcript: null, // no chat text is ever saved (owner rule) synced: false,
+        transcript: null, synced: false, // nothing of the call is ever saved (owner rule)
       };
       if (!live) return;
       clearActive(); activeRef.current = null;
       setResult(res); setSaved("local");
       dispatch({ type: "REVIEW_READY" });
-      if (P.progress) {
-        // saves on this device at once, and to the learner's account when signed in (retried later when offline)
-        const cloud = await P.progress.save(res).catch(() => false);
-        if (cloud && live) setSaved("cloud");
-        setHistory(await P.progress.history(10).catch(() => [res]));
-      } else setHistory(addHistory(res));
+      // Owner rule: the call's review is shown now, while this screen is open, and never saved (not on the device,
+      // not on the server).
       if (review?.suggestedLevel) setSettings({ level: review.suggestedLevel });
     })();
     return () => { live = false; };
