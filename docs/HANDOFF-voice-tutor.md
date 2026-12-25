@@ -1,7 +1,7 @@
 # Hand-off: Barfi AI Voice Tutor (Super Barfi tab)
 
 Keep this file current after every integration step. Anyone (another account, another developer) can resume from it.
-Last update: 2026-12-25 10:45 Asia/Kabul (lead/integrator).
+Last update: 2026-12-25 11:25 Asia/Kabul (lead/integrator).
 
 ## Where things are
 
@@ -18,7 +18,7 @@ Last update: 2026-12-25 10:45 Asia/Kabul (lead/integrator).
 | #105 `feat/voice-tutor-speech` | web STT/TTS, mic permission, audio playback, cloud voice client, selectSpeech() | merged |
 | #106 `feat/voice-tutor-qa` | test plan, Playwright e2e (tests/e2e), api handler tests | merged (phase 1); phase 2 pending |
 | #107 `feat/voice-tutor-backend` | api/tutor.ts, LLM chain (Groq → Cloudflare → Gonka → Gemini), api/stt.ts (Groq Whisper), migration 0019, progress service | merged |
-| `feat/voice-tutor-3d` (no PR number yet) | tutor 3D stage: viseme lip sync (drawn mouth atlas + jaw/lip morphs), blinks, expressions, still fallback | merged |
+| #108 `feat/voice-tutor-3d` | tutor 3D stage: viseme lip sync (drawn mouth atlas + jaw/lip morphs), blinks, expressions, still fallback | merged |
 
 ## Done on feat/voice-tutor
 
@@ -35,17 +35,47 @@ Last update: 2026-12-25 10:45 Asia/Kabul (lead/integrator).
   `api/_lib/tts/pronunciation.json` (final vowel-marker ه → zabar, real-/h/ exceptions, بَرفی override).
 * Offline-asset check ignores the SEO lessons' teaching example host `barfi.af` (Android CI was failing on main too).
 
+## Status 2026-12-25 11:25 (PRs #104–#108 all merged into feat/voice-tutor)
+
+* **explainTts**: the LLM returns `explainTts` (same Dari/Pashto text + short vowels, Barfi as بَرفی) used only for the
+  voice; the screen shows `explain`. If it differs in words from `explain` the server drops it (issue "explainTts differed").
+* **ElevenLabs explanation voice**: Barfi reads Dari/Pashto explanation lines with ElevenLabs (`eleven_v4_turbo`,
+  `/with-timestamps` → lip sync on the real audio); English stays on the device voice unless `TUTOR_TTS_PROVIDER=elevenlabs`.
+  No cloud voice for that language → explanation is screen-only.
+* **Pronunciation layer**: `api/_lib/tts/pronunciation.ts` + owner-editable `pronunciation.json` (overrides, keepFinalHeh,
+  final vowel-marker ه → zabar). Voice review sheet: `scripts/tts-review.mts` + `scripts/tts-review-phrases.json`
+  (60 phrases, 1,708 chars) → `docs/tts-review/manifest.json` (audio/ not committed). Owner sheet built:
+  Barfi-Voice-Review.zip (60 numbered mp3) + Barfi-Voice-Review.xlsx (No., Language, Text shown, Text sent to TTS, File,
+  OK?, Fix) — waiting for owner's marks.
+* **testids**: plan §2 hooks are on the screens (tutor-screen/data-phase, level-*, start/retry, timer, progress, mic/stop,
+  mic-on, mute, replay, transcript, text, send, explain, end, end-confirm, stage, review, offline/unconfigured/error/
+  mic-denied). QA harness commit 25cda26 cherry-picked (class-name fallbacks).
+* **Cloudflare token env name**: `CF_API_TOKEN` (with `CF_ACCOUNT_ID`, optional `CF_MODEL`).
+* **Fixes today**: review prompt now names the learner's language (two models wrote a Dari review in Pashto);
+  3D avatar sized to the stage height (on desktop the square canvas covered the line and the mic button — real bug,
+  found by e2e; 187c612).
+* **APK**: release APK from CI (Android debug APK workflow, release=true) of b4f9900, signed locally with the Barfi key:
+  0.19.0 / versionCode 1900 (same as the v0.19.0 release — bump before any real release), 31.4 MB (cap 35),
+  RECORD_AUDIO in manifest, BarfiVoice in dex, signer 68:77:0A…80:E5. Sandbox path
+  /workspace/work/apk/barfi-voice-tutor-preview.apk, sha256 9f9461055714be774ce4748864847d2f3ec594b100a44f07f5d98bb727d072d5.
+  Not published (no preview-release practice). Rebuild with the 187c612 CSS fix: CI run 51742875375.
+  Biggest parts: 3D faces 8.6 MB, Pyodide 6 MB, dex 3.1 MB, 5 character GLBs ~4 MB.
+* **Tests**: typecheck OK; web build OK; `npm test` 3929/3933 locally — the 4 failures are 5 s timeouts in
+  src/lib/derived.test.ts and lib.test.ts (pass with --testTimeout=120000; CI full suite green). dist secret scan clean.
+* **Live LLM (2026-12-25, 3 turns + 1 review each)**: Groq gpt-oss-20b ~0.35–0.5 s, OK English, weak Pashto
+  (wrong word in one explanation); Cloudflare llama-3.3-70b ~2.5–3.2 s turns / 4.7 s review, weakest (wrong Pashto
+  meaning, a Chinese word in a review, a turn without a question); GonkaBroker DeepSeek-V4-Flash 5–11 s turns, 36 s
+  review, best quality; Gonka.gg same model: 28 s or timeouts (queue) — unreliable today.
+* **e2e**: earlier run was slowed by a stale QA-worktree Playwright run sharing port 4317 (killed). Fresh run in progress.
+
 ## Left to do
 
-1. Client: speak Dari/Pashto explanation lines through the cloud voice (ElevenLabs) + LLM "TTS-only copy with
-   diacritics" field (`explainTts`) in prompts/schema — in progress.
-2. Review sheet of ~60 Dari/Pashto phrases rendered by ElevenLabs (zip + xlsx) for the owner — in progress.
-3. Remaining QA data-testids (plan §2) on the screens.
-4. QA phase 2: full e2e desktop + mobile (`tests/e2e`, `./run-bg.sh`), typecheck/test/build, secret scan of `dist`,
-   release APK size + RECORD_AUDIO check.
-5. APK: build in CI (Android debug APK workflow with `release=true` on `feat/voice-tutor`), sign locally, report size
-   (debug APK was 33.6 MB; cap ~35 MB).
-6. Owner: run `supabase/migrations/0019_tutor_sessions.sql` in the Supabase SQL editor (not run by us); set Vercel env.
+1. e2e desktop + mobile results on 187c612 → comment on PR #102 (known: perf FPS floor in SwiftShader; desktop
+   path popover offset is an existing non-tutor bug).
+2. Owner: mark the voice review sheet; fix rows go into `pronunciation.json`.
+3. Owner: run `supabase/migrations/0019_tutor_sessions.sql`; set Vercel env (names below).
+4. Real-device test of the APK (mic, SpeechRecognizer, TTS, lip sync, audio focus): not done by us.
+5. Native Pashto check of strings and pronunciation rules. Consider dropping Cloudflare lower in the chain for Dari/Pashto.
 
 ## Build / test
 
@@ -63,13 +93,12 @@ Signing: `docs/RELEASING.md` (keystore never in the repo).
 
 ## Vercel environment variable NAMES (values are set by the owner, never committed)
 
-LLM: `TUTOR_PROVIDERS` / `TUTOR_LLM_PROVIDER`, `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_STT_MODEL`, `CF_ACCOUNT_ID`, `CF_API_TOKEN`*,
+LLM: `TUTOR_PROVIDERS` / `TUTOR_LLM_PROVIDER`, `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_STT_MODEL`, `CF_ACCOUNT_ID`, `CF_API_TOKEN`,
 `CF_MODEL`, `GONKA_API_KEY`, `GONKA_BASE_URL`, `GONKA_MODEL`, `GONKA2_API_KEY`, `GONKA2_BASE_URL`, `GONKA2_MODEL`,
 `GEMINI_API_KEY`, `GEMINI_MODEL`. Session: `TUTOR_SESSION_SECRET`, `TUTOR_REQUIRE_SIGNIN`, `TUTOR_ALLOWED_ORIGINS`.
 Supabase (server): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`. Voice: `TUTOR_TTS_PROVIDER`,
-`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL`, `GOOGLE_TTS_API_KEY`, `GOOGLE_TTS_VOICE`,
+`ELEVENLABS_API_KEY`, `ELEVENLABS_ENABLED`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL`, `GOOGLE_TTS_API_KEY`, `GOOGLE_TTS_VOICE`,
 `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `AZURE_TTS_VOICE`. App (optional): `VITE_TUTOR_URL`.
-(*exact Cloudflare token name: see `docs/tutor-backend.md`.)
 
 ## Provider accounts that exist (names only)
 
