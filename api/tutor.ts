@@ -16,8 +16,8 @@
 // (+ Retry-After), 502 { error: "upstream" | "timeout" | "empty" }, 503 { error: "not-configured" | "auth-unavailable" }.
 //
 // Limits: per learner (Supabase token verified on the server) and per IP; guests get far fewer sessions.
-// Env: GONKA_API_KEY, GONKA_BASE_URL, GONKA_MODEL, GONKA_MAX_RPM, GEMINI_API_KEY, GEMINI_MODEL / TUTOR_GEMINI_MODEL,
-// TUTOR_PROVIDER (gonka | gemini), TUTOR_SESSION_SECRET, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_JWT_SECRET (optional),
+// Env (LLM chain, fastest first; see api/_lib/llm/router.ts): GROQ_*, CF_API_TOKEN + CF_ACCOUNT_ID + CF_MODEL, GONKA_* (gonka.gg),
+// GONKA2_* (gonkabroker), GEMINI_API_KEY; TUTOR_PROVIDERS / TUTOR_PROVIDER / TUTOR_HEDGE_MS / TUTOR_AUTO_ORDER; TUTOR_SESSION_SECRET, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_JWT_SECRET (optional),
 // TUTOR_REQUIRE_SIGNIN (1 = no guests), TUTOR_ALLOWED_ORIGINS, plus the optional TTS vars (api/_lib/tts.ts).
 import { randomUUID } from "node:crypto";
 import { logServerError } from "./_lib/errlog.js";
@@ -38,8 +38,8 @@ const limits = tutorLimits();
 const active = new ActiveSessions();
 const auth = new AuthVerifier();
 
-/** Time each action may spend on the model (Vercel Hobby stops a function at 60 s). */
-const BUDGET = { start: 25_000, turn: 22_000, review: 40_000 };
+/** Time each action may spend on the model, across every provider it falls back to (vercel.json gives the function 60 s). */
+const BUDGET = { start: 30_000, turn: 30_000, review: 45_000 };
 
 export default async function handler(req: Req, res: Res) {
   res.setHeader("Cache-Control", "no-store");

@@ -155,3 +155,28 @@ export const httpTutor = createHttpTutor({
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   now: () => Date.now(),
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// Optional server speech-to-text (api/stt.ts, Groq Whisper): only for devices without on-device recognition. The
+// recording is sent once for this utterance and never stored. Returns null when the server has no STT or is out of
+// quota, so the app offers typing instead.
+
+export const STT_URL = TUTOR_URL.replace(/tutor$/, "stt");
+
+export async function serverTranscribe(input: { token: string; audio: Blob; lang?: string }, d: Pick<HttpTutorDeps, "fetch" | "token" | "online"> = { fetch: (...a) => fetch(...a), token: supabaseToken, online: () => typeof navigator === "undefined" || navigator.onLine !== false }, url = STT_URL): Promise<{ text: string; confidence: number | null } | null> {
+  if (!d.online() || input.audio.size > 1_500_000 || input.audio.size < 1000) return null;
+  const bytes = new Uint8Array(await input.audio.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  try {
+    const t = await d.token().catch(() => null);
+    const r = await d.fetch(url, {
+      method: "POST", signal: AbortSignal.timeout(20_000),
+      headers: { "content-type": "application/json", accept: "application/json", ...(t ? { authorization: `Bearer ${t}` } : {}) },
+      body: JSON.stringify({ token: input.token, audio: btoa(bin), mime: input.audio.type || "audio/webm", lang: input.lang ?? "en" }),
+    });
+    if (!r.ok) return null;
+    const j = (await r.json()) as { text?: string; confidence?: number | null };
+    return typeof j.text === "string" ? { text: j.text, confidence: typeof j.confidence === "number" ? j.confidence : null } : null;
+  } catch { return null; }
+}
