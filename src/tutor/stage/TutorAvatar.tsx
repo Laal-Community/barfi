@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LipSyncService, Mood } from "../types";
 import { reducedMotion } from "../../lib/fx";
 import { capDpr } from "../../three/levels";
-import { hasWebGL, isLowEnd, loadGlb, watchVisible } from "../../three/support";
+import { hasWebGL, isIOS, isLowEnd, loadGlb, watchVisible } from "../../three/support";
 import { StillArt } from "../../three/Live3D";
 import { expressionForMood, EXPRESSIONS, type AvatarState, type Expression } from "./faceRig";
 import type { TutorSceneHandle } from "./tutorScene";
@@ -76,7 +76,7 @@ export function TutorAvatar({ state, mood, lipsync, className = "", label, onFal
       const { createTutorScene } = await import("./tutorScene");
       if (gone) return;
       // iPhones render fine with antialiasing; forcing low-end there gave jagged 'rippling' edges.
-      const lowEnd = isLowEnd();
+      const lowEnd = isLowEnd() && !isIOS(); // Safari reports few cores on every iPhone, which wrongly marked them low-end
       const h = await createTutorScene(el, glb, {
         dpr: lowEnd ? capDpr(window.devicePixelRatio, true) : Math.min(2, window.devicePixelRatio || 1), calm: reducedMotion(), lowEnd,
         onViseme: (v) => box.current?.setAttribute("data-viseme", v),
