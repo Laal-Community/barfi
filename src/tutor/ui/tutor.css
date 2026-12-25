@@ -64,6 +64,9 @@
 .ts-listening .ts-halo { background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--red) 22%, transparent), transparent 68%); }
 .ts-thinking .ts-halo { background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--tutor-accent-2) 26%, transparent), transparent 68%); }
 .ta-barfi, .ta-barfi .char-stage { position: relative; width: 100%; height: 100%; display: block; }
+/* The avatar is square (tutorAvatar.css): size it to the stage's height so it never spills over the line and the
+   mic below (on wide screens the square took the column's width, 568 px, and the canvas covered the mic). */
+.ts-stage .ta-barfi { width: min(100%, max(220px, min(42vh, 340px))); height: auto; aspect-ratio: 1; }
 .ts-mic-on { position: absolute; top: .4rem; inset-inline-start: .4rem; display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border-radius: var(--r-pill);
   background: var(--red); color: #fff; font-size: var(--fs-xs); font-weight: 900; box-shadow: 0 2px 0 var(--red-d); }
 .ts-mic-on i { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: tutor-blink 1s ease-in-out infinite; }

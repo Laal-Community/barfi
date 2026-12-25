@@ -18,10 +18,11 @@ test.describe("tutor network failures", () => {
     await context.setOffline(false);
     await app.evaluate(() => window.dispatchEvent(new Event("online")));
     const retry = ui.id("tutor-retry");
+    // the app's retry button starts the session itself (SuperBarfi: tutor-retry replaces tutor-start in phase error)
     if (await retry.isVisible().catch(() => false)) await retry.click();
-    await ui.start();
-    await ui.expectPhase(/speaking|ready/, 20_000);
-    expect(mock.count("start")).toBe(1);
+    else await ui.start();
+    await ui.expectPhase(/starting|speaking|ready/, 20_000);
+    await expect.poll(() => mock.count("start"), { timeout: 10_000 }).toBe(1);
   });
 
   test("offline mid-turn: learner keeps the turn, history kept, next turn works after reconnect", async ({ app, mock, context }) => {
