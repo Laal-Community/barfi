@@ -32,11 +32,12 @@ Super Barfi tab (src/screens/Shell.tsx -> src/tutor/ui/SuperBarfi.tsx)          
 
 Server (Vercel, Node):
   api/tutor.ts                      actions start | turn | review | tts, CORS, auth, limits   [Agent 7]
-  api/_lib/llm.ts                   LlmProvider: GonkaProvider (OpenAI-compatible), GeminiProvider [Agent 7]
+  api/_lib/llm/                     provider chain, fastest first: Groq, Cloudflare, Gonka.gg, GonkaBroker, Gemini [Agent 7]
   api/_lib/tutor/contract.ts        shared shapes (lead)
-  api/_lib/tutor/engine.ts          prompts, validation, output normalisation, session token     [Agent 7 (+2)]
+  api/_lib/tutor/                   levels, prompts, schemas, engine, session, validate, limits, auth, store [Agent 7 (+2)]
+  api/stt.ts                        optional Groq Whisper speech-to-text fallback (audio never stored) [Agent 7]
   api/_lib/tts.ts                   optional cloud voice slot (Google Cloud TTS w/ SSML marks, Azure)  [Agent 3 research, Agent 7 wiring]
-supabase/migrations/0018_voice_tutor.sql   tutor_sessions + RLS + tutor_start/tutor_finish RPCs (file only) [Agent 7]
+supabase/migrations/0019_tutor_sessions.sql  tutor_sessions + tutor_vocab + RLS + tutor_open/tutor_finish/tutor_purge (file only) [Agent 7]
 android/app/src/main/java/af/barfi/app/BarfiVoicePlugin.java + manifest RECORD_AUDIO          [Agent 6]
 ```
 
@@ -77,13 +78,20 @@ mouth textures (`VISEME_MOUTH`) plus head motion driven by `open`.
 
 ## Environment (server only, never `VITE_`)
 
+Full list, defaults and provider limits: `docs/tutor-backend.md`. In short:
+
 | Var | Purpose |
 |---|---|
-| `GONKA_API_KEY`, `GONKA_BASE_URL` (broker URL incl. `/v1`), `GONKA_MODEL` | Gonka via a broker / own gateway (OpenAI-compatible) |
-| `GEMINI_API_KEY`, `TUTOR_GEMINI_MODEL` / `GEMINI_MODEL` | Gemini (already used by the AI teacher) |
-| `TUTOR_LLM_PROVIDER` | `gonka` / `gemini`; unset = Gonka if configured else Gemini |
-| `TUTOR_SESSION_SECRET` | HMAC key for session tokens (falls back to a hash of the LLM key) |
-| `TUTOR_TTS_PROVIDER` + `GOOGLE_TTS_API_KEY`, `GOOGLE_TTS_VOICE` / `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `AZURE_TTS_VOICE` | optional cloud voice (off by default) |
+| `GROQ_API_KEY`, `GROQ_MODEL` (default `openai/gpt-oss-20b`) | 1st, fastest; small free quota |
+| `CF_ACCOUNT_ID`, `CF_API_TOKEN`, `CF_MODEL` (default `@cf/meta/llama-3.3-70b-instruct-fp8-fast`) | 2nd, Cloudflare Workers AI |
+| `GONKA_BASE_URL` (`https://api.proxy.gonka.gg/v1`), `GONKA_API_KEY`, `GONKA_MODEL` | 3rd, Gonka via Proxy by Gonka.gg |
+| `GONKA2_BASE_URL` (`https://proxy.gonkabroker.com/v1`), `GONKA2_API_KEY`, `GONKA2_MODEL` | 4th, Gonka via GonkaBroker (6 req/min per key) |
+| `GEMINI_API_KEY`, `TUTOR_GEMINI_MODEL` / `GEMINI_MODEL` | last, Gemini (the AI teacher's key) |
+| `TUTOR_PROVIDERS` (`groq,cloudflare,gonkagg,gonkabroker,gemini`), `TUTOR_PROVIDER`, `TUTOR_HEDGE_MS`, `TUTOR_AUTO_ORDER` | order and racing |
+| `TUTOR_SESSION_SECRET` | HMAC key for session tokens (set it; falls back to a hash of an LLM key) |
+| `SUPABASE_SERVICE_ROLE_KEY` (already set for error logs), optional `SUPABASE_JWT_SECRET` | DB-stamped sessions; local JWT check |
+| `TUTOR_REQUIRE_SIGNIN=1` | no guest sessions |
+| `TUTOR_TTS_PROVIDER` + `GOOGLE_TTS_*` / `AZURE_*` | optional cloud voice (off by default) |
 | `TUTOR_ALLOWED_ORIGINS` | extra CORS origins (the APK's `https://localhost` and the site are built in) |
 | app: `VITE_TUTOR_URL` | optional; web default `/api/tutor`, APK default `https://barfiaf.vercel.app/api/tutor` |
 

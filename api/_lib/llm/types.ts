@@ -62,7 +62,7 @@ export async function httpError(r: Response, provider: string): Promise<LlmError
   const detail = (await r.text().catch(() => "")).slice(0, 400);
   const ra = Number(r.headers.get("retry-after"));
   const retryAfterMs = Number.isFinite(ra) && ra > 0 ? Math.min(24 * 3600, ra) * 1000 : 0;
-  if (r.status === 402 || (r.status === 429 && /per day|daily|\bRPD\b|\bTPD\b|quota|insufficient|credit|exhausted/i.test(detail)))
+  if (r.status === 402 || (r.status === 429 && /per day|daily|\bRPD\b|\bTPD\b|quota|insufficient|credit|exhausted|neuron/i.test(detail)))
     return new LlmError("quota", `${provider} HTTP ${r.status} quota used up`, detail, provider, retryAfterMs);
   if (r.status === 429 || /rate_limit/i.test(detail)) return new LlmError("rate-limited", `${provider} HTTP ${r.status} rate limited`, detail, provider, retryAfterMs);
   if (r.status === 503 || r.status >= 500 || /model_unavailable|overloaded|unavailable/i.test(detail))

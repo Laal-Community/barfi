@@ -5,6 +5,7 @@
 //   Android app: BarfiVoice native plugin (SpeechRecognizer + TextToSpeech, src/tutor/platform/android.ts, Agent 6);
 //                the WebView's Web Speech is never used there.
 import { httpTutor } from "../conversation";
+import { tutorProgress } from "../progress";
 import { selectSpeech, type SpeechStack } from "../speech/select";
 import { unlockWebSpeech } from "../speech/synthesis";
 import { onNativeInterrupted, useNativeSpeech } from "./android";
@@ -32,7 +33,7 @@ export function tutorPlatform(): TutorPlatform {
     api: httpTutor,
     speech: (o) => selectSpeech({ native, api: httpTutor, ...o }),
     unlockAudio: (stack) => { stack?.playback.unlock(); if (!native) unlockWebSpeech(); },
-    progress: null,
+    progress: tutorProgress,
     onInterrupted: native ? onNativeInterrupted : () => () => {},
   };
   return cached;

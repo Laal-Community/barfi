@@ -7,7 +7,8 @@
 import { cloudEnabled, getSupabase } from "../lib/supabase";
 import type { Level, Review, SessionResult, TutorProgressService } from "./types";
 
-export const HISTORY_KEY = "barfi-tutor-history";
+/** Own key (session.ts keeps the screen's history under "barfi-tutor-history"); this one backs the cloud queue. */
+export const HISTORY_KEY = "barfi-tutor-results";
 export const PENDING_KEY = "barfi-tutor-pending";
 export const MAX_LOCAL = 50;
 
@@ -120,3 +121,9 @@ export const tutorProgress = createProgress({
   storage: typeof localStorage !== "undefined" ? localStorage : null,
   client: async () => (cloudEnabled ? ((await getSupabase()) as unknown as RpcClient | null) : null),
 });
+
+// Saves that failed (offline, signed out at the time) are retried when the connection comes back and shortly after start.
+if (typeof window !== "undefined" && cloudEnabled) {
+  window.addEventListener("online", () => { void tutorProgress.flush().catch(() => 0); });
+  setTimeout(() => { void tutorProgress.flush().catch(() => 0); }, 8000);
+}

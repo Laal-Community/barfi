@@ -19,7 +19,7 @@ export interface SessionClaims { sid: string; sub: string; lvl: Level; lang: UiL
 export function sessionSecret(env: Env): string | null {
   const own = (env.TUTOR_SESSION_SECRET ?? "").trim();
   if (own) return own;
-  const base = (env.GONKA_API_KEY ?? "").trim() || (env.GEMINI_API_KEY ?? "").trim();
+  const base = ["GONKA_API_KEY", "GROQ_API_KEY", "CF_API_TOKEN", "GONKA2_API_KEY", "GEMINI_API_KEY"].map((k) => (env[k] ?? "").trim()).find(Boolean);
   return base ? createHash("sha256").update(`barfi-tutor-session:${base}`).digest("hex") : null;
 }
 
