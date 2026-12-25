@@ -6,7 +6,7 @@ import path from "node:path";
 import { VISEMES } from "../types";
 import {
   BLINK_S, BlinkClock, EXPRESSIONS, FACE_LAYERS, LOOKS, MOUTH_SLOT, TUTOR_FACES, approach, expressionFor, expressionForMood,
-  headMotion, loopFor, morphInfluences, mouthMix,
+  headMotion, loopFor, morphInfluences, mouthMix, headScaleFor, ARM_CLIP_HEAD_SCALE,
 } from "./faceRig";
 
 const pub = (p: string) => path.join(__dirname, "..", "..", "..", "public", p);
@@ -129,5 +129,17 @@ describe("head motion", () => {
     expect(Math.abs(headMotion(3, "speaking", 1, true).yaw)).toBeLessThanOrEqual(Math.abs(headMotion(3, "speaking", 1).yaw) + 1e-9);
     expect(approach(0, 1, 1, 0.1)).toBeGreaterThan(0.99);
     expect(approach(0, 1, 0, 0.1)).toBe(0);
+  });
+});
+
+describe("head pose while the hands are up", () => {
+  it("scales the added head pose down only for clips that raise the hands", () => {
+    expect(headScaleFor("encourage_3")).toBe(ARM_CLIP_HEAD_SCALE);
+    expect(headScaleFor("cheer_1")).toBe(ARM_CLIP_HEAD_SCALE);
+    expect(headScaleFor("idle_2")).toBe(1);
+    expect(headScaleFor("think_1")).toBe(1);
+    expect(headScaleFor(null)).toBe(1);
+    expect(ARM_CLIP_HEAD_SCALE).toBeGreaterThan(0);
+    expect(ARM_CLIP_HEAD_SCALE).toBeLessThan(1);
   });
 });
