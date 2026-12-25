@@ -23,9 +23,10 @@ describe("files", () => {
   it("barfi.glb is the original mesh: no morph targets (the mouth is painted visemes)", () => {
     expect(gltf.meshes[0].primitives[0].targets ?? []).toHaveLength(0);
   });
-  it("has the Mixamo tutor clips", () => {
+  it("uses only Barfi's own hand-made clips (retargeted clips deformed the mesh)", () => {
     const clips = gltf.animations.map((a) => a.name);
-    for (const c of ["talk_1", "talk_2", "listen_1", "think_1", "happy_1", "idle_2"]) expect(clips).toContain(c);
+    for (const c of ["talk_1", "talk_2", "listen_1", "happy_1"]) expect(clips).not.toContain(c);
+    for (const c of ["encourage_1", "idle_1", "think_1"]) expect(clips).toContain(c);
   });
   it("has every clip family the tutor plays", () => {
     const clips = gltf.animations.map((a) => a.name);
@@ -64,8 +65,8 @@ describe("expressions", () => {
     for (const e of EXPRESSIONS) expect(LOOKS[e]).toBeTruthy();
   });
   it("body loop follows the state", () => {
-    expect(loopFor("speaking", LOOKS.neutral)).toBe("talk");
-    expect(loopFor("listening", LOOKS.listening)).toBe("listen");
+    expect(loopFor("speaking", LOOKS.neutral)).toBe("encourage");
+    expect(loopFor("listening", LOOKS.listening)).toBe("idle");
     expect(loopFor("thinking", LOOKS.thinking)).toBe("think");
     expect(loopFor("idle", LOOKS.happy)).toBe("idle");
   });

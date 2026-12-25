@@ -334,4 +334,4 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
 }
 
 /** Tests: names of the clip families the tutor uses (they must exist in barfi.glb). */
-export const TUTOR_CLIP_FAMILIES = [...new Set(["talk", "listen", "think", ...Object.values(LOOKS).flatMap((l) => [l.loop, ...(l.enter ? [l.enter] : [])])])];
+export const TUTOR_CLIP_FAMILIES = [...new Set(["encourage", "idle", "think", ...Object.values(LOOKS).flatMap((l) => [l.loop, ...(l.enter ? [l.enter] : [])])])];
