@@ -37,3 +37,12 @@ describe("what the Android app ships", () => {
     expect(problems).toEqual(expect.arrayContaining(["splash file missing", "splash chunk missing", "character 3D missing from the APK", "remote asset URL: https://cdn.example.com/x.glb"]));
   });
 });
+
+describe("teaching examples in lessons", () => {
+  it("ignores example hosts shown as code in lessons, still catches real remote assets", async () => {
+    const { remoteAssetUrls } = await import("./offlineAssets");
+    expect(remoteAssetUrls('"<img src=\\"https://barfi.af/logo.png\\">"')).toEqual([]);
+    expect(remoteAssetUrls("fetch('https://cdn.example.com/x.png')")).toHaveLength(1);
+    expect(remoteAssetUrls("fetch('https://barfiaf.vercel.app/3d/barfi.glb')")).toHaveLength(1);
+  });
+});

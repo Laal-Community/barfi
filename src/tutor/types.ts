@@ -118,7 +118,7 @@ export interface TutorConversationService {
   turn(input: TurnInput): Promise<Api<{ reply: TurnReply; serverNow: number; deadline: number }>>;
   review(input: { token: string; history: Turn[]; notes: Correction[] }): Promise<Api<{ review: Review }>>;
   /** Optional cloud voice; { ok:false, problem:"unavailable" } when the server has none. */
-  tts(input: { token: string; text: string; rate: number }): Promise<Api<{ mime: string; audio: string; words: TimedWord[] | null }>>;
+  tts(input: { token: string; text: string; rate: number }): Promise<Api<{ mime: string; audio: string; words: TimedWord[] | null; visemes?: VisemeKey[] | null }>>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

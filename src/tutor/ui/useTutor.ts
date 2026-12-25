@@ -11,6 +11,7 @@ import {
   ACTIVE_KEY, RATE_FOR, addHistory, clearActive, learnerTurns, loadActive, loadHistory, loadSettings, localReview, markSynced,
   recentWords, resumeDecision, saveActive, saveSettings, type TutorSettings,
 } from "../session";
+import type { SpeechStack } from "../speech/select";
 import { SpeechError, type ActiveSession, type HearError, type Level, type Mood, type Review, type SessionResult, type TurnReply, type TutorProblem, type UiLang } from "../types";
 
 export type Notice = TutorProblem | HearError | "no-stt" | "no-voice" | "interrupted" | "other-tab" | null;
@@ -60,6 +61,7 @@ export function useTutor(lang: UiLang) {
   const voice = useRef<{ stop(): void } | null>(null);
   const speakId = useRef(0);
   const mounted = useRef(true);
+  const stack = useRef<SpeechStack | null>(null);
 
   const setActive = (a: ActiveSession | null) => { activeRef.current = a; setActiveState(a); if (a) saveActive(a); };
   const setSettings = (patch: Partial<TutorSettings>) => setSettingsState((s) => { const n = { ...s, ...patch }; saveSettings(n); return n; });
@@ -73,9 +75,12 @@ export function useTutor(lang: UiLang) {
   useEffect(() => {
     mounted.current = true;
     void (async () => {
-      const [stt, dev, st] = await Promise.all([P.recognition.available(), P.deviceVoice.available(), P.api.status()]);
+      const st = await P.api.status();
+      const sp = await P.speech({ cloudAvailable: st.tts, preferCloud: settingsRef.current.cloudVoice, token: () => activeRef.current?.token ?? null }).catch(() => null);
       if (!mounted.current) return;
-      setCaps({ stt, voice: dev || st.tts, configured: st.configured, cloud: st.tts });
+      stack.current = sp;
+      sp?.controls.setMuted(settingsRef.current.muted);
+      setCaps({ stt: sp?.inputMode === "voice", voice: !!sp && sp.voiceMode !== "none", configured: st.configured, cloud: sp?.voiceMode === "cloud" });
     })();
     const saved = loadActive();
     const d = resumeDecision(saved);
@@ -107,19 +112,16 @@ export function useTutor(lang: UiLang) {
   }
 
   // ---- speaking
-  const speak = useCallback(async (text: string) => {
+  const speak = useCallback(async (text: string, replay = false) => {
     const id = ++speakId.current;
     const s = settingsRef.current;
     dispatch({ type: "SPEAK_START" });
     let outcome: "done" | "stopped" | "error" = "error";
-    if (!s.muted) {
-      const a = activeRef.current;
-      const voices = [...(s.cloudVoice && caps.cloud && a ? [P.cloudVoice(() => activeRef.current?.token ?? null)] : []), P.deviceVoice];
-      for (const v of voices) {
-        voice.current = v;
-        outcome = await v.speak(text, { rate: s.rate, lang: "en-US", lipsync });
-        if (outcome !== "error" || id !== speakId.current) break;
-      }
+    const v = stack.current?.voice;
+    if (!s.muted && v && stack.current?.voiceMode !== "none") {
+      voice.current = v;
+      const opts = { rate: s.rate, lang: "en-US", lipsync };
+      outcome = await (replay ? v.replay(opts) : v.speak(text, opts));
       if (outcome === "error" && id === speakId.current) setNotice("no-voice");
     } else {
       // muted: the line is on screen; give a moment to read it
@@ -130,7 +132,7 @@ export function useTutor(lang: UiLang) {
     voice.current = null;
     dispatch({ type: "SPEAK_END" });
     if (outcome === "done" && settingsRef.current.handsFree && caps.stt && remaining() > 3000) {
-      const perm = await P.recognition.permission();
+      const perm = await stack.current?.recognition.permission();
       if (perm === "granted" && id === speakId.current) void listen(true);
     }
   }, [caps.cloud, caps.stt]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -177,16 +179,18 @@ export function useTutor(lang: UiLang) {
   const listen = useCallback(async (auto = false) => {
     if (phaseRef.current !== "ready" && !(auto && phaseRef.current === "speaking")) return;
     if (!caps.stt) { setNotice("no-stt"); return; }
-    const perm = await P.recognition.permission();
+    const rec = stack.current?.recognition;
+    if (!rec) { setNotice("no-stt"); return; }
+    const perm = await rec.permission();
     if (perm !== "granted") {
       if (auto) return;
-      if (perm === "denied" || !(await P.recognition.requestPermission())) { setNotice("denied"); return; }
+      if (perm === "denied" || !(await rec.requestPermission())) { setNotice("denied"); return; }
     }
     if (phaseRef.current !== "ready") return;
     setNotice(null); setPartial("");
     dispatch({ type: "LISTEN" });
     setMood("neutral");
-    const l = P.recognition.listen({ lang: "en-US", onPartial: (t) => mounted.current && setPartial(t) });
+    const l = rec.listen({ lang: "en-US", onPartial: (t) => mounted.current && setPartial(t) });
     listening.current = l;
     try {
       const heard = await l.result;
@@ -208,6 +212,7 @@ export function useTutor(lang: UiLang) {
   // ---- start
   const start = useCallback(async (level: Level) => {
     if (loadActive() && resumeDecision(loadActive()) === "resume") { setNotice("other-tab"); return; }
+    P.unlockAudio(stack.current); // inside the tap: lets iOS/Safari play Barfi's voice later
     setSettings({ level, rate: RATE_FOR[level] });
     dispatch({ type: "START" });
     setResult(null); setSaved("none"); setNotice(null); setLast(null); setMood("happy");
@@ -223,11 +228,11 @@ export function useTutor(lang: UiLang) {
     void speak(v.reply.say);
   }, [lang, speak]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const replay = () => { if (phaseRef.current === "ready" && last) void speak(last.say); };
+  const replay = () => { if (phaseRef.current === "ready" && last) void speak(last.say, true); };
   const explain = (inLang: UiLang) => { if (phaseRef.current === "ready") void send("", { explainIn: inLang }); };
   const endEarly = () => dispatch({ type: "END_EARLY" });
   const reset = () => { dispatch({ type: "RESET" }); setResult(null); setNotice(null); };
-  const toggleMute = () => { const muted = !settingsRef.current.muted; setSettings({ muted }); if (muted && phaseRef.current === "speaking") { voice.current?.stop(); } };
+  const toggleMute = () => { const muted = !settingsRef.current.muted; setSettings({ muted }); stack.current?.controls.setMuted(muted); if (muted && phaseRef.current === "speaking") { voice.current?.stop(); } };
 
   // ---- the clock: re-render a few times a second; the time itself is always read from the deadline
   useEffect(() => {
