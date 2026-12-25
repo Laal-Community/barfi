@@ -113,7 +113,33 @@ export function useTutor(lang: UiLang) {
   }
 
   // ---- speaking
-  const speak = useCallback(async (text: string, replay = false) => {
+  /** Barfi reads a Dari/Pashto explanation with the cloud voice (ElevenLabs) when the server has one for that
+   *  language; otherwise the explanation stays on screen only (phones rarely have a Dari/Pashto voice). */
+  const noVoiceFor = useRef(new Set<string>());
+  const speakExplain = async (shown: string, tts: string | null | undefined, lang: UiLang, id: number): Promise<void> => {
+    const a = activeRef.current, sp = stack.current;
+    if (!a || !sp || noVoiceFor.current.has(lang) || settingsRef.current.muted) return;
+    const r = await P.api.tts({ token: a.token, text: tts || shown, rate: Math.min(1, settingsRef.current.rate), lang });
+    if (id !== speakId.current || !mounted.current) return;
+    if (!r.ok) { if (r.problem === "unavailable") noVoiceFor.current.add(lang); return; }
+    const bin = atob(r.value.audio);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: r.value.mime }));
+    try {
+      voice.current = sp.playback;
+      const playing = sp.playback.play(url);
+      await sp.playback.started();
+      if (id === speakId.current) {
+        lipsync.begin(tts || shown, 1, () => sp.playback.position());
+        if (r.value.visemes?.length) lipsync.setTimeline(r.value.visemes);
+        else if (r.value.words?.length) lipsync.setWords(r.value.words);
+      }
+      await playing;
+    } finally { lipsync.end(); URL.revokeObjectURL(url); }
+  };
+
+  const speak = useCallback(async (text: string, replay = false, explain?: { shown: string; tts?: string | null; lang: UiLang }) => {
     const id = ++speakId.current;
     const s = settingsRef.current;
     dispatch({ type: "SPEAK_START" });
@@ -124,6 +150,7 @@ export function useTutor(lang: UiLang) {
       const opts = { rate: s.rate, lang: "en-US", lipsync };
       outcome = await (replay ? v.replay(opts) : v.speak(text, opts));
       if (outcome === "error" && id === speakId.current) setNotice("no-voice");
+      if (outcome === "done" && explain && id === speakId.current) await speakExplain(explain.shown, explain.tts, explain.lang, id).catch(() => {});
     } else {
       // muted: the line is on screen; give a moment to read it
       await new Promise((r) => setTimeout(r, Math.min(4000, 800 + text.length * 25)));
@@ -173,8 +200,9 @@ export function useTutor(lang: UiLang) {
     refreshOffset(r.value.serverNow);
     applyReply(r.value.reply);
     dispatch({ type: "REPLY" });
-    void speak(r.value.reply.say);
-  }, [speak]); // eslint-disable-line react-hooks/exhaustive-deps
+    const rep = r.value.reply;
+    void speak(rep.say, false, rep.explain ? { shown: rep.explain, tts: rep.explainTts, lang: opts.explainIn ?? lang } : undefined);
+  }, [speak, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- listening (only from a tap, or right after Barfi when hands-free and the mic was already allowed)
   const listen = useCallback(async (auto = false) => {
