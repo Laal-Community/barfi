@@ -214,3 +214,18 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
   free-tier call, Live included; owner decision whether that is acceptable or a paid tier is needed.
 - **Not verified**: a real phone (Android WebView getUserMedia + AudioWorklet, iOS Safari), echo on loudspeaker,
   a quota-hit under real load. The Android build is unchanged (no APK made).
+
+## Streaming cloud voice for the recorded-turn flow (Dec 25 2026, PR #112, branch `feat/voice-tutor-tts`)
+* Problem: the reply text showed 1–5 s before Barfi spoke (the app waited for the whole MP3; Aura makes speech at
+  ~1.5x real time, so a 100-character reply took 4–5 s).
+* `POST /api/tutor {action:"tts", stream:true}` → `audio/pcm;rate=24000` raw 16-bit mono PCM piped as it is made
+  (`X-Tts-Provider: aura | elevenlabs`). Aura: Workers AI `encoding: linear16, container: none, sample_rate: 24000`.
+  ElevenLabs: `/stream?output_format=pcm_24000` (Free plan OK; never send `optimize_streaming_latency` with
+  `eleven_v3`/`eleven_v4*`, they answer 400). Google/Azure and old apps get the JSON answer as before.
+* App: `src/tutor/speech/stream.ts` (Web Audio via the Live call's `WebPlayer`, made in the Start tap; first sentence
+  and the rest requested together; explanation fetched while English plays; replay from memory). Lip sync reads
+  the audio (`LiveLipFeed`) into the same `LipSync`. `useTutor` keeps the thinking face until the first sample is
+  heard, then shows text + speaking together (2.5 s cap).
+* Measured on the preview (from the sandbox): first audio 0.3–0.6 s after the reply for en/fa/ps (was 4.3–5.2 s for
+  ~100-character English lines, 0.8–0.9 s for short Dari/Pashto); real Chromium on the preview: 0.37–0.45 s, text
+  within 5 ms of the voice (old build: text ~1 s before the voice on short replies).

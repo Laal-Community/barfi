@@ -125,7 +125,15 @@ export interface TutorConversationService {
   review(input: { token: string; history: Turn[]; notes: Correction[] }): Promise<Api<{ review: Review }>>;
   /** Optional cloud voice; { ok:false, problem:"unavailable" } when the server has none. */
   tts(input: { token: string; text: string; rate: number; lang?: "en" | UiLang }): Promise<Api<{ mime: string; audio: string; words: TimedWord[] | null; visemes?: VisemeKey[] | null }>>;
+  /** The cloud voice as a stream: raw PCM chunks as the server makes them (or the whole encoded line when that
+   *  voice can't stream). Aborting `signal` stops the download. */
+  ttsStream?(input: { token: string; text: string; rate: number; lang?: "en" | UiLang }, signal?: AbortSignal): Promise<Api<TtsStream>>;
 }
+
+/** What ttsStream gives: PCM chunks to play as they come, or one encoded line (MP3) to decode first. */
+export type TtsStream =
+  | { kind: "pcm"; rate: number; provider: string; chunks: AsyncIterable<Uint8Array> }
+  | { kind: "encoded"; mime: string; audio: string; words: TimedWord[] | null };
 
 // ---------------------------------------------------------------------------------------------------------------
 // Sessions and results (local record + Supabase public.tutor_sessions)

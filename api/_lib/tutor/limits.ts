@@ -25,13 +25,13 @@ const MIN = 60_000, HOUR = 60 * MIN;
 /** The tutor's limits. Signed-in learners are limited per learner AND per IP; guests per IP (and much tighter). */
 export function tutorLimits() {
   return {
-    ip: new RateLimiter(90, 10 * MIN),            // every POST from one IP (a school's shared IP stays well inside)
+    ip: new RateLimiter(240, 10 * MIN),           // every POST from one IP (a school's shared IP stays well inside)
     startUser: new RateLimiter(6, HOUR), startUserDay: new RateLimiter(15, 24 * HOUR),
     startGuest: new RateLimiter(2, HOUR), startGuestDay: new RateLimiter(4, 24 * HOUR),
     turn: new RateLimiter(40, 10 * MIN),          // a lively 5-minute session is ~15–25 turns
     perSession: new RateLimiter(45, 20 * MIN),
     review: new RateLimiter(8, HOUR),
-    tts: new RateLimiter(90, 10 * MIN),
+    tts: new RateLimiter(200, 10 * MIN),          // a reply is voiced in up to two parts (first sentence, then the rest) + its explanation
     live: new RateLimiter(6, 10 * MIN),           // Gemini Live tokens (one per call, plus a reconnect or two)
     intro: new RateLimiter(6, 10 * MIN),          // opening line when a Live call falls back before Barfi spoke
     chat: new RateLimiter(30, 10 * MIN),          // Text Barfi questions per IP (no session, no time limit; protects the free AI quota)

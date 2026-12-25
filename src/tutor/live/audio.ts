@@ -60,6 +60,16 @@ export class WebPlayer implements PlayerLike {
     src.onended = () => this.sources.delete(src);
     return at;
   }
+  /** Decodes a whole encoded line (MP3) to mono samples, for a voice that can't stream PCM. */
+  decode(bytes: Uint8Array): Promise<{ x: Float32Array; rate: number }> {
+    const ab = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    return new Promise((resolve, reject) => {
+      const ok = (b: AudioBuffer) => resolve({ x: b.getChannelData(0).slice(), rate: b.sampleRate });
+      // old Safari only has the callback form
+      const p = this.ctx.decodeAudioData(ab, ok, reject) as Promise<AudioBuffer> | undefined;
+      if (p && typeof p.then === "function") p.then(ok, reject);
+    });
+  }
   clock() { return this.ctx.currentTime; }
   endsAt() { return this.next; }
   flush() { for (const s of this.sources) { try { s.stop(); } catch { /* already ended */ } } this.sources.clear(); this.next = 0; }

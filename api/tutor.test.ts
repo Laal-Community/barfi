@@ -10,21 +10,22 @@ const gonka = (content: string) => json({ choices: [{ finish_reason: "stop", mes
 const gem = (text: string) => json({ candidates: [{ content: { parts: [{ text }] } }] });
 const TURN = (say: string, extra: Record<string, unknown> = {}) => JSON.stringify({ say, explain: null, correction: null, vocab: [], pronunciation: [], mood: "happy", levelHint: null, ...extra });
 
-interface Out { status: number; body: Record<string, unknown>; headers: Record<string, string> }
+interface Out { status: number; body: Record<string, unknown>; headers: Record<string, string>; bytes: number; chunks: number; ended: boolean }
 let ipN = 0;
 async function call(method: string, body?: unknown, headers: Record<string, string> = {}): Promise<Out> {
-  const out: Out = { status: 0, body: {}, headers: {} };
+  const out: Out = { status: 0, body: {}, headers: {}, bytes: 0, chunks: 0, ended: false };
   const res = {
     status(c: number) { out.status = c; return res; },
     setHeader(n: string, v: string) { out.headers[n.toLowerCase()] = v; },
     json(b: unknown) { out.body = b as Record<string, unknown>; },
-    end() { /* 204 */ },
+    write(c: Uint8Array) { out.bytes += c.length; out.chunks++; return true; },
+    end() { out.ended = true; },
   };
   await handler({ method, body, headers: { "x-forwarded-for": headers.ip ?? `10.0.0.${ipN}`, ...headers } }, res);
   return out;
 }
 
-let routes: { gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: () => Response; open: () => Response; live?: () => Response | Promise<Response> };
+let routes: { aura?: () => Response; gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: () => Response; open: () => Response; live?: () => Response | Promise<Response> };
 const fetchMock = vi.fn(async (url: string | URL | Request) => {
   const u = String(url);
   if (u.includes("/chat/completions")) return routes.gonka();
@@ -33,6 +34,7 @@ const fetchMock = vi.fn(async (url: string | URL | Request) => {
   if (u.endsWith("/auth/v1/user")) return routes.user();
   if (u.includes("/rpc/tutor_open")) return routes.open();
   if (u.includes("/rpc/log_client_error")) return json("logged");
+  if (u.includes("/ai/run/@cf/deepgram")) return routes.aura ? routes.aura() : new Response("no", { status: 500 });
   throw new Error(`unexpected fetch ${u}`);
 });
 
@@ -233,5 +235,32 @@ describe("Gemini Live call (primary) with recorded-turn fallback", () => {
     expect(intro.status).toBe(200);
     expect((intro.body.reply as { say: string }).say).toMatch(/Barfi/);
     expect((await call("POST", { action: "intro", token: "bad.token" })).status).toBe(401);
+  });
+});
+
+describe("tts streaming (stream: true)", () => {
+  const pcm = (...parts: number[]) => new ReadableStream<Uint8Array>({ start(c) { for (const n of parts) c.enqueue(new Uint8Array(n)); c.close(); } });
+  it("pipes raw 24 kHz PCM chunk by chunk with the provider header; without stream the JSON answer is unchanged", async () => {
+    vi.stubEnv("CF_ACCOUNT_ID", "acct"); vi.stubEnv("CF_API_TOKEN", "tok");
+    const s = await call("POST", { action: "start", level: "beginner", lang: "fa" });
+    routes.aura = () => new Response(pcm(4800, 4800, 1200), { status: 200 });
+    const r = await call("POST", { action: "tts", token: s.body.token, text: "Great job! Say it again.", rate: 1, lang: "en", stream: true }, { origin: "https://barfiaf.vercel.app" });
+    expect(r.status).toBe(200);
+    expect(r.headers["content-type"]).toBe("audio/pcm;rate=24000");
+    expect(r.headers["x-tts-provider"]).toBe("aura");
+    expect(r.headers["access-control-expose-headers"]).toBe("X-Tts-Provider");
+    expect(r).toMatchObject({ bytes: 10800, chunks: 3, ended: true });
+    // an old app without stream: still the JSON line (an MP3 from Aura)
+    const mp3 = new Uint8Array(6000); mp3.set([0xff, 0xfb, 0x30, 0x64]);
+    routes.aura = () => new Response(mp3, { status: 200 });
+    const j = await call("POST", { action: "tts", token: s.body.token, text: "Another line here.", rate: 1, lang: "en" });
+    expect(j.body).toMatchObject({ provider: "aura", mime: "audio/mpeg" });
+  });
+  it("no cloud voice for the language: 404 JSON, never a stream", async () => {
+    vi.stubEnv("CF_ACCOUNT_ID", "acct"); vi.stubEnv("CF_API_TOKEN", "tok");
+    const s = await call("POST", { action: "start", level: "beginner", lang: "fa" });
+    const r = await call("POST", { action: "tts", token: s.body.token, text: "سلام", rate: 1, lang: "fa", stream: true });
+    expect(r.status).toBe(404);
+    expect(r.body).toEqual({ error: "no-cloud-voice" });
   });
 });
