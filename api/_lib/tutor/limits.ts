@@ -32,6 +32,8 @@ export function tutorLimits() {
     perSession: new RateLimiter(45, 20 * MIN),
     review: new RateLimiter(8, HOUR),
     tts: new RateLimiter(90, 10 * MIN),
+    live: new RateLimiter(6, 10 * MIN),           // Gemini Live tokens (one per call, plus a reconnect or two)
+    intro: new RateLimiter(6, 10 * MIN),          // opening line when a Live call falls back before Barfi spoke
   };
 }
 export type TutorLimits = ReturnType<typeof tutorLimits>;

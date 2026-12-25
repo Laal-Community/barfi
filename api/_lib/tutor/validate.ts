@@ -28,13 +28,13 @@ export function readBody(body: unknown): Valid<Record<string, unknown>> {
   return { ok: true, value: b as Record<string, unknown> };
 }
 
-export interface StartInput { level: Level; lang: UiLang; name: string; recent: string[]; replace: boolean }
+export interface StartInput { level: Level; lang: UiLang; name: string; recent: string[]; replace: boolean; live: boolean }
 export function validateStart(b: Record<string, unknown>): Valid<StartInput> {
   if (b.level !== undefined && !LEVELS.includes(b.level as Level)) return { ok: false, status: 400, error: "bad-level" };
   // names are only letters, spaces, dots and dashes (it goes into the prompt)
   const name = clean(b.name, 40).replace(/[^\p{L}\p{M} .'-]/gu, "").trim();
   const recent = Array.isArray(b.recent) ? b.recent.slice(0, 8).map((x) => clean(x, 40).replace(/[^a-zA-Z '-]/g, "").trim()).filter(Boolean) : [];
-  return { ok: true, value: { level: asLevel(b.level), lang: asLang(b.lang), name, recent, replace: b.replace === true } };
+  return { ok: true, value: { level: asLevel(b.level), lang: asLang(b.lang), name, recent, replace: b.replace === true, live: b.live === true } };
 }
 
 export function cleanHistory(v: unknown): Turn[] {

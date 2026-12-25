@@ -12,6 +12,10 @@
 //   { action: "review" | "end", token, history, notes }
 //       → 200 { review, source: "model" | "fallback" }                        until deadline + 10 min
 //   { action: "tts", token, text, rate } → 200 { provider, mime, audio, words }  (404 when no cloud voice is configured)
+//   start with live: true → also { live: { token, model, url, startBy, expiresAt } } and reply: null when a Gemini Live
+//       token was minted (Barfi then opens the call over Live); live: null + a normal reply when it could not be.
+//   { action: "live", token } → 200 { live }    a fresh Live token for this session (reconnect)  429/503 { error: "live-quota" | "live-unavailable" }
+//   { action: "intro", token } → 200 { reply }  the opening line, when a Live call fell back before Barfi spoke
 // Errors: 400 bad input, 401 { error: "sign-in" | "bad-session" }, 413 too large, 429 { error: "rate-limited" | "busy" }
 // (+ Retry-After), 502 { error: "upstream" | "timeout" | "empty" }, 503 { error: "not-configured" | "auth-unavailable" }.
 //
@@ -25,6 +29,7 @@ import { LlmError, providerFromEnv } from "./_lib/llm/index.js";
 import { synthesize, ttsLanguages, type TtsLang } from "./_lib/tts.js";
 import { AuthVerifier } from "./_lib/tutor/auth.js";
 import { openSession } from "./_lib/tutor/store.js";
+import { LiveError, liveConfig, mintLiveToken, type LiveGrant } from "./_lib/tutor/live.js";
 import {
   ActiveSessions, REVIEW_GRACE_MS, SESSION_MS, TURN_GRACE_MS, allowedOrigin, checkSession, clientIp, readBody, runIntro,
   runReview, runTurn, sessionSecret, signSession, tutorLimits, validateReview, validateStart, validateTts, validateTurn,
@@ -58,7 +63,8 @@ export default async function handler(req: Req, res: Res) {
 
   const llm = providerFromEnv();
   const secret = sessionSecret(process.env);
-  if (req.method === "GET") return res.status(200).json({ configured: !!(llm && secret), tts: ttsLanguages().en, voices: ttsLanguages(), serverNow: Date.now() });
+  const lc = liveConfig(process.env);
+  if (req.method === "GET") return res.status(200).json({ configured: !!(llm && secret), tts: ttsLanguages().en, voices: ttsLanguages(), live: !!lc, serverNow: Date.now() });
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
   if (!llm || !secret) return res.status(503).json({ error: "not-configured" });
 
@@ -82,6 +88,18 @@ export default async function handler(req: Req, res: Res) {
   const key = user ? `u:${user}` : `ip:${ip}`;
   const now = Date.now();
 
+  /** A Live token, or null after logging only the kind of failure (never the token, never the learner). */
+  const mint = async (ctx: Parameters<typeof mintLiveToken>[1], endsAt: number): Promise<LiveGrant | null> => {
+    if (!lc) return null;
+    try { return await mintLiveToken(lc, ctx, endsAt); }
+    catch (e) {
+      const kind = e instanceof LiveError ? `${e.kind} ${e.message}` : "unknown";
+      console.error("Tutor live token failed", kind.slice(0, 120));
+      if (!(e instanceof LiveError) || e.kind !== "quota") await logServerError({ source: "api/tutor", message: `live token: ${kind}`.slice(0, 300) });
+      return null;
+    }
+  };
+
   const fail = async (e: unknown, where: string) => {
     const err = e instanceof LlmError ? e : null;
     if (err?.kind === "rate-limited") { res.setHeader("Retry-After", "10"); return res.status(429).json({ error: "busy" }); }
@@ -103,7 +121,11 @@ export default async function handler(req: Req, res: Res) {
           return res.status(429).json({ error: "rate-limited" });
 
         const sid = randomUUID();
-        const intro = await runIntro(llm, { ...v.value, sessionId: sid }, now + BUDGET.start);
+        // Live call first: the token is minted before the clock starts; Barfi's hello then comes over Live, so no
+        // LLM intro is needed. Any failure (quota, 429, unavailable, timeout) falls back to the recorded-turn intro.
+        const wantLive = v.value.live && !!lc;
+        const grant = wantLive && !over(limits.live, key, now) ? await mint({ level: v.value.level, lang: v.value.lang, name: v.value.name, sessionId: sid }, Date.now() + SESSION_MS) : null;
+        const intro = grant ? null : await runIntro(llm, { ...v.value, sessionId: sid }, now + BUDGET.start);
         // the clock starts when the opening line is ready, so model latency never eats the learner's five minutes
         let startedAt = Date.now(), deadline = startedAt + SESSION_MS;
         if (user) {
@@ -114,7 +136,7 @@ export default async function handler(req: Req, res: Res) {
         }
         active.open(key, sid, deadline);
         const token = signSession({ sid, sub: user ?? "", lvl: v.value.level, lang: v.value.lang, iat: startedAt, exp: deadline }, secret);
-        return res.status(200).json({ token, sessionId: sid, startedAt, deadline, serverNow: Date.now(), reply: intro.value });
+        return res.status(200).json({ token, sessionId: sid, startedAt, deadline, serverNow: Date.now(), reply: intro?.value ?? null, live: grant, liveWanted: wantLive });
       }
       case "turn": {
         const v = validateTurn(b);
@@ -150,6 +172,24 @@ export default async function handler(req: Req, res: Res) {
         const speech = await synthesize(v.value.text, v.value.rate, process.env, fetch, lang);
         if (!speech) return res.status(404).json({ error: "no-cloud-voice" });
         return res.status(200).json(speech);
+      }
+      case "live": {
+        if (typeof b.token !== "string" || !b.token) return res.status(400).json({ error: "no-session" });
+        const s = checkSession(b.token, secret, user, now, 0);
+        if (!s.ok) return res.status(s.status).json({ error: s.error, serverNow: now });
+        if (!lc) return res.status(503).json({ error: "live-unavailable" });
+        if (over(limits.live, key, now)) return res.status(429).json({ error: "live-quota" });
+        const grant = await mint({ level: s.claims.lvl, lang: s.claims.lang, sessionId: s.claims.sid }, s.claims.exp);
+        if (!grant) return res.status(503).json({ error: "live-unavailable" });
+        return res.status(200).json({ live: grant, serverNow: Date.now() });
+      }
+      case "intro": {
+        if (typeof b.token !== "string" || !b.token) return res.status(400).json({ error: "no-session" });
+        const s = checkSession(b.token, secret, user, now, 0);
+        if (!s.ok) return res.status(s.status).json({ error: s.error, serverNow: now });
+        if (over(limits.intro, key, now)) return res.status(429).json({ error: "rate-limited" });
+        const intro = await runIntro(llm, { level: s.claims.lvl, lang: s.claims.lang, name: "", recent: [], sessionId: s.claims.sid }, now + BUDGET.start);
+        return res.status(200).json({ reply: intro.value, serverNow: Date.now(), deadline: s.claims.exp });
       }
       default:
         return res.status(400).json({ error: "bad-action" });
