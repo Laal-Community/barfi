@@ -21,6 +21,8 @@ describe("TutorAvatar", () => {
     const box = el.querySelector(".tutor-avatar")!;
     expect(box.className).toContain("is-still");
     expect(box.getAttribute("data-state")).toBe("thinking");
+    expect(box.getAttribute("data-renderer")).toBe("fallback");
+    expect(box.getAttribute("data-testid")).toBe("tutor-stage");
     expect(box.getAttribute("data-expression")).toBe("confused");
     expect(el.querySelector("img")?.getAttribute("src")).toBe(tutorStill("thinking"));
     expect(el.querySelector("img")?.className).not.toMatch(/anim|bob|breathe|blink/);

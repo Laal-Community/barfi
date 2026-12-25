@@ -45,6 +45,7 @@ type Phase = "wait" | "3d" | "still";
 
 export function TutorAvatar({ state, mood, lipsync, className = "", label, onFallback }: TutorAvatarProps) {
   const host = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const handle = useRef<TutorSceneHandle | null>(null);
   const [phase, setPhase] = useState<Phase>(() => (hasWebGL() ? "wait" : "still"));
   const [showStill, setShowStill] = useState(false);
@@ -77,6 +78,7 @@ export function TutorAvatar({ state, mood, lipsync, className = "", label, onFal
       const lowEnd = isLowEnd() || isIOS();
       const h = await createTutorScene(el, glb, {
         dpr: capDpr(window.devicePixelRatio, lowEnd), calm: reducedMotion(), lowEnd,
+        onViseme: (v) => box.current?.setAttribute("data-viseme", v),
         onLost: () => {
           if (gone) return;
           if (++lost.current >= TUTOR_MAX_LOST) { setPhase("still"); fallback.current?.("lost"); }
@@ -99,7 +101,8 @@ export function TutorAvatar({ state, mood, lipsync, className = "", label, onFal
 
   const still = phase === "still" || (phase === "wait" && showStill);
   return (
-    <div className={`tutor-avatar is-${phase} ${className}`} data-state={state} data-expression={expression ?? ""} role="img" aria-label={label}>
+    <div ref={box} className={`tutor-avatar is-${phase} ${className}`} data-testid="tutor-stage" data-renderer={phase === "3d" ? "webgl" : phase === "still" ? "fallback" : "loading"}
+      data-state={state} data-expression={expression ?? ""} role="img" aria-label={label}>
       <div ref={host} className="tutor-avatar-stage" aria-hidden="true" />
       {still ? <StillArt className="tutor-avatar-still" src={tutorStill(state)} /> : null}
     </div>
