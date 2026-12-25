@@ -1,0 +1,175 @@
+// api/tutor.ts end to end with every outside call mocked (Gonka, Gemini, Supabase auth and tutor_open): the session
+// rules (server-stamped five minutes, owner-bound token, one live session), fallback between providers, limits,
+// validation and the error mapping the app relies on.
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import handler from "./tutor";
+
+const U = "00000000-0000-4000-8000-0000000000aa";
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+const gonka = (content: string) => json({ choices: [{ finish_reason: "stop", message: { content } }] });
+const gem = (text: string) => json({ candidates: [{ content: { parts: [{ text }] } }] });
+const TURN = (say: string, extra: Record<string, unknown> = {}) => JSON.stringify({ say, explain: null, correction: null, vocab: [], pronunciation: [], mood: "happy", levelHint: null, ...extra });
+
+interface Out { status: number; body: Record<string, unknown>; headers: Record<string, string> }
+let ipN = 0;
+async function call(method: string, body?: unknown, headers: Record<string, string> = {}): Promise<Out> {
+  const out: Out = { status: 0, body: {}, headers: {} };
+  const res = {
+    status(c: number) { out.status = c; return res; },
+    setHeader(n: string, v: string) { out.headers[n.toLowerCase()] = v; },
+    json(b: unknown) { out.body = b as Record<string, unknown>; },
+    end() { /* 204 */ },
+  };
+  await handler({ method, body, headers: { "x-forwarded-for": headers.ip ?? `10.0.0.${ipN}`, ...headers } }, res);
+  return out;
+}
+
+let routes: { gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: () => Response; open: () => Response };
+const fetchMock = vi.fn(async (url: string | URL | Request) => {
+  const u = String(url);
+  if (u.includes("/chat/completions")) return routes.gonka();
+  if (u.includes("generativelanguage")) return routes.gemini();
+  if (u.endsWith("/auth/v1/user")) return routes.user();
+  if (u.includes("/rpc/tutor_open")) return routes.open();
+  if (u.includes("/rpc/log_client_error")) return json("logged");
+  throw new Error(`unexpected fetch ${u}`);
+});
+
+beforeEach(() => {
+  ipN++;
+  vi.stubGlobal("fetch", fetchMock);
+  vi.stubEnv("GONKA_API_KEY", "gk"); vi.stubEnv("GONKA_BASE_URL", "https://proxy.gonkabroker.com/v1"); vi.stubEnv("GEMINI_API_KEY", "");
+  vi.stubEnv("TUTOR_SESSION_SECRET", "test-secret"); vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", ""); vi.stubEnv("SUPABASE_JWT_SECRET", "");
+  vi.stubEnv("TUTOR_PROVIDER", ""); vi.stubEnv("TUTOR_REQUIRE_SIGNIN", ""); vi.stubEnv("GONKA_MAX_RPM", "1000");
+  routes = { gonka: () => gonka(TURN("Hello! I am Barfi. What is your name?")), gemini: () => gem(TURN("Gemini here. How are you?")), user: () => json({ id: U }), open: () => json({ ok: true, id: "x", started_at: Date.now() - 2000, ends_at: Date.now() - 2000 + 300_000 }) };
+  fetchMock.mockClear();
+});
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+describe("GET and configuration", () => {
+  it("reports configured and the server time", async () => {
+    const r = await call("GET");
+    expect(r.body).toMatchObject({ configured: true, tts: false });
+    expect(Math.abs(Number(r.body.serverNow) - Date.now())).toBeLessThan(5000);
+  });
+  it("503 not-configured without any LLM key", async () => {
+    vi.stubEnv("GONKA_API_KEY", "");
+    expect((await call("POST", { action: "start" })).body).toEqual({ error: "not-configured" });
+  });
+  it("CORS only for allowed origins", async () => {
+    expect((await call("OPTIONS", undefined, { origin: "https://localhost" })).headers["access-control-allow-origin"]).toBe("https://localhost");
+    expect((await call("OPTIONS", undefined, { origin: "https://evil.example" })).headers["access-control-allow-origin"]).toBeUndefined();
+  });
+});
+
+describe("a guest session", () => {
+  it("start → turn → review", async () => {
+    const s = await call("POST", { action: "start", level: "beginner", lang: "fa" });
+    expect(s.status).toBe(200);
+    expect(Number(s.body.deadline) - Number(s.body.startedAt)).toBe(300_000);
+    expect((s.body.reply as { say: string }).say).toMatch(/Barfi/);
+    routes.gonka = () => gonka(TURN("Nice to meet you, Ali! Where are you from?", { correction: { said: "my name Ali", better: "My name is Ali.", why: "x", kind: "grammar" } }));
+    const t = await call("POST", { action: "turn", token: s.body.token, history: [{ role: "barfi", text: "What is your name?" }], text: "my name Ali", secondsLeft: 999 });
+    expect(t.status).toBe(200);
+    expect(t.body.reply).toMatchObject({ correction: { better: "My name is Ali." } });
+    expect(Number(t.body.secondsLeft)).toBeLessThanOrEqual(300);
+    routes.gonka = () => gonka(JSON.stringify({ summary: "خوب", wentWell: ["x"], corrections: [], vocab: [], pronunciation: [], nextPractice: "y", score: 66, suggestedLevel: "beginner" }));
+    const r = await call("POST", { action: "review", token: s.body.token, history: [{ role: "learner", text: "my name Ali" }], notes: [] });
+    expect(r.body).toMatchObject({ source: "model", review: { score: 66 } });
+  });
+  it("refuses a second live session from the same caller unless replace is asked", async () => {
+    const first = await call("POST", { action: "start" });
+    expect(first.status).toBe(200);
+    const second = await call("POST", { action: "start" });
+    expect(second).toMatchObject({ status: 409, body: { error: "active-session" } });
+    const replaced = await call("POST", { action: "start", replace: true });
+    expect(replaced.status).toBe(200);
+    // the replaced session's token is no longer answered
+    expect((await call("POST", { action: "turn", token: first.body.token, text: "hi" })).body.error).toBe("session-over");
+  });
+  it("refuses turns after the deadline + grace (server clock), but still writes the review", async () => {
+    const s = await call("POST", { action: "start" });
+    vi.useFakeTimers({ now: Number(s.body.deadline) + 16_000, toFake: ["Date"] });
+    const t = await call("POST", { action: "turn", token: s.body.token, text: "hello", secondsLeft: 100 });
+    expect(t).toMatchObject({ status: 410, body: { error: "session-over" } });
+    routes.gonka = () => gonka("not json at all");
+    const r = await call("POST", { action: "end", token: s.body.token, history: [{ role: "learner", text: "hello there" }], notes: [] });
+    expect(r.status).toBe(200);
+    expect(r.body.source).toBe("fallback");
+  });
+  it("rejects forged and foreign tokens", async () => {
+    expect((await call("POST", { action: "turn", token: "abc.def", text: "hi" })).status).toBe(401);
+    const s = await call("POST", { action: "start" });
+    vi.stubEnv("TUTOR_SESSION_SECRET", "other");
+    expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" })).status).toBe(401);
+  });
+  it("guests get only two sessions an hour", async () => {
+    const ip = "10.9.9.9";
+    expect((await call("POST", { action: "start", replace: true }, { ip })).status).toBe(200);
+    expect((await call("POST", { action: "start", replace: true }, { ip })).status).toBe(200);
+    const r = await call("POST", { action: "start", replace: true }, { ip });
+    expect(r.status).toBe(429);
+    expect(Number(r.headers["retry-after"])).toBeGreaterThan(0);
+  });
+  it("TUTOR_REQUIRE_SIGNIN=1 turns guests away", async () => {
+    vi.stubEnv("TUTOR_REQUIRE_SIGNIN", "1");
+    expect((await call("POST", { action: "start" })).body).toEqual({ error: "sign-in" });
+  });
+});
+
+describe("a signed-in learner", () => {
+  const auth = { authorization: "Bearer learner-token" };
+  it("the session is opened in the database with its clock, and the token only works for this learner", async () => {
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_x");
+    const dbStart = Date.now() - 2000;
+    routes.open = () => json({ ok: true, id: "x", started_at: dbStart, ends_at: dbStart + 300_000 });
+    const s = await call("POST", { action: "start", level: "intermediate" }, { ...auth, ip: "10.1.1.1" });
+    expect(s.status).toBe(200);
+    expect(s.body.startedAt).toBe(dbStart);
+    // a guest (or someone else) holding the token is refused
+    expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" }, { ip: "10.1.1.2" })).status).toBe(401);
+    expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" }, { ...auth, ip: "10.1.1.3" })).status).toBe(200);
+  });
+  it("409 when the database already has a live session (another device)", async () => {
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_x");
+    routes.user = () => json({ id: "00000000-0000-4000-8000-0000000000bb" });
+    routes.open = () => json({ ok: false, conflict: true, id: "y", ends_at: Date.now() + 100_000 });
+    const s = await call("POST", { action: "start" }, { authorization: "Bearer other-token" });
+    expect(s).toMatchObject({ status: 409, body: { error: "active-session" } });
+  });
+  it("an invalid sign-in token is refused (the app refreshes it)", async () => {
+    routes.user = () => json({ msg: "bad jwt" }, 401);
+    expect((await call("POST", { action: "start" }, { authorization: "Bearer expired-token" })).body).toEqual({ error: "sign-in" });
+  });
+});
+
+describe("providers", () => {
+  it("falls back from Gonka (429, free key) to Gemini", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "gem");
+    routes.gonka = () => json({ error: { type: "rate_limit_error" } }, 429);
+    const s = await call("POST", { action: "start" });
+    expect(s.status).toBe(200);
+    expect((s.body.reply as { say: string }).say).toMatch(/Gemini/);
+  });
+  it("busy (429 + Retry-After) when the only provider is rate limited", async () => {
+    vi.stubEnv("GONKA_MODEL", "only-gonka");
+    routes.gonka = () => json({ error: { type: "rate_limit_error" } }, 429);
+    const r = await call("POST", { action: "start" });
+    expect(r).toMatchObject({ status: 429, body: { error: "busy" } });
+    expect(r.headers["retry-after"]).toBe("10");
+  });
+  it("502 upstream on a provider outage", async () => {
+    vi.stubEnv("GONKA_MODEL", "down-model");
+    routes.gonka = () => json({ error: { code: "model_unavailable" } }, 503);
+    expect((await call("POST", { action: "start" })).body).toEqual({ error: "upstream" });
+  });
+});
+
+describe("validation", () => {
+  it("bad JSON, bad action, oversized body", async () => {
+    expect((await call("POST", "{oops")).body).toEqual({ error: "bad-json" });
+    expect((await call("POST", { action: "hack" })).body).toEqual({ error: "bad-action" });
+    expect((await call("POST", JSON.stringify({ action: "turn", text: "x".repeat(70_000) }))).status).toBe(413);
+    expect((await call("POST", { action: "start", level: "expert" })).body).toEqual({ error: "bad-level" });
+  });
+});

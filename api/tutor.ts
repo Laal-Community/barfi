@@ -1,68 +1,50 @@
 // Barfi voice tutor: a Vercel serverless function (Node runtime). The app talks; this asks the configured LLM
-// (Gonka or Gemini, api/_lib/llm.ts) and, when configured, a cloud voice (api/_lib/tts.ts). All keys stay here.
+// (Gonka and/or Gemini, api/_lib/llm/) with Barfi's teaching prompts (api/_lib/tutor/) and, when configured, a cloud
+// voice (api/_lib/tts.ts). All keys stay here; no audio is ever sent to or stored by this function.
 //
-// GET  /api/tutor                         → { configured, tts, serverNow }
-// POST /api/tutor { action: "start", level, lang, name?, recent? }
-//        → { token, sessionId, startedAt, deadline, serverNow, reply }        (the server starts the 5-minute clock)
-// POST /api/tutor { action: "turn", token, history, text, confidence?, alternatives?, explainIn?, secondsLeft }
-//        → { reply, serverNow, deadline }                                     (refused with 410 after the deadline)
-// POST /api/tutor { action: "review", token, history, notes }  → { review }
-// POST /api/tutor { action: "tts", token, text, rate }         → { provider, mime, audio, words }   (optional)
+// GET  /api/tutor → { configured, tts, serverNow }
+// POST /api/tutor  (JSON, ≤ 64 KB; Authorization: Bearer <Supabase access token> when signed in)
+//   { action: "start", level, lang, name?, recent?, replace? }
+//       → 200 { token, sessionId, startedAt, deadline, serverNow, reply }     the server starts the 5-minute clock
+//       → 409 { error: "active-session", deadline }                           a live session exists (replace: true ends it)
+//   { action: "turn", token, history, text, confidence?, alternatives?, explainIn?, secondsLeft }
+//       → 200 { reply, serverNow, deadline, secondsLeft }                     410 { error: "session-over" } after deadline + 15 s
+//   { action: "review" | "end", token, history, notes }
+//       → 200 { review, source: "model" | "fallback" }                        until deadline + 10 min
+//   { action: "tts", token, text, rate } → 200 { provider, mime, audio, words }  (404 when no cloud voice is configured)
+// Errors: 400 bad input, 401 { error: "sign-in" | "bad-session" }, 413 too large, 429 { error: "rate-limited" | "busy" }
+// (+ Retry-After), 502 { error: "upstream" | "timeout" | "empty" }, 503 { error: "not-configured" | "auth-unavailable" }.
 //
-// Speech recognition and the device voice run on the phone or in the browser; no audio is ever sent here (the
-// optional cloud voice sends Barfi's TEXT and returns audio). Requests are validated and rate limited per learner
-// (a Supabase sign-in token, verified with Supabase) or per IP for guests.
+// Limits: per learner (Supabase token verified on the server) and per IP; guests get far fewer sessions.
+// Env (LLM chain, fastest first; see api/_lib/llm/router.ts): GROQ_*, CF_API_TOKEN + CF_ACCOUNT_ID + CF_MODEL, GONKA_* (gonka.gg),
+// GONKA2_* (gonkabroker), GEMINI_API_KEY; TUTOR_PROVIDERS / TUTOR_PROVIDER / TUTOR_HEDGE_MS / TUTOR_AUTO_ORDER; TUTOR_SESSION_SECRET, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_JWT_SECRET (optional),
+// TUTOR_REQUIRE_SIGNIN (1 = no guests), TUTOR_ALLOWED_ORIGINS, plus the optional TTS vars (api/_lib/tts.ts).
 import { randomUUID } from "node:crypto";
 import { logServerError } from "./_lib/errlog.js";
-import { LlmError, extractJson, providerFromEnv, type LlmMessage } from "./_lib/llm.js";
+import { LlmError, providerFromEnv } from "./_lib/llm/index.js";
 import { synthesize, ttsProviderFromEnv } from "./_lib/tts.js";
+import { AuthVerifier } from "./_lib/tutor/auth.js";
+import { openSession } from "./_lib/tutor/store.js";
 import {
-  RateLimiter, REVIEW_GRACE_MS, SESSION_MS, TURN_GRACE_MS, allowedOrigin, introUserPrompt, normalizeReview, normalizeTurn,
-  reviewSystemPrompt, reviewUserPrompt, sessionSecret, signSession, tutorSystemPrompt, turnUserPrompt, validateReview,
-  validateStart, validateTts, validateTurn, verifySession, type Turn,
+  ActiveSessions, REVIEW_GRACE_MS, SESSION_MS, TURN_GRACE_MS, allowedOrigin, checkSession, clientIp, readBody, runIntro,
+  runReview, runTurn, sessionSecret, signSession, tutorLimits, validateReview, validateStart, validateTts, validateTurn,
+  type RateLimiter,
 } from "./_lib/tutor/engine.js";
 
 interface Req { method?: string; body?: unknown; headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } }
 interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(): void }
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "https://nrtferunhimpklnshqtk.supabase.co").replace(/\/+$/, "");
-// The publishable (anon) key is public by design (it is in the app); it is only used to ask Supabase who a token belongs to.
-const SUPABASE_ANON = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_NxP3PFzkU3rDscgK2og90Q_lsBfdOXa";
+const limits = tutorLimits();
+const active = new ActiveSessions();
+const auth = new AuthVerifier();
 
-const limits = {
-  startUser: new RateLimiter(8, 60 * 60_000), startDay: new RateLimiter(20, 24 * 60 * 60_000), startGuest: new RateLimiter(4, 60 * 60_000),
-  turn: new RateLimiter(45, 10 * 60_000), perSession: new RateLimiter(70, SESSION_MS + REVIEW_GRACE_MS),
-  review: new RateLimiter(10, 60 * 60_000), tts: new RateLimiter(90, 10 * 60_000),
-};
-
-// Who a Supabase access token belongs to (cached a few minutes so each turn does not ask again).
-const who = new Map<string, { id: string | null; until: number }>();
-async function userOf(req: Req): Promise<string | null> {
-  const h = req.headers.authorization;
-  const auth = Array.isArray(h) ? h[0] : h;
-  const token = auth?.startsWith("Bearer ") ? auth.slice(7).trim() : "";
-  if (!token || token.length > 4000) return null;
-  const now = Date.now();
-  const hit = who.get(token);
-  if (hit && hit.until > now) return hit.id;
-  let id: string | null = null;
-  try {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 2500);
-    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON, authorization: `Bearer ${token}` }, signal: ctl.signal });
-    clearTimeout(t);
-    if (r.ok) id = ((await r.json()) as { id?: string }).id ?? null;
-  } catch { /* treat as a guest */ }
-  who.set(token, { id, until: now + 5 * 60_000 });
-  if (who.size > 5000) for (const [k, v] of who) if (v.until <= now) who.delete(k);
-  return id;
-}
-
-const toMessages = (history: Turn[]): LlmMessage[] => history.map((t) => ({ role: t.role === "barfi" ? "assistant" : "user", content: t.text }));
+/** Time each action may spend on the model, across every provider it falls back to (vercel.json gives the function 60 s). */
+const BUDGET = { start: 30_000, turn: 30_000, review: 45_000 };
 
 export default async function handler(req: Req, res: Res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   const o = req.headers.origin;
   const origin = allowedOrigin(Array.isArray(o) ? o[0] : o, process.env);
   if (origin) {
@@ -80,72 +62,90 @@ export default async function handler(req: Req, res: Res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
   if (!llm || !secret) return res.status(503).json({ error: "not-configured" });
 
-  let body: unknown = req.body;
-  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json({ error: "bad-json" }); } }
-  if (!body || typeof body !== "object" || Array.isArray(body)) return res.status(400).json({ error: "bad-body" });
-  const b = body as Record<string, unknown>;
+  const ip = clientIp(req.headers, req.socket?.remoteAddress);
+  const over = (l: RateLimiter, key: string, now: number) => {
+    if (!l.limited(key, now)) return false;
+    res.setHeader("Retry-After", String(Math.max(1, l.retryAfter(key, now))));
+    return true;
+  };
+  if (over(limits.ip, ip, Date.now())) return res.status(429).json({ error: "rate-limited" });
 
-  const fwd = req.headers["x-forwarded-for"];
-  const ip = (Array.isArray(fwd) ? fwd[0] : fwd ?? "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
-  const user = await userOf(req);
+  const body = readBody(req.body);
+  if (!body.ok) return res.status(body.status).json({ error: body.error });
+  const b = body.value;
+
+  const caller = await auth.caller(req.headers.authorization);
+  if (caller.kind === "invalid") return res.status(401).json({ error: "sign-in" });
+  if (caller.kind === "unavailable") return res.status(503).json({ error: "auth-unavailable" });
+  const user = caller.kind === "user" ? caller.id : null;
+  if (!user && process.env.TUTOR_REQUIRE_SIGNIN === "1") return res.status(401).json({ error: "sign-in" });
   const key = user ? `u:${user}` : `ip:${ip}`;
   const now = Date.now();
 
   const fail = async (e: unknown, where: string) => {
-    if (e instanceof LlmError && e.kind === "rate-limited") return res.status(429).json({ error: "busy" });
-    const msg = e instanceof Error ? e.message : String(e);
+    const err = e instanceof LlmError ? e : null;
+    if (err?.kind === "rate-limited") { res.setHeader("Retry-After", "10"); return res.status(429).json({ error: "busy" }); }
+    // only what failed and where; never the learner's words or the model's answer
+    const msg = (err ? `${err.provider || "llm"} ${err.kind}: ${err.message}` : e instanceof Error ? `${e.name}: ${e.message}` : String(e)).slice(0, 300);
     console.error("Tutor failed", where, msg);
-    await logServerError({ source: "api/tutor", message: `${where}: ${msg}`.slice(0, 400), stack: e instanceof LlmError ? e.detail : null });
-    return res.status(502).json({ error: e instanceof LlmError && e.kind === "timeout" ? "timeout" : "upstream" });
+    await logServerError({ source: "api/tutor", message: `${where}: ${msg}`, stack: err && err.kind !== "empty" ? err.detail.slice(0, 300) : null });
+    return res.status(502).json({ error: err?.kind === "timeout" ? "timeout" : err?.kind === "empty" ? "empty" : "upstream" });
   };
 
   try {
     switch (b.action) {
       case "start": {
-        if ((user ? limits.startUser : limits.startGuest).limited(key, now) || limits.startDay.limited(key, now)) return res.status(429).json({ error: "rate-limited" });
         const v = validateStart(b);
         if (!v.ok) return res.status(v.status).json({ error: v.error });
-        const ai = await llm.chat({ system: tutorSystemPrompt(v.value.level, v.value.lang, v.value.name), messages: [{ role: "user", content: introUserPrompt(v.value) }], json: true, temperature: 0.8 });
-        const reply = normalizeTurn(extractJson(ai.text), ai.text);
-        if (!reply) return res.status(502).json({ error: "empty" });
+        const live = active.blocking(key, now);
+        if (live && !v.value.replace) return res.status(409).json({ error: "active-session", deadline: live.exp, serverNow: now });
+        if (user ? over(limits.startUser, key, now) || over(limits.startUserDay, key, now) : over(limits.startGuest, key, now) || over(limits.startGuestDay, key, now))
+          return res.status(429).json({ error: "rate-limited" });
+
+        const sid = randomUUID();
+        const intro = await runIntro(llm, { ...v.value, sessionId: sid }, now + BUDGET.start);
         // the clock starts when the opening line is ready, so model latency never eats the learner's five minutes
-        const startedAt = Date.now();
-        const claims = { sid: randomUUID(), sub: user ?? "", lvl: v.value.level, lang: v.value.lang, iat: startedAt, exp: startedAt + SESSION_MS };
-        return res.status(200).json({ token: signSession(claims, secret), sessionId: claims.sid, startedAt, deadline: claims.exp, serverNow: Date.now(), reply });
+        let startedAt = Date.now(), deadline = startedAt + SESSION_MS;
+        if (user) {
+          const db = await openSession(user, sid, v.value.level, v.value.replace);
+          if (db.kind === "conflict") return res.status(409).json({ error: "active-session", deadline: db.endsAt || null, serverNow: Date.now() });
+          if (db.kind === "opened") { startedAt = db.startedAt; deadline = db.endsAt; }
+          if (db.kind === "error") await logServerError({ source: "api/tutor", message: `tutor_open failed: ${db.detail}`.slice(0, 300) });
+        }
+        active.open(key, sid, deadline);
+        const token = signSession({ sid, sub: user ?? "", lvl: v.value.level, lang: v.value.lang, iat: startedAt, exp: deadline }, secret);
+        return res.status(200).json({ token, sessionId: sid, startedAt, deadline, serverNow: Date.now(), reply: intro.value });
       }
       case "turn": {
         const v = validateTurn(b);
         if (!v.ok) return res.status(v.status).json({ error: v.error });
-        const s = verifySession(v.value.token, secret);
-        if (!s || (s.sub && s.sub !== (user ?? ""))) return res.status(401).json({ error: "bad-session" });
-        if (now > s.exp + TURN_GRACE_MS) return res.status(410).json({ error: "session-over", serverNow: now, deadline: s.exp });
-        if (limits.turn.limited(key, now) || limits.perSession.limited(s.sid, now)) return res.status(429).json({ error: "rate-limited" });
-        const secondsLeft = Math.max(0, (s.exp - now) / 1000);
-        const messages = [...toMessages(v.value.history), { role: "user" as const, content: turnUserPrompt({ ...v.value, secondsLeft }) }];
-        const ai = await llm.chat({ system: tutorSystemPrompt(s.lvl, s.lang), messages, json: true, temperature: 0.75 });
-        const reply = normalizeTurn(extractJson(ai.text), ai.text);
-        if (!reply) return res.status(502).json({ error: "empty" });
-        return res.status(200).json({ reply, serverNow: Date.now(), deadline: s.exp });
+        const s = checkSession(v.value.token, secret, user, now, TURN_GRACE_MS);
+        if (!s.ok) return res.status(s.status).json({ error: s.error, serverNow: now });
+        if (active.replaced(key, s.claims.sid, now)) return res.status(410).json({ error: "session-over", serverNow: now });
+        if (over(limits.turn, key, now) || over(limits.perSession, s.claims.sid, now)) return res.status(429).json({ error: "rate-limited" });
+        const secondsLeft = Math.max(0, (s.claims.exp - now) / 1000);
+        const r = await runTurn(llm, { ...v.value, level: s.claims.lvl, lang: s.claims.lang, sessionId: s.claims.sid, secondsLeft }, now + BUDGET.turn);
+        return res.status(200).json({ reply: r.value, serverNow: Date.now(), deadline: s.claims.exp, secondsLeft: Math.max(0, (s.claims.exp - Date.now()) / 1000) });
       }
-      case "review": {
+      case "review":
+      case "end": {
         const v = validateReview(b);
         if (!v.ok) return res.status(v.status).json({ error: v.error });
-        const s = verifySession(v.value.token, secret);
-        if (!s || (s.sub && s.sub !== (user ?? ""))) return res.status(401).json({ error: "bad-session" });
-        if (now > s.exp + REVIEW_GRACE_MS) return res.status(410).json({ error: "session-over" });
-        if (limits.review.limited(key, now)) return res.status(429).json({ error: "rate-limited" });
-        const ai = await llm.chat({ system: reviewSystemPrompt(s.lvl, s.lang), messages: [{ role: "user", content: reviewUserPrompt(v.value) }], json: true, temperature: 0.4, maxTokens: 1400 });
-        const review = normalizeReview(extractJson(ai.text), s.lvl);
-        if (!review) return res.status(502).json({ error: "empty" });
-        return res.status(200).json({ review });
+        const s = checkSession(v.value.token, secret, user, now, REVIEW_GRACE_MS);
+        if (!s.ok) return res.status(s.status).json({ error: s.error, serverNow: now });
+        if (over(limits.review, key, now)) return res.status(429).json({ error: "rate-limited" });
+        active.close(key, s.claims.sid);
+        const r = await runReview(llm, { level: s.claims.lvl, lang: s.claims.lang, history: v.value.history, notes: v.value.notes }, now + BUDGET.review);
+        if (r.error) await logServerError({ source: "api/tutor", message: `review fell back: ${r.error}`.slice(0, 300) });
+        return res.status(200).json({ review: r.review, source: r.source });
       }
       case "tts": {
         if (!ttsProviderFromEnv()) return res.status(404).json({ error: "no-cloud-voice" });
-        const s = verifySession(b.token, secret);
-        if (!s || now > s.exp + TURN_GRACE_MS) return res.status(401).json({ error: "bad-session" });
-        if (limits.tts.limited(key, now)) return res.status(429).json({ error: "rate-limited" });
         const v = validateTts(b);
         if (!v.ok) return res.status(v.status).json({ error: v.error });
+        const s = checkSession(v.value.token, secret, user, now, TURN_GRACE_MS);
+        if (!s.ok) return res.status(s.status).json({ error: s.error });
+        if (over(limits.tts, key, now)) return res.status(429).json({ error: "rate-limited" });
         const speech = await synthesize(v.value.text, v.value.rate);
         if (!speech) return res.status(404).json({ error: "no-cloud-voice" });
         return res.status(200).json(speech);
@@ -154,6 +154,6 @@ export default async function handler(req: Req, res: Res) {
         return res.status(400).json({ error: "bad-action" });
     }
   } catch (e) {
-    return fail(e, String(b.action));
+    return fail(e, String(b.action).slice(0, 10));
   }
 }
