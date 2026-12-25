@@ -8,7 +8,7 @@ import { tutorPlatform } from "../platform";
 import { lastStamp } from "../conversation";
 import { WRAP_UP_MS, offsetFrom, remainingMs } from "../timer";
 import {
-  ACTIVE_KEY, RATE_FOR, addHistory, clearActive, learnerTurns, loadActive, loadHistory, loadSettings, localReview, markSynced,
+  ACTIVE_KEY, RATE_FOR, addHistory, clearActive, learnerTurns, loadActive, loadHistory, loadSettings, localReview,
   recentWords, resumeDecision, saveActive, saveSettings, type TutorSettings,
 } from "../session";
 import type { SpeechStack } from "../speech/select";
@@ -47,7 +47,7 @@ export function useTutor(lang: UiLang) {
   const [caps, setCaps] = useState<TutorView["caps"]>({ stt: null, voice: null, configured: null, cloud: false });
   const [result, setResult] = useState<SessionResult | null>(null);
   const [saved, setSaved] = useState<TutorView["saved"]>("none");
-  const [history, setHistory] = useState<SessionResult[]>(loadHistory);
+  const [history, setHistory] = useState<SessionResult[]>(() => (P.progress ? [] : loadHistory()));
   const [, tick] = useState(0);
 
   const lipsync = useRef(new LipSync()).current;
@@ -82,6 +82,7 @@ export function useTutor(lang: UiLang) {
       sp?.controls.setMuted(settingsRef.current.muted);
       setCaps({ stt: sp?.inputMode === "voice", voice: !!sp && sp.voiceMode !== "none", configured: st.configured, cloud: sp?.voiceMode === "cloud" });
     })();
+    if (P.progress) void P.progress.history(10).then((h) => mounted.current && setHistory(h)).catch(() => {});
     const saved = loadActive();
     const d = resumeDecision(saved);
     if (saved && d !== "none") {
@@ -216,7 +217,7 @@ export function useTutor(lang: UiLang) {
     setSettings({ level, rate: RATE_FOR[level] });
     dispatch({ type: "START" });
     setResult(null); setSaved("none"); setNotice(null); setLast(null); setMood("happy");
-    const r = await P.api.start({ level, lang, recent: recentWords() });
+    const r = await P.api.start({ level, lang, recent: recentWords(history) });
     if (!mounted.current) return;
     if (!r.ok) { dispatch({ type: "START_FAILED", problem: r.problem }); setNotice(r.problem); return; }
     const v = r.value;
@@ -281,11 +282,15 @@ export function useTutor(lang: UiLang) {
         transcript: settingsRef.current.keepTranscript ? a.history : null, synced: false,
       };
       if (!live) return;
-      setHistory(addHistory(res));
       clearActive(); activeRef.current = null;
       setResult(res); setSaved("local");
       dispatch({ type: "REVIEW_READY" });
-      if (P.progress && (await P.progress.save(res).catch(() => false))) { markSynced(res.sessionId); if (live) setSaved("cloud"); setHistory(loadHistory()); }
+      if (P.progress) {
+        // saves on this device at once, and to the learner's account when signed in (retried later when offline)
+        const cloud = await P.progress.save(res).catch(() => false);
+        if (cloud && live) setSaved("cloud");
+        setHistory(await P.progress.history(10).catch(() => [res]));
+      } else setHistory(addHistory(res));
       if (review?.suggestedLevel) setSettings({ level: review.suggestedLevel });
     })();
     return () => { live = false; };
