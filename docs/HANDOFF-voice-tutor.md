@@ -143,3 +143,16 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
 - Turn prompt now names Barfi's last question so the model reacts to the learner's answer to it.
 - `schemas.ts` `oneQuestion()`: a reply keeps only its last question. `levels.ts` word caps 32/42/50 → 24/32/40.
 - Revert: `git revert` this commit (prompt/levels/schemas only; no API, UI or contract change).
+
+## Text Barfi (Super Barfi tabs, Dec 2026)
+
+- Super Barfi opens with two tabs: **Call Barfi** (the voice tutor, unchanged) and **Text Barfi** (a text chat). The
+  running voice call shows full-screen without the tabs. Last tab and chat language are remembered (`barfi-super-ui`).
+- Text Barfi: `src/tutor/ui/TextBarfi.tsx`, client `src/tutor/chat.ts`, server `api/tutor.ts` action `chat` with
+  `api/_lib/tutor/chat.ts` (prompt, validation, reply cleaning). Answer language picker: Dari / Pashto / English
+  (default = app language). Same provider chain as the tutor. No session, token or time limit; only per-IP limits
+  (`limits.ip` + `limits.chat` 30 per 10 min). Client sends the last 10 messages; a question is at most 800 characters.
+- Privacy (owner rule): the chat is kept on the device only (`barfi-text-chat`, last 100 messages) with a clear
+  button; never sent to Supabase; the server logs only `chat: <provider> <error kind>`, never text. Voice calls still
+  save nothing.
+- Answers render as React text (bold and simple list lines only), never as HTML.

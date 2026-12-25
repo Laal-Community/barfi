@@ -16,6 +16,7 @@ export * from "./schemas.js";
 export * from "./session.js";
 export * from "./validate.js";
 export * from "./limits.js";
+export * from "./chat.js";
 
 export interface AskOptions { temperature: number; maxTokens: number; deadline: number; now?: () => number }
 export interface Asked<T> { value: T; provider: string; model: string; calls: number; issues: string[] }

@@ -2,7 +2,7 @@
 // (Gonka and/or Gemini, api/_lib/llm/) with Barfi's teaching prompts (api/_lib/tutor/) and, when configured, a cloud
 // voice (api/_lib/tts.ts). All keys stay here; no audio is ever sent to or stored by this function.
 //
-// GET  /api/tutor → { configured, tts, serverNow }
+// GET  /api/tutor → { configured, chat, tts, serverNow }   (chat: Text Barfi works, it needs no session secret)
 // POST /api/tutor  (JSON, ≤ 64 KB; Authorization: Bearer <Supabase access token> when signed in)
 //   { action: "start", level, lang, name?, recent?, replace? }
 //       → 200 { token, sessionId, startedAt, deadline, serverNow, reply }     the server starts the 5-minute clock
@@ -12,6 +12,9 @@
 //   { action: "review" | "end", token, history, notes }
 //       → 200 { review, source: "model" | "fallback" }                        until deadline + 10 min
 //   { action: "tts", token, text, rate } → 200 { provider, mime, audio, words }  (404 when no cloud voice is configured)
+//   { action: "chat", lang: "fa"|"ps"|"en", messages: [{ role: "user"|"barfi", text }] (≤ 10, newest last) }
+//       → 200 { reply }   Text Barfi: no session, token or clock; only the per-IP limits. Nothing of the chat is stored
+//                          or logged here (owner rule): errors are logged by kind only, never the text.
 // Errors: 400 bad input, 401 { error: "sign-in" | "bad-session" }, 413 too large, 429 { error: "rate-limited" | "busy" }
 // (+ Retry-After), 502 { error: "upstream" | "timeout" | "empty" }, 503 { error: "not-configured" | "auth-unavailable" }.
 //
@@ -28,7 +31,7 @@ import { openSession } from "./_lib/tutor/store.js";
 import {
   ActiveSessions, REVIEW_GRACE_MS, SESSION_MS, TURN_GRACE_MS, allowedOrigin, checkSession, clientIp, readBody, runIntro,
   runReview, runTurn, sessionSecret, signSession, tutorLimits, validateReview, validateStart, validateTts, validateTurn,
-  type RateLimiter,
+  validateChat, buildChatPrompt, cleanChatReply, type RateLimiter,
 } from "./_lib/tutor/engine.js";
 
 interface Req { method?: string; body?: unknown; headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } }
@@ -39,7 +42,7 @@ const active = new ActiveSessions();
 const auth = new AuthVerifier();
 
 /** Time each action may spend on the model, across every provider it falls back to (vercel.json gives the function 60 s). */
-const BUDGET = { start: 30_000, turn: 30_000, review: 45_000 };
+const BUDGET = { start: 30_000, turn: 30_000, review: 45_000, chat: 25_000 };
 
 export default async function handler(req: Req, res: Res) {
   res.setHeader("Cache-Control", "no-store");
@@ -58,9 +61,9 @@ export default async function handler(req: Req, res: Res) {
 
   const llm = providerFromEnv();
   const secret = sessionSecret(process.env);
-  if (req.method === "GET") return res.status(200).json({ configured: !!(llm && secret), tts: ttsLanguages().en, voices: ttsLanguages(), serverNow: Date.now() });
+  if (req.method === "GET") return res.status(200).json({ configured: !!(llm && secret), chat: !!llm, tts: ttsLanguages().en, voices: ttsLanguages(), serverNow: Date.now() });
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
-  if (!llm || !secret) return res.status(503).json({ error: "not-configured" });
+  if (!llm) return res.status(503).json({ error: "not-configured" });
 
   const ip = clientIp(req.headers, req.socket?.remoteAddress);
   const over = (l: RateLimiter, key: string, now: number) => {
@@ -73,6 +76,29 @@ export default async function handler(req: Req, res: Res) {
   const body = readBody(req.body);
   if (!body.ok) return res.status(body.status).json({ error: body.error });
   const b = body.value;
+
+  // Text Barfi: answered before sign-in checks (no account data is needed or touched), with no session secret.
+  if (b.action === "chat") {
+    const v = validateChat(b);
+    if (!v.ok) return res.status(v.status).json({ error: v.error });
+    if (over(limits.chat, ip, Date.now())) return res.status(429).json({ error: "rate-limited" });
+    try {
+      const p = buildChatPrompt(v.value);
+      const r = await llm.chat({ system: p.system, messages: p.messages, temperature: 0.6, maxTokens: 700, timeoutMs: BUDGET.chat });
+      const reply = cleanChatReply(r.text);
+      if (!reply) return res.status(502).json({ error: "empty" });
+      return res.status(200).json({ reply });
+    } catch (e) {
+      const err = e instanceof LlmError ? e : null;
+      if (err?.kind === "rate-limited" || err?.kind === "quota") { res.setHeader("Retry-After", "10"); return res.status(429).json({ error: "busy" }); }
+      // privacy: only the kind of failure and the provider, never the learner's words, the answer or provider bodies
+      const kind = err ? `${err.provider || "llm"} ${err.kind}` : e instanceof Error ? e.name : "unknown";
+      console.error("Text Barfi failed", kind);
+      await logServerError({ source: "api/tutor", message: `chat: ${kind}`.slice(0, 120), stack: null });
+      return res.status(502).json({ error: err?.kind === "timeout" ? "timeout" : err?.kind === "empty" ? "empty" : "upstream" });
+    }
+  }
+  if (!secret) return res.status(503).json({ error: "not-configured" });
 
   const caller = await auth.caller(req.headers.authorization);
   if (caller.kind === "invalid") return res.status(401).json({ error: "sign-in" });

@@ -32,6 +32,7 @@ export function tutorLimits() {
     perSession: new RateLimiter(45, 20 * MIN),
     review: new RateLimiter(8, HOUR),
     tts: new RateLimiter(90, 10 * MIN),
+    chat: new RateLimiter(30, 10 * MIN),          // Text Barfi questions per IP (no session, no time limit; protects the free AI quota)
   };
 }
 export type TutorLimits = ReturnType<typeof tutorLimits>;
