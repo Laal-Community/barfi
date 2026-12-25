@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LipSyncService, Mood } from "../types";
 import { reducedMotion } from "../../lib/fx";
 import { capDpr } from "../../three/levels";
-import { hasWebGL, isIOS, isLowEnd, loadGlb, watchVisible } from "../../three/support";
+import { hasWebGL, isLowEnd, loadGlb, watchVisible } from "../../three/support";
 import { StillArt } from "../../three/Live3D";
 import { expressionForMood, EXPRESSIONS, type AvatarState, type Expression } from "./faceRig";
 import type { TutorSceneHandle } from "./tutorScene";
@@ -75,9 +75,10 @@ export function TutorAvatar({ state, mood, lipsync, className = "", label, onFal
       if (!glb) throw new Error("no model");
       const { createTutorScene } = await import("./tutorScene");
       if (gone) return;
-      const lowEnd = isLowEnd() || isIOS();
+      // iPhones render fine with antialiasing; forcing low-end there gave jagged 'rippling' edges.
+      const lowEnd = isLowEnd();
       const h = await createTutorScene(el, glb, {
-        dpr: capDpr(window.devicePixelRatio, lowEnd), calm: reducedMotion(), lowEnd,
+        dpr: lowEnd ? capDpr(window.devicePixelRatio, true) : Math.min(2, window.devicePixelRatio || 1), calm: reducedMotion(), lowEnd,
         onViseme: (v) => box.current?.setAttribute("data-viseme", v),
         onLost: () => {
           if (gone) return;
