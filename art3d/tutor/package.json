@@ -1,0 +1,12 @@
+{
+  "name": "barfi-art3d-tutor",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for the tutor's 3D Barfi face (visemes, blink, confused face, jaw morph targets). Not part of the app build.",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0"
+  }
+}
