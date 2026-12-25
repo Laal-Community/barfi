@@ -5,6 +5,9 @@
 // the model; its quality should be checked by a native speaker (see docs/tutor-architecture.md).
 import type { Correction, Level, Turn, UiLang } from "./contract.js";
 import { TOPICS, profile, seeded } from "./levels.js";
+import { LIVE_CALL_CONNECTED, LIVE_CUES } from "./liveCues.js";
+
+export { LIVE_CALL_CONNECTED, LIVE_CUES };
 
 export interface PromptMessage { role: "user" | "assistant"; content: string }
 export interface Prompt { system: string; messages: PromptMessage[] }
@@ -104,14 +107,6 @@ export function buildSystemPrompt(ctx: PromptContext): string {
   ].join("\n");
 }
 
-/** The cue the app sends as the Live session's first message: Barfi then answers the phone (see buildLiveSystemPrompt). */
-export const LIVE_CALL_CONNECTED = "[call connected]";
-/** Cues the app sends during a Live call (text, never shown or saved). */
-export const LIVE_CUES = {
-  wrapUp: "[less than 40 seconds left]",
-  explain: (lang: UiLang) => `[the learner tapped: explain in ${LANG_SHORT[lang]}]`,
-};
-
 /**
  * The same Barfi for the Gemini Live voice session (native audio in and out, no JSON): the persona, level and
  * conversation rules of buildSystemPrompt, written for speech. Corrections stay casual recasts; there is no on-screen
@@ -141,7 +136,7 @@ export function buildLiveSystemPrompt(ctx: PromptContext): string {
     "Cues from the app arrive as text in square brackets. They are never the learner's words; never read them out or mention them:",
     `- ${JSON.stringify(LIVE_CALL_CONNECTED)}: the call just connected. Open it the way a friendly person answers the phone: in English, one or two short spoken sentences with a warm hello${ctx.name ? ` using their name ${ctx.name}` : ""}, a quick "I'm Barfi", a half-sentence that they can ask for help in Dari or Pashto any time, and ONE easy, friendly question for their level (for example: ${openers.map((o) => `"${o}"`).join(" or ")}; you may choose another). No speech about the session, no lesson talk.`,
     `- ${JSON.stringify(LIVE_CUES.wrapUp)}: from your next turn, no new question; say one specific thing they did well in this chat and a warm, natural goodbye.`,
-    `- "[the learner tapped: explain in Dari]" or "... in Pashto": explain your last point briefly in that language, then ask a simple question in English to continue.`,
+    `- ${JSON.stringify(LIVE_CUES.explain("fa"))} or ${JSON.stringify(LIVE_CUES.explain("ps"))}: explain your last point briefly in that language, then ask a simple question in English to continue.`,
   ].join("\n");
 }
 

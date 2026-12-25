@@ -71,8 +71,8 @@ describe("createHttpTutor", () => {
     expect(r.ok && r.value.review.suggestedLevel).toBe("intermediate");
   });
   it("status reads configured and server time", async () => {
-    const { d } = deps([json({ configured: true, tts: false, serverNow: 123 })]);
-    expect(await createHttpTutor(d).status()).toEqual({ configured: true, tts: false, serverNow: 123, problem: undefined });
+    const { d } = deps([json({ configured: true, tts: false, live: true, serverNow: 123 })]);
+    expect(await createHttpTutor(d).status()).toEqual({ configured: true, tts: false, live: true, serverNow: 123, problem: undefined });
   });
 });
 

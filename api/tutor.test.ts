@@ -24,10 +24,11 @@ async function call(method: string, body?: unknown, headers: Record<string, stri
   return out;
 }
 
-let routes: { gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: () => Response; open: () => Response };
+let routes: { gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: () => Response; open: () => Response; live?: () => Response | Promise<Response> };
 const fetchMock = vi.fn(async (url: string | URL | Request) => {
   const u = String(url);
   if (u.includes("/chat/completions")) return routes.gonka();
+  if (u.includes("/v1beta/auth_tokens")) return (routes.live ?? (() => json({ name: "auth_tokens/eph-1" })))();
   if (u.includes("generativelanguage")) return routes.gemini();
   if (u.endsWith("/auth/v1/user")) return routes.user();
   if (u.includes("/rpc/tutor_open")) return routes.open();
@@ -172,5 +173,65 @@ describe("validation", () => {
     expect((await call("POST", { action: "hack" })).body).toEqual({ error: "bad-action" });
     expect((await call("POST", JSON.stringify({ action: "turn", text: "x".repeat(70_000) }))).status).toBe(413);
     expect((await call("POST", { action: "start", level: "expert" })).body).toEqual({ error: "bad-level" });
+  });
+});
+
+describe("Gemini Live call (primary) with recorded-turn fallback", () => {
+  const liveEnv = () => { vi.stubEnv("GEMINI_API_KEY", "gm-key"); vi.stubEnv("TUTOR_PROVIDERS", "gonka"); };
+  it("GET reports live only when a Gemini key is set (and not turned off)", async () => {
+    expect((await call("GET")).body.live).toBe(false);
+    liveEnv();
+    expect((await call("GET")).body.live).toBe(true);
+    vi.stubEnv("GEMINI_LIVE_ENABLED", "0");
+    expect((await call("GET")).body.live).toBe(false);
+  });
+  it("start {live:true} mints a one-use token locked to the model and Barfi's setup; no LLM intro; the key is never returned", async () => {
+    liveEnv();
+    let sent: Record<string, unknown> = {}, key = "";
+    routes.live = () => json({ name: "auth_tokens/eph-1" });
+    fetchMock.mockImplementationOnce(async (url: string | URL | Request, init?: RequestInit) => {
+      expect(String(url)).toContain("/v1beta/auth_tokens");
+      sent = JSON.parse(String(init?.body)); key = String((init?.headers as Record<string, string>)["x-goog-api-key"]);
+      return json({ name: "auth_tokens/eph-1" });
+    });
+    const s = await call("POST", { action: "start", level: "beginner", lang: "ps", live: true });
+    expect(s.status).toBe(200);
+    expect(s.body.reply).toBeNull();
+    expect(s.body.live).toMatchObject({ token: "auth_tokens/eph-1", model: "gemini-4-live" });
+    expect(JSON.stringify(s.body)).not.toContain("gm-key");
+    expect(key).toBe("gm-key");
+    expect(sent.uses).toBe(1);
+    const setup = sent.bidiGenerateContentSetup as { model: string; systemInstruction: { parts: { text: string }[] }; generationConfig: { speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: string } } } } };
+    expect(setup.model).toBe("models/gemini-4-live");
+    expect(setup.systemInstruction.parts[0].text).toMatch(/You are Barfi[\s\S]*ONE short follow-up question[\s\S]*Pashto/);
+    expect(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName).toBe("Sulafat");
+    const life = Date.parse(String(sent.expireTime)) - Date.now();
+    expect(life).toBeGreaterThan(4 * 60_000); expect(life).toBeLessThanOrEqual(7 * 60_000);
+    expect(Date.parse(String(sent.newSessionExpireTime)) - Date.now()).toBeLessThanOrEqual(60_000);
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes("/chat/completions"))).toBe(false);
+  });
+  it("quota / 429 / unavailable on the token → the normal opening line (recorded-turn flow), live null", async () => {
+    liveEnv();
+    for (const bad of [() => json({ error: { code: 429, status: "RESOURCE_EXHAUSTED" } }, 429), () => json({ error: { status: "UNAVAILABLE" } }, 503)]) {
+      ipN++;
+      routes.live = bad;
+      const s = await call("POST", { action: "start", level: "beginner", lang: "fa", live: true });
+      expect(s.status).toBe(200);
+      expect(s.body.live).toBeNull();
+      expect((s.body.reply as { say: string }).say).toMatch(/Barfi/);
+    }
+  });
+  it("action live re-mints for the same session; intro gives the opening line for a fallback", async () => {
+    liveEnv();
+    const s = await call("POST", { action: "start", level: "beginner", lang: "fa", live: true });
+    const again = await call("POST", { action: "live", token: s.body.token });
+    expect(again.status).toBe(200);
+    expect((again.body.live as { token: string }).token).toBe("auth_tokens/eph-1");
+    routes.live = () => json({ error: { status: "RESOURCE_EXHAUSTED" } }, 429);
+    expect((await call("POST", { action: "live", token: s.body.token })).body).toEqual({ error: "live-unavailable" });
+    const intro = await call("POST", { action: "intro", token: s.body.token });
+    expect(intro.status).toBe(200);
+    expect((intro.body.reply as { say: string }).say).toMatch(/Barfi/);
+    expect((await call("POST", { action: "intro", token: "bad.token" })).status).toBe(401);
   });
 });

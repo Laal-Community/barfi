@@ -121,11 +121,12 @@ export function createHttpTutor(d: HttpTutorDeps): TutorConversationService & { 
         const r = await d.fetch(d.url, { headers: { accept: "application/json" } });
         lastStamp = { sentAt, receivedAt: d.now() };
         if (!r.ok || !(r.headers.get("content-type") ?? "").includes("application/json")) return { configured: false, tts: false, serverNow: null, problem: "unavailable" };
-        const j = (await r.json()) as { configured?: boolean; tts?: boolean; serverNow?: number };
-        return { configured: !!j.configured, tts: !!j.tts, serverNow: typeof j.serverNow === "number" ? j.serverNow : null, problem: j.configured ? undefined : "unconfigured" };
+        const j = (await r.json()) as { configured?: boolean; tts?: boolean; live?: boolean; serverNow?: number };
+        return { configured: !!j.configured, tts: !!j.tts, live: !!j.live, serverNow: typeof j.serverNow === "number" ? j.serverNow : null, problem: j.configured ? undefined : "unconfigured" };
       } catch { return { configured: false, tts: false, serverNow: null, problem: "unavailable" }; }
     },
     start: (input) => post<StartedSession>({ action: "start", ...input }, { timeoutMs: 30_000, retries: 1, waitBusy: false }),
+    intro: (input: { token: string }) => post<{ reply: TurnReply; serverNow: number; deadline: number }>({ action: "intro", ...input }, { timeoutMs: 30_000, retries: 1, waitBusy: true }),
     turn: (input: TurnInput) => post<{ reply: TurnReply; serverNow: number; deadline: number }>(
       { action: "turn", ...input }, { timeoutMs: 25_000, retries: 2, waitBusy: true, until: d.now() + Math.max(4000, input.secondsLeft * 1000 + 15_000) }),
     async review(input) {

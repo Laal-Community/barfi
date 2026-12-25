@@ -1,6 +1,11 @@
 // The tutor session controller: drives the state machine (machine.ts) and runs the side effects each phase needs:
 // asking the server, speaking with lip sync, listening, the five-minute clock, ending and saving. The same code runs
 // on the website and in the Android app; only the services from tutorPlatform() differ.
+//
+// Voice engine: a "Call Barfi" session uses Gemini Live (realtime native audio, src/tutor/live) when the server can
+// mint a token and the device can stream audio; on any Live failure (quota/429, unavailable, timeout, network, mic)
+// it switches - mid-call if needed - to the recorded-turn flow (STT -> LLM router -> TTS). Both engines drive the same
+// phases, mood and LipSync, so Barfi's 3D avatar looks and moves the same; only the voice changes.
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ACTIVE, initialMachine, reduce, type Phase } from "../machine";
 import { LipSync } from "../lipsync";
@@ -12,6 +17,8 @@ import {
   purgeSaved, resumeDecision, saveActive, saveSettings, type TutorSettings,
 } from "../session";
 import type { SpeechStack } from "../speech/select";
+import { LIVE_CUES } from "../../../api/_lib/tutor/liveCues";
+import { LiveCallError, WebPlayer, fallbackPlan, liveWanted, openLive, type LiveFailKind, type LiveSession } from "../live";
 import { SpeechError, type ActiveSession, type HearError, type Level, type Mood, type Review, type SessionResult, type TurnReply, type TutorProblem, type UiLang } from "../types";
 
 export type Notice = TutorProblem | HearError | "no-stt" | "no-voice" | "interrupted" | "other-tab" | null;
@@ -33,6 +40,12 @@ export interface TutorView {
   history: SessionResult[];
   lipsync: LipSync;
   wrapUp: boolean;
+  /** Which voice engine runs the call now: Gemini Live, or the recorded-turn flow (also the fallback). */
+  engine: "live" | "turns";
+  /** Why Live was left for the recorded-turn flow in this call (null = it was not). */
+  liveFail: LiveFailKind | null;
+  /** Last Live first-audio latency (ms), for QA. */
+  liveMs: number | null;
 }
 
 export function useTutor(lang: UiLang) {
@@ -45,6 +58,17 @@ export function useTutor(lang: UiLang) {
   const [mood, setMood] = useState<Mood>("happy");
   const [notice, setNotice] = useState<Notice>(null);
   const [caps, setCaps] = useState<TutorView["caps"]>({ stt: null, voice: null, configured: null, cloud: false });
+  const serverLive = useRef(false);
+  const [engine, setEngineState] = useState<TutorView["engine"]>("turns");
+  const engineRef = useRef<TutorView["engine"]>("turns");
+  const setEngine = (e: TutorView["engine"]) => { engineRef.current = e; setEngineState(e); };
+  const [liveFail, setLiveFail] = useState<LiveFailKind | null>(null);
+  const [liveMs, setLiveMs] = useState<number | null>(null);
+  const live = useRef<LiveSession | null>(null);
+  const liveTurns = useRef(0);
+  const wrapCued = useRef(false);
+  const moodRef = useRef<Mood>("happy");
+  moodRef.current = mood;
   const [result, setResult] = useState<SessionResult | null>(null);
   const [saved, setSaved] = useState<TutorView["saved"]>("none");
   const history: SessionResult[] = [];
@@ -77,6 +101,7 @@ export function useTutor(lang: UiLang) {
     mounted.current = true;
     void (async () => {
       const st = await P.api.status();
+      serverLive.current = !!st.live;
       const sp = await P.speech({ cloudAvailable: st.tts, preferCloud: settingsRef.current.cloudVoice, token: () => activeRef.current?.token ?? null }).catch(() => null);
       if (!mounted.current) return;
       stack.current = sp;
@@ -105,6 +130,7 @@ export function useTutor(lang: UiLang) {
   }, []);
 
   function stopAudio() {
+    if (live.current) { live.current.close(); live.current = null; setEngine("turns"); }
     listening.current?.abort(); listening.current = null;
     voice.current?.stop(); voice.current = null;
     speakId.current++;
@@ -195,6 +221,15 @@ export function useTutor(lang: UiLang) {
     const a = activeRef.current;
     if (!a || (!text.trim() && !opts.explainIn)) return;
     if (remaining() <= 0) { dispatch({ type: "TIME_UP" }); return; }
+    if (live.current && engineRef.current === "live") {
+      // Live call: typed words and the explain buttons go into the same voice session
+      dispatch({ type: "HEARD" });
+      setNotice(null); setPartial(""); setMood("thinking");
+      live.current.setMicAllowed(false);
+      if (text.trim()) { setActive({ ...a, history: [...a.history, { role: "learner", text: text.trim() }] }); live.current.cue(text.trim()); }
+      else if (opts.explainIn) live.current.cue(LIVE_CUES.explain(opts.explainIn));
+      return;
+    }
     dispatch({ type: "HEARD" });
     setNotice(null); setPartial(""); setMood("thinking");
     const history = a.history;
@@ -216,6 +251,10 @@ export function useTutor(lang: UiLang) {
 
   // ---- listening (only from a tap, or right after Barfi when hands-free and the mic was already allowed)
   const listen = useCallback(async (auto = false) => {
+    if (live.current && engineRef.current === "live") {
+      if (phaseRef.current === "ready") { live.current.setMicAllowed(true); setNotice(null); dispatch({ type: "LISTEN" }); setMood("neutral"); }
+      return;
+    }
     if (phaseRef.current !== "ready" && !(auto && phaseRef.current === "speaking")) return;
     if (!caps.stt) { setNotice("no-stt"); return; }
     const rec = stack.current?.recognition;
@@ -246,36 +285,143 @@ export function useTutor(lang: UiLang) {
     }
   }, [caps.stt, send]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const stopListening = () => listening.current?.stop();
+  const stopListening = () => {
+    if (live.current && engineRef.current === "live") { live.current.setMicAllowed(false); if (phaseRef.current === "listening") dispatch({ type: "HEARD_NOTHING" }); return; }
+    listening.current?.stop();
+  };
+
+  // ---- Gemini Live: events -> the same phases, mood and lip sync as the recorded-turn flow
+  const addTurns = (turns: { role: "learner" | "barfi"; text: string }[]) => {
+    const a = activeRef.current;
+    const add = turns.filter((t) => t.text);
+    if (a && add.length) setActive({ ...a, history: [...a.history, ...add] });
+  };
+  const liveEvents = {
+    speaking() {
+      if (!mounted.current) return;
+      if (phaseRef.current === "starting") dispatch({ type: "STARTED" }); else dispatch({ type: "SPEAK_START" });
+      setPartial("");
+    },
+    barfiText(text: string) {
+      if (!mounted.current) return;
+      setLast({ say: text, explain: null, correction: null, vocab: [], pronunciation: [], mood: moodRef.current, levelHint: null });
+    },
+    learnerText(text: string) { if (mounted.current) setPartial(text); },
+    turnDone(t: { learner: string; barfi: string }) {
+      if (!mounted.current) return;
+      const a = activeRef.current;
+      // a typed line is already in the history; spoken words come from the input transcription
+      const typed = a && a.history.length && a.history[a.history.length - 1].role === "learner";
+      addTurns([...(typed ? [] : [{ role: "learner" as const, text: t.learner }]), { role: "barfi", text: t.barfi }]);
+      liveTurns.current++;
+      if (t.barfi) setLast({ say: t.barfi, explain: null, correction: null, vocab: [], pronunciation: [], mood: "happy", levelHint: null });
+      setMood(t.learner ? "happy" : moodRef.current);
+      dispatch({ type: "SPEAK_END" });
+      // the microphone is open again for the learner's turn (as hands-free listening in the recorded-turn flow)
+      if (remaining() > 3000) { live.current?.setMicAllowed(true); dispatch({ type: "LISTEN" }); setMood("neutral"); }
+    },
+    failed(kind: LiveFailKind, pending: { learner: string; barfi: string; barfiSpoke: boolean; started: boolean }) { void fallBack(kind, pending); },
+    latency(ms: number) { if (mounted.current) setLiveMs(ms); },
+  };
+
+  /** Live failed (any time): carry on with the recorded-turn flow in the same session, same history, same clock. */
+  async function fallBack(kind: LiveFailKind, pending: { learner: string; barfi: string; started: boolean }) {
+    live.current?.close(); live.current = null;
+    setEngine("turns"); setLiveFail(kind);
+    lipsync.end(); setPartial("");
+    if (!mounted.current) return;
+    const ph = phaseRef.current;
+    if (ph === "ending" || ph === "review" || ph === "idle" || ph === "error") return;
+    const a = activeRef.current;
+    if (!a) return;
+    if (pending.barfi) addTurns([{ role: "barfi", text: pending.barfi }]);
+    let learner = pending.learner;
+    if (ph === "thinking") {
+      // a typed line went to Live and got no answer: send it again the recorded-turn way
+      const lastT = a.history[a.history.length - 1];
+      if (lastT?.role === "learner") { learner = lastT.text; setActive({ ...a, history: a.history.slice(0, -1) }); }
+    }
+    const plan = fallbackPlan({ started: pending.started, spokeTurns: liveTurns.current + (pending.barfi ? 1 : 0), learner });
+    if (ph === "speaking") dispatch({ type: "SPEAK_END" });
+    if (ph === "listening") dispatch({ type: "HEARD_NOTHING" });
+    if (plan.do === "intro") {
+      const r = P.api.intro ? await P.api.intro({ token: a.token }) : { ok: false as const, problem: "unavailable" as const };
+      if (!mounted.current || !activeRef.current) return;
+      if (!r.ok) {
+        if (phaseRef.current === "starting") { dispatch({ type: "START_FAILED", problem: r.problem }); setNotice(r.problem); }
+        else setNotice(r.problem);
+        return;
+      }
+      refreshOffset(r.value.serverNow);
+      applyReply(r.value.reply);
+      if (phaseRef.current === "starting") dispatch({ type: "STARTED" }); else dispatch({ type: "SPEAK_START" });
+      void speak(r.value.reply.say);
+      return;
+    }
+    // wait for the phase change to land before the next step reads it
+    setTimeout(() => {
+      if (!mounted.current) return;
+      if (plan.do === "send") void send(plan.text);
+      else if (caps.stt && settingsRef.current.handsFree && remaining() > 3000) void listen(false);
+    }, 60);
+  }
 
   // ---- start
   const start = useCallback(async (level: Level) => {
     if (loadActive() && resumeDecision(loadActive()) === "resume") { setNotice("other-tab"); return; }
     P.unlockAudio(stack.current); // inside the tap: lets iOS/Safari play Barfi's voice later
+    // Live audio output is created inside the tap too (iOS keeps a later AudioContext silent)
+    let player: WebPlayer | null = null;
+    if (liveWanted(serverLive.current)) { try { player = new WebPlayer(); player.unlock(); } catch { player = null; } }
     setSettings({ level, rate: RATE_FOR[level] });
     dispatch({ type: "START" });
     setResult(null); setSaved("none"); setNotice(null); setLast(null); setMood("happy");
-    const r = await P.api.start({ level, lang, recent: [] });
-    if (!mounted.current) return;
-    if (!r.ok) { dispatch({ type: "START_FAILED", problem: r.problem }); setNotice(r.problem); return; }
+    setLiveFail(null); setLiveMs(null); liveTurns.current = 0; wrapCued.current = false;
+    const r = await P.api.start({ level, lang, recent: [], ...(player ? { live: true } : {}) });
+    if (!mounted.current) { player?.close(); return; }
+    if (!r.ok) { player?.close(); dispatch({ type: "START_FAILED", problem: r.problem }); setNotice(r.problem); return; }
     const v = r.value;
     const offset = offsetFrom({ serverNow: v.serverNow, ...lastStamp });
     setActive({ sessionId: v.sessionId, token: v.token, startedAt: v.startedAt, deadline: v.deadline, offset, level, lang, history: [], notes: [], vocab: [], pronunciation: [], levelHint: null });
+    if (v.live && player) {
+      // Gemini Live: Barfi answers the phone over the realtime voice; "starting" (thinking face) until his voice arrives
+      setEngine("live");
+      try {
+        const s = await openLive(v.live, player, lipsync, liveEvents);
+        if (!mounted.current || phaseRef.current !== "starting") { s.close(); return; }
+        live.current = s;
+        s.setMuted(settingsRef.current.muted);
+        await s.start();
+      } catch (e) {
+        player.close();
+        const kind: LiveFailKind = e instanceof LiveCallError ? e.kind : "mic";
+        void fallBack(kind, { learner: "", barfi: "", started: false });
+      }
+      return;
+    }
+    player?.close();
+    if (!v.reply) { void fallBack("unavailable", { learner: "", barfi: "", started: false }); return; }
+    if (player) setLiveFail("unavailable"); // Live was asked for but the server could not mint a token
     applyReply(v.reply);
     dispatch({ type: "STARTED" });
     void speak(v.reply.say);
   }, [lang, speak]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const replay = () => { if (phaseRef.current === "ready" && last) void speak(last.say, true); };
-  const explain = (inLang: UiLang) => { if (phaseRef.current === "ready") void send("", { explainIn: inLang }); };
+  const explain = (inLang: UiLang) => { if (phaseRef.current === "ready" || (live.current && phaseRef.current === "listening")) void send("", { explainIn: inLang }); };
   const endEarly = () => dispatch({ type: "END_EARLY" });
   const reset = () => { dispatch({ type: "RESET" }); setResult(null); setNotice(null); };
-  const toggleMute = () => { const muted = !settingsRef.current.muted; setSettings({ muted }); stack.current?.controls.setMuted(muted); if (muted && phaseRef.current === "speaking") { voice.current?.stop(); } };
+  const toggleMute = () => { const muted = !settingsRef.current.muted; setSettings({ muted }); stack.current?.controls.setMuted(muted); live.current?.setMuted(muted); if (muted && phaseRef.current === "speaking") { voice.current?.stop(); } };
 
   // ---- the clock: re-render a few times a second; the time itself is always read from the deadline
   useEffect(() => {
     if (!ACTIVE.has(m.phase)) return;
-    const check = () => { tick((x) => x + 1); if (remaining() <= 0) dispatch({ type: "TIME_UP" }); };
+    const check = () => {
+      tick((x) => x + 1);
+      if (remaining() <= 0) dispatch({ type: "TIME_UP" });
+      // Live: tell Barfi once that the call is nearly over (the recorded-turn flow sends secondsLeft each turn)
+      else if (live.current && !wrapCued.current && remaining() < WRAP_UP_MS) { wrapCued.current = true; live.current.cue(LIVE_CUES.wrapUp, false); }
+    };
     const id = setInterval(check, 250);
     document.addEventListener("visibilitychange", check);
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", check); };
@@ -332,6 +478,7 @@ export function useTutor(lang: UiLang) {
   const view: TutorView = {
     phase: m.phase, endReason: m.endReason, active, remaining: remaining(), last, partial, mood, notice, settings, caps,
     result, saved, history, lipsync, wrapUp: ACTIVE.has(m.phase) && remaining() < WRAP_UP_MS,
+    engine, liveFail, liveMs,
   };
   return { view, start, listen, stopListening, send, replay, explain, endEarly, reset, toggleMute, setSettings, dismissNotice: () => setNotice(null) };
 }
