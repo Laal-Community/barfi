@@ -21,14 +21,14 @@ function client(rpc: (fn: string, args: Record<string, unknown>) => { data: unkn
 }
 
 describe("TutorProgressService", () => {
-  it("saves locally and to Supabase, without the transcript unless kept", async () => {
+  it("saves locally and to Supabase, never with the chat text", async () => {
     const s = mem(); const c = client(() => ({ data: "saved", error: null }));
     const p = createProgress({ storage: s, client: async () => c });
     expect(await p.save(result("a"))).toBe(true);
     expect(c.rpc).toHaveBeenCalledWith("tutor_finish", expect.objectContaining({ p_session: "a", p_status: "completed", p_transcript: null, p_turns: 4 }));
     expect(p.local()[0]).toMatchObject({ sessionId: "a", synced: true });
     await p.save(result("b", 2000, [{ role: "learner", text: "hi" }]));
-    expect(c.rpc.mock.calls[1][1].p_transcript).toEqual([{ role: "learner", text: "hi" }]);
+    expect(c.rpc.mock.calls[1][1].p_transcript).toBeNull();
     expect(p.local().map((r) => r.sessionId)).toEqual(["b", "a"]);
   });
   it("queues a failed save and flushes it later", async () => {

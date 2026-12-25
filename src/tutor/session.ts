@@ -16,7 +16,8 @@ export function loadActive(): ActiveSession | null {
   const a = read<ActiveSession>(ACTIVE);
   return a && typeof a.sessionId === "string" && typeof a.deadline === "number" && Array.isArray(a.history) ? a : null;
 }
-export const saveActive = (a: ActiveSession) => write(ACTIVE, a);
+// Owner rule: no chat text is ever saved. The running session is kept for resume without its conversation.
+export const saveActive = (a: ActiveSession) => write(ACTIVE, { ...a, history: [] });
 export const clearActive = () => { try { localStorage.removeItem(ACTIVE); } catch { /* ignore */ } };
 export const ACTIVE_KEY = ACTIVE;
 

@@ -139,7 +139,7 @@ begin
     turns = least(500, greatest(0, coalesce(p_turns, 0))),
     score = case when jsonb_typeof(p_review->'score') = 'number' then least(100, greatest(0, round((p_review->>'score')::numeric)))::smallint end,
     summary = p_review,
-    transcript = p_transcript
+    transcript = null -- chat text is never stored (owner rule); p_transcript is ignored
   where id = s.id;
 
   if jsonb_typeof(p_review->'vocab') = 'array' then

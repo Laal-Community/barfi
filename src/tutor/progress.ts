@@ -62,7 +62,7 @@ export function createProgress(d: ProgressDeps): TutorProgressService & { flush(
     const c = await signedIn();
     if (!c) return "retry";
     const { data, error } = await c.rpc("tutor_finish", {
-      p_session: r.sessionId, p_status: r.status, p_review: r.review, p_turns: r.turns, p_transcript: r.transcript && r.transcript.length ? r.transcript : null,
+      p_session: r.sessionId, p_status: r.status, p_review: r.review, p_turns: r.turns, p_transcript: null,
     });
     if (error) return error.code === "22023" ? "local" : "retry"; // bad data will never save; anything else may
     return data === "saved" || data === "duplicate" ? "synced" : "local";

@@ -317,7 +317,7 @@ export function useTutor(lang: UiLang) {
         sessionId: a.sessionId, status, level: a.level, startedAt: a.startedAt,
         endedAt: Math.min(a.deadline, Date.now() + a.offset), turns: learnerTurns(a.history),
         review: review ?? { ...localReview(a), summary: "" },
-        transcript: settingsRef.current.keepTranscript ? a.history : null, synced: false,
+        transcript: null, // no chat text is ever saved (owner rule) synced: false,
       };
       if (!live) return;
       clearActive(); activeRef.current = null;

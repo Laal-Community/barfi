@@ -57,10 +57,6 @@ function TutorHome({ tutor, tt, premium }: { tutor: ReturnType<typeof useTutor>;
             <button key={l} type="button" data-testid={`tutor-level-${l}`} className={`th-level ${level === l ? "on" : ""}`} aria-pressed={level === l} onClick={() => setLevel(l)}>{tt.levels[l]}</button>
           ))}
         </fieldset>
-        <label className="th-check">
-          <input type="checkbox" checked={view.settings.keepTranscript} onChange={(e) => tutor.setSettings({ keepTranscript: e.target.checked })} />
-          <span>{tt.keepTranscript}</span>
-        </label>
         {problem && <p className="tutor-notice" role="alert" data-testid={view.notice === "offline" ? "tutor-offline" : view.notice === "unconfigured" ? "tutor-unconfigured" : "tutor-error"}>{problem}</p>}
         {unconfigured && !problem && <p className="tutor-notice" role="status" data-testid="tutor-unconfigured">{tt.problems.unconfigured}</p>}
         <button data-testid={view.phase === "error" ? "tutor-retry" : "tutor-start"} className="btn primary wide big-cta th-start" disabled={view.phase === "starting" || unconfigured} onClick={() => void tutor.start(level)}>
