@@ -38,7 +38,7 @@ export class PcmVisemer {
     // a sharp dip between loud windows reads as lips meeting (p, b, m)
     if (this.lastLevel > 0 && level < this.lastLevel * 0.35 && rel < 0.3) return "PP";
     if (zcr > 0.28) return rel > 0.5 ? "CH" : "SS";      // bright, noisy: s, sh, ch, f
-    if (rel > 0.72) return "aa";
+    if (rel > 0.8) return "aa";
     if (rel > 0.45) { this.flip = !this.flip; return zcr > 0.12 ? (this.flip ? "E" : "I") : (this.flip ? "O" : "aa"); }
     if (rel > 0.25) return zcr > 0.12 ? "DD" : "U";
     return "nn";

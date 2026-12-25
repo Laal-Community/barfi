@@ -12,6 +12,7 @@ const PATHS = {
   send: '<path fill="currentColor" d="M3 11.5L21 3l-8.5 18-2.2-7.3z"/>',
   globe: '<path fill="currentColor" d="M12 2a10 10 0 110 20 10 10 0 010-20zm-1.6 2.2A8 8 0 004.1 11H8a15 15 0 012.4-6.8zm3.2 0A15 15 0 0116 11h3.9a8 8 0 00-6.3-6.8zM10 11h4a13 13 0 00-2-5.9A13 13 0 0010 11zm-5.9 2a8 8 0 006.3 6.8A15 15 0 018 13zm5.9 0a13 13 0 002 5.9 13 13 0 002-5.9zm6 0a15 15 0 01-2.4 6.8 8 8 0 006.3-6.8z"/>',
   speed: '<path fill="currentColor" d="M12 4a10 10 0 019.2 13.9l-1.8-.8A8 8 0 104.6 17l-1.8.9A10 10 0 0112 4zm4.2 3.4l1.4 1.4-4.2 5.1a2 2 0 11-1.5-1.3z"/>',
+  trash: '<path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7zm4 2v8h1.5v-8zm2.5 0v8H14v-8z"/>',
 };
 export type TIconName = keyof typeof PATHS;
 export const TIcon = ({ name }: { name: TIconName }) => (

@@ -34,6 +34,7 @@ export function tutorLimits() {
     tts: new RateLimiter(90, 10 * MIN),
     live: new RateLimiter(6, 10 * MIN),           // Gemini Live tokens (one per call, plus a reconnect or two)
     intro: new RateLimiter(6, 10 * MIN),          // opening line when a Live call falls back before Barfi spoke
+    chat: new RateLimiter(30, 10 * MIN),          // Text Barfi questions per IP (no session, no time limit; protects the free AI quota)
   };
 }
 export type TutorLimits = ReturnType<typeof tutorLimits>;

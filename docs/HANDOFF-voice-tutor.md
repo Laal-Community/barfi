@@ -143,3 +143,74 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
 - Turn prompt now names Barfi's last question so the model reacts to the learner's answer to it.
 - `schemas.ts` `oneQuestion()`: a reply keeps only its last question. `levels.ts` word caps 32/42/50 → 24/32/40.
 - Revert: `git revert` this commit (prompt/levels/schemas only; no API, UI or contract change).
+
+## Text Barfi (Super Barfi tabs, Dec 2026)
+
+- Super Barfi opens with two tabs: **Call Barfi** (the voice tutor, unchanged) and **Text Barfi** (a text chat). The
+  running voice call shows full-screen without the tabs. Last tab and chat language are remembered (`barfi-super-ui`).
+- Text Barfi: `src/tutor/ui/TextBarfi.tsx`, client `src/tutor/chat.ts`, server `api/tutor.ts` action `chat` with
+  `api/_lib/tutor/chat.ts` (prompt, validation, reply cleaning). Answer language picker: Dari / Pashto / English
+  (default = app language). Same provider chain as the tutor. No session, token or time limit; only per-IP limits
+  (`limits.ip` + `limits.chat` 30 per 10 min). Client sends the last 10 messages; a question is at most 800 characters.
+- Privacy (owner rule): the chat is kept on the device only (`barfi-text-chat`, last 100 messages) with a clear
+  button; never sent to Supabase; the server logs only `chat: <provider> <error kind>`, never text. Voice calls still
+  save nothing.
+- Answers render as React text (bold and simple list lines only), never as HTML.
+
+## Call Barfi over Gemini Live (primary) with automatic fallback (Dec 25 2026, branch `feat/voice-tutor-live`)
+
+- **What changed**: a Call Barfi session now runs on **Gemini Live** (realtime native audio in and out) when it can,
+  and switches automatically, before or mid-call, to the existing recorded-turn flow (device STT / Groq Whisper →
+  LLM router groq→cloudflare→gonkagg→gonkabroker→gemini → Aura / ElevenLabs TTS). Only the voice engine changes: both
+  engines drive the same machine phases (`starting` → `speaking` → `listening` …), mood and the same `LipSync`
+  instance, so the 3D avatar (model, clips, mouth atlas, blinks) looks and moves the same. `src/tutor/stage/*` is untouched.
+- **Server** (`api/_lib/tutor/live.ts`, `api/tutor.ts`): `start { live: true }` mints a Gemini Live **ephemeral token**
+  (`POST v1beta/auth_tokens`, `uses: 1`, new session within 60 s, expires with the call + 30 s, max 7 min) with the
+  whole `BidiGenerateContentSetup` locked in (model, Barfi's system instruction, voice, VAD, input/output
+  transcription), so the system prompt stays on the server and the client's own setup is ignored. Then no LLM intro
+  is made (`reply: null`, `live: { token, model, url, startBy, expiresAt }`). Mint failure (429/RESOURCE_EXHAUSTED,
+  5xx, timeout, auth) → normal intro reply, `live: null`. New actions: `live` (re-mint for the session) and `intro`
+  (opening line when Live failed before Barfi spoke). GET reports `live`. Limits: `live` and `intro` 6 / 10 min.
+  The API key never leaves the server; only the failure kind is logged (never the token, never call text).
+- **Persona**: `buildLiveSystemPrompt()` in `prompts.ts` shares the persona + level lines with `buildSystemPrompt()`
+  and the same rules written for speech (short turns, react to a detail, ONE follow-up question, casual recasts,
+  "Sorry, did you say …?", Afghan Dari wording, برفی). App cues (`api/_lib/tutor/liveCues.ts`): `[call connected]`
+  (Barfi answers the phone), `[less than 40 seconds left]` (sent once at the 40 s wrap-up), explain-in-Dari/Pashto.
+- **Client** (`src/tutor/live/`): `call.ts` (WebSocket to `…BidiGenerateContentConstrained?access_token=`),
+  `protocol.ts` (messages, close-code classification: 1011 quota/unavailable, 1008 auth/inactivity, 1006 network),
+  `audio.ts` (mic → 16 kHz PCM via AudioWorklet / ScriptProcessor; 24 kHz gapless player with a real clock),
+  `lip.ts` (mouth shapes from the PCM: loudness/brightness per 50 ms → viseme keys on the playback clock →
+  `LipSync.setTimeline`, the same `LipFrame` interface as the TTS path), `session.ts` (`LiveSession` controller +
+  pure `fallbackPlan`). `useTutor.ts` wires it: `view.engine` (`live` | `turns`, also `data-engine` on the screen),
+  `view.liveFail`, `view.liveMs`.
+- **Turn-taking**: no barge-in on purpose — the microphone streams only on the learner's turn (owner rule: mic never
+  on while Barfi speaks; also prevents phone speakers from interrupting Barfi). Server VAD ends the learner's turn
+  after 700 ms of silence. The mic button still turns the mic off/on; typing and the explain buttons go into the Live
+  session. Replay and the speed slider don't apply to the Live voice (replay is disabled on the learner's turn anyway).
+- **Fallback rules** (`fallbackPlan`, tested): before Barfi spoke → `intro` action + spoken by the normal voice;
+  the learner's words were heard but not answered → sent as a normal turn; otherwise → learner's turn (hands-free
+  listen). Triggers: token mint failure, socket close before setup (quota/unavailable/auth/network), setup not answered
+  in 8 s, no audio 9 s after a cue/turn, any mid-call close, mic refused, app sent to background.
+- **Voice**: Gemini prebuilt **Sulafat** ("warm", female-sounding) as the closest to Aura `asteria` / the ElevenLabs
+  voice (env `GEMINI_LIVE_VOICE` to change). Model `gemini-4-live` (env `GEMINI_LIVE_MODEL`; `gemini-live-1` is the
+  newer one but its free tier allows only 5 RPM / 20 sessions a day). `GEMINI_LIVE_ENABLED=0` turns Live off.
+- **Measured 2026-12-25 (preview, guest, sandbox in the US)**: Live token + start 0.7–0.9 s; WebSocket setup 0.55–0.59 s;
+  Barfi's first audio 0.5–0.75 s after the connect cue; reply first audio **1.1–2.1 s after the learner stops speaking**
+  (includes the 0.7 s VAD silence). Fallback turn: Groq Whisper 0.5–0.9 s + LLM (groq) 0.6–0.9 s + Aura TTS 3.0–4.0 s
+  = **4.8–5.1 s** (web normally uses on-device recognition instead of Whisper). Real Chromium run against the preview
+  (fake mic): engine `live`, avatar thinking → speaking → listening → speaking, 10 different mouth shapes, transcript
+  filled, no console errors.
+- **Languages**: Live docs list Persian `fa` and Pashto `ps` (https://ai.google.dev/gemini-api/docs/live-guide#supported-languages).
+  Tested: English conversation OK (heard "I go" and recast "You went to the bazaar!"); Dari explanation in Afghan
+  wording (گپ میزنیم); Pashto explanation in Pashto script. Spoken quality of Dari/Pashto still needs a native listen
+  (samples in the sandbox: `/workspace/work/barfi-live-test/gemini-live-sample-{fa,ps}.mp3`, synthetic test learner).
+- **Free-tier limits** (https://ai.google.dev/gemini-api/docs/rate-limits#gemini-4-live): gemini-4-live Free = RPM
+  not set, **65,000 TPM**, RPD not set; Live sessions share a concurrent cap of **5 on Free** (stated for gemini-live-1:
+  100 / 250 / 1,000 on paid tiers 1–3). gemini-live-1 Free = 5 RPM, 65,000 TPM, 20 RPD. Audio-only session max 15 min
+  (calls are 5). Expect 429 / close 1011 when several calls run at once → the fallback takes over.
+- **Privacy**: nothing of a call is saved (no transcript, audio or text logs, on device or server). Transcripts live
+  only in memory for the captions and the end-of-call review, exactly like the recorded-turn flow. ⚠ Google's
+  **Free tier** terms say content is "used to improve our products" (Paid tier: not) — this applies to every Gemini
+  free-tier call, Live included; owner decision whether that is acceptable or a paid tier is needed.
+- **Not verified**: a real phone (Android WebView getUserMedia + AudioWorklet, iOS Safari), echo on loudspeaker,
+  a quota-hit under real load. The Android build is unchanged (no APK made).
