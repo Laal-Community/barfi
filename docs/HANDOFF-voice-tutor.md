@@ -54,11 +54,11 @@ Last update: 2026-12-25 11:25 Asia/Kabul (lead/integrator).
 * **Fixes today**: review prompt now names the learner's language (two models wrote a Dari review in Pashto);
   3D avatar sized to the stage height (on desktop the square canvas covered the line and the mic button — real bug,
   found by e2e; 187c612).
-* **APK**: release APK from CI (Android debug APK workflow, release=true) of b4f9900, signed locally with the Barfi key:
+* **APK**: release APK from CI (Android debug APK workflow, release=true, run 51742875375) of 187c612 (includes the stage CSS fix), signed locally with the Barfi key:
   0.19.0 / versionCode 1900 (same as the v0.19.0 release — bump before any real release), 31.4 MB (cap 35),
   RECORD_AUDIO in manifest, BarfiVoice in dex, signer 68:77:0A…80:E5. Sandbox path
-  /workspace/work/apk/barfi-voice-tutor-preview.apk, sha256 9f9461055714be774ce4748864847d2f3ec594b100a44f07f5d98bb727d072d5.
-  Not published (no preview-release practice). Rebuild with the 187c612 CSS fix: CI run 51742875375.
+  /workspace/work/apk/barfi-voice-tutor-preview.apk, sha256 c54bb85cdbdf6cd5248c536353b0d703e241ff2b8c971c58682b6e1833ae17bd.
+  Not published (no preview-release practice).
   Biggest parts: 3D faces 8.6 MB, Pyodide 6 MB, dex 3.1 MB, 5 character GLBs ~4 MB.
 * **Tests**: typecheck OK; web build OK; `npm test` 3929/3933 locally — the 4 failures are 5 s timeouts in
   src/lib/derived.test.ts and lib.test.ts (pass with --testTimeout=120000; CI full suite green). dist secret scan clean.
