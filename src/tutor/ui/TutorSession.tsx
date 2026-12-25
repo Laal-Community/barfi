@@ -51,12 +51,12 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
   const mic = () => (listening ? tutor.stopListening() : void tutor.listen());
 
   return (
-    <div className={`tutor-session ts-${phase}`} data-phase={phase}>
+    <div className={`tutor-session ts-${phase}`} data-phase={phase} data-testid="tutor-screen">
       <header className="ts-top">
-        <button className="ts-end" onClick={() => setConfirmEnd(true)} aria-label={tt.endSession} disabled={phase === "ending"}><TIcon name="close" /></button>
-        <div className="ts-clock" role="timer" aria-label={`${tt.timeLeft} ${fd(formatClock(view.remaining))}`}>
+        <button className="ts-end" data-testid="tutor-end" onClick={() => setConfirmEnd(true)} aria-label={tt.endSession} disabled={phase === "ending"}><TIcon name="close" /></button>
+        <div className="ts-clock" role="timer" data-testid="tutor-timer" aria-label={`${tt.timeLeft} ${fd(formatClock(view.remaining))}`}>
           <strong>{fd(formatClock(view.remaining))}</strong>
-          <span className="ts-bar" aria-hidden="true"><i style={{ transform: `scaleX(${1 - pct})` }} /></span>
+          <span className="ts-bar" aria-hidden="true" data-testid="tutor-progress"><i style={{ transform: `scaleX(${1 - pct})` }} /></span>
         </div>
         <span className={`ts-state st-${state}`} aria-live="polite">{tt.states[state]}</span>
       </header>
@@ -64,7 +64,7 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
       <div className="ts-stage">
         <span className="ts-halo" aria-hidden="true" />
         <TutorAvatar phase={phase} mood={view.mood} lipsync={view.lipsync} />
-        {listening && <span className="ts-mic-on" role="status"><i aria-hidden="true" />{tt.micOn}</span>}
+        {listening && <span className="ts-mic-on" role="status" data-testid="tutor-mic-on"><i aria-hidden="true" />{tt.micOn}</span>}
         {view.wrapUp && <span className="ts-wrap">{tt.wrapUp}</span>}
       </div>
 
@@ -81,11 +81,11 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
           </div>
         )}
         {(listening || view.partial) && <p className="ts-partial" dir="ltr" lang="en">{view.partial || "…"}</p>}
-        {notice && <p className="tutor-notice" role="alert">{notice}<button className="link-btn" onClick={tutor.dismissNotice}>✕</button></p>}
+        {notice && <p className="tutor-notice" role="alert" data-testid={view.notice === "denied" ? "tutor-mic-denied" : view.notice && ["nothing", "network", "busy", "unsupported", "no-stt", "other", "interrupted"].includes(view.notice) ? "tutor-hear-problem" : "tutor-problem"}>{notice}<button className="link-btn" onClick={tutor.dismissNotice}>✕</button></p>}
       </section>
 
       {settings.showTranscript && active && (
-        <section className="ts-transcript" aria-label={tt.transcript}>
+        <section className="ts-transcript" aria-label={tt.transcript} data-testid="tutor-transcript">
           {active.history.map((t, i) => (
             <p key={i} className={`tt-${t.role}`}><b>{t.role === "barfi" ? tt.barfi : tt.you}</b><span dir="ltr" lang="en">{t.text}</span></p>
           ))}
@@ -95,16 +95,16 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
 
       {canType && (
         <form className="ts-type" onSubmit={submit}>
-          <input dir="ltr" lang="en" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={tt.typeHere} maxLength={600} disabled={!ready} aria-label={tt.typeHere} autoFocus={typing} />
-          <button className="btn primary small" disabled={!ready || !draft.trim()} aria-label={tt.send}><TIcon name="send" /></button>
+          <input data-testid="tutor-text" dir="ltr" lang="en" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={tt.typeHere} maxLength={600} disabled={!ready} aria-label={tt.typeHere} autoFocus={typing} />
+          <button data-testid="tutor-send" className="btn primary small" disabled={!ready || !draft.trim()} aria-label={tt.send}><TIcon name="send" /></button>
         </form>
       )}
 
       <div className="ts-controls">
-        <button className={`ts-btn ${settings.muted ? "on" : ""}`} onClick={tutor.toggleMute} aria-pressed={settings.muted} aria-label={settings.muted ? tt.unmute : tt.mute}>
+        <button data-testid="tutor-mute" className={`ts-btn ${settings.muted ? "on" : ""}`} onClick={tutor.toggleMute} aria-pressed={settings.muted} aria-label={settings.muted ? tt.unmute : tt.mute}>
           <TIcon name={settings.muted ? "muted" : "sound"} /><small>{settings.muted ? tt.unmute : tt.mute}</small></button>
-        <button className="ts-btn" onClick={tutor.replay} disabled={!ready || !last} aria-label={tt.replay}><TIcon name="replay" /><small>{tt.replay}</small></button>
-        <button className={`ts-mic ${listening ? "live" : ""}`} onClick={mic} disabled={(!ready && !listening) || caps.stt === false}
+        <button data-testid="tutor-replay" className="ts-btn" onClick={tutor.replay} disabled={!ready || !last} aria-label={tt.replay}><TIcon name="replay" /><small>{tt.replay}</small></button>
+        <button data-testid={listening ? "tutor-stop" : "tutor-mic"} className={`ts-mic ${listening ? "live" : ""}`} onClick={mic} disabled={(!ready && !listening) || caps.stt === false}
           aria-label={listening ? tt.stop : tt.tapToTalk} aria-pressed={listening}>
           <TIcon name={listening ? "stop" : "mic"} />
         </button>
@@ -116,7 +116,7 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
       <p className="ts-mic-hint">{listening ? tt.stop : ready ? tt.tapToTalk : "\u00a0"}</p>
 
       <div className="ts-extras">
-        <button className="btn ghost small" disabled={!ready} onClick={() => tutor.explain("fa")}><TIcon name="globe" />{tt.explainFa}</button>
+        <button data-testid="tutor-explain" className="btn ghost small" disabled={!ready} onClick={() => tutor.explain("fa")}><TIcon name="globe" />{tt.explainFa}</button>
         <button className="btn ghost small" disabled={!ready} onClick={() => tutor.explain("ps")}><TIcon name="globe" />{tt.explainPs}</button>
         <label className="ts-speed"><TIcon name="speed" /><span>{tt.speed}</span>
           <input type="range" min={0.7} max={1.2} step={0.05} value={settings.rate} onChange={(e) => tutor.setSettings({ rate: Number(e.target.value) })} aria-label={tt.speed} />
@@ -129,7 +129,7 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
           <div className="card">
             <p>{tt.endConfirm}</p>
             <div className="ts-confirm-row">
-              <button className="btn primary" onClick={() => { setConfirmEnd(false); tutor.endEarly(); }}>{tt.endSession}</button>
+              <button data-testid="tutor-end-confirm" className="btn primary" onClick={() => { setConfirmEnd(false); tutor.endEarly(); }}>{tt.endSession}</button>
               <button className="btn ghost" onClick={() => setConfirmEnd(false)}>{tt.back}</button>
             </div>
           </div>

@@ -33,7 +33,7 @@ function TutorHome({ tutor, tt, premium }: { tutor: ReturnType<typeof useTutor>;
   const problem = view.phase === "error" && view.notice && view.notice in tt.problems ? tt.problems[view.notice as keyof typeof tt.problems] : null;
   const unconfigured = view.caps.configured === false;
   return (
-    <div className="tutor-home">
+    <div className="tutor-home" data-testid="tutor-screen" data-phase={view.phase}>
       <header className="th-hero">
         <div className="th-stage">
           <Live3D who="barfi" mood="wave" frame="bust" confetti={false} className="th-barfi" still={<img src={mascotImg("wave")} alt="" className="th-still" />} />
@@ -54,16 +54,16 @@ function TutorHome({ tutor, tt, premium }: { tutor: ReturnType<typeof useTutor>;
         <fieldset className="th-levels">
           <legend>{tt.levelQ}</legend>
           {LEVELS.map((l) => (
-            <button key={l} type="button" className={`th-level ${level === l ? "on" : ""}`} aria-pressed={level === l} onClick={() => setLevel(l)}>{tt.levels[l]}</button>
+            <button key={l} type="button" data-testid={`tutor-level-${l}`} className={`th-level ${level === l ? "on" : ""}`} aria-pressed={level === l} onClick={() => setLevel(l)}>{tt.levels[l]}</button>
           ))}
         </fieldset>
         <label className="th-check">
           <input type="checkbox" checked={view.settings.keepTranscript} onChange={(e) => tutor.setSettings({ keepTranscript: e.target.checked })} />
           <span>{tt.keepTranscript}</span>
         </label>
-        {problem && <p className="tutor-notice" role="alert">{problem}</p>}
-        {unconfigured && !problem && <p className="tutor-notice" role="status">{tt.problems.unconfigured}</p>}
-        <button className="btn primary wide big-cta th-start" disabled={view.phase === "starting" || unconfigured} onClick={() => void tutor.start(level)}>
+        {problem && <p className="tutor-notice" role="alert" data-testid={view.notice === "offline" ? "tutor-offline" : view.notice === "unconfigured" ? "tutor-unconfigured" : "tutor-error"}>{problem}</p>}
+        {unconfigured && !problem && <p className="tutor-notice" role="status" data-testid="tutor-unconfigured">{tt.problems.unconfigured}</p>}
+        <button data-testid={view.phase === "error" ? "tutor-retry" : "tutor-start"} className="btn primary wide big-cta th-start" disabled={view.phase === "starting" || unconfigured} onClick={() => void tutor.start(level)}>
           <TIcon name="mic" />{view.phase === "error" ? tt.retry : tt.start}
         </button>
         <p className="th-privacy"><TIcon name="lock" />{tt.privacy} {native ? tt.privacyAndroid : tt.privacyWeb}</p>

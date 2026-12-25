@@ -14,7 +14,7 @@ export function TutorReview({ tutor }: { tutor: ReturnType<typeof useTutor> }) {
   const r = view.result;
   if (!r) {
     return (
-      <div className="tutor-review tr-writing">
+      <div className="tutor-review tr-writing" data-testid="tutor-screen" data-phase={view.phase}>
         <div className="tr-stage"><TutorAvatar phase="ending" mood="happy" lipsync={view.lipsync} /></div>
         <p className="ts-dots" aria-hidden="true"><i /><i /><i /></p>
         <p role="status">{tt.reviewWriting}</p>
@@ -25,8 +25,8 @@ export function TutorReview({ tutor }: { tutor: ReturnType<typeof useTutor> }) {
   const local = !rv.summary;
   const C = 2 * Math.PI * 34;
   return (
-    <div className="tutor-review">
-      <header className="tr-head">
+    <div className="tutor-review" data-testid="tutor-screen" data-phase={view.phase}>
+      <header className="tr-head" data-testid="tutor-review">
         <div className="tr-stage"><TutorAvatar phase="review" mood="happy" lipsync={view.lipsync} /></div>
         <div>
           <h1>{tt.reviewTitle}</h1>
