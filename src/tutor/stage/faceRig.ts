@@ -63,6 +63,16 @@ export function loopFor(state: AvatarState, look: Look): string {
 }
 export const CLIP_FADE_S = 0.3;
 
+/** Clip families whose hands come up near his head (encourage_* gestures, cheer_* arms up). While one plays, the head
+ *  pose the tutor adds on top of the clip is scaled by ARM_CLIP_HEAD_SCALE: measured on barfi.glb, the confused tilt
+ *  (roll 0.16, yaw -0.1) plus speaking motion put encourage_3's hand inside his head (t = 2.7 s); scaled, every clip
+ *  keeps the hand outside the head's outer radius. */
+export const ARM_CLIPS: readonly string[] = ["encourage", "cheer"];
+export const ARM_CLIP_HEAD_SCALE = 0.6;
+/** How much of the added head pose a clip allows (1, or ARM_CLIP_HEAD_SCALE for clips that raise the hands). */
+export const headScaleFor = (clipName: string | null | undefined) =>
+  clipName && ARM_CLIPS.some((f) => clipName.startsWith(`${f}_`)) ? ARM_CLIP_HEAD_SCALE : 1;
+
 /** The faces the tutor stage loads (the base faces of every look). */
 export const TUTOR_FACES = [...new Set(Object.values(LOOKS).map((l) => l.face))] as const;
 
