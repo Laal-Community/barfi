@@ -1,5 +1,8 @@
-// <TutorAvatar state="speaking" mood="happy" lipsync={ls} />: the voice tutor's Barfi, drawn in real 3D (his rigged
-// GLB, head and shoulders) with lip sync from the LipSyncService, blinks, head and ear motion and expressions.
+// <TutorAvatar state="speaking" mood="happy" lipsync={ls} />: the voice tutor's Barfi. By default he is drawn live in
+// WebGL (his rigged GLB, head and shoulders, lip sync, blinks, head and ear motion and expressions). For comparison a
+// pre-rendered Barfi (RenderedAvatar: Blender renders of his own model and clips as video loops, with rendered mouths
+// following the lip sync) sits behind a switch: ?avatar=rendered (sticks: saved as the hidden setting
+// localStorage "barfi.tutorAvatar" = "rendered"; ?avatar=webgl switches back), or VITE_TUTOR_AVATAR=rendered.
 // States: idle, listening, thinking, speaking. Where WebGL can't run (or keeps losing its context) his picture
 // stands still in the same box: never a 2D stand-in moved with CSS (owner rule). three.js and the GLB load only when
 // the avatar mounts (their own chunk). The render loop pauses while the avatar is off screen or the app is hidden.
@@ -9,6 +12,7 @@ import { reducedMotion } from "../../lib/fx";
 import { capDpr } from "../../three/levels";
 import { hasWebGL, isIOS, isLowEnd, loadGlb, watchVisible } from "../../three/support";
 import { StillArt } from "../../three/Live3D";
+import { RenderedAvatar } from "./RenderedAvatar";
 import { expressionForMood, EXPRESSIONS, type AvatarState, type Expression } from "./faceRig";
 import type { TutorSceneHandle } from "./tutorScene";
 import "./tutorAvatar.css";
@@ -26,7 +30,30 @@ export interface TutorAvatarProps {
   /** Accessible name; the state is announced through data-state for styling and tests. */
   label?: string;
   /** The 3D could not run and the picture is showing (for analytics or layout). */
-  onFallback?: (why: "webgl" | "lost" | "error") => void;
+  onFallback?: (why: "webgl" | "lost" | "error" | "video") => void;
+  /** Force a renderer (tests, previews); by default tutorRenderer() decides. */
+  renderer?: TutorRenderer;
+}
+
+export type TutorRenderer = "video" | "webgl";
+/** The hidden setting that picks the pre-rendered Barfi ("rendered"; anything else is the live WebGL one). */
+export const TUTOR_AVATAR_KEY = "barfi.tutorAvatar";
+/** Which Barfi the tutor shows: live WebGL unless the pre-rendered one is asked for (URL ?avatar=rendered, which is
+ *  remembered, the hidden setting, or VITE_TUTOR_AVATAR=rendered). ?avatar=webgl clears the setting. */
+export function tutorRenderer(): TutorRenderer {
+  try {
+    if (typeof window !== "undefined") {
+      const q = new URLSearchParams(window.location.search).get("avatar");
+      if (q === "rendered" || q === "webgl") {
+        if (q === "rendered") window.localStorage?.setItem(TUTOR_AVATAR_KEY, "rendered"); else window.localStorage?.removeItem(TUTOR_AVATAR_KEY);
+        return q === "rendered" ? "video" : "webgl";
+      }
+      if (window.localStorage?.getItem(TUTOR_AVATAR_KEY) === "rendered") return "video";
+    }
+    const env = (typeof import.meta !== "undefined" && (import.meta.env?.VITE_TUTOR_AVATAR as string | undefined)) || "";
+    if (env.trim() === "rendered") return "video";
+  } catch { /* storage blocked */ }
+  return "webgl";
 }
 
 /** How long the box stays empty while the 3D loads before his picture stands in (ms). */
@@ -43,7 +70,16 @@ const toExpression = (m: TutorAvatarProps["mood"]): Expression | null =>
 
 type Phase = "wait" | "3d" | "still";
 
-export function TutorAvatar({ state, mood, lipsync, className = "", label, onFallback }: TutorAvatarProps) {
+export function TutorAvatar(props: TutorAvatarProps) {
+  const [renderer] = useState<TutorRenderer>(() => props.renderer ?? tutorRenderer());
+  if (renderer === "webgl") return <WebGLAvatar {...props} />;
+  // pre-rendered Barfi (behind the switch)
+  const { state, mood, lipsync, className, label, onFallback } = props;
+  return <RenderedAvatar state={state} expression={toExpression(mood)} lipsync={lipsync} className={className} label={label} still={tutorStill(state)} onFallback={onFallback} />;
+}
+
+/** The live WebGL Barfi (the default). */
+export function WebGLAvatar({ state, mood, lipsync, className = "", label, onFallback }: TutorAvatarProps) {
   const host = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const handle = useRef<TutorSceneHandle | null>(null);
