@@ -6,7 +6,7 @@ import { MockTutor } from "./mockTutor";
 
 const FAKE_SPEECH = readFileSync(new URL("./fakeSpeech.js", import.meta.url), "utf8");
 
-export interface Seed { language?: "fa" | "ps"; course?: string; name?: string; extra?: Record<string, unknown>; qa?: Record<string, unknown> }
+export interface Seed { language?: "fa" | "ps"; course?: string; name?: string; extra?: Record<string, unknown>; qa?: Record<string, unknown>; tutorSettings?: Record<string, unknown> }
 
 export function seedScript(seed: Seed = {}) {
   const progress = {
@@ -21,6 +21,9 @@ export function seedScript(seed: Seed = {}) {
   // Only seed on a clean origin, so a reload keeps whatever the app saved (resume tests depend on it).
   return `(() => { try {
     if (!localStorage.getItem("barfi-progress")) localStorage.setItem("barfi-progress", ${JSON.stringify(JSON.stringify(progress))});
+    // Hands-free (mic opens by itself after Barfi speaks) is off by default here so each test drives the mic itself;
+    // tutor/session.e2e.ts has its own hands-free test.
+    if (!localStorage.getItem("barfi-tutor-settings")) localStorage.setItem("barfi-tutor-settings", ${JSON.stringify(JSON.stringify({ handsFree: false, ...(seed.tutorSettings ?? {}) }))});
     localStorage.setItem("__qa_cfg", ${JSON.stringify(JSON.stringify(seed.qa ?? {}))});
     localStorage.setItem("barfi-reminders-asked", "1");
     localStorage.setItem("barfi-install-prompt-dismissed", String(Date.now()));

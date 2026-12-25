@@ -6,12 +6,21 @@ import { TutorUi } from "./ui";
 
 const NOT_YET = "tutor UI not integrated on this build";
 
+/** "webgl" | "fallback": data-renderer when the stage carries it, else a canvas (3D) vs Barfi's still image. */
+async function renderer(ui: TutorUi): Promise<string> {
+  const attr = await ui.stage.getAttribute("data-renderer");
+  if (attr) return attr;
+  if (await ui.stage.locator("canvas").count()) return "webgl";
+  if (await ui.stage.locator("img").count()) return "fallback";
+  return "none";
+}
+
 test.describe("tutor stage and lip sync", () => {
   test("renders Barfi with WebGL", async ({ app }) => {
     const ui = new TutorUi(app);
     test.skip(!(await ui.open()), NOT_YET);
     await expect(ui.stage).toBeVisible();
-    await expect(ui.stage).toHaveAttribute("data-renderer", "webgl", { timeout: 30_000 });
+    await expect.poll(() => renderer(ui), { timeout: 30_000 }).toBe("webgl");
     await expect(ui.stage.locator("canvas")).toHaveCount(1);
     const d0 = (await qaState(app)).draws;
     await app.waitForTimeout(1000);
@@ -26,7 +35,7 @@ test.describe("tutor stage and lip sync", () => {
     await ui.start();
     await expect.poll(async () => (await qaState(app)).speaking, { timeout: 20_000 }).toBe(true);
     const seen = await app.evaluate(async () => {
-      const el = document.querySelector("[data-testid=tutor-stage]");
+      const el = document.querySelector("[data-testid=tutor-stage]") ?? document.querySelector(".ts-stage [data-viseme], .ts-stage [data-mouth], .ts-stage");
       const out: string[] = [];
       const qa = (window as unknown as { __qa: { speaking: boolean } }).__qa;
       const t0 = performance.now();
@@ -48,7 +57,7 @@ test.describe("tutor stage and lip sync", () => {
   test("stops rendering when the tutor is hidden (other tab, background)", async ({ app }) => {
     const ui = new TutorUi(app);
     test.skip(!(await ui.open()), NOT_YET);
-    await expect(ui.stage).toHaveAttribute("data-renderer", "webgl", { timeout: 30_000 });
+    await expect.poll(() => renderer(ui), { timeout: 30_000 }).toBe("webgl");
     await setHidden(app, true);
     await app.waitForTimeout(500);
     const d0 = (await qaState(app)).draws;
@@ -67,7 +76,7 @@ test.describe("tutor stage and lip sync", () => {
     test("falls back to Barfi's still portrait and the session still works", async ({ app, errors }) => {
       const ui = new TutorUi(app);
       test.skip(!(await ui.open()), NOT_YET);
-      await expect(ui.stage).toHaveAttribute("data-renderer", "fallback", { timeout: 20_000 });
+      await expect.poll(() => renderer(ui), { timeout: 20_000 }).toBe("fallback");
       await expect(ui.stage.locator("img")).toBeVisible();
       await ui.start();
       await ui.expectPhase(/speaking|ready/, 20_000);

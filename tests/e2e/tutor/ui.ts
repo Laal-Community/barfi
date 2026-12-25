@@ -14,9 +14,45 @@
 //   tutor-error       error/unsupported message                             tutor-retry    retry button
 import { expect, type Locator, type Page } from "@playwright/test";
 
+/** Class-name fallbacks for the hooks, matching src/tutor/ui/* as of the first integrated build (testids win when present). */
+const FALLBACK: Record<string, string> = {
+  "tutor-screen": ".tutor-home, .tutor-session, .tutor-review",
+  "tutor-start": ".th-start",
+  "tutor-level-beginner": ".th-levels .th-level >> nth=0",
+  "tutor-level-intermediate": ".th-levels .th-level >> nth=1",
+  "tutor-level-advanced": ".th-levels .th-level >> nth=2",
+  "tutor-timer": ".ts-clock strong",
+  "tutor-progress": ".ts-bar",
+  "tutor-mic": ".ts-mic",
+  "tutor-mic-on": ".ts-mic-on",
+  "tutor-stop": ".ts-mic.live",
+  "tutor-mute": ".ts-controls .ts-btn >> nth=0",
+  "tutor-replay": ".ts-controls .ts-btn >> nth=1",
+  "tutor-keyboard": ".ts-controls .ts-btn >> nth=2",
+  "tutor-transcript": ".ts-transcript",
+  "tutor-text": ".ts-type input",
+  "tutor-send": ".ts-type button",
+  "tutor-explain": ".ts-extras .btn >> nth=0",
+  "tutor-explain-ps": ".ts-extras .btn >> nth=1",
+  "tutor-end": ".ts-end",
+  "tutor-end-confirm": ".ts-confirm .btn.primary",
+  "tutor-stage": ".ts-stage, .th-stage",
+  "tutor-review": ".tutor-review:not(.tr-writing)",
+  "tutor-error": ".tutor-notice[role=alert], .tutor-notice[role=status]",
+  "tutor-retry": ".th-start",
+  "tutor-offline": ".tutor-notice",
+  "tutor-unconfigured": ".tutor-notice",
+  "tutor-problem": ".tutor-notice",
+  "tutor-hear-problem": ".tutor-notice",
+  "tutor-mic-denied": ".tutor-notice",
+};
+
 export class TutorUi {
   constructor(readonly page: Page) {}
-  id(x: string): Locator { return this.page.getByTestId(x); }
+  id(x: string): Locator {
+    const t = this.page.getByTestId(x);
+    return FALLBACK[x] ? t.or(this.page.locator(FALLBACK[x])).first() : t;
+  }
   get screen() { return this.id("tutor-screen"); }
   get timer() { return this.id("tutor-timer"); }
   get mic() { return this.id("tutor-mic"); }
@@ -35,8 +71,20 @@ export class TutorUi {
     return this.screen.isVisible();
   }
 
-  async phase(): Promise<string | null> { return this.screen.getAttribute("data-phase"); }
-  async expectPhase(p: string | RegExp, timeout = 15_000) { await expect(this.screen).toHaveAttribute("data-phase", p, { timeout }); }
+  /** The machine phase: data-phase when the screen carries it, otherwise read from which screen is shown. */
+  async phase(): Promise<string> {
+    return this.page.evaluate(() => {
+      const el = document.querySelector("[data-testid=tutor-screen][data-phase], .tutor-session[data-phase]");
+      if (el) return el.getAttribute("data-phase") ?? "?";
+      if (document.querySelector(".tutor-review")) return document.querySelector(".tutor-review.tr-writing") ? "ending" : "review";
+      if (document.querySelector(".tutor-home")) return document.querySelector(".tutor-home .tutor-notice[role=alert]") ? "error" : "idle";
+      return "none";
+    });
+  }
+  async expectPhase(p: string | RegExp, timeout = 15_000) {
+    const re = typeof p === "string" ? new RegExp(`^${p}$`) : p;
+    await expect.poll(() => this.phase(), { timeout, message: `tutor phase should match ${re}` }).toMatch(re);
+  }
 
   async start(level: "beginner" | "intermediate" | "advanced" = "beginner") {
     const l = this.id(`tutor-level-${level}`);
@@ -44,7 +92,7 @@ export class TutorUi {
     await this.id("tutor-start").click();
   }
 
-  /** Seconds left as shown on the countdown. */
+  /** Seconds left as shown on the countdown (Latin, Persian or Arabic-Indic digits). */
   async secondsLeft(): Promise<number> {
     const t = (await this.timer.innerText()).trim().replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
     const m = t.match(/(\d+):(\d{2})/);
@@ -52,8 +100,17 @@ export class TutorUi {
     return Number(m[1]) * 60 + Number(m[2]);
   }
 
+  /** Opens the typing box if it is behind the keyboard toggle, then sends a line. */
   async typeLine(text: string) {
-    await this.id("tutor-text").fill(text);
+    const input = this.id("tutor-text");
+    if (!(await input.isVisible().catch(() => false))) await this.id("tutor-keyboard").click();
+    await input.fill(text);
     await this.id("tutor-send").click();
+  }
+
+  async endEarly() {
+    await this.id("tutor-end").click();
+    const c = this.id("tutor-end-confirm");
+    if (await c.isVisible({ timeout: 2000 }).catch(() => false)) await c.click();
   }
 }

@@ -13,7 +13,7 @@ test.describe("tutor network failures", () => {
     await app.evaluate(() => window.dispatchEvent(new Event("offline")));
     const start = ui.id("tutor-start");
     if (await start.isEnabled().catch(() => false)) await start.click();
-    await expect(ui.error.or(app.getByTestId("tutor-offline")).first()).toBeVisible();
+    await expect(ui.id("tutor-offline")).toBeVisible();
     expect(mock.count("start")).toBe(0);
     await context.setOffline(false);
     await app.evaluate(() => window.dispatchEvent(new Event("online")));
@@ -34,7 +34,7 @@ test.describe("tutor network failures", () => {
     await say(app, "I goes to school");
     await ui.mic.click();
     await ui.expectPhase("ready", 20_000);
-    await expect(ui.error.or(app.getByTestId("tutor-offline")).or(app.getByTestId("tutor-problem")).first()).toBeVisible();
+    await expect(ui.id("tutor-problem")).toBeVisible();
     await context.setOffline(false);
     await app.evaluate(() => window.dispatchEvent(new Event("online")));
     await say(app, "I go to school");
@@ -55,7 +55,7 @@ test.describe("tutor network failures", () => {
     await say(app, "Hello");
     await ui.mic.click();
     await ui.expectPhase("ready", 20_000);
-    await expect(ui.error.or(app.getByTestId("tutor-problem")).first()).toBeVisible();
+    await expect(ui.id("tutor-problem")).toBeVisible();
     await say(app, "Hello");
     await ui.mic.click();
     await expect.poll(() => mock.calls.filter((c) => c.action === "turn" && c.status === 200).length).toBe(1);
@@ -67,8 +67,9 @@ test.describe("tutor network failures", () => {
     test.skip(!(await ui.open()), NOT_YET);
     const start = ui.id("tutor-start");
     if (await start.isVisible() && await start.isEnabled()) await start.click();
-    await expect(ui.error.or(app.getByTestId("tutor-unconfigured")).first()).toBeVisible();
-    await expect(ui.screen).not.toHaveAttribute("data-phase", /speaking|ready|listening/);
+    await expect(ui.id("tutor-unconfigured")).toBeVisible();
+    expect(await ui.phase()).not.toMatch(/speaking|ready|listening/);
+    if (await start.isVisible()) await expect(start, "start must be disabled when the server is not set up").toBeDisabled();
   });
 
   test("start fails (502) then retry works", async ({ app, mock }) => {
@@ -93,9 +94,7 @@ test.describe("tutor network failures", () => {
     await expect.poll(() => mock.count("turn")).toBe(1);
     await ui.expectPhase(/speaking|ready/);
     mock.failNext("review", 502, "upstream", 3);
-    await ui.id("tutor-end").click();
-    const confirm = app.getByTestId("tutor-end-confirm");
-    if (await confirm.isVisible({ timeout: 1500 }).catch(() => false)) await confirm.click();
+    await ui.endEarly();
     await expect(ui.review).toBeVisible({ timeout: 30_000 });
     // the correction gathered during the session (turn reply) must be in the fallback review
     await expect(ui.review.getByText("I go to school").first()).toBeVisible();
