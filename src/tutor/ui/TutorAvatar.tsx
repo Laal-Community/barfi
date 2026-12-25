@@ -1,26 +1,35 @@
-// Barfi in the session: real 3D (Live3D / CharacterStage) playing a clip that fits the state, with the static 2D
-// portrait only where 3D cannot run (no WebGL, weak device). Lip sync: the LipSyncService is handed to the 3D stage
-// (src/tutor/stage/, Agent 4); this wrapper keeps the slot so the session screen does not change when it lands.
-import { mascotImg } from "../../components/ui";
-import { Live3D } from "../../three/Live3D";
+// Barfi in the session: the tutor-3d stage (src/tutor/stage/TutorAvatar: real 3D with viseme lip sync, blinks,
+// expressions; a static picture only where 3D cannot run), fed by the session's phase, mood and LipSyncService.
+// Exposes data-testid="tutor-stage" with data-renderer (webgl | fallback) and data-viseme while speaking (QA hooks).
+import { useEffect, useRef, useState } from "react";
+import { TutorAvatar as Stage, type AvatarState } from "../stage/TutorAvatar";
 import type { Phase } from "../machine";
 import type { LipSyncService, Mood } from "../types";
 
-/** The body clip for each state (mood names from src/three/moods.ts; Barfi's GLB has idle, think, encourage, surprised, cheer, clap…). */
-export function clipFor(phase: Phase, mood: Mood): string {
-  if (phase === "thinking" || phase === "starting") return "think";
-  if (phase === "ending") return "clap";
-  if (phase === "review") return "cheer";
-  if (phase === "speaking") return mood === "encourage" ? "encourage" : mood === "confused" ? "surprised" : mood === "happy" ? "encourage" : "idle";
-  return "idle"; // ready, listening
+export function stateFor(phase: Phase): AvatarState {
+  if (phase === "speaking") return "speaking";
+  if (phase === "listening") return "listening";
+  if (phase === "thinking" || phase === "starting" || phase === "ending") return "thinking";
+  return "idle";
 }
 
-export interface TutorAvatarProps { phase: Phase; mood: Mood; lipsync: LipSyncService; className?: string }
+export interface TutorAvatarProps { phase: Phase; mood: Mood; lipsync: LipSyncService; className?: string; label?: string }
 
-export function TutorAvatar({ phase, mood, className = "" }: TutorAvatarProps) {
-  const clip = clipFor(phase, mood);
+export function TutorAvatar({ phase, mood, lipsync, className = "", label }: TutorAvatarProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const [fallback, setFallback] = useState(false);
+  const state = stateFor(phase);
+  // the current viseme as a data attribute (tests and debugging), a few times a second while speaking
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    if (state !== "speaking") { el.dataset.viseme = "sil"; return; }
+    const id = window.setInterval(() => { el.dataset.viseme = lipsync.speaking ? lipsync.frame().viseme : "sil"; }, 120);
+    return () => window.clearInterval(id);
+  }, [state, lipsync]);
   return (
-    <Live3D who="barfi" mood={clip} play={`${phase}-${clip}`} loop={phase !== "ending" && phase !== "review"} frame="bust" confetti={false}
-      className={`ta-barfi ${className}`} still={<img src={mascotImg(phase === "thinking" ? "think" : "wave")} alt="" className="ta-still" />} />
+    <div ref={box} className={`ta-box ${className}`} data-testid="tutor-stage" data-renderer={fallback ? "fallback" : "webgl"} data-viseme="sil">
+      <Stage state={state} mood={phase === "review" ? "happy" : mood} lipsync={lipsync} label={label} onFallback={() => setFallback(true)} />
+    </div>
   );
 }

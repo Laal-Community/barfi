@@ -14,6 +14,8 @@
 //     device voice speaks instead.
 // Adding a provider = one more function returning CloudSpeech.
 
+import { forSpeech } from "./tts/pronunciation.js";
+
 type Env = Record<string, string | undefined>;
 type Fetch = typeof fetch;
 
@@ -142,7 +144,9 @@ async function eleven(text: string, rate: number, lang: TtsLang, env: Env, f: Fe
 }
 
 /** Speaks `text` with the cloud voice for its language, or null when there is none (the device voice speaks then). */
-export async function synthesize(text: string, rate: number, env: Env = process.env, f: Fetch = fetch, lang: TtsLang = "en"): Promise<CloudSpeech | null> {
+export async function synthesize(shown: string, rate: number, env: Env = process.env, f: Fetch = fetch, lang: TtsLang = "en"): Promise<CloudSpeech | null> {
+  // the owner's pronunciation fix-ups (api/_lib/tts/pronunciation.ts) change only what the voice reads
+  const text = forSpeech(shown, lang);
   if (lang === "fa" || lang === "ps") return elevenOn(env) ? eleven(text, rate, lang, env, f) : null;
   const p = ttsProviderFromEnv(env);
   if (p === "google") return google(text, rate, env, f);
