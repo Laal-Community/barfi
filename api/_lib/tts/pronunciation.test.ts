@@ -35,6 +35,13 @@ describe("cloud voice pronunciation: final vowel ه", () => {
     expect(forSpeech("I love Barfi", "fa")).toBe("I love Barfi");
     expect(forSpeech("زه هم", "en")).toBe("زه هم");
   });
+  it("language-specific words: Dari که/چه with zer, Pashto که with zabar, Pashto وه is wa, ezafe left alone", () => {
+    expect(fa("که")).toBe("کِه");
+    expect(fa("چه")).toBe("چِه");
+    expect(ps("که")).toBe("کَ");
+    expect(ps("وه")).toBe("وَ");
+    expect(fa("جملهٔ")).toBe("جملهٔ");
+  });
   it("does not double a zabar that is already there", () => {
     expect(ps("زَه")).toBe("زَ");
   });

@@ -27,6 +27,7 @@ export function wordForSpeech(word: string, lang: PronLang): string {
   const over = { ...(T.overrides.all ?? {}), ...(T.overrides[lang] ?? {}) };
   if (over[b]) return over[b];
   if (listFor(T.keepFinalHeh, lang).includes(b)) return word;
+  if (/ه\u0654$/.test(word.replace(/[\u064B-\u0653\u0655-\u065F\u0670]/g, ""))) return word; // ezafe (جملهٔ): already read as -ye
   if (b.length >= 2 && b.endsWith("ه")) {
     const before = b[b.length - 2];
     if (!VOWEL_LETTERS.has(before)) {
