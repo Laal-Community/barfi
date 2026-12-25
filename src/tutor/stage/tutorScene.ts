@@ -15,9 +15,10 @@ import {
 import { clone as cloneRig } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { parseCharacter } from "../../three/characterScene";
 import { assetUrl, faceFileUrl } from "../../three/support";
+import { clipPose } from "./clipPose";
 import type { LipFrame } from "../types";
 import {
-  BlinkClock, CLIP_FADE_S, FACE_LAYERS, LOOKS, loopFor, TUTOR_FACES, approach, expressionFor, headMotion, morphInfluences, mouthMix,
+  BlinkClock, CLIP_FADE_S, FACE_LAYERS, headScaleFor, LOOKS, loopFor, TUTOR_FACES, approach, expressionFor, headMotion, morphInfluences, mouthMix,
   type AvatarState, type Expression, type Layer, type Look,
 } from "./faceRig";
 
@@ -66,12 +67,15 @@ const rectUniforms = (layer: Layer, atlas: number) => ({
 
 /** GLSL: sample a layer cell for an atlas uv (returns rgba, alpha 0 outside the layer's rects). */
 const layerFn = (name: string, n: number) => /* glsl */ `
-vec4 ${name}Sample(sampler2D tex, vec2 uv, float slot) {
+vec4 ${name}Sample(sampler2D tex, vec2 uv, vec2 duvx, vec2 duvy, float slot) {
+  // explicit gradients (taken by the caller outside any branch): an implicit-derivative read inside this loop's
+  // non-uniform branch has undefined derivatives, which picks a wrong mip at the rect seams on some GPUs
+  vec2 g = u${name}Strip.w / u${name}Strip.xy;
   for (int k = 0; k < ${n}; k++) {
     vec4 r = u${name}Rect[k];
     if (uv.x >= r.x && uv.y >= r.y && uv.x < r.z && uv.y < r.w) {
       vec2 px = (uv - r.xy) * u${name}Strip.w + u${name}Org[k] + vec2(slot * u${name}Strip.z, 0.0);
-      return texture2D(tex, px / u${name}Strip.xy);
+      return textureGrad(tex, px / u${name}Strip.xy, duvx * g, duvy * g);
     }
   }
   return vec4(0.0);
@@ -92,18 +96,19 @@ ${layerFn("Mouth", nm)}
 ${layerFn("Eye", ne)}`)
       .replace("#include <map_fragment>", /* glsl */ `
 #ifdef USE_MAP
+  vec2 faceDx = dFdx(vMapUv), faceDy = dFdy(vMapUv);
   vec4 sampledDiffuseColor = texture2D(map, vMapUv);
-  if (uFaceMix < 0.999) sampledDiffuseColor = mix(texture2D(tFacePrev, vMapUv), sampledDiffuseColor, uFaceMix);
+  if (uFaceMix < 0.999) sampledDiffuseColor = mix(textureGrad(tFacePrev, vMapUv, faceDx, faceDy), sampledDiffuseColor, uFaceMix);
   if (uMouthAmt > 0.002) {
-    vec4 ma = MouthSample(tMouth, vMapUv, uMouthA);
+    vec4 ma = MouthSample(tMouth, vMapUv, faceDx, faceDy, uMouthA);
     if (ma.a > 0.0) {
-      vec4 mb = uMouthMix > 0.002 ? MouthSample(tMouth, vMapUv, uMouthB) : ma;
+      vec4 mb = uMouthMix > 0.002 ? MouthSample(tMouth, vMapUv, faceDx, faceDy, uMouthB) : ma;
       vec4 m = mix(ma, mb, uMouthMix);
       sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, m.rgb, m.a * uMouthAmt);
     }
   }
   if (uEyeAmt > 0.002) {
-    vec4 e = EyeSample(tEyes, vMapUv, 0.0);
+    vec4 e = EyeSample(tEyes, vMapUv, faceDx, faceDy, 0.0);
     sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, e.rgb, e.a * uEyeAmt);
   }
   diffuseColor *= sampledDiffuseColor;
@@ -145,10 +150,13 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
   const influences = mesh.morphTargetInfluences ?? [];
 
   const loader = new TextureLoader();
+  const aniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  if (baseMat.map) baseMat.map.anisotropy = aniso;
   const like = (t: Texture) => {
     t.flipY = false; t.colorSpace = SRGBColorSpace;
     const ref = baseMat.map;
     if (ref) { t.wrapS = ref.wrapS; t.wrapT = ref.wrapT; t.magFilter = ref.magFilter; t.minFilter = ref.minFilter; t.channel = ref.channel; }
+    t.generateMipmaps = true; t.anisotropy = aniso;
     return t;
   };
   const load = (url: string) => loader.loadAsync(url).then(like);
@@ -182,6 +190,9 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
   const head = model.getObjectByName("mixamorig:Head") ?? model.getObjectByName("mixamorigHead") ?? null;
   const neck = model.getObjectByName("mixamorig:Neck") ?? model.getObjectByName("mixamorigNeck") ?? null;
   const ears = [model.getObjectByName("mixamorigLeftEar") ?? model.getObjectByName("mixamorig:LeftEar"), model.getObjectByName("mixamorigRightEar") ?? model.getObjectByName("mixamorig:RightEar")];
+  // the bones posed on top of the clip start each frame from the clip's pose (clipPose.ts: the mixer skips bones the
+  // clip holds still, which let the added head/ear offsets pile up frame after frame)
+  const pose0 = clipPose([head, neck, ...ears]);
   const headY = head ? head.getWorldPosition(new Vector3()).y : box.max.y - size.y * 0.3;
   const headH = Math.max(size.y * 0.18, box.max.y - headY);
   const camera = new PerspectiveCamera(28, 1, 0.01, 100);
@@ -193,6 +204,8 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
     const need = Math.max(tall, wide / Math.max(0.3, camera.aspect)) * 1.08;
     const dist = need / 2 / Math.tan(half) + size.z * 0.3;
     camera.position.set(aim.x, aim.y - tall * 0.03, aim.z + dist);
+    // near/far around the model (was 0.01..100): depth precision on mobile GPUs for the face's close layers
+    camera.near = Math.max(0.01, dist * 0.1); camera.far = dist * 10;
     camera.lookAt(aim);
     camera.updateProjectionMatrix();
   };
@@ -268,7 +281,9 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
   const draw = () => renderer.render(scene, camera);
   const step = (dt: number) => {
     t += dt;
+    pose0.restore();
     mixer.update(dt);
+    pose0.save();
     const lf = lip ? lip() : SILENT_FRAME;
     if (lf.viseme !== lastViseme) { lastViseme = lf.viseme; opts.onViseme?.(lf.viseme); }
     const m = mouthMix(lf.weights);
@@ -278,12 +293,14 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
     if (u.uFaceMix.value < 1) u.uFaceMix.value = Math.min(1, u.uFaceMix.value + dt / 0.25);
     blinkNow = blink.update(t, { listening: state === "listening", open: lf.open });
     u.uEyeAmt.value = blinkNow;
-    // head and ears on top of the clip (the mixer re-poses the bones every frame, so adding is safe)
+    // head and ears on top of the clip (each frame started from the clip pose: pose0.restore() above)
     pose.open = approach(pose.open, lf.open, dt, 0.08);
     const hm = headMotion(t, state, pose.open, opts.calm);
-    pose.pitch = approach(pose.pitch, look.head.pitch + hm.pitch, dt, 0.35);
-    pose.yaw = approach(pose.yaw, look.head.yaw + hm.yaw, dt, 0.45);
-    pose.roll = approach(pose.roll, look.head.roll + hm.roll, dt, 0.45);
+    // smaller added head pose while a clip raises his hands, so the head never turns into the hand (headScaleFor)
+    const k = headScaleFor(current?.getClip().name);
+    pose.pitch = approach(pose.pitch, (look.head.pitch + hm.pitch) * k, dt, 0.35);
+    pose.yaw = approach(pose.yaw, (look.head.yaw + hm.yaw) * k, dt, 0.45);
+    pose.roll = approach(pose.roll, (look.head.roll + hm.roll) * k, dt, 0.45);
     pose.ears = approach(pose.ears, look.ears, dt, 0.3);
     if (head) { head.rotation.x += pose.pitch * 0.65; head.rotation.y += pose.yaw * 0.65; head.rotation.z += pose.roll * 0.65; }
     if (neck) { neck.rotation.x += pose.pitch * 0.35; neck.rotation.y += pose.yaw * 0.35; neck.rotation.z += pose.roll * 0.35; }
