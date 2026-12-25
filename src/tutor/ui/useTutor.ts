@@ -19,7 +19,16 @@ import {
 import type { SpeechStack } from "../speech/select";
 import { LIVE_CUES } from "../../../api/_lib/tutor/liveCues";
 import { LiveCallError, WebPlayer, fallbackPlan, liveWanted, openLive, type LiveFailKind, type LiveSession } from "../live";
+import { createStreamVoice, type Segment, type StreamVoice } from "../speech/stream";
 import { SpeechError, type ActiveSession, type HearError, type Level, type Mood, type Review, type SessionResult, type TurnReply, type TutorProblem, type UiLang } from "../types";
+
+/** Longest the reply text waits for Barfi's voice before it is shown anyway (slow network). */
+export const REVEAL_MAX_MS = 2500;
+
+/** iOS 17+: let Web Audio play with the ringer switch off, like an <audio> element (no-op elsewhere). */
+function playbackSession() {
+  try { const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (s && s.type !== "playback") s.type = "playback"; } catch { /* not supported */ }
+}
 
 export type Notice = TutorProblem | HearError | "no-stt" | "no-voice" | "interrupted" | "other-tab" | null;
 
@@ -87,6 +96,11 @@ export function useTutor(lang: UiLang) {
   const speakId = useRef(0);
   const mounted = useRef(true);
   const stack = useRef<SpeechStack | null>(null);
+  /** The streaming cloud voice (Web Audio), made inside the start tap; null where Web Audio or streaming is missing. */
+  const streamVoice = useRef<{ voice: StreamVoice; player: WebPlayer } | null>(null);
+  /** Shows a reply whose voice has not started yet (called at once if the voice is stopped first). */
+  const pendingReveal = useRef<(() => void) | null>(null);
+  const closeStream = () => { const sv = streamVoice.current; streamVoice.current = null; if (sv) { sv.voice.stop(); sv.player.close(); } };
 
   const setActive = (a: ActiveSession | null) => { activeRef.current = a; setActiveState(a); if (a) saveActive(a); };
   const setSettings = (patch: Partial<TutorSettings>) => setSettingsState((s) => { const n = { ...s, ...patch }; saveSettings(n); return n; });
@@ -116,7 +130,7 @@ export function useTutor(lang: UiLang) {
       if (lastBarfi) setLast({ say: lastBarfi.text, explain: null, correction: null, vocab: [], pronunciation: [], mood: "neutral", levelHint: null });
       dispatch({ type: "RESUME", expired: d === "finish" });
     }
-    return () => { mounted.current = false; stopAudio(); };
+    return () => { mounted.current = false; stopAudio(); closeStream(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- another tab starting a session
@@ -130,6 +144,10 @@ export function useTutor(lang: UiLang) {
   }, []);
 
   function stopAudio() {
+    const reveal = pendingReveal.current;
+    pendingReveal.current = null;
+    if (reveal) { reveal(); dispatch({ type: "SPEAK_END" }); }
+    streamVoice.current?.voice.stop();
     if (live.current) { live.current.close(); live.current = null; setEngine("turns"); }
     listening.current?.abort(); listening.current = null;
     voice.current?.stop(); voice.current = null;
@@ -142,7 +160,7 @@ export function useTutor(lang: UiLang) {
   /** Barfi reads a Dari/Pashto explanation with the cloud voice (ElevenLabs) when the server has one for that
    *  language; otherwise the explanation stays on screen only (phones rarely have a Dari/Pashto voice). */
   const noVoiceFor = useRef(new Set<string>());
-  const speakExplain = async (shown: string, tts: string | null | undefined, lang: UiLang | "en", id: number): Promise<boolean> => {
+  const speakExplain = async (shown: string, tts: string | null | undefined, lang: UiLang | "en", id: number, onStart?: () => void): Promise<boolean> => {
     const a = activeRef.current, sp = stack.current;
     if (!a || !sp || noVoiceFor.current.has(lang) || settingsRef.current.muted) return false;
     const r = await P.api.tts({ token: a.token, text: tts || shown, rate: Math.min(1, settingsRef.current.rate), lang });
@@ -160,37 +178,77 @@ export function useTutor(lang: UiLang) {
         lipsync.begin(tts || shown, 1, () => sp.playback.position());
         if (r.value.visemes?.length) lipsync.setTimeline(r.value.visemes);
         else if (r.value.words?.length) lipsync.setWords(r.value.words);
+        onStart?.();
       }
       await playing;
       return true;
     } finally { lipsync.end(); URL.revokeObjectURL(url); }
   };
 
-  const speak = useCallback(async (text: string, replay = false, explain?: { shown: string; tts?: string | null; lang: UiLang }) => {
+  /** Streams `segments` with the cloud voice. "error" = nothing could be played (the caller tries another voice). */
+  const speakStream = async (segments: Segment[], id: number, show: () => void): Promise<"done" | "stopped" | "error"> => {
+    const sv = streamVoice.current;
+    const segs = segments.filter((x) => x.text.trim() && !noVoiceFor.current.has(x.lang));
+    if (!sv || !segs.length) return "error";
+    voice.current = sv.voice;
+    const r = await sv.voice.speak(segs, { rate: settingsRef.current.rate, onAudible: show });
+    r.problems.forEach((p, i) => { if (p === "unavailable") noVoiceFor.current.add(segs[i].lang); });
+    if (id !== speakId.current) return "stopped";
+    return r.outcome;
+  };
+
+  const speak = useCallback(async (text: string, replay = false, explain?: { shown: string; tts?: string | null; lang: UiLang }, reveal?: () => void) => {
     const id = ++speakId.current;
     const s = settingsRef.current;
-    dispatch({ type: "SPEAK_START" });
+    // the reply's text (and the speaking face) appear when Barfi's voice is heard, not before; REVEAL_MAX_MS at most
+    let shown = false;
+    const show = () => {
+      if (shown || id !== speakId.current) return;
+      shown = true;
+      if (pendingReveal.current === show) pendingReveal.current = null;
+      reveal?.();
+      dispatch({ type: "SPEAK_START" });
+    };
+    let safety: ReturnType<typeof setTimeout> | null = null;
+    if (reveal) { pendingReveal.current = show; safety = setTimeout(show, REVEAL_MAX_MS); } else show();
     let outcome: "done" | "stopped" | "error" = "error";
     const v = stack.current?.voice;
-    // English: the cloud voice (Aura) first, the device voice only when the cloud has none or fails.
-    if (!s.muted && s.cloudVoice && text && activeRef.current && !noVoiceFor.current.has("en")) {
-      const ok = await speakExplain(text, null, "en", id).catch(() => false);
-      if (ok) {
-        outcome = "done";
-        if (explain && id === speakId.current) await speakExplain(explain.shown, explain.tts, explain.lang, id).catch(() => false);
+    const explainSeg: Segment | null = explain ? { text: explain.tts || explain.shown, lang: explain.lang } : null;
+    const cloudOk = !s.muted && s.cloudVoice && !!text && !!activeRef.current && !noVoiceFor.current.has("en");
+    try {
+      if (cloudOk && streamVoice.current) {
+        // streamed: English and its explanation in one go, the first sound ~0.3 s after the request
+        const sv = streamVoice.current.voice;
+        outcome = replay && sv.canReplay(text) ? await sv.replay(show) : await speakStream([{ text, lang: "en" }, ...(explainSeg ? [explainSeg] : [])], id, show).catch(() => "error" as const);
+      } else if (cloudOk) {
+        // no Web Audio: the whole line as one MP3 (older path)
+        const ok = await speakExplain(text, null, "en", id, show).catch(() => false);
+        if (ok) {
+          outcome = "done";
+          if (explain && id === speakId.current) await speakExplain(explain.shown, explain.tts, explain.lang, id).catch(() => false);
+        }
       }
-    }
-    if (outcome === "done") { /* spoken by the cloud voice */ }
-    else if (!s.muted && v && stack.current?.voiceMode !== "none") {
-      voice.current = v;
-      const opts = { rate: s.rate, lang: "en-US", lipsync };
-      outcome = await (replay ? v.replay(opts) : v.speak(text, opts));
-      if (outcome === "error" && id === speakId.current) setNotice("no-voice");
-      if (outcome === "done" && explain && id === speakId.current) await speakExplain(explain.shown, explain.tts, explain.lang, id).catch(() => {});
-    } else {
-      // muted: the line is on screen; give a moment to read it
-      await new Promise((r) => setTimeout(r, Math.min(4000, 800 + text.length * 25)));
-      outcome = "done";
+      if (id !== speakId.current) outcome = "stopped";
+      else if (outcome === "done" || outcome === "stopped") { /* spoken by the cloud voice */ }
+      else if (!s.muted && v && stack.current?.voiceMode !== "none") {
+        voice.current = v;
+        const opts = { rate: s.rate, lang: "en-US", lipsync, onStart: show };
+        outcome = await (replay ? v.replay(opts) : v.speak(text, opts));
+        show();
+        if (outcome === "error" && id === speakId.current) setNotice("no-voice");
+        if (outcome === "done" && explainSeg && id === speakId.current) {
+          if (streamVoice.current) await speakStream([explainSeg], id, () => {}).catch(() => "error");
+          else if (explain) await speakExplain(explain.shown, explain.tts, explain.lang, id).catch(() => {});
+        }
+      } else {
+        // muted: the line is on screen; give a moment to read it
+        show();
+        await new Promise((r) => setTimeout(r, Math.min(4000, 800 + text.length * 25)));
+        outcome = "done";
+      }
+    } finally {
+      if (safety) clearTimeout(safety);
+      show();
     }
     if (id !== speakId.current || !mounted.current) return;
     voice.current = null;
@@ -243,10 +301,10 @@ export function useTutor(lang: UiLang) {
       return;
     }
     refreshOffset(r.value.serverNow);
-    applyReply(r.value.reply);
-    dispatch({ type: "REPLY" });
     const rep = r.value.reply;
-    void speak(rep.say, false, rep.explain ? { shown: rep.explain, tts: rep.explainTts, lang: opts.explainIn ?? lang } : undefined);
+    // Barfi keeps his thinking face until his voice starts; the text appears with it
+    void speak(rep.say, false, rep.explain ? { shown: rep.explain, tts: rep.explainTts, lang: opts.explainIn ?? lang } : undefined,
+      () => { applyReply(rep); dispatch({ type: "REPLY" }); });
   }, [speak, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- listening (only from a tap, or right after Barfi when hands-free and the mic was already allowed)
@@ -353,9 +411,8 @@ export function useTutor(lang: UiLang) {
         return;
       }
       refreshOffset(r.value.serverNow);
-      applyReply(r.value.reply);
-      if (phaseRef.current === "starting") dispatch({ type: "STARTED" }); else dispatch({ type: "SPEAK_START" });
-      void speak(r.value.reply.say);
+      const intro = r.value.reply;
+      void speak(intro.say, false, undefined, () => { applyReply(intro); if (phaseRef.current === "starting") dispatch({ type: "STARTED" }); });
       return;
     }
     // wait for the phase change to land before the next step reads it
@@ -370,6 +427,25 @@ export function useTutor(lang: UiLang) {
   const start = useCallback(async (level: Level) => {
     if (loadActive() && resumeDecision(loadActive()) === "resume") { setNotice("other-tab"); return; }
     P.unlockAudio(stack.current); // inside the tap: lets iOS/Safari play Barfi's voice later
+    // the streaming cloud voice's Web Audio output is made inside the tap too
+    if (!streamVoice.current && P.api.ttsStream) {
+      try {
+        playbackSession();
+        const player = new WebPlayer();
+        player.unlock();
+        player.setMuted(settingsRef.current.muted);
+        const api = P.api;
+        const voiceS = createStreamVoice({
+          player, lipsync,
+          fetch: (piece, signal) => {
+            const a = activeRef.current;
+            if (!a || !api.ttsStream) return Promise.resolve({ ok: false as const, problem: "error" as const });
+            return api.ttsStream({ token: a.token, text: piece.text, rate: piece.lang === "en" ? settingsRef.current.rate : Math.min(1, settingsRef.current.rate), lang: piece.lang }, signal);
+          },
+        });
+        streamVoice.current = { voice: voiceS, player };
+      } catch { streamVoice.current = null; }
+    }
     // Live audio output is created inside the tap too (iOS keeps a later AudioContext silent)
     let player: WebPlayer | null = null;
     if (liveWanted(serverLive.current)) { try { player = new WebPlayer(); player.unlock(); } catch { player = null; } }
@@ -402,16 +478,15 @@ export function useTutor(lang: UiLang) {
     player?.close();
     if (!v.reply) { void fallBack("unavailable", { learner: "", barfi: "", started: false }); return; }
     if (player) setLiveFail("unavailable"); // Live was asked for but the server could not mint a token
-    applyReply(v.reply);
-    dispatch({ type: "STARTED" });
-    void speak(v.reply.say);
+    const intro = v.reply;
+    void speak(intro.say, false, undefined, () => { applyReply(intro); dispatch({ type: "STARTED" }); });
   }, [lang, speak]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const replay = () => { if (phaseRef.current === "ready" && last) void speak(last.say, true); };
   const explain = (inLang: UiLang) => { if (phaseRef.current === "ready" || (live.current && phaseRef.current === "listening")) void send("", { explainIn: inLang }); };
   const endEarly = () => dispatch({ type: "END_EARLY" });
   const reset = () => { dispatch({ type: "RESET" }); setResult(null); setNotice(null); };
-  const toggleMute = () => { const muted = !settingsRef.current.muted; setSettings({ muted }); stack.current?.controls.setMuted(muted); live.current?.setMuted(muted); if (muted && phaseRef.current === "speaking") { voice.current?.stop(); } };
+  const toggleMute = () => { const muted = !settingsRef.current.muted; setSettings({ muted }); stack.current?.controls.setMuted(muted); live.current?.setMuted(muted); streamVoice.current?.voice.setMuted(muted); if (muted && phaseRef.current === "speaking") { voice.current?.stop(); } };
 
   // ---- the clock: re-render a few times a second; the time itself is always read from the deadline
   useEffect(() => {
@@ -447,6 +522,7 @@ export function useTutor(lang: UiLang) {
   useEffect(() => {
     if (m.phase !== "ending") return;
     stopAudio();
+    closeStream();
     const a = activeRef.current;
     if (!a) { dispatch({ type: "REVIEW_READY" }); return; }
     let live = true;

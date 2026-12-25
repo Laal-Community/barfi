@@ -12,6 +12,8 @@
 //   { action: "review" | "end", token, history, notes }
 //       → 200 { review, source: "model" | "fallback" }                        until deadline + 10 min
 //   { action: "tts", token, text, rate } → 200 { provider, mime, audio, words }  (404 when no cloud voice is configured)
+//   { action: "tts", ..., stream: true } → 200 audio/pcm;rate=24000 (raw 16-bit mono PCM, sent as it is made;
+//       X-Tts-Provider names the voice), or the JSON answer above when the voice for that language can't stream.
 //   start with live: true → also { live: { token, model, url, startBy, expiresAt } } and reply: null when a Gemini Live
 //       token was minted (Barfi then opens the call over Live); live: null + a normal reply when it could not be.
 //   { action: "live", token } → 200 { live }    a fresh Live token for this session (reconnect)  429/503 { error: "live-quota" | "live-unavailable" }
@@ -29,7 +31,7 @@
 import { randomUUID } from "node:crypto";
 import { logServerError } from "./_lib/errlog.js";
 import { LlmError, providerFromEnv } from "./_lib/llm/index.js";
-import { synthesize, ttsLanguages, type TtsLang } from "./_lib/tts.js";
+import { synthesize, synthesizeStream, ttsLanguages, type TtsLang } from "./_lib/tts.js";
 import { AuthVerifier } from "./_lib/tutor/auth.js";
 import { openSession } from "./_lib/tutor/store.js";
 import { LiveError, liveConfig, mintLiveToken, type LiveGrant } from "./_lib/tutor/live.js";
@@ -40,7 +42,7 @@ import {
 } from "./_lib/tutor/engine.js";
 
 interface Req { method?: string; body?: unknown; headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } }
-interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(): void }
+interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(chunk?: Uint8Array): void; write?(chunk: Uint8Array): boolean; flushHeaders?(): void; headersSent?: boolean }
 
 const limits = tutorLimits();
 const active = new ActiveSessions();
@@ -195,6 +197,21 @@ export default async function handler(req: Req, res: Res) {
         const s = checkSession(v.value.token, secret, user, now, TURN_GRACE_MS);
         if (!s.ok) return res.status(s.status).json({ error: s.error });
         if (over(limits.tts, key, now)) return res.status(429).json({ error: "rate-limited" });
+        if (b.stream === true && typeof res.write === "function") {
+          const st = await synthesizeStream(v.value.text, v.value.rate, process.env, fetch, lang);
+          if (st) {
+            res.status(200);
+            res.setHeader("Content-Type", `audio/pcm;rate=${st.rate}`);
+            res.setHeader("X-Tts-Provider", st.provider);
+            if (origin) res.setHeader("Access-Control-Expose-Headers", "X-Tts-Provider");
+            res.flushHeaders?.();
+            // headers are out: a provider failing mid-line only cuts the audio short (the app speaks what came)
+            try { for await (const c of st.body) res.write(c); }
+            catch (e) { console.warn("[tts] stream cut:", (e as Error).message.slice(0, 160)); }
+            res.end();
+            return;
+          }
+        }
         const speech = await synthesize(v.value.text, v.value.rate, process.env, fetch, lang);
         if (!speech) return res.status(404).json({ error: "no-cloud-voice" });
         return res.status(200).json(speech);
