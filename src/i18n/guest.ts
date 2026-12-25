@@ -11,6 +11,8 @@ export interface GuestText {
   later: string;
   /** On the profile's account card while using Barfi as a guest. */
   guestNote: string;
+  /** Button on the sign-in welcome screen: use Barfi without an account. */
+  continueGuest: string;
 }
 
 const GUEST: Record<ExtraLang, GuestText> = {
@@ -19,18 +21,22 @@ const GUEST: Record<ExtraLang, GuestText> = {
     onlineBody: "وارد حسابت شو یا یک حساب بساز تا پیشرفتت ذخیره شود. هر چه بدون انترنت یاد گرفتی به حسابت اضافه می‌شود.",
     later: "بعداً",
     guestNote: "بدون حساب (مهمان): پیشرفتت فعلاً فقط روی همین دستگاه است.",
+    continueGuest: "ادامه به عنوان مهمان",
   },
   ps: {
     onlineTitle: "اوس انټرنېټ ته وصل یې",
     onlineBody: "خپل حساب ته ننوځه یا نوی حساب جوړ کړه، څو پرمختګ دې خوندي شي. هر څه چې دې له انټرنېټ پرته زده کړي، وروسته به دې حساب ته ورزیات شي.",
     later: "وروسته",
     guestNote: "له حساب پرته (مېلمه): پرمختګ دې اوس یوازې په همدې وسیله دی.",
+    // TODO native review (Pashto)
+    continueGuest: "د مېلمه په توګه دوام ورکړه",
   },
   en: {
     onlineTitle: "You're online now",
     onlineBody: "Sign in or create an account to keep your progress. Everything you learned offline will be added to your account.",
     later: "Later",
     guestNote: "Guest (no account): your progress is only on this device for now.",
+    continueGuest: "Continue as guest",
   },
 };
 
