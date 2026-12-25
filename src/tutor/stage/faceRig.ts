@@ -34,7 +34,7 @@ export interface Look {
   /** Clip family to loop (clips in barfi.glb are <family>_1..3). */
   loop: "idle" | "think";
   /** A clip played once when the expression starts, then back to the loop. */
-  enter?: "encourage" | "cheer" | "surprised";
+  enter?: "encourage" | "cheer" | "surprised" | "happy";
   /** Head pose added on top of the clip (radians): pitch (down +), yaw (his left +), roll (tilt). */
   head: { pitch: number; yaw: number; roll: number };
   /** Ears: 1 perked up and forward (listening), 0 resting, negative a little back (unsure). */

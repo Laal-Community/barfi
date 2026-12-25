@@ -17,7 +17,7 @@ import { HtmlAudioPlayback } from "./audio";
 import { clampRate } from "./synthesis";
 
 export const MAX_TTS_CHARS = 600;
-export type CloudProvider = "google" | "azure" | "polly" | "elevenlabs";
+export type CloudProvider = "google" | "azure" | "polly" | "elevenlabs" | "aura";
 export interface CloudTtsRequest { action: "tts"; token: string; text: string; rate: number; voice?: string }
 export interface CloudTtsResponse { mime: string; audio: string; words: TimedWord[] | null; visemes?: VisemeKey[] | null; provider?: CloudProvider; voice?: string; chars?: number }
 

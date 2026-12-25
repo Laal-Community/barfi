@@ -6,7 +6,7 @@ import path from "node:path";
 import { VISEMES } from "../types";
 import {
   BLINK_S, BlinkClock, EXPRESSIONS, FACE_LAYERS, LOOKS, MOUTH_SLOT, TUTOR_FACES, approach, expressionFor, expressionForMood,
-  headMotion, loopFor, morphInfluences, morphName, mouthMix,
+  headMotion, loopFor, morphInfluences, mouthMix,
 } from "./faceRig";
 
 const pub = (p: string) => path.join(__dirname, "..", "..", "..", "public", p);
@@ -20,10 +20,8 @@ function glbJson(file: string) {
 
 describe("files", () => {
   const gltf = glbJson(pub("3d/barfi.glb"));
-  it("barfi.glb carries a morph target per spoken viseme, named for three.js", () => {
-    const names = gltf.meshes[0].extras?.targetNames ?? [];
-    for (const v of VISEMES) if (v !== "sil") expect(names).toContain(morphName(v));
-    expect(gltf.meshes[0].primitives[0].targets?.length).toBe(names.length);
+  it("barfi.glb is the original mesh: no morph targets (the mouth is painted visemes)", () => {
+    expect(gltf.meshes[0].primitives[0].targets ?? []).toHaveLength(0);
   });
   it("has the Mixamo tutor clips", () => {
     const clips = gltf.animations.map((a) => a.name);

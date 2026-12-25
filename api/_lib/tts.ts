@@ -12,6 +12,11 @@
 //     2026-12-25): 10k credits/month, 1 credit per character on v4 (0.5 on Turbo/Flash via the API), no commercial
 //     licence on Free. Repeated lines are cached; when the quota is used up the provider rests for an hour and the
 //     device voice speaks instead.
+//   * Cloudflare Workers AI, Deepgram Aura (CF_ACCOUNT_ID, CF_API_TOKEN; CF_TTS_MODEL default @cf/deepgram/aura-2-en,
+//     CF_TTS_SPEAKER default asteria): the DEFAULT English voice whenever the Cloudflare vars are set and
+//     TUTOR_TTS_PROVIDER does not pick another. Audio only (no timings), so word starts are estimated here from the
+//     text and the MP3's real duration. If Aura fails, English falls back to ElevenLabs (language_code en), then
+//     the device voice.
 // Adding a provider = one more function returning CloudSpeech.
 
 import { forSpeech } from "./tts/pronunciation.js";
@@ -23,8 +28,9 @@ export interface WordTime { text: string; start: number }
 export interface CloudSpeech { provider: string; mime: string; audio: string; words: WordTime[] | null }
 
 export type TtsLang = "en" | "fa" | "ps";
-export type TtsProvider = "google" | "azure" | "elevenlabs";
+export type TtsProvider = "google" | "azure" | "elevenlabs" | "aura";
 
+const auraOn = (env: Env) => !!(env.CF_ACCOUNT_ID ?? "").trim() && (!!(env.CF_API_TOKEN ?? "").trim() || (env.CF_AI_ENABLED ?? "") === "1");
 const elevenOn = (env: Env) => !!(env.ELEVENLABS_API_KEY ?? "").trim() || (env.ELEVENLABS_ENABLED ?? "") === "1";
 
 /** The cloud voice for English lines, or null (the device voice speaks). */
@@ -33,13 +39,16 @@ export function ttsProviderFromEnv(env: Env = process.env): TtsProvider | null {
   if (p === "google" && (env.GOOGLE_TTS_API_KEY ?? "").trim()) return "google";
   if (p === "azure" && (env.AZURE_SPEECH_KEY ?? "").trim() && (env.AZURE_SPEECH_REGION ?? "").trim()) return "azure";
   if (p === "elevenlabs" && elevenOn(env)) return "elevenlabs";
+  if ((p === "aura" || p === "") && auraOn(env)) return "aura";
+  if (p === "" && elevenOn(env)) return "elevenlabs";
   return null;
 }
 
 /** Which languages have a cloud voice now (Dari/Pashto only through ElevenLabs). */
 export function ttsLanguages(env: Env = process.env, now = Date.now()): Record<TtsLang, boolean> {
   const eleven = elevenOn(env) && now >= elevenRestUntil;
-  return { en: !!ttsProviderFromEnv(env) && (ttsProviderFromEnv(env) !== "elevenlabs" || eleven), fa: eleven, ps: eleven };
+  const p = ttsProviderFromEnv(env);
+  return { en: !!p && (p !== "elevenlabs" || eleven), fa: eleven, ps: eleven };
 }
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -93,6 +102,54 @@ async function azure(text: string, rate: number, env: Env, f: Fetch): Promise<Cl
   if (!r.ok) throw new Error(`Azure TTS HTTP ${r.status}`);
   const audio = Buffer.from(await r.arrayBuffer()).toString("base64");
   return { provider: "azure", mime: "audio/mpeg", audio, words: null };
+}
+
+// ---- Cloudflare Workers AI: Deepgram Aura
+/** Duration of a CBR MP3 from its first frame header (Aura sends CBR), or 0 when it can't be read. */
+export function mp3Seconds(b: Uint8Array): number {
+  let i = 0;
+  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) i = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]); // ID3v2
+  for (; i + 4 < b.length; i++) {
+    if (b[i] !== 0xff || (b[i + 1] & 0xe0) !== 0xe0) continue;
+    const ver = (b[i + 1] >> 3) & 3, layer = (b[i + 1] >> 1) & 3, bi = b[i + 2] >> 4;
+    if (layer !== 1 || bi === 0 || bi === 15 || ver === 1) continue; // Layer III only
+    const v1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+    const v2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+    const kbps = (ver === 3 ? v1 : v2)[bi];
+    return ((b.length - i) * 8) / (kbps * 1000);
+  }
+  return 0;
+}
+
+/** Word starts spread over `seconds` by spoken weight (letters, plus a pause after , . ! ?). */
+export function estimateWordTimes(text: string, seconds: number): WordTime[] | null {
+  const words = splitWords(text);
+  if (!words.length || !(seconds > 0)) return null;
+  const w = words.map((x) => Math.max(2, x.replace(/[^\p{L}\p{N}]/gu, "").length) + (/[.!?]$/.test(x) ? 4 : /[,;:]$/.test(x) ? 2 : 0) + 1);
+  const total = w.reduce((a, c) => a + c, 0), lead = Math.min(0.15, seconds * 0.04), span = seconds - lead - Math.min(0.2, seconds * 0.05);
+  let acc = 0;
+  return words.map((t, i) => { const start = lead + (acc / total) * span; acc += w[i]; return { text: t, start: Math.round(start * 1000) / 1000 }; });
+}
+
+async function aura(text: string, env: Env, f: Fetch): Promise<CloudSpeech> {
+  const model = (env.CF_TTS_MODEL || "@cf/deepgram/aura-2-en").trim();
+  const speaker = (env.CF_TTS_SPEAKER || "asteria").trim();
+  const key = `aura|${model}|${speaker}|${text}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  const token = (env.CF_API_TOKEN ?? "").trim();
+  if (token) headers.authorization = `Bearer ${token}`;
+  const r = await f(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent((env.CF_ACCOUNT_ID ?? "").trim())}/ai/run/${model}`, {
+    method: "POST", headers, body: JSON.stringify({ text, speaker, encoding: "mp3" }),
+  });
+  if (!r.ok) throw new Error(`Aura TTS HTTP ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  if (bytes.length < 200) throw new Error("Aura TTS: no audio");
+  const out: CloudSpeech = { provider: "aura", mime: "audio/mpeg", audio: Buffer.from(bytes).toString("base64"), words: estimateWordTimes(text, mp3Seconds(bytes)) };
+  cache.set(key, out);
+  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
+  return out;
 }
 
 // ---- ElevenLabs
@@ -152,5 +209,11 @@ export async function synthesize(shown: string, rate: number, env: Env = process
   if (p === "google") return google(text, rate, env, f);
   if (p === "azure") return azure(text, rate, env, f);
   if (p === "elevenlabs") return eleven(text, rate, "en", env, f);
+  if (p === "aura") {
+    try { return await aura(text, env, f); } catch (e) {
+      console.warn("[tts] Aura failed, falling back:", (e as Error).message);
+      return elevenOn(env) ? eleven(text, rate, "en", env, f) : null;
+    }
+  }
   return null;
 }

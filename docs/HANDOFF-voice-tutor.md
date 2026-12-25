@@ -68,6 +68,26 @@ Last update: 2026-12-25 11:25 Asia/Kabul (lead/integrator).
   review, best quality; Gonka.gg same model: 28 s or timeouts (queue) — unreliable today.
 * **e2e**: earlier run was slowed by a stale QA-worktree Playwright run sharing port 4317 (killed). Fresh run in progress.
 
+## Update 2026-12-25 (Mixamo body clips + Aura English voice)
+
+- **Body clips**: 6 Mixamo clips (Y Bot, FBX Without Skin, 30 fps; Mixamo names: Talking, Talking (2nd variant),
+  Head Nod Yes, Thinking, Happy Hand Gesture, Breathing Idle) retargeted onto Barfi's rig in headless Blender and
+  added to `public/3d/barfi.glb` as `talk_1`, `talk_2`, `listen_1`, `think_1`, `happy_1`, `idle_2` (the old
+  procedural `think_1`/`idle_2` were replaced; `think_2/3`, `idle_1/3` stay). Mesh, skin and textures are untouched
+  (no morph targets); only animations were merged in, meshopt kept, rotations int16. barfi.glb 1.36 MB -> 1.51 MB.
+  Pipeline (sandbox, not in repo): `/workspace/work/3d/blender/retarget_mixamo.py` (world-space retarget with a
+  per-bone rest-direction correction, hips vertical only = in place, tail/ears copied from idle_1) ->
+  `merge_anims.mjs` (copies clips into the original GLB by node name) ; `decode_meshopt.mjs` for Blender import.
+- **Stage**: `loopFor(state, look)` in `faceRig.ts`: speaking -> `talk_*`, listening -> `listen_*`, thinking ->
+  `think_*`, else the look's loop; 0.3 s crossfades (`CLIP_FADE_S`). State changes with the same face now also swap
+  the body loop. `happy` look's entrance is now `happy_1` (was cheer). Painted visemes and blinks unchanged.
+- **English voice**: Cloudflare Workers AI Deepgram Aura (`@cf/deepgram/aura-2-en`, speaker `asteria`) is the
+  default English provider whenever `CF_ACCOUNT_ID` + `CF_API_TOKEN` are set and `TUTOR_TTS_PROVIDER` is EMPTY or
+  `aura` (if Vercel has `TUTOR_TTS_PROVIDER=elevenlabs`, clear it or set `aura`). Aura gives no timings, so word
+  starts are estimated from the text and the MP3's real duration. On Aura failure -> ElevenLabs (en) -> device voice.
+  Optional env: `CF_TTS_MODEL`, `CF_TTS_SPEAKER`. Speaking rate is not applied for Aura. Dari/Pashto unchanged
+  (ElevenLabs). Samples: `/workspace/work/tts-review/en-aura.mp3`, `en-aura-luna.mp3`, `en-eleven.mp3`.
+
 ## Left to do
 
 1. e2e desktop + mobile results on 187c612 → comment on PR #102 (known: perf FPS floor in SwiftShader; desktop
@@ -98,7 +118,7 @@ LLM: `TUTOR_PROVIDERS` / `TUTOR_LLM_PROVIDER`, `GROQ_API_KEY`, `GROQ_MODEL`, `GR
 `GEMINI_API_KEY`, `GEMINI_MODEL`. Session: `TUTOR_SESSION_SECRET`, `TUTOR_REQUIRE_SIGNIN`, `TUTOR_ALLOWED_ORIGINS`.
 Supabase (server): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`. Voice: `TUTOR_TTS_PROVIDER`,
 `ELEVENLABS_API_KEY`, `ELEVENLABS_ENABLED`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL`, `GOOGLE_TTS_API_KEY`, `GOOGLE_TTS_VOICE`,
-`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `AZURE_TTS_VOICE`. App (optional): `VITE_TUTOR_URL`.
+`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `AZURE_TTS_VOICE`, `CF_TTS_MODEL`, `CF_TTS_SPEAKER` (Aura; uses `CF_ACCOUNT_ID`/`CF_API_TOKEN`). App (optional): `VITE_TUTOR_URL`.
 
 ## Provider accounts that exist (names only)
 
