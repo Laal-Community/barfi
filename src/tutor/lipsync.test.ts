@@ -6,10 +6,11 @@ import { VISEMES } from "./types";
 
 describe("visemes", () => {
   it("maps common words to plausible mouth shapes", () => {
-    expect(wordVisemes("mom")).toEqual(["PP", "O", "PP"]);
-    expect(wordVisemes("think")).toEqual(["TH", "E", "kk"]);
+    expect(wordVisemes("mom")).toEqual(["PP", "aa", "PP"]);
+    expect(wordVisemes("think")).toEqual(["TH", "I", "kk"]);
     expect(wordVisemes("food")).toEqual(["FF", "U", "DD"]);
-    expect(wordVisemes("she")).toEqual(["CH", "E"]);
+    expect(wordVisemes("she")).toEqual(["CH", "I"]);
+    expect(wordVisemes("go")).toEqual(["kk", "O", "U"]);
     expect(wordVisemes("Hello!")[0]).toBe("aa");
     expect(wordVisemes("123").length).toBeGreaterThan(0);
     expect(wordVisemes("—")).toEqual([]);

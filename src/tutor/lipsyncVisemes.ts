@@ -1,4 +1,4 @@
-// Lip sync, step 1: English text -> visemes (mouth shapes) -> a timeline, from rule-based grapheme groups.
+// Lip sync, step 2: English text -> visemes (mouth shapes, via lipsyncPhonemes.ts) -> a timeline.
 // Speech engines tell us WHEN each word starts (browser `boundary` events, Android onRangeStart, Google TTS <mark>
 // time points); this file decides which mouth shapes the word needs and spreads them across its duration.
 // Pure (no three.js, no DOM): tested in lipsync.test.ts.
@@ -6,75 +6,44 @@
 import type { TimedWord, Viseme, VisemeKey } from "./types";
 export type { TimedWord, Viseme, VisemeKey };
 
-// Longest-first grapheme rules. Order matters: digraphs before single letters.
-const RULES: [RegExp, Viseme][] = [
-  [/^(tch|ch|sh|ge(?=$)|dge|j|zh)/, "CH"],
-  [/^th/, "TH"],
-  [/^(ph|f|v|gh(?=$))/, "FF"],
-  [/^(ck|ng|nk|qu|c(?=[aou])|k|g|q|x)/, "kk"],
-  [/^(ee|ea|ie|ey|ei|y(?=$))/, "I"],
-  [/^(oo|ou|ew|ue|wh|w|u(?=[^aeiou]e))/, "U"],
-  [/^(oa|ow|oe|or|o)/, "O"],
-  [/^(au|aw|ar|ai|ay|a)/, "aa"],
-  [/^(er|ir|ur|r)/, "RR"],
-  [/^(e|i|y)/, "E"],
-  [/^u/, "aa"],
-  [/^(m|b|p)/, "PP"],
-  [/^(n|l)/, "nn"],
-  [/^(s|z|c)/, "SS"],
-  [/^(t|d)/, "DD"],
-  [/^h/, "aa"],
-];
+import { phonemeSpans, wordPhonemes, type VisemeSpan } from "./lipsyncPhonemes";
 
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+/** A word's mouth shapes with their relative lengths (seconds at rate 1): spelling -> phonemes -> visemes. */
+export function wordSpans(word: string): VisemeSpan[] {
+  return phonemeSpans(wordPhonemes(word));
+}
 
-/** The visemes of one word, in order, with repeats merged ("hello" -> aa E nn O). Unknown characters are skipped. */
+/** The visemes of one word, in order, with repeats merged ("hello" -> aa nn O U). Unknown characters are skipped. */
 export function wordVisemes(word: string): Viseme[] {
-  let w = word.toLowerCase().replace(/[’']/g, "");
-  w = w.replace(/\d/g, (d) => NUMBER_WORDS[Number(d)]).replace(/[^a-z]/g, "");
-  // silent letters that never shape the mouth
-  w = w.replace(/^kn/, "n").replace(/^wr/, "r").replace(/mb$/, "m");
-  // a final silent e ("make", "time") but not in short words ("she", "the", "me")
-  if (w.length > 3 && /[aeiouy]/.test(w.slice(0, -2))) w = w.replace(/([^aeiou])e$/, "$1");
-  const out: Viseme[] = [];
-  let i = 0;
-  while (i < w.length) {
-    const rest = w.slice(i);
-    let hit: [string, Viseme] | null = null;
-    for (const [re, v] of RULES) { const m = re.exec(rest); if (m && m[0].length) { hit = [m[0], v]; break; } }
-    if (!hit) { i++; continue; }
-    if (out[out.length - 1] !== hit[1]) out.push(hit[1]);
-    i += hit[0].length;
-  }
-  return out;
+  return wordSpans(word).map((s) => s.v);
 }
 
 const VOWELS: ReadonlySet<Viseme> = new Set(["aa", "E", "I", "O", "U"]);
 export const isVowel = (v: Viseme) => VOWELS.has(v);
 
-/** Rough spoken length of a word in seconds at rate 1 (about 4 syllables a second, plus a little for consonants). */
+/** Pause after a word for its punctuation (seconds at rate 1). */
+const pauseAfter = (word: string) => (/[,;:]$/.test(word) ? 0.18 : /[.!?]$/.test(word) ? 0.32 : /[—–-]$/.test(word) ? 0.15 : 0.03);
+
+/** Spoken length of a word in seconds: the sum of its phonemes' typical lengths, plus its punctuation pause. */
 export function estimateWordSeconds(word: string, rate = 1): number {
-  const vs = wordVisemes(word);
-  const vowels = Math.max(1, vs.filter(isVowel).length);
-  const cons = vs.length - vs.filter(isVowel).length;
-  const pause = /[,;:]$/.test(word) ? 0.18 : /[.!?]$/.test(word) ? 0.32 : 0.04;
-  return (vowels * 0.2 + cons * 0.045 + pause) / Math.max(0.5, rate);
+  const spans = wordSpans(word);
+  const sound = spans.length ? spans.reduce((t, s) => t + s.s, 0) : 0.12;
+  return (Math.max(0.1, sound) + pauseAfter(word)) / Math.max(0.5, rate);
 }
 
 /**
- * The keys for one word starting at `start` (seconds) and lasting `dur`: vowels take longer than consonants, and the
- * mouth closes ("sil") at the end of the word when there is time before the next one. `closeAt` is when the next word
- * starts (the gap decides whether the mouth closes in between).
+ * The keys for one word starting at `start` (seconds) and lasting `dur`: each viseme gets the share of the word its
+ * phonemes typically take (the punctuation pause is left silent), and the mouth closes ("sil") at the end of the word
+ * when there is time before the next one. `closeAt` is when the next word starts.
  */
 export function wordTimeline(word: string, start: number, dur: number, closeAt = Infinity): VisemeKey[] {
-  const vs = wordVisemes(word);
-  if (!vs.length) return [];
-  const weight = (v: Viseme) => (isVowel(v) ? 1.6 : v === "PP" || v === "FF" ? 0.9 : 0.7);
-  const total = vs.reduce((s, v) => s + weight(v), 0);
-  const speak = Math.max(0.06, dur * 0.88);
+  const spans = wordSpans(word);
+  if (!spans.length) return [];
+  const sound = spans.reduce((t, s) => t + s.s, 0);
+  const speak = Math.max(0.06, dur * Math.min(0.95, sound / (sound + pauseAfter(word))));
   const keys: VisemeKey[] = [];
   let t = start;
-  for (const v of vs) { keys.push({ t, v }); t += (speak * weight(v)) / total; }
+  for (const sp of spans) { keys.push({ t, v: sp.v }); t += (speak * sp.s) / sound; }
   if (closeAt - (start + speak) > 0.07) keys.push({ t: start + speak, v: "sil" });
   return keys;
 }
@@ -117,9 +86,9 @@ export function visemeAt(keys: readonly VisemeKey[], t: number): Viseme {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Visemes -> Barfi's face. Barfi's GLB has no blend shapes; his expressions are full face textures (faces.ts). The
-// mouths available are: closed smile, open grin (teeth), wide-open laugh, round "O" (surprised) and neutral. Each
-// viseme maps to the closest mouth plus an openness (0–1) that drives the head/jaw motion.
+// Visemes -> the closest of Barfi's whole-face textures plus an openness (0–1). The 3D tutor stage draws all 15
+// visemes itself (a mouth per viseme + jaw morph targets: src/tutor/stage/); this coarse table stays for renderers
+// that only swap whole faces, and `open` drives jaw/head motion everywhere.
 
 export type MouthFace = "smile" | "grin" | "laugh" | "surprised" | "neutral";
 export interface MouthShape { face: MouthFace; open: number }
