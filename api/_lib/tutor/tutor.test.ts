@@ -78,6 +78,9 @@ describe("prompts", () => {
     const r = buildReviewMessages({ level: "beginner", lang: "fa", history: H, notes: [] });
     expect(r.system).toMatch(/never invent/);
     expect(r.messages[0].content).toMatch(/Learner: I eated rice\./);
+    // models sometimes wrote a Dari learner's review in Pashto (live check 2026-12-25): the reminder names both
+    expect(r.messages[0].content).toMatch(/in Dari only, never in Pashto/);
+    expect(buildReviewMessages({ level: "beginner", lang: "ps", history: H, notes: [] }).messages[0].content).toMatch(/in Pashto only, never in Dari/);
   });
   it("lists used questions and openings", () => {
     expect(usedPhrases(H).openings).toEqual(["Hello! I am", "Nice! We say:"]);

@@ -172,7 +172,7 @@ export function buildReviewMessages(r: ReviewPromptInput): Prompt {
   ].join("\n");
   const lines = r.history.map((t) => `${t.role === "barfi" ? "Barfi" : "Learner"}: ${t.text}`).join("\n");
   const notes = r.notes.length ? `\nCorrections given during the session: ${JSON.stringify(r.notes.slice(0, 12))}` : "";
-  return { system, messages: [{ role: "user", content: `Transcript:\n${lines || "(the learner did not speak)"}${notes}\nAnswer with the JSON object only.` }] };
+  return { system, messages: [{ role: "user", content: `Transcript:\n${lines || "(the learner did not speak)"}${notes}\nWrite every non-English field in ${L} only, never in ${r.lang === "fa" ? "Pashto" : "Dari"} or any other language.\nAnswer with the JSON object only.` }] };
 }
 
 /** A follow-up that asks the model to fix an answer that was not valid JSON of the right shape. */
