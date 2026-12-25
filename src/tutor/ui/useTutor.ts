@@ -116,12 +116,12 @@ export function useTutor(lang: UiLang) {
   /** Barfi reads a Dari/Pashto explanation with the cloud voice (ElevenLabs) when the server has one for that
    *  language; otherwise the explanation stays on screen only (phones rarely have a Dari/Pashto voice). */
   const noVoiceFor = useRef(new Set<string>());
-  const speakExplain = async (shown: string, tts: string | null | undefined, lang: UiLang, id: number): Promise<void> => {
+  const speakExplain = async (shown: string, tts: string | null | undefined, lang: UiLang | "en", id: number): Promise<boolean> => {
     const a = activeRef.current, sp = stack.current;
-    if (!a || !sp || noVoiceFor.current.has(lang) || settingsRef.current.muted) return;
+    if (!a || !sp || noVoiceFor.current.has(lang) || settingsRef.current.muted) return false;
     const r = await P.api.tts({ token: a.token, text: tts || shown, rate: Math.min(1, settingsRef.current.rate), lang });
-    if (id !== speakId.current || !mounted.current) return;
-    if (!r.ok) { if (r.problem === "unavailable") noVoiceFor.current.add(lang); return; }
+    if (id !== speakId.current || !mounted.current) return true;
+    if (!r.ok) { if (r.problem === "unavailable") noVoiceFor.current.add(lang); return false; }
     const bin = atob(r.value.audio);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -136,6 +136,7 @@ export function useTutor(lang: UiLang) {
         else if (r.value.words?.length) lipsync.setWords(r.value.words);
       }
       await playing;
+      return true;
     } finally { lipsync.end(); URL.revokeObjectURL(url); }
   };
 
@@ -145,7 +146,16 @@ export function useTutor(lang: UiLang) {
     dispatch({ type: "SPEAK_START" });
     let outcome: "done" | "stopped" | "error" = "error";
     const v = stack.current?.voice;
-    if (!s.muted && v && stack.current?.voiceMode !== "none") {
+    // English: the cloud voice (Aura) first, the device voice only when the cloud has none or fails.
+    if (!s.muted && s.cloudVoice && text && activeRef.current && !noVoiceFor.current.has("en")) {
+      const ok = await speakExplain(text, null, "en", id).catch(() => false);
+      if (ok) {
+        outcome = "done";
+        if (explain && id === speakId.current) await speakExplain(explain.shown, explain.tts, explain.lang, id).catch(() => false);
+      }
+    }
+    if (outcome === "done") { /* spoken by the cloud voice */ }
+    else if (!s.muted && v && stack.current?.voiceMode !== "none") {
       voice.current = v;
       const opts = { rate: s.rate, lang: "en-US", lipsync };
       outcome = await (replay ? v.replay(opts) : v.speak(text, opts));
