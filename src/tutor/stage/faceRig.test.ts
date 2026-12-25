@@ -6,7 +6,7 @@ import path from "node:path";
 import { VISEMES } from "../types";
 import {
   BLINK_S, BlinkClock, EXPRESSIONS, FACE_LAYERS, LOOKS, MOUTH_SLOT, TUTOR_FACES, approach, expressionFor, expressionForMood,
-  headMotion, morphInfluences, morphName, mouthMix,
+  headMotion, loopFor, morphInfluences, morphName, mouthMix,
 } from "./faceRig";
 
 const pub = (p: string) => path.join(__dirname, "..", "..", "..", "public", p);
@@ -24,6 +24,10 @@ describe("files", () => {
     const names = gltf.meshes[0].extras?.targetNames ?? [];
     for (const v of VISEMES) if (v !== "sil") expect(names).toContain(morphName(v));
     expect(gltf.meshes[0].primitives[0].targets?.length).toBe(names.length);
+  });
+  it("has the Mixamo tutor clips", () => {
+    const clips = gltf.animations.map((a) => a.name);
+    for (const c of ["talk_1", "talk_2", "listen_1", "think_1", "happy_1", "idle_2"]) expect(clips).toContain(c);
   });
   it("has every clip family the tutor plays", () => {
     const clips = gltf.animations.map((a) => a.name);
@@ -60,6 +64,12 @@ describe("expressions", () => {
     expect(expressionFor("speaking", "confused")).toBe("confused");
     expect(expressionFor("idle")).toBe("happy");
     for (const e of EXPRESSIONS) expect(LOOKS[e]).toBeTruthy();
+  });
+  it("body loop follows the state", () => {
+    expect(loopFor("speaking", LOOKS.neutral)).toBe("talk");
+    expect(loopFor("listening", LOOKS.listening)).toBe("listen");
+    expect(loopFor("thinking", LOOKS.thinking)).toBe("think");
+    expect(loopFor("idle", LOOKS.happy)).toBe("idle");
   });
   it("listening perks the ears and tilts the head", () => {
     expect(LOOKS.listening.ears).toBe(1);

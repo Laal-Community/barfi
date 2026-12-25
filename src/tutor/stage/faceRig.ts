@@ -45,12 +45,22 @@ export interface Look {
 
 export const LOOKS: Readonly<Record<Expression, Look>> = {
   neutral: { face: "smile", loop: "idle", head: { pitch: 0, yaw: 0, roll: 0 }, ears: 0, speed: 1 },
-  happy: { face: "smile", loop: "idle", enter: "cheer", head: { pitch: -0.04, yaw: 0, roll: 0.03 }, ears: 0.4, speed: 1.05 },
+  happy: { face: "smile", loop: "idle", enter: "happy", head: { pitch: -0.04, yaw: 0, roll: 0.03 }, ears: 0.4, speed: 1.05 },
   encouraging: { face: "smile", loop: "idle", enter: "encourage", head: { pitch: 0.05, yaw: 0, roll: -0.06 }, ears: 0.3, speed: 1 },
   confused: { face: "confused", loop: "think", head: { pitch: 0.02, yaw: -0.1, roll: 0.16 }, ears: -0.4, speed: 0.9 },
   thinking: { face: "neutral", loop: "think", head: { pitch: -0.1, yaw: 0.16, roll: 0.05 }, ears: 0, speed: 0.9 },
   listening: { face: "neutral", loop: "idle", head: { pitch: 0.06, yaw: -0.05, roll: -0.12 }, ears: 1, speed: 0.75 },
 };
+
+/** Body clip family for the avatar state: Mixamo talk_* while speaking, listen_1 while listening, think_1 while
+ *  thinking; otherwise the look's own loop. Crossfade between them is CLIP_FADE_S. */
+export function loopFor(state: AvatarState, look: Look): string {
+  if (state === "speaking") return "talk";
+  if (state === "listening") return "listen";
+  if (state === "thinking") return "think";
+  return look.loop;
+}
+export const CLIP_FADE_S = 0.3;
 
 /** The faces the tutor stage loads (the base faces of every look). */
 export const TUTOR_FACES = [...new Set(Object.values(LOOKS).map((l) => l.face))] as const;

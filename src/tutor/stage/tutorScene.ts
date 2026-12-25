@@ -17,7 +17,7 @@ import { parseCharacter } from "../../three/characterScene";
 import { assetUrl, faceFileUrl } from "../../three/support";
 import type { LipFrame } from "../types";
 import {
-  BlinkClock, FACE_LAYERS, LOOKS, TUTOR_FACES, approach, expressionFor, headMotion, morphInfluences, mouthMix,
+  BlinkClock, CLIP_FADE_S, FACE_LAYERS, LOOKS, loopFor, TUTOR_FACES, approach, expressionFor, headMotion, morphInfluences, mouthMix,
   type AvatarState, type Expression, type Layer, type Look,
 } from "./faceRig";
 
@@ -232,7 +232,7 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
     u.uFaceMix.value = face ? 0 : 1;
     face = name;
   };
-  const playLoop = (fam: string, fade = 0.4) => {
+  const playLoop = (fam: string, fade = CLIP_FADE_S) => {
     const clips = family(fam);
     if (!clips.length) return;
     const clip = clips[Math.floor(Math.random() * clips.length)];
@@ -246,19 +246,20 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
     if (!clips.length) return false;
     const next = mixer.clipAction(clips[Math.floor(Math.random() * clips.length)]);
     next.reset(); next.setLoop(LoopOnce, 1); next.clampWhenFinished = true; next.timeScale = 1; next.play();
-    if (current && current !== next) current.crossFadeTo(next, 0.3, false);
+    if (current && current !== next) current.crossFadeTo(next, CLIP_FADE_S, false);
     current = next;
     return true;
   };
   mixer.addEventListener("finished", (e) => {
-    if ((e as unknown as { action: AnimationAction }).action === current) playLoop(look.loop, 0.5);
+    if ((e as unknown as { action: AnimationAction }).action === current) playLoop(loopFor(state, look));
   });
   const apply = (fresh: boolean) => {
     look = LOOKS[expression];
     setFace(look.face);
     if (fresh && look.enter && !opts.calm && playOnce(look.enter)) return;
     const curFam = current?.getClip().name.replace(/_\d+$/, "");
-    if (curFam !== look.loop || !current) playLoop(look.loop);
+    const fam = loopFor(state, look);
+    if (curFam !== fam || !current) playLoop(fam);
     else current.timeScale = look.speed * (opts.calm ? 0.8 : 1);
   };
   apply(false);
@@ -305,9 +306,10 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
   return {
     setState(s, asked) {
       const ex = expressionFor(s, asked);
-      const fresh = ex !== expression;
+      const fresh = ex !== expression, moved = s !== state;
       state = s; expression = ex;
       if (fresh) apply(true);
+      else if (moved) apply(false); // same face, new body loop (talk / listen / think)
       if (!running && !disposed) { step(0); draw(); }
     },
     setLip(source) { lip = source; },
@@ -332,4 +334,4 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
 }
 
 /** Tests: names of the clip families the tutor uses (they must exist in barfi.glb). */
-export const TUTOR_CLIP_FAMILIES = [...new Set(Object.values(LOOKS).flatMap((l) => [l.loop, ...(l.enter ? [l.enter] : [])]))];
+export const TUTOR_CLIP_FAMILIES = [...new Set(["talk", "listen", "think", ...Object.values(LOOKS).flatMap((l) => [l.loop, ...(l.enter ? [l.enter] : [])])])];
