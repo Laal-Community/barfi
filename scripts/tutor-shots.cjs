@@ -12,7 +12,7 @@ const reply = (say, extra = {}) => ({ say, explain: null, correction: null, voca
   const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1, locale: "fa-AF", isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => {
     localStorage.setItem("barfi-guest", JSON.stringify({ since: Date.now(), xp: 0, gemsEarned: 0, gemsSpent: 0, perfectLessons: 0, wordsLearned: 0, questsClaimed: 0, history: {} }));
-    localStorage.setItem("barfi-progress", JSON.stringify({ state: { language: "fa", course: "en", profile: { name: "Mina", level: null, reason: null, goal: 20 } }, version: 3 }));
+    localStorage.setItem("barfi-progress", JSON.stringify({ state: { language: "fa", profile: { name: "Mina", level: null, reason: null, goal: 1 } }, version: 3 }));
     localStorage.setItem("barfi-tutor-settings", JSON.stringify({ muted: true, showTranscript: false }));
   });
   const page = await ctx.newPage();
@@ -48,7 +48,7 @@ const reply = (say, extra = {}) => ({ say, explain: null, correction: null, voca
   await page.goto(BASE, { waitUntil: "load" });
   await page.waitForTimeout(7000);
   await page.screenshot({ path: `${OUT}/0-debug.png` });
-  await page.locator(".nav-teacher").first().click();
+  await page.locator(".nav-teacher:visible").first().click();
   await page.waitForSelector(".tutor-home", { timeout: 15000 });
   await page.waitForTimeout(3000);
   await shot("1-super-barfi-home");
@@ -57,6 +57,7 @@ const reply = (say, extra = {}) => ({ say, explain: null, correction: null, voca
   await page.waitForTimeout(400);
   await shot("2-session-barfi-speaking");
   await page.waitForSelector(".ts-ready", { timeout: 10000 });
+  if (!(await page.locator(".ts-type input").count())) await page.locator(".ts-controls .ts-btn").nth(2).click();
   await page.fill(".ts-type input", "I eat bread and drink green tea yesterday");
   await page.locator(".ts-type button").click();
   await page.waitForTimeout(250);
@@ -70,6 +71,7 @@ const reply = (say, extra = {}) => ({ say, explain: null, correction: null, voca
   await shot("5-end-confirm");
   await page.locator(".ts-confirm .btn.primary").click();
   await page.waitForSelector(".tr-head", { timeout: 15000 });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(1200);
   await shot("6-review");
   await page.mouse.wheel(0, 700);
