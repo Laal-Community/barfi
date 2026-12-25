@@ -25,6 +25,11 @@ export interface TutorText {
   reviewTitle: string; reviewWriting: string; wentWell: string; mistakes: string; newWords: string; pronunciation: string;
   summary: string; nextPractice: string; score: string; newSession: string; done: string; suggestedLevel(l: string): string;
   localReview: string; noMistakes: string; pronNote: string; endedEarly: string; endedInterrupted: string; savedLocal: string; savedCloud: string;
+  // Super Barfi tabs and Text Barfi (Dec 2026)
+  tabCall: string; tabText: string; tabsLabel: string;
+  chatHello: string; chatPlaceholder: string; chatSend: string; chatClear: string; chatClearConfirm: string;
+  chatLangLabel: string; chatLangs: { fa: string; ps: string; en: string }; chatThinking: string; chatSaved: string;
+  chatTooLong(n: string): string; chatRetry: string;
 }
 
 const fa: TutorText = {
@@ -61,6 +66,12 @@ const fa: TutorText = {
   localReview: "خلاصهٔ کامل ساخته نشد؛ این خلاصه از اصلاح‌های همین جلسه است.", noMistakes: "اشتباه مهمی نبود. آفرین!",
   pronNote: "نکته‌های تلفظ از روی متنی است که شنیده شد، نه تحلیل صدا.", endedEarly: "جلسه را زودتر تمام کردی.", endedInterrupted: "جلسه نیمه‌کاره ماند و وقتش تمام شد.",
   savedLocal: "در همین دستگاه ذخیره شد.", savedCloud: "در حسابت ذخیره شد.",
+  tabCall: "تماس با برفی", tabText: "پیام به برفی", tabsLabel: "سوپر برفی",
+  chatHello: "سلام! من برفی هستم. هر سوالی داری بنویس؛ دربارهٔ زبان، درس‌ها یا هر چیز دیگر.",
+  chatPlaceholder: "سوالت را بنویس…", chatSend: "فرستادن", chatClear: "پاک کردن گفتگو", chatClearConfirm: "همهٔ پیام‌ها از این دستگاه پاک شود؟",
+  chatLangLabel: "زبان جواب", chatLangs: { fa: "دری", ps: "پښتو", en: "English" }, chatThinking: "برفی می‌نویسد…",
+  chatSaved: "این گفتگو فقط در همین دستگاه می‌ماند و جای دیگری ذخیره نمی‌شود.",
+  chatTooLong: (n) => `پیامت خیلی طولانی است. حداکثر ${n} حرف بنویس.`, chatRetry: "دوباره بفرست",
 };
 
 // ps: needs native review (all strings below)
@@ -98,6 +109,12 @@ const ps: TutorText = {
   localReview: "بشپړ لنډیز جوړ نه شو؛ دا لنډیز د همدې ناستې له سمونونو دی.", noMistakes: "کومه مهمه تېروتنه نه وه. شاباس!",
   pronNote: "د تلفظ یادښتونه د اورېدل شوي متن پر بنسټ دي، نه د غږ تحلیل.", endedEarly: "ناسته دې وخته پای ته ورسوله.", endedInterrupted: "ناسته نیمګړې پاتې شوه او وخت یې پای ته ورسېد.",
   savedLocal: "په همدې وسیله کې خوندي شوه.", savedCloud: "ستا په حساب کې خوندي شوه.",
+  tabCall: "برفي ته زنګ", tabText: "برفي ته پیغام", tabsLabel: "سوپر برفي",
+  chatHello: "سلام! زه برفي یم. هره پوښتنه چې لرې ولیکه؛ د ژبې، درسونو یا بل هر څه په اړه.",
+  chatPlaceholder: "خپله پوښتنه ولیکه…", chatSend: "ولېږه", chatClear: "خبرې پاکې کړه", chatClearConfirm: "ټول پیغامونه له دې وسیلې پاک شي؟",
+  chatLangLabel: "د ځواب ژبه", chatLangs: { fa: "دری", ps: "پښتو", en: "English" }, chatThinking: "برفي لیکي…",
+  chatSaved: "دا خبرې یوازې په همدې وسیله کې پاتې کېږي او بل چېرې نه خوندي کېږي.",
+  chatTooLong: (n) => `ستا پیغام ډېر اوږد دی. تر ${n} تورو پورې ولیکه.`, chatRetry: "بیا یې ولېږه",
 };
 
 export const TUTOR: Record<Lang, TutorText> = { fa, ps } as Record<Lang, TutorText>;
