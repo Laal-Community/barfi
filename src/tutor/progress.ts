@@ -6,6 +6,7 @@
 // No audio is ever stored anywhere.
 import { cloudEnabled, getSupabase } from "../lib/supabase";
 import type { Level, Review, SessionResult, TutorProgressService } from "./types";
+import { keepableReview } from "./session";
 
 /** Own key (session.ts keeps the screen's history under "barfi-tutor-history"); this one backs the cloud queue. */
 export const HISTORY_KEY = "barfi-tutor-results";
@@ -45,6 +46,7 @@ export function createProgress(d: ProgressDeps): TutorProgressService & { flush(
   const local = () => read<SessionResult[]>(d.storage, HISTORY_KEY, []);
   const pending = () => read<string[]>(d.storage, PENDING_KEY, []);
   const putLocal = (r: SessionResult) => {
+    r = { ...r, transcript: null, review: keepableReview(r.review) }; // no conversation text on the device
     const list = [r, ...local().filter((x) => x.sessionId !== r.sessionId)].sort((a, b) => b.startedAt - a.startedAt).slice(0, MAX_LOCAL);
     write(d.storage, HISTORY_KEY, list);
   };
@@ -62,7 +64,7 @@ export function createProgress(d: ProgressDeps): TutorProgressService & { flush(
     const c = await signedIn();
     if (!c) return "retry";
     const { data, error } = await c.rpc("tutor_finish", {
-      p_session: r.sessionId, p_status: r.status, p_review: r.review, p_turns: r.turns, p_transcript: null,
+      p_session: r.sessionId, p_status: r.status, p_review: keepableReview(r.review), p_turns: r.turns, p_transcript: null,
     });
     if (error) return error.code === "22023" ? "local" : "retry"; // bad data will never save; anything else may
     return data === "saved" || data === "duplicate" ? "synced" : "local";

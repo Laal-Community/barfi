@@ -17,7 +17,14 @@ export function loadActive(): ActiveSession | null {
   return a && typeof a.sessionId === "string" && typeof a.deadline === "number" && Array.isArray(a.history) ? a : null;
 }
 // Owner rule: no chat text is ever saved. The running session is kept for resume without its conversation.
-export const saveActive = (a: ActiveSession) => write(ACTIVE, { ...a, history: [] });
+export const saveActive = (a: ActiveSession) => write(ACTIVE, { ...a, history: [], notes: [] });
+
+/** What of a review may be kept: the score, level and the words practised. Nothing the learner or Barfi said
+ *  (summary, corrections, praise, next steps) is ever stored, on the device or the server (owner rule). */
+export const keepableReview = (r: Review): Review => ({
+  summary: "", wentWell: [], corrections: [], nextPractice: "", score: r.score, suggestedLevel: r.suggestedLevel,
+  vocab: r.vocab.map((v) => ({ word: v.word, meaning: v.meaning })), pronunciation: [],
+});
 export const clearActive = () => { try { localStorage.removeItem(ACTIVE); } catch { /* ignore */ } };
 export const ACTIVE_KEY = ACTIVE;
 
@@ -36,6 +43,7 @@ export const RATE_FOR: Record<Level, number> = { beginner: 0.82, intermediate: 0
 
 export const loadHistory = (): SessionResult[] => (read<SessionResult[]>(HISTORY) ?? []).filter((r) => r && r.sessionId && r.review);
 export function addHistory(r: SessionResult): SessionResult[] {
+  r = { ...r, transcript: null, review: keepableReview(r.review) };
   const list = [r, ...loadHistory().filter((x) => x.sessionId !== r.sessionId)].slice(0, MAX_HISTORY);
   write(HISTORY, list);
   return list;
