@@ -123,7 +123,8 @@
       if (current) synth.cancel();
       current = u; qa.speaking = true;
       const text = String(u.text || "");
-      qa.spoken.push(text);
+      // a blank utterance is the "unlock audio inside the tap" trick, not a line
+      if (text.trim()) qa.spoken.push(text); else qa.unlocks = (qa.unlocks || 0) + 1;
       const rate = u.rate || 1;
       const step = qa.wordMs / rate;
       timers.push(setTimeout(() => fire(u, "start"), 10));

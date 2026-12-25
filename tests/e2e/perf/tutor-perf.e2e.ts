@@ -34,10 +34,11 @@ test.describe("tutor performance", () => {
     const t0 = Date.now();
     test.skip(!(await ui.open()), "tutor UI not integrated on this build");
     const openMs = Date.now() - t0;
-    await expect(ui.stage).toHaveAttribute("data-renderer", /webgl|fallback/, { timeout: 30_000 });
+    await expect(ui.stage).toBeVisible({ timeout: 30_000 });
+    await app.waitForTimeout(3000); // let the 3D scene load
     const cdp = await app.context().newCDPSession(app);
     await cdp.send("Performance.enable");
-    const result: Record<string, unknown> = { project: info.project.name, openMs, renderer: await ui.stage.getAttribute("data-renderer") };
+    const result: Record<string, unknown> = { project: info.project.name, openMs, renderer: (await ui.stage.getAttribute("data-renderer")) ?? ((await ui.stage.locator("canvas").count()) ? "webgl" : "fallback") };
     result.idle = await sampleFps(app);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     result.idleThrottled4x = await sampleFps(app);

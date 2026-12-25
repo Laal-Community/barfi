@@ -30,9 +30,7 @@ test.describe("tutor session", () => {
     await ui.expectPhase(/speaking|ready/);
     await expect(ui.micOn).toBeHidden();
     // End early → review
-    await ui.id("tutor-end").click();
-    const confirm = app.getByTestId("tutor-end-confirm");
-    if (await confirm.isVisible({ timeout: 1500 }).catch(() => false)) await confirm.click();
+    await ui.endEarly();
     await expect(ui.review).toBeVisible({ timeout: 20_000 });
     expect(mock.count("review")).toBe(1);
     await expect(ui.review.getByText(mock.review.corrections[0].better)).toBeVisible();
@@ -82,9 +80,7 @@ test.describe("tutor session", () => {
     test.skip(!(await ui.open()), NOT_YET);
     await ui.start();
     await ui.expectPhase("ready", 20_000);
-    const explain = ui.id("tutor-explain");
-    test.skip(!(await explain.isVisible().catch(() => false)), "no tutor-explain control on this build");
-    await explain.click();
+    await ui.id("tutor-explain").click();
     await say(app, "I goes to school");
     if (await ui.phase() === "ready") await ui.mic.click();
     await expect.poll(() => mock.count("turn"), { timeout: 15_000 }).toBe(1);
@@ -97,7 +93,6 @@ test.describe("tutor session", () => {
     test.skip(!(await ui.open()), NOT_YET);
     await ui.start();
     await ui.expectPhase("ready", 20_000);
-    test.skip(!(await ui.id("tutor-text").isVisible().catch(() => false)), "no text input visible by default");
     await ui.typeLine("I like football");
     await expect.poll(() => mock.count("turn")).toBe(1);
     expect(mock.calls.find((c) => c.action === "turn")!.body.text).toBe("I like football");
@@ -119,6 +114,19 @@ test.describe("tutor session", () => {
     await ui.id("tutor-mute").click();
     await ui.id("tutor-replay").click();
     await expect.poll(async () => (await qaState(app)).spoken.at(-1)).toBe(mock.replies[1].say);
+  });
+});
+
+test.describe("hands-free", () => {
+  test.use({ seed: { tutorSettings: { handsFree: true } } });
+  test("after Barfi's line the mic opens by itself (never while speaking) and the answer is sent", async ({ app, mock }) => {
+    const ui = new TutorUi(app);
+    test.skip(!(await ui.open()), NOT_YET);
+    await say(app, "My name is Ahmad");
+    await ui.start();
+    await expect.poll(() => mock.count("turn"), { timeout: 25_000 }).toBe(1);
+    expect(mock.calls.find((c) => c.action === "turn")!.body.text).toBe("My name is Ahmad");
+    expect((await qaState(app)).overlap, "mic opened while Barfi was still speaking").toBe(0);
   });
 });
 
@@ -146,7 +154,7 @@ test.describe("tutor speech edge cases", () => {
     await say(app, { error: "network" });
     await ui.mic.click();
     await ui.expectPhase("ready");
-    await expect(app.getByTestId("tutor-hear-problem").or(ui.error).first()).toBeVisible();
+    await expect(ui.id("tutor-hear-problem").first()).toBeVisible();
     await say(app, "Hello again");
     await ui.mic.click();
     await expect.poll(() => mock.count("turn")).toBe(1);
@@ -162,7 +170,7 @@ test.describe("tutor speech edge cases", () => {
     await ui.mic.click();
     await expect(ui.micOn).toBeVisible();
     expect((await qaState(app)).micOn).toBe(true);
-    const stop = app.getByTestId("tutor-stop");
+    const stop = ui.id("tutor-stop");
     await (await stop.isVisible() ? stop : ui.mic).click();
     await expect.poll(async () => (await qaState(app)).micOn, { timeout: 1000 }).toBe(false);
     await expect(ui.micOn).toBeHidden();
@@ -178,7 +186,7 @@ test.describe("tutor without permissions or APIs", () => {
       await ui.start();
       await ui.expectPhase("ready", 20_000);
       await ui.mic.click();
-      await expect(app.getByTestId("tutor-mic-denied").or(ui.error).first()).toBeVisible();
+      await expect(ui.id("tutor-mic-denied").first()).toBeVisible();
       expect((await qaState(app)).micOn).toBe(false);
       expect(mock.count("turn")).toBe(0);
       expect(errors, errors.join("\n")).toEqual([]);
