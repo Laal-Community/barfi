@@ -180,7 +180,13 @@ export async function createTutorScene(host: HTMLElement, glb: ArrayBuffer, opts
 
   // --- framing: head and shoulders, from the first frame of idle ---
   const mixer = new AnimationMixer(model);
-  const family = (f: string) => gltf.animations.filter((c) => c.name.startsWith(`${f}_`));
+  // Clips whose hand or paw passes through his head or body (frame audit in art3d/tutor/render/README) are never
+  // played by the tutor; a family with no clean clip falls back to idle.
+  const CLIPPING = new Set(["encourage_1", "encourage_2", "think_2", "think_3", "cheer_1", "cheer_2", "cheer_3", "idle_3", "wave_1", "celebrate_1", "clap_1"]);
+  const family = (f: string) => {
+    const clean = gltf.animations.filter((c) => c.name.startsWith(`${f}_`) && !CLIPPING.has(c.name));
+    return clean.length ? clean : gltf.animations.filter((c) => c.name === "idle_1" || c.name === "idle_2");
+  };
   const rest = family("idle")[0] ?? gltf.animations[0];
   if (rest) { mixer.clipAction(rest).play(); mixer.update(0); }
   model.updateMatrixWorld(true);
