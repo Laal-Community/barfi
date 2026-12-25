@@ -1,0 +1,16 @@
+{
+  "_doc": "Pronunciation fix-ups for the cloud voice (ElevenLabs) in Dari (fa) and Pashto (ps). Applied only to the text the voice reads, never to the text on screen. 'overrides': a whole word -> what the voice should read (per language or 'all'). 'keepFinalHeh': words whose final ه is a real /h/ (left as written). Every other word ending in a consonant + ه gets that ه turned into a zabar (fatha) on the letter before it, because there ه only marks a final vowel (زه -> زَ, خانه -> خانَ). Words ending in اه / وه / یه / يه / ېه keep their ه. Owner can extend both lists; add a test in pronunciation.test.ts for each new entry.",
+  "overrides": {
+    "all": {
+      "برفی": "بَرفی",
+      "برفي": "بَرفي"
+    },
+    "fa": {},
+    "ps": {}
+  },
+  "keepFinalHeh": {
+    "all": ["شاه", "ماه", "کوه", "گناه", "ګناه", "راه", "الله", "اله", "الٰه", "پادشاه", "توجه", "فقه", "تنبیه", "تنبيه", "وجه", "نزه", "ابله", "مه‌لقا"],
+    "fa": ["به‌به"],
+    "ps": []
+  }
+}
