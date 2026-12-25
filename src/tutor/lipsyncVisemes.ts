@@ -33,7 +33,9 @@ export function wordVisemes(word: string): Viseme[] {
   let w = word.toLowerCase().replace(/[’']/g, "");
   w = w.replace(/\d/g, (d) => NUMBER_WORDS[Number(d)]).replace(/[^a-z]/g, "");
   // silent letters that never shape the mouth
-  w = w.replace(/^kn/, "n").replace(/^wr/, "r").replace(/mb$/, "m").replace(/([^aeiou])e$/, "$1");
+  w = w.replace(/^kn/, "n").replace(/^wr/, "r").replace(/mb$/, "m");
+  // a final silent e ("make", "time") but not in short words ("she", "the", "me")
+  if (w.length > 3 && /[aeiouy]/.test(w.slice(0, -2))) w = w.replace(/([^aeiou])e$/, "$1");
   const out: Viseme[] = [];
   let i = 0;
   while (i < w.length) {
