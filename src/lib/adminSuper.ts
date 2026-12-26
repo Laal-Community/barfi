@@ -25,6 +25,22 @@ export function endOfKabulDay(day: string): string | null {
   return new Date(`${day}T23:59:59+04:30`).toISOString();
 }
 
+export type DurationUnit = "days" | "weeks" | "months";
+/** The end of a Super grant that lasts `n` days/weeks/months from `now` (months are calendar months); null for a bad n. */
+export function endAfter(n: number, unit: DurationUnit, now = Date.now()): string | null {
+  if (!Number.isInteger(n) || n < 1 || n > 1200) return null;
+  const d = new Date(now);
+  if (unit === "months") {
+    const day = d.getUTCDate();
+    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n);
+    const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day, last)); // 31 Jan + 1 month = 28/29 Feb
+  } else d.setTime(now + n * (unit === "weeks" ? 7 : 1) * 86_400_000);
+  return d.toISOString();
+}
+/** Digits typed in Dari/Pashto or English → a whole number (NaN when it isn't one). */
+export const parseCount = (s: string) => (/^\s*[0-9۰-۹٠-٩]+\s*$/.test(s) ? Number(s.trim().replace(/[۰-۹]/g, (c) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c)))) : NaN);
+
 export const isActive = (r: Pick<SuperRow, "until">, now = Date.now()) => r.until === null || Date.parse(r.until) > now;
 
 export interface SuperFilter { kind: "all" | SuperKind; status: "all" | "active" | "expired"; q: string }

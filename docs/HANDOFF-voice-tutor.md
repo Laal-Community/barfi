@@ -261,8 +261,9 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
   "Coming soon!" (`SUPER_HESABPAY_READY = false`), mobile credit to `SUPER_CONTACT_PHONE` (+93 787 356 841, ONE constant in
   `src/lib/superPlan.ts`) with the WhatsApp-first warning and a wa.me button.
 - **Admin › Super Barfi tab** (`src/screens/admin/SuperPanel.tsx`): analytics (active/expired × free/paid, added per month),
-  list with email search and free/paid + active/expired filters, add by email with REQUIRED Free (gift) / Paid, optional
-  amount, note and end date (end of that Kabul day), expire now, remove. Super bought in the app is listed read-only.
+  list with email search and free/paid + active/expired filters, add by email with REQUIRED Free (gift) / Paid and a
+  REQUIRED duration (number + Days/Weeks/Months; end = now + duration, calendar months; the end date is shown), optional
+  amount and note, expire now, remove. Super bought in the app is listed read-only.
   Writes go through admin-checked RPCs (`admin_super_*`, `is_admin()`), like the other admin tabs.
 - Strings: `src/i18n/superPlan.ts` (fa/ps/en). **Pashto strings need a native-speaker review.**
 - Owner runs: `supabase/migrations/0020_super_barfi.sql`, then `0021_energy_18h.sql`.

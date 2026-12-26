@@ -1,17 +1,17 @@
 // Admin › Super Barfi: analytics (active/expired free and paid Super users, added per month) and the list (search by
-// email, filter free/paid and active/expired), add a Super user by email (Free (gift) or Paid is REQUIRED; optional
-// amount, note and end date), expire now or remove. Super bought in the app is listed read-only. Data and writes:
+// email, filter free/paid and active/expired), add a Super user by email (Free (gift) or Paid and a duration — a number
+// and Days/Weeks/Months — are REQUIRED; the end date it gives is shown; optional amount and note), expire now or remove. Super bought in the app is listed read-only. Data and writes:
 // admin_super_* (supabase/migrations/0020_super_barfi.sql); before that migration it says which one to run.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { superText } from "../../i18n/superPlan";
 import { fd } from "../../lib/text";
 import { looksLikeEmail, type AdminError } from "../../lib/admin";
 import {
-  addedPerMonth, adminSuperAdd, adminSuperExpire, adminSuperList, adminSuperRemove, endOfKabulDay, filterSuper, isActive, superCounts,
-  type SuperFilter, type SuperKind, type SuperRow,
+  addedPerMonth, adminSuperAdd, adminSuperExpire, adminSuperList, adminSuperRemove, endAfter, filterSuper, isActive, parseCount, superCounts,
+  type DurationUnit, type SuperFilter, type SuperKind, type SuperRow,
 } from "../../lib/adminSuper";
 import Chart, { type Series } from "./Chart";
-import { Seg } from "./controls";
+import { Pick, Seg } from "./controls";
 
 export default function SuperPanel({ lang, locale, reload, retryText, loadingText }: { lang: string; locale: string; reload: number; retryText: string; loadingText: string }) {
   const st = superText(lang).admin;
@@ -20,7 +20,7 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [f, setF] = useState<SuperFilter>({ kind: "all", status: "all", q: "" });
-  const [form, setForm] = useState<{ email: string; kind: SuperKind | null; until: string; amount: string; note: string }>({ email: "", kind: null, until: "", amount: "", note: "" });
+  const [form, setForm] = useState<{ email: string; kind: SuperKind | null; count: string; unit: DurationUnit; amount: string; note: string }>({ email: "", kind: null, count: "", unit: "months", amount: "", note: "" });
 
   const load = useCallback(async () => {
     setError(null);
@@ -29,6 +29,7 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
   }, []);
   useEffect(() => { void load(); }, [load, reload]);
 
+  const ends = endAfter(parseCount(form.count), form.unit);
   const df = useMemo(() => { try { return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }); } catch { return null; } }, [locale]);
   const day = (iso: string) => (df ? df.format(new Date(iso)) : iso.slice(0, 10));
   const counts = useMemo(() => superCounts(rows ?? []), [rows]);
@@ -48,11 +49,13 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
     e.preventDefault();
     if (!looksLikeEmail(form.email)) return setNote({ ok: false, text: st.invalidEmail });
     if (!form.kind) return setNote({ ok: false, text: st.chooseKind });
+    const until = endAfter(parseCount(form.count), form.unit);
+    if (!until) return setNote({ ok: false, text: st.durationNeeded });
     const amount = form.kind === "paid" && form.amount.trim() ? Number(form.amount.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))) : null;
     setBusy(true);
-    const r = await adminSuperAdd({ email: form.email, kind: form.kind, until: endOfKabulDay(form.until), amount: amount !== null && Number.isFinite(amount) && amount >= 0 ? amount : null, note: form.note });
+    const r = await adminSuperAdd({ email: form.email, kind: form.kind, until, amount: amount !== null && Number.isFinite(amount) && amount >= 0 ? amount : null, note: form.note });
     setBusy(false);
-    if (r.ok) { setForm({ email: "", kind: null, until: "", amount: "", note: "" }); setNote({ ok: true, text: st.added }); void load(); }
+    if (r.ok) { setForm({ email: "", kind: null, count: "", unit: "months", amount: "", note: "" }); setNote({ ok: true, text: st.added }); void load(); }
     else setNote({ ok: false, text: r.error === "missing" ? st.missing : r.error === "invalid" ? st.invalidEmail : st.failed });
   };
   const act = async (fn: (e: string) => ReturnType<typeof adminSuperExpire>, email: string, ask: string) => {
@@ -92,9 +95,16 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
           ))}
         </div>
         {form.kind === "paid" && <input className="adm-input" size={1} inputMode="decimal" dir="ltr" placeholder={st.amount} aria-label={st.amount} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}
-        <label className="adm-pick"><span>{st.until}</span><input className="adm-input" type="date" dir="ltr" value={form.until} onChange={(e) => setForm({ ...form, until: e.target.value })} /></label>
+        <div className="adm-super-duration">
+          <label className="adm-pick"><span>{st.duration}</span>
+            <input className="adm-input" size={1} type="text" inputMode="numeric" dir="ltr" required aria-required="true" aria-label={st.duration} data-testid="super-count"
+              value={form.count} maxLength={4} onChange={(e) => setForm({ ...form, count: e.target.value })} /></label>
+          <Pick label="" value={form.unit} onChange={(v) => setForm({ ...form, unit: v as DurationUnit })}
+            options={[["days", st.units.days], ["weeks", st.units.weeks], ["months", st.units.months]]} />
+        </div>
+        {ends && <small className="adm-muted" data-testid="super-ends">{st.endsPreview(day(ends))}</small>}
         <input className="adm-input" size={1} dir="auto" maxLength={300} placeholder={st.note} aria-label={st.note} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
-        <button className="btn primary small" disabled={busy || !form.email.trim() || !form.kind}>{st.add}</button>
+        <button className="btn primary small" disabled={busy || !form.email.trim() || !form.kind || !ends}>{st.add}</button>
       </form>
       {note && <p className={`adm-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
 
