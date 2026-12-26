@@ -132,7 +132,7 @@ describe("the store grants nothing for a changed clock", () => {
     useStore.setState({ energy: { value: 0, at: now() } });
     ph.setClock(+6 * H);
     expect(energyOf(useStore.getState())).toBe(0);
-    ph.pass(24 * 60_000); // 24 real minutes: 2 points back
+    ph.pass(72 * 60_000); // 72 real minutes: 2 points back (one every 36 minutes)
     expect(energyOf(useStore.getState())).toBe(2);
     // Offline from the start (no anchor in this session): a clock change while the app runs refills nothing either.
     resetClock(); ph.setClock(-6 * H); setClockSource(ph.src);

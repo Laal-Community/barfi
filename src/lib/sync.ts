@@ -98,10 +98,11 @@ export async function startSync() {
     if (u && u.id !== userId) {
       userId = u.id; savedSig = null;
       // Supabase asks not to await its own calls inside this callback.
-      setTimeout(() => { void pullAndMerge(); void import("./pay").then((m) => m.refreshEntitlements()); }, 0);
+      setTimeout(() => { void pullAndMerge(); void import("./pay").then((m) => m.refreshEntitlements()); void import("./superPlan").then((m) => m.refreshSuper()); }, 0);
     } else if (!u) {
       userId = null; savedSig = null; dirty = false; clearTimeout(timer); setStatus("idle");
       useStore.getState().setPaid(noPaid()); // bought gems and Plus belong to the account, not the device
+      useStore.getState().setSuperUntil(0); // so does Barfi Super
     }
   });
   useStore.subscribe((s, prev) => {

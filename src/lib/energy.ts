@@ -3,12 +3,13 @@
 //
 // - Full energy is MAX_ENERGY (30). Each answered exercise costs 1; a wrong answer costs 1 more (2 in all).
 // - Starting a lesson, review or exam costs LESSON_START_COST (1) on top of its answers (practice is free).
-// - Below full, energy comes back by itself: +1 every REGEN_MS (12 minutes), so 0 → 30 takes 6 hours.
+// - Below full, energy comes back by itself: +1 every REGEN_MS (36 minutes), so 0 → 30 takes 18 hours (owner, Dec 2026;
+//   it was 12 minutes / 6 hours before). The server's check mirrors it (0021_energy_18h.sql).
 //   It is worked out from timestamps on the server-trusted clock (lib/clock), so it refills while the app is closed or
 //   offline, but changing the phone's clock refills nothing (the server re-checks it too: 0016_server_time.sql).
 // - Combos (every 5 right in a row) give +1, even above full, up to ENERGY_BONUS_CAP (35).
 // - Finishing a lesson, review or exam gives a small bonus (never above full).
-// - Barfi Super: energy is unlimited while it lasts; nothing is spent.
+// - Barfi Super: energy is unlimited while it lasts; nothing is spent (one Super status: store.plusOf / lib/superPlan.ts).
 
 import { now as clockNow } from "./clock";
 
@@ -17,8 +18,8 @@ export const MAX_ENERGY = 30;
 /** Combo rewards may lift energy above full, up to this. */
 export const ENERGY_BONUS_CAP = 35;
 /** Time for a full refill from 0, spread evenly over every point. */
-export const FULL_REFILL_MS = 6 * 60 * 60 * 1000;
-/** One energy comes back every 12 minutes: 30 energy in 6 hours. */
+export const FULL_REFILL_MS = 18 * 60 * 60 * 1000;
+/** One energy comes back every 36 minutes: 30 energy in 18 hours. */
 export const REGEN_MS = FULL_REFILL_MS / MAX_ENERGY;
 /** Cost of an answered exercise, and the extra cost of a wrong one. */
 export const ANSWER_COST = 1;

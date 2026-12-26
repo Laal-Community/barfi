@@ -15,6 +15,8 @@ import { THEMES, itemById, accessoryOf } from "../lib/shop";
 import { TrophyShelf } from "../three/Scenery";
 import { useV } from "../i18n/visual";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
+import { useSuperText } from "../i18n/superPlan";
+import { isSuperState } from "../lib/superPlan";
 import { useX } from "../i18n/extra";
 import { CARD_TEXT } from "../share/text";
 import { doneTracks } from "../share/milestones";
@@ -49,10 +51,10 @@ const Admin = lazy(() => import("./Admin"));
 const InviteEntry = lazy(() => import("../components/StudyBuddies").then((m) => ({ default: m.InviteEntry })));
 const ShareGallery = lazy(() => import("../share/ShareMoments").then((m) => ({ default: m.ShareGallery })));
 
-export default function Profile({ page, go, onPeople }: { page: Page; go: Go; onPeople?(p: PeoplePage): void }) {
+export default function Profile({ page, go, onPeople, onBuySuper }: { page: Page; go: Go; onPeople?(p: PeoplePage): void; onBuySuper?(): void }) {
   const back = () => go("profile");
   if (page === "admin") return <Suspense fallback={null}><Admin onBack={back} /></Suspense>;
-  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "certificates" ? <Certificates onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} onPeople={onPeople} />;
+  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "certificates" ? <Certificates onBack={back} /> : page === "settings" ? <Settings onBack={back} onBuySuper={onBuySuper} /> : <ProfileMain go={go} onPeople={onPeople} onBuySuper={onBuySuper} />;
 }
 
 /** Followers, following and courses in one row, then Find friends and sharing the profile (signed-in learners). */
@@ -145,7 +147,7 @@ function BackLink({ onBack }: { onBack(): void }) {
   return <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>;
 }
 
-function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void }) {
+function ProfileMain({ go, onPeople, onBuySuper }: { go: Go; onPeople?(p: PeoplePage): void; onBuySuper?(): void }) {
   const t = useT(), s = useStore(), lang = useLang(), v = useV();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(avatarOf(s));
@@ -237,6 +239,8 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
         <strong>{t.friendsLink}</strong><span aria-hidden="true">‹</span>
       </button>
 
+      {onBuySuper && <SuperLink onOpen={onBuySuper} />}
+
       <button className="card link-card settings-link" onClick={() => go("settings")}>
         <span className="lc-ic" aria-hidden="true"><Art name="gear" /></span>
         <span className="lc-main"><strong>{t.settings}</strong><small>{t.settingsSub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
@@ -246,6 +250,18 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
 
       <AppFooter />
     </>
+  );
+}
+
+/** The way to Barfi Super (the Buy Super page); says when Super is active. */
+function SuperLink({ onOpen }: { onOpen(): void }) {
+  const st = useSuperText();
+  const active = useStore((s) => isSuperState(s));
+  return (
+    <button className="card link-card super-link" data-testid="super-link" onClick={onOpen}>
+      <span className="lc-ic" aria-hidden="true"><Art name="sparkles" /></span>
+      <span className="lc-main"><strong>{st.open}</strong><small>{active ? st.activeNoEnd : st.openSub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+    </button>
   );
 }
 
@@ -344,7 +360,7 @@ function RefreshButton() {
   );
 }
 
-function Settings({ onBack }: { onBack(): void }) {
+function Settings({ onBack, onBuySuper }: { onBack(): void; onBuySuper?(): void }) {
   const t = useT(), s = useStore(), x = useX();
   const myLevel = levelOf(s.xp).level;
   const [confirmReset, setConfirmReset] = useState(false);
@@ -361,6 +377,7 @@ function Settings({ onBack }: { onBack(): void }) {
     <>
       <BackLink onBack={onBack} />
       <h1 className="page-title">{t.settings}</h1>
+      {onBuySuper && <SuperLink onOpen={onBuySuper} />}
       <h3 className="sub-title">{t.changeGoal}</h3>
       <div className="goal-chips">{GOALS.map((g, i) => (
         <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => { tier.selection(); s.setGoal(i); }}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>

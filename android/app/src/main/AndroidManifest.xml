@@ -95,11 +95,20 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Reminders are inexact on purpose (a few minutes late is fine): drop the exact-alarm permission the plugin adds. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <!-- The voice tutor listens to the learner (Android SpeechRecognizer, BarfiVoicePlugin). Asked at the first tap on
+         the mic, never at start. No audio is stored. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- RECORD_AUDIO would otherwise mark the app as needing a microphone; phones and tablets without one still get it. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <!-- Read lessons aloud with the phone's own text-to-speech engine (works offline when the voice is installed). -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- Android 11+ hides other apps' services unless declared: the speech recognition service (voice tutor). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 </manifest>

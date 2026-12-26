@@ -7,11 +7,19 @@ export const REMOTE_ASSET = /(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}(?::\d+)?\/[^
 /** Known CDNs for 3D decoders and fonts that must never be used (everything ships with the app). */
 export const CDN = /\b(?:gstatic\.com\/draco|unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|raw\.githubusercontent\.com)\b/gi;
 
+/** Hosts used only as example text inside lessons (e.g. the SEO lessons' <img src="https://barfi.af/logo.png">);
+ *  they are shown to the learner as code, never loaded. */
+export const TEACHING_EXAMPLE_HOSTS = ["barfi.af"];
+const isTeachingExample = (u: string) => {
+  const host = /^(?:https?:)?\/\/([^/:]+)/i.exec(u)?.[1]?.toLowerCase() ?? "";
+  return TEACHING_EXAMPLE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+};
+
 /** Remote asset URLs in a piece of code or HTML. Link-preview meta tags (og:image) and search engines' structured data
  *  (application/ld+json) name the website's pictures but are never loaded by the app. */
 export function remoteAssetUrls(text: string): string[] {
   const t = text.replace(/<meta\b[^>]*>/gi, "").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, "");
-  return [...(t.match(REMOTE_ASSET) ?? []), ...(t.match(CDN) ?? [])];
+  return [...(t.match(REMOTE_ASSET) ?? []).filter((u) => !isTeachingExample(u)), ...(t.match(CDN) ?? [])];
 }
 
 /** What must be inside the APK for the splash to play offline on the very first launch. */

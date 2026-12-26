@@ -52,6 +52,7 @@ import { CourseVoicePrompt } from "../components/GermanVoicePrompt";
 import { asksForVoice } from "../lib/courseVoice";
 import { GoethePartCard, GoetheTimer } from "../components/Goethe";
 import { useDe } from "../i18n/german";
+import { useSuperText } from "../i18n/superPlan";
 
 export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
 
@@ -92,7 +93,7 @@ function phrasePool(course: Course, stepId: string): Phrase[] {
 
 const newSessionId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
-interface Props { run: Run; onExit(): void; onRestart(): void; onAskTeacher?(draft: string): void }
+interface Props { run: Run; onExit(): void; onRestart(): void; onAskTeacher?(draft: string): void; onBuySuper?(): void }
 
 export function Session(props: Props) {
   const { course, failed, retry } = useCourse();
@@ -100,7 +101,7 @@ export function Session(props: Props) {
   return <SessionFor {...props} course={course} />;
 }
 
-function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { course: Course }) {
+function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }: Props & { course: Course }) {
   const t = useT(), lang = useLang();
   const store = useStore();
   const items = useMemo(() => pathItems(course), [course]);
@@ -284,7 +285,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     </section>
   );
 
-  if (phase === "empty") return <OutOfEnergy onResume={resume} onExit={onExit} />;
+  if (phase === "empty") return <OutOfEnergy onResume={resume} onExit={onExit} onBuySuper={onBuySuper} />;
   if (phase === "end" && result) return <LessonComplete result={result} onExit={onExit} onAgain={onRestart}
     onAskTeacher={onAskTeacher && wrongs.current.length ? () => onAskTeacher(wrongs.current.slice(0, 3).join("\n")) : undefined} />;
 
@@ -403,8 +404,8 @@ function EnergyCount({ energy, plus, label }: { energy: number; plus: boolean; l
 }
 
 /** Out of energy: wait (live countdown), use a stored refill, refill with gems, or get Barfi Super. */
-export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; onExit(): void; preview?: { configured: boolean } }) {
-  const t = useT(), store = useStore();
+export function OutOfEnergy({ onResume, onExit, preview, onBuySuper }: { onResume(): void; onExit(): void; preview?: { configured: boolean }; onBuySuper?(): void }) {
+  const t = useT(), store = useStore(), st = useSuperText();
   const toast = useToasts((s) => s.push);
   useBack(!preview, onExit);
   const [now, setNow] = useState(() => clockNow());
@@ -443,6 +444,8 @@ export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; o
           const p = await startCheckout("plus30");
           if (p) setProblem(p);
         }}><span className="plus-badge">{t.plusName}</span> {t.plusUnlimited} · {t.afn(fd(PAY_PRICES.plus30))}</button>}
+        {!ready && onBuySuper && <p className="energy-super-note" data-testid="energy-super-note">{st.energyUpsell}</p>}
+        {!ready && onBuySuper && <button className="btn wide plus-btn" data-testid="energy-get-super" onClick={onBuySuper}><Art name="sparkles" className="art-lead" />{st.getSuper}</button>}
         <button className="btn ghost wide" onClick={onExit}>{t.backHome}</button>
       </div>
     </section>

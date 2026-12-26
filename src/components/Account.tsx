@@ -6,7 +6,8 @@ import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 import { LegalLinks } from "./LegalLinks";
 import { useBack } from "../lib/back";
-import { useGuest } from "../lib/guest";
+import { startGuest, useGuest } from "../lib/guest";
+import { useStore } from "../store";
 import { useGuestT } from "../i18n/guest";
 
 // Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate), except
@@ -193,7 +194,7 @@ function GateBarfi() {
 function WelcomeGate({ busy, msg, onGoogle, onEmail }: {
   busy: boolean; msg: { ok: boolean; text: string } | null; onGoogle(): void; onEmail(): void;
 }) {
-  const t = useT(), lang = useLang();
+  const t = useT(), lang = useLang(), g = useGuestT();
   // Its entrance waits for the launch splash to start fading (html.sp-gone, src/splash/splash.ts); never forever.
   useEffect(() => {
     const id = setTimeout(() => document.documentElement.classList.add("sp-gone"), 12_000);
@@ -212,6 +213,7 @@ function WelcomeGate({ busy, msg, onGoogle, onEmail }: {
         <div className="mg-actions">
           <button type="button" className="mg-pill mg-pill-light" disabled={busy} onClick={onGoogle}><GoogleMark />{t.continueGoogle}</button>
           <button type="button" className="mg-pill mg-pill-dark" disabled={busy} onClick={onEmail}>{t.continueEmail}</button>
+          <button type="button" className="btn ghost small mg-guest" disabled={busy} onClick={() => startGuest(useStore.getState())}>{g.continueGuest}</button>
         </div>
         <LegalLinks className="mg-legal" />
       </div>

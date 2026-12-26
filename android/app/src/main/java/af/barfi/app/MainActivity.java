@@ -14,6 +14,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BarfiAuthTabPlugin.class);
         // The phone's monotonic clock for server-trusted time (src/lib/nativeClock.ts).
         registerPlugin(BarfiClockPlugin.class);
+        // The voice tutor's ears and voice: SpeechRecognizer + TextToSpeech (src/tutor/platform/android.ts).
+        registerPlugin(BarfiVoicePlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // Android 15+ draws the page under the status bar and the navigation bar. Tell the page how much they cover
