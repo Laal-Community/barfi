@@ -1,0 +1,44 @@
+name: Ops - re-run 0020 (admin_super_list fix) and check (one-off, owner approved 2026-12-27)
+on:
+  push:
+    branches: [ops/db-fix-0020]
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PG_MAJOR: "17"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mask secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          rest="${SUPABASE_DB_URL#*://}"; userinfo="${rest%@*}"
+          if [ "$userinfo" != "$rest" ] && [ "${userinfo#*:}" != "$userinfo" ]; then
+            pw="${userinfo#*:}"; echo "::add-mask::$pw"; pw_dec="$(printf '%b' "${pw//%/\\x}")"; [ -z "$pw_dec" ] || echo "::add-mask::$pw_dec"
+          fi
+      - name: Install psql
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends "postgresql-client-$PG_MAJOR"
+      - name: Re-run 0020 and check
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -eu
+          PSQL="/usr/lib/postgresql/$PG_MAJOR/bin/psql"; export PGSSLMODE=require
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select to_regclass('public.purchases') as purchases, to_regclass('public.entitlements') as entitlements;"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -1 -q -f supabase/migrations/0020_super_barfi.sql
+          echo "== 0020 re-run ok"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          begin;
+          select set_config('request.jwt.claims', '{"email":"minanakwali@gmail.com","role":"authenticated"}', true);
+          set local role authenticated;
+          select count(*) as super_rows, count(*) filter (where source = 'app') as app_rows from public.admin_super_list();
+          rollback;
+          SQL
