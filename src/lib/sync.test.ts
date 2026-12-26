@@ -47,7 +47,7 @@ vi.mock("./supabase", () => ({
 }));
 vi.mock("./leaderboard", () => ({ pushGameData: async () => ({ ok: true }) }));
 vi.mock("./social", () => ({ flushFeed: async () => {} }));
-vi.mock("./pay", () => ({ refreshEntitlements: async () => {} }));
+vi.mock("./pay", () => ({ refreshEntitlements: async () => {}, PAY_PRICES: {} }));
 
 import { useStore } from "../store";
 import { useCloud } from "./supabase";

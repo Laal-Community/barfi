@@ -22,6 +22,12 @@ Android versionCode 2000. Barfi tutor (calls and texts) for everyone, Barfi Supe
 ### Changed
 - **انرژی در ۱۸ ساعت پر می‌شود** (هر ۳۶ دقیقه یک انرژی؛ پیش‌تر ۶ ساعت). سوپر برفی انرژی بی‌پایان دارد؛ کاربرانی که ادمین سوپر می‌کند هم.
 - Energy refills in 18 hours (one point every 36 minutes; was 6 hours). Barfi Super, including admin-added Super users, has unlimited energy.
+- **آمار بازدید با Google Analytics 4**: فقط نام صفحه‌ها (بدون متن معلم، ایمیل یا هر چیز نوشته‌شده)، IP ناشناس، بدون انترنت بی‌صدا خاموش. پالیسی حریم خصوصی به‌روز شد.
+- Google Analytics 4 page views: screen names only (never tutor text, emails or anything typed), IP anonymised, silent when offline. Privacy policy updated.
+
+### Fixed
+- **پنل ادمین › فروش**: جایی که جدول purchases وجود ندارد، به جای خطا «هنوز فروشی نیست» نشان می‌دهد.
+- Admin › Sales: shows "no sales yet" instead of failing where the purchases table does not exist.
 
 ### Added
 - Install dialog pictures: the web manifest lists two phone screenshots (`screens/narrow-*.webp`, 1080x2400) and one desktop screenshot (`screens/wide-home.webp`, 1920x1200), so Chrome and Edge show the richer install sheet. They are left out of the offline precache.

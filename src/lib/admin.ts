@@ -20,11 +20,20 @@ export const problem = (e: NonNullable<Err>): AdminError =>
     : /last admin/i.test(e.message ?? "") ? "last"
       : e.code === "22023" || /invalid email/i.test(e.message ?? "") ? "invalid" : "error";
 
-export async function callAdmin<T>(fn: string, args?: Record<string, unknown>): Promise<AdminResult<T>> {
+/** Postgres 42P01: a table the function reads does not exist (e.g. public.purchases where 0003 was never run). */
+export const isMissingTable = (e: NonNullable<Err>) =>
+  e.code === "42P01" || /relation .* does not exist/i.test(e.message ?? "");
+
+/**
+ * Calls an admin RPC. `onMissingTable`, when given, is the answer to use when the function exists but a table it
+ * reads does not (instead of a failure): for reports, "nothing yet" is the truth there.
+ */
+export async function callAdmin<T>(fn: string, args?: Record<string, unknown>, onMissingTable?: () => T): Promise<AdminResult<T>> {
   try {
     const sb = await getSupabase();
     if (!sb || !useCloud.getState().user) return { ok: false, error: "notadmin" };
     const { data, error } = await sb.rpc(fn, args);
+    if (error && onMissingTable && isMissingTable(error)) return { ok: true, data: onMissingTable() };
     if (error) return { ok: false, error: problem(error) };
     return { ok: true, data: data as T };
   } catch {
