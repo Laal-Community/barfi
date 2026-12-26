@@ -205,3 +205,18 @@
 .adm-cq-opts li.ok, .adm-cq-ans.ok, .adm-sents .ok { color: var(--green-d); font-weight: 800; }
 .adm-sents { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
 .adm-sents .bad { color: var(--red-d); }
+
+/* Super Barfi tab (SuperPanel.tsx) */
+.adm-super-form { display: grid; gap: 10px; padding: 12px; }
+.adm-super-kind { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adm-super-kind > span { font-weight: 600; }
+.adm-radio { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line, #d6dde8); cursor: pointer; }
+.adm-radio.on { border-color: var(--blue, #2a5c99); background: color-mix(in srgb, var(--blue, #2a5c99) 10%, transparent); font-weight: 700; }
+.adm-super-filters { display: grid; gap: 8px; margin-bottom: 8px; }
+.adm-super-list li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.adm-super-main { display: grid; gap: 2px; min-width: 0; }
+.adm-super-actions { display: flex; gap: 10px; flex: none; }
+.adm-tag { font-weight: 700; }
+.adm-tag.gift { color: var(--blue, #2a5c99); }
+.adm-tag.paid { color: var(--green, #1f8f5f); }
+.adm-expired { opacity: .6; }

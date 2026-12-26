@@ -1,0 +1,133 @@
+// Strings for Barfi Super (سوپر برفی): the Buy Super page, the tutor's free-plan limits and upsell, the energy upsell
+// and the admin's Super Barfi tab, in Dari (fa), Pashto (ps) and English (en). fa/ps read right to left.
+// ps: EVERY Pashto string in this file is new (Dec 2026) and needs a native-speaker review.
+// Barfi is always برفی / برفي, never بارفی. No other language-learning app is ever named.
+import { useStore } from "../store";
+
+export type SuperLang = "fa" | "ps" | "en";
+
+export interface SuperText {
+  name: string; title: string; sub: string; benefitsTitle: string; benefits: string[];
+  freeTitle: string; free: string[];
+  price(n: string): string; priceTodo: string;
+  active(d: string): string; activeNoEnd: string;
+  howTitle: string; hesabpay: string; comingSoon: string;
+  creditTitle: string; creditBody: string; warning: string; whatsapp: string; copy: string; copied: string; yourAccount(e: string): string;
+  back: string; open: string; openSub: string;
+  // tutor
+  getSuper: string; callLimitTitle: string; callLimitBody: string; chatLimitTitle: string; chatLimitBody: string;
+  callsLeft(n: string): string; msgsLeft(n: string): string; superBusy: string; signIn: string; minutes(n: string): string;
+  freeAgain(t: string): string; goodbye: string;
+  // energy
+  energyUpsell: string;
+  // admin
+  admin: {
+    tab: string; analytics: string; list: string; search: string; all: string; gift: string; paid: string; active: string; expired: string;
+    kind: string; chooseKind: string; email: string; amount: string; until: string; note: string; add: string; added: string;
+    expire: string; remove: string; confirmRemove(e: string): string; confirmExpire(e: string): string; noEnd: string; endsOn(d: string): string;
+    sourceApp: string; noAccount: string; addedBy(e: string): string; amountAfn(n: string): string;
+    activeGift: string; activePaid: string; expiredGift: string; expiredPaid: string; perMonth: string;
+    missing: string; empty: string; none: string; failed: string; invalidEmail: string;
+  };
+}
+
+const fa: SuperText = {
+  name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
+  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "تماس با برفی: روزی ۲ تماس، هر کدام ۵ دقیقه", "پیام به برفی: تا ۳۰ پیام در هر ۱۲ ساعت"],
+  freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود"],
+  price: (n) => `${n} افغانی برای ۳۰ روز`, priceTodo: "",
+  active: (d) => `سوپر برفی تا ${d} فعال است`, activeNoEnd: "سوپر برفی فعال است",
+  howTitle: "چطور بخرم؟", hesabpay: "حساب‌پی (HesabPay)", comingSoon: "به‌زودی!",
+  creditTitle: "خرید با کریدت موبایل",
+  creditBody: "برای خرید سوپر برفی می‌توانی کریدت موبایل به این شماره بفرستی. بعد از رسیدن کریدت، سوپر برفی را برای حسابت فعال می‌کنیم.",
+  warning: "مهم: پیش از فرستادن هر چیزی، اول در واتس‌اپ پیام بده. ایمیل حساب برفی‌ات را بگو تا دقیق بگوییم چقدر بفرستی.",
+  whatsapp: "پیام در واتس‌اپ", copy: "کاپی شماره", copied: "کاپی شد", yourAccount: (e) => `حساب تو: ${e}`,
+  back: "برگشت", open: "سوپر برفی", openSub: "انرژی بی‌پایان و وقت بیشتر با برفی",
+  getSuper: "سوپر برفی بگیر",
+  callLimitTitle: "تماس رایگان امروزت تمام شد", callLimitBody: "برنامهٔ رایگان: روزی ۱ تماس ۲ دقیقه‌ای. با سوپر برفی روزی ۲ تماس داری، هر کدام ۵ دقیقه.",
+  chatLimitTitle: "۵ پیام رایگان امروزت تمام شد", chatLimitBody: "با سوپر برفی تا ۳۰ پیام در هر ۱۲ ساعت می‌توانی بفرستی.",
+  callsLeft: (n) => `رایگان: امروز ${n} تماس مانده`, msgsLeft: (n) => `رایگان: امروز ${n} پیام مانده`,
+  superBusy: "برفی مصروف است، کمی بعد دوباره امتحان کن.", signIn: "برای گپ زدن با برفی وارد حسابت شو.", minutes: (n) => `${n} دقیقه`,
+  freeAgain: (t) => `دوباره رایگان: ${t}`, goodbye: "وقت تمام شد! برفی خداحافظی می‌کند؛ دفعهٔ بعد می‌بینمت.",
+  energyUpsell: "با سوپر برفی انرژی‌ات هیچ‌وقت تمام نمی‌شود.",
+  admin: {
+    tab: "سوپر برفی", analytics: "آمار سوپر برفی", list: "کاربران سوپر", search: "جستجوی ایمیل", all: "همه", gift: "رایگان (هدیه)", paid: "پولی", active: "فعال", expired: "تمام‌شده",
+    kind: "نوع", chooseKind: "رایگان (هدیه) یا پولی را انتخاب کن.", email: "ایمیل کاربر", amount: "مبلغ پرداخت‌شده (افغانی، اختیاری)", until: "تاریخ پایان (اختیاری)", note: "یادداشت (اختیاری)",
+    add: "افزودن کاربر سوپر", added: "کاربر سوپر اضافه شد.",
+    expire: "پایان دادن", remove: "حذف", confirmRemove: (e) => `سوپر برفی ${e} حذف شود؟`, confirmExpire: (e) => `سوپر برفی ${e} همین حالا تمام شود؟`,
+    noEnd: "بدون تاریخ پایان", endsOn: (d) => `تا ${d}`, sourceApp: "خرید در اپ", noAccount: "هنوز حساب ندارد (وقتی با این ایمیل وارد شود فعال می‌شود)",
+    addedBy: (e) => `افزوده: ${e}`, amountAfn: (n) => `${n} افغانی`,
+    activeGift: "فعال رایگان", activePaid: "فعال پولی", expiredGift: "تمام‌شده رایگان", expiredPaid: "تمام‌شده پولی", perMonth: "افزوده‌شده در هر ماه",
+    missing: "بخش سوپر برفی هنوز روی سرور نصب نشده. فایل supabase/migrations/0020_super_barfi.sql را در SQL Editor اجرا کن (run migration 0020).",
+    empty: "هنوز کاربر سوپر نیست.", none: "با این فیلتر کسی نیست.", failed: "کار انجام نشد. دوباره امتحان کن.", invalidEmail: "ایمیل درست نیست.",
+  },
+};
+
+// ps: needs native review (all strings below)
+const ps: SuperText = {
+  name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
+  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "برفي ته زنګ: ورځې ۲ زنګونه، هر یو ۵ دقیقې", "برفي ته پیغام: په هرو ۱۲ ساعتونو کې تر ۳۰ پیغامونو پورې"],
+  freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي"],
+  price: (n) => `${n} افغانۍ د ۳۰ ورځو لپاره`, priceTodo: "",
+  active: (d) => `سوپر برفي تر ${d} پورې فعال دی`, activeNoEnd: "سوپر برفي فعال دی",
+  howTitle: "څنګه یې واخلم؟", hesabpay: "حساب‌پې (HesabPay)", comingSoon: "ژر راځي!",
+  creditTitle: "د موبایل کرېډټ په واسطه پېرل",
+  creditBody: "د سوپر برفي د پېرلو لپاره دې شمېرې ته د موبایل کرېډټ ولېږه. کله چې کرېډټ ورسېد، ستا په حساب کې سوپر برفي فعالوو.",
+  warning: "مهم: د هر څه له لېږلو مخکې لومړی په واټس‌اپ کې پیغام راکړه. د برفي د حساب برېښنالیک راته ووایه چې دقیق درته ووایو څومره ولېږې.",
+  whatsapp: "په واټس‌اپ پیغام", copy: "شمېره کاپي کړه", copied: "کاپي شوه", yourAccount: (e) => `ستا حساب: ${e}`,
+  back: "شاته", open: "سوپر برفي", openSub: "نه ختمېدونکې انرژي او له برفي سره ډېر وخت",
+  getSuper: "سوپر برفي واخله",
+  callLimitTitle: "د نن وړیا زنګ دې پای ته ورسېد", callLimitBody: "وړیا پلان: ورځې ۱ زنګ، ۲ دقیقې. له سوپر برفي سره ورځې ۲ زنګونه لرې، هر یو ۵ دقیقې.",
+  chatLimitTitle: "د نن ۵ وړیا پیغامونه دې پای ته ورسېدل", chatLimitBody: "له سوپر برفي سره په هرو ۱۲ ساعتونو کې تر ۳۰ پیغامونو پورې لېږلی شې.",
+  callsLeft: (n) => `وړیا: نن ${n} زنګ پاتې دی`, msgsLeft: (n) => `وړیا: نن ${n} پیغامونه پاتې دي`,
+  superBusy: "برفي بوخت دی، لږ وروسته بیا هڅه وکړه.", signIn: "له برفي سره د خبرو لپاره خپل حساب ته ننوځه.", minutes: (n) => `${n} دقیقې`,
+  freeAgain: (t) => `بیا وړیا: ${t}`, goodbye: "وخت پای ته ورسېد! برفي خدای پامان وايي؛ بل ځل به دې ووینم.",
+  energyUpsell: "له سوپر برفي سره دې انرژي هېڅکله نه ختمېږي.",
+  admin: {
+    tab: "سوپر برفي", analytics: "د سوپر برفي شمېرنه", list: "سوپر کاروونکي", search: "برېښنالیک ولټوه", all: "ټول", gift: "وړیا (ډالۍ)", paid: "پیسه‌يي", active: "فعال", expired: "پای ته رسېدلی",
+    kind: "ډول", chooseKind: "وړیا (ډالۍ) یا پیسه‌يي وټاکه.", email: "د کاروونکي برېښنالیک", amount: "ورکړل شوې پیسې (افغانۍ، اختیاري)", until: "د پای نېټه (اختیاري)", note: "یادښت (اختیاري)",
+    add: "سوپر کاروونکی ورزیات کړه", added: "سوپر کاروونکی ورزیات شو.",
+    expire: "پای ته یې ورسوه", remove: "لرې کړه", confirmRemove: (e) => `د ${e} سوپر برفي لرې شي؟`, confirmExpire: (e) => `د ${e} سوپر برفي همدا اوس پای ته ورسېږي؟`,
+    noEnd: "د پای نېټه نه لري", endsOn: (d) => `تر ${d} پورې`, sourceApp: "په اپ کې پېرل شوی", noAccount: "تر اوسه حساب نه لري (چې په دې برېښنالیک ننوځي فعالېږي)",
+    addedBy: (e) => `ورزیات کړی: ${e}`, amountAfn: (n) => `${n} افغانۍ`,
+    activeGift: "فعال وړیا", activePaid: "فعال پیسه‌يي", expiredGift: "پای ته رسېدلي وړیا", expiredPaid: "پای ته رسېدلي پیسه‌يي", perMonth: "په هره میاشت کې ورزیات شوي",
+    missing: "د سوپر برفي برخه تر اوسه په سرور کې نه ده نصب شوې. supabase/migrations/0020_super_barfi.sql په SQL Editor کې وچلوه (run migration 0020).",
+    empty: "تر اوسه سوپر کاروونکی نشته.", none: "په دې فلټر کې څوک نشته.", failed: "کار ونه شو. بیا هڅه وکړه.", invalidEmail: "برېښنالیک سم نه دی.",
+  },
+};
+
+const en: SuperText = {
+  name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
+  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "Call Barfi: 2 calls a day, 5 minutes each", "Text Barfi: up to 30 messages every 12 hours"],
+  freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours"],
+  price: (n) => `${n} AFN for 30 days`, priceTodo: "",
+  active: (d) => `Barfi Super is active until ${d}`, activeNoEnd: "Barfi Super is active",
+  howTitle: "How to buy", hesabpay: "HesabPay", comingSoon: "Coming soon!",
+  creditTitle: "Pay with mobile credit",
+  creditBody: "You can send mobile credit to this number to buy Barfi Super. When it arrives, we turn on Barfi Super for your account.",
+  warning: "Important: message us on WhatsApp first, before sending anything. Tell us your Barfi account email and we'll tell you exactly how much to send.",
+  whatsapp: "Message on WhatsApp", copy: "Copy number", copied: "Copied", yourAccount: (e) => `Your account: ${e}`,
+  back: "Back", open: "Barfi Super", openSub: "Unlimited energy and more time with Barfi",
+  getSuper: "Get Barfi Super",
+  callLimitTitle: "Today's free call is used", callLimitBody: "Free plan: 1 call a day, 2 minutes. Barfi Super gives you 2 calls a day, 5 minutes each.",
+  chatLimitTitle: "You've used today's 5 free messages", chatLimitBody: "With Barfi Super you can send up to 30 messages every 12 hours.",
+  callsLeft: (n) => `Free: ${n} call left today`, msgsLeft: (n) => `Free: ${n} messages left today`,
+  superBusy: "Barfi is busy, try again later.", signIn: "Sign in to talk with Barfi.", minutes: (n) => `${n} minutes`,
+  freeAgain: (t) => `Free again: ${t}`, goodbye: "Time's up! Barfi says goodbye. See you next time.",
+  energyUpsell: "With Barfi Super your energy never runs out.",
+  admin: {
+    tab: "Super Barfi", analytics: "Super Barfi analytics", list: "Super users", search: "Search email", all: "All", gift: "Free (gift)", paid: "Paid", active: "Active", expired: "Expired",
+    kind: "Type", chooseKind: "Choose Free (gift) or Paid.", email: "User's email", amount: "Amount paid (AFN, optional)", until: "Ends on (optional)", note: "Note (optional)",
+    add: "Add Super user", added: "Super user added.",
+    expire: "Expire now", remove: "Remove", confirmRemove: (e) => `Remove Barfi Super for ${e}?`, confirmExpire: (e) => `End Barfi Super for ${e} now?`,
+    noEnd: "No end date", endsOn: (d) => `until ${d}`, sourceApp: "Bought in app", noAccount: "No account yet (works once they sign in with this email)",
+    addedBy: (e) => `added by ${e}`, amountAfn: (n) => `${n} AFN`,
+    activeGift: "Active free", activePaid: "Active paid", expiredGift: "Expired free", expiredPaid: "Expired paid", perMonth: "Added per month",
+    missing: "Super Barfi isn't installed on the server yet. Run supabase/migrations/0020_super_barfi.sql in the Supabase SQL Editor (run migration 0020).",
+    empty: "No Super users yet.", none: "Nobody matches this filter.", failed: "That didn't work. Try again.", invalidEmail: "That email doesn't look right.",
+  },
+};
+
+export const SUPER_TEXT: Record<SuperLang, SuperText> = { fa, ps, en };
+export const superText = (lang: string | null | undefined): SuperText => SUPER_TEXT[lang === "ps" ? "ps" : lang === "en" ? "en" : "fa"];
+export function useSuperText(): SuperText { return superText(useStore((s) => s.language)); }

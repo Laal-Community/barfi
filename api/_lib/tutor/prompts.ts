@@ -84,7 +84,7 @@ export function buildSystemPrompt(ctx: PromptContext): string {
   const topics = seeded(TOPICS, ctx.sessionId || "barfi", 3);
   return [
     PERSONA,
-    `This is a live SPOKEN voice call, about 5 minutes. Everything in "say" is read aloud by a voice, so it must sound like a real person talking on the phone, not like a teacher reading a worksheet or a chatbot writing an essay.`,
+    `This is a live SPOKEN voice call of a few minutes (2 on the free plan, 5 with Barfi Super). Everything in "say" is read aloud by a voice, so it must sound like a real person talking on the phone, not like a teacher reading a worksheet or a chatbot writing an essay.`,
     levelLine(ctx),
     "How a real conversation sounds:",
     `- Short turns. "say" is 1 or 2 short sentences (3 only when you must model a correction), at most ${p.maxSayWords} words. The learner should talk more than you.`,
@@ -118,7 +118,7 @@ export function buildLiveSystemPrompt(ctx: PromptContext): string {
   const openers = seeded(p.openers, ctx.sessionId || "barfi", 2);
   return [
     PERSONA,
-    "This is a live SPOKEN voice call, about 5 minutes. You hear the learner's voice and answer with your voice, so sound like a real person talking on the phone, not like a teacher reading a worksheet or a chatbot writing an essay.",
+    "This is a live SPOKEN voice call of a few minutes (2 on the free plan, 5 with Barfi Super). You hear the learner's voice and answer with your voice, so sound like a real person talking on the phone, not like a teacher reading a worksheet or a chatbot writing an essay.",
     levelLine(ctx),
     "How a real conversation sounds:",
     `- Short turns: 1 or 2 short sentences (3 only when you must model a correction), at most ${p.maxSayWords} words. The learner should talk more than you.`,

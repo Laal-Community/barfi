@@ -1,0 +1,28 @@
+/* Buy Barfi Super page (BuySuper.tsx). Uses the app's tokens; reads right to left in fa/ps. */
+.buy-super { display: grid; gap: 14px; padding-bottom: 24px; }
+.bs-hero { text-align: center; padding: 20px 16px; display: grid; gap: 6px; }
+.bs-hero h1 { margin: 0; font-size: 1.6rem; }
+.bs-hero p { margin: 0; }
+.bs-badge { justify-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  background: var(--accent-soft, #e8f0fb); color: var(--accent, #2a5c99); font-weight: 700; font-size: .85rem; }
+.bs-price { font-size: 1.2rem; font-weight: 800; color: var(--accent, #2a5c99); }
+.bs-active { color: var(--ok, #1f8f5f); font-weight: 700; }
+.bs-plans { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.bs-plan { padding: 14px 16px; }
+.bs-plan h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.bs-plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.bs-plan li { display: flex; gap: 8px; align-items: flex-start; }
+.bs-plan li svg { width: 18px; height: 18px; flex: none; color: var(--ok, #1f8f5f); margin-top: 2px; }
+.bs-super { border: 2px solid var(--accent, #2a5c99); }
+.bs-method { padding: 14px 16px; display: grid; gap: 8px; }
+.bs-method p { margin: 0; }
+.bs-soon { display: flex; align-items: center; justify-content: space-between; opacity: .6; cursor: not-allowed; }
+.bs-soon-badge { padding: 3px 10px; border-radius: 999px; background: #fff1d6; color: #8a5a00; font-weight: 700; font-size: .8rem; }
+.bs-phone { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 1.3rem; font-weight: 800; justify-content: center; }
+.bs-phone a { color: inherit; text-decoration: none; letter-spacing: .02em; }
+.bs-warning { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #fff4e5; color: #7a4100; font-weight: 600; }
+.bs-warning svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.bs-wa { background: #1fa855; border-color: #1fa855; text-align: center; text-decoration: none; }
+.bs-account { font-size: .85rem; text-align: center; }
+[data-theme="dark"] .bs-warning { background: #3a2a10; color: #ffd9a0; }
+[data-theme="dark"] .bs-soon-badge { background: #4a3a10; color: #ffe2a0; }

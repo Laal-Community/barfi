@@ -1,11 +1,12 @@
 // Text Barfi (Super Barfi tab → "Text Barfi"): the learner types any question, Barfi answers in text.
-// Talks to api/tutor.ts action "chat". No session, no clock, no sign-in token: the text chat has no time limit
-// (owner rule); only the server's per-IP limits apply.
+// Talks to api/tutor.ts action "chat" with the learner's sign-in token. No session, no clock. Plans (server-enforced):
+// free 5 messages a day, Super 30 per rolling 12 hours (no counter shown to Super).
 //
 // PRIVACY (owner rule, Dec 2026): the chat may be kept ON THIS DEVICE ONLY (localStorage, last 100 messages) so it is
 // still there when the screen reopens, and the learner can clear it. It is never sent to Supabase or saved on the
 // server; the server only sees the last few messages to answer and forgets them.
-import { TUTOR_URL, problemOf } from "./conversation";
+import { TUTOR_URL, problemOf, supabaseToken } from "./conversation";
+import { noteQuota } from "./plan";
 import type { TutorProblem } from "./types";
 import { MAX_CHAT_CONTEXT, MAX_CHAT_INPUT, type ChatLang } from "../../api/_lib/tutor/chat";
 
@@ -37,10 +38,10 @@ export function loadSuperUi(): SuperUi {
 }
 export const saveSuperUi = (u: SuperUi) => write(UI_KEY, u);
 
-export type ChatResult = { ok: true; reply: string } | { ok: false; problem: TutorProblem | "too-long" | "offline" };
+export type ChatResult = { ok: true; reply: string } | { ok: false; problem: TutorProblem | "too-long" | "offline" | "super-busy" };
 
-export interface ChatDeps { url: string; fetch: typeof fetch; online(): boolean; timeoutMs?: number }
-const defaultDeps: ChatDeps = { url: TUTOR_URL, fetch: (...a) => fetch(...a), online: () => typeof navigator === "undefined" || navigator.onLine !== false };
+export interface ChatDeps { url: string; fetch: typeof fetch; online(): boolean; timeoutMs?: number; token?: (refresh?: boolean) => Promise<string | null> }
+const defaultDeps: ChatDeps = { url: TUTOR_URL, fetch: (...a) => fetch(...a), online: () => typeof navigator === "undefined" || navigator.onLine !== false, token: supabaseToken };
 
 /** Ask Barfi. `history` is the conversation so far ending with the learner's new message; the last 10 are sent. */
 export async function askBarfi(lang: ChatLang, history: Pick<ChatMsg, "role" | "text">[], d: ChatDeps = defaultDeps): Promise<ChatResult> {
@@ -52,11 +53,18 @@ export async function askBarfi(lang: ChatLang, history: Pick<ChatMsg, "role" | "
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), d.timeoutMs ?? 35_000);
   try {
-    const r = await d.fetch(d.url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ action: "chat", lang, messages }), signal: ctl.signal });
+    const send = async (refresh: boolean) => {
+      const token = d.token ? await d.token(refresh).catch(() => null) : null;
+      return d.fetch(d.url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ action: "chat", lang, messages }), signal: ctl.signal });
+    };
+    let r = await send(false);
+    if (r.status === 401 && d.token) r = await send(true); // an expired sign-in: refresh it once
     const isJson = (r.headers.get("content-type") ?? "").includes("application/json");
-    const j = isJson ? ((await r.json().catch(() => null)) as { reply?: unknown; error?: string } | null) : null;
+    const j = isJson ? ((await r.json().catch(() => null)) as { reply?: unknown; error?: string; quota?: unknown; plan?: string } | null) : null;
+    if (j) noteQuota("chat", r.status === 429 && (j.error === "limit" || j.plan === "super") ? j : j.quota);
     if (r.ok && j && typeof j.reply === "string" && j.reply.trim()) return { ok: true, reply: j.reply };
     if (r.status === 400 && j?.error === "too-long") return { ok: false, problem: "too-long" };
+    if (r.status === 429 && j?.plan === "super") return { ok: false, problem: "super-busy" }; // Super used up: "busy", no counter
     return { ok: false, problem: problemOf(r.ok && !isJson ? 404 : r.status, j?.error) };
   } catch {
     return { ok: false, problem: d.online() ? "unavailable" : "offline" };

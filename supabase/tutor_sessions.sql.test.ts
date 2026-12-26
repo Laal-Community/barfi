@@ -105,13 +105,13 @@ describe("tutor_finish (learner)", () => {
     expect(await finish(U1, S(3), "interrupted", { ...review, score: 1 })).toBe("duplicate");
     expect((await q("select score from public.tutor_sessions where id = $1", [S(3)]))[0].score).toBe(72);
   });
-  it("accepts completed after the deadline and keeps a transcript only when sent", async () => {
+  it("accepts completed after the deadline and never stores a transcript, even when sent (owner rule: no call text)", async () => {
     await q("update public.tutor_sessions set started_at = now() - interval '6 minutes', ends_at = now() - interval '1 minute' where id = $1", [S(20)]);
     const transcript = [{ role: "barfi", text: "Hello!" }, { role: "learner", text: "Hi" }];
     expect(await finish(U2, S(20), "completed", review, 2, transcript)).toBe("saved");
     const [row] = await q<Row>("select status, transcript from public.tutor_sessions where id = $1", [S(20)]);
     expect(row.status).toBe("completed");
-    expect(row.transcript).toEqual(transcript);
+    expect(row.transcript).toBeNull();
   });
   it("adds review words to the learner's word list (lowercased, counted)", async () => {
     const words = await as<{ word: string; times_seen: number }>("authenticated", U1, "select word, times_seen from public.tutor_vocab order by word");

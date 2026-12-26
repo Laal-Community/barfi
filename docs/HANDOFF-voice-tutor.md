@@ -229,3 +229,40 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
 * Measured on the preview (from the sandbox): first audio 0.3–0.6 s after the reply for en/fa/ps (was 4.3–5.2 s for
   ~100-character English lines, 0.8–0.9 s for short Dari/Pashto); real Chromium on the preview: 0.37–0.45 s, text
   within 5 ms of the voice (old build: text ~1 s before the voice on short replies).
+
+## Plans: free and Barfi Super (Dec 27 2026, branch `feat/tutor-plans`)
+
+- **Super Barfi tab for everyone**, signed in (guests get "sign in to talk with Barfi"; every `/api/tutor` POST now
+  needs a Supabase sign-in, Text Barfi included — chosen over IP+device keys because limits must hold across server
+  instances and devices; the app already requires sign-in online).
+- **Limits** (server: `public.tutor_quota` in `supabase/migrations/0020_super_barfi.sql`, mirrored in
+  `api/_lib/tutor/plans.ts` PLAN_LIMITS, a PGlite test checks both):
+  - free: 1 call a day (2 minutes), 5 text messages a day (Asia/Kabul days) → 429 `{error:"limit", plan:"free", remaining, resetAt}`;
+    the app shows the upsell with a button to the Buy Super page; remaining calls/messages are shown to free users.
+  - Super: 2 calls a day (5 minutes each), 30 messages per rolling 12 h → 429 `{error:"busy", plan:"super"}` only;
+    the app says "Barfi is busy, try again later." — no counter, no limit text anywhere for Super.
+  - A call's deadline = its plan length (session token exp, `tutor_open`'s 5 min clipped); turns/tts/live tokens are
+    refused after it (+15 s grace on the last turn); the Gemini Live token expires with it (+30 s); the client ends the
+    call at the deadline and the review screen says a friendly goodbye. Restarting a still-live call (replace) is free.
+  - A chat message is counted only when Barfi answered; calls are counted when the call starts. One chat at a time per learner.
+  - Counters only (`public.tutor_usage`: user, kind, time; purged after 2 days). Never any call/chat text.
+  - Before migration 0020 (or if Supabase is down) the server falls back to in-memory FREE limits per instance.
+  - The server reads the limits with the learner's OWN access token (RPC as `authenticated`), so no service key is needed.
+- **One Super status**: `public.barfi_super_until(user)` = admin grant (`public.super_members`, honouring its end date;
+  null end = for ever) OR Super bought in the app (`entitlements.plus_until`, read only; payment code untouched). Used by
+  `tutor_quota` (server limits) and `my_super()` → app `store.superUntil` → `plusOf()` → unlimited energy
+  (`src/lib/superPlan.ts`). An admin-added user gets the Super limits and unlimited energy immediately.
+- **Ads**: none exist. `adsEnabled()` in `src/lib/superPlan.ts` (and `adsEnabledFor(plan)` in `api/_lib/tutor/plans.ts`) is the
+  single check: **any future ad slot must check it — Super users never see ads.** "No ads" is not listed as a benefit while there are no ads.
+- **Energy**: full refill 6 h → **18 h** (+1 every 12 min → every 36 min), `src/lib/energy.ts`; server check
+  `0021_energy_18h.sql`. Out-of-energy screen offers "Get Barfi Super" → Buy Super page.
+- **Buy Super page** (`src/screens/BuySuper.tsx`, view `superPlan`; from the tutor upsell, out-of-energy, Profile and
+  Settings): benefits vs free plan, price 50 AFN / 30 days (existing `PAY_PRICES.plus30`), HesabPay disabled with
+  "Coming soon!" (`SUPER_HESABPAY_READY = false`), mobile credit to `SUPER_CONTACT_PHONE` (+93 787 356 841, ONE constant in
+  `src/lib/superPlan.ts`) with the WhatsApp-first warning and a wa.me button.
+- **Admin › Super Barfi tab** (`src/screens/admin/SuperPanel.tsx`): analytics (active/expired × free/paid, added per month),
+  list with email search and free/paid + active/expired filters, add by email with REQUIRED Free (gift) / Paid, optional
+  amount, note and end date (end of that Kabul day), expire now, remove. Super bought in the app is listed read-only.
+  Writes go through admin-checked RPCs (`admin_super_*`, `is_admin()`), like the other admin tabs.
+- Strings: `src/i18n/superPlan.ts` (fa/ps/en). **Pashto strings need a native-speaker review.**
+- Owner runs: `supabase/migrations/0020_super_barfi.sql`, then `0021_energy_18h.sql`.

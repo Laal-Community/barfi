@@ -4,7 +4,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler from "./tutor";
 
-const U = "00000000-0000-4000-8000-0000000000aa";
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 const gonka = (content: string) => json({ choices: [{ finish_reason: "stop", message: { content } }] });
 const gem = (text: string) => json({ candidates: [{ content: { parts: [{ text }] } }] });
@@ -21,17 +20,28 @@ async function call(method: string, body?: unknown, headers: Record<string, stri
     write(c: Uint8Array) { out.bytes += c.length; out.chunks++; return true; },
     end() { out.ended = true; },
   };
-  await handler({ method, body, headers: { "x-forwarded-for": headers.ip ?? `10.0.0.${ipN}`, ...headers } }, res);
+  // every tutor action needs a signed-in learner: by default each test is its own learner (guest: true sends no token)
+  const { guest, ...rest } = headers;
+  const authz = guest ? {} : { authorization: `Bearer tok-${ipN}` };
+  await handler({ method, body, headers: { "x-forwarded-for": headers.ip ?? `10.0.0.${ipN}`, ...authz, ...rest } }, res);
   return out;
 }
 
-let routes: { aura?: () => Response; gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: () => Response; open: () => Response; live?: () => Response | Promise<Response> };
-const fetchMock = vi.fn(async (url: string | URL | Request) => {
+let routes: { aura?: () => Response; gonka: () => Response | Promise<Response>; gemini: () => Response | Promise<Response>; user: (init?: RequestInit) => Response; open: () => Response; live?: (init?: RequestInit) => Response | Promise<Response>; quota: (body: { p_kind: string; p_take: boolean }) => Response };
+/** A learner id per sign-in token, so learners from different tests never share a live session. */
+const idOf = (init?: RequestInit) => {
+  const t = String((init?.headers as Record<string, string> | undefined)?.authorization ?? "");
+  const n = [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return `00000000-0000-4000-8000-${n.toString(16).padStart(12, "0").slice(-12)}`;
+};
+const superQuota = (b: { p_kind: string }) => json({ ok: true, plan: "super", kind: b.p_kind, used: 0, limit: 2, remaining: 2, reset_at: Date.now() + 3600_000, call_seconds: 300, super_until: 253402300799000 });
+const fetchMock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
   const u = String(url);
   if (u.includes("/chat/completions")) return routes.gonka();
-  if (u.includes("/v1beta/auth_tokens")) return (routes.live ?? (() => json({ name: "auth_tokens/eph-1" })))();
+  if (u.includes("/v1beta/auth_tokens")) return (routes.live ?? (() => json({ name: "auth_tokens/eph-1" })))(init);
   if (u.includes("generativelanguage")) return routes.gemini();
-  if (u.endsWith("/auth/v1/user")) return routes.user();
+  if (u.endsWith("/auth/v1/user")) return routes.user(init);
+  if (u.includes("/rpc/tutor_quota")) return routes.quota(JSON.parse(String(init?.body ?? "{}")));
   if (u.includes("/rpc/tutor_open")) return routes.open();
   if (u.includes("/rpc/log_client_error")) return json("logged");
   if (u.includes("/ai/run/@cf/deepgram")) return routes.aura ? routes.aura() : new Response("no", { status: 500 });
@@ -45,7 +55,7 @@ beforeEach(() => {
   vi.stubEnv("GONKA_API_KEY", "gk"); vi.stubEnv("GONKA_BASE_URL", "https://proxy.gonkabroker.com/v1"); vi.stubEnv("GEMINI_API_KEY", "");
   vi.stubEnv("TUTOR_SESSION_SECRET", "test-secret"); vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", ""); vi.stubEnv("SUPABASE_JWT_SECRET", "");
   vi.stubEnv("TUTOR_PROVIDER", ""); vi.stubEnv("TUTOR_REQUIRE_SIGNIN", ""); vi.stubEnv("GONKA_MAX_RPM", "1000");
-  routes = { gonka: () => gonka(TURN("Hello! I am Barfi. What is your name?")), gemini: () => gem(TURN("Gemini here. How are you?")), user: () => json({ id: U }), open: () => json({ ok: true, id: "x", started_at: Date.now() - 2000, ends_at: Date.now() - 2000 + 300_000 }) };
+  routes = { gonka: () => gonka(TURN("Hello! I am Barfi. What is your name?")), gemini: () => gem(TURN("Gemini here. How are you?")), user: (init) => json({ id: idOf(init) }), quota: superQuota, open: () => json({ ok: true, id: "x", started_at: Date.now() - 2000, ends_at: Date.now() - 2000 + 300_000 }) };
   fetchMock.mockClear();
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.useRealTimers(); });
@@ -66,7 +76,7 @@ describe("GET and configuration", () => {
   });
 });
 
-describe("a guest session", () => {
+describe("a session (Super learner)", () => {
   it("start → turn → review", async () => {
     const s = await call("POST", { action: "start", level: "beginner", lang: "fa" });
     expect(s.status).toBe(200);
@@ -107,17 +117,86 @@ describe("a guest session", () => {
     vi.stubEnv("TUTOR_SESSION_SECRET", "other");
     expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" })).status).toBe(401);
   });
-  it("guests get only two sessions an hour", async () => {
-    const ip = "10.9.9.9";
-    expect((await call("POST", { action: "start", replace: true }, { ip })).status).toBe(200);
-    expect((await call("POST", { action: "start", replace: true }, { ip })).status).toBe(200);
-    const r = await call("POST", { action: "start", replace: true }, { ip });
-    expect(r.status).toBe(429);
-    expect(Number(r.headers["retry-after"])).toBeGreaterThan(0);
+  it("guests are asked to sign in (every tutor action, Text Barfi included)", async () => {
+    expect((await call("POST", { action: "start" }, { guest: "1" })).body).toEqual({ error: "sign-in" });
+    expect((await call("POST", { action: "chat", lang: "fa", messages: [{ role: "user", text: "hi" }] }, { guest: "1" })).body).toEqual({ error: "sign-in" });
+    expect((await call("POST", { action: "quota" }, { guest: "1" })).status).toBe(401);
   });
   it("TUTOR_REQUIRE_SIGNIN=1 turns guests away", async () => {
     vi.stubEnv("TUTOR_REQUIRE_SIGNIN", "1");
-    expect((await call("POST", { action: "start" })).body).toEqual({ error: "sign-in" });
+    expect((await call("POST", { action: "start" }, { guest: "1" })).body).toEqual({ error: "sign-in" });
+  });
+});
+
+describe("plans: free and Super limits (public.tutor_quota)", () => {
+  const freeQuota = (left: { call: number; chat: number }) => (b: { p_kind: string; p_take: boolean }) => {
+    const k = b.p_kind as "call" | "chat";
+    const lim = k === "call" ? 1 : 5;
+    const ok = left[k] > 0;
+    if (ok && b.p_take) left[k]--;
+    return json({ ok, plan: "free", kind: k, used: lim - left[k], limit: lim, remaining: left[k], reset_at: Date.now() + 3600_000, call_seconds: 120, super_until: null });
+  };
+  it("free: the call lasts 2 minutes (deadline, Live token), is counted once, and the second call is refused with an upsell answer", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "gem-key");
+    const left = { call: 1, chat: 5 };
+    routes.quota = freeQuota(left);
+    routes.live = () => json({ name: "auth_tokens/eph-free" });
+    const s = await call("POST", { action: "start", level: "beginner", lang: "fa", live: true });
+    expect(s.status).toBe(200);
+    expect(Number(s.body.deadline) - Number(s.body.startedAt)).toBe(120_000);
+    expect(s.body.quota).toMatchObject({ plan: "free", remaining: 0 });
+    const mintReq = fetchMock.mock.calls.find(([u]) => String(u).includes("auth_tokens"));
+    const expire = JSON.parse(String((mintReq?.[1] as RequestInit).body)).expireTime;
+    expect(Date.parse(expire) - Number(s.body.deadline)).toBeLessThanOrEqual(31_000);
+    expect(left.call).toBe(0);
+    // ended; the next call today is refused
+    expect((await call("POST", { action: "end", token: s.body.token, history: [{ role: "learner", text: "hello there" }], notes: [] })).status).toBe(200);
+    const again = await call("POST", { action: "start", replace: true });
+    expect(again).toMatchObject({ status: 429, body: { error: "limit", plan: "free", remaining: 0 } });
+    expect(Number(again.headers["retry-after"])).toBeGreaterThan(0);
+  });
+  it("free: turns and Live tokens are refused once the 2 minutes (+ grace) are over", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "gem-key");
+    routes.quota = freeQuota({ call: 1, chat: 5 });
+    const s = await call("POST", { action: "start" });
+    vi.useFakeTimers({ now: Number(s.body.startedAt) + 120_000 + 16_000, toFake: ["Date"] });
+    const late = await call("POST", { action: "turn", token: s.body.token, text: "hello", secondsLeft: 10 });
+    expect(late.body).toMatchObject({ error: "session-over" });
+    expect(late.status).toBe(410);
+    expect((await call("POST", { action: "live", token: s.body.token })).status).toBe(410);
+  });
+  it("free: five messages, counted only when Barfi answers; then the upsell answer with the numbers", async () => {
+    const left = { call: 1, chat: 5 };
+    routes.quota = freeQuota(left);
+    routes.gonka = () => gonka("Hello!");
+    for (let i = 4; i >= 0; i--) {
+      const r = await call("POST", { action: "chat", lang: "fa", messages: [{ role: "user", text: "hi" }] });
+      expect(r).toMatchObject({ status: 200, body: { quota: { plan: "free", remaining: i } } });
+    }
+    const r = await call("POST", { action: "chat", lang: "fa", messages: [{ role: "user", text: "hi" }] });
+    expect(r).toMatchObject({ status: 429, body: { error: "limit", plan: "free", remaining: 0, limit: 5 } });
+  });
+  it("Super: when used up only 'busy' with no counts or limits in the answer; quota shows no counter", async () => {
+    routes.quota = (b) => json({ ok: false, plan: "super", kind: b.p_kind, used: 30, limit: 30, remaining: 0, reset_at: Date.now() + 600_000, call_seconds: 300, super_until: 253402300799000 });
+    const r = await call("POST", { action: "chat", lang: "fa", messages: [{ role: "user", text: "hi" }] });
+    expect(r).toMatchObject({ status: 429, body: { error: "busy", plan: "super" } });
+    expect(JSON.stringify(r.body)).not.toMatch(/remaining|limit|used/);
+    const q = await call("POST", { action: "quota" });
+    expect(q.body).toMatchObject({ plan: "super", call: { plan: "super" }, chat: { plan: "super" } });
+    expect(JSON.stringify(q.body)).not.toMatch(/remaining|limit|used/);
+  });
+  it("Super: 5-minute calls", async () => {
+    const s = await call("POST", { action: "start" });
+    expect(Number(s.body.deadline) - Number(s.body.startedAt)).toBe(300_000);
+    expect(s.body.quota).toEqual({ plan: "super", superUntil: 253402300799000 });
+  });
+  it("before migration 0020 (function missing) the free limits apply in memory", async () => {
+    routes.quota = () => json({ code: "PGRST202", message: "Could not find the function public.tutor_quota" }, 404);
+    const s = await call("POST", { action: "start" });
+    expect(s.status).toBe(200);
+    expect(Number(s.body.deadline) - Number(s.body.startedAt)).toBe(120_000);
+    expect((await call("POST", { action: "end", token: s.body.token, history: [{ role: "learner", text: "hello there" }], notes: [] })).status).toBe(200);
+    expect((await call("POST", { action: "start", replace: true })).body).toMatchObject({ error: "limit", plan: "free" });
   });
 });
 
@@ -132,11 +211,11 @@ describe("a signed-in learner", () => {
     expect(s.body.startedAt).toBe(dbStart);
     // a guest (or someone else) holding the token is refused
     expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" }, { ip: "10.1.1.2" })).status).toBe(401);
+    expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" }, { guest: "1", ip: "10.1.1.4" })).status).toBe(401);
     expect((await call("POST", { action: "turn", token: s.body.token, text: "hi" }, { ...auth, ip: "10.1.1.3" })).status).toBe(200);
   });
   it("409 when the database already has a live session (another device)", async () => {
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_x");
-    routes.user = () => json({ id: "00000000-0000-4000-8000-0000000000bb" });
     routes.open = () => json({ ok: false, conflict: true, id: "y", ends_at: Date.now() + 100_000 });
     const s = await call("POST", { action: "start" }, { authorization: "Bearer other-token" });
     expect(s).toMatchObject({ status: 409, body: { error: "active-session" } });
@@ -190,12 +269,10 @@ describe("Gemini Live call (primary) with recorded-turn fallback", () => {
   it("start {live:true} mints a one-use token locked to the model and Barfi's setup; no LLM intro; the key is never returned", async () => {
     liveEnv();
     let sent: Record<string, unknown> = {}, key = "";
-    routes.live = () => json({ name: "auth_tokens/eph-1" });
-    fetchMock.mockImplementationOnce(async (url: string | URL | Request, init?: RequestInit) => {
-      expect(String(url)).toContain("/v1beta/auth_tokens");
+    routes.live = (init?: RequestInit) => {
       sent = JSON.parse(String(init?.body)); key = String((init?.headers as Record<string, string>)["x-goog-api-key"]);
       return json({ name: "auth_tokens/eph-1" });
-    });
+    };
     const s = await call("POST", { action: "start", level: "beginner", lang: "ps", live: true });
     expect(s.status).toBe(200);
     expect(s.body.reply).toBeNull();
