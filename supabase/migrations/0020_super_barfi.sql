@@ -137,7 +137,8 @@ $$;
 
 -- ---------- admin: Super Barfi ----------
 -- Every Super user: those an admin added (source 'admin') and those who bought Super in the app (source 'app',
--- read only: kind 'paid', end = entitlements.plus_until).
+-- read only: kind 'paid', end = entitlements.plus_until, added = its last update). Reads only entitlements, never
+-- public.purchases (that table exists only where 0003_payments.sql was run).
 create or replace function public.admin_super_list()
 returns table (email text, source text, kind text, amount_afn numeric, note text, until timestamptz, added_by text,
                created_at timestamptz, updated_at timestamptz, has_account boolean)
@@ -150,8 +151,7 @@ begin
       from public.super_members m
     union all
     select lower(u.email)::text, 'app'::text, 'paid'::text, null::numeric, null::text, e.plus_until, null::text,
-           coalesce((select min(p.paid_at) from public.purchases p where p.user_id = e.user_id and p.status = 'paid' and p.product = 'plus30'), e.updated_at),
-           e.updated_at, true
+           e.updated_at, e.updated_at, true
       from public.entitlements e join auth.users u on u.id = e.user_id
      where e.plus_until is not null
     order by 8 desc;
