@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-27
+
+نسخهٔ اندروید 2000. استاد برفی (تماس و پیام) برای همه، سوپر برفی، و انرژی ۱۸ ساعته.
+Android versionCode 2000. Barfi tutor (calls and texts) for everyone, Barfi Super, and 18-hour energy.
+
+### Added
+- **استاد برفی برای همه**: «تماس با برفی» (صدا با Gemini Live و جایگزین خودکار، لب‌خوانی سه‌بعدی) و «پیام به برفی». رایگان: روزی ۱ تماس ۲ دقیقه‌ای و ۵ پیام؛ سوپر برفی: روزی ۲ تماس ۵ دقیقه‌ای و ۳۰ پیام در هر ۱۲ ساعت. محدودیت‌ها روی سرور.
+- Barfi tutor for everyone: Call Barfi (Gemini Live voice with automatic fallback, streaming voice, 3D lip sync) and Text Barfi. Free: 1 two-minute call and 5 messages a day; Barfi Super: 2 five-minute calls a day and 30 messages per 12 hours. Limits are enforced on the server.
+- **صفحهٔ خرید سوپر برفی**: مزیت‌ها، قیمت، حساب‌پی «به‌زودی»، و خرید با کریدت موبایل (اول در واتس‌اپ پیام بده).
+- Buy Barfi Super page: benefits, price, HesabPay "Coming soon", and buying with mobile credit (message on WhatsApp first).
+- **پنل ادمین › سوپر برفی**: آمار رایگان/پولی، فهرست با جست‌وجو و فیلتر، افزودن با ایمیل (رایگان یا پولی و مدت لازم)، پایان دادن و حذف.
+- Admin › Super Barfi: free vs paid analytics, searchable and filterable list, add by email (free or paid, required duration), expire and remove.
+
+### Changed
+- **انرژی در ۱۸ ساعت پر می‌شود** (هر ۳۶ دقیقه یک انرژی؛ پیش‌تر ۶ ساعت). سوپر برفی انرژی بی‌پایان دارد؛ کاربرانی که ادمین سوپر می‌کند هم.
+- Energy refills in 18 hours (one point every 36 minutes; was 6 hours). Barfi Super, including admin-added Super users, has unlimited energy.
+
 ### Added
 - Install dialog pictures: the web manifest lists two phone screenshots (`screens/narrow-*.webp`, 1080x2400) and one desktop screenshot (`screens/wide-home.webp`, 1920x1200), so Chrome and Edge show the richer install sheet. They are left out of the offline precache.
 - Profile trophy shelf: a picture of the shelf (`img/shelf-still.webp`) shows at once and fades out when the 3D is live; on a weak network the 3D starts 1.5 s later so the picture paints first, and without WebGL the picture stays instead of the drawn plank.
