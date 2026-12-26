@@ -105,7 +105,7 @@ export interface AudioPlaybackService {
 // ---------------------------------------------------------------------------------------------------------------
 // Conversation (server: api/tutor.ts)
 
-export type TutorProblem = "unconfigured" | "unavailable" | "offline" | "busy" | "rate-limited" | "session-over" | "error";
+export type TutorProblem = "unconfigured" | "unavailable" | "offline" | "busy" | "rate-limited" | "session-over" | "error" | "limit" | "sign-in";
 export type Api<T> = { ok: true; value: T } | { ok: false; problem: TutorProblem };
 export interface Turn { role: "learner" | "barfi"; text: string }
 

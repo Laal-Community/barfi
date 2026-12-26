@@ -217,3 +217,10 @@
 .tb-send:disabled { opacity: .45; cursor: default; box-shadow: none; }
 .tb-hint { margin: 0; font-size: var(--fs-xs); color: var(--red); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .tb-dots i, .tb-msg { animation: none; } }
+
+/* Barfi Super upsell when the free plan is used up (calls and Text Barfi) */
+.super-upsell { display: grid; gap: 8px; padding: 14px 16px; margin: 10px 0; border: 2px solid var(--accent, #2a5c99); text-align: start; }
+.super-upsell strong { display: flex; align-items: center; gap: 6px; }
+.super-upsell p { margin: 0; }
+.th-free { text-align: center; font-size: .85rem; margin: 6px 0 0; }
+.tr-bye { font-weight: 700; margin: 4px 0; }

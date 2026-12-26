@@ -112,6 +112,9 @@ interface Device {
   sessions: string[];
   /** Paid gems and Barfi Super, read from the server for the signed-in learner (never written by the app). */
   paid: Paid;
+  /** End of Barfi Super from the server's one Super status (public.my_super / the tutor's answers; ms, 0 = none).
+   *  Covers Super an admin added and Super bought in the app (lib/superPlan.ts). */
+  superUntil: number;
   /** Finished runs not yet in a cloud save (see lib/offlineQueue). */
   pendingRuns: QueuedRun[];
   /** The last day the streak moment was shown on this device (once per day). */
@@ -205,6 +208,7 @@ interface Actions {
   buyEnergyRefill(): BuyProblem | null;
   /** Store what the server says the learner bought (paid gems, Plus). */
   setPaid(p: Paid): void;
+  setSuperUntil(ms: number): void;
   /** A cloud save made at `savedAt` went through: forget the runs it contains. */
   markSynced(savedAt: number): void;
   equip(p: Partial<SyncedProgress["equipped"]>): void;
@@ -224,7 +228,7 @@ export const freshProgress = (): SyncedProgress => ({
   purchases: [], shieldsApplied: [], outfit: [], shieldSeen: "", lastBreak: null, repairs: [], repairOffered: "",
   energyRefills: { bought: 0, used: 0 }, energy: fullEnergy(0), equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
 });
-const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), pendingRuns: [], streakShown: "" });
+const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), superUntil: 0, pendingRuns: [], streakShown: "" });
 const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
 
 export const SYNCED_KEYS = ["language", "studyLog", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
@@ -275,7 +279,8 @@ export const gemBalance = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid; purc
 export const gemsOf = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid; purchases?: readonly Purchase[] }) => Math.max(0, gemBalance(s));
 export const energyRefillsOf = (s: Pick<SyncedProgress, "energyRefills">) => Math.max(0, (s.energyRefills?.bought ?? 0) - (s.energyRefills?.used ?? 0));
 /** True while Barfi Super (unlimited energy) is active for this learner. */
-export const plusOf = (s: { paid?: Paid }, now = clockNow()) => plusActive(s.paid?.plusUntil, now);
+/** Barfi Super right now: unlimited energy. One status: the server's (superUntil) or Super bought in the app (lib/superPlan.ts). */
+export const plusOf = (s: { paid?: Paid; superUntil?: number }, now = clockNow()) => plusActive(Math.max(s.paid?.plusUntil ?? 0, s.superUntil ?? 0), now);
 /** Energy right now (after regeneration). */
 export const energyOf = (s: Pick<SyncedProgress, "energy">, now = clockNow()) => energyAt(s.energy, now).value;
 
@@ -574,6 +579,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       return null;
     },
     setPaid: (paid) => set({ paid }),
+    setSuperUntil: (ms) => set({ superUntil: Number.isFinite(ms) && ms > 0 ? ms : 0 }),
     markSynced: (savedAt) => { const q = get().pendingRuns ?? []; if (q.length) set({ pendingRuns: clearSynced(q, savedAt) }); },
     equip(p) {
       const s = get();
@@ -588,7 +594,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     checkAchievements: (silent = false) => unlock(silent),
     applyProgress: (p) => set(syncedOf(p)),
-    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, voice: s.voice, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, streakShown: s.streakShown, ...touch() }); },
+    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, voice: s.voice, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, superUntil: s.superUntil, streakShown: s.streakShown, ...touch() }); },
   };
 }, {
   name: "barfi-progress", version: 3, storage: createJSONStorage(() => progressStorage),

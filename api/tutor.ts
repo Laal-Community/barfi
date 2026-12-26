@@ -19,8 +19,14 @@
 //   { action: "live", token } → 200 { live }    a fresh Live token for this session (reconnect)  429/503 { error: "live-quota" | "live-unavailable" }
 //   { action: "intro", token } → 200 { reply }  the opening line, when a Live call fell back before Barfi spoke
 //   { action: "chat", lang: "fa"|"ps"|"en", messages: [{ role: "user"|"barfi", text }] (≤ 10, newest last) }
-//       → 200 { reply }   Text Barfi: no session, token or clock; only the per-IP limits. Nothing of the chat is stored
-//                          or logged here (owner rule): errors are logged by kind only, never the text.
+//       → 200 { reply, quota }   Text Barfi: no session or clock. Nothing of the chat is stored or logged here (owner
+//                          rule): errors are logged by kind only, never the text.
+//   { action: "quota" } → 200 { plan, call, chat }   the learner's plan; remaining counts for the free plan only
+// PLANS (api/_lib/tutor/plans.ts, enforced by public.tutor_quota): every action needs a signed-in learner (401 sign-in).
+//   free : 1 call a day (2 min), 5 messages a day (Asia/Kabul days)  → 429 { error: "limit", plan: "free", remaining, resetAt … }
+//   Super: 2 calls a day (5 min each), 30 messages per rolling 12 h  → 429 { error: "busy", plan: "super" } (no counts)
+//   A call's deadline is its plan length: turns/tts/live tokens are refused after it (+15 s grace for the last turn),
+//   and the Gemini Live token expires with it.
 // Errors: 400 bad input, 401 { error: "sign-in" | "bad-session" }, 413 too large, 429 { error: "rate-limited" | "busy" }
 // (+ Retry-After), 502 { error: "upstream" | "timeout" | "empty" }, 503 { error: "not-configured" | "auth-unavailable" }.
 //
@@ -32,11 +38,12 @@ import { randomUUID } from "node:crypto";
 import { logServerError } from "./_lib/errlog.js";
 import { LlmError, providerFromEnv } from "./_lib/llm/index.js";
 import { synthesize, synthesizeStream, ttsLanguages, type TtsLang } from "./_lib/tts.js";
-import { AuthVerifier } from "./_lib/tutor/auth.js";
+import { AuthVerifier, bearer } from "./_lib/tutor/auth.js";
+import { Quotas, publicQuota, type Quota } from "./_lib/tutor/plans.js";
 import { openSession } from "./_lib/tutor/store.js";
 import { LiveError, liveConfig, mintLiveToken, type LiveGrant } from "./_lib/tutor/live.js";
 import {
-  ActiveSessions, REVIEW_GRACE_MS, SESSION_MS, TURN_GRACE_MS, allowedOrigin, checkSession, clientIp, readBody, runIntro,
+  ActiveSessions, REVIEW_GRACE_MS, TURN_GRACE_MS, allowedOrigin, checkSession, clientIp, readBody, runIntro,
   runReview, runTurn, sessionSecret, signSession, tutorLimits, validateReview, validateStart, validateTts, validateTurn,
   validateChat, buildChatPrompt, cleanChatReply, type RateLimiter,
 } from "./_lib/tutor/engine.js";
@@ -47,6 +54,9 @@ interface Res { status(code: number): Res; setHeader(name: string, value: string
 const limits = tutorLimits();
 const active = new ActiveSessions();
 const auth = new AuthVerifier();
+const quotas = new Quotas();
+/** Learners with a Text Barfi answer on the way (one at a time, so parallel requests can't pass the limit together). */
+const chatting = new Set<string>();
 
 /** Time each action may spend on the model, across every provider it falls back to (vercel.json gives the function 60 s). */
 const BUDGET = { start: 30_000, turn: 30_000, review: 45_000, chat: 25_000 };
@@ -85,17 +95,44 @@ export default async function handler(req: Req, res: Res) {
   if (!body.ok) return res.status(body.status).json({ error: body.error });
   const b = body.value;
 
-  // Text Barfi: answered before sign-in checks (no account data is needed or touched), with no session secret.
+  // Every tutor action needs a signed-in learner (owner rule, Dec 2026: free and Super limits are per account; the app
+  // asks guests to sign in). The learner's own token is also how the limits are read (public.tutor_quota).
+  const caller = await auth.caller(req.headers.authorization);
+  if (caller.kind === "invalid") return res.status(401).json({ error: "sign-in" });
+  if (caller.kind === "unavailable") return res.status(503).json({ error: "auth-unavailable" });
+  if (caller.kind !== "user") return res.status(401).json({ error: "sign-in" });
+  const user = caller.id;
+  const accessToken = bearer(req.headers.authorization);
+  const key = `u:${user}`;
+  const logQuota = (where: string) => (detail: string) => { console.warn("[tutor] quota fallback", where, detail.slice(0, 120)); };
+  /** 429 for a used-up plan: free gets its numbers (the app offers Super); Super only "busy" (no counter, no limit). */
+  const limited = (q: Quota) => {
+    res.setHeader("Retry-After", String(Math.max(1, Math.ceil((q.resetAt - Date.now()) / 1000))));
+    return res.status(429).json(q.plan === "super" ? { error: "busy", plan: "super" } : { error: "limit", ...publicQuota(q) });
+  };
+
+  if (b.action === "quota") {
+    const [call, chat] = await Promise.all([quotas.check(user, accessToken, "call", false, logQuota("quota")), quotas.check(user, accessToken, "chat", false)]);
+    return res.status(200).json({ plan: call.plan, call: publicQuota(call), chat: publicQuota(chat), serverNow: Date.now() });
+  }
+
+  // Text Barfi: no session secret needed. Free: 5 messages a Kabul day; Super: 30 per rolling 12 hours.
   if (b.action === "chat") {
     const v = validateChat(b);
     if (!v.ok) return res.status(v.status).json({ error: v.error });
     if (over(limits.chat, ip, Date.now())) return res.status(429).json({ error: "rate-limited" });
+    if (chatting.has(user)) return res.status(429).json({ error: "busy" });
+    chatting.add(user);
     try {
+      const pre = await quotas.check(user, accessToken, "chat", false, logQuota("chat"));
+      if (!pre.ok) return limited(pre);
       const p = buildChatPrompt(v.value);
       const r = await llm.chat({ system: p.system, messages: p.messages, temperature: 0.6, maxTokens: 700, timeoutMs: BUDGET.chat });
       const reply = cleanChatReply(r.text);
       if (!reply) return res.status(502).json({ error: "empty" });
-      return res.status(200).json({ reply });
+      // counted only when Barfi answered, so a failed answer never costs a message
+      const used = await quotas.check(user, accessToken, "chat", true);
+      return res.status(200).json({ reply, quota: publicQuota(used) });
     } catch (e) {
       const err = e instanceof LlmError ? e : null;
       if (err?.kind === "rate-limited" || err?.kind === "quota") { res.setHeader("Retry-After", "10"); return res.status(429).json({ error: "busy" }); }
@@ -104,16 +141,10 @@ export default async function handler(req: Req, res: Res) {
       console.error("Text Barfi failed", kind);
       await logServerError({ source: "api/tutor", message: `chat: ${kind}`.slice(0, 120), stack: null });
       return res.status(502).json({ error: err?.kind === "timeout" ? "timeout" : err?.kind === "empty" ? "empty" : "upstream" });
-    }
+    } finally { chatting.delete(user); }
   }
   if (!secret) return res.status(503).json({ error: "not-configured" });
 
-  const caller = await auth.caller(req.headers.authorization);
-  if (caller.kind === "invalid") return res.status(401).json({ error: "sign-in" });
-  if (caller.kind === "unavailable") return res.status(503).json({ error: "auth-unavailable" });
-  const user = caller.kind === "user" ? caller.id : null;
-  if (!user && process.env.TUTOR_REQUIRE_SIGNIN === "1") return res.status(401).json({ error: "sign-in" });
-  const key = user ? `u:${user}` : `ip:${ip}`;
   const now = Date.now();
 
   /** A Live token, or null after logging only the kind of failure (never the token, never the learner). */
@@ -145,26 +176,31 @@ export default async function handler(req: Req, res: Res) {
         if (!v.ok) return res.status(v.status).json({ error: v.error });
         const live = active.blocking(key, now);
         if (live && !v.value.replace) return res.status(409).json({ error: "active-session", deadline: live.exp, serverNow: now });
-        if (user ? over(limits.startUser, key, now) || over(limits.startUserDay, key, now) : over(limits.startGuest, key, now) || over(limits.startGuestDay, key, now))
-          return res.status(429).json({ error: "rate-limited" });
+        if (over(limits.startUser, key, now) || over(limits.startUserDay, key, now)) return res.status(429).json({ error: "rate-limited" });
+        // plan limits: free 1 call a Kabul day (2 minutes), Super 2 (5 minutes each). Restarting a call that is still
+        // live (replace) does not cost another call.
+        const restart = !!live && v.value.replace;
+        const plan = await quotas.check(user, accessToken, "call", false, logQuota("start"));
+        if (!plan.ok && !restart) return limited(plan);
+        const callMs = plan.callSeconds * 1000;
 
         const sid = randomUUID();
         // Live call first: the token is minted before the clock starts; Barfi's hello then comes over Live, so no
         // LLM intro is needed. Any failure (quota, 429, unavailable, timeout) falls back to the recorded-turn intro.
         const wantLive = v.value.live && !!lc;
-        const grant = wantLive && !over(limits.live, key, now) ? await mint({ level: v.value.level, lang: v.value.lang, name: v.value.name, sessionId: sid }, Date.now() + SESSION_MS) : null;
+        const grant = wantLive && !over(limits.live, key, now) ? await mint({ level: v.value.level, lang: v.value.lang, name: v.value.name, sessionId: sid }, Date.now() + callMs) : null;
         const intro = grant ? null : await runIntro(llm, { ...v.value, sessionId: sid }, now + BUDGET.start);
         // the clock starts when the opening line is ready, so model latency never eats the learner's five minutes
-        let startedAt = Date.now(), deadline = startedAt + SESSION_MS;
-        if (user) {
-          const db = await openSession(user, sid, v.value.level, v.value.replace);
-          if (db.kind === "conflict") return res.status(409).json({ error: "active-session", deadline: db.endsAt || null, serverNow: Date.now() });
-          if (db.kind === "opened") { startedAt = db.startedAt; deadline = db.endsAt; }
-          if (db.kind === "error") await logServerError({ source: "api/tutor", message: `tutor_open failed: ${db.detail}`.slice(0, 300) });
-        }
+        let startedAt = Date.now(), deadline = startedAt + callMs;
+        const db = await openSession(user, sid, v.value.level, v.value.replace);
+        if (db.kind === "conflict") return res.status(409).json({ error: "active-session", deadline: db.endsAt || null, serverNow: Date.now() });
+        // the database row says 5 minutes; the plan's length is the real deadline (2 minutes on the free plan)
+        if (db.kind === "opened") { startedAt = db.startedAt; deadline = Math.min(db.endsAt, db.startedAt + callMs); }
+        if (db.kind === "error") await logServerError({ source: "api/tutor", message: `tutor_open failed: ${db.detail}`.slice(0, 300) });
+        const used = restart ? plan : await quotas.check(user, accessToken, "call", true);
         active.open(key, sid, deadline);
-        const token = signSession({ sid, sub: user ?? "", lvl: v.value.level, lang: v.value.lang, iat: startedAt, exp: deadline }, secret);
-        return res.status(200).json({ token, sessionId: sid, startedAt, deadline, serverNow: Date.now(), reply: intro?.value ?? null, live: grant, liveWanted: wantLive });
+        const token = signSession({ sid, sub: user, lvl: v.value.level, lang: v.value.lang, iat: startedAt, exp: deadline }, secret);
+        return res.status(200).json({ token, sessionId: sid, startedAt, deadline, serverNow: Date.now(), reply: intro?.value ?? null, live: grant, liveWanted: wantLive, quota: publicQuota(used) });
       }
       case "turn": {
         const v = validateTurn(b);

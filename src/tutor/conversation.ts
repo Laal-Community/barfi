@@ -10,6 +10,7 @@
 import { isNative, PUBLIC_SITE } from "../lib/platform";
 import { cloudEnabled, getSupabase } from "../lib/supabase";
 import { fallbackReview } from "../../api/_lib/tutor/schemas";
+import { noteQuota } from "./plan";
 import type { Api, Correction, Level, Review, StartedSession, TtsStream, Turn, TurnInput, TurnReply, TutorConversationService, TutorProblem, UiLang } from "./types";
 
 export const TUTOR_URL = (import.meta.env.VITE_TUTOR_URL as string | undefined)?.trim() || (isNative() ? `${PUBLIC_SITE}api/tutor` : `${import.meta.env.BASE_URL ?? "/"}api/tutor`);
@@ -20,6 +21,8 @@ export let lastStamp: Stamp = { sentAt: 0, receivedAt: 0 };
 
 export function problemOf(status: number, error?: string): TutorProblem {
   if (status === 503 && error === "not-configured") return "unconfigured";
+  if (status === 401 && error === "sign-in") return "sign-in";
+  if (status === 429 && error === "limit") return "limit"; // the free plan's calls/messages are used up (offer Super)
   if (status === 429) return error === "busy" ? "busy" : "rate-limited";
   if (status === 409) return "busy"; // a live session already exists (another tab or device)
   if (status === 410) return "session-over";
@@ -80,6 +83,8 @@ export function createHttpTutor(d: HttpTutorDeps): TutorConversationService & { 
     let refreshed = false, waited = false;
     for (let attempt = 0; ; attempt++) {
       const r = await once(body, o.timeoutMs, false);
+      // the plan the server answered with (free: remaining; Super: plan only), for the screens and the Super status
+      if (body.action === "start" && r.json) noteQuota("call", r.status === 429 ? r.json : r.json.quota);
       if (r.status >= 200 && r.status < 300 && r.json) return { ok: true, value: r.json as T };
       if (r.status === 401 && r.json?.error === "sign-in" && !refreshed) {
         refreshed = true;
@@ -182,7 +187,7 @@ async function* bodyChunks(r: Response, done: () => void): AsyncIterable<Uint8Ar
   } finally { done(); }
 }
 
-async function supabaseToken(refresh = false): Promise<string | null> {
+export async function supabaseToken(refresh = false): Promise<string | null> {
   if (!cloudEnabled) return null;
   try {
     const sb = await getSupabase();

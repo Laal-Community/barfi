@@ -7,16 +7,21 @@ import { say } from "../../lib/speech";
 import { TutorAvatar } from "./TutorAvatar";
 import { TIcon } from "./icons";
 import type { useTutor } from "./useTutor";
+import { useSuperText } from "../../i18n/superPlan";
 
 export function TutorReview({ tutor }: { tutor: ReturnType<typeof useTutor> }) {
   const tt = TUTOR[useLang()];
+  const st = useSuperText();
   const { view } = tutor;
+  // the call reached its plan's length (2 minutes free, 5 Super): a friendly goodbye, never an error
+  const bye = view.endReason === "time" ? <p className="tr-bye" role="status" data-testid="tutor-goodbye">{st.goodbye}</p> : null;
   const r = view.result;
   if (!r) {
     return (
       <div className="tutor-review tr-writing" data-testid="tutor-screen" data-phase={view.phase}>
         <div className="tr-stage"><TutorAvatar phase="ending" mood="happy" lipsync={view.lipsync} /></div>
         <p className="ts-dots" aria-hidden="true"><i /><i /><i /></p>
+        {bye}
         <p role="status">{tt.reviewWriting}</p>
       </div>
     );
@@ -30,6 +35,7 @@ export function TutorReview({ tutor }: { tutor: ReturnType<typeof useTutor> }) {
         <div className="tr-stage"><TutorAvatar phase="review" mood="happy" lipsync={view.lipsync} /></div>
         <div>
           <h1>{tt.reviewTitle}</h1>
+          {bye}
           {r.status === "ended_early" && <p className="muted">{tt.endedEarly}</p>}
           {r.status === "interrupted" && <p className="muted">{tt.endedInterrupted}</p>}
         </div>

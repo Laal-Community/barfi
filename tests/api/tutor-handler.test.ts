@@ -23,7 +23,9 @@ async function call(method: string, body?: unknown, headers: Record<string, stri
     json(b: Record<string, unknown>) { out.body = b; },
     end() {},
   };
-  await handler({ method, body, headers: { "x-forwarded-for": ip, ...headers }, socket: { remoteAddress: ip } }, res);
+  // every tutor action needs a signed-in learner: one learner per IP here (guest: "1" sends no token)
+  const { guest, ...rest } = headers;
+  await handler({ method, body, headers: { "x-forwarded-for": ip, ...(guest ? {} : { authorization: `Bearer qa-${ip}` }), ...rest }, socket: { remoteAddress: ip } }, res);
   return out;
 }
 
@@ -34,10 +36,19 @@ beforeAll(async () => {
   vi.stubEnv("GONKA_MODEL", "test-model");
   vi.stubEnv("TUTOR_SESSION_SECRET", SECRET);
   vi.stubEnv("TUTOR_LLM_PROVIDER", "gonka");
-  vi.stubGlobal("fetch", vi.fn(async (url: string | URL) => {
+  vi.stubGlobal("fetch", vi.fn(async (url: string | URL, init?: RequestInit) => {
     const u = String(url);
     if (u.startsWith("https://gonka.test/")) { llmCalls++; return llmAnswer(); }
-    // Supabase user lookup for a bearer token: unknown token → guest
+    const j = (b: unknown) => new Response(JSON.stringify(b), { status: 200, headers: { "content-type": "application/json" } });
+    // Supabase user lookup: a learner id per "qa-<ip>" token
+    if (u.endsWith("/auth/v1/user")) {
+      const t = String((init?.headers as Record<string, string>)?.authorization ?? "");
+      const m = /qa-10\.1\.(\d+)\.(\d+)/.exec(t) ?? /qa-10\.0\.0\.(\d+)()/.exec(t);
+      if (!m) return new Response("{}", { status: 401 });
+      return j({ id: `00000000-0000-4000-8000-${(Number(m[1]) * 1000 + Number(m[2] || 0) + 1).toString().padStart(12, "0")}` });
+    }
+    // plan limits: a Super learner here (5-minute calls); the free plan is tested in api/tutor.test.ts
+    if (u.includes("/rpc/tutor_quota")) return j({ ok: true, plan: "super", kind: "call", used: 0, limit: 2, remaining: 2, reset_at: Date.now() + 3600_000, call_seconds: 300, super_until: 253402300799000 });
     return new Response("{}", { status: 401 });
   }));
   handler = (await import("../../api/tutor")).default as Handler;
@@ -128,13 +139,14 @@ describe("api/tutor handler (QA)", () => {
     expect((await call("PUT", {}, {}, ip)).status).toBe(405);
   });
 
-  it("rate limits guests' session starts per IP (2 per hour, api/_lib/tutor/limits.ts)", async () => {
+  it("guests are asked to sign in; a learner's session starts are rate limited (6 per hour, api/_lib/tutor/limits.ts)", async () => {
     const ip = freshIp();
+    expect((await call("POST", { action: "start", level: "beginner", lang: "fa" }, { guest: "1" }, ip)).body).toEqual({ error: "sign-in" });
     const codes: number[] = [];
-    // replace: true ends the guest's previous live session (one live session per learner/IP, else 409)
-    for (let i = 0; i < 6; i++) codes.push((await call("POST", { action: "start", level: "beginner", lang: "fa", replace: true }, {}, ip)).status);
-    expect(codes.slice(0, 2)).toEqual([200, 200]);
-    expect(codes.slice(2)).toEqual([429, 429, 429, 429]);
+    // replace: true ends the learner's previous live session (one live session per learner, else 409)
+    for (let i = 0; i < 8; i++) codes.push((await call("POST", { action: "start", level: "beginner", lang: "fa", replace: true }, {}, ip)).status);
+    expect(codes.slice(0, 6)).toEqual([200, 200, 200, 200, 200, 200]);
+    expect(codes.slice(6)).toEqual([429, 429]);
   });
 
   it("an LLM rate limit becomes 429 busy; an LLM outage becomes 502, never a stack trace or the key", async () => {

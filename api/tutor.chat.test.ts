@@ -1,4 +1,4 @@
-// api/tutor.ts action "chat" (Text Barfi): answers through the provider chain without a session, token or clock,
+// api/tutor.ts action "chat" (Text Barfi): a signed-in learner; answers through the provider chain without a session or clock,
 // validates input, keeps the per-IP limit, maps provider limits to "busy", and never logs the learner's words.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler from "./tutor";
@@ -17,7 +17,7 @@ async function call(body: unknown, ip = `10.9.0.${ipN}`): Promise<Out> {
     json(b: unknown) { out.body = b as Record<string, unknown>; },
     end() { /* 204 */ },
   };
-  await handler({ method: "POST", body, headers: { "x-forwarded-for": ip } }, res);
+  await handler({ method: "POST", body, headers: { "x-forwarded-for": ip, authorization: `Bearer chat-${ipN}` } }, res);
   return out;
 }
 
@@ -28,6 +28,8 @@ const fetchMock = vi.fn(async (url: string | URL | Request, init?: RequestInit) 
   sent.push({ url: u, body: String(init?.body ?? "") });
   if (u.includes("/chat/completions")) return llm();
   if (u.includes("/rpc/log_client_error")) return json("logged");
+  if (u.endsWith("/auth/v1/user")) return json({ id: `00000000-0000-4000-8000-${String(ipN).padStart(12, "0")}` });
+  if (u.includes("/rpc/tutor_quota")) return json({ ok: true, plan: "super", kind: "chat", used: 1, limit: 30, remaining: 29, reset_at: Date.now() + 3600_000, call_seconds: 300, super_until: 253402300799000 });
   throw new Error(`unexpected fetch ${u}`);
 });
 
@@ -48,15 +50,18 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("Text Barfi chat action", () => {
-  it("answers with { reply } and no session, token or deadline", async () => {
+  it("answers with { reply } (+ the plan) and no session, token or deadline", async () => {
     const r = await call(ask("Apple یعنی چه؟"));
     expect(r.status).toBe(200);
-    expect(r.body).toEqual({ reply: "سلام! **Apple** یعنی سیب." });
+    expect(r.body).toEqual({ reply: "سلام! **Apple** یعنی سیب.", quota: { plan: "super", superUntil: 253402300799000 } });
     const req = JSON.parse(sent.find((s) => s.url.includes("/chat/completions"))!.body);
     expect(req.messages[0].content).toContain("Barfi");
     expect(req.messages[0].content).toContain("Dari");
     expect(req.messages.at(-1)).toEqual({ role: "user", content: "Apple یعنی چه؟" });
-    expect(sent.some((s) => s.url.includes("supabase"))).toBe(false); // nothing goes to Supabase
+    // Supabase gets only the counter calls (kind + take), never a word of the chat
+    const toDb = sent.filter((s) => s.url.includes("supabase"));
+    expect(toDb.every((s) => !s.body.includes("Apple"))).toBe(true);
+    expect(toDb.filter((s) => s.url.includes("tutor_quota")).map((s) => JSON.parse(s.body))).toEqual([{ p_kind: "chat", p_take: false }, { p_kind: "chat", p_take: true }]);
   });
   it("sends only the last 10 messages as context", async () => {
     const messages = Array.from({ length: 15 }, (_, i) => ({ role: i % 2 ? "barfi" : "user", text: `m${i}` }));
