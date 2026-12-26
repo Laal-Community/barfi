@@ -188,8 +188,13 @@
 .speech > .char-art { width: 96px; }
 .welcome-friends .char-art { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--soft); border: 2px solid var(--line); }
 .welcome-friends .char-art img { height: 100%; object-fit: cover; object-position: top; }
-.fl-faces .char-art { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid var(--card); margin-inline-start: -10px; background: var(--soft); }
-/* Zoom each guide to the head and centre it, so the face fills its circle with no empty crescent beside it.
-   The guide pictures are 242x320 with the head across the top ~180px, so a 120% wide picture centred on the circle frames it. */
-.fl-faces .char-art img { position: absolute; top: 0; left: -10%; width: 120%; max-width: none; height: auto; object-fit: initial; }
+/* Barfi's friends on the profile card: a row of round portraits, each showing the whole head and a bit of shoulder
+   (the guide pictures are 242x320, head across the top ~55%), overlapping a little like a group photo.
+   The row keeps room for the first circle's overlap so nothing is cut at its edge. */
+.fl-faces { padding-inline-start: 10px; flex: none; }
+.fl-faces .char-art { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid var(--card);
+  margin-inline-start: -10px; background: linear-gradient(180deg, #e8f1ff, #cfe0f7); box-shadow: 0 2px 6px rgba(30, 60, 110, .15); }
+.fl-faces .char-art .char-body { position: static; }
+.fl-faces .char-art img { position: absolute; top: 6%; left: -4%; width: 108%; max-width: none; height: auto; object-fit: initial; border-radius: 0; background: none; }
+:root[data-theme="dark"] .fl-faces .char-art { background: linear-gradient(180deg, #24324a, #1a2436); }
 .celebrate-card .streak-barfi.char-art { filter: drop-shadow(0 0 18px rgba(255, 159, 67, .55)); }

@@ -6,7 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- The learner's own character is redrawn in a friendly, Duolingo-like style with a soft 3D finish: bigger round head lit from the top, large glossy eyes, a button nose, fuller hair with a shine band, and a shaded shirt. Same choices and colours as before, so every saved character keeps its look.
+
 ### Fixed
+- Profile: Barfi's friends faces in the «دوستان برفی» card show each whole head centred in its circle, and the first circle is no longer cut at the edge.
 - Desktop: the lesson card on the learning path opens right under the tapped lesson again (it was placed from the screen edge, not the path column, and landed under the side menu).
 
 ### Changed
