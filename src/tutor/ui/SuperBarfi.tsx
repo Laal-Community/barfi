@@ -128,7 +128,6 @@ function TutorHome({ tutor, tt, st, premium, signedIn, onBuySuper }: { tutor: Re
         {view.caps.stt === false && <p className="th-privacy">{tt.noStt}</p>}
       </section>
 
-      <p className="th-soon muted">{tt.teacherSoon}</p>
     </div>
   );
 }
