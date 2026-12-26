@@ -506,9 +506,20 @@ function Popover({ it, rect, roomBelow = Infinity, title, sub, locked, isDone, r
   // The last node of a unit (its exam) has the next unit's banner right below it: open upward there,
   // so the card never slides under that banner.
   const above = roomBelow < 190;
+  // The card is placed from the node's spot on screen, but it is positioned inside its nearest positioned
+  // ancestor (on desktop the path column sits between two side panels): measure that box and shift by it,
+  // so the card lands under the node on every layout.
+  const ref = useRef<HTMLDivElement>(null);
+  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
+  useLayoutEffect(() => {
+    const parent = ref.current?.offsetParent as HTMLElement | null;
+    const box = parent && parent !== document.body ? parent.getBoundingClientRect() : null;
+    setOrigin(box ? { x: box.left + parent!.clientLeft, y: box.top + parent!.clientTop } : { x: 0, y: -window.scrollY });
+  }, [rect]);
+  const o = origin ?? { x: 0, y: -window.scrollY };
   return (
-    <div className={`popover ${locked ? "locked" : ""} ${above ? "above" : ""}`} onClick={(e) => e.stopPropagation()}
-      style={{ top: above ? rect.top + window.scrollY - 12 : rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
+    <div ref={ref} className={`popover ${locked ? "locked" : ""} ${above ? "above" : ""}`} onClick={(e) => e.stopPropagation()}
+      style={{ top: (above ? rect.top - 12 : rect.bottom + 12) - o.y, left: left - o.x, width: w, visibility: origin ? undefined : "hidden", "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
       <strong>{title}</strong><p>{locked ? t.lockedHint : sub}</p>
       {locked ? <button className="btn" disabled>{t.locked}</button>
         : <button className="btn white" ref={(b) => b?.focus({ preventScroll: true })} onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
