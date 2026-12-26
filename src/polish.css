@@ -266,3 +266,10 @@ html.native, html.native body { overscroll-behavior-y: none; }
 .ptr:not(.pulling):not(.busy) .ptr-body { transform: none; }
 @media (prefers-reduced-motion: reduce) { .ptr-ind, .ptr-body { transition: none !important; } }
 .ptr:not(.busy) .ptr-spin { transform: rotate(var(--pull-turn, 0deg)); }
+
+/* The home greeting: Barfi in his 3D look (the waving render), a little bigger, gently bobbing beside the bubble,
+   like the mascot that says hello on Duolingo's home. Still for people who ask for less motion. */
+.greet.compact img.greet-3d { width: 66px; height: 54px; object-fit: contain; object-position: bottom; transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 4px rgba(30, 60, 110, .18)); animation: greet-bob 2.6s ease-in-out infinite; }
+@keyframes greet-bob { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-2px) rotate(-3deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-1px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .greet.compact img.greet-3d { animation: none; } }
