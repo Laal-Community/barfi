@@ -10,7 +10,7 @@
     { "source": "/i", "destination": "/i/index.html" },
     { "source": "/i/:code", "destination": "/i/index.html" },
     { "source": "/i/:code/", "destination": "/i/index.html" },
-    { "source": "/((?!api/|\\.well-known/|robots\\.txt$|sitemap\\.xml$).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|\\.well-known/|robots\\.txt$|sitemap\\.xml$|google[0-9a-f]+\\.html$).*)", "destination": "/index.html" }
   ],
   "headers": [
     { "source": "/3d/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
