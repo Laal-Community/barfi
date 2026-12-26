@@ -105,21 +105,35 @@ export interface AudioPlaybackService {
 // ---------------------------------------------------------------------------------------------------------------
 // Conversation (server: api/tutor.ts)
 
-export type TutorProblem = "unconfigured" | "unavailable" | "offline" | "busy" | "rate-limited" | "session-over" | "error";
+export type TutorProblem = "unconfigured" | "unavailable" | "offline" | "busy" | "rate-limited" | "session-over" | "error" | "limit" | "sign-in";
 export type Api<T> = { ok: true; value: T } | { ok: false; problem: TutorProblem };
 export interface Turn { role: "learner" | "barfi"; text: string }
 
-export interface StartedSession { token: string; sessionId: string; startedAt: number; deadline: number; serverNow: number; reply: TurnReply }
+/** A Gemini Live grant from the server: a one-use ephemeral token (never the API key) for this call's voice session. */
+export interface LiveGrant { token: string; model: string; url: string; startBy: number; expiresAt: number }
+/** `reply` is null only when `live` is set: Barfi then opens the call over Gemini Live. */
+export interface StartedSession { token: string; sessionId: string; startedAt: number; deadline: number; serverNow: number; reply: TurnReply | null; live?: LiveGrant | null }
 export interface TurnInput { token: string; history: Turn[]; text: string; confidence?: number | null; alternatives?: string[]; explainIn?: UiLang | null; secondsLeft: number }
 
 export interface TutorConversationService {
-  status(): Promise<{ configured: boolean; tts: boolean; serverNow: number | null; problem?: TutorProblem }>;
-  start(input: { level: Level; lang: UiLang; name?: string; recent?: string[] }): Promise<Api<StartedSession>>;
+  status(): Promise<{ configured: boolean; tts: boolean; live?: boolean; serverNow: number | null; problem?: TutorProblem }>;
+  /** `live: true` asks for a Gemini Live call (falls back to a normal opening line when it can't be had). */
+  start(input: { level: Level; lang: UiLang; name?: string; recent?: string[]; live?: boolean }): Promise<Api<StartedSession>>;
+  /** The opening line, when a Live call failed before Barfi spoke (recorded-turn fallback). */
+  intro?(input: { token: string }): Promise<Api<{ reply: TurnReply; serverNow: number; deadline: number }>>;
   turn(input: TurnInput): Promise<Api<{ reply: TurnReply; serverNow: number; deadline: number }>>;
   review(input: { token: string; history: Turn[]; notes: Correction[] }): Promise<Api<{ review: Review }>>;
   /** Optional cloud voice; { ok:false, problem:"unavailable" } when the server has none. */
   tts(input: { token: string; text: string; rate: number; lang?: "en" | UiLang }): Promise<Api<{ mime: string; audio: string; words: TimedWord[] | null; visemes?: VisemeKey[] | null }>>;
+  /** The cloud voice as a stream: raw PCM chunks as the server makes them (or the whole encoded line when that
+   *  voice can't stream). Aborting `signal` stops the download. */
+  ttsStream?(input: { token: string; text: string; rate: number; lang?: "en" | UiLang }, signal?: AbortSignal): Promise<Api<TtsStream>>;
 }
+
+/** What ttsStream gives: PCM chunks to play as they come, or one encoded line (MP3) to decode first. */
+export type TtsStream =
+  | { kind: "pcm"; rate: number; provider: string; chunks: AsyncIterable<Uint8Array> }
+  | { kind: "encoded"; mime: string; audio: string; words: TimedWord[] | null };
 
 // ---------------------------------------------------------------------------------------------------------------
 // Sessions and results (local record + Supabase public.tutor_sessions)

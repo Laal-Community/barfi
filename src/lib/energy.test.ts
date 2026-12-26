@@ -10,17 +10,18 @@ const MIN = 60 * 1000;
 const T0 = 1_800_000_000_000;
 
 describe("energy rules", () => {
-  it("is 30 at most and refills completely in 6 hours (+1 every 12 minutes)", () => {
+  it("is 30 at most and refills completely in 18 hours (+1 every 36 minutes; was 6 h / 12 min)", () => {
     expect(MAX_ENERGY).toBe(30);
-    expect(REGEN_MS).toBe(12 * MIN);
-    expect(MAX_ENERGY * REGEN_MS).toBe(360 * MIN);
+    expect(REGEN_MS).toBe(36 * MIN);
+    expect(MAX_ENERGY * REGEN_MS).toBe(18 * 60 * MIN);
     const empty = { value: 0, at: T0 };
-    expect(energyNow(empty, T0 + 12 * MIN - 1)).toBe(0);
-    expect(energyNow(empty, T0 + 12 * MIN)).toBe(1);
-    expect(energyNow(empty, T0 + 180 * MIN)).toBe(15);
-    expect(energyNow(empty, T0 + 360 * MIN)).toBe(30);
-    expect(energyNow(empty, T0 + 24 * 60 * MIN)).toBe(30); // never above full by waiting
-    expect(msToFull(empty, T0)).toBe(360 * MIN);
+    expect(energyNow(empty, T0 + 36 * MIN - 1)).toBe(0);
+    expect(energyNow(empty, T0 + 36 * MIN)).toBe(1);
+    expect(energyNow(empty, T0 + 9 * 60 * MIN)).toBe(15);
+    expect(energyNow(empty, T0 + 6 * 60 * MIN)).toBe(10); // the old full refill time now gives a third
+    expect(energyNow(empty, T0 + 18 * 60 * MIN)).toBe(30);
+    expect(energyNow(empty, T0 + 48 * 60 * MIN)).toBe(30); // never above full by waiting
+    expect(msToFull(empty, T0)).toBe(18 * 60 * MIN);
   });
 
   it("charges 1 energy to start a lesson, on top of the answers", () => {
@@ -29,12 +30,12 @@ describe("energy rules", () => {
 
   it("keeps partial progress toward the next point when spending", () => {
     const e = { value: 10, at: T0 };
-    const later = T0 + 18 * MIN; // one point back, 6 minutes into the next
-    expect(energyAt(e, later)).toEqual({ value: 11, at: T0 + 12 * MIN });
-    expect(msToNext(e, later)).toBe(6 * MIN);
+    const later = T0 + 54 * MIN; // one point back, 18 minutes into the next
+    expect(energyAt(e, later)).toEqual({ value: 11, at: T0 + 36 * MIN });
+    expect(msToNext(e, later)).toBe(18 * MIN);
     const spent = spendEnergy(e, 2, later);
-    expect(spent).toEqual({ value: 9, at: T0 + 12 * MIN });
-    expect(energyNow(spent, T0 + 24 * MIN)).toBe(10);
+    expect(spent).toEqual({ value: 9, at: T0 + 36 * MIN });
+    expect(energyNow(spent, T0 + 72 * MIN)).toBe(10);
   });
 
   it("starts the clock when dropping from full, and never goes below zero", () => {

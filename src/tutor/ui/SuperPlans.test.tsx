@@ -1,0 +1,106 @@
+// @vitest-environment jsdom
+// Free and Super plans on screen: a used-up free plan shows the upsell with a button to Buy Super (calls and Text
+// Barfi), free users see what is left, Super users never see a counter or a limit (only "Barfi is busy"), and the
+// Buy Super page shows HesabPay as "Coming soon" with the WhatsApp-first warning and the one contact number.
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+
+const h = vi.hoisted(() => ({ notice: null as string | null, phase: "idle" }));
+vi.mock("../../three/Live3D", () => ({ Live3D: () => <span data-testid="live3d" /> }));
+vi.mock("./useTutor", () => ({
+  useTutor: () => ({ view: { phase: h.phase, active: null, notice: h.notice, settings: { level: "beginner" }, caps: { configured: true, stt: true } }, start: vi.fn() }),
+}));
+vi.mock("../plan", async (orig) => ({ ...(await orig<typeof import("../plan")>()), fetchTutorPlan: async () => {} }));
+
+import SuperBarfi from "./SuperBarfi";
+import { TextBarfi } from "./TextBarfi";
+import BuySuper from "../../screens/BuySuper";
+import { TUTOR } from "../../i18n/tutor";
+import { SUPER_TEXT } from "../../i18n/superPlan";
+import { useStore } from "../../store";
+import { useCloud } from "../../lib/supabase";
+import { useTutorPlan } from "../plan";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+let root: Root, el: HTMLDivElement;
+beforeEach(() => {
+  localStorage.clear(); h.notice = null; h.phase = "idle";
+  el = document.createElement("div"); document.body.appendChild(el); root = createRoot(el);
+  useStore.setState({ language: "fa", superUntil: 0 });
+  useCloud.setState({ user: { id: "u1", email: "learner@example.com" } } as never);
+  useTutorPlan.setState({ plan: null, call: null, chat: null, checkedAt: 0 });
+});
+afterEach(() => { act(() => root.unmount()); el.remove(); });
+const $ = (id: string) => el.querySelector(`[data-testid="${id}"]`) as HTMLElement | null;
+const st = SUPER_TEXT.fa;
+const freeQ = (remaining: number, limit: number) => ({ plan: "free" as const, remaining, limit, resetAt: Date.now() + 3600_000, callSeconds: 120 });
+
+describe("tutor plans on screen", () => {
+  it("free call used: upsell with Get Barfi Super → Buy Super", async () => {
+    const onBuy = vi.fn();
+    useTutorPlan.setState({ plan: "free", call: freeQ(0, 1) });
+    await act(async () => root.render(<SuperBarfi onBuySuper={onBuy} />));
+    expect($("tutor-limit")!.textContent).toContain(st.callLimitTitle);
+    expect($("tutor-start")).toBeNull();
+    await act(async () => $("get-super")!.click());
+    expect(onBuy).toHaveBeenCalled();
+  });
+  it("free: shows calls left and the 2-minute length", async () => {
+    useTutorPlan.setState({ plan: "free", call: freeQ(1, 1) });
+    await act(async () => root.render(<SuperBarfi />));
+    expect($("tutor-free-left")!.textContent).toBe(st.callsLeft("۱"));
+    expect(el.textContent).toContain(st.minutes("۲"));
+  });
+  it("Super: 5 minutes, no counter; a used-up Super plan says only 'busy'", async () => {
+    useTutorPlan.setState({ plan: "super", call: { plan: "super", superUntil: null }, chat: { plan: "super", superUntil: null } });
+    h.phase = "error"; h.notice = "busy";
+    await act(async () => root.render(<SuperBarfi />));
+    expect(el.textContent).toContain(st.minutes("۵"));
+    expect($("tutor-free-left")).toBeNull();
+    expect($("tutor-limit")).toBeNull();
+    expect(el.textContent).toContain(st.superBusy);
+  });
+  it("Text Barfi: the server's limit answer shows the upsell; free messages left are shown", async () => {
+    const onBuy = vi.fn();
+    useTutorPlan.setState({ plan: "free", chat: freeQ(3, 5) });
+    const ask = vi.fn(async () => ({ ok: false as const, problem: "limit" as const }));
+    await act(async () => root.render(<TextBarfi tt={TUTOR.fa} uiLang="fa" chatLang="fa" onChatLang={() => {}} onBuySuper={onBuy} ask={ask} />));
+    expect($("chat-free-left")!.textContent).toBe(st.msgsLeft("۳"));
+    const ta = $("chat-input") as HTMLTextAreaElement;
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(ta, "hi"); ta.dispatchEvent(new Event("input", { bubbles: true })); });
+    await act(async () => $("chat-send")!.click());
+    expect($("chat-limit")!.textContent).toContain(st.chatLimitTitle);
+    await act(async () => $("get-super")!.click());
+    expect(onBuy).toHaveBeenCalled();
+  });
+  it("Text Barfi as Super: used up → only 'Barfi is busy', no counter or upsell", async () => {
+    useTutorPlan.setState({ plan: "super", chat: { plan: "super", superUntil: null } });
+    const ask = vi.fn(async () => ({ ok: false as const, problem: "super-busy" as const }));
+    await act(async () => root.render(<TextBarfi tt={TUTOR.fa} uiLang="fa" chatLang="fa" onChatLang={() => {}} ask={ask} />));
+    expect($("chat-free-left")).toBeNull();
+    const ta = $("chat-input") as HTMLTextAreaElement;
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(ta, "hi"); ta.dispatchEvent(new Event("input", { bubbles: true })); });
+    await act(async () => $("chat-send")!.click());
+    expect($("chat-problem")!.textContent).toContain(st.superBusy);
+    expect($("chat-limit")).toBeNull();
+  });
+});
+
+describe("Buy Super page", () => {
+  it("HesabPay coming soon (disabled), the number, WhatsApp-first warning and link, the price", async () => {
+    await act(async () => root.render(<BuySuper onBack={() => {}} />));
+    expect($("hesabpay-soon")!.getAttribute("aria-disabled")).toBe("true");
+    expect($("hesabpay-soon")!.textContent).toContain(st.comingSoon);
+    expect($("super-credit")!.textContent).toContain("+93 787 356 841");
+    expect($("super-warning")!.textContent).toBe(st.warning);
+    expect(($("super-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/93787356841");
+    expect($("super-price")!.textContent).toBe(st.price("۵۰"));
+    expect(el.textContent).not.toMatch(/ads|اعلان/i);
+  });
+  it("RTL strings exist in fa, ps and en; Barfi is never بارفی", () => {
+    const all = JSON.stringify(SUPER_TEXT, (_k, v) => (typeof v === "function" ? v("X") : v));
+    expect(all).not.toContain("بارفی");
+    for (const l of ["fa", "ps", "en"] as const) expect(SUPER_TEXT[l].warning.length).toBeGreaterThan(20);
+  });
+});

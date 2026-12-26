@@ -1,7 +1,7 @@
 // The admin page: sign-in stats and growth charts, every learner with their plan, sales, app errors and the list of
 // admins, on tabs so a phone shows one thing at a time. Only shown when is_admin() says so; every action is checked
 // again on the server (supabase/migrations/0005_admin.sql, 0012_admin_users.sql, 0013_admin_sales.sql,
-// 0014_client_errors.sql, 0015_protect_first_admin.sql). Sales and errors load when their tab opens and say which migration to run if the server
+// 0014_client_errors.sql, 0015_protect_first_admin.sql, 0020_super_barfi.sql for the Super Barfi tab). Sales and errors load when their tab opens and say which migration to run if the server
 // does not have them yet. Loaded on demand, with its own stylesheet.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useT, useLang, Art } from "../components/ui";
@@ -19,10 +19,12 @@ import ErrorsPanel from "./admin/ErrorsPanel";
 import { Seg } from "./admin/controls";
 import AdminsList from "./admin/AdminsList";
 import ContentPanel, { contentTabLabel } from "./admin/ContentPanel";
+import SuperPanel from "./admin/SuperPanel";
+import { superText } from "../i18n/superPlan";
 import { isProtectedAdmin } from "../lib/adminConfig";
 import "./admin/admin.css";
 
-type Tab = "overview" | "users" | "sales" | "errors" | "content" | "admins";
+type Tab = "overview" | "users" | "super" | "sales" | "errors" | "content" | "admins";
 
 export default function Admin({ onBack }: { onBack(): void }) {
   const t = useT(), x = useX().admin, ops = useOps(), lang = useLang();
@@ -88,7 +90,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
 
       <div className="adm-tabs">
         <Seg label={x.title} value={tab} onChange={(v) => setTab(v as Tab)}
-          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["sales", ops.sales.tab], ["errors", ops.errors.tab], ["content", contentTabLabel(lang)], ["admins", x.admins]]} />
+          options={[["overview", x.tabOverview], ["users", users ? `${x.users} · ${fd(users.length)}` : x.users], ["super", superText(lang).admin.tab], ["sales", ops.sales.tab], ["errors", ops.errors.tab], ["content", contentTabLabel(lang)], ["admins", x.admins]]} />
       </div>
 
       {tab === "overview" && (
@@ -118,6 +120,8 @@ export default function Admin({ onBack }: { onBack(): void }) {
       )}
 
       {tab === "users" && (users ? <UsersTable rows={users} x={x} locale={locale} providers={providers} /> : !failed && loading)}
+
+      {tab === "super" && <SuperPanel lang={lang} locale={locale} reload={reload} retryText={x.retry} loadingText={x.loading} />}
 
       {tab === "sales" && <SalesPanel s={ops.sales} locale={locale} failedText={x.failed} retryText={x.retry} loadingText={x.loading} reload={reload} />}
 

@@ -67,3 +67,4 @@
   .stats .stat { padding-inline: .1rem; }
   .stat.energy-stat .icon { width: 1.25rem; height: 1.25rem; }
 }
+.energy-empty .energy-super-note { margin: .25rem 0 0; font-weight: 600; color: var(--plus, #6a3fa0); }

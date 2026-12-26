@@ -156,3 +156,113 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
   button; never sent to Supabase; the server logs only `chat: <provider> <error kind>`, never text. Voice calls still
   save nothing.
 - Answers render as React text (bold and simple list lines only), never as HTML.
+
+## Call Barfi over Gemini Live (primary) with automatic fallback (Dec 25 2026, branch `feat/voice-tutor-live`)
+
+- **What changed**: a Call Barfi session now runs on **Gemini Live** (realtime native audio in and out) when it can,
+  and switches automatically, before or mid-call, to the existing recorded-turn flow (device STT / Groq Whisper →
+  LLM router groq→cloudflare→gonkagg→gonkabroker→gemini → Aura / ElevenLabs TTS). Only the voice engine changes: both
+  engines drive the same machine phases (`starting` → `speaking` → `listening` …), mood and the same `LipSync`
+  instance, so the 3D avatar (model, clips, mouth atlas, blinks) looks and moves the same. `src/tutor/stage/*` is untouched.
+- **Server** (`api/_lib/tutor/live.ts`, `api/tutor.ts`): `start { live: true }` mints a Gemini Live **ephemeral token**
+  (`POST v1beta/auth_tokens`, `uses: 1`, new session within 60 s, expires with the call + 30 s, max 7 min) with the
+  whole `BidiGenerateContentSetup` locked in (model, Barfi's system instruction, voice, VAD, input/output
+  transcription), so the system prompt stays on the server and the client's own setup is ignored. Then no LLM intro
+  is made (`reply: null`, `live: { token, model, url, startBy, expiresAt }`). Mint failure (429/RESOURCE_EXHAUSTED,
+  5xx, timeout, auth) → normal intro reply, `live: null`. New actions: `live` (re-mint for the session) and `intro`
+  (opening line when Live failed before Barfi spoke). GET reports `live`. Limits: `live` and `intro` 6 / 10 min.
+  The API key never leaves the server; only the failure kind is logged (never the token, never call text).
+- **Persona**: `buildLiveSystemPrompt()` in `prompts.ts` shares the persona + level lines with `buildSystemPrompt()`
+  and the same rules written for speech (short turns, react to a detail, ONE follow-up question, casual recasts,
+  "Sorry, did you say …?", Afghan Dari wording, برفی). App cues (`api/_lib/tutor/liveCues.ts`): `[call connected]`
+  (Barfi answers the phone), `[less than 40 seconds left]` (sent once at the 40 s wrap-up), explain-in-Dari/Pashto.
+- **Client** (`src/tutor/live/`): `call.ts` (WebSocket to `…BidiGenerateContentConstrained?access_token=`),
+  `protocol.ts` (messages, close-code classification: 1011 quota/unavailable, 1008 auth/inactivity, 1006 network),
+  `audio.ts` (mic → 16 kHz PCM via AudioWorklet / ScriptProcessor; 24 kHz gapless player with a real clock),
+  `lip.ts` (mouth shapes from the PCM: loudness/brightness per 50 ms → viseme keys on the playback clock →
+  `LipSync.setTimeline`, the same `LipFrame` interface as the TTS path), `session.ts` (`LiveSession` controller +
+  pure `fallbackPlan`). `useTutor.ts` wires it: `view.engine` (`live` | `turns`, also `data-engine` on the screen),
+  `view.liveFail`, `view.liveMs`.
+- **Turn-taking**: no barge-in on purpose — the microphone streams only on the learner's turn (owner rule: mic never
+  on while Barfi speaks; also prevents phone speakers from interrupting Barfi). Server VAD ends the learner's turn
+  after 700 ms of silence. The mic button still turns the mic off/on; typing and the explain buttons go into the Live
+  session. Replay and the speed slider don't apply to the Live voice (replay is disabled on the learner's turn anyway).
+- **Fallback rules** (`fallbackPlan`, tested): before Barfi spoke → `intro` action + spoken by the normal voice;
+  the learner's words were heard but not answered → sent as a normal turn; otherwise → learner's turn (hands-free
+  listen). Triggers: token mint failure, socket close before setup (quota/unavailable/auth/network), setup not answered
+  in 8 s, no audio 9 s after a cue/turn, any mid-call close, mic refused, app sent to background.
+- **Voice**: Gemini prebuilt **Sulafat** ("warm", female-sounding) as the closest to Aura `asteria` / the ElevenLabs
+  voice (env `GEMINI_LIVE_VOICE` to change). Model `gemini-4-live` (env `GEMINI_LIVE_MODEL`; `gemini-live-1` is the
+  newer one but its free tier allows only 5 RPM / 20 sessions a day). `GEMINI_LIVE_ENABLED=0` turns Live off.
+- **Measured 2026-12-25 (preview, guest, sandbox in the US)**: Live token + start 0.7–0.9 s; WebSocket setup 0.55–0.59 s;
+  Barfi's first audio 0.5–0.75 s after the connect cue; reply first audio **1.1–2.1 s after the learner stops speaking**
+  (includes the 0.7 s VAD silence). Fallback turn: Groq Whisper 0.5–0.9 s + LLM (groq) 0.6–0.9 s + Aura TTS 3.0–4.0 s
+  = **4.8–5.1 s** (web normally uses on-device recognition instead of Whisper). Real Chromium run against the preview
+  (fake mic): engine `live`, avatar thinking → speaking → listening → speaking, 10 different mouth shapes, transcript
+  filled, no console errors.
+- **Languages**: Live docs list Persian `fa` and Pashto `ps` (https://ai.google.dev/gemini-api/docs/live-guide#supported-languages).
+  Tested: English conversation OK (heard "I go" and recast "You went to the bazaar!"); Dari explanation in Afghan
+  wording (گپ میزنیم); Pashto explanation in Pashto script. Spoken quality of Dari/Pashto still needs a native listen
+  (samples in the sandbox: `/workspace/work/barfi-live-test/gemini-live-sample-{fa,ps}.mp3`, synthetic test learner).
+- **Free-tier limits** (https://ai.google.dev/gemini-api/docs/rate-limits#gemini-4-live): gemini-4-live Free = RPM
+  not set, **65,000 TPM**, RPD not set; Live sessions share a concurrent cap of **5 on Free** (stated for gemini-live-1:
+  100 / 250 / 1,000 on paid tiers 1–3). gemini-live-1 Free = 5 RPM, 65,000 TPM, 20 RPD. Audio-only session max 15 min
+  (calls are 5). Expect 429 / close 1011 when several calls run at once → the fallback takes over.
+- **Privacy**: nothing of a call is saved (no transcript, audio or text logs, on device or server). Transcripts live
+  only in memory for the captions and the end-of-call review, exactly like the recorded-turn flow. ⚠ Google's
+  **Free tier** terms say content is "used to improve our products" (Paid tier: not) — this applies to every Gemini
+  free-tier call, Live included; owner decision whether that is acceptable or a paid tier is needed.
+- **Not verified**: a real phone (Android WebView getUserMedia + AudioWorklet, iOS Safari), echo on loudspeaker,
+  a quota-hit under real load. The Android build is unchanged (no APK made).
+
+## Streaming cloud voice for the recorded-turn flow (Dec 25 2026, PR #112, branch `feat/voice-tutor-tts`)
+* Problem: the reply text showed 1–5 s before Barfi spoke (the app waited for the whole MP3; Aura makes speech at
+  ~1.5x real time, so a 100-character reply took 4–5 s).
+* `POST /api/tutor {action:"tts", stream:true}` → `audio/pcm;rate=24000` raw 16-bit mono PCM piped as it is made
+  (`X-Tts-Provider: aura | elevenlabs`). Aura: Workers AI `encoding: linear16, container: none, sample_rate: 24000`.
+  ElevenLabs: `/stream?output_format=pcm_24000` (Free plan OK; never send `optimize_streaming_latency` with
+  `eleven_v3`/`eleven_v4*`, they answer 400). Google/Azure and old apps get the JSON answer as before.
+* App: `src/tutor/speech/stream.ts` (Web Audio via the Live call's `WebPlayer`, made in the Start tap; first sentence
+  and the rest requested together; explanation fetched while English plays; replay from memory). Lip sync reads
+  the audio (`LiveLipFeed`) into the same `LipSync`. `useTutor` keeps the thinking face until the first sample is
+  heard, then shows text + speaking together (2.5 s cap).
+* Measured on the preview (from the sandbox): first audio 0.3–0.6 s after the reply for en/fa/ps (was 4.3–5.2 s for
+  ~100-character English lines, 0.8–0.9 s for short Dari/Pashto); real Chromium on the preview: 0.37–0.45 s, text
+  within 5 ms of the voice (old build: text ~1 s before the voice on short replies).
+
+## Plans: free and Barfi Super (Dec 27 2026, branch `feat/tutor-plans`)
+
+- **Super Barfi tab for everyone**, signed in (guests get "sign in to talk with Barfi"; every `/api/tutor` POST now
+  needs a Supabase sign-in, Text Barfi included — chosen over IP+device keys because limits must hold across server
+  instances and devices; the app already requires sign-in online).
+- **Limits** (server: `public.tutor_quota` in `supabase/migrations/0020_super_barfi.sql`, mirrored in
+  `api/_lib/tutor/plans.ts` PLAN_LIMITS, a PGlite test checks both):
+  - free: 1 call a day (2 minutes), 5 text messages a day (Asia/Kabul days) → 429 `{error:"limit", plan:"free", remaining, resetAt}`;
+    the app shows the upsell with a button to the Buy Super page; remaining calls/messages are shown to free users.
+  - Super: 2 calls a day (5 minutes each), 30 messages per rolling 12 h → 429 `{error:"busy", plan:"super"}` only;
+    the app says "Barfi is busy, try again later." — no counter, no limit text anywhere for Super.
+  - A call's deadline = its plan length (session token exp, `tutor_open`'s 5 min clipped); turns/tts/live tokens are
+    refused after it (+15 s grace on the last turn); the Gemini Live token expires with it (+30 s); the client ends the
+    call at the deadline and the review screen says a friendly goodbye. Restarting a still-live call (replace) is free.
+  - A chat message is counted only when Barfi answered; calls are counted when the call starts. One chat at a time per learner.
+  - Counters only (`public.tutor_usage`: user, kind, time; purged after 2 days). Never any call/chat text.
+  - Before migration 0020 (or if Supabase is down) the server falls back to in-memory FREE limits per instance.
+  - The server reads the limits with the learner's OWN access token (RPC as `authenticated`), so no service key is needed.
+- **One Super status**: `public.barfi_super_until(user)` = admin grant (`public.super_members`, honouring its end date;
+  null end = for ever) OR Super bought in the app (`entitlements.plus_until`, read only; payment code untouched). Used by
+  `tutor_quota` (server limits) and `my_super()` → app `store.superUntil` → `plusOf()` → unlimited energy
+  (`src/lib/superPlan.ts`). An admin-added user gets the Super limits and unlimited energy immediately.
+- **Ads**: none exist. `adsEnabled()` in `src/lib/superPlan.ts` (and `adsEnabledFor(plan)` in `api/_lib/tutor/plans.ts`) is the
+  single check: **any future ad slot must check it — Super users never see ads.** "No ads" is not listed as a benefit while there are no ads.
+- **Energy**: full refill 6 h → **18 h** (+1 every 12 min → every 36 min), `src/lib/energy.ts`; server check
+  `0021_energy_18h.sql`. Out-of-energy screen offers "Get Barfi Super" → Buy Super page.
+- **Buy Super page** (`src/screens/BuySuper.tsx`, view `superPlan`; from the tutor upsell, out-of-energy, Profile and
+  Settings): benefits vs free plan, price 50 AFN / 30 days (existing `PAY_PRICES.plus30`), HesabPay disabled with
+  "Coming soon!" (`SUPER_HESABPAY_READY = false`), mobile credit to `SUPER_CONTACT_PHONE` (+93 787 356 841, ONE constant in
+  `src/lib/superPlan.ts`) with the WhatsApp-first warning and a wa.me button.
+- **Admin › Super Barfi tab** (`src/screens/admin/SuperPanel.tsx`): analytics (active/expired × free/paid, added per month),
+  list with email search and free/paid + active/expired filters, add by email with REQUIRED Free (gift) / Paid, optional
+  amount, note and end date (end of that Kabul day), expire now, remove. Super bought in the app is listed read-only.
+  Writes go through admin-checked RPCs (`admin_super_*`, `is_admin()`), like the other admin tabs.
+- Strings: `src/i18n/superPlan.ts` (fa/ps/en). **Pashto strings need a native-speaker review.**
+- Owner runs: `supabase/migrations/0020_super_barfi.sql`, then `0021_energy_18h.sql`.

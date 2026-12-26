@@ -18,6 +18,12 @@
 //     text and the MP3's real duration. If Aura fails, English falls back to ElevenLabs (language_code en), then
 //     the device voice.
 // Adding a provider = one more function returning CloudSpeech.
+//
+// Streaming (synthesizeStream, used by action "tts" with stream: true): raw 16-bit mono PCM at 24 kHz piped to the app
+// as it is made, so Barfi starts talking ~0.3 s after the request instead of after the whole line (Aura took 4-5 s
+// for a 100-character reply). Aura: Workers AI encoding linear16 / container none streams by itself. ElevenLabs:
+// /stream?output_format=pcm_24000 (pcm_24000 is on the Free plan; optimize_streaming_latency is refused by the v3/v4
+// models, so it is only sent for the older flash/turbo ones). Google and Azure don't stream here: null -> JSON path.
 
 import { forSpeech } from "./tts/pronunciation.js";
 
@@ -157,7 +163,7 @@ let elevenRestUntil = 0;
 const cache = new Map<string, CloudSpeech>();
 const CACHE_MAX = 120;
 /** Tests only. */
-export function resetTtsState() { elevenRestUntil = 0; cache.clear(); }
+export function resetTtsState() { elevenRestUntil = 0; cache.clear(); pcmCache.clear(); }
 
 /** Word start times from ElevenLabs' character alignment. */
 export function elevenAlignmentWords(a: { characters?: string[]; character_start_times_seconds?: number[] } | null | undefined): WordTime[] | null {
@@ -198,6 +204,96 @@ async function eleven(text: string, rate: number, lang: TtsLang, env: Env, f: Fe
   cache.set(key, out);
   if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
   return out;
+}
+
+// ---- Streaming (raw PCM)
+export const STREAM_RATE = 24_000;
+export interface CloudStream { provider: string; rate: number; body: AsyncIterable<Uint8Array> }
+
+/** Whole lines already streamed once (16-bit PCM), so a repeated line costs no quota and starts at once. */
+const pcmCache = new Map<string, Uint8Array>();
+const PCM_CACHE_MAX = 40, PCM_ENTRY_MAX = 640_000;
+
+async function* chunksOf(body: ReadableStream<Uint8Array> | null): AsyncIterable<Uint8Array> {
+  if (!body) return;
+  const reader = body.getReader();
+  try { for (;;) { const { done, value } = await reader.read(); if (done) return; if (value?.length) yield value; } }
+  finally { try { reader.releaseLock(); } catch { /* already released */ } }
+}
+
+/** Passes the chunks on and keeps a copy of a complete, small line in the cache. */
+async function* teeToCache(key: string, src: AsyncIterable<Uint8Array>): AsyncIterable<Uint8Array> {
+  const parts: Uint8Array[] = [];
+  let n = 0;
+  for await (const c of src) { if (n <= PCM_ENTRY_MAX) { parts.push(c); n += c.length; } yield c; }
+  if (n < 2000 || n > PCM_ENTRY_MAX) return;
+  const all = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  pcmCache.set(key, all);
+  if (pcmCache.size > PCM_CACHE_MAX) pcmCache.delete(pcmCache.keys().next().value as string);
+}
+async function* once(b: Uint8Array): AsyncIterable<Uint8Array> { yield b; }
+
+function cachedStream(provider: string, key: string, open: () => Promise<CloudStream | null>): Promise<CloudStream | null> {
+  const hit = pcmCache.get(key);
+  if (hit) { pcmCache.delete(key); pcmCache.set(key, hit); return Promise.resolve({ provider, rate: STREAM_RATE, body: once(hit) }); }
+  return open().then((s) => (s ? { ...s, body: teeToCache(key, s.body) } : null));
+}
+
+function auraStream(text: string, env: Env, f: Fetch): Promise<CloudStream | null> {
+  const model = (env.CF_TTS_MODEL || "@cf/deepgram/aura-2-en").trim();
+  const speaker = (env.CF_TTS_SPEAKER || "asteria").trim();
+  return cachedStream("aura", `pcm|aura|${model}|${speaker}|${text}`, async () => {
+    const headers: Record<string, string> = { "content-type": "application/json" };
+    const token = (env.CF_API_TOKEN ?? "").trim();
+    if (token) headers.authorization = `Bearer ${token}`;
+    const r = await f(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent((env.CF_ACCOUNT_ID ?? "").trim())}/ai/run/${model}`, {
+      method: "POST", headers, body: JSON.stringify({ text, speaker, encoding: "linear16", container: "none", sample_rate: STREAM_RATE }),
+    });
+    if (!r.ok) throw new Error(`Aura TTS HTTP ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+    if ((r.headers.get("content-type") ?? "").includes("json")) throw new Error(`Aura TTS: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+    return { provider: "aura", rate: STREAM_RATE, body: chunksOf(r.body) };
+  });
+}
+
+/** Models that accept optimize_streaming_latency (the v3/v4 models refuse it with 400 unsupported_model). */
+export const elevenTakesLatencyHint = (model: string) => !/^eleven_v[34]/.test(model);
+
+function elevenStream(text: string, rate: number, lang: TtsLang, env: Env, f: Fetch): Promise<CloudStream | null> {
+  if (Date.now() < elevenRestUntil) return Promise.resolve(null);
+  const voice = (env.ELEVENLABS_VOICE_ID || "hpp4J3VqNfWAUOO0d1Us").trim();
+  const model = (env.ELEVENLABS_MODEL || "eleven_v4_turbo").trim();
+  const speed = Math.max(0.7, Math.min(1.2, rate));
+  return cachedStream("elevenlabs", `pcm|${voice}|${model}|${lang}|${speed.toFixed(2)}|${text}`, async () => {
+    const headers: Record<string, string> = { "content-type": "application/json", accept: "audio/pcm" };
+    const apiKey = (env.ELEVENLABS_API_KEY ?? "").trim();
+    if (apiKey) headers["xi-api-key"] = apiKey;
+    const q = `output_format=pcm_${STREAM_RATE}${elevenTakesLatencyHint(model) ? "&optimize_streaming_latency=3" : ""}`;
+    const r = await f(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/stream?${q}`, {
+      method: "POST", headers,
+      body: JSON.stringify({ text, model_id: model, language_code: lang, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed } }),
+    });
+    if (r.status === 401 || r.status === 402 || r.status === 429) { elevenRestUntil = Date.now() + 60 * 60_000; return null; }
+    if (!r.ok) throw new Error(`ElevenLabs HTTP ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+    return { provider: "elevenlabs", rate: STREAM_RATE, body: chunksOf(r.body) };
+  });
+}
+
+/** Streams `text` as raw PCM with the cloud voice for its language; null when that voice can't stream (Google,
+ *  Azure) or there is none - the caller then uses synthesize() (JSON) or the device voice. */
+export async function synthesizeStream(shown: string, rate: number, env: Env = process.env, f: Fetch = fetch, lang: TtsLang = "en"): Promise<CloudStream | null> {
+  const text = forSpeech(shown, lang);
+  if (lang === "fa" || lang === "ps") return elevenOn(env) ? elevenStream(text, rate, lang, env, f) : null;
+  const p = ttsProviderFromEnv(env);
+  if (p === "elevenlabs") return elevenStream(text, rate, "en", env, f);
+  if (p === "aura") {
+    try { return await auraStream(text, env, f); } catch (e) {
+      console.warn("[tts] Aura stream failed, falling back:", (e as Error).message);
+      return elevenOn(env) ? elevenStream(text, rate, "en", env, f) : null;
+    }
+  }
+  return null;
 }
 
 /** Speaks `text` with the cloud voice for its language, or null when there is none (the device voice speaks then). */

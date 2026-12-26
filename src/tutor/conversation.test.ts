@@ -71,8 +71,8 @@ describe("createHttpTutor", () => {
     expect(r.ok && r.value.review.suggestedLevel).toBe("intermediate");
   });
   it("status reads configured and server time", async () => {
-    const { d } = deps([json({ configured: true, tts: false, serverNow: 123 })]);
-    expect(await createHttpTutor(d).status()).toEqual({ configured: true, tts: false, serverNow: 123, problem: undefined });
+    const { d } = deps([json({ configured: true, tts: false, live: true, serverNow: 123 })]);
+    expect(await createHttpTutor(d).status()).toEqual({ configured: true, tts: false, live: true, serverNow: 123, problem: undefined });
   });
 });
 
@@ -80,5 +80,26 @@ describe("tokenClaims", () => {
   it("reads level and language, defaults safely", () => {
     expect(tokenClaims(tokenFor({ lvl: "advanced", lang: "fa" }))).toEqual({ lvl: "advanced", lang: "fa" });
     expect(tokenClaims("!!!")).toBeNull();
+  });
+});
+
+describe("ttsStream", () => {
+  const input = { token: "t", text: "Great job!", rate: 1, lang: "en" as const };
+  it("asks for stream: true and hands back the PCM chunks with their rate and provider", async () => {
+    const body = new ReadableStream<Uint8Array>({ start(c) { c.enqueue(new Uint8Array(480)); c.enqueue(new Uint8Array(960)); c.close(); } });
+    const { d, f } = deps([new Response(body, { status: 200, headers: { "content-type": "audio/pcm;rate=24000", "x-tts-provider": "aura" } })]);
+    const r = await createHttpTutor(d).ttsStream!(input);
+    expect(JSON.parse(String(f.mock.calls[0][1]!.body))).toMatchObject({ action: "tts", stream: true, text: "Great job!", lang: "en" });
+    if (!r.ok || r.value.kind !== "pcm") throw new Error("expected pcm");
+    expect(r.value).toMatchObject({ rate: 24000, provider: "aura" });
+    const sizes: number[] = [];
+    for await (const c of r.value.chunks) sizes.push(c.length);
+    expect(sizes).toEqual([480, 960]);
+  });
+  it("takes the JSON answer of a voice that can't stream, and maps a 404 to unavailable", async () => {
+    const { d } = deps([json({ provider: "google", mime: "audio/mpeg", audio: "AAAA", words: null }), json({ error: "no-cloud-voice" }, 404)]);
+    const t = createHttpTutor(d);
+    expect(await t.ttsStream!(input)).toMatchObject({ ok: true, value: { kind: "encoded", mime: "audio/mpeg" } });
+    expect(await t.ttsStream!(input)).toEqual({ ok: false, problem: "unavailable" });
   });
 });

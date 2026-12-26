@@ -39,7 +39,7 @@ import { now as clockNow } from "../lib/clock";
 const loaders = {
   practice: () => import("./Practice"), league: () => import("./Leaderboard"), teacher: () => import("./Teacher"), superBarfi: () => import("../tutor/ui/SuperBarfi"), profile: () => import("./Profile"),
   shop: () => import("./Shop"), quests: () => import("./Quests"), feed: () => import("./Feed"), people: () => import("./People"),
-  ide: () => import("../ide/PythonIDE"),
+  ide: () => import("../ide/PythonIDE"), buySuper: () => import("./BuySuper"),
 };
 const Practice = lazy(loaders.practice);
 const Leaderboard = lazy(loaders.league);
@@ -51,6 +51,7 @@ const Quests = lazy(loaders.quests);
 const Feed = lazy(loaders.feed);
 const People = lazy(loaders.people);
 const PythonIDE = lazy(loaders.ide);
+const BuySuper = lazy(loaders.buySuper);
 /** Fetch every tab's code while the app sits idle, so switching tabs never waits on a download (no loading flash). */
 function usePreloadTabs() {
   useEffect(() => {
@@ -65,12 +66,12 @@ function usePreloadTabs() {
 // ?view=league, ?view=feed and anything else that opens them still lands on the right half.
 export type Tab = "learn" | "practice" | "community" | "teacher" | "profile";
 export type CommunitySegment = "league" | "feed";
-export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "ide" | "friends" | "badges" | "certificates" | "settings" | "admin" | "people";
+export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "ide" | "friends" | "badges" | "certificates" | "settings" | "admin" | "people" | "superPlan";
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "community", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
 const TAB_IDS = TABS.map((x) => x.id);
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" || v === "ide" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "superPlan" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" || v === "ide" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
 const SEGMENT_KEY = "barfi-community-segment";
 /** The half of the community tab the learner chose last (the league the first time). */
 export function lastSegment(): CommunitySegment {
@@ -118,6 +119,9 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
   const t = useT(), lang = useLang(), p = useP();
   const avatar = useStore(avatarOf);
   const go = (x: View) => { setView(x); window.scrollTo({ top: 0 }); };
+  // the Buy Super page goes back to where it was opened from (the tutor, Profile, …)
+  const [superFrom, setSuperFrom] = useState<View>("profile");
+  const goSuper = () => { if (view !== "superPlan") setSuperFrom(view); go("superPlan"); };
   const tab = parentOf(view);
   usePreloadTabs();
   // Which way the new screen comes in: from the side of the tab tapped (the nav runs right to left), or up from
@@ -157,10 +161,11 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
     : view === "league" ? <Leaderboard onLearner={(id) => people({ kind: "learner", id })} />
     : view === "feed" ? <Feed onPeople={people} />
     : view === "people" ? <People onExit={() => go("feed")} />
-    : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : VOICE_TUTOR_ENABLED ? <SuperBarfi /> : <PremiumSoon />)
+    : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : VOICE_TUTOR_ENABLED ? <SuperBarfi onBuySuper={goSuper} /> : <PremiumSoon />)
+    : view === "superPlan" ? <BuySuper onBack={() => go(superFrom === "superPlan" ? "profile" : superFrom)} />
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
-    : <Profile page={view === "friends" || view === "badges" || view === "certificates" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
+    : <Profile onBuySuper={goSuper} page={view === "friends" || view === "badges" || view === "certificates" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
   return (
     <div className={`shell ${winter ? "season-winter" : ""}`}>
       {winter && view === "learn" && <Snow />}

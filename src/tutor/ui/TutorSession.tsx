@@ -41,17 +41,19 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
   const listening = phase === "listening";
   const busy = phase === "thinking" || phase === "starting";
   const ready = phase === "ready";
+  // in a Gemini Live call the learner's turn is "listening" (the microphone stays open): typing and explain work then too
+  const canAct = ready || (view.engine === "live" && listening);
 
   useEffect(() => { transcriptEnd.current?.scrollIntoView({ block: "end" }); }, [active?.history.length, settings.showTranscript]);
 
-  const submit = (e: FormEvent) => { e.preventDefault(); const q = draft.trim(); if (!q || !ready) return; setDraft(""); void tutor.send(q); };
+  const submit = (e: FormEvent) => { e.preventDefault(); const q = draft.trim(); if (!q || !canAct) return; setDraft(""); void tutor.send(q); };
   const pct = active ? progress(active.startedAt, active.deadline, active.offset) : 0;
   const state = phase === "speaking" || phase === "ready" || phase === "listening" || phase === "thinking" || phase === "starting" || phase === "ending" ? phase : "ready";
   const notice = noticeText(view.notice, tt);
   const mic = () => (listening ? tutor.stopListening() : void tutor.listen());
 
   return (
-    <div className={`tutor-session ts-${phase}`} data-phase={phase} data-testid="tutor-screen">
+    <div className={`tutor-session ts-${phase}`} data-phase={phase} data-engine={view.engine} data-testid="tutor-screen">
       <header className="ts-top">
         <button className="ts-end" data-testid="tutor-end" onClick={() => setConfirmEnd(true)} aria-label={tt.endSession} disabled={phase === "ending"}><TIcon name="close" /></button>
         <div className="ts-clock" role="timer" data-testid="tutor-timer" aria-label={`${tt.timeLeft} ${fd(formatClock(view.remaining))}`}>
@@ -95,8 +97,8 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
 
       {canType && (
         <form className="ts-type" onSubmit={submit}>
-          <input data-testid="tutor-text" dir="ltr" lang="en" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={tt.typeHere} maxLength={600} disabled={!ready} aria-label={tt.typeHere} autoFocus={typing} />
-          <button data-testid="tutor-send" className="btn primary small" disabled={!ready || !draft.trim()} aria-label={tt.send}><TIcon name="send" /></button>
+          <input data-testid="tutor-text" dir="ltr" lang="en" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={tt.typeHere} maxLength={600} disabled={!canAct} aria-label={tt.typeHere} autoFocus={typing} />
+          <button data-testid="tutor-send" className="btn primary small" disabled={!canAct || !draft.trim()} aria-label={tt.send}><TIcon name="send" /></button>
         </form>
       )}
 
@@ -116,8 +118,8 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
       <p className="ts-mic-hint">{listening ? tt.stop : ready ? tt.tapToTalk : "\u00a0"}</p>
 
       <div className="ts-extras">
-        <button data-testid="tutor-explain" className="btn ghost small" disabled={!ready} onClick={() => tutor.explain("fa")}><TIcon name="globe" />{tt.explainFa}</button>
-        <button className="btn ghost small" disabled={!ready} onClick={() => tutor.explain("ps")}><TIcon name="globe" />{tt.explainPs}</button>
+        <button data-testid="tutor-explain" className="btn ghost small" disabled={!canAct} onClick={() => tutor.explain("fa")}><TIcon name="globe" />{tt.explainFa}</button>
+        <button className="btn ghost small" disabled={!canAct} onClick={() => tutor.explain("ps")}><TIcon name="globe" />{tt.explainPs}</button>
         <label className="ts-speed"><TIcon name="speed" /><span>{tt.speed}</span>
           <input type="range" min={0.7} max={1.2} step={0.05} value={settings.rate} onChange={(e) => tutor.setSettings({ rate: Number(e.target.value) })} aria-label={tt.speed} />
         </label>

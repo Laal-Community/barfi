@@ -43,7 +43,8 @@ export function verifySession(token: unknown, secret: string): SessionClaims | n
     const c = JSON.parse(fromB64url(body).toString("utf8")) as SessionClaims;
     if (typeof c.sid !== "string" || !UUID.test(c.sid) || typeof c.sub !== "string" || typeof c.iat !== "number" || typeof c.exp !== "number") return null;
     if (!LEVELS.includes(c.lvl) || (c.lang !== "fa" && c.lang !== "ps")) return null;
-    if (c.exp - c.iat !== SESSION_MS) return null;
+    // a call lasts its plan's length (2 minutes free, 5 Super), never more than SESSION_MS
+    if (c.exp - c.iat <= 0 || c.exp - c.iat > SESSION_MS) return null;
     return c;
   } catch { return null; }
 }

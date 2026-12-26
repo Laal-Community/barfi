@@ -10,7 +10,8 @@
 import { isNative, PUBLIC_SITE } from "../lib/platform";
 import { cloudEnabled, getSupabase } from "../lib/supabase";
 import { fallbackReview } from "../../api/_lib/tutor/schemas";
-import type { Api, Correction, Level, Review, StartedSession, Turn, TurnInput, TurnReply, TutorConversationService, TutorProblem, UiLang } from "./types";
+import { noteQuota } from "./plan";
+import type { Api, Correction, Level, Review, StartedSession, TtsStream, Turn, TurnInput, TurnReply, TutorConversationService, TutorProblem, UiLang } from "./types";
 
 export const TUTOR_URL = (import.meta.env.VITE_TUTOR_URL as string | undefined)?.trim() || (isNative() ? `${PUBLIC_SITE}api/tutor` : `${import.meta.env.BASE_URL ?? "/"}api/tutor`);
 
@@ -20,6 +21,8 @@ export let lastStamp: Stamp = { sentAt: 0, receivedAt: 0 };
 
 export function problemOf(status: number, error?: string): TutorProblem {
   if (status === 503 && error === "not-configured") return "unconfigured";
+  if (status === 401 && error === "sign-in") return "sign-in";
+  if (status === 429 && error === "limit") return "limit"; // the free plan's calls/messages are used up (offer Super)
   if (status === 429) return error === "busy" ? "busy" : "rate-limited";
   if (status === 409) return "busy"; // a live session already exists (another tab or device)
   if (status === 410) return "session-over";
@@ -80,6 +83,8 @@ export function createHttpTutor(d: HttpTutorDeps): TutorConversationService & { 
     let refreshed = false, waited = false;
     for (let attempt = 0; ; attempt++) {
       const r = await once(body, o.timeoutMs, false);
+      // the plan the server answered with (free: remaining; Super: plan only), for the screens and the Super status
+      if (body.action === "start" && r.json) noteQuota("call", r.status === 429 ? r.json : r.json.quota);
       if (r.status >= 200 && r.status < 300 && r.json) return { ok: true, value: r.json as T };
       if (r.status === 401 && r.json?.error === "sign-in" && !refreshed) {
         refreshed = true;
@@ -121,11 +126,12 @@ export function createHttpTutor(d: HttpTutorDeps): TutorConversationService & { 
         const r = await d.fetch(d.url, { headers: { accept: "application/json" } });
         lastStamp = { sentAt, receivedAt: d.now() };
         if (!r.ok || !(r.headers.get("content-type") ?? "").includes("application/json")) return { configured: false, tts: false, serverNow: null, problem: "unavailable" };
-        const j = (await r.json()) as { configured?: boolean; tts?: boolean; serverNow?: number };
-        return { configured: !!j.configured, tts: !!j.tts, serverNow: typeof j.serverNow === "number" ? j.serverNow : null, problem: j.configured ? undefined : "unconfigured" };
+        const j = (await r.json()) as { configured?: boolean; tts?: boolean; live?: boolean; serverNow?: number };
+        return { configured: !!j.configured, tts: !!j.tts, live: !!j.live, serverNow: typeof j.serverNow === "number" ? j.serverNow : null, problem: j.configured ? undefined : "unconfigured" };
       } catch { return { configured: false, tts: false, serverNow: null, problem: "unavailable" }; }
     },
     start: (input) => post<StartedSession>({ action: "start", ...input }, { timeoutMs: 30_000, retries: 1, waitBusy: false }),
+    intro: (input: { token: string }) => post<{ reply: TurnReply; serverNow: number; deadline: number }>({ action: "intro", ...input }, { timeoutMs: 30_000, retries: 1, waitBusy: true }),
     turn: (input: TurnInput) => post<{ reply: TurnReply; serverNow: number; deadline: number }>(
       { action: "turn", ...input }, { timeoutMs: 25_000, retries: 2, waitBusy: true, until: d.now() + Math.max(4000, input.secondsLeft * 1000 + 15_000) }),
     async review(input) {
@@ -134,10 +140,54 @@ export function createHttpTutor(d: HttpTutorDeps): TutorConversationService & { 
     },
     reviewWithSource,
     tts: (input) => post({ action: "tts", ...input }, { timeoutMs: 15_000, retries: 0 }),
+    async ttsStream(input, signal) {
+      if (!d.online()) return { ok: false, problem: "offline" };
+      // the wait for the first byte is bounded; the rest of the line may take as long as it plays
+      const ctl = new AbortController();
+      const abort = () => ctl.abort();
+      signal?.addEventListener("abort", abort);
+      const timer = setTimeout(abort, 10_000);
+      try {
+        const token = await d.token(false).catch(() => null);
+        const r = await d.fetch(d.url, {
+          method: "POST", signal: ctl.signal,
+          headers: { "content-type": "application/json", accept: "audio/pcm, application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+          body: JSON.stringify({ action: "tts", stream: true, ...input }),
+        });
+        clearTimeout(timer);
+        const ct = r.headers.get("content-type") ?? "";
+        if (r.ok && ct.startsWith("audio/pcm")) {
+          const rate = Number(/rate=(\d+)/.exec(ct)?.[1]) || 24_000;
+          return { ok: true, value: { kind: "pcm", rate, provider: r.headers.get("x-tts-provider") ?? "", chunks: bodyChunks(r, () => signal?.removeEventListener("abort", abort)) } as TtsStream };
+        }
+        signal?.removeEventListener("abort", abort);
+        const json = ct.includes("application/json") ? ((await r.json().catch(() => null)) as Record<string, unknown> | null) : null;
+        if (r.ok && json && typeof json.audio === "string" && typeof json.mime === "string")
+          return { ok: true, value: { kind: "encoded", mime: json.mime, audio: json.audio, words: Array.isArray(json.words) ? (json.words as { text: string; start: number }[]) : null } };
+        if (!json) return { ok: false, problem: r.ok ? "unavailable" : problemOf(r.status) };
+        return { ok: false, problem: problemOf(r.status, json.error as string | undefined) };
+      } catch {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", abort);
+        return { ok: false, problem: signal?.aborted ? "error" : d.online() ? "unavailable" : "offline" };
+      }
+    },
   };
 }
 
-async function supabaseToken(refresh = false): Promise<string | null> {
+/** A response body as chunks. Reader-based (Safari/WebViews can't async-iterate a ReadableStream); a WebView with no
+ *  streaming body gets the whole line as one chunk. */
+async function* bodyChunks(r: Response, done: () => void): AsyncIterable<Uint8Array> {
+  try {
+    const body = r.body as ReadableStream<Uint8Array> | null;
+    if (!body || typeof body.getReader !== "function") { yield new Uint8Array(await r.arrayBuffer()); return; }
+    const reader = body.getReader();
+    try { for (;;) { const { done: end, value } = await reader.read(); if (end) return; if (value?.length) yield value; } }
+    finally { try { reader.releaseLock(); } catch { /* already released */ } }
+  } finally { done(); }
+}
+
+export async function supabaseToken(refresh = false): Promise<string | null> {
   if (!cloudEnabled) return null;
   try {
     const sb = await getSupabase();
