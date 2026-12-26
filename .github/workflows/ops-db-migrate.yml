@@ -1,0 +1,57 @@
+name: Ops - run DB migrations 0018-0021 (one-off, owner approved 2026-12-27)
+
+on:
+  push:
+    branches: [ops/db-migrate-0020]
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PG_MAJOR: "17"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mask secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          [ -n "$SUPABASE_DB_URL" ] || { echo "::error::SUPABASE_DB_URL missing"; exit 1; }
+          rest="${SUPABASE_DB_URL#*://}"; userinfo="${rest%@*}"
+          if [ "$userinfo" != "$rest" ] && [ "${userinfo#*:}" != "$userinfo" ]; then
+            pw="${userinfo#*:}"; echo "::add-mask::$pw"; pw_dec="$(printf '%b' "${pw//%/\\x}")"; [ -z "$pw_dec" ] || echo "::add-mask::$pw_dec"
+          fi
+      - name: Install psql
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends "postgresql-client-$PG_MAJOR"
+      - name: Run migrations
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          PSQL="/usr/lib/postgresql/$PG_MAJOR/bin/psql"
+          export PGSSLMODE=require
+          q() { "$PSQL" --dbname="$SUPABASE_DB_URL" -XAtc "$1"; }
+          run() { echo "== running $1"; "$PSQL" --dbname="$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -1 -q -f "supabase/migrations/$1"; echo "== ok $1"; }
+          echo "before: save_progress=$(q "select count(*) from pg_proc where proname='save_progress' and pronamespace='public'::regnamespace") tutor_sessions=$(q "select to_regclass('public.tutor_sessions') is not null") super_members=$(q "select to_regclass('public.super_members') is not null")"
+          [ "$(q "select count(*) from pg_proc where proname='save_progress' and pronamespace='public'::regnamespace")" != "0" ] && echo "0018 already applied" || run 0018_save_progress.sql
+          [ "$(q "select to_regclass('public.tutor_sessions') is not null")" = "t" ] && echo "0019 already applied" || run 0019_tutor_sessions.sql
+          run 0020_super_barfi.sql
+          run 0021_energy_18h.sql
+      - name: Verify
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          PSQL="/usr/lib/postgresql/$PG_MAJOR/bin/psql"; export PGSSLMODE=require
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select c.relname, c.relrowsecurity as rls, (select count(*) from pg_policies p where p.tablename=c.relname) as policies, has_table_privilege('authenticated', c.oid, 'select') as auth_select from pg_class c where c.relnamespace='public'::regnamespace and c.relname in ('tutor_sessions','tutor_vocab','super_members','tutor_usage') order by 1;"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select p.proname, has_function_privilege('authenticated', p.oid, 'execute') as auth_exec, has_function_privilege('anon', p.oid, 'execute') as anon_exec from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('save_progress','tutor_open','tutor_finish','barfi_super_until','my_super','tutor_quota','admin_super_list','admin_super_add','admin_super_expire','admin_super_remove','barfi_energy_at') order by 1;"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select position('2160000' in prosrc) > 0 as energy_18h from pg_proc where proname='barfi_energy_at';"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select jobname, schedule from cron.job where jobname like 'barfi-%' order by 1;"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select public.barfi_energy_at(0, 0, 2160000) as one_point_after_36min, public.barfi_energy_at(0, 0, 2159999) as zero_before;"
+          "$PSQL" --dbname="$SUPABASE_DB_URL" -X -c "select count(*) as super_members from public.super_members;"
