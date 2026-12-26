@@ -10,7 +10,9 @@
   background: linear-gradient(180deg, #fbf6ef 0%, #f1e6d6 100%); }
 :root[data-theme="dark"] .trophy-shelf { background: radial-gradient(90% 70% at 50% 0%, rgba(255, 210, 140, .10), transparent 70%), linear-gradient(180deg, #17223a, #101a2e); }
 .ts-stage { position: relative; height: 150px; }
-.trophy-shelf.is-off .ts-stage { background: linear-gradient(180deg, transparent 72%, #9a6a3f 72%, #8a5a33 80%, transparent 80%); }
+/* The shelf's picture sits under the 3D stage: seen while the 3D loads or where WebGL is missing, gone once it is live. */
+.ts-still { position: absolute; inset-inline: 0; top: 0; width: 100%; height: 142px; object-fit: cover; object-position: center top; pointer-events: none; transition: opacity .45s ease; }
+.trophy-shelf.is-live .ts-still { opacity: 0; }
 .ts-zones { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
 .ts-zone { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0; min-height: 44px; padding: 0 var(--sp-1) var(--sp-2);
   border: 0; background: none; color: var(--ink); font: inherit; text-align: center; cursor: pointer; border-radius: 0; }
