@@ -6,7 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Install dialog pictures: the web manifest lists two phone screenshots (`screens/narrow-*.webp`, 1080x2400) and one desktop screenshot (`screens/wide-home.webp`, 1920x1200), so Chrome and Edge show the richer install sheet. They are left out of the offline precache.
+- Profile trophy shelf: a picture of the shelf (`img/shelf-still.webp`) shows at once and fades out when the 3D is live; on a weak network the 3D starts 1.5 s later so the picture paints first, and without WebGL the picture stays instead of the drawn plank.
+
 ### Changed
+- README rewritten: badges, live link, screenshots, course table with real lesson counts, grouped features, install steps, tech table, quick start, and maintainer setup folded into sections.
 - The learner's own character is redrawn in a friendly, Duolingo-like style with a soft 3D finish: bigger round head lit from the top, large glossy eyes, a button nose, fuller hair with a shine band, and a shaded shirt. Same choices and colours as before, so every saved character keeps its look.
 
 ### Fixed

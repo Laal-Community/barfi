@@ -68,6 +68,12 @@ export default defineConfig(({ mode }) => ({
           { name: "ادامهٔ درس", short_name: "درس", url: `${base}?view=learn`, icons: [{ src: "img/icon-192.png", sizes: "192x192", type: "image/png" }] },
           { name: "زنجیرهٔ من 🔥", short_name: "زنجیره", url: `${base}?view=profile`, icons: [{ src: "img/icon-192.png", sizes: "192x192", type: "image/png" }] },
         ],
+        // The richer install dialog (Chrome on Android and desktop): phone-shaped pictures on mobile, a wide one on desktop.
+        screenshots: [
+          { src: "screens/narrow-home.webp", sizes: "1080x2400", type: "image/webp", form_factor: "narrow", label: "مسیر یادگیری برفی: هر روز چند دقیقه، یک درس کوتاه" },
+          { src: "screens/narrow-profile.webp", sizes: "1080x2400", type: "image/webp", form_factor: "narrow", label: "پروفایل: شخصیت خودت، نشان‌ها، لباس‌ها و زنجیرهٔ روزها" },
+          { src: "screens/wide-home.webp", sizes: "1920x1200", type: "image/webp", form_factor: "wide", label: "برفی روی دسکتاپ: مسیر درس، ماموریت‌های امروز و هدف روزانه" },
+        ],
         icons: [
           { src: "img/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "img/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -82,7 +88,7 @@ export default defineConfig(({ mode }) => ({
         // them with ?v=SFX_VERSION (src/lib/sound.ts), so changed sounds get new URLs and never come stale from this cache.
         // + the launch splash's 3D model and its face textures, so a repeat visit has Barfi at once (and offline).
         globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}", "3d/splash/*.glb", "3d/faces/barfi-splash-face-*.jpg"],
-        globIgnores: ["**/*.woff", "pyodide/**"],
+        globIgnores: ["**/*.woff", "pyodide/**", "screens/**"],
         runtimeCaching: [
           {
             // The 3D characters (public/3d: meshopt GLBs ~1.3 MB each and their face textures) are not precached, so
