@@ -220,3 +220,4 @@
 .adm-tag.gift { color: var(--blue, #2a5c99); }
 .adm-tag.paid { color: var(--green, #1f8f5f); }
 .adm-expired { opacity: .6; }
+.adm-super-duration { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }

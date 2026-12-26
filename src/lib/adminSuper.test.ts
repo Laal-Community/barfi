@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addedPerMonth, endOfKabulDay, filterSuper, superCounts, type SuperRow } from "./adminSuper";
+import { addedPerMonth, endAfter, endOfKabulDay, parseCount, filterSuper, superCounts, type SuperRow } from "./adminSuper";
 
 const NOW = Date.parse("2026-12-27T00:00:00Z");
 const row = (p: Partial<SuperRow>): SuperRow => ({ email: "a@x.com", source: "admin", kind: "gift", amount_afn: null, note: null, until: null, added_by: "minanakwali@gmail.com", created_at: "2026-12-20T10:00:00Z", updated_at: "2026-12-20T10:00:00Z", has_account: true, ...p });
@@ -26,5 +26,16 @@ describe("admin Super analytics", () => {
   it("an end date is the end of that Kabul day; empty = no end", () => {
     expect(endOfKabulDay("2027-01-31")).toBe("2027-01-31T19:29:59.000Z");
     expect(endOfKabulDay("")).toBeNull();
+  });
+  it("duration: now + n days/weeks/calendar months; whole numbers only, Dari digits too", () => {
+    const now = Date.parse("2027-01-31T10:00:00Z");
+    expect(endAfter(3, "days", now)).toBe("2027-02-03T10:00:00.000Z");
+    expect(endAfter(2, "weeks", now)).toBe("2027-02-14T10:00:00.000Z");
+    expect(endAfter(1, "months", now)).toBe("2027-02-28T10:00:00.000Z");
+    expect(endAfter(12, "months", now)).toBe("2028-01-31T10:00:00.000Z");
+    expect(endAfter(0, "days", now)).toBeNull();
+    expect(parseCount("۳")).toBe(3);
+    expect(parseCount("2.5")).toBeNaN();
+    expect(parseCount("")).toBeNaN();
   });
 });

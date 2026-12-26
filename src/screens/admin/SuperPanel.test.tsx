@@ -33,17 +33,29 @@ describe("admin Super Barfi tab", () => {
     await act(async () => giftBtn.click());
     expect([...el.querySelectorAll('[data-testid="super-list"] .adm-mail')].map((x) => x.textContent)).toEqual(["g@x.com"]);
   });
-  it("adding needs Free (gift) or Paid; paid can carry an amount", async () => {
+  it("adding needs Free (gift) or Paid AND a duration (number + Days/Weeks/Months); the end date is shown", async () => {
     h.list = { ok: true, data: [] };
     await render();
-    const input = $('[data-testid="super-add"] input[type="email"]') as HTMLInputElement;
-    await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "new@x.com"); input.dispatchEvent(new Event("input", { bubbles: true })); });
+    const set = async (el: HTMLInputElement | HTMLSelectElement, v: string) => act(async () => {
+      const proto = el instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(el, v);
+      el.dispatchEvent(new Event(el instanceof HTMLSelectElement ? "change" : "input", { bubbles: true }));
+    });
+    await set($('[data-testid="super-add"] input[type="email"]') as HTMLInputElement, "new@x.com");
     const submit = $('[data-testid="super-add"] button.btn') as HTMLButtonElement;
-    expect(submit.disabled).toBe(true); // no type chosen yet
-    await act(async () => ($('input[value="paid"]') as HTMLInputElement).click());
+    await act(async () => ($('input[value="gift"]') as HTMLInputElement).click());
+    expect(submit.disabled).toBe(true); // no duration yet
+    expect($('[data-testid="super-ends"]')).toBeNull();
+    await set($('[data-testid="super-count"]') as HTMLInputElement, "2");
+    await set($('[data-testid="super-add"] select') as HTMLSelectElement, "weeks");
+    expect($('[data-testid="super-ends"]')!.textContent).toMatch(/^Active until /);
     expect(submit.disabled).toBe(false);
+    const t0 = Date.now();
     await act(async () => submit.click());
-    expect(h.added).toEqual([{ email: "new@x.com", kind: "paid", until: null, amount: null, note: "" }]);
+    const a = h.added[0] as { email: string; kind: string; until: string };
+    expect(a).toMatchObject({ email: "new@x.com", kind: "gift", amount: null, note: "" });
+    expect(Date.parse(a.until) - t0).toBeGreaterThan(14 * 86_400_000 - 5000);
+    expect(Date.parse(a.until) - t0).toBeLessThan(14 * 86_400_000 + 5000);
   });
   it("before migration 0020 it says which migration to run", async () => {
     h.list = { ok: false, error: "missing" };

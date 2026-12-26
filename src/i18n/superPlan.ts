@@ -23,7 +23,8 @@ export interface SuperText {
   // admin
   admin: {
     tab: string; analytics: string; list: string; search: string; all: string; gift: string; paid: string; active: string; expired: string;
-    kind: string; chooseKind: string; email: string; amount: string; until: string; note: string; add: string; added: string;
+    kind: string; chooseKind: string; email: string; amount: string; note: string; add: string; added: string;
+    duration: string; durationNeeded: string; units: { days: string; weeks: string; months: string }; endsPreview(d: string): string;
     expire: string; remove: string; confirmRemove(e: string): string; confirmExpire(e: string): string; noEnd: string; endsOn(d: string): string;
     sourceApp: string; noAccount: string; addedBy(e: string): string; amountAfn(n: string): string;
     activeGift: string; activePaid: string; expiredGift: string; expiredPaid: string; perMonth: string;
@@ -52,7 +53,8 @@ const fa: SuperText = {
   energyUpsell: "با سوپر برفی انرژی‌ات هیچ‌وقت تمام نمی‌شود.",
   admin: {
     tab: "سوپر برفی", analytics: "آمار سوپر برفی", list: "کاربران سوپر", search: "جستجوی ایمیل", all: "همه", gift: "رایگان (هدیه)", paid: "پولی", active: "فعال", expired: "تمام‌شده",
-    kind: "نوع", chooseKind: "رایگان (هدیه) یا پولی را انتخاب کن.", email: "ایمیل کاربر", amount: "مبلغ پرداخت‌شده (افغانی، اختیاری)", until: "تاریخ پایان (اختیاری)", note: "یادداشت (اختیاری)",
+    kind: "نوع", chooseKind: "رایگان (هدیه) یا پولی را انتخاب کن.", email: "ایمیل کاربر", amount: "مبلغ پرداخت‌شده (افغانی، اختیاری)", note: "یادداشت (اختیاری)",
+    duration: "مدت", durationNeeded: "مدت را با یک عدد درست بنویس.", units: { days: "روز", weeks: "هفته", months: "ماه" }, endsPreview: (d) => `تا ${d} فعال می‌ماند`,
     add: "افزودن کاربر سوپر", added: "کاربر سوپر اضافه شد.",
     expire: "پایان دادن", remove: "حذف", confirmRemove: (e) => `سوپر برفی ${e} حذف شود؟`, confirmExpire: (e) => `سوپر برفی ${e} همین حالا تمام شود؟`,
     noEnd: "بدون تاریخ پایان", endsOn: (d) => `تا ${d}`, sourceApp: "خرید در اپ", noAccount: "هنوز حساب ندارد (وقتی با این ایمیل وارد شود فعال می‌شود)",
@@ -85,7 +87,8 @@ const ps: SuperText = {
   energyUpsell: "له سوپر برفي سره دې انرژي هېڅکله نه ختمېږي.",
   admin: {
     tab: "سوپر برفي", analytics: "د سوپر برفي شمېرنه", list: "سوپر کاروونکي", search: "برېښنالیک ولټوه", all: "ټول", gift: "وړیا (ډالۍ)", paid: "پیسه‌يي", active: "فعال", expired: "پای ته رسېدلی",
-    kind: "ډول", chooseKind: "وړیا (ډالۍ) یا پیسه‌يي وټاکه.", email: "د کاروونکي برېښنالیک", amount: "ورکړل شوې پیسې (افغانۍ، اختیاري)", until: "د پای نېټه (اختیاري)", note: "یادښت (اختیاري)",
+    kind: "ډول", chooseKind: "وړیا (ډالۍ) یا پیسه‌يي وټاکه.", email: "د کاروونکي برېښنالیک", amount: "ورکړل شوې پیسې (افغانۍ، اختیاري)", note: "یادښت (اختیاري)",
+    duration: "موده", durationNeeded: "موده په یوه سمه شمېره ولیکه.", units: { days: "ورځې", weeks: "اونۍ", months: "میاشتې" }, endsPreview: (d) => `تر ${d} پورې فعال پاتې کېږي`,
     add: "سوپر کاروونکی ورزیات کړه", added: "سوپر کاروونکی ورزیات شو.",
     expire: "پای ته یې ورسوه", remove: "لرې کړه", confirmRemove: (e) => `د ${e} سوپر برفي لرې شي؟`, confirmExpire: (e) => `د ${e} سوپر برفي همدا اوس پای ته ورسېږي؟`,
     noEnd: "د پای نېټه نه لري", endsOn: (d) => `تر ${d} پورې`, sourceApp: "په اپ کې پېرل شوی", noAccount: "تر اوسه حساب نه لري (چې په دې برېښنالیک ننوځي فعالېږي)",
@@ -117,7 +120,8 @@ const en: SuperText = {
   energyUpsell: "With Barfi Super your energy never runs out.",
   admin: {
     tab: "Super Barfi", analytics: "Super Barfi analytics", list: "Super users", search: "Search email", all: "All", gift: "Free (gift)", paid: "Paid", active: "Active", expired: "Expired",
-    kind: "Type", chooseKind: "Choose Free (gift) or Paid.", email: "User's email", amount: "Amount paid (AFN, optional)", until: "Ends on (optional)", note: "Note (optional)",
+    kind: "Type", chooseKind: "Choose Free (gift) or Paid.", email: "User's email", amount: "Amount paid (AFN, optional)", note: "Note (optional)",
+    duration: "Duration", durationNeeded: "Enter the duration as a whole number.", units: { days: "Days", weeks: "Weeks", months: "Months" }, endsPreview: (d) => `Active until ${d}`,
     add: "Add Super user", added: "Super user added.",
     expire: "Expire now", remove: "Remove", confirmRemove: (e) => `Remove Barfi Super for ${e}?`, confirmExpire: (e) => `End Barfi Super for ${e} now?`,
     noEnd: "No end date", endsOn: (d) => `until ${d}`, sourceApp: "Bought in app", noAccount: "No account yet (works once they sign in with this email)",
