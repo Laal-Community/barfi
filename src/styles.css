@@ -202,19 +202,12 @@ img { max-width: 100%; }
 .page-sub { color: var(--muted); line-height: 1.8; margin-top: 0; }
 .section-title { font-size: var(--fs-lg); font-weight: 900; margin: 1.75rem 0 .75rem; }
 .friends-grid { display: grid; gap: 1rem; margin-top: 1rem; }
-@media (min-width: 640px) {
-  .friends-grid { grid-template-columns: 1fr 1fr; }
-  /* Two to a row the cards are narrow: the face sits on top and the text gets the card's full width. */
-  .friends-grid .friend { flex-direction: column; align-items: center; text-align: center; }
-  .friends-grid .friend > div { width: 100%; }
-}
+@media (min-width: 640px) { .friends-grid { grid-template-columns: 1fr 1fr; } }
 .friend { display: flex; gap: 1rem; align-items: flex-start; }
 .friend img { width: 84px; height: 84px; flex: none; object-fit: cover; object-position: top; border-radius: 50%; background: var(--soft); }
 .friend h3 { margin: 0 0 .25rem; font-size: var(--fs-lg); }
 .friend h3 small { color: var(--muted); font-weight: 700; font-size: var(--fs-sm); margin-inline-start: .3rem; }
 .friend p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.8; font-size: .93rem; }
-/* The guide's unit list can run to several lines: a rounded box, not a pill (a pill turns into a blob). */
-.friend .tag { border-radius: 12px; line-height: 1.9; padding: .35rem .75rem; }
 .tag { display: inline-block; font-size: var(--fs-xs); font-weight: 800; color: var(--blue-d); background: var(--blue-l); border-radius: 999px; padding: .15rem .65rem; }
 .mascot-card { background: linear-gradient(135deg, var(--blue-l), var(--card)); }
 .mascot-card img { width: 110px; height: auto; border-radius: 0; background: none; }

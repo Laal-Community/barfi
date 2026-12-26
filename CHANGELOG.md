@@ -6,12 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Added
-- Home greeting: Barfi says hello in his 3D look (the waving render, `img/barfi-greet.webp`), gently bobbing beside the speech bubble like Duolingo's home mascot; still when less motion is asked for.
-
 ### Fixed
 - Desktop: the lesson card on the learning path opens right under the tapped lesson again (it was placed from the screen edge, not the path column, and landed under the side menu).
-- Barfi's friends page: two to a row on wide screens, each face sits on top with the text full width below, and the guide's unit list is a rounded box instead of a stretched pill.
 
 ### Changed
 - Cloud save uses far less Supabase egress: a save is skipped when the synced progress is exactly what the cloud already holds, and a save no longer asks for the whole progress blob back. With migration `0018_save_progress.sql`, `public.save_progress` answers only with the keys the server's clock checks changed (usually `{}`); until it is run, the app falls back to the older upsert.
