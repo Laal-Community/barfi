@@ -14,11 +14,18 @@ import { readBaseline, endGuest } from "./guest";
 import { mergeGuest } from "./guestMerge";
 import { applyServerTime, monoNow, now as clockNow, timeZone, isTrusted } from "./clock";
 import { serverCorrections } from "./serverTime";
+import { missingFunction, progressSig, saveProgress, type SaveClient } from "./progressSave";
 
 const SAVE_DELAY = 3000;
 const RETRY_DELAY = 30000;
 let started = false, userId: string | null = null, dirty = false, applying = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
+/**
+ * Signature (lib/progressSave progressSig) of what the cloud holds for this account as far as this device knows: set
+ * after each successful save and after reading the cloud copy. A save of exactly that is not sent (no upload, no
+ * answer): only real changes reach the cloud. Null when unknown (signed out, a new account, after a failed save).
+ */
+let savedSig: string | null = null;
 
 const setStatus = (status: ReturnType<typeof useCloud.getState>["status"]) => useCloud.setState({ status });
 const online = () => isOnline() && (typeof navigator === "undefined" || navigator.onLine !== false);
@@ -38,7 +45,6 @@ let lastClock = -Infinity;
 /** When the server has no clock functions yet (0016 not run), ask again only after this long. */
 const CLOCK_MISSING_RETRY = 10 * 60_000;
 let clockMissingAt = -Infinity;
-const missingFunction = (e: { code?: string; message?: string } | null) => !!e && (e.code === "PGRST202" || e.code === "42883" || /could not find the function|does not exist/i.test(e.message ?? ""));
 /** Anchors older than this are refreshed before a save (they stay valid; this only keeps drift small). */
 const CLOCK_FRESH = 15 * 60_000;
 /**
@@ -90,11 +96,11 @@ export async function startSync() {
     const u = session?.user ?? null;
     useCloud.setState({ user: u ? { id: u.id, email: u.email ?? "" } : null, checked: true });
     if (u && u.id !== userId) {
-      userId = u.id;
+      userId = u.id; savedSig = null;
       // Supabase asks not to await its own calls inside this callback.
       setTimeout(() => { void pullAndMerge(); void import("./pay").then((m) => m.refreshEntitlements()); void import("./superPlan").then((m) => m.refreshSuper()); }, 0);
     } else if (!u) {
-      userId = null; dirty = false; clearTimeout(timer); setStatus("idle");
+      userId = null; savedSig = null; dirty = false; clearTimeout(timer); setStatus("idle");
       useStore.getState().setPaid(noPaid()); // bought gems and Plus belong to the account, not the device
       useStore.getState().setSuperUntil(0); // so does Barfi Super
     }
@@ -133,6 +139,8 @@ async function pullAndMerge() {
     try { cloud = parseProgress(data.data); }
     catch { console.warn("Barfi cloud: ignoring a cloud copy that is not valid progress"); }
   }
+  // What the cloud holds now: the save below is skipped when the merged copy is exactly that (nothing new to send).
+  savedSig = cloud ? progressSig(data!.data, timeZone()) : null;
   // Progress made as an offline guest (lib/guest) is added to the account once; then this device is no longer a guest.
   const guest = readBaseline();
   if (guest) merged = mergeGuest(local, cloud, guest);
@@ -142,7 +150,7 @@ async function pullAndMerge() {
   applying = true;
   try { useStore.getState().applyProgress(merged); } finally { applying = false; }
   // The merged copy is on the device now, so a later merge must not add the guest's progress again.
-  if (guest) endGuest();
+  if (guest) { endGuest(); savedSig = null; }
   await push();
 }
 
@@ -152,17 +160,26 @@ async function push() {
   if (!sb || !id) return;
   if (!online()) { dirty = true; return setStatus("offline"); }
   dirty = false;
+  // Nothing changed since the last save (or the cloud already has exactly this): send nothing. Runs still waiting to
+  // be checked in always go through the save (their check-in and markSynced ride on it).
+  if (savedSig !== null && !(useStore.getState().pendingRuns ?? []).length && progressSig(syncedOf(useStore.getState()), timeZone()) === savedSig) {
+    if (useCloud.getState().status !== "saved") setStatus("saved");
+    void pushLeague().finally(() => import("./social").then((m) => m.flushFeed()).catch(() => {}));
+    return;
+  }
   setStatus("saving");
   // Runs waiting to be placed in time, or an old anchor: check in with the server's clock before saving.
   if ((useStore.getState().pendingRuns ?? []).length || !isTrusted() || performance.now() - lastClock > CLOCK_FRESH) await syncClock();
   if (id !== userId) return;
   const savedAt = clockNow();
-  const sent = syncedOf(useStore.getState());
-  // The time zone goes with the save so the server counts the same local day (0016_server_time.sql).
-  const { data: back, error } = await sb.from("progress").upsert({ user_id: id, data: { ...sent, clock: { tz: timeZone() } }, updated_at: new Date(savedAt).toISOString() }).select("data").maybeSingle();
-  if (error) { console.warn("Barfi cloud: could not save progress", error.message); setStatus(online() ? "error" : "offline"); return schedule(RETRY_DELAY); }
+  const sent = syncedOf(useStore.getState()), tz = timeZone();
+  // The time zone goes with the save so the server counts the same local day (0016_server_time.sql). The answer is only
+  // what the server kept differently (0018_save_progress.sql), or the whole stored copy before that migration is run.
+  const res = await saveProgress(sb as unknown as SaveClient, id, sent, tz, new Date(savedAt).toISOString());
+  if (!res.ok) { savedSig = null; console.warn("Barfi cloud: could not save progress", res.error.message); setStatus(online() ? "error" : "offline"); return schedule(RETRY_DELAY); }
+  if (id === userId) savedSig = res.back ? progressSig(res.back, tz) : null;
   // The server may have kept something a changed clock tried to grant: take its values (quietly, no message).
-  const fix = back?.data ? serverCorrections(sent, back.data, syncedOf(useStore.getState())) : null;
+  const fix = res.back ? serverCorrections(sent, res.back, syncedOf(useStore.getState())) : null;
   if (fix) { applying = true; try { useStore.setState(fix); } finally { applying = false; } }
   useStore.getState().markSynced(savedAt);
   if (!dirty) setStatus("saved");

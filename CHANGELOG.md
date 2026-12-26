@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- The learner's own character is redrawn in a friendly, Duolingo-like style with a soft 3D finish: bigger round head lit from the top, large glossy eyes, a button nose, fuller hair with a shine band, and a shaded shirt. Same choices and colours as before, so every saved character keeps its look.
+
+### Fixed
+- Profile: Barfi's friends faces in the «دوستان برفی» card show each whole head centred in its circle, and the first circle is no longer cut at the edge.
+- Desktop: the lesson card on the learning path opens right under the tapped lesson again (it was placed from the screen edge, not the path column, and landed under the side menu).
+
+### Changed
+- Cloud save uses far less Supabase egress: a save is skipped when the synced progress is exactly what the cloud already holds, and a save no longer asks for the whole progress blob back. With migration `0018_save_progress.sql`, `public.save_progress` answers only with the keys the server's clock checks changed (usually `{}`); until it is run, the app falls back to the older upsert.
+
 ## [0.19.0] - 2026-12-25
 
 ### Added
