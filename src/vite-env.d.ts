@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY?: string;
   /** Optional: origin of the payment functions when they are not on this site (e.g. the GitHub Pages mirror). */
   readonly VITE_PAY_URL?: string;
+  /** "off" turns Google Analytics off (lib/analytics.ts). */
+  readonly VITE_GA_ID?: string;
 }
 
 declare const __APP_VERSION__: string;

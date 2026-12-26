@@ -24,9 +24,13 @@ export type SalesRange = "7d" | "30d" | "90d" | "365d";
 export const SALES_RANGE_DAYS: Record<SalesRange, number> = { "7d": 7, "30d": 30, "90d": 90, "365d": 365 };
 export type SalesInterval = "day" | "week" | "month";
 
-/** The sales report for the last `days` days (the server keeps it between 1 and 730). */
+/**
+ * The sales report for the last `days` days (the server keeps it between 1 and 730). Where public.purchases does not
+ * exist (0003_payments.sql never run in that project, so nothing was ever sold) admin_sales fails with 42P01: that
+ * is shown as the empty "no sales yet" report, not as an error.
+ */
 export const adminSales = (days: number): Promise<AdminResult<SalesReport>> =>
-  callAdmin<unknown>("admin_sales", { p_days: days }).then((r) => (r.ok ? { ok: true, data: normalizeSales(r.data) } : r));
+  callAdmin<unknown>("admin_sales", { p_days: days }, () => ({ days })).then((r) => (r.ok ? { ok: true, data: normalizeSales(r.data) } : r));
 
 const num = (v: unknown) => { const n = typeof v === "number" ? v : Number(v); return Number.isFinite(n) ? n : 0; };
 const arr = (v: unknown): Record<string, unknown>[] => (Array.isArray(v) ? v : []);

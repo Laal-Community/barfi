@@ -4,7 +4,7 @@
 // Keep them true to the code: when what Barfi stores or who it shares data with changes, update these texts,
 // bump EFFECTIVE_DATE, and note the change in CHANGELOG.md. The English version is the governing one.
 
-export const EFFECTIVE_DATE = "2026-12-16";
+export const EFFECTIVE_DATE = "2026-12-27";
 export const CONTACT_EMAIL = "itsminanak@gmail.com";
 export const SITE_URL = "https://barfiaf.vercel.app";
 export const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
@@ -61,7 +61,7 @@ export const PRIVACY: LegalDoc = {
         heading: "1. The short version",
         list: [
           "We collect only what Barfi needs to work: your account (email, and your basic Google profile if you sign in with Google), the learner profile you create, and your learning progress.",
-          "We do not show ads, we do not use analytics or tracking cookies, and we never sell your information.",
+          "We do not show ads and we never sell your information. We use Google Analytics only to count which screens of Barfi are opened (no names, emails or anything you type), with IP addresses anonymised.",
           "Google user data is used only to sign you in, and is handled in line with the Google API Services User Data Policy, including its Limited Use requirements.",
           `You can ask us to delete your account and data at any time by writing to ${CONTACT_EMAIL}.`,
         ],
@@ -80,7 +80,7 @@ export const PRIVACY: LegalDoc = {
           "Technical information: like any website, our hosting and database providers (Vercel and Supabase) process your IP address, browser and device type, and request logs, so they can deliver the service and keep it secure.",
         ],
         after: [
-          "What we do not collect: Barfi has no analytics, advertising or tracking tools. We do not record or store your voice. Speaking exercises use your browser's built-in speech recognition only when you start one and allow the microphone; some browsers (such as Chrome) send that audio to their own speech service to turn it into text, under the browser maker's privacy policy, and Barfi receives only the resulting text, which it does not store. Lessons are read aloud with your device's own voices. Daily reminders are created on your device; Barfi has no push-notification server.",
+          "Usage statistics: Barfi uses Google Analytics to count page views, that is which screen of the app is opened (for example Home or Profile), with the device type and approximate country Google derives from an anonymised IP address. It never receives your name, email, answers, or anything you say or type to Barfi or the tutor, and it is not linked to your account. What we do not collect: Barfi has no advertising tools. We do not record or store your voice. Speaking exercises use your browser's built-in speech recognition only when you start one and allow the microphone; some browsers (such as Chrome) send that audio to their own speech service to turn it into text, under the browser maker's privacy policy, and Barfi receives only the resulting text, which it does not store. Lessons are read aloud with your device's own voices. Daily reminders are created on your device; Barfi has no push-notification server.",
         ],
       },
       {
@@ -107,7 +107,7 @@ export const PRIVACY: LegalDoc = {
       {
         heading: "5. Cookies and storage on your device",
         p: [
-          "Barfi does not use advertising or tracking cookies. To work quickly and offline, it stores data in your browser:",
+          "Barfi does not use advertising cookies. Google Analytics sets its own cookies to count visits (see section 2). To work quickly and offline, Barfi stores data in your browser:",
         ],
         list: [
           "Local storage: your progress and settings (barfi-progress), your sign-in session (barfi-auth), and small markers such as when a reminder was last shown or your last league rank.",
@@ -123,6 +123,7 @@ export const PRIVACY: LegalDoc = {
           "Supabase: authentication and database (accounts, profiles, progress, leagues and social data).",
           "Vercel: website hosting and the server functions for payments.",
           "Google: only if you choose to sign in with Google.",
+          "Google Analytics: anonymous page-view counts (which screens are opened), never what you type.",
           "HesabPay: payment processing, only if you make a purchase.",
           "Other signed-in Barfi learners: they can see your public profile and leaderboard information (and, when the social features are available, your posts, follows and reactions) as described in section 2.",
         ],
@@ -185,7 +186,7 @@ export const PRIVACY: LegalDoc = {
         heading: "۱. به طور خلاصه",
         list: [
           "ما فقط چیزی را جمع می‌کنیم که برفی برای کار کردن لازم دارد: حساب شما (ایمیل، و اگر با Google وارد شوید، پروفایل ابتدایی Google)، پروفایل آموزشی‌ای که می‌سازید و پیشرفت درسی شما.",
-          "ما اعلان تجارتی نشان نمی‌دهیم، از ابزار تحلیل یا کوکی‌های ردیابی استفاده نمی‌کنیم و هرگز معلومات شما را نمی‌فروشیم.",
+          "ما اعلان تجارتی نشان نمی‌دهیم و هرگز معلومات شما را نمی‌فروشیم. از Google Analytics فقط برای شمردن اینکه کدام صفحه‌های برفی باز می‌شوند استفاده می‌کنیم (بدون نام، ایمیل یا هر چیزی که می‌نویسید) و آدرس IP ناشناس می‌شود.",
           "معلومات کاربر Google فقط برای ورود شما به کار می‌رود و مطابق «پالیسی معلومات کاربر خدمات API گوگل»، به شمول شرایط «استفادهٔ محدود»، با آن رفتار می‌شود.",
           `هر وقت بخواهید، می‌توانید با نوشتن به ${CONTACT_EMAIL} حذف حساب و معلومات خود را درخواست کنید.`,
         ],
@@ -204,7 +205,7 @@ export const PRIVACY: LegalDoc = {
           "معلومات تخنیکی: مانند هر ویب‌سایت، فراهم‌کنندگان میزبانی و دیتابیس ما (Vercel و Supabase) آدرس IP، نوع مرورگر و دستگاه و لاگ‌های درخواست را پردازش می‌کنند تا خدمت را برسانند و امن نگه دارند.",
         ],
         after: [
-          "آنچه جمع نمی‌کنیم: برفی هیچ ابزار تحلیل، اعلان یا ردیابی ندارد. ما صدای شما را ثبت یا ذخیره نمی‌کنیم. تمرین‌های گفتاری فقط وقتی شما آن را شروع کنید و اجازهٔ مایکروفون بدهید، از تشخیص گفتار خود مرورگر استفاده می‌کنند؛ بعضی مرورگرها (مانند Chrome) آن صدا را برای تبدیل به متن به خدمت گفتاری خودشان می‌فرستند که تابع پالیسی حریم خصوصی سازندهٔ مرورگر است؛ برفی فقط متن نتیجه را می‌گیرد و آن را ذخیره نمی‌کند. درس‌ها با صداهای خود دستگاه شما خوانده می‌شوند. یادآوری‌های روزانه روی دستگاه شما ساخته می‌شوند و برفی سرور پوش‌نوتیفیکیشن ندارد.",
+          "آمار استفاده: برفی با Google Analytics بازدید صفحه‌ها را می‌شمارد، یعنی کدام صفحهٔ اپ باز می‌شود (مثلاً خانه یا پروفایل)، همراه با نوع دستگاه و کشور تقریبی که Google از آدرس IP ناشناس‌شده می‌فهمد. نام، ایمیل، جواب‌ها یا هر چیزی که به برفی یا معلم می‌گویید یا می‌نویسید هرگز به آن فرستاده نمی‌شود و به حساب شما وصل نیست. آنچه جمع نمی‌کنیم: برفی هیچ ابزار اعلان ندارد. ما صدای شما را ثبت یا ذخیره نمی‌کنیم. تمرین‌های گفتاری فقط وقتی شما آن را شروع کنید و اجازهٔ مایکروفون بدهید، از تشخیص گفتار خود مرورگر استفاده می‌کنند؛ بعضی مرورگرها (مانند Chrome) آن صدا را برای تبدیل به متن به خدمت گفتاری خودشان می‌فرستند که تابع پالیسی حریم خصوصی سازندهٔ مرورگر است؛ برفی فقط متن نتیجه را می‌گیرد و آن را ذخیره نمی‌کند. درس‌ها با صداهای خود دستگاه شما خوانده می‌شوند. یادآوری‌های روزانه روی دستگاه شما ساخته می‌شوند و برفی سرور پوش‌نوتیفیکیشن ندارد.",
         ],
       },
       {
@@ -230,7 +231,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "۵. کوکی‌ها و ذخیره روی دستگاه شما",
-        p: ["برفی از کوکی‌های اعلانی یا ردیابی استفاده نمی‌کند. برای سرعت و کار بدون انترنت، معلومات را در مرورگر شما نگه می‌دارد:"],
+        p: ["برفی از کوکی‌های اعلانی استفاده نمی‌کند. Google Analytics برای شمردن بازدیدها کوکی‌های خودش را می‌گذارد (بخش ۲). برای سرعت و کار بدون انترنت، برفی معلومات را در مرورگر شما نگه می‌دارد:"],
         list: [
           "حافظهٔ محلی (local storage): پیشرفت و تنظیمات (barfi-progress)، نشست ورود (barfi-auth)، و نشانه‌های کوچک مانند آخرین زمان یادآوری یا آخرین رتبهٔ لیگ.",
           "حافظهٔ نشست (session storage): شمارهٔ سفارش یک پرداخت در جریان، که با بستن تب پاک می‌شود.",
@@ -245,6 +246,7 @@ export const PRIVACY: LegalDoc = {
           "Supabase: تأیید هویت و دیتابیس (حساب‌ها، پروفایل‌ها، پیشرفت، لیگ‌ها و معلومات اجتماعی).",
           "Vercel: میزبانی ویب‌سایت و توابع سرور برای پرداخت.",
           "Google: فقط اگر ورود با Google را انتخاب کنید.",
+          "Google Analytics: شمارش ناشناس بازدید صفحه‌ها (کدام صفحه‌ها باز می‌شوند)، هرگز آنچه می‌نویسید.",
           "HesabPay: پردازش پرداخت، فقط اگر خرید کنید.",
           "دیگر یادگیرندگان واردشدهٔ برفی: آن‌ها پروفایل عمومی و معلومات جدول رده‌بندی شما (و، وقتی ویژگی‌های اجتماعی فعال شود، پست‌ها، دنبال‌کردن‌ها و واکنش‌های شما) را مطابق بخش ۲ می‌بینند.",
         ],
@@ -307,7 +309,7 @@ export const PRIVACY: LegalDoc = {
         heading: "۱. په لنډه توګه",
         list: [
           "موږ یوازې هغه څه راټولوو چې برفي یې د کار لپاره اړتیا لري: ستاسو حساب (برېښنالیک، او که له Google سره ننوځئ، د Google لومړنی پروفایل)، هغه زده‌کړیز پروفایل چې تاسو یې جوړوئ، او ستاسو د زده‌کړې پرمختګ.",
-          "موږ اعلانونه نه ښیو، د تحلیل وسایل یا د تعقیب کوکیز نه کاروو او هېڅکله ستاسو معلومات نه پلورو.",
+          "موږ اعلانونه نه ښیو او هېڅکله ستاسو معلومات نه پلورو. Google Analytics یوازې د دې شمېرلو لپاره کاروو چې د برفي کومې پاڼې خلاصېږي (پرته له نوم، بریښنالیک یا هر هغه څه چې لیکئ)، او IP پته ناپېژندل کېږي.",
           "د Google کارن معلومات یوازې ستاسو د ننوتلو لپاره کارول کېږي او د «د Google API خدمتونو د کارن معلوماتو تګلارې» سره سم، د «محدودې کارونې» شرطونو په ګډون، ورسره چلند کېږي.",
           `هر وخت چې وغواړئ، کولی شئ ${CONTACT_EMAIL} ته په لیکلو د خپل حساب او معلوماتو د ړنګولو غوښتنه وکړئ.`,
         ],
@@ -326,7 +328,7 @@ export const PRIVACY: LegalDoc = {
           "تخنیکي معلومات: د هرې وېبپاڼې په څېر، زموږ د کوربه‌توب او ډیټابېس چمتو کوونکي (Vercel او Supabase) ستاسو IP پته، د براوزر او وسیلې ډول او د غوښتنو لاګونه پروسس کوي، څو خدمت ورسوي او خوندي یې وساتي.",
         ],
         after: [
-          "هغه څه چې نه یې راټولوو: برفي د تحلیل، اعلان یا تعقیب هېڅ وسیله نه لري. موږ ستاسو غږ نه ثبتوو او نه یې ساتو. د خبرو تمرینونه یوازې هغه وخت چې تاسو یې پیل کړئ او مایکروفون ته اجازه ورکړئ، د براوزر خپل د غږ پېژندنه کاروي؛ ځینې براوزرونه (لکه Chrome) هغه غږ متن ته د اړولو لپاره خپل غږیز خدمت ته لېږي چې د براوزر جوړوونکي د محرمیت تګلارې تابع دی؛ برفي یوازې پایلې متن ترلاسه کوي او نه یې ساتي. لوستونه ستاسو د وسیلې په خپلو غږونو لوستل کېږي. ورځنۍ یادونې ستاسو په وسیله کې جوړېږي؛ برفي د پوش خبرتیاوو سرور نه لري.",
+          "د کارونې شمېرې: برفي د Google Analytics په مرسته د پاڼو کتنې شمېري، یعنې د اپ کومه پاڼه خلاصېږي (لکه کور یا پروفایل)، د وسیلې ډول او نږدې هېواد سره چې Google یې له ناپېژندل شوې IP پتې څخه اټکلوي. ستاسو نوم، بریښنالیک، ځوابونه یا هر هغه څه چې برفي یا ښوونکي ته وایئ یا لیکئ هېڅکله ورته نه لېږل کېږي او ستاسو له حساب سره نه تړل کېږي. هغه څه چې نه یې راټولوو: برفي د اعلان هېڅ وسیله نه لري. موږ ستاسو غږ نه ثبتوو او نه یې ساتو. د خبرو تمرینونه یوازې هغه وخت چې تاسو یې پیل کړئ او مایکروفون ته اجازه ورکړئ، د براوزر خپل د غږ پېژندنه کاروي؛ ځینې براوزرونه (لکه Chrome) هغه غږ متن ته د اړولو لپاره خپل غږیز خدمت ته لېږي چې د براوزر جوړوونکي د محرمیت تګلارې تابع دی؛ برفي یوازې پایلې متن ترلاسه کوي او نه یې ساتي. لوستونه ستاسو د وسیلې په خپلو غږونو لوستل کېږي. ورځنۍ یادونې ستاسو په وسیله کې جوړېږي؛ برفي د پوش خبرتیاوو سرور نه لري.",
         ],
       },
       {
@@ -352,7 +354,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "۵. کوکیز او ستاسو په وسیله کې ساتنه",
-        p: ["برفي د اعلان یا تعقیب کوکیز نه کاروي. د چټکتیا او له انټرنټ پرته کار لپاره، معلومات ستاسو په براوزر کې ساتي:"],
+        p: ["برفي د اعلان کوکیز نه کاروي. Google Analytics د کتنو د شمېرلو لپاره خپل کوکیز ږدي (۲ برخه). د چټکتیا او له انټرنټ پرته کار لپاره، برفي معلومات ستاسو په براوزر کې ساتي:"],
         list: [
           "ځایي حافظه (local storage): پرمختګ او امستنې (barfi-progress)، د ننوتلو غونډه (barfi-auth)، او کوچنۍ نښې لکه د وروستۍ یادونې وخت یا د لیګ وروستۍ درجه.",
           "د غونډې حافظه (session storage): د روانې تادیې د امر شمېره، چې د ټب په تړلو پاکېږي.",
@@ -367,6 +369,7 @@ export const PRIVACY: LegalDoc = {
           "Supabase: د هویت تایید او ډیټابېس (حسابونه، پروفایلونه، پرمختګ، لیګونه او ټولنیز معلومات).",
           "Vercel: د وېبپاڼې کوربه‌توب او د تادیې لپاره د سرور فنکشنونه.",
           "Google: یوازې که له Google سره ننوتل وټاکئ.",
+          "Google Analytics: د پاڼو د کتنو ناپېژندل شوې شمېرنه (کومې پاڼې خلاصېږي)، هېڅکله هغه څه نه چې تاسو یې لیکئ.",
           "HesabPay: د تادیې پروسس، یوازې که څه وپېرئ.",
           "د برفي نور ننوتي زده‌کوونکي: هغوی ستاسو عامه پروفایل او د درجه‌بندۍ معلومات (او، کله چې ټولنیز ځانګړتیاوې فعالې شي، ستاسو پوسټونه، تعقیبونه او غبرګونونه) د ۲مې برخې سره سم لیدلی شي.",
         ],

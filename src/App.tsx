@@ -26,6 +26,7 @@ const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m
 import { ResetUndoBar } from "./components/ResetUndo";
 import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
+import { initAnalytics, trackScreen } from "./lib/analytics";
 const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
@@ -144,6 +145,12 @@ export default function App() {
     if (!signedIn && cloudEnabled) return;
     if (new URLSearchParams(window.location.search).has("pay")) { setView("shop"); void handlePayReturn(); }
   }, [signedIn]);
+
+  // Google Analytics (lib/analytics): loaded once after the address above is cleaned; one page view per screen,
+  // named by the screen only (never what the learner types).
+  useEffect(() => { initAnalytics(); }, []);
+  const screen = gate === "loading" ? "" : gate === "signin" ? "signin" : !hasLanguage || !hasProfile ? "onboarding" : active ? "lesson" : view;
+  useEffect(() => { if (screen) trackScreen(screen); }, [screen]);
 
   // Sign-in is required online: nothing else opens until the learner is signed in. Offline the app opens as a guest.
   if (gate === "loading") return <Loading screen />;
