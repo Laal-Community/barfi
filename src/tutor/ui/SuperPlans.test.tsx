@@ -95,7 +95,7 @@ describe("Buy Super page", () => {
     expect($("super-credit")!.textContent).toContain("+93 787 356 841");
     expect($("super-warning")!.textContent).toBe(st.warning);
     expect(($("super-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/93787356841");
-    expect($("super-price")!.textContent).toBe(st.price("۵۰"));
+    expect($("super-price")!.textContent).toBe(st.price("۱۰۰"));
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
   });
   it("RTL strings exist in fa, ps and en; Barfi is never بارفی", () => {

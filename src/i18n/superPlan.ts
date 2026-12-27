@@ -2,6 +2,8 @@
 // and the admin's Super Barfi tab, in Dari (fa), Pashto (ps) and English (en). fa/ps read right to left.
 // ps: EVERY Pashto string in this file is new (Dec 2026) and needs a native-speaker review.
 // Barfi is always برفی / برفي, never بارفی. No other language-learning app is ever named.
+// Owner rule (Dec 27 2026): Super is SHOWN as unlimited messages and "more call time" with no numbers. The server's
+// real Super limits (api/_lib/tutor/plans.ts, public.tutor_quota) are unchanged; past them Super sees only superBusy.
 import { useStore } from "../store";
 
 export type SuperLang = "fa" | "ps" | "en";
@@ -35,7 +37,7 @@ export interface SuperText {
 
 const fa: SuperText = {
   name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
-  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "تماس با برفی: روزی ۲ تماس، هر کدام ۵ دقیقه", "پیام به برفی: تا ۳۰ پیام در هر ۱۲ ساعت"],
+  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام"],
   freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود"],
   price: (n) => `${n} افغانی برای ۳۰ روز`, priceTodo: "",
   active: (d) => `سوپر برفی تا ${d} فعال است`, activeNoEnd: "سوپر برفی فعال است",
@@ -48,8 +50,8 @@ const fa: SuperText = {
   supportTitle: "پشتیبانی", supportBody: "سوال یا مشکلی داری؟ به ایمیل پشتیبانی برفی بنویس:",
   back: "برگشت", open: "سوپر برفی", openSub: "انرژی بی‌پایان و وقت بیشتر با برفی",
   getSuper: "سوپر برفی بگیر",
-  callLimitTitle: "تماس رایگان امروزت تمام شد", callLimitBody: "برنامهٔ رایگان: روزی ۱ تماس ۲ دقیقه‌ای. با سوپر برفی روزی ۲ تماس داری، هر کدام ۵ دقیقه.",
-  chatLimitTitle: "۵ پیام رایگان امروزت تمام شد", chatLimitBody: "با سوپر برفی تا ۳۰ پیام در هر ۱۲ ساعت می‌توانی بفرستی.",
+  callLimitTitle: "تماس رایگان امروزت تمام شد", callLimitBody: "برنامهٔ رایگان: روزی ۱ تماس ۲ دقیقه‌ای. با سوپر برفی وقت بیشتری برای تماس با برفی داری.",
+  chatLimitTitle: "۵ پیام رایگان امروزت تمام شد", chatLimitBody: "با سوپر برفی می‌توانی بی‌نهایت پیام بفرستی.",
   callsLeft: (n) => `رایگان: امروز ${n} تماس مانده`, msgsLeft: (n) => `رایگان: امروز ${n} پیام مانده`,
   superBusy: "برفی مصروف است، کمی بعد دوباره امتحان کن.", signIn: "برای گپ زدن با برفی وارد حسابت شو.", minutes: (n) => `${n} دقیقه`,
   freeAgain: (t) => `دوباره رایگان: ${t}`, goodbye: "وقت تمام شد! برفی خداحافظی می‌کند؛ دفعهٔ بعد می‌بینمت.",
@@ -71,7 +73,7 @@ const fa: SuperText = {
 // ps: needs native review (all strings below)
 const ps: SuperText = {
   name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
-  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "برفي ته زنګ: ورځې ۲ زنګونه، هر یو ۵ دقیقې", "برفي ته پیغام: په هرو ۱۲ ساعتونو کې تر ۳۰ پیغامونو پورې"],
+  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه"],
   freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي"],
   price: (n) => `${n} افغانۍ د ۳۰ ورځو لپاره`, priceTodo: "",
   active: (d) => `سوپر برفي تر ${d} پورې فعال دی`, activeNoEnd: "سوپر برفي فعال دی",
@@ -84,8 +86,8 @@ const ps: SuperText = {
   supportTitle: "ملاتړ", supportBody: "پوښتنه یا ستونزه لرې؟ د برفي د ملاتړ برېښنالیک ته ولیکه:",
   back: "شاته", open: "سوپر برفي", openSub: "نه ختمېدونکې انرژي او له برفي سره ډېر وخت",
   getSuper: "سوپر برفي واخله",
-  callLimitTitle: "د نن وړیا زنګ دې پای ته ورسېد", callLimitBody: "وړیا پلان: ورځې ۱ زنګ، ۲ دقیقې. له سوپر برفي سره ورځې ۲ زنګونه لرې، هر یو ۵ دقیقې.",
-  chatLimitTitle: "د نن ۵ وړیا پیغامونه دې پای ته ورسېدل", chatLimitBody: "له سوپر برفي سره په هرو ۱۲ ساعتونو کې تر ۳۰ پیغامونو پورې لېږلی شې.",
+  callLimitTitle: "د نن وړیا زنګ دې پای ته ورسېد", callLimitBody: "وړیا پلان: ورځې ۱ زنګ، ۲ دقیقې. په سوپر برفي سره له برفي سره د زنګ لپاره ډېر وخت لرې.",
+  chatLimitTitle: "د نن ۵ وړیا پیغامونه دې پای ته ورسېدل", chatLimitBody: "له سوپر برفي سره بې‌حده پیغامونه لېږلی شې.",
   callsLeft: (n) => `وړیا: نن ${n} زنګ پاتې دی`, msgsLeft: (n) => `وړیا: نن ${n} پیغامونه پاتې دي`,
   superBusy: "برفي بوخت دی، لږ وروسته بیا هڅه وکړه.", signIn: "له برفي سره د خبرو لپاره خپل حساب ته ننوځه.", minutes: (n) => `${n} دقیقې`,
   freeAgain: (t) => `بیا وړیا: ${t}`, goodbye: "وخت پای ته ورسېد! برفي خدای پامان وايي؛ بل ځل به دې ووینم.",
@@ -106,7 +108,7 @@ const ps: SuperText = {
 
 const en: SuperText = {
   name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
-  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "Call Barfi: 2 calls a day, 5 minutes each", "Text Barfi: up to 30 messages every 12 hours"],
+  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages"],
   freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours"],
   price: (n) => `${n} AFN for 30 days`, priceTodo: "",
   active: (d) => `Barfi Super is active until ${d}`, activeNoEnd: "Barfi Super is active",
@@ -119,8 +121,8 @@ const en: SuperText = {
   supportTitle: "Support", supportBody: "Questions or a problem? Write to Barfi support:",
   back: "Back", open: "Barfi Super", openSub: "Unlimited energy and more time with Barfi",
   getSuper: "Get Barfi Super",
-  callLimitTitle: "Today's free call is used", callLimitBody: "Free plan: 1 call a day, 2 minutes. Barfi Super gives you 2 calls a day, 5 minutes each.",
-  chatLimitTitle: "You've used today's 5 free messages", chatLimitBody: "With Barfi Super you can send up to 30 messages every 12 hours.",
+  callLimitTitle: "Today's free call is used", callLimitBody: "Free plan: 1 call a day, 2 minutes. Barfi Super gives you more call time with Barfi.",
+  chatLimitTitle: "You've used today's 5 free messages", chatLimitBody: "With Barfi Super you can send unlimited messages.",
   callsLeft: (n) => `Free: ${n} call left today`, msgsLeft: (n) => `Free: ${n} messages left today`,
   superBusy: "Barfi is busy, try again later.", signIn: "Sign in to talk with Barfi.", minutes: (n) => `${n} minutes`,
   freeAgain: (t) => `Free again: ${t}`, goodbye: "Time's up! Barfi says goodbye. See you next time.",
