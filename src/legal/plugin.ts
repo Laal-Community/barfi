@@ -28,7 +28,7 @@ export function injectSiteVerification(html: string, token: string | null): stri
   return html.replace("</head>", `  <meta name="google-site-verification" content="${token}">\n</head>`);
 }
 
-function fontFile(name: string): Buffer | null {
+export function fontFile(name: string): Buffer | null {
   try {
     const require = createRequire(import.meta.url);
     const css = require.resolve("@fontsource-variable/vazirmatn/wght.css");

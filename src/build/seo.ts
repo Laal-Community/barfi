@@ -19,6 +19,7 @@ export interface SitemapPage { path: string; changefreq: "daily" | "weekly" | "m
 /** Every public, indexable page, relative to the site root ("" is the home page). */
 export const PUBLIC_PAGES: readonly SitemapPage[] = [
   { path: "", changefreq: "weekly", priority: 1 },
+  { path: "download", changefreq: "weekly", priority: 0.8 },
   ...LEGAL_PAGES.map((p) => ({ path: p, changefreq: "monthly" as const, priority: 0.3 })),
 ];
 
