@@ -77,6 +77,9 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
     if (required && p === "network") useGuest.setState({ unreachable: true });
   };
 
+  // Warm Google's sign-in script up so the Google button opens its dialog at once (website only, when enabled).
+  useEffect(() => { void import("../lib/googleIdentity").then((m) => m.preloadGis()).catch(() => {}); }, []);
+
   async function google() {
     setBusy(true); setMsg(null);
     try { const r = await (await sync()).signInWithGoogle(); if (!r.ok) bad(r.problem); } catch { bad("other"); } finally { setBusy(false); }

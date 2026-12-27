@@ -257,7 +257,21 @@ export async function signInWithGoogle(): Promise<Result> {
       await Browser.open({ url: data.url, presentationStyle: "popover", toolbarColor: "#3b78c2" });
       return { ok: true };
     }
-    const { error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + import.meta.env.BASE_URL } });
+    const sb = await client();
+    // On barfiaf.vercel.app Google's own dialog (Google Identity Services) names Barfi instead of the Supabase domain;
+    // the old redirect stays as the fallback whenever that dialog cannot be shown (lib/googleIdentity).
+    const gis = await import("./googleIdentity");
+    if (gis.gisAllowed(window.location.origin)) {
+      const r = await gis.requestGoogleIdToken();
+      // Closed Google's dialog: nothing to report, the sign-in gate simply stays.
+      if ("cancelled" in r) return { ok: true };
+      if ("credential" in r) {
+        const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: r.credential, nonce: r.nonce });
+        if (!error) return { ok: true };
+        console.warn("Barfi cloud: Google ID token sign-in failed, using the redirect", error.message);
+      }
+    }
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + import.meta.env.BASE_URL } });
     return error ? fail(error) : { ok: true };
   } catch (e) { return fail(e as Error); }
 }
