@@ -1,11 +1,13 @@
 // Renders the public /download page (./content.ts) to one static HTML file, in the look of the legal pages
 // (src/legal/render.ts): Dari first, with Pashto and English one tap away. Built by ./plugin.ts; runs only in Node.
 import { CONTACT_EMAIL as SUPPORT_EMAIL, SITE_URL } from "../legal/content.ts";
-import { APK_RELEASE, DOWNLOAD_LANGS, DOWNLOAD_TEXT, type DownloadLang, type DownloadText } from "./content.ts";
+import { APK_RELEASE, DIRECT_APK_URL, LATEST_RELEASE_API, DOWNLOAD_LANGS, DOWNLOAD_TEXT, type DownloadLang, type DownloadText } from "./content.ts";
 
 export interface DownloadRenderOptions {
   base: string;
   fonts?: { arabic?: string; latin?: string };
+  /** The page's script (./hero.ts) as built or served; without it the page is fully static. */
+  script?: string;
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -27,22 +29,30 @@ function steps(list: string[]): string {
   return `<ol class="steps">${list.map((s) => `<li>${esc(s).replace("barfiaf.vercel.app", `<a href="${SITE_URL}/" dir="ltr">barfiaf.vercel.app</a>`)}</li>`).join("")}</ol>`;
 }
 
+const ARROW = `<svg class="ic-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECK = `<svg class="ic-check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 function version(lang: DownloadLang, t: DownloadText, base: string): string {
   const v = APK_RELEASE;
   return `<article id="${lang}" lang="${lang}" dir="${t.dir}" class="v">
-<section class="hero card">
-  <img class="mascot" src="${base}img/barfi-wave.webp" alt="" width="180" height="180">
+<section class="hero">
   <h1>${esc(t.title)}</h1>
-  <p>${esc(t.sub)}</p>
-</section>
-<section class="card apk">
-  <h2>${esc(t.apkTitle)}</h2>
-  <p>${esc(t.apkBody)}</p>
-  <p class="ver"><span class="badge" data-version="${v.version}">${esc(t.version(ver(lang)))}</span></p>
-  <p class="meta">${esc(t.updated(releaseDate(lang)))} · ${esc(t.size(localDigits(String(v.sizeMb), lang)))}</p>
-  <a class="btn wide" href="${v.url}" rel="noopener">${esc(t.apkButton)} · ${esc(t.version(ver(lang)))}</a>
-  <p class="muted">${esc(t.apkNote)}</p>
-  <details><summary>${esc(t.sha)}</summary><code dir="ltr">${v.sha256}</code></details>
+  <p class="sub">${esc(t.sub)}</p>
+  <div class="dls">
+    <a class="dl store" href="${v.url}" rel="noopener">
+      <img class="ak" src="${base}img/appkhana.png" alt="" width="44" height="44">
+      <span class="txt"><small>${esc(t.storeLabel)}</small><b>${esc(t.storeName)}</b></span>
+    </a>
+    <a class="dl direct" href="${DIRECT_APK_URL}" download>
+      <span class="ic">${ARROW}${CHECK}</span>
+      <span class="txt"><small>${esc(t.directLabel)} · <span data-gh-version>${ver(lang)}</span></small><b class="idle">${esc(t.directButton)}</b><b class="done">${esc(t.downloading)}</b></span>
+      <span class="shine" aria-hidden="true"></span>
+    </a>
+  </div>
+  <p class="meta">${esc(t.version(ver(lang)))} · ${esc(t.updated(releaseDate(lang)))} · ${esc(t.size(localDigits(String(v.sizeMb), lang)))}</p>
+  <p class="muted">${esc(t.apkBody)} ${esc(t.apkNote)}</p>
+  <p class="muted small">${esc(t.directNote)}</p>
+  <details><summary>${esc(t.sha)} (${esc(t.version(ver(lang)))})</summary><code dir="ltr">${v.sha256}</code></details>
 </section>
 <section class="card">
   <h2>${esc(t.pwaTitle)}</h2>
@@ -89,7 +99,7 @@ export function renderDownloadPage(opts: DownloadRenderOptions): string {
   const langLinks = DOWNLOAD_LANGS.map((l) => `<a href="#${l}" lang="${l}">${esc(DOWNLOAD_TEXT[l].langName)}</a>`).join("");
 
   return `<!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-base="${base}" data-release-api="${LATEST_RELEASE_API}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -120,49 +130,101 @@ export function renderDownloadPage(opts: DownloadRenderOptions): string {
 <link rel="icon" type="image/png" sizes="32x32" href="${base}favicon-32.png">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="manifest" href="${base}manifest.webmanifest">
+<link rel="preload" as="image" href="${base}img/barfi-wave.webp">
+${opts.script ? `<script type="module" src="${opts.script}"></script>` : ""}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <style>
 ${fontFaces}
-:root{--green:#3b78c2;--green-d:#2a5c99;--blue-l:#e8f2fc;--blue-d:#2f6fb4;--ink:#3b4252;--muted:#7b8496;--line:#e3e7ee;--bg:#fff;--card:#fff;color-scheme:light dark}
+:root{--blue:#3b78c2;--blue-d:#2a5c99;--blue-l:#e8f2fc;--sky:#8ec5ff;--ak:#e32324;--ak-d:#b8191a;--ink:#1f2937;--muted:#6b7280;--line:#e5e9f0;--bg:#f6f9fd;--card:#ffffff;color-scheme:light dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:"Vazirmatn Variable","Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 10% 0%,#f1f5fb 0,transparent 40%),radial-gradient(circle at 90% 100%,#eef3f9 0,transparent 40%);background-attachment:fixed;line-height:1.75}
+body{font-family:"Vazirmatn Variable","Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--blue-d);font-weight:700;overflow-wrap:anywhere}
-header{background:var(--green);color:#fff;padding:.9rem 1rem}
-header .inner,main{max-width:760px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:.6rem 1rem}
+header .inner,main{max-width:880px;margin:0 auto}
 header .inner{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-weight:900;font-size:1.2rem}
-.brand img{width:40px;height:40px;border-radius:12px;background:#fff}
-nav.langs{display:flex;gap:.4rem}
-nav.langs a{color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:.1rem .8rem;text-decoration:none}
-main{padding:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font-weight:900;font-size:1.15rem}
+.brand img{width:38px;height:38px;border-radius:11px;box-shadow:0 2px 8px rgba(59,120,194,.25)}
+nav.langs{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.25rem}
+nav.langs a{position:relative;color:var(--muted);border-radius:999px;padding:.2rem .9rem;text-decoration:none;font-weight:700;transition:background .2s,color .2s}
+nav.langs a:hover{color:var(--ink);background:var(--blue-l)}
+/* Active language: solid brand pill with a dot; the rest stay quiet. Dari is active when no language is picked. */
+body:has(#fa:target) nav.langs a[href="#fa"],body:has(#ps:target) nav.langs a[href="#ps"],body:has(#en:target) nav.langs a[href="#en"],
+body:not(:has(.v:target)) nav.langs a[href="#fa"]{background:var(--blue);color:#fff;font-weight:900;box-shadow:0 3px 10px rgba(59,120,194,.35)}
+body:has(#fa:target) nav.langs a[href="#fa"]::before,body:has(#ps:target) nav.langs a[href="#ps"]::before,body:has(#en:target) nav.langs a[href="#en"]::before,
+body:not(:has(.v:target)) nav.langs a[href="#fa"]::before{content:"";display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:#fff;margin-inline-end:.4rem;vertical-align:middle}
+main{padding:0 1rem}
+.stage-wrap{position:relative;margin:1.2rem auto 0;width:calc(100% - 2rem);max-width:880px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#cfe6ff 0,#eaf4ff 45%,#f7fbff 100%);border:1px solid #d8e7f8}
+.stage-wrap::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(255,255,255,.75));pointer-events:none}
+#barfi3d{position:relative;height:clamp(260px,46vw,380px);display:grid;place-items:center;cursor:pointer}
+#barfi3d .still{width:clamp(170px,30vw,240px);height:auto;filter:drop-shadow(0 18px 24px rgba(42,92,153,.25))}
+#barfi3d.live .still{display:none}
+#barfi3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.say{position:absolute;top:1rem;inset-inline-start:50%;translate:-50% 0;z-index:2;background:#fff;color:var(--ink);font-weight:800;border-radius:18px;padding:.5rem 1rem;box-shadow:0 8px 22px rgba(31,41,55,.12);white-space:nowrap;font-size:.98rem;animation:pop .5s .6s both}
+[dir="rtl"] .say{translate:50% 0}
+.say::after{content:"";position:absolute;bottom:-8px;left:50%;translate:-50% 0;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.say span{display:none}
+body:has(#fa:target) .say [lang="fa"],body:has(#ps:target) .say [lang="ps"],body:has(#en:target) .say [lang="en"],body:not(:has(.v:target)) .say [lang="fa"]{display:inline}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
 .v{display:none}
 .v:target,main:not(:has(.v:target)) #fa{display:block}
-.card{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:1.2rem 1.3rem;margin:1rem 0}
-.hero{text-align:center}
-.mascot{width:150px;height:150px;object-fit:contain}
-h1{margin:.3rem 0;font-size:1.8rem;line-height:1.3;color:var(--green-d)}
-h2{margin:.1rem 0 .4rem;font-size:1.3rem;color:var(--green-d)}
+.hero{text-align:center;padding:1.4rem 0 .4rem}
+h1{margin:.2rem 0;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.25;font-weight:900;letter-spacing:-.01em;background:linear-gradient(90deg,var(--blue-d),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:560px;margin:.4rem auto 1rem;color:var(--muted);font-size:1.05rem}
+.dls{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin:1.1rem 0 .6rem}
+.dl{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.7rem;min-width:240px;min-height:64px;padding:.55rem 1.2rem;border-radius:18px;text-decoration:none;color:#fff;text-align:start;transition:transform .18s,box-shadow .18s}
+.dl:hover{transform:translateY(-2px)}
+.dl:active{transform:translateY(1px)}
+.dl:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.dl .txt{display:flex;flex-direction:column;line-height:1.25}
+.dl small{font-size:.78rem;font-weight:600;opacity:.9}
+.dl b{font-size:1.15rem;font-weight:900}
+.dl.store{background:linear-gradient(180deg,#ef3536,var(--ak));box-shadow:0 6px 0 var(--ak-d),0 12px 24px rgba(227,35,36,.3)}
+.dl.store:hover{box-shadow:0 8px 0 var(--ak-d),0 16px 28px rgba(227,35,36,.35)}
+.dl.store .ak{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain;padding:2px}
+.dl.direct{background:linear-gradient(135deg,#4b8ad6,var(--blue) 55%,var(--blue-d));box-shadow:0 6px 0 #234c80,0 12px 24px rgba(59,120,194,.35)}
+.dl.direct:hover{box-shadow:0 8px 0 #234c80,0 16px 30px rgba(59,120,194,.45)}
+.dl.direct .ic{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18)}
+.dl.direct .ic svg{position:absolute}
+.ic-arrow{animation:drop 1.6s ease-in-out 3}
+.dl.direct:hover .ic-arrow{animation:drop .9s ease-in-out infinite}
+.ic-check,.dl.direct .done{display:none}
+.dl.direct.started .ic-arrow,.dl.direct.started .idle{display:none}
+.dl.direct.started .ic-check{display:block;animation:pop .35s both}
+.dl.direct.started .done{display:block}
+.dl.direct.started{background:linear-gradient(135deg,#34a865,#23894f)}
+@keyframes drop{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+/* A light sweeps across the direct button a few times, and again on hover. */
+.shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 66%);transform:translateX(-120%);animation:sweep 2.8s 1.2s ease-in-out 3;pointer-events:none}
+.dl.direct:hover .shine{animation:sweep 1.1s ease-in-out}
+@keyframes sweep{to{transform:translateX(120%)}}
+.dl.direct::before{content:"";position:absolute;inset:-3px;border-radius:21px;border:2px solid var(--sky);opacity:0;animation:ring 2.4s 1s ease-out 3;pointer-events:none}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.meta{color:var(--ink);font-weight:700;font-size:.92rem;margin-top:1rem}
+.muted{color:var(--muted);font-size:.92rem;max-width:620px;margin:.3rem auto}
+.small{font-size:.82rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.3rem 1.4rem;margin:1.4rem 0;box-shadow:0 10px 30px rgba(31,41,55,.05)}
+h2{margin:.1rem 0 .4rem;font-size:1.3rem;font-weight:900;color:var(--blue-d)}
 h3{margin:.4rem 0;font-size:1.05rem;display:flex;align-items:center;gap:.4rem}
 p{margin:.4rem 0}
-.apk{border-color:var(--green)}
-.ver{margin:.6rem 0 .2rem}
-.badge{display:inline-block;background:var(--blue-l);color:var(--green-d);border-radius:999px;padding:.2rem 1rem;font-weight:900;font-size:1.25rem}
-.meta,.muted{color:var(--muted);font-size:.92rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.2rem;border-radius:16px;border:2px solid var(--green-d);border-bottom-width:5px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;margin:.6rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.2rem;border-radius:14px;border:2px solid var(--blue);color:var(--blue-d);text-decoration:none;font-weight:800;margin:.6rem 0;transition:background .2s}
+.btn:hover{background:var(--blue-l)}
 .btn.wide{display:flex;width:100%}
-.btn.ghost{background:transparent;color:var(--green-d)}
-details{margin-top:.4rem;font-size:.85rem;color:var(--muted)}
+details{margin:.6rem auto 0;font-size:.82rem;color:var(--muted);max-width:620px}
 summary{cursor:pointer}
-code{display:block;word-break:break-all;background:var(--blue-l);border-radius:10px;padding:.4rem .6rem;margin-top:.3rem;font-size:.78rem}
+code{display:block;word-break:break-all;background:var(--blue-l);border-radius:10px;padding:.4rem .6rem;margin-top:.3rem;font-size:.76rem;text-align:left}
 .cols{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:.6rem 0}
-.os{border:2px solid var(--line);border-radius:14px;padding:.6rem .9rem}
+.os{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:.7rem 1rem}
 .steps{margin:.2rem 0;padding-inline-start:1.3rem}
 .steps li{margin:.35rem 0}
 [dir="rtl"] .steps{list-style:persian}
 .note{background:var(--blue-l);border-radius:12px;padding:.5rem .8rem;font-size:.9rem}
-footer{color:var(--muted);font-size:.92rem;text-align:center;padding:.6rem 0 2rem}
-@media (prefers-color-scheme:dark){:root{--ink:#e3e8f0;--muted:#9aa4b5;--line:#2c3546;--bg:#151b26;--card:#1b2230;--blue-l:#1f2b3d;--blue-d:#8ab9ec;--green-d:#8ab9ec}body{background-image:none}.btn{color:#fff;border-color:#2a5c99}.btn.ghost{color:var(--green-d);border-color:var(--green-d)}}
+footer{color:var(--muted);font-size:.9rem;text-align:center;padding:.6rem 0 2rem}
+@media (max-width:540px){.dl{width:100%}.say{font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media (prefers-color-scheme:dark){:root{--ink:#e7ecf3;--muted:#9aa4b5;--line:#273246;--bg:#0f1520;--card:#161e2c;--blue-l:#1b2a40;--blue-d:#8ab9ec}
+.stage-wrap{background:radial-gradient(120% 90% at 50% 100%,#1d3552 0,#142338 50%,#0f1826 100%);border-color:#22324a}.stage-wrap::after{background:linear-gradient(transparent,rgba(15,21,32,.7))}
+.say{background:#1f2a3c;color:var(--ink)}.say::after{border-top-color:#1f2a3c}h1{background:linear-gradient(90deg,#8ab9ec,#b9d8fb);-webkit-background-clip:text;background-clip:text}}
 </style>
 </head>
 <body>
@@ -170,6 +232,10 @@ footer{color:var(--muted);font-size:.92rem;text-align:center;padding:.6rem 0 2re
 <a class="brand" href="${base}"><img src="${base}img/icon-192.png" alt="" width="40" height="40">برفی · Barfi</a>
 <nav class="langs" aria-label="Language">${langLinks}</nav>
 </div></header>
+<div class="stage-wrap">
+<p class="say" aria-hidden="true">${DOWNLOAD_LANGS.map((l) => `<span lang="${l}">${esc(DOWNLOAD_TEXT[l].say)}</span>`).join("")}</p>
+<div id="barfi3d"><img class="still" src="${base}img/barfi-wave.webp" alt="برفی · Barfi" width="240" height="240"></div>
+</div>
 <main>
 ${DOWNLOAD_LANGS.map((l) => version(l, DOWNLOAD_TEXT[l], base)).join("\n")}
 </main>
