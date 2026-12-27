@@ -21,11 +21,16 @@ import { isNative } from "./lib/platform";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { finishSplash, startSplash } from "./splash/splash";
 import { initErrorReporting } from "./lib/errorReport";
+import { leaveIfStaticPage } from "./lib/staticPageGuard";
+
+// /download and the other website pages are never the app: an old service worker that answered one with the app is
+// dropped and the page fetched again (src/lib/staticPageGuard.ts).
+const leaving = leaveIfStaticPage(isNative(), import.meta.env.BASE_URL);
 
 // Cache the app for offline use; new versions install themselves on the next visit.
 // The Android app ships every file inside the APK, so it needs no service worker.
 let notifyOffline: (() => void) | null = null;
-if (!isNative()) registerSW({ immediate: true, onOfflineReady: () => notifyOffline?.() });
+if (!isNative() && !leaving) registerSW({ immediate: true, onOfflineReady: () => notifyOffline?.() });
 else void import("./lib/native").then((m) => m.startNative());
 
 // The launch splash (index.html #splash, src/splash/splash.ts): at least SPLASH_MIN_MS on every open, with the live 3D
@@ -51,7 +56,7 @@ function OfflineToast() {
   return show ? <div className="toast" role="status"><Art name="wifi" className="art-lead" />{t.offlineReady}</div> : null;
 }
 
-createRoot(document.getElementById("app")!).render(
+if (!leaving) createRoot(document.getElementById("app")!).render(
   <StrictMode>
     <ErrorBoundary><App /></ErrorBoundary>
     <OfflineToast />

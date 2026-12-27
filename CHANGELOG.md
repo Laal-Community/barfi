@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- صفحهٔ `/download` (و حریم خصوصی و شرایط) حالا برای همه باز می‌شود؛ گوشی‌ای که سرویس‌ورکر قدیمی داشت به جای آن صفحهٔ ورود اپ را نشان می‌داد.
+- `/download`, `/privacy` and `/terms` open for everyone: a phone with an older service worker showed the app's sign-in screen instead; the app now drops that worker and loads the page again (`src/lib/staticPageGuard.ts`).
+
 ## [0.21.0] - 2026-12-27
 
 خوش‌نویسی انگلیسی، زیردوره‌های انگلیسی با آیکون هر سطح، صفحهٔ دانلود، صفحهٔ تازهٔ سوپر برفی و ورود با گوگل به نام برفی. نسخهٔ اندروید 2100.
