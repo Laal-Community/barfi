@@ -11,7 +11,11 @@ export type Mood = "happy" | "encourage" | "confused" | "thinking" | "neutral";
 export const MOODS: readonly Mood[] = ["happy", "encourage", "confused", "thinking", "neutral"];
 
 export interface Turn { role: "learner" | "barfi"; text: string }
-export interface Correction { said: string; better: string; why: string; kind: "grammar" | "vocabulary" | "pronunciation" | "structure" }
+export interface Correction {
+  said: string; better: string; why: string; kind: "grammar" | "vocabulary" | "pronunciation" | "structure";
+  /** major = a real, meaning-changing mistake that Barfi corrects out loud; minor = a small slip (shown only). */
+  severity?: "minor" | "major";
+}
 export interface VocabItem { word: string; meaning: string; example?: string }
 export interface PronNote { word: string; tip: string }
 
@@ -22,6 +26,8 @@ export interface TurnReply {
   /** The same explanation for the voice only: short vowels (zabar/zer/pesh) on ambiguous words. Never shown. */
   explainTts?: string | null;
   correction: Correction | null;
+  /** Barfi asked the learner to say it again (after a big mistake was corrected out loud). */
+  retry?: boolean;
   vocab: VocabItem[];
   pronunciation: PronNote[];
   mood: Mood;

@@ -23,7 +23,8 @@ export function asCorrection(v: unknown): Correction | null {
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, "").replace(/\s+/g, " ").trim();
   if (norm(said) === norm(better)) return null;
   const kind = (KINDS as readonly string[]).includes(x.kind as string) ? (x.kind as Correction["kind"]) : "grammar";
-  return { said, better, why: clean(x.why ?? x.explain, 400), kind };
+  const severity = x.severity === "major" || x.severity === "minor" ? x.severity : undefined;
+  return { said, better, why: clean(x.why ?? x.explain, 400), kind, ...(severity ? { severity } : {}) };
 }
 
 export function asVocab(v: unknown): VocabItem | null {

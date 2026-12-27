@@ -21,6 +21,8 @@ export interface TutorText {
   problems: { unconfigured: string; unavailable: string; offline: string; busy: string; "rate-limited": string; "session-over": string; error: string };
   retry: string; back: string;
   correction: string; youSaid: string; better: string;
+  /** Shown under a big mistake Barfi corrected out loud: the learner is invited to say it again. */
+  sayAgain: string;
   // review
   reviewTitle: string; reviewWriting: string; wentWell: string; mistakes: string; newWords: string; pronunciation: string;
   summary: string; nextPractice: string; score: string; newSession: string; done: string; suggestedLevel(l: string): string;
@@ -60,7 +62,7 @@ const fa: TutorText = {
     "rate-limited": "امروز جلسه‌های زیادی داشتی. کمی بعد دوباره بیا.", "session-over": "زمان جلسه تمام شده است.", error: "چیزی درست کار نکرد. دوباره امتحان کن.",
   },
   retry: "دوباره", back: "برگشت",
-  correction: "اصلاح", youSaid: "گفتی", better: "بهتر است",
+  correction: "اصلاح", youSaid: "گفتی", better: "بهتر است", sayAgain: "یک بار دیگر بگو",
   reviewTitle: "جلسه تمام شد!", reviewWriting: "برفی خلاصهٔ جلسه را می‌نویسد…", wentWell: "چه خوب بود", mistakes: "اشتباه‌ها و درستش", newWords: "واژه‌های تازه", pronunciation: "تلفظ",
   summary: "خلاصه", nextPractice: "تمرین بعدی", score: "امتیاز", newSession: "جلسهٔ تازه", done: "تمام", suggestedLevel: (l) => `سطح پیشنهادی بعدی: ${l}`,
   localReview: "خلاصهٔ کامل ساخته نشد؛ این خلاصه از اصلاح‌های همین جلسه است.", noMistakes: "اشتباه مهمی نبود. آفرین!",
@@ -103,7 +105,7 @@ const ps: TutorText = {
     "rate-limited": "نن دې ډېرې ناستې وکړې. لږ وروسته بیا راشه.", "session-over": "د ناستې وخت پای ته رسېدلی.", error: "یو څه سم کار ونه کړ. بیا هڅه وکړه.",
   },
   retry: "بیا", back: "شاته",
-  correction: "سمون", youSaid: "دې وویل", better: "ښه یې دا دی",
+  correction: "سمون", youSaid: "دې وویل", better: "ښه یې دا دی", sayAgain: "یو ځل بیا یې ووایه",
   reviewTitle: "ناسته پای ته ورسېده!", reviewWriting: "برفي د ناستې لنډیز لیکي…", wentWell: "څه ښه وو", mistakes: "تېروتنې او سمون یې", newWords: "نوې کلمې", pronunciation: "تلفظ",
   summary: "لنډیز", nextPractice: "بل تمرین", score: "نمره", newSession: "نوې ناسته", done: "پای", suggestedLevel: (l) => `راتلونکې وړاندیز شوې کچه: ${l}`,
   localReview: "بشپړ لنډیز جوړ نه شو؛ دا لنډیز د همدې ناستې له سمونونو دی.", noMistakes: "کومه مهمه تېروتنه نه وه. شاباس!",

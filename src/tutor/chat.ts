@@ -43,8 +43,13 @@ export type ChatResult = { ok: true; reply: string } | { ok: false; problem: Tut
 export interface ChatDeps { url: string; fetch: typeof fetch; online(): boolean; timeoutMs?: number; token?: (refresh?: boolean) => Promise<string | null> }
 const defaultDeps: ChatDeps = { url: TUTOR_URL, fetch: (...a) => fetch(...a), online: () => typeof navigator === "undefined" || navigator.onLine !== false, token: supabaseToken };
 
-/** Ask Barfi. `history` is the conversation so far ending with the learner's new message; the last 10 are sent. */
-export async function askBarfi(lang: ChatLang, history: Pick<ChatMsg, "role" | "text">[], d: ChatDeps = defaultDeps): Promise<ChatResult> {
+/**
+ * Ask Barfi. `history` is the conversation so far ending with the learner's new message; the last 10 are sent.
+ * With `onText`, the answer is streamed: onText gets the whole text so far each time more arrives (the server answers
+ * application/x-ndjson), and the result still carries the final, cleaned answer. A server that does not stream
+ * answers with plain JSON, which works the same way (onText is then not called).
+ */
+export async function askBarfi(lang: ChatLang, history: Pick<ChatMsg, "role" | "text">[], d: ChatDeps = defaultDeps, onText?: (soFar: string) => void): Promise<ChatResult> {
   const last = history[history.length - 1];
   if (!last || last.role !== "user" || !last.text.trim()) return { ok: false, problem: "error" };
   if (last.text.trim().length > MAX_CHAT_INPUT) return { ok: false, problem: "too-long" };
@@ -55,10 +60,11 @@ export async function askBarfi(lang: ChatLang, history: Pick<ChatMsg, "role" | "
   try {
     const send = async (refresh: boolean) => {
       const token = d.token ? await d.token(refresh).catch(() => null) : null;
-      return d.fetch(d.url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ action: "chat", lang, messages }), signal: ctl.signal });
+      return d.fetch(d.url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ action: "chat", lang, messages, ...(onText ? { stream: true } : {}) }), signal: ctl.signal });
     };
     let r = await send(false);
     if (r.status === 401 && d.token) r = await send(true); // an expired sign-in: refresh it once
+    if (r.ok && (r.headers.get("content-type") ?? "").includes("application/x-ndjson")) return await readChatStream(r, onText);
     const isJson = (r.headers.get("content-type") ?? "").includes("application/json");
     const j = isJson ? ((await r.json().catch(() => null)) as { reply?: unknown; error?: string; quota?: unknown; plan?: string } | null) : null;
     if (j) noteQuota("chat", r.status === 429 && (j.error === "limit" || j.plan === "super") ? j : j.quota);
@@ -69,6 +75,38 @@ export async function askBarfi(lang: ChatLang, history: Pick<ChatMsg, "role" | "
   } catch {
     return { ok: false, problem: d.online() ? "unavailable" : "offline" };
   } finally { clearTimeout(timer); }
+}
+
+interface StreamLine { t?: unknown; done?: unknown; reply?: unknown; quota?: unknown; error?: unknown }
+
+/** Reads Text Barfi's streamed answer: {"t"} pieces, then {"done", reply, quota} or {"error"}. */
+export async function readChatStream(r: Response, onText?: (soFar: string) => void): Promise<ChatResult> {
+  const reader = r.body?.getReader();
+  if (!reader) return { ok: false, problem: "error" };
+  const dec = new TextDecoder();
+  let buf = "", text = "";
+  const handle = (raw: string): ChatResult | null => {
+    let j: StreamLine | null = null;
+    try { j = JSON.parse(raw) as StreamLine; } catch { return null; }
+    if (typeof j?.t === "string") { text += j.t; onText?.(text); return null; }
+    if (j?.done === true && typeof j.reply === "string" && j.reply.trim()) { noteQuota("chat", j.quota); return { ok: true, reply: j.reply }; }
+    if (j?.error) return { ok: false, problem: j.error === "timeout" ? "unavailable" : "error" };
+    return null;
+  };
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (value) buf += dec.decode(value, { stream: !done });
+    let nl: number;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const l = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+      if (!l) continue;
+      const out = handle(l);
+      if (out) { reader.cancel().catch(() => {}); return out; }
+    }
+    if (done) break;
+  }
+  const out = buf.trim() ? handle(buf.trim()) : null;
+  return out ?? { ok: false, problem: "error" };
 }
 
 /** Splits an answer into lines and **bold** runs for rendering as plain React text (no HTML is ever injected). */

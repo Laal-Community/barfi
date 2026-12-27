@@ -1,8 +1,10 @@
 // The provider chain: the fastest provider goes first; when its limit is hit, the next one answers, within the same
 // learner turn. Owner rule (2026-12-25): "the fastest APIs must go first; when one's limit is hit, the next must go".
 //
-// Default order (by measured speed; TUTOR_PROVIDERS overrides, e.g. "groq,cloudflare,gonkagg,gonkabroker,gemini"):
+// Default order (by measured speed; TUTOR_PROVIDERS overrides, e.g. "groq,llmflux,cloudflare,gonkagg,gonkabroker,gemini"):
 //   groq         GROQ_API_KEY                         ~0.3 s; small free quota (10/min, 100/day)
+//   llmflux      LLMFLUX_API_KEY                      paid student credits (llmflux.ts): first text in ~3-8 s, streamed;
+//                                                     5 requests/min for the whole account, $50 balance floor kept
 //   cloudflare   CF_API_TOKEN + CF_ACCOUNT_ID         Workers AI; 10,000 free neurons/day
 //   gonkagg      GONKA_BASE_URL + GONKA_API_KEY       Gonka via Proxy by Gonka.gg (free tokens, per-model queue)
 //   gonkabroker  GONKA2_BASE_URL + GONKA2_API_KEY     Gonka via GonkaBroker (~6 requests/min for the whole key)
@@ -15,15 +17,19 @@
 // skip a provider before it says 429. When the provider being tried is slow (TUTOR_HEDGE_MS, default 6 s) and a fast
 // one comes later in the chain, that one is started too and the first good answer wins; the slower call is cancelled.
 // State is per function instance (best effort); the providers' own 429s are the real limits.
+// Streaming (req.onDelta): the text of the provider that answers is passed on as it arrives. Fallback works as above
+// until the first piece has been sent; after that a failure is final (err.partial), and a raced provider that did
+// not send first is ignored and cancelled. Providers that cannot stream hand over their whole answer as one piece.
 import { LlmError, type Env, type Fetch, type LlmProvider, type LlmRequest, type LlmResult } from "./types.js";
 import { DEFAULT_GONKA_MODEL, GonkaProvider } from "./gonka.js";
 import { DEFAULT_GEMINI_MODEL, GeminiProvider } from "./gemini.js";
 import { DEFAULT_GROQ_BASE, DEFAULT_GROQ_MODEL, GroqProvider } from "./groq.js";
 import { CloudflareProvider, DEFAULT_CF_MODEL } from "./cloudflare.js";
+import { DEFAULT_LLMFLUX_BASE, DEFAULT_LLMFLUX_MODEL, LlmfluxProvider } from "./llmflux.js";
 
-export type ProviderName = "groq" | "cloudflare" | "gonkagg" | "gonkabroker" | "gemini";
-export const DEFAULT_ORDER: readonly ProviderName[] = ["groq", "cloudflare", "gonkagg", "gonkabroker", "gemini"];
-const ALIASES: Record<string, ProviderName> = { gonka: "gonkagg", gonka2: "gonkabroker", cf: "cloudflare", workersai: "cloudflare" };
+export type ProviderName = "groq" | "llmflux" | "cloudflare" | "gonkagg" | "gonkabroker" | "gemini";
+export const DEFAULT_ORDER: readonly ProviderName[] = ["groq", "llmflux", "cloudflare", "gonkagg", "gonkabroker", "gemini"];
+const ALIASES: Record<string, ProviderName> = { gonka: "gonkagg", gonka2: "gonkabroker", cf: "cloudflare", workersai: "cloudflare", flux: "llmflux" };
 const RETRYABLE = new Set(["rate-limited", "quota", "unavailable", "timeout", "upstream", "empty", "bad-request"]);
 export const COOL_MS = 20_000;
 
@@ -109,6 +115,9 @@ export class FallbackProvider implements RoutedProvider {
     const chain = this.order();
     let last: LlmError | null = null;
     const tried = new Set<number>();
+    // streaming: the first provider to send text owns the stream; nobody else's text is passed on
+    const sink = req.onDelta;
+    let owner = -1;
 
     const run = async (i: number, signal: AbortSignal): Promise<LlmResult> => {
       tried.add(i);
@@ -120,13 +129,17 @@ export class FallbackProvider implements RoutedProvider {
       const isLast = i === chain.length - 1;
       // a non-last provider gets at most 60% of what is left, so later ones still have time
       const timeoutMs = isLast ? left : Math.max(4000, Math.floor(left * 0.6));
+      const onDelta = sink ? (piece: string) => { if (owner < 0) owner = i; if (owner === i && piece) sink(piece); } : undefined;
       try {
-        const r = await p.chat({ ...req, timeoutMs, signal }, f);
+        const r = await p.chat({ ...req, timeoutMs, signal, onDelta }, f);
+        if (sink && owner >= 0 && owner !== i) throw new LlmError("aborted", `${p.name} finished after another provider streamed`, "", p.name);
+        if (sink && owner < 0) { owner = i; sink(r.text); } // a provider that cannot stream: its whole answer at once
         this.noteSuccess(r);
         return r;
       } catch (e) {
         const err = e instanceof LlmError ? e : new LlmError("upstream", e instanceof Error ? e.message : String(e), "", p.name);
         if (!err.provider) err.provider = p.name;
+        if (sink && owner === i && err.kind !== "aborted") err.partial = true;
         if (err.kind !== "aborted") this.noteFailure(err);
         last = err.kind === "aborted" ? last : err;
         throw err;
@@ -156,6 +169,8 @@ export class FallbackProvider implements RoutedProvider {
         return await this.race(run(i, ctl.signal), ctl, (sig) => run(hedge, sig));
       } catch (e) {
         const err = e as LlmError;
+        if (err.partial) throw err; // the learner already sees part of this answer: no second answer after it
+        if (sink && owner >= 0) throw err.kind === "aborted" && last ? last : err;
         if (err.kind !== "aborted" && !RETRYABLE.has(err.kind)) throw err;
       } finally { outer?.removeEventListener("abort", onOuter); }
     }
@@ -186,6 +201,9 @@ export function providersFromEnv(env: Env): Partial<Record<ProviderName, LlmProv
     const key = s(env[`${pre}_API_KEY`]), base = s(env[`${pre}_BASE_URL`]);
     if (key && base) out[name] = new GonkaProvider(key, base, s(env[`${pre}_MODEL`]) || s(env.GONKA_MODEL) || DEFAULT_GONKA_MODEL, name, s(env[`${pre}_REASONING_EFFORT`]) || undefined);
   }
+  if (s(env.LLMFLUX_API_KEY)) out.llmflux = new LlmfluxProvider(s(env.LLMFLUX_API_KEY), s(env.LLMFLUX_MODEL) || DEFAULT_LLMFLUX_MODEL, s(env.LLMFLUX_BASE_URL) || DEFAULT_LLMFLUX_BASE, {
+    minBalance: num(env.LLMFLUX_MIN_BALANCE, 50), maxPerDay: num(env.LLMFLUX_MAX_RPD, 3000), unknownPerDay: num(env.LLMFLUX_UNKNOWN_BALANCE_RPD, 200),
+  }, s(env.LLMFLUX_REASONING_EFFORT) || undefined);
   if (s(env.GEMINI_API_KEY)) out.gemini = new GeminiProvider(s(env.GEMINI_API_KEY), s(env.TUTOR_GEMINI_MODEL) || s(env.GEMINI_MODEL) || DEFAULT_GEMINI_MODEL);
   return out;
 }
@@ -211,6 +229,7 @@ export function budgetsFromEnv(env: Env): Map<string, Budget[]> {
   const DAY = 24 * 3600_000;
   return new Map<string, Budget[]>([
     ["groq", [new Budget(num(env.GROQ_MAX_RPM, 10)), new Budget(num(env.GROQ_MAX_RPD, 100), DAY)]],
+    ["llmflux", [new Budget(num(env.LLMFLUX_MAX_RPM, 4))]],
     ["cloudflare", [new Budget(num(env.CF_MAX_RPM, 0)), new Budget(num(env.CF_MAX_RPD, 0), DAY)]],
     ["gonkagg", [new Budget(num(env.GONKA_MAX_RPM, 0))]],
     ["gonkabroker", [new Budget(num(env.GONKA2_MAX_RPM, 6))]],
@@ -223,7 +242,7 @@ let cached: { sig: string; provider: FallbackProvider } | null = null;
 export function providerFromEnv(env: Env = process.env): RoutedProvider | null {
   const chain = chainFromEnv(env);
   if (!chain.length) return null;
-  const sig = [chain.map((p) => `${p.name}:${p.model}`).join("|"), env.GROQ_MAX_RPM, env.GROQ_MAX_RPD, env.CF_MAX_RPM, env.CF_MAX_RPD, env.GONKA_MAX_RPM, env.GONKA2_MAX_RPM, env.TUTOR_HEDGE_MS, env.TUTOR_AUTO_ORDER].join("|");
+  const sig = [chain.map((p) => `${p.name}:${p.model}`).join("|"), env.GROQ_MAX_RPM, env.GROQ_MAX_RPD, env.CF_MAX_RPM, env.CF_MAX_RPD, env.GONKA_MAX_RPM, env.GONKA2_MAX_RPM, env.LLMFLUX_MAX_RPM, env.LLMFLUX_MIN_BALANCE, env.LLMFLUX_MAX_RPD, env.LLMFLUX_UNKNOWN_BALANCE_RPD, env.TUTOR_HEDGE_MS, env.TUTOR_AUTO_ORDER].join("|");
   if (cached?.sig === sig) return cached.provider;
   cached = { sig, provider: new FallbackProvider(chain, { budgets: budgetsFromEnv(env), hedgeMs: num(env.TUTOR_HEDGE_MS, 6000), autoOrder: env.TUTOR_AUTO_ORDER === "1" }) };
   return cached.provider;

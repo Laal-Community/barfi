@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- LLMFlux (student credits) as a paid fast lane in the AI provider chain, right after Groq: Text Barfi, the AI teacher
+  and the voice tutor fall back to it when Groq's small free quota is used up. A spend guard keeps at least $50 of the
+  shared credits untouched, and the 5-requests-a-minute account limit falls back gracefully.
+- Streamed answers: Text Barfi and the AI teacher show the answer as it is written instead of after it is finished.
+- Voice tutor: a big, meaning-changing mistake is corrected out loud (what was not quite right, the right form, one
+  retry); small slips get no spoken correction.
+
+### Fixed
+- The AI teacher (/api/teacher) answered 502 because it called one Gemini model directly; it now uses the same
+  provider chain as the tutor.
+
 ## [0.20.0] - 2026-12-27
 
 نسخهٔ اندروید 2000. استاد برفی (تماس و پیام) برای همه، سوپر برفی، و انرژی ۱۸ ساعته.

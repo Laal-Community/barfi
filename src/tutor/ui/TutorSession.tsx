@@ -75,11 +75,12 @@ export function TutorSession({ tutor }: { tutor: Tutor }) {
           : last && <p className="ts-say" dir="ltr" lang="en">{last.say}</p>}
         {!busy && last?.explain && <p className="ts-explain">{last.explain}</p>}
         {!busy && last?.correction && (
-          <div className="ts-correction">
+          <div className={`ts-correction${last.correction.severity === "major" ? " major" : ""}`} data-testid="tutor-correction" data-severity={last.correction.severity ?? "minor"}>
             <b>{tt.correction}</b>
             <span><small>{tt.youSaid}:</small> <s dir="ltr" lang="en">{last.correction.said}</s></span>
             <span><small>{tt.better}:</small> <em dir="ltr" lang="en">{last.correction.better}</em></span>
             {last.correction.why && <span className="ts-why">{last.correction.why}</span>}
+            {last.retry && <span className="ts-again" data-testid="tutor-say-again">{tt.sayAgain}</span>}
           </div>
         )}
         {(listening || view.partial) && <p className="ts-partial" dir="ltr" lang="en">{view.partial || "…"}</p>}

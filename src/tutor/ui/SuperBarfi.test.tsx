@@ -79,7 +79,7 @@ describe("Text Barfi", () => {
     expect($("chat-lang-en")!.getAttribute("aria-checked")).toBe("true");
     await type("What is hello?");
     await click("chat-send");
-    expect(ask).toHaveBeenCalledWith("en", [expect.objectContaining({ role: "user", text: "What is hello?" })]);
+    expect(ask).toHaveBeenCalledWith("en", [expect.objectContaining({ role: "user", text: "What is hello?" })], undefined, expect.any(Function)); // streamed
     const answer = el.querySelector(".tb-msg.barfi[dir='ltr']")!;
     expect(answer.querySelector("strong")!.textContent).toBe("Hello");
     expect(loadChat().map((m) => m.role)).toEqual(["user", "barfi"]);
@@ -87,6 +87,21 @@ describe("Text Barfi", () => {
     await click("chat-clear-yes");
     expect(loadChat()).toEqual([]);
     expect(el.querySelectorAll(".tb-msg.user")).toHaveLength(0);
+  });
+  it("shows Barfi's answer while it is still being written (streamed), then the final answer", async () => {
+    let release: (v: { ok: true; reply: string }) => void = () => {};
+    let push: (s: string) => void = () => {};
+    const ask = vi.fn((_l: string, _h: unknown, _d: unknown, onText?: (s: string) => void) => { push = onText ?? (() => {}); return new Promise<{ ok: true; reply: string }>((r) => { release = r; }); });
+    await act(async () => { root.render(<TextBarfi tt={TUTOR.fa} uiLang="fa" chatLang="fa" onChatLang={() => {}} ask={ask} />); });
+    await type("حلقه چیست؟");
+    await click("chat-send");
+    expect($("chat-thinking")).not.toBeNull();
+    await act(async () => { push("حلقه یعنی "); });
+    expect($("chat-thinking")).toBeNull();
+    expect($("chat-streaming")!.textContent).toContain("حلقه یعنی");
+    await act(async () => { release({ ok: true, reply: "حلقه یعنی تکرار." }); });
+    expect($("chat-streaming")).toBeNull();
+    expect(loadChat().at(-1)).toMatchObject({ role: "barfi", text: "حلقه یعنی تکرار." });
   });
   it("shows the busy message and never renders HTML from an answer", async () => {
     const ask = vi.fn().mockResolvedValueOnce({ ok: false, problem: "busy" }).mockResolvedValueOnce({ ok: true, reply: "<img src=x onerror=alert(1)>" });

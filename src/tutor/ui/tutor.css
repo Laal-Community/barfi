@@ -78,6 +78,8 @@
 .ts-correction { display: grid; gap: .15rem; padding: .6rem .8rem; border-radius: var(--radius); background: var(--green-l); border-inline-start: 4px solid var(--green); font-size: var(--fs-sm); animation: tutor-up .22s ease-out both; }
 .ts-correction s { color: var(--red-d); }
 .ts-correction em { font-style: normal; font-weight: 800; color: var(--green-d); }
+.ts-correction.major { border-inline-start-width: 6px; }
+.ts-again { font-weight: 800; color: var(--green-d); }
 .ts-why { color: var(--muted); }
 .ts-partial { margin: 0; text-align: center; color: var(--muted); font-style: italic; }
 .ts-dots { display: flex; justify-content: center; gap: .35rem; margin: .6rem 0; }

@@ -1,15 +1,17 @@
-// Barfi AI teacher: a Vercel serverless function (Node runtime) that asks Google Gemini.
-// The key lives only on the server (Vercel → Settings → Environment Variables → GEMINI_API_KEY).
+// Barfi AI teacher: a Vercel serverless function (Node runtime). It asks the same provider chain as the voice tutor
+// (api/_lib/llm/router.ts: Groq, LLMFlux, Cloudflare, Gonka, Gemini — fastest first, each falling back to the next).
+// Keys live only on the server (Vercel → Settings → Environment Variables).
 // GET  /api/teacher → { configured: boolean }
 // POST /api/teacher { messages: [{ role: "user" | "model", text }], context } → { text }
-// Without the key it answers 503 { error: "not-configured" } and the app says the teacher is not set up.
+//   with stream: true → 200 application/x-ndjson: { "t": "<more text>" } lines, then { "done": true, "text" } or { "error" }.
+// With no provider configured it answers 503 { error: "not-configured" } and the app says the teacher is not set up.
 // Upstream failures are also logged to the admin page's Errors tab when SUPABASE_SERVICE_ROLE_KEY is set (_lib/errlog.ts).
 import { logServerError } from "./_lib/errlog.js";
+import { LlmError, providerFromEnv } from "./_lib/llm/index.js";
 
 interface Req { method?: string; body?: unknown; headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } }
-interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(): void }
+interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(): void; write?(chunk: Uint8Array): boolean; flushHeaders?(): void }
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const MAX_MESSAGE = 1000;
 const MAX_TURNS = 12;
 const MAX_TOTAL = 8000;
@@ -49,11 +51,11 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max
 export default async function handler(req: Req, res: Res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  const key = process.env.GEMINI_API_KEY;
-  if (req.method === "GET") return res.status(200).json({ configured: !!key });
+  const llm = providerFromEnv();
+  if (req.method === "GET") return res.status(200).json({ configured: !!llm });
   if (req.method === "OPTIONS") { res.status(204).end(); return; }
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
-  if (!key) return res.status(503).json({ error: "not-configured" });
+  if (!llm) return res.status(503).json({ error: "not-configured" });
 
   const fwd = req.headers["x-forwarded-for"];
   const ip = (Array.isArray(fwd) ? fwd[0] : fwd ?? "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
@@ -61,7 +63,7 @@ export default async function handler(req: Req, res: Res) {
 
   let body: unknown = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json({ error: "bad-json" }); } }
-  const b = (body ?? {}) as { messages?: unknown; context?: Record<string, unknown> };
+  const b = (body ?? {}) as { messages?: unknown; context?: Record<string, unknown>; stream?: unknown };
   if (!Array.isArray(b.messages) || !b.messages.length) return res.status(400).json({ error: "no-messages" });
   const messages = b.messages.slice(-MAX_TURNS).map((m) => {
     const x = (m ?? {}) as { role?: unknown; text?: unknown };
@@ -83,32 +85,41 @@ export default async function handler(req: Req, res: Res) {
     recentMistakes: Array.isArray(c.recentMistakes) ? c.recentMistakes.slice(0, 3).map((x) => str(x, 200)).filter(Boolean) : [],
   };
 
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt(ctx) }] },
-        contents: trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-        generationConfig: { temperature: 0.6, maxOutputTokens: 900, thinkingConfig: { thinkingBudget: 0 } },
-        safetySettings: ["HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT"]
-          .map((category) => ({ category, threshold: "BLOCK_MEDIUM_AND_ABOVE" })),
-      }),
-    });
-    if (r.status === 429) return res.status(429).json({ error: "rate-limited" });
-    if (!r.ok) {
-      const detail = (await r.text()).slice(0, 300);
-      console.error("Gemini error", r.status, detail);
-      await logServerError({ source: "api/teacher", message: `Gemini HTTP ${r.status}`, stack: detail });
-      return res.status(502).json({ error: "upstream" });
+  const streaming = b.stream === true && typeof res.write === "function";
+  let opened = false;
+  const line = (o: unknown) => { res.write!(new TextEncoder().encode(`${JSON.stringify(o)}\n`)); };
+  const onDelta = streaming ? (piece: string) => {
+    if (!opened) {
+      opened = true;
+      res.status(200);
+      res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
+      res.setHeader("X-Accel-Buffering", "no");
+      res.flushHeaders?.();
     }
-    const data = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-    const text = (data.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("").trim();
-    if (!text) { await logServerError({ source: "api/teacher", message: "Gemini answered with no text" }); return res.status(502).json({ error: "empty" }); }
+    line({ t: piece });
+  } : undefined;
+  try {
+    const r = await llm.chat({
+      system: systemPrompt(ctx),
+      messages: trimmed.map((m) => ({ role: m.role === "model" ? "assistant" as const : "user" as const, content: m.text })),
+      temperature: 0.6, maxTokens: 900, timeoutMs: 25_000, onDelta,
+    });
+    const text = r.text.trim();
+    if (!text) {
+      await logServerError({ source: "api/teacher", message: `${r.provider} answered with no text` });
+      if (opened) { line({ error: "empty" }); return res.end(); }
+      return res.status(502).json({ error: "empty" });
+    }
+    if (opened) { line({ done: true, text }); return res.end(); }
     return res.status(200).json({ text });
   } catch (e) {
-    console.error("Teacher failed", e instanceof Error ? e.message : e);
-    await logServerError({ source: "api/teacher", message: e instanceof Error ? `${e.name}: ${e.message}` : String(e), stack: e instanceof Error ? e.stack : null });
+    const err = e instanceof LlmError ? e : null;
+    // only the kind of failure and the provider, never the learner's words
+    const msg = err ? `${err.provider || "llm"} ${err.kind}: ${err.message}` : e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+    console.error("Teacher failed", msg.slice(0, 200));
+    if (opened) { line({ error: "upstream" }); await logServerError({ source: "api/teacher", message: `stream: ${msg}`.slice(0, 300) }); return res.end(); }
+    if (err?.kind === "rate-limited" || err?.kind === "quota") return res.status(429).json({ error: "rate-limited" });
+    await logServerError({ source: "api/teacher", message: msg.slice(0, 300), stack: err && err.kind !== "empty" ? err.detail.slice(0, 300) : null });
     return res.status(502).json({ error: "upstream" });
   }
 }

@@ -23,7 +23,8 @@ describe("Gemini Live token (server)", () => {
     expect(live.split("\n")[0]).toBe(turns.split("\n")[0]);
     expect(live.split("\n")[2]).toBe(turns.split("\n")[2]);
     expect(live).toMatch(/ONE short follow-up question/);
-    expect(live).toMatch(/casually echoing/);
+    expect(live).toMatch(/echo their idea correctly/); // small slips: a casual recast at most
+    expect(live).toMatch(/BIG mistake.*correct it out loud.*try again/); // big mistakes: spoken correction + one retry
     expect(live).not.toMatch(/JSON/);
     expect(buildLiveSystemPrompt({ ...ctx, lang: "ps" })).toMatch(/Pashto \(Afghan Pashto/);
   });

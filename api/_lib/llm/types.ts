@@ -16,6 +16,12 @@ export interface LlmRequest {
   timeoutMs?: number;
   /** Aborts the call from outside (the router cancels the slower of two raced providers). */
   signal?: AbortSignal;
+  /**
+   * Stream the answer: called with each new piece of visible text as it arrives (never reasoning). Providers that can
+   * stream (OpenAI-compatible) ask for `stream: true`; the others call it once with the whole answer. The full text is
+   * still returned by chat(). Once a piece has been sent, the router does not fall back to another provider.
+   */
+  onDelta?: (piece: string) => void;
 }
 export interface LlmResult { text: string; provider: string; model: string; ms: number }
 
@@ -31,6 +37,8 @@ export type LlmErrorKind = "rate-limited" | "quota" | "unavailable" | "upstream"
 
 export class LlmError extends Error {
   constructor(public kind: LlmErrorKind, message: string, public detail = "", public provider = "", public retryAfterMs = 0) { super(message); }
+  /** True when part of the answer was already streamed to the learner (no fallback is possible then). */
+  partial = false;
 }
 
 export interface LlmProvider {
