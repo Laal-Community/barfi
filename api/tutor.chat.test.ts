@@ -129,3 +129,44 @@ describe("chat helpers", () => {
     expect(cleanChatReply("a\n\n\n\nb")).toBe("a\n\nb");
   });
 });
+
+describe("Text Barfi chat action, streamed", () => {
+  async function callStream(body: unknown): Promise<{ status: number; headers: Record<string, string>; lines: Record<string, unknown>[]; json: Record<string, unknown> | null }> {
+    const out = { status: 0, headers: {} as Record<string, string>, chunks: [] as string[], json: null as Record<string, unknown> | null };
+    const dec = new TextDecoder();
+    const res = {
+      status(c: number) { out.status = c; return res; },
+      setHeader(n: string, v: string) { out.headers[n.toLowerCase()] = v; },
+      json(b: unknown) { out.json = b as Record<string, unknown>; },
+      write(chunk: Uint8Array) { out.chunks.push(dec.decode(chunk)); return true; },
+      flushHeaders() {},
+      end() {},
+    };
+    await handler({ method: "POST", body, headers: { "x-forwarded-for": `10.8.0.${ipN}`, authorization: `Bearer chat-${ipN}` } }, res);
+    return { status: out.status, headers: out.headers, json: out.json, lines: out.chunks.join("").split("\n").filter(Boolean).map((l) => JSON.parse(l)) };
+  }
+  const sse = (pieces: string[]) => {
+    const enc = new TextEncoder();
+    let i = 0;
+    return new Response(new ReadableStream<Uint8Array>({
+      pull(c) { if (i < pieces.length) c.enqueue(enc.encode(`data: ${JSON.stringify({ choices: [{ delta: { content: pieces[i++] } }] })}\n\n`)); else { c.enqueue(enc.encode("data: [DONE]\n\n")); c.close(); } },
+    }), { status: 200, headers: { "content-type": "text/event-stream" } });
+  };
+
+  it("sends the answer as NDJSON pieces, then the cleaned reply and the plan", async () => {
+    llm = () => sse(["سلام! ", "**Apple** ", "یعنی سیب."]);
+    const r = await callStream(ask("Apple یعنی چه؟", { stream: true }));
+    expect(r.status).toBe(200);
+    expect(r.headers["content-type"]).toContain("application/x-ndjson");
+    expect(r.lines.slice(0, 3)).toEqual([{ t: "سلام! " }, { t: "**Apple** " }, { t: "یعنی سیب." }]);
+    expect(r.lines.at(-1)).toMatchObject({ done: true, reply: "سلام! **Apple** یعنی سیب." });
+    const req = JSON.parse(sent.find((s) => s.url.includes("/chat/completions"))!.body);
+    expect(req.stream).toBe(true);
+  });
+  it("a failure before the first piece keeps the plain JSON error", async () => {
+    llm = () => json({ error: { type: "rate_limit_error" } }, 429);
+    const r = await callStream(ask("hi", { stream: true }));
+    expect(r.status).toBe(429);
+    expect(r.json).toEqual({ error: "busy" });
+  });
+});

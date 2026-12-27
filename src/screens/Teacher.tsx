@@ -27,6 +27,8 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
   const [messages, setMessages] = useState<ChatMessage[]>(load);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  /** The answer while it is still arriving (streamed), null before its first word. */
+  const [streamed, setStreamed] = useState<string | null>(null);
   const [problem, setProblem] = useState<TeacherProblem | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const mistakesRef = useRef<string[]>([]);
@@ -51,8 +53,9 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
     if (q.length > MAX_MESSAGE) return setProblem("long");
     const next: ChatMessage[] = [...messages, { role: "user", text: q }];
     setMessages(next); setInput(""); setBusy(true); setProblem(null);
-    const r = await askTeacher(next, { lang, course: s.course, lessonsDone: s.completed.length, level: levelOf(s.xp).level, recentMistakes: mistakesRef.current });
-    setBusy(false);
+    setStreamed(null);
+    const r = await askTeacher(next, { lang, course: s.course, lessonsDone: s.completed.length, level: levelOf(s.xp).level, recentMistakes: mistakesRef.current }, setStreamed);
+    setBusy(false); setStreamed(null);
     if (r.ok) setMessages([...next, { role: "model", text: r.text }]);
     else { setProblem(r.problem); if (r.problem === "unconfigured" || r.problem === "unavailable") setStatus(r.problem); }
   };
@@ -86,7 +89,8 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
                 <div className="msg-bubble" dir="auto"><Rich text={m.text} /></div>
               </div>
             ))}
-            {busy && <div className="msg model"><Barfi state="think" still tappable={false} /><div className="msg-bubble typing"><span /><span /><span /><span className="sr-only">{t.thinking}</span></div></div>}
+            {busy && streamed && <div className="msg model" data-testid="teacher-streaming"><Barfi still tappable={false} /><div className="msg-bubble" dir="auto"><Rich text={streamed} /></div></div>}
+            {busy && !streamed && <div className="msg model"><Barfi state="think" still tappable={false} /><div className="msg-bubble typing"><span /><span /><span /><span className="sr-only">{t.thinking}</span></div></div>}
             <div ref={end} />
           </div>
           {problem && <p className="backup-note bad" role="alert">{problemText(problem)}</p>}

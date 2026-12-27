@@ -19,7 +19,10 @@
 //   { action: "live", token } → 200 { live }    a fresh Live token for this session (reconnect)  429/503 { error: "live-quota" | "live-unavailable" }
 //   { action: "intro", token } → 200 { reply }  the opening line, when a Live call fell back before Barfi spoke
 //   { action: "chat", lang: "fa"|"ps"|"en", messages: [{ role: "user"|"barfi", text }] (≤ 10, newest last) }
-//       → 200 { reply, quota }   Text Barfi: no session or clock. Nothing of the chat is stored or logged here (owner
+//       → 200 { reply, quota }   Text Barfi: no session or clock.
+//     with stream: true → 200 application/x-ndjson, one JSON object per line as the answer is written:
+//       { "t": "<more text>" } …, then { "done": true, "reply": "<the whole cleaned answer>", "quota" } or { "error": kind }
+//       (limits, bad input and failures before the first text keep the plain JSON answers above). Nothing of the chat is stored or logged here (owner
 //                          rule): errors are logged by kind only, never the text.
 //   { action: "quota" } → 200 { plan, call, chat }   the learner's plan; remaining counts for the free plan only
 // PLANS (api/_lib/tutor/plans.ts, enforced by public.tutor_quota): every action needs a signed-in learner (401 sign-in).
@@ -127,20 +130,43 @@ export default async function handler(req: Req, res: Res) {
       const pre = await quotas.check(user, accessToken, "chat", false, logQuota("chat"));
       if (!pre.ok) return limited(pre);
       const p = buildChatPrompt(v.value);
-      const r = await llm.chat({ system: p.system, messages: p.messages, temperature: 0.6, maxTokens: 700, timeoutMs: BUDGET.chat });
-      const reply = cleanChatReply(r.text);
-      if (!reply) return res.status(502).json({ error: "empty" });
-      // counted only when Barfi answered, so a failed answer never costs a message
-      const used = await quotas.check(user, accessToken, "chat", true);
-      return res.status(200).json({ reply, quota: publicQuota(used) });
-    } catch (e) {
-      const err = e instanceof LlmError ? e : null;
-      if (err?.kind === "rate-limited" || err?.kind === "quota") { res.setHeader("Retry-After", "10"); return res.status(429).json({ error: "busy" }); }
-      // privacy: only the kind of failure and the provider, never the learner's words, the answer or provider bodies
-      const kind = err ? `${err.provider || "llm"} ${err.kind}` : e instanceof Error ? e.name : "unknown";
-      console.error("Text Barfi failed", kind);
-      await logServerError({ source: "api/tutor", message: `chat: ${kind}`.slice(0, 120), stack: null });
-      return res.status(502).json({ error: err?.kind === "timeout" ? "timeout" : err?.kind === "empty" ? "empty" : "upstream" });
+      const streaming = b.stream === true && typeof res.write === "function";
+      let opened = false;
+      const line = (o: unknown) => { res.write!(new TextEncoder().encode(`${JSON.stringify(o)}\n`)); };
+      const onDelta = streaming ? (piece: string) => {
+        if (!opened) {
+          opened = true;
+          res.status(200);
+          res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
+          res.setHeader("X-Accel-Buffering", "no");
+          res.flushHeaders?.();
+        }
+        line({ t: piece });
+      } : undefined;
+      try {
+        const r = await llm.chat({ system: p.system, messages: p.messages, temperature: 0.6, maxTokens: 700, timeoutMs: BUDGET.chat, onDelta });
+        const reply = cleanChatReply(r.text);
+        if (!reply) { if (opened) { line({ error: "empty" }); return res.end(); } return res.status(502).json({ error: "empty" }); }
+        // counted only when Barfi answered, so a failed answer never costs a message
+        const used = await quotas.check(user, accessToken, "chat", true);
+        if (opened) { line({ done: true, reply, quota: publicQuota(used) }); return res.end(); }
+        return res.status(200).json({ reply, quota: publicQuota(used) });
+      } catch (e) {
+        const err = e instanceof LlmError ? e : null;
+        const kind = err ? `${err.provider || "llm"} ${err.kind}` : e instanceof Error ? e.name : "unknown";
+        if (opened) {
+          // part of the answer is already on the learner's screen: say it was cut (no message is counted)
+          console.error("Text Barfi stream cut", kind);
+          await logServerError({ source: "api/tutor", message: `chat stream: ${kind}`.slice(0, 120), stack: null });
+          line({ error: err?.kind === "timeout" ? "timeout" : "upstream" });
+          return res.end();
+        }
+        if (err?.kind === "rate-limited" || err?.kind === "quota") { res.setHeader("Retry-After", "10"); return res.status(429).json({ error: "busy" }); }
+        // privacy: only the kind of failure and the provider, never the learner's words, the answer or provider bodies
+        console.error("Text Barfi failed", kind);
+        await logServerError({ source: "api/tutor", message: `chat: ${kind}`.slice(0, 120), stack: null });
+        return res.status(502).json({ error: err?.kind === "timeout" ? "timeout" : err?.kind === "empty" ? "empty" : "upstream" });
+      }
     } finally { chatting.delete(user); }
   }
   if (!secret) return res.status(503).json({ error: "not-configured" });

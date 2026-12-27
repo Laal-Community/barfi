@@ -8,6 +8,7 @@ import type { Correction, Level, PronNote, Review, Turn, TurnReply, UiLang, Voca
 import { estimateLevel } from "./levels.js";
 import { REVIEW_SHAPE, TURN_SHAPE, buildIntroMessages, buildRepairMessages, buildReviewMessages, buildTurnMessages, type Prompt } from "./prompts.js";
 import { fallbackReview, parseReview, parseTurn, type Parsed } from "./schemas.js";
+import { applyCorrection } from "./corrections.js";
 
 export * from "./contract.js";
 export * from "./levels.js";
@@ -17,6 +18,7 @@ export * from "./session.js";
 export * from "./validate.js";
 export * from "./limits.js";
 export * from "./chat.js";
+export * from "./corrections.js";
 
 export interface AskOptions { temperature: number; maxTokens: number; deadline: number; now?: () => number }
 export interface Asked<T> { value: T; provider: string; model: string; calls: number; issues: string[] }
@@ -84,6 +86,9 @@ export async function runTurn(provider: LlmProvider, t: TurnContext, deadline: n
     if (learner.length >= 3) value = { ...value, levelHint: estimateLevel(learner) };
   }
   if (t.explainIn && !value.explain) r.issues.push("asked for an explanation but none came");
+  // big mistakes are corrected out loud with one retry, small slips are not (corrections.ts)
+  value = applyCorrection(value, { history: t.history, confidence: t.confidence, secondsLeft: t.secondsLeft });
+  if (value.retry) r.issues.push("big mistake corrected out loud");
   return { ...r, value };
 }
 

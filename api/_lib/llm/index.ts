@@ -6,4 +6,5 @@ export * from "./gonka.js";
 export * from "./groq.js";
 export * from "./cloudflare.js";
 export * from "./gemini.js";
+export * from "./llmflux.js";
 export * from "./router.js";

@@ -53,3 +53,31 @@ describe("formatReply", () => {
     ]);
   });
 });
+
+describe("askBarfi streaming", () => {
+  const ndjson = (lines: unknown[]) => {
+    const enc = new TextEncoder();
+    let i = 0;
+    return new Response(new ReadableStream<Uint8Array>({
+      pull(ctl) { if (i < lines.length) ctl.enqueue(enc.encode(`${JSON.stringify(lines[i++])}\n`)); else ctl.close(); },
+    }), { status: 200, headers: { "content-type": "application/x-ndjson; charset=utf-8" } });
+  };
+  const u = [{ role: "user" as const, text: "حلقه for چیست؟" }];
+  it("asks for a stream and shows the text as it grows; the final cleaned reply wins", async () => {
+    const d = deps(() => ndjson([{ t: "حلقه " }, { t: "for <b>" }, { done: true, reply: "حلقه for", quota: null }]));
+    const seen: string[] = [];
+    expect(await askBarfi("fa", u, d, (s) => seen.push(s))).toEqual({ ok: true, reply: "حلقه for" });
+    expect(seen).toEqual(["حلقه ", "حلقه for <b>"]);
+    const body = JSON.parse((d.fetch as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0][1].body as string);
+    expect(body.stream).toBe(true);
+  });
+  it("a stream cut by the server is an error (the learner can retry; nothing was counted)", async () => {
+    expect(await askBarfi("fa", u, deps(() => ndjson([{ t: "Half" }, { error: "upstream" }])), () => {})).toEqual({ ok: false, problem: "error" });
+    expect(await askBarfi("fa", u, deps(() => ndjson([{ t: "Half" }])), () => {})).toEqual({ ok: false, problem: "error" });
+  });
+  it("a server that does not stream answers in plain JSON as before", async () => {
+    const seen: string[] = [];
+    expect(await askBarfi("fa", u, deps(() => res({ reply: "Hi!" })), (s) => seen.push(s))).toEqual({ ok: true, reply: "Hi!" });
+    expect(seen).toEqual([]);
+  });
+});

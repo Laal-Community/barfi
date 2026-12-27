@@ -3,7 +3,7 @@
 // sent to Supabase or stored on the server. Answers are rendered as React text (formatReply), never as HTML.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CHAT_PLACEHOLDER, type TutorText } from "../../i18n/tutor";
-import { askBarfi, clearChat, formatReply, loadChat, saveChat, MAX_CHAT_INPUT, type ChatLang, type ChatMsg, type ChatResult } from "../chat";
+import { askBarfi, clearChat, formatReply, loadChat, saveChat, MAX_CHAT_INPUT, type ChatDeps, type ChatLang, type ChatMsg, type ChatResult } from "../chat";
 import { TIcon } from "./icons";
 import { superText, type SuperText } from "../../i18n/superPlan";
 import { useTutorPlan } from "../plan";
@@ -24,7 +24,7 @@ export interface TextBarfiProps {
   st?: SuperText;
   onBuySuper?(): void;
   /** For tests: replaces the network call. */
-  ask?: (lang: ChatLang, history: Pick<ChatMsg, "role" | "text">[]) => Promise<ChatResult>;
+  ask?: (lang: ChatLang, history: Pick<ChatMsg, "role" | "text">[], deps?: ChatDeps, onText?: (soFar: string) => void) => Promise<ChatResult>;
 }
 
 export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiLang), onBuySuper = () => {}, ask = askBarfi }: TextBarfiProps) {
@@ -34,6 +34,8 @@ export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiL
   const [msgs, setMsgs] = useState<ChatMsg[]>(loadChat);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
+  /** Barfi's answer while it is still being written (streamed); null before the first word arrives. */
+  const [streamed, setStreamed] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const alive = useRef(true);
@@ -41,15 +43,15 @@ export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiL
 
   useEffect(() => () => { alive.current = false; }, []);
   useEffect(() => { saveChat(msgs); }, [msgs]);
-  useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [msgs.length, pending, problem]);
+  useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [msgs.length, pending, problem, streamed !== null]);
 
   const tooLong = draft.trim().length > MAX_CHAT_INPUT;
 
   async function run(history: ChatMsg[]) {
-    setPending(true); setProblem(null); setLimited(false);
-    const r = await ask(chatLang, history);
+    setPending(true); setProblem(null); setLimited(false); setStreamed(null);
+    const r = await ask(chatLang, history, undefined, (soFar) => { if (alive.current) setStreamed(soFar); });
     if (!alive.current) return;
-    setPending(false);
+    setPending(false); setStreamed(null);
     if (r.ok) setMsgs([...history, { id: newId(), role: "barfi", text: r.reply, lang: chatLang }]);
     else if (r.problem === "limit") setLimited(true);
     else setProblem(r.problem === "super-busy" ? st.superBusy : r.problem === "sign-in" ? st.signIn : r.problem === "too-long" ? tt.chatTooLong(toLocalDigits(MAX_CHAT_INPUT, uiLang)) : tt.problems[r.problem as keyof TutorText["problems"]] ?? tt.problems.error);
@@ -91,7 +93,8 @@ export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiL
       <div className="tb-log" role="log" aria-live="polite" data-testid="chat-log">
         {msgs.length === 0 && <Bubble role="barfi" text={tt.chatHello} dir="rtl" who={tt.barfi} />}
         {msgs.map((m) => <Bubble key={m.id} role={m.role} text={m.text} dir={m.role === "barfi" ? dirOf(m.lang) : "auto"} who={m.role === "barfi" ? tt.barfi : tt.you} />)}
-        {pending && <div className="tb-msg barfi tb-typing" data-testid="chat-thinking" role="status"><span className="tb-dots" aria-hidden="true"><i /><i /><i /></span>{tt.chatThinking}</div>}
+        {pending && streamed && <div data-testid="chat-streaming"><Bubble role="barfi" text={streamed} dir={dirOf(chatLang)} who={tt.barfi} /></div>}
+        {pending && !streamed && <div className="tb-msg barfi tb-typing" data-testid="chat-thinking" role="status"><span className="tb-dots" aria-hidden="true"><i /><i /><i /></span>{tt.chatThinking}</div>}
         {problem && (
           <p className="tutor-notice" role="alert" data-testid="chat-problem">
             <span>{problem}</span>

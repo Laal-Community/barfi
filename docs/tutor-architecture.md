@@ -81,6 +81,17 @@ lost → his still picture). Barfi's `barfi.glb` now has 14 jaw/lip **morph targ
 stage lays a **mouth layer** (15 drawn mouths, two blended) and a **blink layer** over his face texture in one material
 patch; base faces (smile, neutral, confused) crossfade. Build tools and what is still missing: `art3d/tutor/README.md`.
 
+## Corrections: big mistakes out loud, small slips not (owner rule, Dec 2026)
+
+* One correction per turn at most (`TurnReply.correction`), now with `severity: "minor" | "major"`.
+* **Small slip** (wrong ending or form, missing article, small preposition; meaning clear): no spoken correction.
+  Barfi at most echoes the idea correctly in its normal reaction; the card on screen shows it.
+* **Big mistake** (meaning changes or is unclear: wrong word, missing verb, broken sentence): Barfi says, warmly and
+  briefly, what was not quite right and the right form, then invites one retry (`retry: true`; the card shows
+  «یک بار دیگر بگو»). Never two retries in a row, none in the last 40 s, none when the recogniser was unsure (<0.6).
+* The threshold lives in `api/_lib/tutor/corrections.ts` (`judgeSeverity`, tests in `corrections.test.ts`): the
+  model's own severity is used but kept gentle by a word-diff check. The Gemini Live prompt follows the same rule.
+
 ## Environment (server only, never `VITE_`)
 
 Full list, defaults and provider limits: `docs/tutor-backend.md`. In short:
@@ -88,11 +99,12 @@ Full list, defaults and provider limits: `docs/tutor-backend.md`. In short:
 | Var | Purpose |
 |---|---|
 | `GROQ_API_KEY`, `GROQ_MODEL` (default `openai/gpt-oss-20b`) | 1st, fastest; small free quota |
-| `CF_ACCOUNT_ID`, `CF_API_TOKEN`, `CF_MODEL` (default `@cf/meta/llama-3.3-70b-instruct-fp8-fast`) | 2nd, Cloudflare Workers AI |
-| `GONKA_BASE_URL` (`https://api.proxy.gonka.gg/v1`), `GONKA_API_KEY`, `GONKA_MODEL` | 3rd, Gonka via Proxy by Gonka.gg |
-| `GONKA2_BASE_URL` (`https://proxy.gonkabroker.com/v1`), `GONKA2_API_KEY`, `GONKA2_MODEL` | 4th, Gonka via GonkaBroker (6 req/min per key) |
+| `LLMFLUX_API_KEY`, `LLMFLUX_MODEL` (default `sensenova-6.8-flash`), `LLMFLUX_BASE_URL` | 2nd, LLMFlux student credits (paid, streamed); `LLMFLUX_MIN_BALANCE` (50), `LLMFLUX_MAX_RPM` (4; the free plan allows 5/min for the whole account, shared with Kankorly), `LLMFLUX_MAX_RPD` (3000), `LLMFLUX_UNKNOWN_BALANCE_RPD` (200) |
+| `CF_ACCOUNT_ID`, `CF_API_TOKEN`, `CF_MODEL` (default `@cf/meta/llama-3.3-70b-instruct-fp8-fast`) | 3rd, Cloudflare Workers AI |
+| `GONKA_BASE_URL` (`https://api.proxy.gonka.gg/v1`), `GONKA_API_KEY`, `GONKA_MODEL` | 4th, Gonka via Proxy by Gonka.gg |
+| `GONKA2_BASE_URL` (`https://proxy.gonkabroker.com/v1`), `GONKA2_API_KEY`, `GONKA2_MODEL` | 5th, Gonka via GonkaBroker (6 req/min per key) |
 | `GEMINI_API_KEY`, `TUTOR_GEMINI_MODEL` / `GEMINI_MODEL` | last, Gemini (the AI teacher's key) |
-| `TUTOR_PROVIDERS` (`groq,cloudflare,gonkagg,gonkabroker,gemini`), `TUTOR_PROVIDER`, `TUTOR_HEDGE_MS`, `TUTOR_AUTO_ORDER` | order and racing |
+| `TUTOR_PROVIDERS` (`groq,llmflux,cloudflare,gonkagg,gonkabroker,gemini`), `TUTOR_PROVIDER`, `TUTOR_HEDGE_MS`, `TUTOR_AUTO_ORDER` | order and racing |
 | `TUTOR_SESSION_SECRET` | HMAC key for session tokens (set it; falls back to a hash of an LLM key) |
 | `SUPABASE_SERVICE_ROLE_KEY` (already set for error logs), optional `SUPABASE_JWT_SECRET` | DB-stamped sessions; local JWT check |
 | `TUTOR_REQUIRE_SIGNIN=1` | no guest sessions |
