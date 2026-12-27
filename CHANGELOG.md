@@ -6,16 +6,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-27
+
+خوش‌نویسی انگلیسی، زیردوره‌های انگلیسی با آیکون هر سطح، صفحهٔ دانلود، صفحهٔ تازهٔ سوپر برفی و ورود با گوگل به نام برفی. نسخهٔ اندروید 2100.
+English cursive handwriting, English sub-courses with a badge per level, a download page, a new Barfi Super page and Google sign-in under Barfi's name. Android versionCode 2100.
+
 ### Added
-- زیردورهٔ «خوش‌نویسی (Cursive handwriting)» در انگلیسی: ۲۱ درس در ۷ فصل، به ترتیب: اول حروف A تا Z تک‌تک (بزرگ و کوچک)، بعد کلمه‌های آسان، بعد جمله‌های کوتاه؛ با کشیدن انگشت روی صفحه و یادآوری تمرین روی کاغذ.
-  Cursive handwriting sub-course of English: 21 lessons in 7 chapters, in order: every letter A to Z alone (big and small), then easy words, then short sentences, traced with a finger, with a reminder to practise on paper (`src/lib/cursive.ts`, `scripts/build_cursive.py`).
-- صفحهٔ دانلود `/download`: نسخهٔ اندروید از اپ‌خانه و آموزش نصب PWA.
+- **خوش‌نویسی انگلیسی (Cursive handwriting)**: ۲۱ درس در ۷ فصل، به ترتیب: اول حروف A تا Z تک‌تک (بزرگ و کوچک) و مرور، بعد کلمه‌های آسان، بعد جمله‌های کوتاه؛ با کشیدن انگشت روی صفحه و یادآوری تمرین روی کاغذ.
+- Cursive handwriting sub-course of English: 21 lessons in 7 chapters, in order: every letter A to Z alone (big and small) and a review, then easy words, then short sentences, traced with a finger, with a reminder to practise on paper (`src/lib/cursive.ts`, `scripts/build_cursive.py`).
+- **صفحهٔ دانلود `/download`**: نسخهٔ اندروید از اپ‌خانه و دکمهٔ APK مستقیم، آموزش نصب PWA برای اندروید و آیفون به دری، پشتو و انگلیسی، طراحی تازه با برفی سه‌بعدی.
+- Download page `/download`: the Android app on AppKhana and a direct APK button, PWA install steps for Android and iPhone in Dari, Pashto and English, meta tags, JSON-LD and sitemap; modern redesign with a 3D Barfi (#122).
+- **خرید سوپر برفی**: شمارهٔ واتس‌اپ ایران و کارت ایمیل پشتیبانی.
+- Buy Super: an Iran WhatsApp number and a support email card.
 
 ### Changed
-- انگلیسی مثل مهندسی نرم‌افزار زیردوره دارد: هر سطح بعد از سطح قبلی باز می‌شود و خوش‌نویسی از اول باز است. گواهی‌نامه‌ها همچنان یکی برای هر سطح است.
-  English is a course of sub-courses like software engineering: each level opens after the one before it, cursive is open from the start; certificates stay one per level.
-- هر زیردورهٔ انگلیسی آیکون سطح خودش را دارد (ABC، A0، A1، A2، B1، B2، C1). Each English sub-course has its own level badge.
+- **انگلیسی زیردوره دارد**: هر سطح بعد از سطح قبلی باز می‌شود، خوش‌نویسی از اول باز است، و هر زیردوره آیکون سطح خودش را دارد (ABC، A0، A1، A2، B1، B2، C1). گواهی‌نامه‌ها همچنان یکی برای هر سطح است.
+- English is a course of sub-courses like software engineering: each level opens after the one before it, cursive is open from the start, and each sub-course has its own level badge (ABC, A0, A1, A2, B1, B2, C1). Certificates stay one per level.
+- **صفحهٔ سوپر برفی** طراحی تازه شد: ۹۹ افغانی برای ۳۰ روز، پیام نامحدود و وقت تماس بیشتر، انیمیشن‌ها و بخش حمایت از مأموریت برفی.
+- Barfi Super page redesign: 99 AFN for 30 days, unlimited messages and more call time, animations and a support-the-mission section (#123).
+- **ورود با گوگل در وب** حالا نام برفی را نشان می‌دهد (پنجرهٔ گوگل و signInWithIdToken، با redirect به‌عنوان جایگزین).
+- Google sign-in on the website names Barfi: Google popup button and signInWithIdToken with a nonce, redirect fallback (#119).
+- متن نمونهٔ چت «پیام به برفی» به زبان جواب‌ها نوشته می‌شود.
+- Text Barfi: the chat's sample text follows the answer language.
 - ایمیل پشتیبانی و صفحه‌های قانونی: barfi.support@gmail.com.
+- Support email on the legal pages is barfi.support@gmail.com.
 
 ## [0.20.0] - 2026-12-27
 
