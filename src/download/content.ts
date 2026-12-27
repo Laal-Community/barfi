@@ -15,6 +15,11 @@ export const APK_RELEASE = {
   sha256: "a4a3a8e3e513e690f326891050aca00c935e0bd9c34769463b7e93d64677b1de",
 } as const;
 
+/** Always the newest GitHub release's APK (every release carries barfi.apk). */
+export const DIRECT_APK_URL = "https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk";
+/** Read by the page's script to show the newest release's version next to the direct download. */
+export const LATEST_RELEASE_API = "https://api.github.com/repos/Laal-Community/barfi/releases/latest";
+
 export type DownloadLang = "fa" | "ps" | "en";
 export const DOWNLOAD_LANGS: DownloadLang[] = ["fa", "ps", "en"];
 
@@ -23,6 +28,10 @@ export interface DownloadText {
   title: string; sub: string;
   apkTitle: string; apkBody: string; version(v: string): string; updated(d: string): string; size(n: string): string;
   apkButton: string; apkNote: string; sha: string;
+  /** Direct APK from the newest GitHub release. */
+  directButton: string; directNote: string; downloading: string; storeLabel: string; storeName: string; directLabel: string;
+  /** What 3D Barfi says above the buttons. */
+  say: string;
   pwaTitle: string; pwaBody: string;
   androidTitle: string; android: string[];
   iosTitle: string; ios: string[]; iosNote: string;
@@ -30,13 +39,16 @@ export interface DownloadText {
 }
 
 const fa: DownloadText = {
-  langName: "دری", dir: "rtl",
+  langName: "فارسی", dir: "rtl",
   title: "دانلود برفی",
   sub: "برفی را روی موبایلت نصب کن: اپ اندروید از اپ‌خانه، یا نسخهٔ وب (PWA) روی اندروید و آیفون.",
   apkTitle: "اپ اندروید (APK)",
   apkBody: "جدیدترین نسخهٔ برفی برای اندروید در اپ‌خانه است؛ فروشگاه اپ افغانستان که هر اپ را بررسی می‌کند و خودش به‌روز می‌کند.",
   version: (v) => `نسخهٔ ${v}`, updated: (d) => `به‌روز شده: ${d}`, size: (n) => `حجم: ${n} مگابایت`,
   apkButton: "دانلود از اپ‌خانه",
+  directButton: "دانلود مستقیم", directNote: "فایل APK از آخرین نسخهٔ برفی در GitHub", downloading: "دانلود شروع شد…",
+  storeLabel: "دانلود از", storeName: "اپ‌خانه", directLabel: "فایل APK",
+  say: "بیا با هم یاد بگیریم! برفی را دانلود کن 👇",
   apkNote: "اگر اپ‌خانه را داری، این صفحه در خود اپ‌خانه باز می‌شود.",
   sha: "SHA-256 فایل",
   pwaTitle: "نصب نسخهٔ وب (PWA)",
@@ -67,6 +79,9 @@ const ps: DownloadText = {
   apkBody: "د اندروید لپاره د برفي نوې نسخه په اپ‌خانه کې ده؛ د افغانستان د اپونو پلورنځی چې هر اپ ګوري او پخپله یې تازه کوي.",
   version: (v) => `نسخه ${v}`, updated: (d) => `تازه شوې: ${d}`, size: (n) => `حجم: ${n} مېګابایټه`,
   apkButton: "له اپ‌خانې ډاونلوډ",
+  directButton: "مستقیم ډاونلوډ", directNote: "د GitHub له وروستۍ نسخې د APK فایل", downloading: "ډاونلوډ پیل شو…",
+  storeLabel: "ډاونلوډ له", storeName: "اپ‌خانه", directLabel: "APK فایل",
+  say: "راځه چې یوځای زده کړو! برفي ډاونلوډ کړه 👇",
   apkNote: "که اپ‌خانه لرې، دا پاڼه په اپ‌خانه کې پرانیستل کېږي.",
   sha: "د فایل SHA-256",
   pwaTitle: "د وېب نسخې (PWA) نصبول",
@@ -97,6 +112,9 @@ const en: DownloadText = {
   apkBody: "The newest Barfi for Android is on AppKhana, Afghanistan's app store, which checks every app and keeps it up to date.",
   version: (v) => `Version ${v}`, updated: (d) => `Updated ${d}`, size: (n) => `${n} MB`,
   apkButton: "Download on AppKhana",
+  directButton: "Direct download", directNote: "The APK file from Barfi's newest GitHub release", downloading: "Download started…",
+  storeLabel: "Get it on", storeName: "AppKhana", directLabel: "APK file",
+  say: "Let's learn together! Download me 👇",
   apkNote: "If you already have AppKhana, the page opens there.",
   sha: "File SHA-256",
   pwaTitle: "Install the web app (PWA)",
