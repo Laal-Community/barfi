@@ -5,6 +5,8 @@ import type { SplashScene } from "../splash/splashScene";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 import { LegalLinks } from "./LegalLinks";
+import { GoogleButton } from "./GoogleButton";
+import type { GoogleCredential } from "../lib/googleIdentity";
 import { useBack } from "../lib/back";
 import { startGuest, useGuest } from "../lib/guest";
 import { useStore } from "../store";
@@ -85,6 +87,13 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
     try { const r = await (await sync()).signInWithGoogle(); if (!r.ok) bad(r.problem); } catch { bad("other"); } finally { setBusy(false); }
   }
 
+  // Google's popup (website) returned an ID token: trade it for the Barfi session.
+  async function googleToken(c: GoogleCredential) {
+    setBusy(true); setMsg(null);
+    try { const r = await (await sync()).signInWithGoogleIdToken(c.credential, c.nonce); if (r.ok) onClose(); else bad(r.problem); }
+    catch { bad("other"); } finally { setBusy(false); }
+  }
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (busy) return;
@@ -109,7 +118,7 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
   const title = mode === "signUp" ? t.signUp : mode === "reset" ? t.forgotPassword : mode === "newPassword" ? t.newPassword : t.signIn;
   const action = mode === "signUp" ? t.signUp : mode === "reset" ? t.sendReset : mode === "newPassword" ? t.setPassword : t.signIn;
   if (welcome && mode === "signIn") return (
-    <WelcomeGate busy={busy} msg={msg} onGoogle={google} onEmail={() => { setWelcome(false); setMsg(null); }} />
+    <WelcomeGate busy={busy} msg={msg} onGoogle={google} onGoogleToken={googleToken} onEmail={() => { setWelcome(false); setMsg(null); }} />
   );
   return (
     <div className={required ? "modal sign-in-gate mountain-gate" : "modal"} onClick={required ? undefined : onClose}>
@@ -123,7 +132,7 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
         {mode === "signIn" || mode === "signUp" ? <>
           <p>{intro ? intro.body : required ? t.signInRequired : t.accountHint}</p>
           {!required && <>
-            <button type="button" className="btn google-btn" disabled={busy} onClick={google}><GoogleMark />{t.continueGoogle}</button>
+            <GoogleButton className="btn google-btn" busy={busy} onRedirect={google} onToken={googleToken}><GoogleMark />{t.continueGoogle}</GoogleButton>
             <p className="or-line"><span>{t.orEmail}</span></p>
           </>}
         </> : null}
@@ -194,8 +203,8 @@ function GateBarfi() {
 }
 
 /** The gate's first screen: logo and wordmark low on the mountains, then the existing sign-in ways as pills. */
-function WelcomeGate({ busy, msg, onGoogle, onEmail }: {
-  busy: boolean; msg: { ok: boolean; text: string } | null; onGoogle(): void; onEmail(): void;
+function WelcomeGate({ busy, msg, onGoogle, onGoogleToken, onEmail }: {
+  busy: boolean; msg: { ok: boolean; text: string } | null; onGoogle(): void; onGoogleToken(c: GoogleCredential): void; onEmail(): void;
 }) {
   const t = useT(), lang = useLang(), g = useGuestT();
   // Its entrance waits for the launch splash to start fading (html.sp-gone, src/splash/splash.ts); never forever.
@@ -214,7 +223,7 @@ function WelcomeGate({ busy, msg, onGoogle, onEmail }: {
         </h1>
         {msg && <p className={`account-msg mg-msg ${msg.ok ? "ok" : "bad"}`} role={msg.ok ? "status" : "alert"}>{msg.text}</p>}
         <div className="mg-actions">
-          <button type="button" className="mg-pill mg-pill-light" disabled={busy} onClick={onGoogle}><GoogleMark />{t.continueGoogle}</button>
+          <GoogleButton className="mg-pill mg-pill-light" busy={busy} onRedirect={onGoogle} onToken={onGoogleToken}><GoogleMark />{t.continueGoogle}</GoogleButton>
           <button type="button" className="mg-pill mg-pill-dark" disabled={busy} onClick={onEmail}>{t.continueEmail}</button>
           <button type="button" className="btn ghost small mg-guest" disabled={busy} onClick={() => startGuest(useStore.getState())}>{g.continueGuest}</button>
         </div>

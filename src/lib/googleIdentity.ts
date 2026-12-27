@@ -1,4 +1,5 @@
-// Google sign-in on the website through Google Identity Services (One Tap / FedCM) instead of Supabase's redirect.
+// Google sign-in on the website through Google Identity Services (Google's own button, popup mode) instead of
+// Supabase's redirect.
 //
 // Why: with the redirect flow Google's page says "continue to nrtferunhimpklnshqtk.supabase.co", because the OAuth
 // redirect goes through Supabase's domain. With Google Identity Services the request comes from this page's own origin
@@ -6,8 +7,11 @@
 // Supabase session with signInWithIdToken (with a nonce), so accounts and sessions are exactly the same as before.
 //
 // Safety: off unless VITE_GOOGLE_ONE_TAP is "on" and this origin is listed in the Google client's Authorized JavaScript
-// origins (GIS_ORIGINS mirrors that list). Whenever GIS cannot show its prompt (blocked, dismissed recently, script did
-// not load) the caller falls back to the old redirect sign-in, so a learner is never left without a way in.
+// origins (GIS_ORIGINS mirrors that list). Google's button is laid invisibly over Barfi's own Google pill, so the design is
+// unchanged and the tap opens Google's popup. If Google's button is not ready within GIS_READY_MS (script blocked or
+// slow), or a popup came back without a credential, the pill itself is tapped and runs the old redirect sign-in, so a
+// learner is never left without a way in. (The earlier One Tap prompt() flow hung: under FedCM Google sends none of
+// the prompt notifications it waited on.)
 // The Android app does not use this (Google blocks its sign-in inside WebViews); it keeps its Custom Tab flow.
 
 export const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID ?? "").trim();
@@ -34,16 +38,19 @@ export async function makeNonce(): Promise<{ raw: string; hashed: string }> {
   return { raw, hashed };
 }
 
-interface GisNotification { isSkippedMoment?: () => boolean; isDismissedMoment?: () => boolean; getDismissedReason?: () => string; isNotDisplayed?: () => boolean }
+/** How long Google's button may take to appear before the pill keeps the redirect sign-in. */
+export const GIS_READY_MS = 5000;
+
+interface GisButtonOptions { type?: string; theme?: string; size?: string; shape?: string; text?: string; width?: number; logo_alignment?: string }
 interface GisId {
   initialize(o: Record<string, unknown>): void;
-  prompt(cb?: (n: GisNotification) => void): void;
-  cancel(): void;
+  renderButton(el: HTMLElement, o: GisButtonOptions): void;
+  cancel?(): void;
 }
 type GoogleWindow = Window & { google?: { accounts?: { id?: GisId } } };
 
 let script: Promise<GisId | null> | null = null;
-function loadGis(): Promise<GisId | null> {
+function loadGis(timeoutMs = GIS_READY_MS): Promise<GisId | null> {
   const w = window as GoogleWindow;
   if (w.google?.accounts?.id) return Promise.resolve(w.google.accounts.id);
   script ??= new Promise((resolve) => {
@@ -53,41 +60,70 @@ function loadGis(): Promise<GisId | null> {
     s.onload = () => resolve((window as GoogleWindow).google?.accounts?.id ?? null);
     s.onerror = () => { script = null; resolve(null); };
     document.head.appendChild(s);
-    setTimeout(() => resolve((window as GoogleWindow).google?.accounts?.id ?? null), 8000);
+    setTimeout(() => resolve((window as GoogleWindow).google?.accounts?.id ?? null), timeoutMs);
   });
   return script;
 }
 
-/** Warm the GIS script up (e.g. when the sign-in gate opens) so the tap opens Google's dialog at once. */
+/** Warm the GIS script up (e.g. when the sign-in gate opens) so Google's button is ready by the time it is tapped. */
 export function preloadGis() { if (gisAllowed(window.location.origin)) void loadGis(); }
 
-export type GisResult = { credential: string; nonce: string } | { fallback: true } | { cancelled: true };
+/** Resolves with `value`, or with `fallback` once `ms` have passed. */
+export function withTimeout<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    const id = setTimeout(() => resolve(fallback), ms);
+    p.then((v) => { clearTimeout(id); resolve(v); }, () => { clearTimeout(id); resolve(fallback); });
+  });
+}
+
+/** Waits until `el` holds Google's button (its iframe), up to `ms`. */
+function waitForIframe(el: HTMLElement, ms: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const has = () => !!el.querySelector("iframe");
+    if (has()) return resolve(true);
+    const obs = new MutationObserver(() => { if (has()) { obs.disconnect(); clearTimeout(id); resolve(true); } });
+    obs.observe(el, { childList: true, subtree: true });
+    const id = setTimeout(() => { obs.disconnect(); resolve(has()); }, ms);
+  });
+}
+
+export interface GoogleCredential { credential: string; nonce: string }
 
 /**
- * Ask Google for an ID token for this site. Resolves with the credential, `cancelled` when the learner closed
- * Google's dialog, or `fallback` when the dialog could not be shown (use the redirect sign-in then).
+ * Render Google's sign-in button (popup mode) into `el`. Resolves true once it is on the page, false when it could not
+ * be shown within `timeoutMs` (then `el` is emptied and the caller keeps its redirect button). Each credential Google
+ * returns comes with the raw nonce whose SHA-256 Google signed into it, for signInWithIdToken.
  */
-export async function requestGoogleIdToken(): Promise<GisResult> {
-  const id = await loadGis();
-  if (!id) return { fallback: true };
-  const { raw, hashed } = await makeNonce();
-  return new Promise<GisResult>((resolve) => {
-    let done = false;
-    const finish = (r: GisResult) => { if (!done) { done = true; resolve(r); } };
+export async function mountGoogleButton(
+  el: HTMLElement,
+  opts: { width: number; onCredential(c: GoogleCredential): void },
+  timeoutMs = GIS_READY_MS,
+): Promise<boolean> {
+  const started = Date.now();
+  const id = await withTimeout(loadGis(timeoutMs), timeoutMs, null);
+  if (!id || !el.isConnected) return false;
+  try {
+    const { raw, hashed } = await makeNonce();
     id.initialize({
       client_id: GOOGLE_CLIENT_ID,
       nonce: hashed,
+      ux_mode: "popup",
       auto_select: false,
-      cancel_on_tap_outside: true,
       itp_support: true,
-      use_fedcm_for_prompt: true,
       context: "signin",
-      callback: (r: { credential?: string }) => finish(r.credential ? { credential: r.credential, nonce: raw } : { fallback: true }),
+      callback: (r: { credential?: string }) => { if (r.credential) opts.onCredential({ credential: r.credential, nonce: raw }); },
     });
-    id.prompt((n) => {
-      if (n.isNotDisplayed?.()) return finish({ fallback: true });
-      if (n.isSkippedMoment?.()) return finish({ fallback: true });
-      if (n.isDismissedMoment?.() && n.getDismissedReason?.() !== "credential_returned") finish({ cancelled: true });
+    el.replaceChildren();
+    id.renderButton(el, {
+      type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center",
+      width: Math.max(200, Math.min(400, Math.round(opts.width))),
     });
-  });
+    const ok = await waitForIframe(el, Math.max(0, timeoutMs - (Date.now() - started)));
+    if (!ok) el.replaceChildren();
+    return ok;
+  } catch (e) {
+    console.warn("Barfi cloud: Google button could not be shown, using the redirect", (e as Error).message);
+    el.replaceChildren();
+    return false;
+  }
 }

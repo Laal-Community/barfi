@@ -257,22 +257,26 @@ export async function signInWithGoogle(): Promise<Result> {
       await Browser.open({ url: data.url, presentationStyle: "popover", toolbarColor: "#3b78c2" });
       return { ok: true };
     }
+    // On barfiaf.vercel.app a tap normally lands on Google's own button laid over the pill (components/GoogleButton),
+    // which ends in signInWithGoogleIdToken. Reaching here on the website means that button was not available: redirect.
     const sb = await client();
-    // On barfiaf.vercel.app Google's own dialog (Google Identity Services) names Barfi instead of the Supabase domain;
-    // the old redirect stays as the fallback whenever that dialog cannot be shown (lib/googleIdentity).
-    const gis = await import("./googleIdentity");
-    if (gis.gisAllowed(window.location.origin)) {
-      const r = await gis.requestGoogleIdToken();
-      // Closed Google's dialog: nothing to report, the sign-in gate simply stays.
-      if ("cancelled" in r) return { ok: true };
-      if ("credential" in r) {
-        const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: r.credential, nonce: r.nonce });
-        if (!error) return { ok: true };
-        console.warn("Barfi cloud: Google ID token sign-in failed, using the redirect", error.message);
-      }
-    }
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + import.meta.env.BASE_URL } });
     return error ? fail(error) : { ok: true };
+  } catch (e) { return fail(e as Error); }
+}
+
+/**
+ * Website, Google's popup returned an ID token (lib/googleIdentity): trade it for a Supabase session, with the raw nonce
+ * whose hash Google signed into it. If Supabase refuses it, fall back to the redirect sign-in.
+ */
+export async function signInWithGoogleIdToken(credential: string, nonce: string): Promise<Result> {
+  try {
+    const sb = await client();
+    const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: credential, nonce });
+    if (!error) return { ok: true };
+    console.warn("Barfi cloud: Google ID token sign-in failed, using the redirect", error.message);
+    const r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + import.meta.env.BASE_URL } });
+    return r.error ? fail(r.error) : { ok: true };
   } catch (e) { return fail(e as Error); }
 }
 
