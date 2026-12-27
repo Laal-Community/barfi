@@ -20,7 +20,7 @@ export const SUPER_IRAN_WHATSAPP_URL = `https://wa.me/${SUPER_IRAN_PHONE.replace
 export const SUPPORT_EMAIL = "barfi.support@gmail.com";
 /** Barfi Super's price in AFN for 30 days, as shown on the Buy Super page (owner, Dec 27 2026: 100 AFN). Display only:
  * HesabPay's own price (lib/pay.ts PAY_PRICES.plus30) is payment code and is left as it is. */
-export const SUPER_PRICE_AFN: number | null = 100;
+export const SUPER_PRICE_AFN: number | null = 99;
 /** HesabPay for Super is shown as "Coming soon" (disabled) until the owner turns it on here. */
 export const SUPER_HESABPAY_READY = false;
 

@@ -7,7 +7,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 const h = vi.hoisted(() => ({ notice: null as string | null, phase: "idle" }));
-vi.mock("../../three/Live3D", () => ({ Live3D: () => <span data-testid="live3d" /> }));
+vi.mock("../../three/Live3D", () => ({ Live3D: () => <span data-testid="live3d" />, StillArt: () => null }));
 vi.mock("./useTutor", () => ({
   useTutor: () => ({ view: { phase: h.phase, active: null, notice: h.notice, settings: { level: "beginner" }, caps: { configured: true, stt: true } }, start: vi.fn() }),
 }));
@@ -95,7 +95,7 @@ describe("Buy Super page", () => {
     expect($("super-credit")!.textContent).toContain("+93 787 356 841");
     expect($("super-warning")!.textContent).toBe(st.warning);
     expect(($("super-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/93787356841");
-    expect($("super-price")!.textContent).toBe(st.price("۱۰۰"));
+    expect($("super-price")!.textContent).toBe(st.price("۹۹"));
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
   });
   it("RTL strings exist in fa, ps and en; Barfi is never بارفی", () => {

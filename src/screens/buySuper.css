@@ -28,3 +28,62 @@
 [data-theme="dark"] .bs-soon-badge { background: #4a3a10; color: #ffe2a0; }
 .bs-mail { text-align: center; font-weight: 700; word-break: break-all; }
 .bs-mail a { color: var(--accent, #2a5c99); }
+
+/* ---- Premium look (Dec 2026): deep night-blue hero with a slow aurora, twinkling stars, 3D Barfi celebrating,
+   a gold price card and a shining call to action. Motion stops with reduced motion. ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bs-hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; border-radius: 28px; padding: 22px 18px 24px;
+  background: radial-gradient(120% 80% at 50% 0%, #2c4f86 0%, #172a4d 45%, #0d1730 100%);
+  box-shadow: 0 18px 40px rgba(13, 23, 48, .35), inset 0 0 0 1px rgba(255, 215, 128, .28); }
+.bs-hero h1 { font-size: 2rem; font-weight: 900; background: linear-gradient(90deg, #ffe7a3, #ffc44d 40%, #fff4cf 60%, #ffc44d);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bs-gold 6s linear infinite; }
+.bs-sub { color: #d6e2f7; }
+.bs-aurora { position: absolute; inset: -40%; z-index: -1; opacity: .55; filter: blur(40px);
+  background: conic-gradient(from 0deg, #4f93db, #8b5cf6, #ffb31a, #2f9c95, #4f93db); animation: bs-spin 18s linear infinite; }
+.bs-stars i { position: absolute; z-index: -1; width: 4px; height: 4px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 8px #ffd36b;
+  top: calc(8% + var(--i) * 11%); left: calc(6% + var(--i) * 12.5%); animation: bs-twinkle 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); }
+.bs-stars i:nth-child(odd) { top: calc(70% - var(--i) * 7%); }
+.bs-ribbon { position: absolute; top: 14px; inset-inline-end: -36px; transform: rotate(45deg); padding: 4px 44px; font-size: .75rem; font-weight: 900;
+  background: linear-gradient(90deg, #ffb31a, #ffd56b); color: #4a2c00; box-shadow: 0 4px 10px rgba(0, 0, 0, .25); }
+[dir="rtl"] .bs-ribbon { transform: rotate(-45deg); }
+.bs-mascot { width: 170px; height: 170px; justify-self: center; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .35)); animation: bs-pop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.bs-mascot > * { width: 100%; height: 100%; }
+.bs-badge { background: rgba(255, 215, 128, .16); color: #ffd56b; border: 1px solid rgba(255, 215, 128, .4); }
+.bs-price-card { justify-self: center; margin-top: 8px; padding: 12px 22px; border-radius: 20px; background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 215, 128, .45); backdrop-filter: blur(6px); animation: bs-pop .6s .25s both; }
+.bs-price { display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; }
+.bs-amount { font-size: 3.4rem; line-height: 1; font-weight: 900; color: #ffd56b; text-shadow: 0 0 24px rgba(255, 196, 77, .55); animation: bs-glow 2.4s ease-in-out infinite; }
+.bs-unit { display: grid; text-align: start; line-height: 1.2; font-weight: 800; }
+.bs-unit small { font-weight: 600; color: #c9d6ee; font-size: .8rem; }
+.bs-perday { margin: 6px 0 0 !important; font-size: .82rem; color: #ffe7a3; }
+.bs-cta { position: relative; overflow: hidden; justify-self: center; margin-top: 12px; min-width: 240px; padding: 14px 22px; border-radius: 18px;
+  text-decoration: none; font-weight: 900; font-size: 1.05rem; color: #3b2300; border: none;
+  background: linear-gradient(180deg, #ffd56b, #ffb31a); box-shadow: 0 6px 0 #c98400, 0 14px 28px rgba(255, 179, 26, .35);
+  animation: bs-breathe 2.2s ease-in-out infinite; }
+.bs-cta:active { transform: translateY(3px); box-shadow: 0 3px 0 #c98400; }
+.bs-cta-shine { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%);
+  transform: translateX(-120%); animation: bs-sweep 3s 1s ease-in-out infinite; }
+.bs-hero .bs-active { color: #9ff0c4; }
+.bs-super { position: relative; border: 2px solid transparent; background: linear-gradient(var(--card, #fff), var(--card, #fff)) padding-box,
+  linear-gradient(135deg, #ffb31a, #4f93db, #8b5cf6) border-box; }
+.bs-super h2 { display: flex; align-items: center; gap: 6px; }
+.bs-super li, .bs-mission li { animation: bs-in .5s both; animation-delay: calc(.15s + var(--d) * .12s); }
+.bs-free { opacity: .8; }
+.bs-mission { position: relative; padding: 18px 16px; display: grid; gap: 8px; text-align: center;
+  background: linear-gradient(160deg, rgba(79, 147, 219, .12), rgba(255, 179, 26, .12)); border: 1px solid rgba(79, 147, 219, .3); }
+.bs-mission h2 { margin: 0; font-size: 1.2rem; }
+.bs-mission p { margin: 0; line-height: 1.8; }
+.bs-mission ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; text-align: start; }
+.bs-mission li { display: flex; gap: 8px; align-items: flex-start; font-weight: 700; }
+.bs-mission li svg { width: 18px; height: 18px; flex: none; color: var(--blue-d, #2f6fb4); margin-top: 2px; }
+.bs-heart { font-size: 2rem; justify-self: center; animation: bs-beat 1.6s ease-in-out infinite; }
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+@keyframes bs-gold { to { background-position: 200% center; } }
+@keyframes bs-twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes bs-pop { from { opacity: 0; transform: scale(.7) translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes bs-glow { 0%, 100% { text-shadow: 0 0 14px rgba(255, 196, 77, .4); } 50% { text-shadow: 0 0 30px rgba(255, 196, 77, .85); } }
+@keyframes bs-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes bs-sweep { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@keyframes bs-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bs-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .buy-super *, .buy-super *::before { animation: none !important; } }
