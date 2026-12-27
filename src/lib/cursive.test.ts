@@ -44,8 +44,13 @@ describe("cursive words", () => {
     expect(v.y).toBeLessThanOrEqual(CURSIVE_LINES.top);
     expect(v.y + v.size).toBeGreaterThanOrEqual(CURSIVE_LINES.desc);
   });
+  it("writes a short sentence word by word", () => {
+    expect(cursiveStrokes("I can go")).toHaveLength(3);
+    expect(cursiveStrokes("It is red").length).toBeGreaterThanOrEqual(5); // the words, then the dot of i and the cross of t
+  });
   it("refuses what it cannot write", () => {
-    expect(() => cursiveStrokes("two words")).toThrow();
+    expect(() => cursiveStrokes("Hi, you!")).toThrow();
+    expect(() => cursiveStrokes("a much too long sentence")).toThrow();
     expect(() => cursiveStrokes("")).toThrow();
   });
 });

@@ -1,0 +1,85 @@
+{
+  "title": "لنډې جملې 3",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "✍️ I have a pen",
+  "concept": [],
+  "sections": [
+    {
+      "title": "لنډې جملې 3",
+      "text": "د جملې هره کلمه پرته له دې چې ګوته پورته کړې ولیکه، بیا ګوته پورته کړه او بله کلمه لږ لرې پیل کړه."
+    },
+    {
+      "title": "پر خپل کاغذ ✍️",
+      "text": "دا توري خامخا پر خپل کاغذ هم ولیکه: هر توری یوه بشپړه کرښه، ورو او په دقت. یوازې پر پاڼه په ګوته کښلو ښکلی لیک نه زده کېږي؛ لاس باید له قلم سره عادت شي."
+    }
+  ],
+  "practice": [
+    {
+      "type": "trace",
+      "prompt": "جمله «I have a pen» (یو قلم لرم.) ولیکه ✍️",
+      "success": "شاباس! اوس همدا پر خپل کاغذ هم ولیکه ✍️",
+      "retry": "ورو یې وکاږه او له شنه ټکي پیل کړه.",
+      "letter": "I have a pen",
+      "level": 1,
+      "script": "cursive",
+      "speak": "I have a pen"
+    },
+    {
+      "type": "trace",
+      "prompt": "جمله «I have a pen» (یو قلم لرم.) ولیکه ✍️",
+      "success": "شاباس! اوس همدا پر خپل کاغذ هم ولیکه ✍️",
+      "retry": "ورو یې وکاږه او له شنه ټکي پیل کړه.",
+      "letter": "I have a pen",
+      "level": 2,
+      "script": "cursive",
+      "speak": "I have a pen"
+    },
+    {
+      "type": "trace",
+      "prompt": "جمله «Kabul is big» (کابل لوی دی.) ولیکه ✍️",
+      "success": "شاباس! اوس همدا پر خپل کاغذ هم ولیکه ✍️",
+      "retry": "ورو یې وکاږه او له شنه ټکي پیل کړه.",
+      "letter": "Kabul is big",
+      "level": 1,
+      "script": "cursive",
+      "speak": "Kabul is big"
+    },
+    {
+      "type": "trace",
+      "prompt": "جمله «Kabul is big» (کابل لوی دی.) ولیکه ✍️",
+      "success": "شاباس! اوس همدا پر خپل کاغذ هم ولیکه ✍️",
+      "retry": "ورو یې وکاږه او له شنه ټکي پیل کړه.",
+      "letter": "Kabul is big",
+      "level": 2,
+      "script": "cursive",
+      "speak": "Kabul is big"
+    },
+    {
+      "type": "trace",
+      "prompt": "جمله «I love books» (کتابونه مې خوښېږي.) ولیکه ✍️",
+      "success": "شاباس! اوس همدا پر خپل کاغذ هم ولیکه ✍️",
+      "retry": "ورو یې وکاږه او له شنه ټکي پیل کړه.",
+      "letter": "I love books",
+      "level": 1,
+      "script": "cursive",
+      "speak": "I love books"
+    },
+    {
+      "type": "trace",
+      "prompt": "جمله «I love books» (کتابونه مې خوښېږي.) ولیکه ✍️",
+      "success": "شاباس! اوس همدا پر خپل کاغذ هم ولیکه ✍️",
+      "retry": "ورو یې وکاږه او له شنه ټکي پیل کړه.",
+      "letter": "I love books",
+      "level": 2,
+      "script": "cursive",
+      "speak": "I love books"
+    },
+    {
+      "type": "tf",
+      "prompt": "که یوازې پر پاڼه په ګوته تمرین وکړم، ښکلی لیک به زده کړم.",
+      "success": "سمه ده: نه! له هر درس وروسته همدا توري په قلم پر کرښه‌لرونکي کاغذ ولیکه.",
+      "retry": "سمه ده: نه! له هر درس وروسته همدا توري په قلم پر کرښه‌لرونکي کاغذ ولیکه.",
+      "answer": false
+    }
+  ]
+}

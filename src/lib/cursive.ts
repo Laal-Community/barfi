@@ -129,18 +129,24 @@ const shift = (s: Pt[], dx: number): Pt[] => s.map(([x, y]) => [r1(x + dx), y] a
 /** Split path data at each M (a glyph's main stroke may lift the pen once, e.g. B, F, H). */
 const pieces = (d: string) => d.split(/(?=M)/).map((x) => x.trim()).filter(Boolean);
 
+/** What can be written: a letter, a short word, or a short sentence of words (no punctuation), at most 16 characters. */
+export const CURSIVE_TEXT = /^(?=.{1,16}$)[A-Za-z]+( [A-Za-z]+)*$/;
+/** The gap between the words of a sentence. */
+const SPACE = 18;
+
 /**
- * The strokes of a cursive letter or a short word (letters, no spaces). A letter whose stroke ends on the joining
+ * The strokes of a cursive letter, a short word or a short sentence. A letter whose stroke ends on the joining
  * height runs into the next small letter, so a word is written in one stroke; a pen lift inside a letter (the second
  * part of B, H, K …) is a stroke of its own. The marks (dots and crosses) follow the word, in writing order.
  */
 export function cursiveStrokes(text: string): Stroke[] {
-  if (!/^[A-Za-z]{1,8}$/.test(text)) throw new Error(`No cursive strokes for ${text}`);
+  if (!CURSIVE_TEXT.test(text)) throw new Error(`No cursive strokes for ${text}`);
   const out: Pt[][] = [];
   const marks: Pt[][] = [];
   let x = 0;
   let run: Pt[] | null = null; // the stroke the next small letter joins onto
   for (const ch of text) {
+    if (ch === " ") { x += SPACE; run = null; continue; } // a new word: the pen lifts
     const big = ch !== ch.toLowerCase();
     const g = (big ? BIG : SMALL)[ch];
     if (!g) throw new Error(`No cursive strokes for ${ch}`);

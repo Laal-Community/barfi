@@ -55,6 +55,13 @@ const courseCard = (c: Stop, dark: string, scene: string) => lg("a", c) +
   shine("M9 13h46a5 5 0 015 5v3c-14 3-42 3-56 0v-3a5 5 0 015-5z", 0.3) + scene +
   `<path d="M53 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff" opacity=".9"/>`;
 
+/** An English level badge (A0, A1 …): the level in big letters on its colour; `part` (1 to 3) lights that many of
+ *  three dots under it, for a level split into parts (A1 · 1, A1 · 2, A1 · 3). */
+const levelCard = (label: string, c: Stop, dark: string, part = 0, parts = 0) => courseCard(c, dark,
+  `<text x="32" y="${parts ? 38.5 : 41}" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${label.length > 2 ? 15 : 19}" fill="${dark}" opacity=".35" transform="translate(0 2)">${label}</text>` +
+  `<text x="32" y="${parts ? 38.5 : 41}" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${label.length > 2 ? 15 : 19}" fill="#fff">${label}</text>` +
+  Array.from({ length: parts }, (_, i) => circle(32 + (i - (parts - 1) / 2) * 7, 46, 2.3, i < part ? "#fff" : dark, i < part ? "" : ' opacity=".45"')).join(""));
+
 /** The badge's card shape (60×42 from (2, 11)), shared by the course badges. */
 const CARD = "M9 11h46a7 7 0 017 7v28a7 7 0 01-7 7H9a7 7 0 01-7-7V18a7 7 0 017-7z";
 /** A flag drawn into the card's 60×42 area: its own viewBox, cropped to fill the card (centre kept). */
@@ -144,6 +151,18 @@ const ART = {
     `<rect x="12" y="38" width="6" height="9" rx="2" fill="#fff"/><rect x="20.5" y="32" width="6" height="15" rx="2" fill="#fff"/><rect x="29" y="26" width="6" height="21" rx="2" fill="#fff"/>` +
     circle(42, 27, 8, "none", ' stroke="#fff" stroke-width="3"') + line("M47.8 32.8l5.7 5.7", "#fff", 3.6) + circle(42, 27, 4.2, "#ffe9b8")),
   // The language courses wear their country's flag on the same glossy badge: English the United Kingdom's.
+  // English sub-courses: each level's own badge (A0 yellow, A1 green, A2 teal, B1 blue, B2 purple, C1 red).
+  levelAbc: levelCard("ABC", ["#ffd36b", "#ff9f1a"], "#c46a00"),
+  levelA0: levelCard("A0", ["#ffd36b", "#ff9f1a"], "#c46a00"),
+  levelA1a: levelCard("A1", ["#9be86b", "#3cb043"], "#26822d", 1, 3),
+  levelA1b: levelCard("A1", ["#9be86b", "#3cb043"], "#26822d", 2, 3),
+  levelA1c: levelCard("A1", ["#9be86b", "#3cb043"], "#26822d", 3, 3),
+  levelA2a: levelCard("A2", ["#7ee8d8", "#12a99a"], "#0b7a6f", 1, 2),
+  levelA2b: levelCard("A2", ["#7ee8d8", "#12a99a"], "#0b7a6f", 2, 2),
+  levelB1: levelCard("B1", ["#7fd4ff", "#2f7fe0"], "#1d5fb3"),
+  levelB2: levelCard("B2", ["#c9a8ff", "#7c4dff"], "#5a32c7"),
+  levelC1a: levelCard("C1", ["#ff8a80", "#e53935"], "#b02a26", 1, 2),
+  levelC1b: levelCard("C1", ["#ff8a80", "#e53935"], "#b02a26", 2, 2),
   // A fountain pen writing a joined cursive line (the cursive handwriting sub-course of English).
   trackCursive: courseCard(["#c9a8ff", "#7c4dff"], "#5a32c7",
     line("M10 40c4-8 8-14 11-14 3 0 0 12 4 12 4 0 6-12 10-12 3 0 1 10 5 10 3 0 6-4 9-8", "#3a1d8f", 3.4, ' opacity=".3" transform="translate(0 2.5)"') +

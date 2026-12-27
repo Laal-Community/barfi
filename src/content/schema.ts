@@ -28,10 +28,10 @@ export const FillSchema = z.object({ type: z.literal("fill"), ...feedback, answe
  */
 export const TraceSchema = z.object({
   type: z.literal("trace"), ...feedback,
-  letter: z.string().regex(/^[A-Za-z]{1,8}$/), level: z.union([z.literal(1), z.literal(2), z.literal(3)]), emoji: text.optional(),
-  /** "cursive": the letter in joined handwriting (lib/cursive), or a short word written without lifting the finger. */
+  letter: z.string().regex(/^(?=.{1,16}$)[A-Za-z]+( [A-Za-z]+)*$/), level: z.union([z.literal(1), z.literal(2), z.literal(3)]), emoji: text.optional(),
+  /** "cursive": the letter in joined handwriting (lib/cursive), or a short word or sentence (each word without lifting the finger). */
   script: z.literal("cursive").optional(),
-}).refine((q) => q.script === "cursive" || q.letter.length === 1, { message: "only cursive traces may be a word" });
+}).refine((q) => q.script === "cursive" || q.letter.length === 1, { message: "only cursive traces may be a word or a sentence" });
 export const QuestionSchema = z.union([McqSchema, TfSchema, FillSchema, TraceSchema]);
 
 export const DemoSchema = z.object({

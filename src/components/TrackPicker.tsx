@@ -42,8 +42,8 @@ export const needsList = (course: Course, si: number, lang: string) =>
 /** Each sub-course's picture (components/art), by section id. */
 export const TRACK_ART: Record<string, string> = {
   // English: its levels and the cursive handwriting sub-course
-  abc: "courseAbc", "a0-words": "courseAbc", "a1-1": "courseEn", "a1-2": "courseEn", "a1-3": "courseEn", "a2-1": "courseEn", "a2-2": "courseEn",
-  "b1-1": "courseEn", "b2-1": "courseEn", "c1-1": "courseEn", "c1-2": "courseEn", cursive: "trackCursive",
+  abc: "levelAbc", "a0-words": "levelA0", "a1-1": "levelA1a", "a1-2": "levelA1b", "a1-3": "levelA1c", "a2-1": "levelA2a", "a2-2": "levelA2b",
+  "b1-1": "levelB1", "b2-1": "levelB2", "c1-1": "levelC1a", "c1-2": "levelC1b", cursive: "trackCursive",
   intro: "trackIntro", web: "trackWeb", python: "trackPython", dsa: "trackDsa", algo: "trackAlgo", datasci: "trackDatasci", a11y: "trackA11y", seo: "trackSeo", git: "trackGit", sql: "trackSql", ai: "trackAi",
 };
 const artOf = (id: string) => TRACK_ART[id] ?? "courseCode";

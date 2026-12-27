@@ -7,13 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
-- زیردورهٔ «خوش‌نویسی (Cursive handwriting)» در انگلیسی: ۱۵ درس در ۵ فصل؛ A تا Z بزرگ و کوچک به خط پیوسته و کلمه‌های کوتاهِ به‌هم‌وصل، با کشیدن انگشت روی صفحه و یادآوری تمرین روی کاغذ.
-  Cursive handwriting sub-course of English: 15 lessons in 5 chapters, A to Z big and small in joined letters and short joined words, traced with a finger, with a reminder to practise on paper (`src/lib/cursive.ts`, `scripts/build_cursive.py`).
+- زیردورهٔ «خوش‌نویسی (Cursive handwriting)» در انگلیسی: ۲۱ درس در ۷ فصل، به ترتیب: اول حروف A تا Z تک‌تک (بزرگ و کوچک)، بعد کلمه‌های آسان، بعد جمله‌های کوتاه؛ با کشیدن انگشت روی صفحه و یادآوری تمرین روی کاغذ.
+  Cursive handwriting sub-course of English: 21 lessons in 7 chapters, in order: every letter A to Z alone (big and small), then easy words, then short sentences, traced with a finger, with a reminder to practise on paper (`src/lib/cursive.ts`, `scripts/build_cursive.py`).
 - صفحهٔ دانلود `/download`: نسخهٔ اندروید از اپ‌خانه و آموزش نصب PWA.
 
 ### Changed
 - انگلیسی مثل مهندسی نرم‌افزار زیردوره دارد: هر سطح بعد از سطح قبلی باز می‌شود و خوش‌نویسی از اول باز است. گواهی‌نامه‌ها همچنان یکی برای هر سطح است.
   English is a course of sub-courses like software engineering: each level opens after the one before it, cursive is open from the start; certificates stay one per level.
+- هر زیردورهٔ انگلیسی آیکون سطح خودش را دارد (ABC، A0، A1، A2، B1، B2، C1). Each English sub-course has its own level badge.
 - ایمیل پشتیبانی و صفحه‌های قانونی: barfi.support@gmail.com.
 
 ## [0.20.0] - 2026-12-27
