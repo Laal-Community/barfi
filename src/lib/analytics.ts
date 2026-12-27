@@ -1,7 +1,8 @@
 // Google Analytics 4 (property on minanakwali@gmail.com, stream 16632723987): page views only.
 //
 // Privacy rules (owner, Dec 2026):
-// - gtag.js is loaded once, after the app has cleaned its own address (invite codes, shared profile ids).
+// - gtag.js is loaded once, after the app has cleaned its own address (invite codes, shared profile ids), and only
+//   once the page has loaded and the browser is idle (afterLoadIdle), so it stays off the first paint's critical path.
 // - Only fixed screen names are sent: never tutor text, chat, answers, names or emails. The page address sent is
 //   built from the screen name alone (no query string, no hash), so nothing typed or carried in a link reaches GA.
 // - IP anonymised, Google signals and ad personalisation off, no user id.
@@ -50,6 +51,24 @@ function addScript() {
   } catch { /* ignore */ }
 }
 
+/** How long gtag.js may wait for the browser to be idle once the page has loaded. */
+export const GTAG_IDLE_TIMEOUT_MS = 4000;
+
+/**
+ * Runs `fn` once the page has finished loading and the browser is idle (or GTAG_IDLE_TIMEOUT_MS later at most), so
+ * gtag.js (~180 KiB, mostly unused at start) never competes with the app's own first paint and scripts. Calls made
+ * before then wait in window.dataLayer and are sent when the script arrives, so no page view is lost.
+ */
+function afterLoadIdle(fn: () => void) {
+  try {
+    const idle = () => {
+      const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) ric(fn, { timeout: GTAG_IDLE_TIMEOUT_MS }); else setTimeout(fn, 1500);
+    };
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
+  } catch { fn(); }
+}
+
 /** Sets up gtag once. Safe to call many times; does nothing where analytics is off. */
 export function initAnalytics(force = false): void {
   if (started || (!force && !analyticsEnabled())) return;
@@ -66,7 +85,7 @@ export function initAnalytics(force = false): void {
       page_location: screenLocation("learn"),
       app_platform: isNative() ? "android" : "web",
     });
-    if (typeof navigator === "undefined" || navigator.onLine !== false) addScript();
+    afterLoadIdle(() => { if (typeof navigator === "undefined" || navigator.onLine !== false) addScript(); });
     window.addEventListener("online", addScript);
   } catch { /* ignore */ }
 }

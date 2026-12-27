@@ -61,3 +61,64 @@ describe("button text contrast (WCAG AA)", () => {
     expect(contrast(ink, token(game, ':root[data-theme="dark"]', "--card"))).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// Guards for the medium/low findings of the same audit (sign-in screen, /terms, /privacy).
+describe("legal pages (/terms, /privacy)", async () => {
+  const { renderLegalPage } = await import("../legal/render.ts");
+  const { LEGAL_DOCS } = await import("../legal/content.ts");
+  const pages = (["terms", "privacy"] as const).map((id) => [id, renderLegalPage(id, { base: "/" })] as const);
+  const count = (html: string, s: string) => html.split(s).length - 1;
+  const css = (html: string) => html.slice(html.indexOf("<style>"), html.indexOf("</style>"));
+  const rootVar = (block: string, name: string) => block.match(new RegExp(`${name}:(#[0-9a-f]{3,6})`))![1];
+  /** `rgba(r,g,b,a)` laid over a solid hex. */
+  const over = (rgba: string, hex: string) => {
+    const [r, g, b, a] = rgba.match(/[\d.]+/g)!.map(Number);
+    const base = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16));
+    return "#" + [r, g, b].map((c, i) => Math.round(c * a + base[i] * (1 - a)).toString(16).padStart(2, "0")).join("");
+  };
+
+  it("shows the English title and effective date once (header only), other languages keep theirs", () => {
+    for (const [id, html] of pages) {
+      const doc = LEGAL_DOCS[id];
+      expect(count(html, `>${doc.en.title}<`), `${id} title`).toBe(1);
+      expect(count(html, `>${doc.en.effective}<`), `${id} date`).toBe(1);
+      expect(html).toContain('<article id="en" lang="en" dir="ltr" class="legal-version">\n<h2 class="sr-only">English</h2>'); // keeps h1 > h2 > h3
+      for (const l of ["fa", "ps"] as const) expect(html).toContain(`<h2>${doc[l].title}</h2>`);
+    }
+  });
+
+  it("muted text (footer, dates) reaches 4.5:1 in light and dark mode", () => {
+    const style = css(pages[0][1]);
+    const light = style.slice(style.indexOf(":root{"));
+    const dark = style.slice(style.indexOf("@media (prefers-color-scheme:dark)"));
+    const m = rootVar(light, "--muted");
+    for (const bg of ["#ffffff", "#f1f5fb", "#eef3f9"]) expect(contrast(m, bg), `${m} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    const md = rootVar(dark, "--muted");
+    for (const bg of [rootVar(dark, "--bg"), "#1b2230"]) expect(contrast(md, bg), `${md} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("header text and language pills reach 4.5:1 on the blue header", () => {
+    const style = css(pages[0][1]);
+    const header = rootVar(style, "--green");
+    expect(style).toMatch(/header p\{margin:0\}/); // no opacity on the effective date
+    expect(contrast("#ffffff", header)).toBeGreaterThanOrEqual(4.5);
+    const fill = style.match(/nav\.langs a\{[^}]*background:(rgba\([^)]+\))/)![1];
+    expect(contrast("#ffffff", over(fill, header))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("footer links are at least 24px tall (inline-block with padding)", () => {
+    expect(css(pages[0][1])).toContain("footer p a{display:inline-block;padding:.2rem 0}");
+  });
+});
+
+describe("sign-in screen", () => {
+  const styles = read("src/styles.css"), account = read("src/components/Account.tsx");
+  it("legal links are at least 24px tall", () => {
+    expect(styles).toMatch(/\.legal-links a \{ display: inline-block; min-height: 24px;/);
+  });
+  it("the guest choice is a pill like the other two, not a generic .btn", () => {
+    const guest = account.match(/<button[^>]*mg-guest[^>]*>/)![0];
+    expect(guest).toContain('className="mg-pill mg-pill-outline mg-guest"');
+    expect(styles).toMatch(/\.mg-pill-outline \{ background: transparent; color: #fff;/);
+  });
+});

@@ -484,7 +484,8 @@ img { max-width: 100%; }
 .account-sheet .link-btn { font-size: var(--fs-sm); padding: .25rem; }
 /* Privacy Policy and Terms links (sign-in gate, welcome, account card; static copy in index.html until the app starts). */
 .legal-links { margin-top: 1rem; text-align: center; font-size: var(--fs-xs); color: var(--muted); }
-.legal-links a { color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+/* inline-block + padding: each link is at least 24 px tall (WCAG 2.2 target size; it was 20 px) without moving the text */
+.legal-links a { display: inline-block; min-height: 24px; padding: .25rem .2rem; color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .legal-links a:hover { color: var(--blue); }
 
 /* Sentence and reading exercises (harder units). Each line keeps its own direction: English LTR, Dari and Pashto RTL. */
@@ -554,6 +555,9 @@ html.sp-gone .mg-bg.loaded { opacity: 1; transform: none; }
 .mg-pill-light:hover:not(:disabled) { background: #eef2f8; }
 .mg-pill-dark { background: rgba(255,255,255,.13); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .mg-pill-dark:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+/* the third, quietest choice («continue as guest»): same pill, outline only */
+.mg-pill-outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.42); }
+.mg-pill-outline:hover:not(:disabled) { background: rgba(255,255,255,.08); }
 .mg-msg { width: 100%; box-sizing: border-box; margin: 0 0 12px !important; padding: .6rem .9rem; border-radius: 14px; text-align: center; font-size: .9rem; line-height: 1.7; }
 .mg-msg.bad { background: rgba(229,83,75,.18); color: #ffd6d3 !important; }
 .mg-msg.ok { background: rgba(79,147,219,.2); color: #d8e9ff !important; }

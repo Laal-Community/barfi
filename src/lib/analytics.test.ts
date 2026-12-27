@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 // Google Analytics (lib/analytics.ts): one script, clean page views, no personal data, silent offline.
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GA_MEASUREMENT_ID, initAnalytics, resetAnalyticsForTests, safeScreen, screenLocation, trackScreen, analyticsEnabled } from "./analytics";
 
 const events = () => (window.dataLayer ?? []).map((a) => Array.from(a as ArrayLike<unknown>));
 const pageViews = () => events().filter((e) => e[0] === "event" && e[1] === "page_view").map((e) => e[2] as Record<string, string>);
 
-beforeEach(() => { resetAnalyticsForTests(); delete window.dataLayer; delete window.gtag; document.head.innerHTML = ""; });
-afterEach(() => { Object.defineProperty(navigator, "onLine", { value: true, configurable: true }); });
+beforeEach(() => { vi.useFakeTimers(); resetAnalyticsForTests(); delete window.dataLayer; delete window.gtag; document.head.innerHTML = ""; });
+afterEach(() => { vi.useRealTimers(); Object.defineProperty(navigator, "onLine", { value: true, configurable: true }); });
 
 describe("analytics", () => {
   it("is off in tests unless forced", () => {
@@ -20,6 +20,7 @@ describe("analytics", () => {
 
   it("loads gtag.js once with IP anonymised and no automatic page view", () => {
     initAnalytics(true); initAnalytics(true);
+    vi.runAllTimers();
     const scripts = document.querySelectorAll('script[src*="googletagmanager.com/gtag/js"]');
     expect(scripts.length).toBe(1);
     expect((scripts[0] as HTMLScriptElement).src).toContain(GA_MEASUREMENT_ID);
@@ -50,9 +51,19 @@ describe("analytics", () => {
     expect(JSON.stringify(window.dataLayer)).not.toContain("tutor question");
   });
 
+  it("loads gtag.js only after the page has loaded and gone idle, keeping calls made before then", () => {
+    initAnalytics(true);
+    trackScreen("learn");
+    expect(document.querySelectorAll("script").length).toBe(0); // not on the first paint's critical path
+    vi.advanceTimersByTime(5000);
+    expect(document.querySelectorAll('script[src*="googletagmanager.com/gtag/js"]').length).toBe(1);
+    expect(pageViews().map((p) => p.page_path)).toEqual(["/"]); // queued in dataLayer, sent when the script arrives
+  });
+
   it("waits for a connection offline and never throws", () => {
     Object.defineProperty(navigator, "onLine", { value: false, configurable: true });
     expect(() => initAnalytics(true)).not.toThrow();
+    vi.runAllTimers();
     expect(document.querySelectorAll("script").length).toBe(0);
     window.dispatchEvent(new Event("online"));
     expect(document.querySelectorAll("script").length).toBe(1);

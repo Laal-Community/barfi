@@ -225,7 +225,7 @@ function WelcomeGate({ busy, msg, onGoogle, onGoogleToken, onEmail }: {
         <div className="mg-actions">
           <GoogleButton className="mg-pill mg-pill-light" busy={busy} onRedirect={onGoogle} onToken={onGoogleToken}><GoogleMark />{t.continueGoogle}</GoogleButton>
           <button type="button" className="mg-pill mg-pill-dark" disabled={busy} onClick={onEmail}>{t.continueEmail}</button>
-          <button type="button" className="btn ghost small mg-guest" disabled={busy} onClick={() => startGuest(useStore.getState())}>{g.continueGuest}</button>
+          <button type="button" className="mg-pill mg-pill-outline mg-guest" disabled={busy} onClick={() => startGuest(useStore.getState())}>{g.continueGuest}</button>
         </div>
         <LegalLinks className="mg-legal" />
       </div>
