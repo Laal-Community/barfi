@@ -12,6 +12,9 @@ export interface SuperText {
   name: string; title: string; sub: string; benefitsTitle: string; benefits: string[];
   freeTitle: string; free: string[];
   price(n: string): string; priceTodo: string;
+  /** Premium price block: currency word and period ("۹۹" big, then these). */
+  currency: string; period: string; cta: string; ribbon: string; perDay(n: string): string;
+  missionTitle: string; missionBody: string; mission: string[]; thanks: string;
   active(d: string): string; activeNoEnd: string;
   howTitle: string; hesabpay: string; comingSoon: string;
   creditTitle: string; creditBody: string; warning: string; whatsapp: string; copy: string; copied: string; yourAccount(e: string): string;
@@ -39,7 +42,12 @@ const fa: SuperText = {
   name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
   benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام"],
   freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود"],
-  price: (n) => `${n} افغانی برای ۳۰ روز`, priceTodo: "",
+  price: (n) => `۳۰ روزه ${n} افغانی`, priceTodo: "",
+  currency: "افغانی", period: "برای ۳۰ روز", cta: "همین حالا سوپر برفی بگیر", ribbon: "پیشنهاد ویژه", perDay: (n) => `روزی کمتر از ${n} افغانی`,
+  missionTitle: "خرید تو فقط یک اشتراک نیست",
+  missionBody: "با هر خرید سوپر برفی به افغانستان کمک می‌کنی که ابزارهای آموزشی باکیفیت‌تر و بهتری داشته باشد. پول تو صرف ساختن برفی و ابزارهای تازه برای مردم ما می‌شود.",
+  mission: ["درس‌های تازه و باکیفیت‌تر", "برفی هوشمندتر و صدای بهتر", "ابزارهای آموزشی بیشتر برای افغانستان"],
+  thanks: "از حمایتت تشکر! 💙",
   active: (d) => `سوپر برفی تا ${d} فعال است`, activeNoEnd: "سوپر برفی فعال است",
   howTitle: "چطور بخرم؟", hesabpay: "حساب‌پی (HesabPay)", comingSoon: "به‌زودی!",
   creditTitle: "خرید با کریدت موبایل",
@@ -75,7 +83,12 @@ const ps: SuperText = {
   name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
   benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه"],
   freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي"],
-  price: (n) => `${n} افغانۍ د ۳۰ ورځو لپاره`, priceTodo: "",
+  price: (n) => `۳۰ ورځې ${n} افغانۍ`, priceTodo: "",
+  currency: "افغانۍ", period: "د ۳۰ ورځو لپاره", cta: "همدا اوس سوپر برفي واخله", ribbon: "ځانګړې وړاندیز", perDay: (n) => `ورځې له ${n} افغانیو کم`,
+  missionTitle: "ستا پېرود یوازې ګډون نه دی",
+  missionBody: "د سوپر برفي په هر پېرود سره له افغانستان سره مرسته کوې چې ښه او باکیفیته زده‌کړیز اوزار ولري. ستا پیسې د برفي او زموږ د خلکو لپاره د نویو اوزارونو په جوړولو لګېږي.",
+  mission: ["نوي او ښه درسونه", "هوښیار برفي او ښه غږ", "د افغانستان لپاره ډېر زده‌کړیز اوزار"],
+  thanks: "ستا له ملاتړ مننه! 💙",
   active: (d) => `سوپر برفي تر ${d} پورې فعال دی`, activeNoEnd: "سوپر برفي فعال دی",
   howTitle: "څنګه یې واخلم؟", hesabpay: "حساب‌پې (HesabPay)", comingSoon: "ژر راځي!",
   creditTitle: "د موبایل کرېډټ په واسطه پېرل",
@@ -110,7 +123,12 @@ const en: SuperText = {
   name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
   benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages"],
   freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours"],
-  price: (n) => `${n} AFN for 30 days`, priceTodo: "",
+  price: (n) => `30 days, ${n} AFN`, priceTodo: "",
+  currency: "AFN", period: "for 30 days", cta: "Get Barfi Super now", ribbon: "Special offer", perDay: (n) => `Less than ${n} AFN a day`,
+  missionTitle: "More than a subscription",
+  missionBody: "Every Barfi Super purchase helps Afghanistan get better, higher-quality learning tools. Your money goes into building Barfi and new tools for our people.",
+  mission: ["New, better lessons", "A smarter Barfi with a better voice", "More learning tools for Afghanistan"],
+  thanks: "Thank you for your support! 💙",
   active: (d) => `Barfi Super is active until ${d}`, activeNoEnd: "Barfi Super is active",
   howTitle: "How to buy", hesabpay: "HesabPay", comingSoon: "Coming soon!",
   creditTitle: "Pay with mobile credit",

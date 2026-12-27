@@ -55,6 +55,6 @@ describe("Barfi Super: one status", () => {
     expect(SUPER_CONTACT_PHONE).toBe("+93787356841");
     expect(SUPER_CONTACT_PHONE_DISPLAY).toBe("+93 787 356 841");
     expect(SUPER_WHATSAPP_URL).toBe("https://wa.me/93787356841");
-    expect(SUPER_PRICE_AFN).toBe(100);
+    expect(SUPER_PRICE_AFN).toBe(99);
   });
 });
