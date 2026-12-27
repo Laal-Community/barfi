@@ -2,7 +2,7 @@
 // No time limit, no session. The chat is kept on this device only (src/tutor/chat.ts) and can be cleared; it is never
 // sent to Supabase or stored on the server. Answers are rendered as React text (formatReply), never as HTML.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import type { TutorText } from "../../i18n/tutor";
+import { CHAT_PLACEHOLDER, type TutorText } from "../../i18n/tutor";
 import { askBarfi, clearChat, formatReply, loadChat, saveChat, MAX_CHAT_INPUT, type ChatLang, type ChatMsg, type ChatResult } from "../chat";
 import { TIcon } from "./icons";
 import { superText, type SuperText } from "../../i18n/superPlan";
@@ -109,7 +109,7 @@ export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiL
       </div>
 
       <div className="tb-compose">
-        <textarea data-testid="chat-input" value={draft} rows={1} dir="auto" placeholder={tt.chatPlaceholder} aria-label={tt.chatPlaceholder} enterKeyHint="send"
+        <textarea data-testid="chat-input" value={draft} rows={1} dir={draft ? "auto" : dirOf(chatLang)} lang={draft ? undefined : chatLang} placeholder={CHAT_PLACEHOLDER[chatLang] ?? tt.chatPlaceholder} aria-label={CHAT_PLACEHOLDER[chatLang] ?? tt.chatPlaceholder} enterKeyHint="send"
           onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} aria-invalid={tooLong} />
         <button type="button" className="tb-send" data-testid="chat-send" disabled={!draft.trim() || pending || tooLong || freeLeft === 0} onClick={send} aria-label={tt.chatSend} title={tt.chatSend}><TIcon name="send" /></button>
       </div>

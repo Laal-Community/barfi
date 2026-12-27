@@ -11,6 +11,7 @@ import { fd } from "../lib/text";
 import { useBack } from "../lib/back";
 import {
   SUPER_CONTACT_PHONE, SUPER_CONTACT_PHONE_DISPLAY, SUPER_HESABPAY_READY, SUPER_PRICE_AFN, SUPER_WHATSAPP_URL,
+  SUPER_IRAN_PHONE, SUPER_IRAN_PHONE_DISPLAY, SUPER_IRAN_WHATSAPP_URL, SUPPORT_EMAIL,
   isSuperState, refreshSuper, superUntilOf,
 } from "../lib/superPlan";
 import "./buySuper.css";
@@ -65,6 +66,19 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
         <p className="bs-warning" role="note" data-testid="super-warning"><Icon name="shield" />{st.warning}</p>
         <a className="btn primary wide bs-wa" href={SUPER_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="super-whatsapp">{st.whatsapp}</a>
         {email && <p className="muted bs-account" dir="auto">{st.yourAccount(email)}</p>}
+      </div>
+
+      <div className="card bs-method bs-iran" data-testid="super-iran">
+        <strong>{st.iranTitle}</strong>
+        <p>{st.iranBody}</p>
+        <p className="bs-phone" dir="ltr"><a href={`tel:${SUPER_IRAN_PHONE}`}>{SUPER_IRAN_PHONE_DISPLAY}</a></p>
+        <a className="btn primary wide bs-wa" href={SUPER_IRAN_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="super-iran-whatsapp">{st.iranWhatsapp}</a>
+      </div>
+
+      <div className="card bs-method bs-support" data-testid="super-support">
+        <strong>{st.supportTitle}</strong>
+        <p>{st.supportBody}</p>
+        <p className="bs-mail" dir="ltr"><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
       </div>
     </div>
   );

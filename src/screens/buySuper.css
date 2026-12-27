@@ -26,3 +26,5 @@
 .bs-account { font-size: .85rem; text-align: center; }
 [data-theme="dark"] .bs-warning { background: #3a2a10; color: #ffd9a0; }
 [data-theme="dark"] .bs-soon-badge { background: #4a3a10; color: #ffe2a0; }
+.bs-mail { text-align: center; font-weight: 700; word-break: break-all; }
+.bs-mail a { color: var(--accent, #2a5c99); }

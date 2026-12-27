@@ -13,6 +13,7 @@ export interface SuperText {
   active(d: string): string; activeNoEnd: string;
   howTitle: string; hesabpay: string; comingSoon: string;
   creditTitle: string; creditBody: string; warning: string; whatsapp: string; copy: string; copied: string; yourAccount(e: string): string;
+  iranTitle: string; iranBody: string; iranWhatsapp: string; supportTitle: string; supportBody: string;
   back: string; open: string; openSub: string;
   // tutor
   getSuper: string; callLimitTitle: string; callLimitBody: string; chatLimitTitle: string; chatLimitBody: string;
@@ -43,6 +44,8 @@ const fa: SuperText = {
   creditBody: "برای خرید سوپر برفی می‌توانی کریدت موبایل به این شماره بفرستی. بعد از رسیدن کریدت، سوپر برفی را برای حسابت فعال می‌کنیم.",
   warning: "مهم: پیش از فرستادن هر چیزی، اول در واتس‌اپ پیام بده. ایمیل حساب برفی‌ات را بگو تا دقیق بگوییم چقدر بفرستی.",
   whatsapp: "پیام در واتس‌اپ", copy: "کاپی شماره", copied: "کاپی شد", yourAccount: (e) => `حساب تو: ${e}`,
+  iranTitle: "اگر در ایران هستید", iranBody: "برای خرید سوپر برفی با این شماره در واتس‌اپ هماهنگ کنید.", iranWhatsapp: "هماهنگی در واتس‌اپ (ایران)",
+  supportTitle: "پشتیبانی", supportBody: "سوال یا مشکلی داری؟ به ایمیل پشتیبانی برفی بنویس:",
   back: "برگشت", open: "سوپر برفی", openSub: "انرژی بی‌پایان و وقت بیشتر با برفی",
   getSuper: "سوپر برفی بگیر",
   callLimitTitle: "تماس رایگان امروزت تمام شد", callLimitBody: "برنامهٔ رایگان: روزی ۱ تماس ۲ دقیقه‌ای. با سوپر برفی روزی ۲ تماس داری، هر کدام ۵ دقیقه.",
@@ -77,6 +80,8 @@ const ps: SuperText = {
   creditBody: "د سوپر برفي د پېرلو لپاره دې شمېرې ته د موبایل کرېډټ ولېږه. کله چې کرېډټ ورسېد، ستا په حساب کې سوپر برفي فعالوو.",
   warning: "مهم: د هر څه له لېږلو مخکې لومړی په واټس‌اپ کې پیغام راکړه. د برفي د حساب برېښنالیک راته ووایه چې دقیق درته ووایو څومره ولېږې.",
   whatsapp: "په واټس‌اپ پیغام", copy: "شمېره کاپي کړه", copied: "کاپي شوه", yourAccount: (e) => `ستا حساب: ${e}`,
+  iranTitle: "که په ایران کې یاست", iranBody: "د سوپر برفي د اخیستو لپاره له دې شمېرې سره په واټس‌اپ کې همغږي وکړئ.", iranWhatsapp: "په واټس‌اپ کې همغږي (ایران)",
+  supportTitle: "ملاتړ", supportBody: "پوښتنه یا ستونزه لرې؟ د برفي د ملاتړ برېښنالیک ته ولیکه:",
   back: "شاته", open: "سوپر برفي", openSub: "نه ختمېدونکې انرژي او له برفي سره ډېر وخت",
   getSuper: "سوپر برفي واخله",
   callLimitTitle: "د نن وړیا زنګ دې پای ته ورسېد", callLimitBody: "وړیا پلان: ورځې ۱ زنګ، ۲ دقیقې. له سوپر برفي سره ورځې ۲ زنګونه لرې، هر یو ۵ دقیقې.",
@@ -110,6 +115,8 @@ const en: SuperText = {
   creditBody: "You can send mobile credit to this number to buy Barfi Super. When it arrives, we turn on Barfi Super for your account.",
   warning: "Important: message us on WhatsApp first, before sending anything. Tell us your Barfi account email and we'll tell you exactly how much to send.",
   whatsapp: "Message on WhatsApp", copy: "Copy number", copied: "Copied", yourAccount: (e) => `Your account: ${e}`,
+  iranTitle: "If you're in Iran", iranBody: "To get Barfi Super, arrange it with this number on WhatsApp.", iranWhatsapp: "Arrange on WhatsApp (Iran)",
+  supportTitle: "Support", supportBody: "Questions or a problem? Write to Barfi support:",
   back: "Back", open: "Barfi Super", openSub: "Unlimited energy and more time with Barfi",
   getSuper: "Get Barfi Super",
   callLimitTitle: "Today's free call is used", callLimitBody: "Free plan: 1 call a day, 2 minutes. Barfi Super gives you 2 calls a day, 5 minutes each.",

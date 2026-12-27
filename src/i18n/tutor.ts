@@ -117,4 +117,11 @@ const ps: TutorText = {
   chatTooLong: (n) => `ستا پیغام ډېر اوږد دی. تر ${n} تورو پورې ولیکه.`, chatRetry: "بیا یې ولېږه",
 };
 
+/** The chat box's sample text in the language Barfi answers in (follows the "answer language" choice, not the app's language). */
+export const CHAT_PLACEHOLDER: Record<"fa" | "ps" | "en", string> = {
+  fa: "سوالت را بنویس…",
+  ps: "خپله پوښتنه ولیکه…",
+  en: "Type your question…",
+};
+
 export const TUTOR: Record<Lang, TutorText> = { fa, ps } as Record<Lang, TutorText>;
