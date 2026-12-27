@@ -5,7 +5,7 @@
 // bump EFFECTIVE_DATE, and note the change in CHANGELOG.md. The English version is the governing one.
 
 export const EFFECTIVE_DATE = "2026-12-27";
-export const CONTACT_EMAIL = "itsminanak@gmail.com";
+export const CONTACT_EMAIL = "barfi.support@gmail.com";
 export const SITE_URL = "https://barfiaf.vercel.app";
 export const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
 export const GOOGLE_PERMISSIONS = "https://myaccount.google.com/permissions";
