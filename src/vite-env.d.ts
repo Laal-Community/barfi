@@ -9,6 +9,10 @@ interface ImportMetaEnv {
   readonly VITE_PAY_URL?: string;
   /** "off" turns Google Analytics off (lib/analytics.ts). */
   readonly VITE_GA_ID?: string;
+  /** Google OAuth web client ID (public), for Google Identity Services sign-in on the website. */
+  readonly VITE_GOOGLE_CLIENT_ID?: string;
+  /** "on" signs in with Google Identity Services (Google names Barfi) on listed origins (lib/googleIdentity). */
+  readonly VITE_GOOGLE_ONE_TAP?: string;
 }
 
 declare const __APP_VERSION__: string;
