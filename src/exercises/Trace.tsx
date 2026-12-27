@@ -9,7 +9,8 @@ import { haptic } from "../lib/haptics";
 import { sfx } from "../lib/sound";
 import { reducedMotion } from "../lib/fx";
 import { LINES, strokesOf, type Pt } from "../lib/strokes";
-import { arrowAt, lengthOf, matchStroke, partOf, pointAt, svgPath, toBox, viewOf, type TraceLevel } from "../lib/trace";
+import { CURSIVE_LINES, cursiveStrokes } from "../lib/cursive";
+import { arrowAt, lengthOf, matchStroke, partOf, pointAt, svgPath, toBox, viewOf, wideViewOf, type TraceLevel } from "../lib/trace";
 import type { TraceQuestion } from "../content/schema";
 import { Feedback, type Step, type StepProps } from "./common";
 
@@ -20,9 +21,12 @@ export function TraceStep({ step, frame, guide, onAnswer, onNext, broke }: StepP
   const t = useT();
   const q = step.q as TraceQuestion;
   const level = q.level as TraceLevel;
-  const strokes = useMemo(() => strokesOf(q.letter), [q.letter]);
-  const view = useMemo(() => viewOf(strokes), [strokes]);
-  const upper = q.letter === q.letter.toUpperCase();
+  const cursive = q.script === "cursive";
+  const word = cursive && q.letter.length > 1;
+  const strokes = useMemo(() => (cursive ? cursiveStrokes(q.letter) : strokesOf(q.letter)), [q.letter, cursive]);
+  const view = useMemo(() => (word ? wideViewOf(strokes) : viewOf(strokes)), [strokes, word]);
+  const vw = view.w ?? view.size;
+  const upper = !word && q.letter === q.letter.toUpperCase();
   const [done, setDone] = useState<boolean[]>(() => strokes.map(() => false));
   const [drawing, setDrawing] = useState<Pt[]>([]);
   const [misses, setMisses] = useState(0);
@@ -110,18 +114,20 @@ export function TraceStep({ step, frame, guide, onAnswer, onNext, broke }: StepP
   };
   const clear = () => { setDone(strokes.map(() => false)); setMisses(0); setMissed(false); setDrawing([]); };
 
-  const L = upper ? LINES.upper : LINES.lower;
-  const lines = upper ? [L.top, (LINES.upper.top + LINES.upper.base) / 2, LINES.upper.base] : [LINES.lower.top, LINES.lower.mid, LINES.lower.base, LINES.lower.desc];
+  // Cursive is written on the four lines of a cursive page, big letters too (they share the line with small ones).
+  const lines = cursive ? [CURSIVE_LINES.top, CURSIVE_LINES.mid, CURSIVE_LINES.base, CURSIVE_LINES.desc]
+    : upper ? [LINES.upper.top, (LINES.upper.top + LINES.upper.base) / 2, LINES.upper.base] : [LINES.lower.top, LINES.lower.mid, LINES.lower.base, LINES.lower.desc];
+  const flat = cursive || !upper; // the baseline is the second line from the bottom
   const extra = level > 1 && misses >= EXTRA_HELP_AFTER;
   const w = view.size / 100; // keep line widths the same on screen whatever the zoom
   const help = t.traceHelp[level];
   const box = (
-    <svg ref={svg} className={`trace-box level-${level}${missed ? " missed" : ""}${finished ? " finished" : ""}`} viewBox={`${view.x} ${view.y} ${view.size} ${view.size}`}
+    <svg ref={svg} className={`trace-box${cursive ? " cursive" : ""}${word ? " word" : ""} level-${level}${missed ? " missed" : ""}${finished ? " finished" : ""}`} viewBox={`${view.x} ${view.y} ${vw} ${view.size}`} style={word ? { aspectRatio: `${vw} / ${view.size}` } : undefined}
       role="img" aria-label={t.traceBox(q.letter)} data-testid="trace-box" data-level={level}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}>
       {/* the handwriting lines */}
-      {lines.map((y, i) => <line key={y} className={`trace-line${i === 1 ? " mid" : ""}${i === lines.length - (upper ? 1 : 2) ? " base" : ""}`}
-        x1={view.x} x2={view.x + view.size} y1={y} y2={y} strokeWidth={0.8 * w} />)}
+      {lines.map((y, i) => <line key={y} className={`trace-line${i === 1 ? " mid" : ""}${i === lines.length - (flat ? 2 : 1) ? " base" : ""}`}
+        x1={view.x} x2={view.x + vw} y1={y} y2={y} strokeWidth={0.8 * w} />)}
       {/* level 1: the grey letter; level 2: a faint outline */}
       {level < 3 && strokes.map((s, i) => s.length === 1
         ? <circle key={`s${i}`} className={`trace-shape l${level}`} cx={s[0][0]} cy={s[0][1]} r={(level === 1 ? 6 : 4) * w} />
@@ -162,7 +168,8 @@ export function TraceStep({ step, frame, guide, onAnswer, onNext, broke }: StepP
       <div className="trace-wrap">
         <div className="trace-meta" aria-hidden="true">
           {q.emoji && <span className="trace-emoji">{q.emoji}</span>}
-          <span className={`trace-case ${upper ? "big" : "small"}`}>{upper ? t.traceBig : t.traceSmall}</span>
+          {word ? <span className="trace-case word" dir="ltr" lang="en">{q.letter}</span>
+            : <span className={`trace-case ${upper ? "big" : "small"}`}>{upper ? t.traceBig : t.traceSmall}</span>}
         </div>
         {box}
       </div></>,

@@ -102,7 +102,7 @@ export function matchStroke(drawn: readonly Pt[], strokes: readonly Stroke[], do
 }
 
 /** The square part of the box a letter is shown in: the letter centred with room around it (small letters zoomed in a little). */
-export interface View { x: number; y: number; size: number }
+export interface View { x: number; y: number; size: number; /** a wide view (a cursive word): its width; `size` is then its height */ w?: number }
 export function viewOf(strokes: readonly Stroke[], min = 66): View {
   const pts = strokes.flat();
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -111,9 +111,17 @@ export function viewOf(strokes: readonly Stroke[], min = 66): View {
   return { x: (x0 + x1) / 2 - size / 2, y: (y0 + y1) / 2 - size / 2, size };
 }
 
+/** A wide view for a joined word: every handwriting line in view (8 to 100) and the word centred with room around it. */
+export function wideViewOf(strokes: readonly Stroke[]): View {
+  const xs = strokes.flat().map((p) => p[0]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const size = 92, w = Math.max(size, x1 - x0 + 28);
+  return { x: (x0 + x1) / 2 - w / 2, y: 8, size, w };
+}
+
 /** Turn a pointer position on the drawing area (client pixels) into box units, for the part of the box on show. */
 export function toBox(clientX: number, clientY: number, rect: { left: number; top: number; width: number; height: number }, view: View = { x: 0, y: 0, size: 100 }): Pt {
-  return [view.x + ((clientX - rect.left) / rect.width) * view.size, view.y + ((clientY - rect.top) / rect.height) * view.size];
+  return [view.x + ((clientX - rect.left) / rect.width) * (view.w ?? view.size), view.y + ((clientY - rect.top) / rect.height) * view.size];
 }
 
 /** An SVG path for a stroke. */

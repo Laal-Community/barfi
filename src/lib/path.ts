@@ -26,6 +26,20 @@ function needsOf(items: PathItem[], section: number): Set<number> {
   walk(section);
   return out;
 }
+/** Sub-courses as lines of items: a section whose only requirement is the section just before it joins its line. */
+function linesOf(items: PathItem[]): PathItem[][] {
+  const secs = [...new Set(items.map((it) => it.section))];
+  const lineOf = new Map<number, number>();
+  const out: PathItem[][] = [];
+  for (const s of secs) {
+    const req = items.find((it) => it.section === s)?.requires ?? [];
+    const prev = req.length === 1 && req[0] === s - 1 && lineOf.has(s - 1) ? lineOf.get(s - 1)! : -1;
+    const own = items.filter((it) => it.section === s);
+    if (prev >= 0) { out[prev].push(...own); lineOf.set(s, prev); }
+    else { lineOf.set(s, out.length); out.push(own); }
+  }
+  return out;
+}
 /** Whether every item of a section is done. */
 export const sectionComplete = (items: PathItem[], section: number, done: (id: string) => boolean) =>
   items.every((it) => it.section !== section || done(it.id));
@@ -70,7 +84,8 @@ export function pathItems(course: CourseOutline & { unitFiles?: Course["unitFile
 export function doneChecker(items: PathItem[], completed: Iterable<string>): (id: string) => boolean {
   const set = new Set(completed);
   // Sub-courses run side by side, so "a later item is done" only counts inside the same section.
-  const lines = isTracked(items) ? [...new Set(items.map((it) => it.section))].map((s) => items.filter((it) => it.section === s)) : [items];
+  // A sub-course that needs exactly the one before it (English A1 → A2 → …) continues that one's line.
+  const lines = isTracked(items) ? linesOf(items) : [items];
   const before = new Set<string>();
   for (const line of lines) {
     let furthest = -1;

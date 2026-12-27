@@ -28,8 +28,10 @@ export const FillSchema = z.object({ type: z.literal("fill"), ...feedback, answe
  */
 export const TraceSchema = z.object({
   type: z.literal("trace"), ...feedback,
-  letter: z.string().regex(/^[A-Za-z]$/), level: z.union([z.literal(1), z.literal(2), z.literal(3)]), emoji: text.optional(),
-});
+  letter: z.string().regex(/^[A-Za-z]{1,8}$/), level: z.union([z.literal(1), z.literal(2), z.literal(3)]), emoji: text.optional(),
+  /** "cursive": the letter in joined handwriting (lib/cursive), or a short word written without lifting the finger. */
+  script: z.literal("cursive").optional(),
+}).refine((q) => q.script === "cursive" || q.letter.length === 1, { message: "only cursive traces may be a word" });
 export const QuestionSchema = z.union([McqSchema, TfSchema, FillSchema, TraceSchema]);
 
 export const DemoSchema = z.object({
@@ -110,7 +112,10 @@ export const CourseSchema = z.object({
   message: "groups must list every unit once, in the same order as units",
 }).refine((c) => !c.sections || JSON.stringify(c.sections.flatMap((s) => s.units)) === JSON.stringify(c.units.map((u) => u.id)), {
   message: "sections must list every unit once, in the same order as units",
-}).refine((c) => !c.sections || c.sections.every((s, i) => (s.requires ?? []).every((r) => c.sections!.slice(0, i).some((x) => x.id === r))), {
+}).refine((c) => !c.sections || c.sections.every((s, i) => (s.requires ?? []).every((r) =>
+  c.sections!.slice(0, i).some((x) => x.id === r) || !c.sections!.some((x) => x.id === r))), {
+  // An id that is not a section of this file is a section of a part that comes before it (English A1 needs A0's last
+  // section, in content/courses/abc); content/index checks it exists when it puts the parts together.
   message: "a section can only require sections that come before it",
 }).refine((c) => !c.sections || c.sections.every((s) => s.requires) || c.sections.every((s) => !s.requires), {
   message: "either every section has requires (sub-courses) or none does",

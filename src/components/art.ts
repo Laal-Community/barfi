@@ -144,6 +144,11 @@ const ART = {
     `<rect x="12" y="38" width="6" height="9" rx="2" fill="#fff"/><rect x="20.5" y="32" width="6" height="15" rx="2" fill="#fff"/><rect x="29" y="26" width="6" height="21" rx="2" fill="#fff"/>` +
     circle(42, 27, 8, "none", ' stroke="#fff" stroke-width="3"') + line("M47.8 32.8l5.7 5.7", "#fff", 3.6) + circle(42, 27, 4.2, "#ffe9b8")),
   // The language courses wear their country's flag on the same glossy badge: English the United Kingdom's.
+  // A fountain pen writing a joined cursive line (the cursive handwriting sub-course of English).
+  trackCursive: courseCard(["#c9a8ff", "#7c4dff"], "#5a32c7",
+    line("M10 40c4-8 8-14 11-14 3 0 0 12 4 12 4 0 6-12 10-12 3 0 1 10 5 10 3 0 6-4 9-8", "#3a1d8f", 3.4, ' opacity=".3" transform="translate(0 2.5)"') +
+    line("M10 40c4-8 8-14 11-14 3 0 0 12 4 12 4 0 6-12 10-12 3 0 1 10 5 10 3 0 6-4 9-8", "#fff", 3.4) +
+    `<path d="M45 12l7 7-12 12-8 2 2-8z" fill="#ffd43b"/><path d="M45 12l7 7-3 3-7-7z" fill="#fff" opacity=".7"/>`),
   courseEn: flagCard("#0a1747", UNION_JACK),
   // Three toy blocks with A, B and C (the children's alphabet course).
   courseAbc: courseCard(["#ffd36b", "#ff9f1a"], "#c46a00",

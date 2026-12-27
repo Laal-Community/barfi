@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { LANGS, type Lesson, type Question, type UnitFile } from "./schema";
 import { deriveExercises, isSolvable, plain, solvablePairs } from "../lib/exercises";
 import { STROKES } from "../lib/strokes";
+import { cursiveStrokes } from "../lib/cursive";
 
 const root = join(__dirname, "../../content/courses");
 const read = <T,>(p: string): T => JSON.parse(readFileSync(p, "utf8"));
@@ -19,7 +20,8 @@ function checkQuestion(q: Question, where: string) {
   } else if (q.type === "fill") {
     expect(q.answer.length > 0 && q.answer.every((a) => a.trim().length > 0), `${where}: fill answer`).toBe(true);
   } else if (q.type === "trace") {
-    expect(STROKES[q.letter]?.length, `${where}: strokes for ${q.letter}`).toBeGreaterThan(0);
+    const strokes = q.script === "cursive" ? cursiveStrokes(q.letter) : STROKES[q.letter];
+    expect(strokes?.length, `${where}: strokes for ${q.letter}`).toBeGreaterThan(0);
   } else expect(typeof q.answer, `${where}: true/false answer`).toBe("boolean");
 }
 

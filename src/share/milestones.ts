@@ -2,7 +2,7 @@
 // Streak cards: 7, 14, 30, 50, 100 and 365 days in a row. Unit cards: a unit exam passed for the first time.
 // Certificates: a whole track (a course level such as English A1 or Python Basics: all sections with the same level)
 // finished, i.e. every section final in it passed. Everything is read from progress on this device, so it works offline.
-import { partSections, type CourseOutline } from "../content";
+import { isLanguageCourse, partSections, type CourseOutline } from "../content";
 import { pathItems, doneChecker, FINAL_PREFIX } from "../lib/path";
 
 export const SHARE_STREAKS = [7, 14, 30, 50, 100, 365] as const;
@@ -32,7 +32,9 @@ export function tracksOf(course: CourseOutline): Track[] {
     // The final exam of a section (multi-section courses), or its last unit exam when the course has one section.
     const final = course.sections.length > 1 ? `${FINAL_PREFIX}${sec.id}` : `exam-${course.units[sec.units[sec.units.length - 1]].id}`;
     // Sub-courses (software engineering) are each a track of their own, named by the sub-course.
-    if (sec.requires) { out.push({ key: `${course.id}:${sec.id}`, course: course.id, level: sec.title, sections: [sec.id], finals: [final] }); return; }
+    // A language course's sections are sub-courses too (English: its levels and cursive handwriting), but its
+    // certificates stay one per level (A0, A1, …), as before; a sub-course with a level of its own gets its own.
+    if (sec.requires && !isLanguageCourse(course.id)) { out.push({ key: `${course.id}:${sec.id}`, course: course.id, level: sec.title, sections: [sec.id], finals: [final] }); return; }
     if (prev && i > 0 && course.sections[i - 1].level === sec.level) { prev.sections.push(sec.id); prev.finals.push(final); }
     else out.push({ key: `${course.id}:${sec.id}`, course: course.id, level: sec.level, sections: [sec.id], finals: [final] });
   });

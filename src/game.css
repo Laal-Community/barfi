@@ -960,3 +960,7 @@ circle.trace-ink { fill: var(--orange); stroke: none; }
 .cs-part { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; padding: .4rem .6rem; border-radius: 14px; border: 2px solid var(--line); background: var(--card); font: inherit; font-weight: 800; color: var(--text); cursor: pointer; }
 .cs-part .art { width: 26px; height: 26px; }
 .cs-part.active { border-color: var(--blue, #3b78c2); background: color-mix(in srgb, var(--blue, #3b78c2) 10%, var(--card)); color: var(--blue, #3b78c2); }
+
+/* Cursive handwriting (English sub-course): a joined word is traced in a wide box on the four lines of a cursive page. */
+.trace-box.word { width: min(100%, 34rem); }
+.trace-case.word { font-family: ui-serif, Georgia, serif; font-style: italic; text-transform: none; }

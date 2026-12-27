@@ -28,7 +28,8 @@
         "abc-5",
         "abc-6",
         "abc-final"
-      ]
+      ],
+      "requires": []
     },
     {
       "id": "a0-words",
@@ -53,6 +54,9 @@
         "a0-body",
         "a0-food",
         "a0-final"
+      ],
+      "requires": [
+        "abc"
       ]
     }
   ],

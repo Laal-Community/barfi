@@ -79,7 +79,11 @@ export function getOutline(id: CourseId, lang: Lang): CourseOutline {
           const units = sec.units.map(unitIndex);
           return { id: sec.id, level: sec.level[lang], title: sec.title[lang], description: sec.description[lang], units,
             groups: o.groups.map((g, gi) => (units.includes(g.units[0]) ? gi : -1)).filter((gi) => gi >= 0),
-            ...(sec.requires ? { requires: sec.requires.map((r) => meta.sections!.findIndex((x) => x.id === r)) } : {}),
+            ...(sec.requires ? { requires: sec.requires.map((r) => {
+              const at = meta.sections!.findIndex((x) => x.id === r);
+              if (at < 0) throw new Error(`Section ${sec.id} of ${id} requires an unknown section ${r}`);
+              return at;
+            }) } : {}),
             ...(sec.aliases ? { aliases: sec.aliases } : {}) };
         })
       : [{ id: "all", level: "", title: o.name, description: "", units: meta.units.map((_, i) => i), groups: o.groups.map((_, gi) => gi) }];

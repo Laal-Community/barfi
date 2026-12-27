@@ -77,8 +77,9 @@ export function tierOf(course: CourseOutline, unit: number): Tier {
   const secs = course.sections ?? [];
   const si = secs.findIndex((s) => s.units.includes(unit));
   const level = si >= 0 ? levelName(secs[si].level) : "";
-  // The starter level (A0, the alphabet from zero) stays with words: no sentences or texts in any unit.
-  if (level === "A0") return 0;
+  // The starter level (A0, the alphabet from zero) stays with words: no sentences or texts in any unit. So does cursive
+  // handwriting (English): every step is tracing a letter or a short word, and all of them stay.
+  if (level === "A0" || secs[si]?.id === "cursive") return 0;
   if (/^[ABC][12]$/.test(level)) {
     if (level === "A1") return 0;
     if (level === "A2") return secs.findIndex((s) => levelName(s.level) === "A2") === si ? 1 : 2;

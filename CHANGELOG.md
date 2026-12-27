@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- زیردورهٔ «خوش‌نویسی (Cursive handwriting)» در انگلیسی: ۱۵ درس در ۵ فصل؛ A تا Z بزرگ و کوچک به خط پیوسته و کلمه‌های کوتاهِ به‌هم‌وصل، با کشیدن انگشت روی صفحه و یادآوری تمرین روی کاغذ.
+  Cursive handwriting sub-course of English: 15 lessons in 5 chapters, A to Z big and small in joined letters and short joined words, traced with a finger, with a reminder to practise on paper (`src/lib/cursive.ts`, `scripts/build_cursive.py`).
+- صفحهٔ دانلود `/download`: نسخهٔ اندروید از اپ‌خانه و آموزش نصب PWA.
+
+### Changed
+- انگلیسی مثل مهندسی نرم‌افزار زیردوره دارد: هر سطح بعد از سطح قبلی باز می‌شود و خوش‌نویسی از اول باز است. گواهی‌نامه‌ها همچنان یکی برای هر سطح است.
+  English is a course of sub-courses like software engineering: each level opens after the one before it, cursive is open from the start; certificates stay one per level.
+- ایمیل پشتیبانی و صفحه‌های قانونی: barfi.support@gmail.com.
+
 ## [0.20.0] - 2026-12-27
 
 نسخهٔ اندروید 2000. استاد برفی (تماس و پیام) برای همه، سوپر برفی، و انرژی ۱۸ ساعته.

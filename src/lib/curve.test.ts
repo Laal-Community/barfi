@@ -98,15 +98,17 @@ describe("difficulty curve", { timeout: 60_000 }, () => {
   for (const id of COURSES) {
     it(`${id}: tier starts at 0, rises steadily unit by unit and reaches the top`, async () => {
       const c = await loadCourse(id, "fa");
-      const tiers = c.units.map((_, u) => tierOf(c, u));
+      // A sub-course beside the levels (English cursive handwriting) stays at its own tier, so only the levels rise.
+      const side = new Set(c.sections.filter((s) => s.id === "cursive").flatMap((s) => s.units));
+      const tiers = c.units.map((_, u) => tierOf(c, u)).filter((_, u) => !side.has(u));
       expect(tiers[0]).toBe(0);
       // Every course reaches the top tier at its end: C1 for a language course (a course still being written reaches
       // the tier of the highest level it has so far), the last stretch for the others.
       const levels = c.sections.map((s) => s.level.toUpperCase()).filter((l) => /^[ABC][012]$/.test(l));
       const top = !levels.length || levels.includes("C1") ? 4 : Math.max(...c.sections.map((_, si) => tierOf(c, c.sections[si].units.at(-1)!)));
       expect(Math.max(...tiers)).toBe(top);
-      tiers.forEach((t, i) => { if (i) expect(t - tiers[i - 1], `${id} unit ${c.units[i].id}`).toBeGreaterThanOrEqual(0); });
-      tiers.forEach((t, i) => { if (i) expect(t - tiers[i - 1], `${id} unit ${c.units[i].id}`).toBeLessThanOrEqual(1); });
+      tiers.forEach((t, i) => { if (i) expect(t - tiers[i - 1], `${id} unit ${i}`).toBeGreaterThanOrEqual(0); });
+      tiers.forEach((t, i) => { if (i) expect(t - tiers[i - 1], `${id} unit ${i}`).toBeLessThanOrEqual(1); });
     });
 
     it(`${id}: every unit from tier 2 has a valid more.json`, async () => {
