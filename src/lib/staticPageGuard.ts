@@ -4,7 +4,7 @@
 // visitor who is not signed in saw the sign-in screen in place of the download page. When the app finds itself on
 // one of those addresses it is that stale worker: drop it and load the page again from the network (once a session,
 // so it can never loop). In the Android app, which has no website pages, the page opens on the website.
-export const STATIC_PAGES = ["download", "privacy", "terms"] as const;
+export const STATIC_PAGES = ["download", "privacy", "terms", "refund", "cookies"] as const;
 export const SITE = "https://barfiaf.vercel.app";
 
 /** The static page this address is, or null: "/download", "/download/", and "/download?x" count. */

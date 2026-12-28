@@ -1,5 +1,6 @@
-// Owner rule (Dec 27 2026): the Super offer shows unlimited messages and "more call time", never the real numbers
-// (30 messages per 12 hours, 2 calls of 5 minutes). The server limits themselves are not changed by this.
+// Owner rule (Dec 27 2026): the Super offer shows "more call time" and more messages, never the real numbers
+// (30 messages per 12 hours, 2 calls of 5 minutes). Launch checklist (Dec 28 2026): because those limits are real,
+// messages are never called unlimited (no unsupported claims), and no "special offer" ribbon without an offer.
 import { describe, expect, it } from "vitest";
 import { SUPER_TEXT } from "./superPlan";
 
@@ -15,9 +16,14 @@ describe("Super wording", () => {
       expect(st.callLimitBody).not.toMatch(/5 minutes|۵ دقیقه|۵ دقیقې|2 calls|۲ تماس|۲ زنګ/);
     });
   }
-  it("messages are described as unlimited", () => {
-    expect(SUPER_TEXT.fa.chatLimitBody).toBe("با سوپر برفی می‌توانی بی‌نهایت پیام بفرستی.");
-    expect(SUPER_TEXT.en.chatLimitBody).toMatch(/unlimited messages/);
+  it("messages are described as many more, never unlimited (the server has a limit)", () => {
+    expect(SUPER_TEXT.fa.chatLimitBody).toBe("با سوپر برفی می‌توانی خیلی بیشتر پیام بفرستی.");
+    expect(SUPER_TEXT.en.chatLimitBody).toMatch(/many more messages/);
+    for (const st of Object.values(SUPER_TEXT)) {
+      const text = [...st.benefits, st.chatLimitBody, st.sub, st.openSub].join(" ");
+      expect(text).not.toMatch(/unlimited messages|بی‌نهایت پیام|بې‌حده پیغام/i);
+      expect(st.ribbon).not.toMatch(/special offer|پیشنهاد ویژه|ځانګړې وړاندیز/i);
+    }
     expect(SUPER_TEXT.en.benefits).toContain("More call time with Barfi");
     expect(SUPER_TEXT.fa.benefits).toContain("وقت بیشتر برای تماس با برفی");
   });

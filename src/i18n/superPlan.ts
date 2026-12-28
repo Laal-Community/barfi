@@ -2,8 +2,10 @@
 // and the admin's Super Barfi tab, in Dari (fa), Pashto (ps) and English (en). fa/ps read right to left.
 // ps: EVERY Pashto string in this file is new (Dec 2026) and needs a native-speaker review.
 // Barfi is always برفی / برفي, never بارفی. No other language-learning app is ever named.
-// Owner rule (Dec 27 2026): Super is SHOWN as unlimited messages and "more call time" with no numbers. The server's
-// real Super limits (api/_lib/tutor/plans.ts, public.tutor_quota) are unchanged; past them Super sees only superBusy.
+// Owner rule (Dec 27 2026): Super is shown with no numbers ("more call time", more messages). Launch checklist (Dec 28
+// 2026): messages are NOT called unlimited, because the server really limits Super (api/_lib/tutor/plans.ts,
+// public.tutor_quota, 30 per 12 h); "many more messages" is true. Past the limit Super sees only superBusy. The ribbon
+// says what is true of every purchase (no auto-renewal) instead of "special offer", which no real offer stood behind.
 import { useStore } from "../store";
 
 export type SuperLang = "fa" | "ps" | "en";
@@ -40,10 +42,10 @@ export interface SuperText {
 
 const fa: SuperText = {
   name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
-  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام"],
+  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: خیلی بیشتر پیام"],
   freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود"],
   price: (n) => `۳۰ روزه ${n} افغانی`, priceTodo: "",
-  currency: "افغانی", period: "برای ۳۰ روز", cta: "همین حالا سوپر برفی بگیر", ribbon: "پیشنهاد ویژه", perDay: (n) => `روزی کمتر از ${n} افغانی`,
+  currency: "افغانی", period: "برای ۳۰ روز", cta: "همین حالا سوپر برفی بگیر", ribbon: "بدون تمدید خودکار", perDay: (n) => `روزی کمتر از ${n} افغانی`,
   missionTitle: "خرید تو فقط یک اشتراک نیست",
   missionBody: "با هر خرید سوپر برفی به افغانستان کمک می‌کنی که ابزارهای آموزشی باکیفیت‌تر و بهتری داشته باشد. پول تو صرف ساختن برفی و ابزارهای تازه برای مردم ما می‌شود.",
   mission: ["درس‌های تازه و باکیفیت‌تر", "برفی هوشمندتر و صدای بهتر", "ابزارهای آموزشی بیشتر برای افغانستان"],
@@ -59,7 +61,7 @@ const fa: SuperText = {
   back: "برگشت", open: "سوپر برفی", openSub: "انرژی بی‌پایان و وقت بیشتر با برفی",
   getSuper: "سوپر برفی بگیر",
   callLimitTitle: "تماس رایگان امروزت تمام شد", callLimitBody: "برنامهٔ رایگان: روزی ۱ تماس ۲ دقیقه‌ای. با سوپر برفی وقت بیشتری برای تماس با برفی داری.",
-  chatLimitTitle: "۵ پیام رایگان امروزت تمام شد", chatLimitBody: "با سوپر برفی می‌توانی بی‌نهایت پیام بفرستی.",
+  chatLimitTitle: "۵ پیام رایگان امروزت تمام شد", chatLimitBody: "با سوپر برفی می‌توانی خیلی بیشتر پیام بفرستی.",
   callsLeft: (n) => `رایگان: امروز ${n} تماس مانده`, msgsLeft: (n) => `رایگان: امروز ${n} پیام مانده`,
   superBusy: "برفی مصروف است، کمی بعد دوباره امتحان کن.", signIn: "برای گپ زدن با برفی وارد حسابت شو.", minutes: (n) => `${n} دقیقه`,
   freeAgain: (t) => `دوباره رایگان: ${t}`, goodbye: "وقت تمام شد! برفی خداحافظی می‌کند؛ دفعهٔ بعد می‌بینمت.",
@@ -81,10 +83,10 @@ const fa: SuperText = {
 // ps: needs native review (all strings below)
 const ps: SuperText = {
   name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
-  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه"],
+  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: ډېر زیات پیغامونه"],
   freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي"],
   price: (n) => `۳۰ ورځې ${n} افغانۍ`, priceTodo: "",
-  currency: "افغانۍ", period: "د ۳۰ ورځو لپاره", cta: "همدا اوس سوپر برفي واخله", ribbon: "ځانګړې وړاندیز", perDay: (n) => `ورځې له ${n} افغانیو کم`,
+  currency: "افغانۍ", period: "د ۳۰ ورځو لپاره", cta: "همدا اوس سوپر برفي واخله", ribbon: "پخپله نه نوي کېږي", perDay: (n) => `ورځې له ${n} افغانیو کم`,
   missionTitle: "ستا پېرود یوازې ګډون نه دی",
   missionBody: "د سوپر برفي په هر پېرود سره له افغانستان سره مرسته کوې چې ښه او باکیفیته زده‌کړیز اوزار ولري. ستا پیسې د برفي او زموږ د خلکو لپاره د نویو اوزارونو په جوړولو لګېږي.",
   mission: ["نوي او ښه درسونه", "هوښیار برفي او ښه غږ", "د افغانستان لپاره ډېر زده‌کړیز اوزار"],
@@ -100,7 +102,7 @@ const ps: SuperText = {
   back: "شاته", open: "سوپر برفي", openSub: "نه ختمېدونکې انرژي او له برفي سره ډېر وخت",
   getSuper: "سوپر برفي واخله",
   callLimitTitle: "د نن وړیا زنګ دې پای ته ورسېد", callLimitBody: "وړیا پلان: ورځې ۱ زنګ، ۲ دقیقې. په سوپر برفي سره له برفي سره د زنګ لپاره ډېر وخت لرې.",
-  chatLimitTitle: "د نن ۵ وړیا پیغامونه دې پای ته ورسېدل", chatLimitBody: "له سوپر برفي سره بې‌حده پیغامونه لېږلی شې.",
+  chatLimitTitle: "د نن ۵ وړیا پیغامونه دې پای ته ورسېدل", chatLimitBody: "له سوپر برفي سره ډېر زیات پیغامونه لېږلی شې.",
   callsLeft: (n) => `وړیا: نن ${n} زنګ پاتې دی`, msgsLeft: (n) => `وړیا: نن ${n} پیغامونه پاتې دي`,
   superBusy: "برفي بوخت دی، لږ وروسته بیا هڅه وکړه.", signIn: "له برفي سره د خبرو لپاره خپل حساب ته ننوځه.", minutes: (n) => `${n} دقیقې`,
   freeAgain: (t) => `بیا وړیا: ${t}`, goodbye: "وخت پای ته ورسېد! برفي خدای پامان وايي؛ بل ځل به دې ووینم.",
@@ -121,10 +123,10 @@ const ps: SuperText = {
 
 const en: SuperText = {
   name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
-  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages"],
+  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: many more messages"],
   freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours"],
   price: (n) => `30 days, ${n} AFN`, priceTodo: "",
-  currency: "AFN", period: "for 30 days", cta: "Get Barfi Super now", ribbon: "Special offer", perDay: (n) => `Less than ${n} AFN a day`,
+  currency: "AFN", period: "for 30 days", cta: "Get Barfi Super now", ribbon: "No auto-renewal", perDay: (n) => `Less than ${n} AFN a day`,
   missionTitle: "More than a subscription",
   missionBody: "Every Barfi Super purchase helps Afghanistan get better, higher-quality learning tools. Your money goes into building Barfi and new tools for our people.",
   mission: ["New, better lessons", "A smarter Barfi with a better voice", "More learning tools for Afghanistan"],
@@ -140,7 +142,7 @@ const en: SuperText = {
   back: "Back", open: "Barfi Super", openSub: "Unlimited energy and more time with Barfi",
   getSuper: "Get Barfi Super",
   callLimitTitle: "Today's free call is used", callLimitBody: "Free plan: 1 call a day, 2 minutes. Barfi Super gives you more call time with Barfi.",
-  chatLimitTitle: "You've used today's 5 free messages", chatLimitBody: "With Barfi Super you can send unlimited messages.",
+  chatLimitTitle: "You've used today's 5 free messages", chatLimitBody: "With Barfi Super you can send many more messages.",
   callsLeft: (n) => `Free: ${n} call left today`, msgsLeft: (n) => `Free: ${n} messages left today`,
   superBusy: "Barfi is busy, try again later.", signIn: "Sign in to talk with Barfi.", minutes: (n) => `${n} minutes`,
   freeAgain: (t) => `Free again: ${t}`, goodbye: "Time's up! Barfi says goodbye. See you next time.",

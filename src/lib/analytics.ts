@@ -5,6 +5,7 @@
 // - Only fixed screen names are sent: never tutor text, chat, answers, names or emails. The page address sent is
 //   built from the screen name alone (no query string, no hash), so nothing typed or carried in a link reaches GA.
 // - IP anonymised, Google signals and ad personalisation off, no user id.
+// - Loaded only after the learner allows it (lib/consent, the cookie banner); never before, never after a "no".
 // - Offline (the Android app often is) nothing loads and nothing throws: the script is added when the device is
 //   online, and every call is wrapped so a blocked or failed script can never break the app.
 import { isNative, PUBLIC_SITE } from "./platform";
@@ -55,6 +56,7 @@ export function initAnalytics(force = false): void {
   if (started || (!force && !analyticsEnabled())) return;
   try {
     started = true;
+    try { delete (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`]; } catch { /* ignore */ }
     window.dataLayer = window.dataLayer ?? [];
     if (!window.gtag) window.gtag = function () { window.dataLayer!.push(arguments); } as Gtag; // eslint-disable-line prefer-rest-params
     gtag("js", new Date());
@@ -68,6 +70,22 @@ export function initAnalytics(force = false): void {
     });
     if (typeof navigator === "undefined" || navigator.onLine !== false) addScript();
     window.addEventListener("online", addScript);
+  } catch { /* ignore */ }
+}
+
+/** The learner said no (lib/consent): stop sending, and remove the cookies GA set on this site. */
+export function disableAnalytics(): void {
+  try {
+    (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+    started = false;
+    const host = location.hostname;
+    for (const c of document.cookie.split(";")) {
+      const name = c.split("=")[0].trim();
+      if (!/^_ga/.test(name)) continue;
+      for (const domain of ["", host, `.${host}`, `.${host.split(".").slice(-2).join(".")}`]) {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+      }
+    }
   } catch { /* ignore */ }
 }
 

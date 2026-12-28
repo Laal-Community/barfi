@@ -18,15 +18,16 @@ import { AvatarBuilder } from "../components/AvatarBuilder";
 import { randomAvatar, type AvatarConfig } from "../components/Avatar";
 import { LegalLinks } from "../components/LegalLinks";
 import { Barfi, Mascot } from "../mascot";
+import { useComplianceT, type AgeGroup } from "../i18n/compliance";
 
-type Step = "lang" | "course" | "name" | "avatar" | "level" | "reason" | "goal" | "start" | "done";
+type Step = "lang" | "age" | "course" | "name" | "avatar" | "level" | "reason" | "goal" | "start" | "done";
 
 // Barfi asks a few friendly questions on the first visit.
 export function Onboarding() {
   const store = useStore();
-  const t = useT(), lang = useLang();
-  const [o, setO] = useState({ step: store.language ? 1 : 0, course: store.course as CourseId, name: store.profile?.name ?? "", level: null as number | null, reason: null as number | null, goal: 1, start: 0, avatar: randomAvatar() as AvatarConfig });
-  const steps: Step[] = ["lang", "course", "name", "avatar", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
+  const t = useT(), lang = useLang(), c = useComplianceT();
+  const [o, setO] = useState({ age: null as AgeGroup | null, parentOk: false, step: store.language ? 1 : 0, course: store.course as CourseId, name: store.profile?.name ?? "", level: null as number | null, reason: null as number | null, goal: 1, start: 0, avatar: randomAvatar() as AvatarConfig });
+  const steps: Step[] = ["lang", "age", "course", "name", "avatar", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
   const key = steps[o.step];
   // Each course asks why in its own words (programming, English, German, Turkish, the alphabet).
   const why = o.course === "code" ? { q: t.onb.reasonQ, reasons: t.onb.reasons as [string, string][], replies: t.onb.reasonReply } : t.whyBy[o.course as "en" | "de" | "tr" | "abc"];
@@ -54,6 +55,22 @@ export function Onboarding() {
   const ob = t.onb;
   const pct = Math.round((o.step / (steps.length - 1)) * 100);
   let q = "", body: React.ReactNode = null, ready = true, image = mascotImg("wave");
+  if (key === "age") {
+    // Age group before anything personal (the name comes later). Under 13: a parent or guardian must agree first.
+    q = c.ageQ; ready = o.age !== null && (o.age !== "u13" || o.parentOk);
+    const ages: [AgeGroup, string][] = [["u13", "seedling"], ["13-15", "sprout"], ["16+", "tree"]];
+    body = <>
+      <p className="onb-sub">{c.ageWhy}</p>
+      <div className="choices">{ages.map(([a, e]) => <Option key={a} selected={o.age === a} emoji={e} title={c.ages[a]} onClick={() => set({ age: a, parentOk: a === "u13" ? o.parentOk : false })} />)}</div>
+      {o.age === "u13" && <div className="card parent-consent" role="group" aria-labelledby="parent-title">
+        <h3 id="parent-title">{c.parentTitle}</h3>
+        <p>{c.parentBody}</p>
+        <label className="check-line"><input type="checkbox" checked={o.parentOk} onChange={(e) => set({ parentOk: e.target.checked })} /><span>{c.parentCheck}</span></label>
+        <LegalLinks />
+      </div>}
+      {o.age === "13-15" && <p className="onb-sub teen-note" role="note">{c.teenNote}</p>}
+    </>;
+  }
   if (key === "course") { q = t.courseQ; body = <div className="choices">{PICK_COURSES.map((k) => { const [e, ti, sub] = t.courses[k]; return <Option key={k} selected={o.course === k} emoji={e} title={ti} sub={sub} onClick={() => set({ course: k, level: null })} />; })}</div>; }
   if (key === "name") { q = ob.nameQ; ready = !!o.name.trim(); body = <input className="answer-input name-input" aria-label={ob.namePh} maxLength={24} autoComplete="given-name" placeholder={ob.namePh} value={o.name} dir="auto" autoFocus onChange={(e) => set({ name: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter" && o.name.trim()) next(); }} />; }
   if (key === "avatar") { q = t.avatarQ; body = <AvatarBuilder value={o.avatar} onChange={(avatar) => set({ avatar })} />; }
@@ -73,7 +90,7 @@ export function Onboarding() {
       ? pathItems(getOutline("code", lang)).filter((it) => it.unit === 0).map((it) => it.id)
       : isLanguageCourse(o.course) && (o.level ?? 0) > 0 ? a0Items(getOutline(o.course, lang)) : [];
     const course: CourseId = o.course;
-    store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal, avatar: o.avatar }, course, skip);
+    store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal, avatar: o.avatar, ...(o.age ? { age: o.age } : {}), ...(o.age === "u13" ? { parentConsent: o.parentOk } : {}) }, course, skip);
   }
   function back() {
     if (o.step === 0) return;

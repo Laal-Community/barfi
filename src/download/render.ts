@@ -1,6 +1,6 @@
 // Renders the public /download page (./content.ts) to one static HTML file, in the look of the legal pages
 // (src/legal/render.ts): Dari first, with Pashto and English one tap away. Built by ./plugin.ts; runs only in Node.
-import { CONTACT_EMAIL as SUPPORT_EMAIL, SITE_URL } from "../legal/content.ts";
+import { CONTACT_EMAIL as SUPPORT_EMAIL, LEGAL_CHROME, SITE_URL } from "../legal/content.ts";
 import { APK_RELEASE, DIRECT_APK_URL, LATEST_RELEASE_API, DOWNLOAD_LANGS, DOWNLOAD_TEXT, type DownloadLang, type DownloadText } from "./content.ts";
 
 export interface DownloadRenderOptions {
@@ -64,7 +64,7 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
   <a class="btn ghost wide" href="${base}">${esc(t.openApp)}</a>
 </section>
 <footer>
-  <p><a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a></p>
+  <p><a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a> · <a href="${base}refund#${lang}">${esc(LEGAL_CHROME[lang].refund)}</a> · <a href="${base}cookies#${lang}">${esc(LEGAL_CHROME[lang].cookies)}</a></p>
   <p>${esc(t.support)}: <a href="mailto:${SUPPORT_EMAIL}" dir="ltr">${SUPPORT_EMAIL}</a></p>
 </footer>
 </article>`;

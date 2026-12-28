@@ -3,7 +3,7 @@
 // those paths with the app shell, so in the app the links open the public website in an in-app browser instead.
 import { isNative, PUBLIC_SITE } from "./platform";
 
-export type LegalPage = "privacy" | "terms";
+export type LegalPage = "privacy" | "terms" | "refund" | "cookies";
 
 /** Where a legal link points: next to the app on the website, the public site in the native app. */
 export function legalHref(page: LegalPage, lang: string, native = isNative(), base: string = import.meta.env.BASE_URL): string {

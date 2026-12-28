@@ -32,6 +32,7 @@ import { BadgeGrid } from "../components/BadgeGrid";
 import { AvatarDecor } from "../components/ShopArt";
 import { InstallButton } from "../components/Install";
 import { AccountSection } from "../components/Account";
+import { AnalyticsSetting } from "../compliance/ConsentBanner";
 import { AnimatedBar, CountUp } from "../components/motion";
 import { StreakCalendar, WeekChart } from "../components/StreakCalendar";
 import { enableReminders, notificationsSupported, startReminders } from "../lib/reminders";
@@ -44,6 +45,7 @@ import { Live3D, StillArt } from "../three/Live3D";
 import type { CharacterId } from "../three/CharacterStage";
 import { useC } from "../i18n/celebrate";
 import { useSeasonPrefs } from "../celebrate/season";
+import { useEscape } from "../lib/escape";
 
 type Page = "main" | "friends" | "badges" | "certificates" | "settings" | "admin";
 type Go = (v: "profile" | "friends" | "badges" | "certificates" | "settings" | "shop" | "admin") => void;
@@ -119,6 +121,7 @@ function ShareSheet({ id, onClose }: { id: string; onClose(): void }) {
     setCopied(true); haptic.tap(); setTimeout(() => setCopied(false), 1800);
   };
   const enc = encodeURIComponent;
+  useEscape(true, onClose);
   return (
     <div className="modal sheet-modal" onClick={onClose}>
       <section className="modal-card share-card" role="dialog" aria-modal="true" aria-labelledby="share-title" onClick={(e) => e.stopPropagation()}>
@@ -429,6 +432,7 @@ function Settings({ onBack, onBuySuper }: { onBack(): void; onBuySuper?(): void 
         </div>
       </>}
 
+      <AnalyticsSetting />
       <AccountSection />
       <Backup />
 

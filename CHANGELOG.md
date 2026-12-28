@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Launch checklist (`docs/LAUNCH_CHECKLIST.md`): **Refund Policy** (`/refund`) and **Cookie Policy** (`/cookies`) in English, Dari and Pashto, linked everywhere the Privacy Policy and Terms are; a **cookie notice** that loads Google Analytics only after "Allow" (same-weight "No, essential only"; change it in Profile → Usage statistics); **Delete my account and data** in Profile → Account (needs migration `0022_delete_my_account.sql`, not applied yet); an **age question** in onboarding before the name, with a parent's or guardian's consent required under 13 and a nickname reminder under 16; a required, unticked **agreement box** on email sign-up and a notice on the sign-in screens.
+- Privacy Policy and Terms now describe what the app really does: the Barfi tutor's AI and voice services, server speech-to-text on devices without their own, error reports, invite device codes, mobile-credit Super via WhatsApp, in-app deletion, consent-only analytics, no hidden fees; and who runs Barfi.
+
+### Changed
+- Accessibility: AA contrast for muted text, hints, nav labels and plain/ghost/red buttons (`src/compliance.css`), a visible keyboard focus ring everywhere, Escape closes dialogs and sheets.
+- Barfi Super wording: messages are "many more", not "unlimited" (the server has a limit), and the "Special offer" ribbon now says "No auto-renewal".
+
 ### Fixed
 - صفحهٔ `/download` (و حریم خصوصی و شرایط) حالا برای همه باز می‌شود؛ گوشی‌ای که سرویس‌ورکر قدیمی داشت به جای آن صفحهٔ ورود اپ را نشان می‌داد.
 - `/download`, `/privacy` and `/terms` open for everyone: a phone with an older service worker showed the app's sign-in screen instead; the app now drops that worker and loads the page again (`src/lib/staticPageGuard.ts`).

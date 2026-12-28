@@ -1,0 +1,64 @@
+/* Launch checklist (Dec 2026): accessibility fixes (contrast, visible keyboard focus) and the styles of the cookie
+   notice, delete-account dialog, sign-up agreement and age step. Loaded last (main.tsx) so it wins over older rules
+   without touching them. Contrast numbers are WCAG 2.x ratios against the usual background. */
+
+/* ---------- contrast (light theme) ---------- */
+:root:not([data-theme="dark"]) {
+  --muted: #646d80;   /* was #7b8496: 3.8:1 on white, now 5.2:1 (4.8:1 on --soft) */
+  --faint: #687184;   /* was #a3abba: 2.3:1 on white, now 4.9:1 (4.5:1 on --soft); used for nav labels and hints */
+}
+/* Plain and ghost buttons wrote --blue (#4f93db, 3.2:1) on white: styles.css now reads --btn-text, the darker blue
+   in the light theme (5.2:1) and the light blue on dark cards (5.3:1). Red text buttons (#e5534b, 3.7:1) use the darker
+   red (5.3:1), and so does the red button behind white text. Disabled buttons are exempt and keep their look.
+   :where() keeps these at the specificity of the rules they replace. */
+:root { --btn-text: var(--blue-d); }
+:root[data-theme="dark"] { --btn-text: var(--blue); }
+:where(:root:not([data-theme="dark"])) .btn.ghost.danger:not(:disabled),
+:where(:root:not([data-theme="dark"])) .btn.danger-outline:not(:disabled) { --t: var(--red-d); }
+:where(:root:not([data-theme="dark"])) .btn.danger:not(:disabled) { --c: var(--red-d); }
+/* ---------- contrast (dark theme) ---------- */
+:root[data-theme="dark"] { --faint: #8b99b1; } /* was #74839c: 4.4:1 on cards, now 5.6:1 */
+/* Links over the sign-in mountains were 62% white. */
+.mountain-gate .legal-links, .mountain-gate .legal-links a, .mg-notice { color: rgba(255, 255, 255, .9); }
+
+/* ---------- visible keyboard focus everywhere ---------- */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--blue-d);
+  outline-offset: 2px;
+}
+:root[data-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: #8ab9ec; }
+.mountain-gate :where(button, a, input):focus-visible { outline-color: #fff; }
+
+/* ---------- shared bits ---------- */
+.check-line { display: flex; align-items: flex-start; gap: .6rem; text-align: start; font-size: var(--fs-sm); line-height: 1.7; cursor: pointer; }
+.check-line input { width: 22px; height: 22px; flex: none; margin-top: .2rem; accent-color: var(--green); }
+.check-line a { color: var(--blue-d); font-weight: 800; }
+.legal-notice { margin: 0; font-size: var(--fs-xs); color: var(--muted); text-align: center; line-height: 1.7; }
+
+/* ---------- cookie notice ---------- */
+.consent-banner {
+  position: fixed; z-index: 60; inset-inline: .75rem; bottom: calc(5.5rem + var(--safe-bottom));
+  max-width: 560px; margin: 0 auto; padding: 1rem 1.1rem;
+  background: var(--card); color: var(--ink); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(10, 18, 32, .18);
+}
+.consent-title { margin: 0 0 .3rem; font-size: var(--fs-md); }
+.consent-body { margin: 0 0 .8rem; font-size: var(--fs-sm); line-height: 1.75; }
+.consent-body a { color: var(--blue-d); font-weight: 800; }
+:root[data-theme="dark"] .consent-body a { color: #8ab9ec; }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+/* Both answers look the same: no answer is pushed. */
+.consent-btn { min-height: 46px; }
+
+/* ---------- delete account ---------- */
+.delete-account-btn { margin-top: .4rem; }
+.delete-account-card { text-align: start; }
+.delete-account-card h3 { margin: 0; text-align: center; }
+.delete-list { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: .25rem; font-size: var(--fs-sm); }
+
+/* ---------- sign-up agreement and age step ---------- */
+.signup-agree { margin: .2rem 0; }
+.parent-consent { margin-top: .9rem; display: grid; gap: .6rem; text-align: start; }
+.parent-consent h3 { margin: 0; }
+.parent-consent p { margin: 0; line-height: 1.75; }
+.teen-note { margin-top: .8rem; }

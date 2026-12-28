@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useStore } from "../store";
 import { useT, Art } from "./ui";
 import { Barfi } from "../mascot";
+import { useEscape } from "../lib/escape";
 
 export const UNDO_MS = 7000;
 type Snapshot = Record<string, unknown>;
@@ -29,6 +30,7 @@ export function undoReset() {
 
 export function ResetConfirm({ onClose }: { onClose(): void }) {
   const t = useT();
+  useEscape(true, onClose);
   return (
     <div className="modal" onClick={onClose}>
       <div className="modal-card reset-card" role="alertdialog" aria-modal="true" aria-labelledby="reset-title" onClick={(e) => e.stopPropagation()}>

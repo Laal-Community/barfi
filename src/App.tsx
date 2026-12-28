@@ -26,7 +26,9 @@ const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m
 import { ResetUndoBar } from "./components/ResetUndo";
 import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
-import { initAnalytics, trackScreen } from "./lib/analytics";
+import { trackScreen } from "./lib/analytics";
+import { startAnalyticsIfAllowed } from "./lib/consent";
+import { ConsentBanner } from "./compliance/ConsentBanner";
 const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
@@ -148,19 +150,19 @@ export default function App() {
 
   // Google Analytics (lib/analytics): loaded once after the address above is cleaned; one page view per screen,
   // named by the screen only (never what the learner types).
-  useEffect(() => { initAnalytics(); }, []);
+  useEffect(() => { startAnalyticsIfAllowed(); }, []); // only after the learner allowed it (ConsentBanner)
   const screen = gate === "loading" ? "" : gate === "signin" ? "signin" : !hasLanguage || !hasProfile ? "onboarding" : active ? "lesson" : view;
   useEffect(() => { if (screen) trackScreen(screen); }, [screen]);
 
   // Sign-in is required online: nothing else opens until the learner is signed in. Offline the app opens as a guest.
   if (gate === "loading") return <Loading screen />;
-  if (gate === "signin") return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
-  if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading screen />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
+  if (gate === "signin") return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /><ConsentBanner /></>;
+  if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading screen />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /><ConsentBanner /></>;
   if (active) return <Suspense fallback={<Loading screen />}><Session key={JSON.stringify(active)} run={active}
     onExit={() => { setActive(null); setLessonsDone((n) => n + 1); if (active.type === "path") { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined}
     onBuySuper={() => { setActive(null); go("superPlan"); }} /></Suspense>;
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
-    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} /></>;
+    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} /><ConsentBanner /></>;
 }
