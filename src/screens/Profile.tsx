@@ -1,6 +1,7 @@
 // Profile: character, level, stats, calendar, course progress, and links to the badges, friends and settings pages.
 // Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
 import { fd, today, weave } from "../lib/text";
@@ -311,7 +312,9 @@ function AppFooter() {
         <button type="button" className="app-version" onClick={tap} dir="ltr">Barfi v{__APP_VERSION__}</button>
       </div>
       {!isNative() && <RefreshButton />}
-      {open && (
+      {/* Portalled to <body>: inside the screen, an animated (transformed) ancestor turns position: fixed into
+          "fixed to the page", so the card sat up in the Profile list instead of on the visible viewport. */}
+      {open && createPortal(
         <div className="reveal-card" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
           <div className="card reveal-inner">
             <img className="reveal-face" src={`${import.meta.env.BASE_URL}img/aurora.webp`} alt="" />
@@ -319,7 +322,8 @@ function AppFooter() {
             <p dir="rtl" lang="fa">{weave(PULSE_SEED, key)}</p>
             <p dir="rtl" lang="ps">{weave(TIER_SEED, key)}</p>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
