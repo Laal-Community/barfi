@@ -1,7 +1,82 @@
-/* Python IDE: a dark code editor with line numbers, a key row for symbols, input box and console. */
+/* Python IDE: a dark code editor with line numbers, a key row for symbols, input box and console.
+   It covers the whole screen (over the navigation) with a back button that is always in sight; .zoom gives the
+   editor or the output the whole IDE. */
 .ide { --ide-bg: #0f1726; --ide-panel: #162238; --ide-line: #24324c; --ide-ink: #e6edf7; --ide-dim: #7f8ea8;
-  display: flex; flex-direction: column; gap: 10px; margin: -0.25rem 0 1rem; }
-.ide-top { display: flex; align-items: center; gap: 10px; }
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--bg);
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left); animation: ide-in .24s cubic-bezier(.2, .9, .3, 1) both; }
+/* The screen-change slide moves .content with a transform, which would hold this fixed layer inside the 600 px
+   column while it runs; the IDE rises on its own instead. */
+.content.view-ide { animation: none; }
+@keyframes ide-in { from { opacity: 0; transform: translateY(14px); } }
+.ide-top { position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+  width: 100%; max-width: 900px; margin: 0 auto; padding: 10px 12px; box-sizing: border-box; background: var(--bg); border-bottom: 2px solid var(--line); }
+.ide-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 900px; margin: 0 auto; box-sizing: border-box;
+  padding: 12px 12px calc(16px + var(--safe-bottom)); }
+
+/* The back button: big, labelled and always at the top start corner (right in Dari and Pashto). */
+.ide-back { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 12px; border-radius: 14px;
+  border: 2px solid var(--line); border-bottom-width: 4px; background: var(--card); color: var(--ink); font-weight: 800; font-size: .95rem; cursor: pointer; }
+.ide-back:active { transform: translateY(2px); border-bottom-width: 2px; }
+.ide-back:focus-visible, .ide-zoom:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ide-back-arrow { width: 20px; height: 20px; flex: 0 0 auto; }
+[dir="ltr"] .ide-back-arrow { transform: scaleX(-1); }
+
+/* Fullscreen toggles (editor: beside the file tabs; output: in its header). */
+.ide-tabs-row { display: flex; align-items: flex-end; gap: 6px; }
+.ide-tabs-row .ide-tabs { flex: 1; min-width: 0; }
+.ide-zoom { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 2px; border-radius: 10px; border: 2px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.ide-zoom svg { width: 18px; height: 18px; }
+.ide-zoom[aria-pressed="true"] { background: var(--ide-bg); border-color: var(--ide-line); color: #ffd43b; }
+.ide-console-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline-end: 6px; background: var(--ide-panel); }
+.ide-console-head .ide-zoom { width: 32px; height: 32px; margin: 0; background: transparent; border-color: var(--ide-line); color: var(--ide-dim); }
+.ide-console-head .ide-zoom[aria-pressed="true"] { color: #ffd43b; }
+
+.ide.zoom .ide-body { overflow: hidden; }
+.ide.zoom-editor .ide-editor { flex: 1 1 auto; height: auto; min-height: 160px; }
+.ide.zoom-editor .ide-console { display: none; }
+.ide.zoom-editor .ide-input textarea { resize: none; }
+.ide.zoom-console .ide-tabs-row, .ide.zoom-console .ide-editor, .ide.zoom-console .ide-keys { display: none; }
+.ide.zoom-console .ide-console { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ide.zoom-console .ide-console-body { flex: 1; max-height: none; }
+@media (max-height: 520px) { .ide.zoom-editor .ide-input { display: none; } }
+
+/* Skeleton while Python loads for the first time: the IDE's shape in soft blocks. */
+.ide-skel { display: flex; flex-direction: column; gap: 10px; }
+.ide-skel i, .ide-skel b { display: block; border-radius: 8px; background: var(--soft); position: relative; overflow: hidden; }
+.ide-skel i::after, .ide-skel b::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: ide-shimmer 1.3s ease-in-out infinite; }
+.ide-skel-tabs { display: flex; gap: 4px; }
+.ide-skel-tabs i { width: 76px; height: 28px; border-radius: 10px 10px 0 0; }
+.ide-skel-tabs i + i { width: 34px; }
+.ide-skel-editor { display: flex; flex-direction: column; gap: 11px; height: min(46vh, 380px); box-sizing: border-box; padding: 16px 14px;
+  background: var(--ide-bg); border-radius: 0 14px 14px 14px; border: 1px solid var(--ide-line); overflow: hidden; direction: ltr; }
+.ide-skel-editor i { height: 11px; background: #1d2a42; }
+.ide-skel-editor i::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent); }
+.ide-skel-keys { display: flex; gap: 6px; overflow: hidden; }
+.ide-skel-keys i { flex: 0 0 38px; height: 38px; border-radius: 10px; }
+.ide-skel-run { display: flex; gap: 8px; }
+.ide-skel-run i { flex: 1; height: 48px; border-radius: var(--radius); }
+.ide-skel-run i + i { flex: 0 0 96px; }
+.ide-skel-console { display: flex; flex-direction: column; gap: 10px; padding: 0 0 14px; background: var(--ide-bg); border-radius: 14px; border: 1px solid var(--ide-line); overflow: hidden; }
+.ide-skel-console b { height: 32px; border-radius: 0; background: var(--ide-panel); }
+.ide-skel-console i { height: 10px; width: 55%; margin: 0 12px; background: #1d2a42; }
+.ide-skel-console i + i { width: 35%; }
+.ide-skel-console i::after, .ide-skel-console b::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent); }
+.ide-skel-note { margin: 0; text-align: center; color: var(--muted); font-size: .85rem; font-weight: 700; }
+[dir="rtl"] .ide-skel i::after, [dir="rtl"] .ide-skel b::after { animation-name: ide-shimmer-rtl; transform: translateX(100%); }
+@keyframes ide-shimmer { to { transform: translateX(100%); } }
+@keyframes ide-shimmer-rtl { to { transform: translateX(-100%); } }
+
+/* Python failed to load: a clear message with a retry (and the small built-in Python as a way on). */
+.ide-fail { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin: 8vh auto 0; max-width: 380px; padding: 24px 20px;
+  border-radius: var(--radius); border: 2px solid var(--line); background: var(--card); }
+.ide-fail-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--red-l); color: var(--red-d); font-size: 1.6rem; font-weight: 900; }
+.ide-fail strong { font-size: 1.1rem; }
+.ide-fail p { margin: 0; color: var(--muted); line-height: 1.7; }
+.ide-fail code { max-width: 100%; overflow-wrap: anywhere; font: 500 .72rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--faint); }
+.ide-status.s-failed i { background: var(--red); }
 .ide-title { flex: 1; min-width: 0; }
 .ide-title strong { display: block; font-size: 1.05rem; }
 .ide-status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 800; color: var(--muted); }
@@ -9,8 +84,6 @@
 .ide-status.s-loading i, .ide-status.s-running i { background: #f5b82e; animation: ide-pulse 1s ease-in-out infinite; }
 .ide-status.s-lite i { background: #9aa6ba; }
 @keyframes ide-pulse { 50% { opacity: .35; } }
-.ide-icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.ide-icon-btn .icon { width: 18px; height: 18px; }
 .ide-chip { border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: var(--fs-sm, .85rem); cursor: pointer; }
 .ide-examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; animation: ide-drop .22s cubic-bezier(.2, .9, .3, 1.2) both; }
 .ide-examples button { text-align: start; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
@@ -61,4 +134,4 @@
 .ide-empty { margin: 0; color: var(--ide-dim); font-size: .85rem; }
 @keyframes ide-line { from { opacity: 0; transform: translateY(3px); } }
 @media (min-width: 900px) { .ide-editor { height: 420px; } }
-@media (prefers-reduced-motion: reduce) { .ide-console .ln, .ide-examples { animation: none; } .ide-status i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ide-console .ln, .ide-examples { animation: none; } .ide-status i { animation: none; } .ide-skel i::after, .ide-skel b::after { animation: none; display: none; } .ide { animation: none; } }
