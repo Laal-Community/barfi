@@ -37,9 +37,12 @@ describe("robots.txt", () => {
 describe("sitemap.xml", () => {
   const xml = sitemapXml("https://barfiaf.vercel.app/", "2026-12-21");
   it("is a sitemaps.org urlset with the home page and the legal pages", () => {
-    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true);
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">')).toBe(true);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toEqual(["https://barfiaf.vercel.app/", "https://barfiaf.vercel.app/download", "https://barfiaf.vercel.app/super", "https://barfiaf.vercel.app/privacy", "https://barfiaf.vercel.app/terms"]);
+    const r = "https://barfiaf.vercel.app/";
+    expect(locs).toEqual([r, ...["download", "ps/download", "en/download", "super", "ps/super", "en/super", "fa/privacy", "ps/privacy", "privacy", "fa/terms", "ps/terms", "terms"].map((p) => r + p)]);
+    expect(xml).toContain('<xhtml:link rel="alternate" hreflang="ps" href="https://barfiaf.vercel.app/ps/download"/>');
+    expect(xml).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://barfiaf.vercel.app/privacy"/>');
     expect(xml.match(/<lastmod>2026-12-21<\/lastmod>/g)).toHaveLength(PUBLIC_PAGES.length);
     expect(xml).toContain("<priority>1.0</priority>");
   });

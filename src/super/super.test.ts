@@ -31,7 +31,9 @@ describe("/super page", () => {
   });
   it("opens the app on Buy Super, links back to /download, and uses the app's contact numbers", () => {
     expect(html).toContain('href="/?view=super"');
-    expect(html).toContain('href="/download#fa"');
+    expect(html).toContain('href="/download"');
+    expect(renderSuperPage({ base: "/", lang: "ps" })).toContain('href="/ps/download"');
+    expect(renderSuperPage({ base: "/", lang: "en" })).toContain('<link rel="canonical" href="https://barfiaf.vercel.app/en/super">');
     expect(CONTACT.phone).toBe(plan.SUPER_CONTACT_PHONE);
     expect(CONTACT.whatsapp).toBe(plan.SUPER_WHATSAPP_URL);
     expect(CONTACT.iranWhatsapp).toBe(plan.SUPER_IRAN_WHATSAPP_URL);
@@ -40,6 +42,7 @@ describe("/super page", () => {
   it("is served as its own page on Vercel and linked from the home page", () => {
     const v = JSON.parse(readFileSync(new URL("../../vercel.json", import.meta.url), "utf8"));
     expect(v.rewrites).toContainEqual({ source: "/super", destination: "/super/index.html" });
+    expect(v.rewrites).toContainEqual({ source: "/ps/super", destination: "/ps/super/index.html" });
     expect(readFileSync(new URL("../../index.html", import.meta.url), "utf8")).toContain('href="%BASE_URL%super"');
   });
 });

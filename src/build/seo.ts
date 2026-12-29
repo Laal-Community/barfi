@@ -9,19 +9,26 @@
 // Runs only in Node (vite.config.ts); nothing here ships to the browser.
 import type { Plugin } from "vite";
 import { SITE_URL } from "../legal/content.ts";
-import { LEGAL_PAGES } from "../legal/plugin.ts";
+import { MAIN_LANG, PAGE_LANGS, PUBLIC_PAGE_IDS, LANG_TAG, pagePath, type PublicPage } from "../lib/pageRoutes.ts";
 
 export const ROBOTS_FILE = "robots.txt";
 export const SITEMAP_FILE = "sitemap.xml";
 
-export interface SitemapPage { path: string; changefreq: "daily" | "weekly" | "monthly" | "yearly"; priority: number }
+export interface SitemapPage { path: string; changefreq: "daily" | "weekly" | "monthly" | "yearly"; priority: number; /** Every language address of the same page (hreflang -> path), for <xhtml:link>. */ alternates?: Record<string, string> }
+
+const PAGE_FREQ: Record<PublicPage, SitemapPage["changefreq"]> = { download: "weekly", super: "monthly", privacy: "monthly", terms: "monthly" };
+const PAGE_PRIORITY: Record<PublicPage, number> = { download: 0.9, super: 0.7, privacy: 0.3, terms: 0.3 };
 
 /** Every public, indexable page, relative to the site root ("" is the home page). */
 export const PUBLIC_PAGES: readonly SitemapPage[] = [
   { path: "", changefreq: "weekly", priority: 1 },
-  { path: "download", changefreq: "weekly", priority: 0.9 },
-  { path: "super", changefreq: "monthly", priority: 0.7 },
-  ...LEGAL_PAGES.map((p) => ({ path: p, changefreq: "monthly" as const, priority: 0.3 })),
+  // Each public page in each language (src/lib/pageRoutes.ts), with its language alternates.
+  ...PUBLIC_PAGE_IDS.flatMap((page) => PAGE_LANGS.map((lang) => ({
+    path: pagePath(page, lang),
+    changefreq: PAGE_FREQ[page],
+    priority: PAGE_PRIORITY[page] - (lang === MAIN_LANG[page] ? 0 : 0.1),
+    alternates: { ...Object.fromEntries(PAGE_LANGS.map((l) => [LANG_TAG[l], pagePath(page, l)])), "x-default": page },
+  }))),
 ];
 
 /** Paths crawlers are asked to skip (relative to the base path). */
@@ -57,9 +64,10 @@ export function sitemapXml(root: string, lastmod: string, pages: readonly Sitema
     `    <lastmod>${lastmod}</lastmod>`,
     `    <changefreq>${p.changefreq}</changefreq>`,
     `    <priority>${p.priority.toFixed(1)}</priority>`,
+    ...Object.entries(p.alternates ?? {}).map(([l, path]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${xmlEscape(root + path)}"/>`),
     "  </url>",
   ].join("\n"));
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 /** SITE_URL (env) overrides the public address, e.g. for a mirror; otherwise the Vercel site. */

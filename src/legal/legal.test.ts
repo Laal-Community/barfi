@@ -20,16 +20,30 @@ describe("legal pages", () => {
     }
   });
 
-  it("renders complete static pages with the contact email and effective date", () => {
+  it("renders one complete static page per language, each at its own address with hreflang to the others", () => {
     for (const id of ["privacy", "terms"] as const) {
-      const html = renderLegalPage(id, { base: "/" });
-      expect(html.startsWith("<!doctype html>")).toBe(true);
-      expect(html).toContain(`mailto:${CONTACT_EMAIL}`);
-      expect(html).toContain(EFFECTIVE_DATE);
-      for (const l of LEGAL_LANGS) expect(html).toContain(`<article id="${l}" lang="${l}"`);
-      expect(html).toContain(`href="/${id === "privacy" ? "terms" : "privacy"}#en"`);
-      expect(html).not.toMatch(/<script/i);
+      const other = id === "privacy" ? "terms" : "privacy";
+      for (const lang of LEGAL_LANGS) {
+        const html = renderLegalPage(id, { base: "/", lang });
+        const path = lang === "en" ? id : `${lang}/${id}`;
+        expect(html.startsWith("<!doctype html>")).toBe(true);
+        expect(html).toContain(`<html lang="${lang}"`);
+        expect(html).toContain(`<link rel="canonical" href="https://barfiaf.vercel.app/${path}">`);
+        for (const l of LEGAL_LANGS) expect(html).toContain(`hreflang="${l}" href="https://barfiaf.vercel.app/${l === "en" ? id : `${l}/${id}`}"`);
+        expect(html).toContain(`hreflang="x-default" href="https://barfiaf.vercel.app/${id}"`);
+        expect(html).toContain(`mailto:${CONTACT_EMAIL}`);
+        expect(html).toContain(EFFECTIVE_DATE);
+        expect(html).toContain(`href="/${lang === "en" ? other : `${lang}/${other}`}"`);
+        expect(html).not.toContain("#en\"");
+        // Only structured data, no running script.
+        expect(html.match(/<script/gi)).toHaveLength(1);
+        expect(html).toContain('<script type="application/ld+json">');
+        JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+      }
     }
+  });
+  it("the plain address is English (the one Google's OAuth review uses)", () => {
+    expect(renderLegalPage("privacy", { base: "/" })).toContain('<html lang="en" dir="ltr">');
   });
 
   it("states the Google user data commitments", () => {
@@ -41,7 +55,7 @@ describe("legal pages", () => {
   });
 
   it("respects a sub-path base", () => {
-    expect(renderLegalPage("terms", { base: "/barfi/" })).toContain('href="/barfi/privacy#en"');
+    expect(renderLegalPage("terms", { base: "/barfi/" })).toContain('href="/barfi/privacy"');
   });
 
   it("links emails and URLs, escaping everything else", () => {

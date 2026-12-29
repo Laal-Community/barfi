@@ -5,7 +5,7 @@
 import { SUPER_PRICE_AFN, SUPER_DAYS } from "../lib/superPrice";
 
 export { SUPER_PRICE_AFN, SUPER_DAYS };
-export const SUPER_PAGE = "super";
+export const SUPER_PAGE = "super" as const;
 /** The app opens straight on Buy Super with this (src/App.tsx). */
 export const SUPER_APP_PATH = "?view=super";
 

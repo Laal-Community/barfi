@@ -4,23 +4,26 @@ import type { Plugin, Connect } from "vite";
 import { fontFile } from "../legal/plugin.ts";
 import { fileURLToPath } from "node:url";
 import { renderDownloadPage } from "./render.ts";
+import { PAGE_LANGS, pageOfPath, pagePath } from "../lib/pageRoutes.ts";
+import type { DownloadLang } from "./content.ts";
 
 /** The page's own script (3D Barfi, newest version, language state), bundled as a separate chunk. */
 const HERO_ENTRY = fileURLToPath(new URL("./hero.ts", import.meta.url));
 
-export const DOWNLOAD_PAGE = "download";
+export const DOWNLOAD_PAGE = "download" as const;
 
 export function downloadPage(): Plugin {
   let base = "/";
   let build = false;
   let heroRef = "";
-  const hit = (url = "") => { const p = url.split(/[?#]/)[0]; return p === `${base}${DOWNLOAD_PAGE}` || p === `${base}${DOWNLOAD_PAGE}/` || p === `${base}${DOWNLOAD_PAGE}/index.html`; };
+  const hit = (url = "") => { const h = pageOfPath(url.split(/[?#]/)[0], base); return h?.page === DOWNLOAD_PAGE ? (h.lang as DownloadLang) : null; };
   const dev = (): Connect.NextHandleFunction => (req, res, next) => {
-    if (!hit(req.url)) return next();
+    const lang = hit(req.url);
+    if (!lang) return next();
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end(renderDownloadPage({ base, script: `${base}@fs${HERO_ENTRY}` }));
+    res.end(renderDownloadPage({ base, lang, script: `${base}@fs${HERO_ENTRY}` }));
   };
-  const preview = (): Connect.NextHandleFunction => (req, _res, next) => { if (hit(req.url)) req.url = `${base}${DOWNLOAD_PAGE}/index.html`; next(); };
+  const preview = (): Connect.NextHandleFunction => (req, _res, next) => { const lang = hit(req.url); if (lang) req.url = `${base}${pagePath(DOWNLOAD_PAGE, lang)}/index.html`; next(); };
   return {
     name: "barfi-download-page",
     configResolved(config) { base = config.base; build = config.command === "build" && process.env.BARFI_ANDROID !== "1"; },
@@ -33,7 +36,8 @@ export function downloadPage(): Plugin {
         const source = fontFile(file);
         if (source) fonts[key] = base + this.getFileName(this.emitFile({ type: "asset", name: file, source }));
       }
-      this.emitFile({ type: "asset", fileName: `${DOWNLOAD_PAGE}/index.html`, source: renderDownloadPage({ base, fonts, script: heroRef ? base + this.getFileName(heroRef) : undefined }) });
+      const script = heroRef ? base + this.getFileName(heroRef) : undefined;
+      for (const lang of PAGE_LANGS) this.emitFile({ type: "asset", fileName: `${pagePath(DOWNLOAD_PAGE, lang)}/index.html`, source: renderDownloadPage({ base, fonts, script, lang }) });
     },
   };
 }
