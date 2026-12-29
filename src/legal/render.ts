@@ -24,12 +24,19 @@ function section(s: LegalSection): string {
   return `<section><h3>${escapeHtml(s.heading)}</h3>${ps(s.p)}${ul}${ps(s.after)}</section>`;
 }
 
+/** The page header already shows the English title and effective date, so the English version does not repeat them
+ *  on screen: its <h2> is only the language name, for screen readers (keeps h1 > h2 > h3 in order). Dari and Pashto
+ *  keep their own title and date. */
+const HEADER_LANG = "en";
+
 function version(v: LegalVersion): string {
   const note = LEGAL_CHROME[v.lang].governing;
-  return `<article id="${v.lang}" lang="${v.lang}" dir="${v.dir}" class="legal-version">
-<h2>${escapeHtml(v.title)}</h2>
+  const head = v.lang === HEADER_LANG ? `<h2 class="sr-only">${escapeHtml(v.langName)}</h2>
+` : `<h2>${escapeHtml(v.title)}</h2>
 <p class="effective">${escapeHtml(v.effective)}</p>
-${note ? `<p class="note">${escapeHtml(note)}</p>` : ""}
+`;
+  return `<article id="${v.lang}" lang="${v.lang}" dir="${v.dir}" class="legal-version">
+${head}${note ? `<p class="note">${escapeHtml(note)}</p>` : ""}
 ${v.intro.map((p) => `<p>${linkify(p)}</p>`).join("")}
 ${v.sections.map(section).join("\n")}
 </article>`;
@@ -70,7 +77,7 @@ export function renderLegalPage(id: LegalDocId, opts: RenderOptions): string {
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <style>
 ${fontFaces}
-:root{--green:#3b78c2;--green-d:#2a5c99;--blue:#4f93db;--blue-d:#2f6fb4;--blue-l:#e8f2fc;--ink:#3b4252;--muted:#7b8496;--line:#e3e7ee;--bg:#fff;--soft:#f4f6fa;color-scheme:light dark}
+:root{--green:#3b78c2;--green-d:#2a5c99;--blue:#4f93db;--blue-d:#2f6fb4;--blue-l:#e8f2fc;--ink:#3b4252;--muted:#636c7d;--line:#e3e7ee;--bg:#fff;--soft:#f4f6fa;color-scheme:light dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Vazirmatn Variable","Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 10% 0%,#f1f5fb 0,transparent 40%),radial-gradient(circle at 90% 100%,#eef3f9 0,transparent 40%);background-attachment:fixed;line-height:1.75}
@@ -80,9 +87,9 @@ header .inner,main,footer .inner{max-width:760px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:900;font-size:1.25rem}
 .brand img{width:44px;height:44px;border-radius:12px;background:#fff}
 header h1{margin:.8rem 0 .2rem;font-size:1.7rem;line-height:1.3}
-header p{margin:0;opacity:.92}
+header p{margin:0}
 nav.langs{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.4rem}
-nav.langs a{color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:.15rem .8rem;text-decoration:none}
+nav.langs a{color:#fff;background:rgba(0,0,0,.16);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:.15rem .8rem;text-decoration:none}
 main{padding:1rem}
 .legal-version{background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:1.2rem 1.3rem;margin:1.2rem 0}
 .legal-version h2{color:var(--green-d);margin:.2rem 0 .3rem;font-size:1.45rem;line-height:1.4}
@@ -94,6 +101,9 @@ main{padding:1rem}
 .note{background:var(--blue-l);border-radius:12px;padding:.5rem .8rem;font-size:.92rem!important}
 footer{border-top:2px solid var(--line);padding:1.2rem 1rem 2rem;color:var(--muted);font-size:.92rem}
 footer p{margin:.3rem 0}
+footer p a{display:inline-block;padding:.2rem 0}
+.legal-version>h2.sr-only+p{margin-top:.2rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.2rem;border-radius:16px;border:2px solid var(--green-d);border-bottom-width:5px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;margin:.4rem 0}
 @media (prefers-color-scheme:dark){:root{--ink:#e3e8f0;--muted:#9aa4b5;--line:#2c3546;--bg:#151b26;--blue-l:#1f2b3d;--blue-d:#8ab9ec;--green-d:#8ab9ec}body{background-image:none}.legal-version{background:#1b2230}}
 </style>

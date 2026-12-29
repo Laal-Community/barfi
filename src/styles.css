@@ -3,6 +3,10 @@
   /* Barfi palette: snow grey, white, Barfi's eye blue, scarf teal, nose pink. */
   --green: #3b78c2; --green-d: #2a5c99; --green-l: #dde9f8;
   --blue: #4f93db; --blue-d: #2f6fb4; --blue-l: #e8f2fc;
+  /* Text colour of plain and ghost buttons (on --card). --blue on white is only 3.2:1, under WCAG AA's 4.5:1 for the
+     buttons' 16px (or 14px .small) text, so light mode uses the deeper --blue-d (5.2:1); dark mode keeps --blue
+     (5.1:1 on the dark card; game.css). */
+  --btn-ink: var(--blue-d);
   --red: #e5534b; --red-d: #c43a33; --red-l: #fde4e2;
   --gold: #2f9c95; --gold-d: #23807a; --orange: #ef7d7f;
   --ink: #3b4252; --muted: #7b8496; --line: #e3e7ee; --line-d: #c9d0db; --bg: #fff; --soft: #f4f6fa; --card: #fff; --faint: #a3abba;
@@ -31,7 +35,7 @@ img { max-width: 100%; }
 
 /* ---------- buttons ---------- */
 .btn {
-  --c: var(--card); --s: var(--line); --t: var(--blue);
+  --c: var(--card); --s: var(--line); --t: var(--btn-ink);
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 50px; padding: 0 1.4rem; border: 2px solid var(--s); border-bottom-width: 5px;
   border-radius: var(--radius); background: var(--c); color: var(--t);
@@ -44,7 +48,7 @@ img { max-width: 100%; }
 .btn.primary:disabled { --c: var(--line); --s: var(--line); --t: #a3abba; }
 .btn.danger { --c: var(--red); --s: var(--red-d); --t: #fff; }
 .btn.white { --c: #fff; --s: rgba(0,0,0,.15); --t: var(--unit, var(--green)); width: 100%; }
-.btn.ghost { --t: var(--blue); }
+.btn.ghost { --t: var(--btn-ink); }
 .btn.ghost.danger { --c: var(--card); --s: var(--line); --t: var(--red); }
 .btn.danger-outline { --t: var(--red); margin-top: 2rem; }
 .btn.wide { width: 100%; }
@@ -480,7 +484,8 @@ img { max-width: 100%; }
 .account-sheet .link-btn { font-size: var(--fs-sm); padding: .25rem; }
 /* Privacy Policy and Terms links (sign-in gate, welcome, account card; static copy in index.html until the app starts). */
 .legal-links { margin-top: 1rem; text-align: center; font-size: var(--fs-xs); color: var(--muted); }
-.legal-links a { color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+/* inline-block + padding: each link is at least 24 px tall (WCAG 2.2 target size; it was 20 px) without moving the text */
+.legal-links a { display: inline-block; min-height: 24px; padding: .25rem .2rem; color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .legal-links a:hover { color: var(--blue); }
 
 /* Sentence and reading exercises (harder units). Each line keeps its own direction: English LTR, Dari and Pashto RTL. */
@@ -550,6 +555,9 @@ html.sp-gone .mg-bg.loaded { opacity: 1; transform: none; }
 .mg-pill-light:hover:not(:disabled) { background: #eef2f8; }
 .mg-pill-dark { background: rgba(255,255,255,.13); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .mg-pill-dark:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+/* the third, quietest choice («continue as guest»): same pill, outline only */
+.mg-pill-outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.42); }
+.mg-pill-outline:hover:not(:disabled) { background: rgba(255,255,255,.08); }
 .mg-msg { width: 100%; box-sizing: border-box; margin: 0 0 12px !important; padding: .6rem .9rem; border-radius: 14px; text-align: center; font-size: .9rem; line-height: 1.7; }
 .mg-msg.bad { background: rgba(229,83,75,.18); color: #ffd6d3 !important; }
 .mg-msg.ok { background: rgba(79,147,219,.2); color: #d8e9ff !important; }

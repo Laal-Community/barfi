@@ -8,6 +8,7 @@
   --ink: #e5eaf2; --muted: #9ba7bb; --faint: #6f7b90;
   --green-l: #18304d; --blue-l: #172c45; --red-l: #3b2023;
   --red: #f0645c; --orange: #ff8f87;
+  --btn-ink: var(--blue);
 }
 :root[data-theme="dark"] body { background-image: radial-gradient(circle at 10% 0%, #16202f 0, transparent 40%), radial-gradient(circle at 90% 100%, #131c2a 0, transparent 40%); }
 :root[data-theme="dark"] .choice.selected, :root[data-theme="dark"] .chip-btn.active, :root[data-theme="dark"] .nav-btn.active, :root[data-theme="dark"] .lang-card.active { border-color: #35618f; }
