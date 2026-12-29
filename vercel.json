@@ -10,6 +10,28 @@
       "maxDuration": 30
     }
   },
+  "redirects": [
+    {
+      "source": "/download/fa",
+      "destination": "/download",
+      "permanent": true
+    },
+    {
+      "source": "/super/fa",
+      "destination": "/super",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/en",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms/en",
+      "destination": "/terms",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/download",
@@ -20,12 +42,92 @@
       "destination": "/download/index.html"
     },
     {
+      "source": "/download/ps",
+      "destination": "/download/ps/index.html"
+    },
+    {
+      "source": "/download/ps/",
+      "destination": "/download/ps/index.html"
+    },
+    {
+      "source": "/download/en",
+      "destination": "/download/en/index.html"
+    },
+    {
+      "source": "/download/en/",
+      "destination": "/download/en/index.html"
+    },
+    {
       "source": "/super",
       "destination": "/super/index.html"
     },
     {
       "source": "/super/",
       "destination": "/super/index.html"
+    },
+    {
+      "source": "/super/ps",
+      "destination": "/super/ps/index.html"
+    },
+    {
+      "source": "/super/ps/",
+      "destination": "/super/ps/index.html"
+    },
+    {
+      "source": "/super/en",
+      "destination": "/super/en/index.html"
+    },
+    {
+      "source": "/super/en/",
+      "destination": "/super/en/index.html"
+    },
+    {
+      "source": "/privacy/fa",
+      "destination": "/privacy/fa/index.html"
+    },
+    {
+      "source": "/privacy/fa/",
+      "destination": "/privacy/fa/index.html"
+    },
+    {
+      "source": "/privacy/ps",
+      "destination": "/privacy/ps/index.html"
+    },
+    {
+      "source": "/privacy/ps/",
+      "destination": "/privacy/ps/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms/fa",
+      "destination": "/terms/fa/index.html"
+    },
+    {
+      "source": "/terms/fa/",
+      "destination": "/terms/fa/index.html"
+    },
+    {
+      "source": "/terms/ps",
+      "destination": "/terms/ps/index.html"
+    },
+    {
+      "source": "/terms/ps/",
+      "destination": "/terms/ps/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms/index.html"
     },
     {
       "source": "/:page(about|blog|ads)",
@@ -42,14 +144,6 @@
     {
       "source": "/:page(about|blog|ads)/:lang(ps|en)/",
       "destination": "/:page/:lang/index.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/privacy/index.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms/index.html"
     },
     {
       "source": "/auth/app",

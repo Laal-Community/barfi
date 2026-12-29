@@ -8,22 +8,13 @@ const LANGS = ["fa", "ps", "en"] as const;
 type Lang = (typeof LANGS)[number];
 const DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 const local = (s: string, lang: Lang) => (lang === "en" ? s : s.replace(/\d/g, (c) => DIGITS[+c]));
-const lang = (): Lang => { const h = location.hash.slice(1); return (LANGS as readonly string[]).includes(h) ? (h as Lang) : "fa"; };
+const lang = (): Lang => { const l = document.documentElement.dataset.lang ?? ""; return (LANGS as readonly string[]).includes(l) ? (l as Lang) : "fa"; };
 
 const base = document.documentElement.dataset.base ?? "/";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---- Active language (the CSS already shows it; this keeps aria-current right for screen readers) ----
-function markLang() {
-  const l = lang();
-  document.querySelectorAll<HTMLAnchorElement>("nav.langs a").forEach((a) => {
-    if (a.hash === `#${l}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-  });
-  document.documentElement.lang = l;
-  document.documentElement.dir = l === "en" ? "ltr" : "rtl";
-}
-addEventListener("hashchange", markLang);
-markLang();
+// The page's language is its address (/download, /ps/download, /en/download; src/lib/pageRoutes.ts).
+void lang;
 
 // ---- Newest release's version beside the direct download ----
 const api = document.documentElement.dataset.releaseApi;

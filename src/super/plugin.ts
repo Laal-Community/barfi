@@ -3,20 +3,22 @@
 import type { Plugin, Connect } from "vite";
 import { fontFile } from "../legal/plugin.ts";
 import { renderSuperPage } from "./render.ts";
-import { SUPER_PAGE } from "./content.ts";
+import { SUPER_PAGE, type SuperLang } from "./content.ts";
+import { PAGE_LANGS, pageOfPath, pagePath } from "../lib/pageRoutes.ts";
 
 export { SUPER_PAGE };
 
 export function superPage(): Plugin {
   let base = "/";
   let build = false;
-  const hit = (url = "") => { const p = url.split(/[?#]/)[0]; return p === `${base}${SUPER_PAGE}` || p === `${base}${SUPER_PAGE}/` || p === `${base}${SUPER_PAGE}/index.html`; };
+  const hit = (url = "") => { const h = pageOfPath(url.split(/[?#]/)[0], base); return h?.page === SUPER_PAGE ? (h.lang as SuperLang) : null; };
   const dev = (): Connect.NextHandleFunction => (req, res, next) => {
-    if (!hit(req.url)) return next();
+    const lang = hit(req.url);
+    if (!lang) return next();
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end(renderSuperPage({ base }));
+    res.end(renderSuperPage({ base, lang }));
   };
-  const preview = (): Connect.NextHandleFunction => (req, _res, next) => { if (hit(req.url)) req.url = `${base}${SUPER_PAGE}/index.html`; next(); };
+  const preview = (): Connect.NextHandleFunction => (req, _res, next) => { const lang = hit(req.url); if (lang) req.url = `${base}${pagePath(SUPER_PAGE, lang)}/index.html`; next(); };
   return {
     name: "barfi-super-page",
     configResolved(config) { base = config.base; build = config.command === "build" && process.env.BARFI_ANDROID !== "1"; },
@@ -29,7 +31,7 @@ export function superPage(): Plugin {
         const source = fontFile(file);
         if (source) fonts[key] = base + this.getFileName(this.emitFile({ type: "asset", name: file, source }));
       }
-      this.emitFile({ type: "asset", fileName: `${SUPER_PAGE}/index.html`, source: renderSuperPage({ base, fonts }) });
+      for (const lang of PAGE_LANGS) this.emitFile({ type: "asset", fileName: `${pagePath(SUPER_PAGE, lang)}/index.html`, source: renderSuperPage({ base, fonts, lang }) });
     },
   };
 }

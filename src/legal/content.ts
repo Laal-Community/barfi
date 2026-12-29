@@ -4,7 +4,7 @@
 // Keep them true to the code: when what Barfi stores or who it shares data with changes, update these texts,
 // bump EFFECTIVE_DATE, and note the change in CHANGELOG.md. The English version is the governing one.
 
-export const EFFECTIVE_DATE = "2026-12-27";
+export const EFFECTIVE_DATE = "2026-12-30";
 export const CONTACT_EMAIL = "barfi.support@gmail.com";
 export const SITE_URL = "https://barfiaf.vercel.app";
 export const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
@@ -40,7 +40,7 @@ export type LegalDoc = Record<LegalLang, LegalVersion>;
 export const LEGAL_CHROME: Record<LegalLang, { privacy: string; terms: string; backToApp: string; languages: string; governing: string; contact: string }> = {
   en: { privacy: "Privacy Policy", terms: "Terms of Service", backToApp: "Open Barfi", languages: "Read in", governing: "", contact: "Contact" },
   fa: { privacy: "پالیسی حریم خصوصی", terms: "شرایط استفاده", backToApp: "باز کردن برفی", languages: "خواندن به",
-    governing: "این ترجمهٔ دری است. اگر میان این متن و نسخهٔ انگلیسی تفاوتی باشد، نسخهٔ انگلیسی معتبر است.", contact: "تماس" },
+    governing: "این ترجمهٔ فارسی است. اگر میان این متن و نسخهٔ انگلیسی تفاوتی باشد، نسخهٔ انگلیسی معتبر است.", contact: "تماس" },
   ps: { privacy: "د محرمیت تګلاره", terms: "د کارونې شرطونه", backToApp: "برفي پرانیزئ", languages: "په دې ژبه یې ولولئ",
     governing: "دا پښتو ژباړه ده. که د دې متن او انګلیسي نسخې ترمنځ توپیر وي، انګلیسي نسخه معتبره ده.", contact: "اړیکه" },
 };
@@ -54,7 +54,7 @@ export const PRIVACY: LegalDoc = {
     lang: "en", dir: "ltr", langName: "English", title: "Barfi Privacy Policy",
     effective: `Effective date: ${EFFECTIVE_DATE}`,
     intro: [
-      `Barfi is a free learning app that teaches programming, English, German and Turkish in Dari (Persian) and Pashto, one short lesson at a time. It is made by the Laal Community and runs at ${SITE_URL}. This policy explains what information Barfi collects, why, who it is shared with, and the choices you have. "We" and "us" mean the Barfi team.`,
+      `Barfi is a learning app that teaches programming, English, German and Turkish in Dari (Persian) and Pashto, one short lesson at a time. The lessons are free; Barfi Super is an optional paid plan. It is made by the Laal Community and runs at ${SITE_URL}. This policy explains what information Barfi collects, why, who it is shared with, and the choices you have. "We" and "us" mean the Barfi team.`,
     ],
     sections: [
       {
@@ -77,6 +77,7 @@ export const PRIVACY: LegalDoc = {
           "Leagues and public profile: your display name, avatar, level, total XP, weekly XP and league are shown to other signed-in learners on the leaderboard.",
           "Social features (being added in an upcoming version): an optional @username, your current streak and the date you joined on your public profile; the learners you follow; achievement posts created automatically from your progress (for example streak milestones, levels, completed sections and courses, achievements and league results); and the congratulation reactions you give. These are visible to other signed-in learners.",
           "Purchases (only where buying is available): when you buy gems or Barfi Super we record the product, the amount in afghanis, the payment status, the payment session and transaction IDs from our payment provider HesabPay, and the time. Your email address is sent to HesabPay with the checkout. We never receive or store your card, bank or wallet details.",
+          "Barfi Super with mobile credit: when you arrange Barfi Super with us on WhatsApp, we receive your phone number and the messages you send, and you give us your Barfi account email. We use them only to agree the amount, confirm the credit arrived and turn on Barfi Super, and we keep a record of the activation (account email, amount, start and end dates, and a short note). WhatsApp's own privacy policy applies to those messages.",
           "Technical information: like any website, our hosting and database providers (Vercel and Supabase) process your IP address, browser and device type, and request logs, so they can deliver the service and keep it secure.",
         ],
         after: [
@@ -176,10 +177,10 @@ export const PRIVACY: LegalDoc = {
   },
 
   fa: {
-    lang: "fa", dir: "rtl", langName: "دری", title: "پالیسی حریم خصوصی برفی",
+    lang: "fa", dir: "rtl", langName: "فارسی", title: "پالیسی حریم خصوصی برفی",
     effective: `تاریخ اجرا: \u2066${EFFECTIVE_DATE}\u2069`,
     intro: [
-      `برفی یک اپلیکیشن رایگان آموزشی است که برنامه‌نویسی، زبان انگلیسی، زبان آلمانی و زبان ترکی را به دری (فارسی) و پښتو، با درس‌های کوتاه آموزش می‌دهد. برفی را «لعل کمیونیتی» ساخته است و در ${SITE_URL} در دسترس است. این پالیسی توضیح می‌دهد که برفی چه معلوماتی جمع می‌کند، چرا، با چه کسی شریک می‌سازد و شما چه اختیاراتی دارید. «ما» یعنی تیم برفی.`,
+      `برفی یک اپلیکیشن آموزشی است که برنامه‌نویسی، زبان انگلیسی، زبان آلمانی و زبان ترکی را به فارسی و پښتو، با درس‌های کوتاه آموزش می‌دهد. درس‌ها رایگان است و «سوپر برفی» یک برنامهٔ پولی اختیاری است. برفی را «لعل کمیونیتی» ساخته است و در ${SITE_URL} در دسترس است. این پالیسی توضیح می‌دهد که برفی چه معلوماتی جمع می‌کند، چرا، با چه کسی شریک می‌سازد و شما چه اختیاراتی دارید. «ما» یعنی تیم برفی.`,
     ],
     sections: [
       {
@@ -202,6 +203,7 @@ export const PRIVACY: LegalDoc = {
           "لیگ‌ها و پروفایل عمومی: نام، اواتار، سطح، مجموع XP، XP هفته‌وار و لیگ شما در جدول رده‌بندی به دیگر یادگیرندگان واردشده نشان داده می‌شود.",
           "ویژگی‌های اجتماعی (که در نسخهٔ آینده اضافه می‌شود): نام کاربری اختیاری (@username)، زنجیرهٔ فعلی و تاریخ پیوستن شما در پروفایل عمومی؛ کسانی که دنبال می‌کنید؛ پست‌های دست‌آورد که خودکار از پیشرفت شما ساخته می‌شوند (مانند رسیدن به زنجیرهٔ مهم، سطح جدید، تمام کردن بخش و کورس، دست‌آوردها و نتیجهٔ لیگ)؛ و واکنش‌های تبریکی که می‌دهید. این‌ها برای دیگر یادگیرندگان واردشده قابل دیدن است.",
           "خریدها (فقط جایی که خرید فعال باشد): وقتی الماس یا «سوپر برفی» می‌خرید، محصول، مبلغ به افغانی، وضعیت پرداخت، شناسه‌های جلسه و تراکنش از فراهم‌کنندهٔ پرداخت ما HesabPay و زمان آن را ثبت می‌کنیم. آدرس ایمیل شما همراه پرداخت به HesabPay فرستاده می‌شود. ما هرگز معلومات کارت، بانک یا کیف پول شما را دریافت یا ذخیره نمی‌کنیم.",
+          "سوپر برفی با کریدت موبایل: وقتی سوپر برفی را با ما در واتس‌اپ هماهنگ می‌کنید، شمارهٔ تلفن و پیام‌های شما را دریافت می‌کنیم و شما ایمیل حساب برفی‌تان را به ما می‌دهید. این‌ها را فقط برای توافق دربارهٔ مبلغ، تأیید رسیدن کریدت و فعال کردن سوپر برفی به کار می‌بریم، و سابقهٔ فعال‌سازی (ایمیل حساب، مبلغ، تاریخ شروع و پایان و یک یادداشت کوتاه) را نگه می‌داریم. پالیسی حریم خصوصی خود واتس‌اپ بر آن پیام‌ها اعمال می‌شود.",
           "معلومات تخنیکی: مانند هر ویب‌سایت، فراهم‌کنندگان میزبانی و دیتابیس ما (Vercel و Supabase) آدرس IP، نوع مرورگر و دستگاه و لاگ‌های درخواست را پردازش می‌کنند تا خدمت را برسانند و امن نگه دارند.",
         ],
         after: [
@@ -302,7 +304,7 @@ export const PRIVACY: LegalDoc = {
     lang: "ps", dir: "rtl", langName: "پښتو", title: "د برفي د محرمیت تګلاره",
     effective: `د پلي کېدو نېټه: \u2066${EFFECTIVE_DATE}\u2069`,
     intro: [
-      `برفي یو وړیا زده‌کړیز اپ دی چې پروګرام‌لیکنه، انګلیسي ژبه، الماني ژبه او ترکي ژبه په دري (فارسي) او پښتو، په لنډو لوستونو کې ښيي. برفي «لعل کمیونټي» جوړ کړی او په ${SITE_URL} کې شته. دا تګلاره روښانوي چې برفي کوم معلومات راټولوي، ولې، له چا سره یې شریکوي او تاسو کوم اختیارونه لرئ. «موږ» یعنې د برفي ټیم.`,
+      `برفي یو زده‌کړیز اپ دی چې پروګرام‌لیکنه، انګلیسي ژبه، الماني ژبه او ترکي ژبه په فارسي او پښتو، په لنډو لوستونو کې ښيي. لوستونه وړیا دي او «سوپر برفي» یو اختیاري پیسه‌يي پلان دی. برفي «لعل کمیونټي» جوړ کړی او په ${SITE_URL} کې شته. دا تګلاره روښانوي چې برفي کوم معلومات راټولوي، ولې، له چا سره یې شریکوي او تاسو کوم اختیارونه لرئ. «موږ» یعنې د برفي ټیم.`,
     ],
     sections: [
       {
@@ -325,6 +327,7 @@ export const PRIVACY: LegalDoc = {
           "لیګونه او عامه پروفایل: ستاسو نوم، اواتار، کچه، ټول XP، اونیز XP او لیګ د درجه‌بندۍ په جدول کې نورو ننوتو زده‌کوونکو ته ښودل کېږي.",
           "ټولنیز ځانګړتیاوې (چې په راتلونکې نسخه کې ورزیاتېږي): اختیاري کارن‌نوم (@username)، اوسنۍ لړۍ او په عامه پروفایل کې د یوځای کېدو نېټه؛ هغه کسان چې تاسو یې تعقیبوئ؛ د لاسته راوړنو پوسټونه چې ستاسو له پرمختګ څخه په خپله جوړېږي (لکه د لړۍ مهمې پړاوونه، نوې کچې، د برخو او کورسونو بشپړول، لاسته راوړنې او د لیګ پایلې)؛ او هغه مبارکۍ غبرګونونه چې تاسو یې ورکوئ. دا نورو ننوتو زده‌کوونکو ته ښکاري.",
           "پېرودنې (یوازې چېرې چې پېرل فعال وي): کله چې الماس یا «سوپر برفي» پېرئ، موږ محصول، په افغانیو کې اندازه، د تادیې حالت، زموږ د تادیې چمتو کوونکي HesabPay د غونډې او راکړې ورکړې پېژندنې او وخت ثبتوو. ستاسو برېښنالیک له تادیې سره HesabPay ته لېږل کېږي. موږ هېڅکله ستاسو د کارت، بانک یا بټوې معلومات نه ترلاسه کوو او نه یې ساتو.",
+          "سوپر برفي د موبایل کرېډټ په واسطه: کله چې سوپر برفي له موږ سره په واټس‌اپ کې همغږي کوئ، ستاسو د تلیفون شمېره او پیغامونه ترلاسه کوو او تاسو د برفي د حساب برېښنالیک راکوئ. دا یوازې د اندازې د موافقې، د کرېډټ د رسېدو د تایید او د سوپر برفي د فعالولو لپاره کاروو، او د فعالولو ریکارډ (د حساب برېښنالیک، اندازه، د پیل او پای نېټې او یو لنډ یادښت) ساتو. د واټس‌اپ خپله د محرمیت تګلاره په هغو پیغامونو پلي کېږي.",
           "تخنیکي معلومات: د هرې وېبپاڼې په څېر، زموږ د کوربه‌توب او ډیټابېس چمتو کوونکي (Vercel او Supabase) ستاسو IP پته، د براوزر او وسیلې ډول او د غوښتنو لاګونه پروسس کوي، څو خدمت ورسوي او خوندي یې وساتي.",
         ],
         after: [
@@ -476,7 +479,7 @@ export const TERMS: LegalDoc = {
       {
         heading: "6. Purchases",
         list: [
-          "Where buying is available, you can buy gems or Barfi Super with afghanis through our payment provider, HesabPay. Prices are shown before you pay. HesabPay's own terms also apply to the payment.",
+          "Barfi Super costs 99 AFN for 30 days. For now you buy it with mobile credit: message us on WhatsApp first, send the amount we confirm, and we turn on Barfi Super for your account. Paying through our payment provider HesabPay (also for gems) will be added; where it is available, HesabPay's own terms also apply. Prices are shown before you pay.",
           "Barfi Super gives unlimited energy for 30 days from purchase (added to any time still left) and does not renew automatically.",
           "Gems and other in-app items are a license to use them inside Barfi. They have no cash value, cannot be exchanged for money and cannot be transferred to another account.",
           `If a payment fails, is charged twice, or you did not receive what you paid for, write to ${CONTACT_EMAIL} and we will fix it or refund you. Other refunds are given where the law requires them.`,
@@ -530,7 +533,7 @@ export const TERMS: LegalDoc = {
   },
 
   fa: {
-    lang: "fa", dir: "rtl", langName: "دری", title: "شرایط استفادهٔ برفی",
+    lang: "fa", dir: "rtl", langName: "فارسی", title: "شرایط استفادهٔ برفی",
     effective: `تاریخ اجرا: \u2066${EFFECTIVE_DATE}\u2069`,
     intro: [
       `این شرایط توافقی میان شما و تیم برفی («لعل کمیونیتی») دربارهٔ استفاده از برفی، اپ آموزشی در ${SITE_URL}، است. با ساختن حساب یا استفاده از برفی، این شرایط را می‌پذیرید. اگر موافق نیستید، لطفاً از برفی استفاده نکنید.`,
@@ -538,7 +541,7 @@ export const TERMS: LegalDoc = {
     sections: [
       {
         heading: "۱. برفی چیست",
-        p: ["برفی برنامه‌نویسی، انگلیسی، آلمانی و ترکی را به دری (فارسی) و پښتو با درس‌های کوتاه، تمرین، زنجیره، لیگ و جایزه آموزش می‌دهد. یادگیری در برفی رایگان است. بعضی امکانات اختیاری، جایی که خرید فعال باشد، با پول واقعی خریده می‌شوند (بخش ۶). برفی پس از یک بار باز شدن، بدون انترنت هم کار می‌کند."],
+        p: ["برفی برنامه‌نویسی، انگلیسی، آلمانی و ترکی را به فارسی و پښتو با درس‌های کوتاه، تمرین، زنجیره، لیگ و جایزه آموزش می‌دهد. یادگیری در برفی رایگان است. بعضی امکانات اختیاری، جایی که خرید فعال باشد، با پول واقعی خریده می‌شوند (بخش ۶). برفی پس از یک بار باز شدن، بدون انترنت هم کار می‌کند."],
       },
       {
         heading: "۲. حساب شما",
@@ -572,7 +575,7 @@ export const TERMS: LegalDoc = {
       {
         heading: "۶. خریدها",
         list: [
-          "جایی که خرید فعال باشد، می‌توانید الماس یا «سوپر برفی» را با افغانی از طریق فراهم‌کنندهٔ پرداخت ما، HesabPay، بخرید. قیمت‌ها پیش از پرداخت نشان داده می‌شوند. شرایط خود HesabPay نیز بر پرداخت اعمال می‌شود.",
+          "«سوپر برفی» ۹۹ افغانی برای ۳۰ روز است. فعلاً آن را با کریدت موبایل می‌خرید: اول در واتس‌اپ پیام بدهید، مبلغی را که تأیید می‌کنیم بفرستید و ما سوپر برفی را برای حساب‌تان فعال می‌کنیم. پرداخت از طریق فراهم‌کنندهٔ پرداخت ما، HesabPay (برای الماس هم)، اضافه خواهد شد؛ جایی که فعال باشد، شرایط خود HesabPay نیز اعمال می‌شود. قیمت‌ها پیش از پرداخت نشان داده می‌شوند.",
           "«سوپر برفی» از زمان خرید برای ۳۰ روز انرژی نامحدود می‌دهد (به زمان باقی‌مانده اضافه می‌شود) و خودکار تمدید نمی‌شود.",
           "الماس و دیگر اجناس داخل اپ فقط اجازهٔ استفاده در داخل برفی است. ارزش نقدی ندارند، با پول تبادله نمی‌شوند و به حساب دیگر منتقل نمی‌شوند.",
           `اگر پرداختی ناکام شد، دو بار کسر شد یا آنچه را پرداخته‌اید نگرفتید، به ${CONTACT_EMAIL} بنویسید تا مشکل را حل کنیم یا پول را برگردانیم. دیگر بازپرداخت‌ها جایی انجام می‌شود که قانون بخواهد.`,
@@ -622,7 +625,7 @@ export const TERMS: LegalDoc = {
     sections: [
       {
         heading: "۱. برفي څه دی",
-        p: ["برفي پروګرام‌لیکنه، انګلیسي، الماني او ترکي په دري (فارسي) او پښتو د لنډو لوستونو، تمرین، لړۍ، لیګونو او انعامونو له لارې ښيي. په برفي کې زده‌کړه وړیا ده. ځینې اختیاري توکي، چېرې چې پېرل فعال وي، په ریښتینو پیسو پېرل کېږي (۶مه برخه). برفي له یو ځل پرانیستلو وروسته له انټرنټ پرته هم کار کوي."],
+        p: ["برفي پروګرام‌لیکنه، انګلیسي، الماني او ترکي په فارسي او پښتو د لنډو لوستونو، تمرین، لړۍ، لیګونو او انعامونو له لارې ښيي. په برفي کې زده‌کړه وړیا ده. ځینې اختیاري توکي، چېرې چې پېرل فعال وي، په ریښتینو پیسو پېرل کېږي (۶مه برخه). برفي له یو ځل پرانیستلو وروسته له انټرنټ پرته هم کار کوي."],
       },
       {
         heading: "۲. ستاسو حساب",
@@ -656,7 +659,7 @@ export const TERMS: LegalDoc = {
       {
         heading: "۶. پېرودنې",
         list: [
-          "چېرې چې پېرل فعال وي، کولی شئ الماس یا «سوپر برفي» په افغانیو زموږ د تادیې چمتو کوونکي HesabPay له لارې وپېرئ. بیې له تادیې مخکې ښودل کېږي. د HesabPay خپل شرطونه هم په تادیه پلي کېږي.",
+          "«سوپر برفي» د ۳۰ ورځو لپاره ۹۹ افغانۍ دی. اوس یې د موبایل کرېډټ په واسطه پېرئ: لومړی په واټس‌اپ کې پیغام راکړئ، هغه اندازه ولېږئ چې موږ یې تاییدوو او موږ ستاسو په حساب کې سوپر برفي فعالوو. زموږ د تادیې چمتو کوونکي HesabPay له لارې تادیه (د الماس لپاره هم) به ورزیاته شي؛ چېرې چې فعاله وي، د HesabPay خپل شرطونه هم پلي کېږي. بیې له تادیې مخکې ښودل کېږي.",
           "«سوپر برفي» د پېرلو له وخته ۳۰ ورځې نامحدوده انرژي درکوي (پاتې وخت ته ورزیاتېږي) او په خپله نه نوي کېږي.",
           "الماس او د اپ نور توکي یوازې په برفي کې د کارونې اجازه ده. نغدي ارزښت نه لري، په پیسو نه بدلېږي او بل حساب ته نه لېږدول کېږي.",
           `که تادیه ناکامه شوه، دوه ځله وکټل شوه یا هغه څه مو ترلاسه نه کړل چې پیسې مو ورکړې، ${CONTACT_EMAIL} ته ولیکئ څو ستونزه حل کړو یا پیسې بېرته درکړو. نور بېرته ورکړې هلته کېږي چې قانون یې وغواړي.`,

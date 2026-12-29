@@ -8,6 +8,9 @@ describe("staticPageOf", () => {
     expect(staticPageOf("/privacy")).toBe("privacy");
     expect(staticPageOf("/terms/")).toBe("terms");
     expect(staticPageOf("/barfi/download", "/barfi/")).toBe("download");
+    expect(staticPageOf("/download/ps/")).toBe("download");
+    expect(staticPageOf("/privacy/fa")).toBe("privacy");
+    expect(staticPageOf("/super")).toBe("super");
   });
   it("leaves the app's own addresses alone", () => {
     expect(staticPageOf("/")).toBeNull();

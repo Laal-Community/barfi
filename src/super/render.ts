@@ -2,15 +2,35 @@
 // first, Pashto and English one tap away, with search metadata (title, description, Open Graph, structured data for
 // the product, its price and the common questions). Built by ./plugin.ts; runs only in Node.
 import { SITE_URL } from "../legal/content.ts";
+import { LANG_DIR, OG_LOCALE, PAGE_LANGS, hreflangLinks, pagePath } from "../lib/pageRoutes.ts";
 import { CONTACT, SUPER_APP_PATH, SUPER_DAYS, SUPER_LANGS, SUPER_PAGE, SUPER_PAGE_TEXT, SUPER_PRICE_AFN, type SuperLang, type SuperPageText } from "./content.ts";
 
-export interface SuperRenderOptions { base: string; fonts?: { arabic?: string; latin?: string } }
+export interface SuperRenderOptions { base: string; fonts?: { arabic?: string; latin?: string }; lang?: SuperLang }
+
+const SEO: Record<SuperLang, { title(p: string): string; description(p: string): string; alt(p: string): string }> = {
+  fa: {
+    title: (p) => `سوپر برفی (Barfi Super) | ${p} افغانی برای ۳۰ روز: انرژی بی‌پایان و پیام بی‌نهایت به برفی`,
+    description: (p) => `سوپر برفی ${p} افغانی برای ۳۰ روز است: انرژی بی‌پایان برای درس‌ها، پیام بی‌نهایت و وقت بیشتر برای تماس با استاد هوش مصنوعی برفی. خرید با کریدت موبایل؛ بدون تمدید خودکار.`,
+    alt: (p) => `سوپر برفی: ${p} افغانی برای ۳۰ روز`,
+  },
+  ps: {
+    title: (p) => `سوپر برفي (Barfi Super) | ${p} افغانۍ د ۳۰ ورځو لپاره: نه ختمېدونکې انرژي او بې‌حده پیغامونه`,
+    description: (p) => `سوپر برفي د ۳۰ ورځو لپاره ${p} افغانۍ دی: د درسونو لپاره نه ختمېدونکې انرژي، بې‌حده پیغامونه او له برفي استاد سره د زنګ لپاره ډېر وخت. د موبایل کرېډټ په واسطه پېرل؛ پخپله نه نوی کېږي.`,
+    alt: (p) => `سوپر برفي: ${p} افغانۍ د ۳۰ ورځو لپاره`,
+  },
+  en: {
+    title: (p) => `Barfi Super | ${p} AFN for 30 days: unlimited energy and unlimited messages with Barfi`,
+    description: (p) => `Barfi Super is ${p} AFN for 30 days: unlimited energy for lessons, unlimited messages and more call time with Barfi, your AI tutor. Pay with mobile credit; no automatic renewal.`,
+    alt: (p) => `Barfi Super: ${p} AFN for 30 days`,
+  },
+};
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const digits = (s: string, lang: SuperLang) => (lang === "en" ? s : s.replace(/\d/g, (c) => "۰۱۲۳۴۵۶۷۸۹"[+c]));
 const CHECK = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 function version(lang: SuperLang, t: SuperPageText, base: string): string {
+  const link = (page: "download" | "privacy" | "terms") => `${base}${pagePath(page, lang)}`;
   const price = digits(String(SUPER_PRICE_AFN), lang);
   const perDay = digits(String(Math.ceil(SUPER_PRICE_AFN / SUPER_DAYS)), lang);
   const app = `${base}${SUPER_APP_PATH}`;
@@ -46,7 +66,7 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
 </section>
 <a class="cta wide" href="${app}">${esc(t.cta)}</a>
 <footer>
-  <p><a href="${base}download#${lang}">${esc(t.download)}</a> · <a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a></p>
+  <p><a href="${link("download")}">${esc(t.download)}</a> · <a href="${link("privacy")}">${esc(t.privacy)}</a> · <a href="${link("terms")}">${esc(t.terms)}</a></p>
   <p>${esc(t.support)}: <a href="mailto:${CONTACT.email}" dir="ltr">${CONTACT.email}</a></p>
 </footer>
 </article>`;
@@ -54,11 +74,12 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
 
 export function renderSuperPage(opts: SuperRenderOptions): string {
   const base = opts.base.endsWith("/") ? opts.base : `${opts.base}/`;
-  const fa = SUPER_PAGE_TEXT.fa;
-  const priceFa = digits(String(SUPER_PRICE_AFN), "fa");
-  const title = `سوپر برفی (Barfi Super) | ${priceFa} افغانی برای ۳۰ روز: انرژی بی‌پایان و پیام بی‌نهایت به برفی`;
-  const description = `سوپر برفی ${priceFa} افغانی برای ۳۰ روز است: انرژی بی‌پایان برای درس‌ها، پیام بی‌نهایت و وقت بیشتر برای تماس با استاد هوش مصنوعی برفی. خرید با کریدت موبایل؛ بدون تمدید خودکار. Barfi Super: ${SUPER_PRICE_AFN} AFN for 30 days.`;
-  const url = `${SITE_URL}/${SUPER_PAGE}`;
+  const lang: SuperLang = opts.lang ?? "fa";
+  const fa = SUPER_PAGE_TEXT[lang];
+  const priceFa = digits(String(SUPER_PRICE_AFN), lang);
+  const title = SEO[lang].title(priceFa);
+  const description = SEO[lang].description(priceFa);
+  const url = `${SITE_URL}/${pagePath(SUPER_PAGE, lang)}`;
   const ogImage = `${SITE_URL}/img/og-super.png`;
   const fontFaces = [
     opts.fonts?.arabic && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.arabic}) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}`,
@@ -68,7 +89,7 @@ export function renderSuperPage(opts: SuperRenderOptions): string {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage", "@id": `${url}#page`, url, name: title, description, inLanguage: "fa",
+        "@type": "WebPage", "@id": `${url}#page`, url, name: title, description, inLanguage: lang,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
         about: { "@id": `${url}#product` }, breadcrumb: { "@id": `${url}#breadcrumb` },
@@ -94,15 +115,15 @@ export function renderSuperPage(opts: SuperRenderOptions): string {
         },
       },
       {
-        "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: "fa",
+        "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: lang,
         mainEntity: fa.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
   };
-  const langLinks = SUPER_LANGS.map((l) => `<a href="#${l}" lang="${l}">${esc(SUPER_PAGE_TEXT[l].langName)}</a>`).join("");
+  const langLinks = SUPER_LANGS.map((l) => `<a href="${base}${pagePath(SUPER_PAGE, l)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="page"' : ""}>${esc(SUPER_PAGE_TEXT[l].langName)}</a>`).join("");
 
   return `<!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="${lang}" dir="${LANG_DIR[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -114,11 +135,11 @@ export function renderSuperPage(opts: SuperRenderOptions): string {
 <meta name="author" content="Laal Community">
 <meta name="application-name" content="برفی · Barfi">
 <link rel="canonical" href="${url}">
+${hreflangLinks(SUPER_PAGE, SITE_URL)}
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="برفی · Barfi">
-<meta property="og:locale" content="fa_AF">
-<meta property="og:locale:alternate" content="ps_AF">
-<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+${PAGE_LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("\n")}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
@@ -126,7 +147,7 @@ export function renderSuperPage(opts: SuperRenderOptions): string {
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="سوپر برفی: ${priceFa} افغانی برای ۳۰ روز">
+<meta property="og:image:alt" content="${esc(SEO[lang].alt(priceFa))}">
 <meta property="product:price:amount" content="${SUPER_PRICE_AFN}">
 <meta property="product:price:currency" content="AFN">
 <meta name="twitter:card" content="summary_large_image">
@@ -152,9 +173,8 @@ header .inner{display:flex;align-items:center;justify-content:space-between;gap:
 .brand img{width:38px;height:38px;border-radius:11px}
 nav.langs{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.25rem}
 nav.langs a{color:var(--muted);border-radius:999px;padding:.2rem .9rem;text-decoration:none}
-body:has(#fa:target) nav.langs a[href="#fa"],body:has(#ps:target) nav.langs a[href="#ps"],body:has(#en:target) nav.langs a[href="#en"],body:not(:has(.v:target)) nav.langs a[href="#fa"]{background:var(--blue);color:#fff}
+nav.langs a[aria-current]{background:var(--blue);color:#fff}
 main{padding:0 1rem 1rem}
-.v{display:none}.v:target,main:not(:has(.v:target)) #fa{display:block}
 .hero{position:relative;text-align:center;margin:1.2rem 0;padding:1.6rem 1.2rem;border-radius:28px;color:#fff;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#5d9be3 0,#2a5c99 55%,#1b3f6e 100%)}
 .hero .mascot{display:block;margin:0 auto;width:clamp(150px,30vw,210px);height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.25))}
 .ribbon{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:900;border-radius:999px;padding:.15rem .9rem;font-size:.85rem}
@@ -193,7 +213,7 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;padding:.6rem 0 2rem
 <nav class="langs" aria-label="Language">${langLinks}</nav>
 </div></header>
 <main>
-${SUPER_LANGS.map((l) => version(l, SUPER_PAGE_TEXT[l], base)).join("\n")}
+${version(lang, fa, base)}
 </main>
 </body>
 </html>

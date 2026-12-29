@@ -4,14 +4,15 @@ import { VitePWA } from "vite-plugin-pwa";
 import { loadEnv } from "vite";
 import legacy from "@vitejs/plugin-legacy";
 import { readFileSync } from "node:fs";
-import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
+import { legalPages } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 import { inviteConfig } from "./src/build/inviteConfig.ts";
-import { downloadPage, DOWNLOAD_PAGE } from "./src/download/plugin.ts";
+import { downloadPage } from "./src/download/plugin.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
-import { superPage, SUPER_PAGE } from "./src/super/plugin.ts";
+import { superPage } from "./src/super/plugin.ts";
 import { infoPages, INFO_PAGES } from "./src/pages/plugin.ts";
+import { PUBLIC_PAGE_IDS } from "./src/lib/pageRoutes.ts";
 import { splashPreload } from "./src/build/splashPreload.ts";
 import { assetManifest } from "./src/build/assetManifest.ts";
 import { pyodideAssets } from "./src/build/pyodideAssets.ts";
@@ -134,7 +135,7 @@ export default defineConfig(({ mode }) => ({
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
         // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html) nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
-        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, DOWNLOAD_PAGE, SUPER_PAGE, ...INFO_PAGES, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
+        navigateFallbackDenylist: swNavigateDenylist(base, [...PUBLIC_PAGE_IDS, ...INFO_PAGES, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
       },
     }),
   ],
