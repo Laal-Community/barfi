@@ -4,6 +4,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Art } from "./ui";
 import { LearnerAvatar } from "./SocialBits";
+import { SuperBadge } from "./SuperBadge";
 import type { AvatarConfig } from "./Avatar";
 import { useBT, inviteShareText, type BuddyText } from "../i18n/buddies";
 import { useStore } from "../store";
@@ -103,7 +104,7 @@ export function BuddyRow({ b: x, state, onOpen, onNudge }: { b: Buddy; state: Re
     <li className={`buddy-row ${state}`}>
       <button type="button" className="fs-who" onClick={() => onOpen(x.id)}>
         <LearnerAvatar a={avatar(x.avatar)} size={44} />
-        <span className="buddy-name"><span dir="auto">{name}</span><small><Art name={x.streak > 0 ? "flame" : "flame-out"} className="art-lead" />{fd(x.streak)}</small></span>
+        <span className="buddy-name"><span dir="auto">{name}<SuperBadge userId={x.id} /></span><small><Art name={x.streak > 0 ? "flame" : "flame-out"} className="art-lead" />{fd(x.streak)}</small></span>
       </button>
       {state === "practiced" ? <span className="buddy-done">{b.practiced}</span>
         : state === "sent" ? <span className="buddy-sent muted">{b.nudged}</span>
@@ -146,7 +147,7 @@ export function AcceptSheet({ code, onClose, auto = false }: { code: string; onC
           : problem ? <p className="backup-note bad" role="status">{problem}</p>
           : typeof who === "object" && (
             <>
-              <div className="buddy-sheet-who"><LearnerAvatar a={avatar(who.avatar)} size={72} /><p dir="auto">{done ? b.accepted(name) : busy && auto ? b.joining(name) : who.alreadyFriends ? b.alreadyFriends(name) : b.acceptBody(name)}</p></div>
+              <div className="buddy-sheet-who"><LearnerAvatar a={avatar(who.avatar)} size={72} /><p dir="auto">{done ? b.accepted(name) : busy && auto ? b.joining(name) : who.alreadyFriends ? b.alreadyFriends(name) : b.acceptBody(name)}{!who.isMe && <SuperBadge userId={who.id} />}</p></div>
               {!who.alreadyFriends && <p className="ic-prize"><Art name="gem" className="art-lead" /><span><strong>{b.prize}</strong><small>{done ? b.prizeNext : b.prizeFine}</small></span></p>}
               {err && <p className="backup-note bad" role="status">{err}</p>}
               <div className="buddy-sheet-actions">
@@ -245,7 +246,7 @@ export function NudgeInbox() {
   return (
     <div className="nudge-inbox card" role="status">
       <LearnerAvatar a={avatar(first.avatar)} size={44} />
-      <span className="ni-text"><strong dir="auto">{title}</strong><small>{b.nudgeInBody}</small></span>
+      <span className="ni-text"><strong dir="auto">{title}{inbox.length === 1 && <SuperBadge userId={first.fromId} />}</strong><small>{b.nudgeInBody}</small></span>
       <button type="button" className="btn primary small" onClick={() => void markInboxSeen()}>{b.ok}</button>
     </div>
   );

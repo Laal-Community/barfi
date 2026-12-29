@@ -28,6 +28,7 @@ import { useOffline } from "../lib/offline";
 import { useBack } from "../lib/back";
 import { closeOnScroll } from "../lib/dismiss";
 import { tier } from "../lib/haptics";
+import { SuperBadge } from "../components/SuperBadge";
 import { useP } from "../i18n/polish";
 import { MissionPill } from "../components/MissionPill";
 import { BottomNav } from "../nav/BottomNav";
@@ -343,7 +344,7 @@ function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Cour
       {/* The path and the next lesson come first: greeting and missions share one compact row above it; the weekly
           recap (only in its week, dismissible) sits right under that row. */}
       <div className="home-head">
-        <div className="greet compact"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong> <span>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</span>
+        <div className="greet compact"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}<SuperBadge me size={14} /></strong> <span>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</span>
           {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
         <MissionPill onAll={onQuests} className="mobile-quests-pill" />
       </div>

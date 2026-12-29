@@ -53,3 +53,14 @@
 .cert-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .cert-steps li { display: flex; align-items: flex-start; gap: .6rem; line-height: 1.7; }
 .cert-steps b { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--blue-l); color: var(--blue-d); }
+
+/* The certificate's verify link in the share sheet, and "Verify a certificate" on the certificates page. */
+.ms-verify { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 0; font-size: 13px; color: var(--muted, #5a6478); }
+.ms-verify a { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.5px; color: var(--blue, #3b78c2); }
+.verify-entry { margin-top: 18px; padding: 16px; }
+.verify-entry .sub-title { margin: 0 0 4px; }
+.verify-entry .muted { margin: 0 0 10px; font-size: 14px; }
+.ve-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.ve-row input { flex: 1 1 180px; min-width: 0; min-height: 48px; padding: 10px 12px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 16px; text-transform: uppercase; letter-spacing: 0; text-align: left; }
+.ve-row input::placeholder { text-transform: none; }
+.ve-row .btn { flex: none; min-height: 48px; padding-block: 0; }

@@ -126,8 +126,8 @@ export default defineConfig(({ mode }) => ({
         ],
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
-        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html) nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
-        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, DOWNLOAD_PAGE, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
+        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html), nor the public certificate check (public/verify/index.html), nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
+        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, DOWNLOAD_PAGE, "auth/app", "i", "verify", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
       },
     }),
   ],

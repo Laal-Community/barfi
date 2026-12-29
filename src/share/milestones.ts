@@ -63,7 +63,11 @@ export const streakKey = (days: number): MomentKey => `streak:${days}`;
 export const unitKey = (course: string, unitId: string): MomentKey => `unit:${course}:${unitId}`;
 export const trackKey = (key: string): MomentKey => `track:${key}`;
 
-export interface CertRecord { id: string; day: string; name?: string }
+export interface CertRecord {
+  id: string; day: string; name?: string;
+  /** The public verification id the server gave it (lib/certVerify.ts), and the name it was registered with. */
+  verify?: string; verifyName?: string;
+}
 export interface ShareState { seen: string[]; certs: Record<string, CertRecord> }
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void }
 
@@ -116,6 +120,12 @@ export function certFor(key: string, day: string, store: KV = kv(), rand: () => 
   const rec: CertRecord = { id, day };
   write({ ...s, certs: { ...s.certs, [key]: rec } }, store);
   return rec;
+}
+/** Remember the certificate's verification id (and the name it was registered with). */
+export function setCertVerify(key: string, v: { verify: string; verifyName: string }, store: KV = kv()) {
+  const s = readShare(store);
+  if (!s.certs[key]) return;
+  write({ ...s, certs: { ...s.certs, [key]: { ...s.certs[key], ...v } } }, store);
 }
 /** Remember the name the learner put on a certificate. */
 export function setCertName(key: string, name: string, store: KV = kv()) {

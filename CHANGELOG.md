@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- تأیید گواهی‌نامه: هر گواهی‌نامه یک شناسهٔ تأیید ۱۶ حرفی از سرور می‌گیرد (بار اولی که آنلاین نشان داده شود) و روی گواهی‌نامه کد QR و لینک barfiaf.vercel.app/verify/… چاپ می‌شود. صفحهٔ عمومی /verify بدون ورود نشان می‌دهد گواهی‌نامه معتبر، باطل‌شده یا ناموجود است، با نام، دوره و تاریخ، به دری، پښتو و English. در صفحهٔ گواهی‌نامه‌ها می‌شود شناسه را نوشت و بررسی کرد.
+- Certificate verification: every certificate gets a 16-character verification ID from the server (the first time it is shown online) and prints a QR code and the link barfiaf.vercel.app/verify/…; the public /verify page (no sign-in) shows valid, revoked or not found with the name, course and date, in Dari, Pashto and English. The certificates page has a "Verify a certificate" box. One switch (`CERT_VERIFY_FOR` in `src/lib/certVerify.ts`) can limit it to Super later. Needs `supabase/migrations/0023_certificate_verification.sql`.
+- نشان آبی سوپر برفی کنار نام کسانی که سوپر برفی‌شان فعال است، در همه جا: تازه‌ها، لیگ، پروفایل، دوستان، هم‌درس‌ها، روزهای پیاپی با دوست، تبریک‌گویان، دعوت، صفحهٔ تأیید گواهی‌نامه و فهرست‌های ادمین. با تمام شدن سوپر، نشان هم می‌رود.
+- A blue Barfi Super badge beside the name of learners whose Super is active, everywhere a name is shown (feed, league, profiles, friends, study buddies, friend streaks, who congratulated, invites, the certificate page and admin lists); it goes away when Super ends (`src/components/SuperBadge.tsx`).
+
 ### Changed
 - **سئوی صفحهٔ اول**: نام «Barfi | برفی» در عنوان، مانیفست و داده‌های ساختاریافته؛ توضیح تازه، تگ‌های robots و نصب روی آیفون/اندروید، و تصویر پیش‌نمایش تازه.
 - Home page SEO: the name "Barfi | برفی" in the title, manifest (`id`, `categories`), JSON-LD and Open Graph; new description, robots/application-name/Apple web-app tags, og:image type and alt, and a new 1200×630 share card (`public/img/og-card.png`).

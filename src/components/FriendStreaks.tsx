@@ -5,6 +5,7 @@ import { Art } from "./ui";
 import { useX } from "../i18n/extra";
 import { fd } from "../lib/text";
 import { LearnerAvatar } from "./SocialBits";
+import { SuperBadge } from "./SuperBadge";
 import type { AvatarConfig } from "./Avatar";
 import { useFriendStreaks, loadFriendStreaks, respondFriendStreak, endFriendStreak, inviteFriendStreak, type FriendStreakError } from "../lib/friendStreaks";
 import { canStartMore, type FriendStreak } from "../lib/friendStreakRules";
@@ -33,7 +34,7 @@ function FriendStreakRow({ f, onOpen, run }: { f: FriendStreak; onOpen(id: strin
     <li className={`fs-row ${f.status}`}>
       <button type="button" className="fs-who" onClick={() => onOpen(f.friendId)}>
         <LearnerAvatar a={(f.avatar as AvatarConfig | null) ?? null} size={44} />
-        <span className="fs-name" dir="auto">{name}</span>
+        <span className="fs-name" dir="auto">{name}<SuperBadge userId={f.friendId} /></span>
       </button>
       {f.status === "active" ? (
         <>

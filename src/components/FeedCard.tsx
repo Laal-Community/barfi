@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useT, useLang, Art, Icon } from "./ui";
 import { Avatar, type AvatarConfig } from "./Avatar";
+import { SuperBadge } from "./SuperBadge";
 import { achievementById } from "../lib/achievements";
 import { ago, feedIcon, REACTIONS, topReactions, type FeedKind, type FeedMeta, type Reaction, type ReactionState } from "../lib/feed";
 import { isLeague } from "../lib/league";
@@ -63,7 +64,7 @@ export function FeedCard({ post, highlight = false, readOnly = false, onReact, o
   const ref = useRef<HTMLElement>(null);
   const icon = feedIcon(post.kind, post.meta, achievementById(post.meta?.achievement ?? "")?.icon);
   const top = topReactions(post.counts);
-  const who = post.me ? `${post.name} (${t.social.you})` : post.name;
+  const who = <>{post.name}<SuperBadge userId={post.user_id} me={post.me} />{post.me ? ` (${t.social.you})` : ""}</>;
 
   useEffect(() => {
     if (!open) return;

@@ -13,6 +13,7 @@ import { fd } from "../lib/text";
 import { FriendStreaksSection, StartFriendStreak } from "../components/FriendStreaks";
 import { StudyBuddiesSection } from "../components/StudyBuddies";
 import type { FeedPost, Learner, LearnerProfile, SocialProblem, SocialResult } from "../lib/social";
+import { SuperBadge } from "../components/SuperBadge";
 
 const social = () => import("../lib/social");
 
@@ -157,7 +158,7 @@ function LearnerPage({ id, onOpen }: { id: string; onOpen(id: string): void }) {
       <div className="card learner-hero">
         <LearnerAvatar a={p.avatar} size={96} />
         <div className="lh-info">
-          <h1 dir="auto">{p.me ? `${p.name} (${t.social.you})` : p.name}{friend && <em className="friend-tag">{t.social.friendTag}</em>}</h1>
+          <h1 dir="auto">{p.name}<SuperBadge userId={p.id} me={p.me} size={22} />{p.me ? ` (${t.social.you})` : ""}{friend && <em className="friend-tag">{t.social.friendTag}</em>}</h1>
           {p.username && <small dir="ltr">@{p.username}</small>}
           {!p.me && p.followsMe && !friend && <small>{t.social.followsYou}</small>}
           <div className="lh-counts">

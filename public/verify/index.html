@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3b78c2">
+  <title>تأیید گواهی‌نامه · Verify a certificate · Barfi</title>
+  <meta name="description" content="گواهی‌نامه‌های برفی را با شناسهٔ تأیید بررسی کنید. Check a Barfi certificate with its verification ID.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="برفی · Barfi">
+  <meta property="og:title" content="تأیید گواهی‌نامهٔ برفی · Verify a Barfi certificate">
+  <meta property="og:image" content="https://barfiaf.vercel.app/img/og-card.png">
+  <link rel="icon" href="/favicon.ico">
+  <!-- Supabase address and public key (written at build time, src/build/inviteConfig.ts; shared with the invite page). -->
+  <script src="/i/config.js"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, "Segoe UI", Roboto, system-ui, sans-serif;
+      background: #f7f9fc; color: #1d2433; padding: 20px 16px 32px; line-height: 1.6;
+    }
+    main { width: 100%; max-width: 440px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 800; font-size: 18px; white-space: nowrap; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    .langs { display: flex; gap: 4px; }
+    .langs button { font: inherit; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 10px; border: 2px solid #dde4ef; background: #fff; color: #3b4a63; cursor: pointer; min-height: 32px; }
+    .langs button[aria-pressed="true"] { border-color: #3b78c2; background: #3b78c2; color: #fff; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { margin: 0 0 16px; color: #5a6478; font-size: 15px; }
+    .card { background: #fff; border: 2px solid #dde4ef; border-radius: 18px; padding: 18px 16px; margin-bottom: 16px; }
+    .status { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .status .ic { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+    .status .ic svg { width: 26px; height: 26px; }
+    .status strong { font-size: 19px; display: block; }
+    .status small { color: #5a6478; font-size: 14px; }
+    .valid .ic { background: #e3f6e8; color: #23894a; }
+    .valid { border-color: #9fdcb2; }
+    .revoked .ic, .not_found .ic { background: #fde8e6; color: #c0392b; }
+    .revoked, .not_found { border-color: #f2b8b1; }
+    .error .ic { background: #fff3d6; color: #a86b00; }
+    dl { margin: 0; display: grid; gap: 10px; }
+    dl div { border-top: 1px solid #edf1f7; padding-top: 10px; }
+    dt { font-size: 13px; color: #5a6478; }
+    dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+    dd.name { font-size: 19px; font-weight: 900; color: #9b1c22; }
+    dd.name .super-badge { vertical-align: -3px; margin-inline-start: 6px; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1px; direction: ltr; unicode-bidi: isolate; }
+    .super-badge { display: inline-flex; line-height: 0; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; }
+    label { display: block; width: 100%; font-weight: 700; margin-bottom: 4px; }
+    input { flex: 1 1 200px; min-width: 0; font: inherit; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 15px; padding: 11px 10px; border-radius: 12px; border: 2px solid #c9d6ea; background: #fff; color: inherit; direction: ltr; text-align: left; text-transform: uppercase; letter-spacing: 0; }
+    input:focus { outline: 3px solid rgba(59,120,194,.35); border-color: #3b78c2; }
+    .btn { font: inherit; font-size: 16px; font-weight: 800; color: #fff; background: #3b78c2; border: 0; border-radius: 12px; padding: 11px 18px; box-shadow: 0 4px 0 #2c5b94; cursor: pointer; min-height: 44px; }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #2c5b94; }
+    .hint { font-size: 13px; color: #5a6478; margin: 8px 0 0; }
+    .err { color: #c0392b; font-size: 14px; margin: 6px 0 0; width: 100%; }
+    .loading { color: #5a6478; text-align: center; padding: 8px 0; }
+    footer { text-align: center; font-size: 13px; color: #5a6478; margin-top: 18px; }
+    footer a { color: #3b78c2; font-weight: 700; }
+    [hidden] { display: none !important; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #151b26; color: #e8ecf3; }
+      .sub, .status small, dt, .hint, footer, .loading { color: #a9b2c3; }
+      .card, .langs button, input { background: #1d2533; border-color: #2c3647; color: #e8ecf3; }
+      dl div { border-color: #2c3647; }
+      dd.name { color: #ff8f8f; }
+      .valid { border-color: #2f6b45; } .revoked, .not_found { border-color: #7a3a33; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="40" height="40"><span id="brand">برفی · Barfi</span></a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" lang="fa">دری</button>
+        <button type="button" data-lang="ps" lang="ps">پښتو</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+      </div>
+    </header>
+
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+
+    <section class="card" id="result" hidden aria-live="polite">
+      <p class="loading" id="loading"></p>
+      <div id="answer" hidden>
+        <div class="status"><span class="ic" id="icon" aria-hidden="true"></span><span><strong id="statusTitle"></strong><small id="statusSub"></small></span></div>
+        <dl id="facts">
+          <div id="rowName"><dt id="lName"></dt><dd class="name"><bdi id="name"></bdi><span id="badge"></span></dd></div>
+          <div id="rowCourse"><dt id="lCourse"></dt><dd><bdi id="course"></bdi></dd></div>
+          <div id="rowDate"><dt id="lDate"></dt><dd id="date"></dd></div>
+          <div id="rowRevoked" hidden><dt id="lRevoked"></dt><dd id="revoked"></dd></div>
+          <div id="rowNo"><dt id="lNo"></dt><dd class="mono" id="no"></dd></div>
+          <div><dt id="lId"></dt><dd class="mono" id="vid"></dd></div>
+        </dl>
+        <button type="button" class="btn" id="retry" hidden></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="form" novalidate>
+        <label for="input" id="lInput"></label>
+        <input id="input" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" placeholder="XXXX-XXXX-XXXX-XXXX">
+        <button class="btn" id="go" type="submit"></button>
+        <p class="err" id="bad" role="alert" hidden></p>
+      </form>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <footer><span id="foot"></span> · <a href="/" id="home"></a></footer>
+  </main>
+  <script>
+    // Public certificate check (no sign-in): https://barfiaf.vercel.app/verify/<ID> (vercel.json sends every
+    // /verify/… here; the website's service worker lets it through). It asks public.verify_certificate
+    // (supabase/migrations/0023_certificate_verification.sql) with the site's public key and shows valid, revoked or not
+    // found, with the name on the certificate, the course, the day and the printed number. /verify alone (or a wrong ID)
+    // shows the box to type an ID. Text only ever goes in with textContent. Languages: Dari, Pashto, English
+    // (?lang=fa|ps|en, else the browser's language). The blue seal is the app's Super badge (src/components/SuperBadge.tsx;
+    // a test keeps the two shapes equal), shown while the learner has Barfi Super.
+    (function () {
+      var SEAL = "M12 3Q15.6 0.9 17.3 4.7Q21.5 5.1 20.6 9.2Q23.7 12 20.6 14.8Q21.5 18.9 17.3 19.3Q15.6 23.1 12 21Q8.4 23.1 6.7 19.3Q2.5 18.9 3.4 14.8Q0.3 12 3.4 9.2Q2.5 5.1 6.7 4.7Q8.4 0.9 12 3Z";
+      var CHECK = "M7.6 12.3l3 3 5.9-6.2";
+      var ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+      var T = {
+        fa: { dir: "rtl", brand: "برفی · Barfi", title: "تأیید گواهی‌نامه", sub: "ببینید یک گواهی‌نامهٔ برفی واقعی است یا نه.",
+          loading: "در حال بررسی…", valid: "این گواهی‌نامه معتبر است", validSub: "برفی این گواهی‌نامه را صادر کرده است.",
+          revoked: "این گواهی‌نامه باطل شده است", revokedSub: "این گواهی‌نامه دیگر معتبر نیست.",
+          notFound: "گواهی‌نامه‌ای با این شناسه پیدا نشد", notFoundSub: "شناسه را دوباره بررسی کنید؛ ۱۶ حرف و عدد است.",
+          error: "حالا بررسی نشد", errorSub: "انترنت را بررسی کنید و دوباره کوشش کنید.", retry: "دوباره کوشش کن",
+          name: "نام", course: "دوره", date: "تاریخ صدور", revokedOn: "تاریخ باطل شدن", no: "شمارهٔ گواهی‌نامه", id: "شناسهٔ تأیید",
+          input: "شناسهٔ تأیید را بنویسید", go: "بررسی", bad: "شناسه باید ۱۶ حرف و عدد باشد، مثل K7QM-3XRT-9PWD-HB2F.",
+          hint: "شناسهٔ تأیید پایین گواهی‌نامه کنار کد QR نوشته شده است.", foot: "گواهی‌نامه‌های برفی · Laal Community", home: "رفتن به برفی",
+          badge: "سوپر برفی", badgeTip: "عضو سوپر برفی",
+          months: ["جنوری", "فبروری", "مارچ", "اپریل", "می", "جون", "جولای", "اگست", "سپتمبر", "اکتوبر", "نومبر", "دسمبر"] },
+        ps: { dir: "rtl", brand: "برفي · Barfi", title: "د سند تایید", sub: "وګورئ چې د برفي یو سند ریښتینی دی که نه.",
+          loading: "کتل کېږي…", valid: "دا سند معتبر دی", validSub: "دا سند برفي ورکړی دی.",
+          revoked: "دا سند لغوه شوی", revokedSub: "دا سند نور معتبر نه دی.",
+          notFound: "په دې پېژند هېڅ سند ونه موندل شو", notFoundSub: "پېژند بیا وګورئ؛ ۱۶ توري او شمېرې دي.",
+          error: "اوس ونه کتل شو", errorSub: "انټرنټ وګورئ او بیا هڅه وکړئ.", retry: "بیا هڅه وکړه",
+          name: "نوم", course: "کورس", date: "د ورکولو نېټه", revokedOn: "د لغوه کېدو نېټه", no: "د سند شمېره", id: "د تایید پېژند",
+          input: "د تایید پېژند ولیکئ", go: "وګوره", bad: "پېژند باید ۱۶ توري او شمېرې وي، لکه K7QM-3XRT-9PWD-HB2F.",
+          hint: "د تایید پېژند د سند لاندې د QR کوډ تر څنګ لیکل شوی.", foot: "د برفي سندونه · Laal Community", home: "برفي ته ورشه",
+          badge: "سوپر برفي", badgeTip: "د سوپر برفي غړی",
+          months: ["جنوري", "فبروري", "مارچ", "اپرېل", "مۍ", "جون", "جولای", "اګست", "سپتمبر", "اکتوبر", "نومبر", "ډسمبر"] },
+        en: { dir: "ltr", brand: "Barfi", title: "Verify a certificate", sub: "Check that a Barfi certificate is real.",
+          loading: "Checking…", valid: "This certificate is valid", validSub: "It was issued by Barfi.",
+          revoked: "This certificate was revoked", revokedSub: "It is no longer valid.",
+          notFound: "No certificate has this ID", notFoundSub: "Check the ID again: it has 16 letters and numbers.",
+          error: "Couldn't check right now", errorSub: "Check your internet connection and try again.", retry: "Try again",
+          name: "Name", course: "Course", date: "Date issued", revokedOn: "Revoked on", no: "Certificate number", id: "Verification ID",
+          input: "Enter the verification ID", go: "Verify", bad: "The ID has 16 letters and numbers, like K7QM-3XRT-9PWD-HB2F.",
+          hint: "The verification ID is printed at the bottom of the certificate, next to the QR code.", foot: "Barfi certificates · Laal Community", home: "Go to Barfi",
+          badge: "Barfi Super", badgeTip: "Barfi Super member",
+          months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }
+      };
+      var $ = function (id) { return document.getElementById(id); };
+      var DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+      var local = function (s, lang) { return lang === "en" ? String(s) : String(s).replace(/\d/g, function (d) { return DIGITS[+d]; }); };
+      var latin = function (s) { return String(s).replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); }).replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }); };
+      /** The 16 characters of an ID typed any way (dashes, spaces, lower case, a pasted link), or null. */
+      var norm = function (s) {
+        var c = latin(String(s || "")).replace(/^.*\/verify\//i, "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+        return new RegExp("^[" + ALPHABET + "]{16}$").test(c) ? c : null;
+      };
+      var pretty = function (k) { return k.match(/.{4}/g).join("-"); };
+      var dateText = function (iso, lang) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+        if (!m) return "";
+        var t = T[lang], d = +m[3], mo = t.months[+m[2] - 1], y = m[1];
+        return lang === "en" ? mo + " " + d + ", " + y : local(d, lang) + " " + mo + " " + local(y, lang);
+      };
+
+      var params = new URLSearchParams(location.search);
+      var pick = function () {
+        var q = params.get("lang");
+        if (q && T[q]) return q;
+        var n = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+        return n.indexOf("ps") === 0 ? "ps" : n.indexOf("en") === 0 ? "en" : "fa";
+      };
+      var lang = pick();
+      var raw = (location.pathname.match(/\/verify\/([^/?#]+)\/?$/) || [])[1];
+      var id = raw ? norm(decodeURIComponent(raw)) : null;
+      var answer = null; // the server's last answer, or "error"
+
+      function badge() {
+        var ns = "http://www.w3.org/2000/svg", t = T[lang];
+        var wrap = document.createElement("span");
+        wrap.className = "super-badge"; wrap.setAttribute("role", "img"); wrap.setAttribute("aria-label", t.badge); wrap.title = t.badgeTip;
+        var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "22"); svg.setAttribute("height", "22"); svg.setAttribute("aria-hidden", "true");
+        var a = document.createElementNS(ns, "path"); a.setAttribute("d", SEAL); a.setAttribute("fill", "#1d8cf0");
+        var b = document.createElementNS(ns, "path"); b.setAttribute("d", CHECK); b.setAttribute("fill", "none"); b.setAttribute("stroke", "#fff"); b.setAttribute("stroke-width", "2.4"); b.setAttribute("stroke-linecap", "round"); b.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(a); svg.appendChild(b); wrap.appendChild(svg);
+        return wrap;
+      }
+      var ICONS = {
+        valid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8M12 18v.5"/></svg>'
+      };
+
+      function render() {
+        var t = T[lang];
+        document.documentElement.lang = lang; document.documentElement.dir = t.dir;
+        document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+        $("brand").textContent = t.brand; $("title").textContent = t.title; $("sub").textContent = t.sub;
+        $("lInput").textContent = t.input; $("go").textContent = t.go; $("hint").textContent = t.hint; $("bad").textContent = t.bad;
+        $("foot").textContent = t.foot; $("home").textContent = t.home; $("loading").textContent = t.loading; $("retry").textContent = t.retry;
+        $("lName").textContent = t.name; $("lCourse").textContent = t.course; $("lDate").textContent = t.date; $("lRevoked").textContent = t.revokedOn;
+        $("lNo").textContent = t.no; $("lId").textContent = t.id;
+        if (!raw) { $("result").hidden = true; return; }
+        $("result").hidden = false;
+        $("loading").hidden = answer !== null; $("answer").hidden = answer === null;
+        if (answer === null) return;
+        var st = answer === "error" ? "error" : !id ? "not_found" : answer.status === "valid" || answer.status === "revoked" ? answer.status : "not_found";
+        $("result").className = "card " + st;
+        $("icon").innerHTML = st === "valid" ? ICONS.valid : st === "error" ? ICONS.error : ICONS.bad;
+        $("statusTitle").textContent = st === "valid" ? t.valid : st === "revoked" ? t.revoked : st === "error" ? t.error : t.notFound;
+        $("statusSub").textContent = st === "valid" ? t.validSub : st === "revoked" ? t.revokedSub : st === "error" ? t.errorSub : t.notFoundSub;
+        var has = st === "valid" || st === "revoked";
+        $("rowName").hidden = $("rowCourse").hidden = $("rowDate").hidden = !has;
+        $("rowNo").hidden = !(has && answer.cert_no);
+        $("rowRevoked").hidden = !(st === "revoked" && answer.revoked_on);
+        $("retry").hidden = st !== "error";
+        $("vid").textContent = id ? pretty(id) : String(decodeURIComponent(raw)).slice(0, 40);
+        $("badge").textContent = "";
+        if (has) {
+          var names = answer.names || {};
+          $("name").textContent = answer.name || "";
+          if (answer.super === true && st === "valid") $("badge").appendChild(badge());
+          $("course").textContent = names[lang] || names.en || names.fa || answer.track || "";
+          $("date").textContent = dateText(answer.issued_on, lang);
+          $("revoked").textContent = dateText(answer.revoked_on, lang);
+          $("no").textContent = answer.cert_no || "";
+        }
+      }
+
+      function check() {
+        answer = null; render();
+        var cfg = window.BARFI_INVITE_CFG;
+        if (!id) { answer = { status: "not_found" }; render(); return; }
+        if (!cfg || !cfg.url || !cfg.key) { answer = "error"; render(); return; }
+        fetch(cfg.url + "/rest/v1/rpc/verify_certificate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + cfg.key },
+          body: JSON.stringify({ p_id: id })
+        }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+          .then(function (j) { answer = j && typeof j === "object" ? j : "error"; render(); })
+          .catch(function () { answer = "error"; render(); });
+      }
+
+      document.querySelectorAll(".langs button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          lang = b.getAttribute("data-lang");
+          try { var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u.pathname + u.search); } catch (e) { /* old browser */ }
+          render();
+        });
+      });
+      $("retry").addEventListener("click", check);
+      if (id) $("input").value = pretty(id);
+      $("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var k = norm($("input").value);
+        $("bad").hidden = !!k;
+        if (!k) return;
+        location.assign("/verify/" + pretty(k) + (lang !== "fa" ? "?lang=" + lang : ""));
+      });
+      render();
+      if (raw) check();
+      window.BARFI_VERIFY = { norm: norm, pretty: pretty, dateText: dateText };
+    })();
+  </script>
+</body>
+</html>

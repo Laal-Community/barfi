@@ -10,6 +10,7 @@ import {
 } from "../../lib/adminUsers";
 import { Pick } from "./controls";
 import { useWidth } from "./useWidth";
+import { SuperBadge } from "../../components/SuperBadge";
 
 type X = ExtraText["admin"];
 const PAGE = 25;
@@ -140,7 +141,7 @@ function AllUsers({ rows, x, locale, providers }: Props) {
             <tbody>
               {slice.map((u) => (
                 <tr key={u.id}>
-                  <td><div className="adm-name"><b>{nameOf(u)}</b>{u.username && u.display_name.trim() && <small dir="ltr">@{u.username}</small>}</div></td>
+                  <td><div className="adm-name"><b>{nameOf(u)}<SuperBadge userId={u.id} /></b>{u.username && u.display_name.trim() && <small dir="ltr">@{u.username}</small>}</div></td>
                   <td className="adm-mail" dir="ltr" title={u.email ?? ""}>{u.email ?? "—"}<small> · {u.provider}</small></td>
                   <td>{plan(u)}</td>
                   <td>{fd(u.level)}</td><td>{fd(u.total_xp)}</td><td>{fd(u.streak)}</td>
@@ -173,7 +174,7 @@ const UserCard = memo(function UserCard({ u, x, plan, date }: { u: AdminUser; x:
       <div className="adm-user-head">
         <span className="adm-avatar" aria-hidden="true">{(nameOf(u).replace(/^@/, "")[0] ?? "?").toUpperCase()}</span>
         <div className="adm-user-id">
-          <b className="admin-user-name" dir="auto">{nameOf(u)}</b>
+          <b className="admin-user-name" dir="auto">{nameOf(u)}<SuperBadge userId={u.id} /></b>
           {u.username && u.display_name.trim() && <small dir="ltr">@{u.username}</small>}
         </div>
         {plan}
