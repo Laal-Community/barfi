@@ -1,5 +1,5 @@
 // Vite plugin for the public legal pages and the Google Search Console verification tag.
-//   * /privacy and /terms are written as static HTML (privacy/index.html, terms/index.html) at build time, and served
+//   * /privacy, /terms, /refund and /cookies are written as static HTML (privacy/index.html, terms/index.html) at build time, and served
 //     by the dev and preview servers, so anyone (and Google's crawler) can read them without signing in or running JS.
 //   * The home page gets <meta name="google-site-verification"> from VITE_GOOGLE_SITE_VERIFICATION or
 //     NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION, when set, in addition to the token hardcoded in index.html.
@@ -8,9 +8,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { Plugin, Connect } from "vite";
 import { renderLegalPage } from "./render.ts";
-import type { LegalDocId } from "./content.ts";
+import { LEGAL_DOC_IDS, type LegalDocId } from "./content.ts";
 
-export const LEGAL_PAGES: LegalDocId[] = ["privacy", "terms"];
+export const LEGAL_PAGES: LegalDocId[] = LEGAL_DOC_IDS;
 export const SITE_VERIFICATION_ENV = ["VITE_GOOGLE_SITE_VERIFICATION", "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"] as const;
 
 /** The verification token from the environment, if any (only characters Google tokens use, so it is safe in HTML). */

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { CONTACT_EMAIL, EFFECTIVE_DATE, LEGAL_DOCS, LEGAL_LANGS, PRIVACY } from "./content";
+import { readdirSync } from "node:fs";
+import { COOKIES, CONTACT_EMAIL, EFFECTIVE_DATE, LEGAL_DOC_IDS, LEGAL_DOCS, LEGAL_LANGS, PRIVACY, REFUND, TERMS } from "./content";
+import { STATIC_PAGES } from "../lib/staticPageGuard";
 import { linkify, renderLegalPage } from "./render";
 import { injectSiteVerification, siteVerificationToken } from "./plugin";
 
@@ -21,13 +23,13 @@ describe("legal pages", () => {
   });
 
   it("renders complete static pages with the contact email and effective date", () => {
-    for (const id of ["privacy", "terms"] as const) {
+    for (const id of LEGAL_DOC_IDS) {
       const html = renderLegalPage(id, { base: "/" });
       expect(html.startsWith("<!doctype html>")).toBe(true);
       expect(html).toContain(`mailto:${CONTACT_EMAIL}`);
       expect(html).toContain(EFFECTIVE_DATE);
       for (const l of LEGAL_LANGS) expect(html).toContain(`<article id="${l}" lang="${l}"`);
-      expect(html).toContain(`href="/${id === "privacy" ? "terms" : "privacy"}#en"`);
+      for (const other of LEGAL_DOC_IDS.filter((d) => d !== id)) expect(html).toContain(`href="/${other}#en"`);
       expect(html).not.toMatch(/<script/i);
     }
   });
@@ -47,6 +49,41 @@ describe("legal pages", () => {
   it("links emails and URLs, escaping everything else", () => {
     expect(linkify("Mail a@b.co <now>.")).toBe('Mail <a href="mailto:a@b.co" dir="ltr">a@b.co</a> &lt;now&gt;.');
     expect(linkify("See https://example.com/x.")).toBe('See <a href="https://example.com/x" dir="ltr">https://example.com/x</a>.');
+  });
+});
+
+describe("launch checklist pages", () => {
+  const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as { rewrites: { source: string; destination: string }[] };
+  it("every legal page is served as its own static page and never as the app", () => {
+    for (const id of LEGAL_DOC_IDS) {
+      expect(vercel.rewrites).toContainEqual({ source: `/${id}`, destination: `/${id}/index.html` });
+      expect(STATIC_PAGES as readonly string[]).toContain(id);
+    }
+  });
+  it("the refund policy says plainly that learning is free, nothing renews and there are no hidden fees", () => {
+    const en = JSON.stringify(REFUND.en);
+    expect(en).toMatch(/Learning in Barfi is free/);
+    expect(en).toMatch(/does not renew/);
+    expect(en).toMatch(/no hidden fees/);
+    expect(JSON.stringify(TERMS.en)).toMatch(/no hidden fees/);
+  });
+  it("the cookie policy and privacy policy say analytics loads only with consent, and name the real storage keys", () => {
+    const c = JSON.stringify(COOKIES.en), p = JSON.stringify(PRIVACY.en);
+    for (const key of ["barfi-progress", "barfi-auth", "barfi-consent", "_ga"]) expect(c).toContain(key);
+    expect(c).toMatch(/only if you choose \\"Allow\\"/);
+    expect(p).toMatch(/only if you allow it/);
+  });
+  it("the privacy policy names the in-app deletion, the tutor's AI services and the age question", () => {
+    const p = JSON.stringify(PRIVACY.en);
+    expect(p).toContain("Delete my account and data");
+    for (const name of ["Groq", "Cloudflare Workers AI", "Gonka", "Google Gemini", "ElevenLabs", "WhatsApp"]) expect(p).toContain(name);
+    expect(p).toMatch(/age group/);
+  });
+  it("never names a business address or registration the repo does not have", () => {
+    for (const id of LEGAL_DOC_IDS) for (const l of LEGAL_LANGS) expect(JSON.stringify(LEGAL_DOCS[id][l])).not.toMatch(/registration number|registered office|\bVAT\b/);
+  });
+  it("the migration for in-app deletion exists", () => {
+    expect(readdirSync("supabase/migrations")).toContain("0022_delete_my_account.sql");
   });
 });
 

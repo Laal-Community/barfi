@@ -1,6 +1,6 @@
 // Renders a legal document (src/legal/content.ts) to a complete static HTML page: English first, then Dari and Pashto.
 // Used at build time by src/legal/plugin.ts; nothing here runs in the browser.
-import { CONTACT_EMAIL, LEGAL_CHROME, LEGAL_DOCS, LEGAL_LANGS, SITE_URL, type LegalDocId, type LegalSection, type LegalVersion } from "./content.ts";
+import { CONTACT_EMAIL, LEGAL_CHROME, LEGAL_DOC_IDS, LEGAL_DOCS, LEGAL_LANGS, SITE_URL, type LegalDocId, type LegalSection, type LegalVersion } from "./content.ts";
 
 export interface RenderOptions {
   /** The app's base path ("/" on Vercel, "/barfi/" on GitHub Pages). */
@@ -35,21 +35,27 @@ ${v.sections.map(section).join("\n")}
 </article>`;
 }
 
+const DESCRIPTIONS: Record<LegalDocId, string> = {
+  privacy: "How Barfi, the free app for learning programming, English, German and Turkish in Dari and Pashto, collects, uses and protects your information, including Google user data.",
+  terms: "The terms for using Barfi, the free app for learning programming, English, German and Turkish in Dari and Pashto.",
+  refund: "Barfi's refund policy: learning is free; what you can pay for, when we refund, and how to ask.",
+  cookies: "Barfi's cookie policy: the essential storage the app uses, and Google Analytics only if you allow it.",
+};
+
 export function renderLegalPage(id: LegalDocId, opts: RenderOptions): string {
   const doc = LEGAL_DOCS[id];
-  const other: LegalDocId = id === "privacy" ? "terms" : "privacy";
   const base = opts.base.endsWith("/") ? opts.base : `${opts.base}/`;
   const en = doc.en, chrome = LEGAL_CHROME.en;
   const title = `${en.title} · برفی Barfi`;
-  const description = id === "privacy"
-    ? "How Barfi, the free app for learning programming, English, German and Turkish in Dari and Pashto, collects, uses and protects your information, including Google user data."
-    : "The terms for using Barfi, the free app for learning programming, English, German and Turkish in Dari and Pashto.";
+  const description = DESCRIPTIONS[id];
   const fontFaces = [
     opts.fonts?.arabic && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.arabic}) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}`,
     opts.fonts?.latin && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.latin}) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}`,
   ].filter(Boolean).join("");
   const langLinks = LEGAL_LANGS.map((l) => `<a href="#${l}" lang="${l}">${escapeHtml(doc[l].langName)}</a>`).join("");
-  const otherLinks = LEGAL_LANGS.map((l) => `<a href="${base}${other}#${l}" lang="${l}" dir="${doc[l].dir}">${escapeHtml(LEGAL_CHROME[l][other])}</a>`).join(" · ");
+  // Every other legal page, in each language (English first).
+  const otherLinks = LEGAL_DOC_IDS.filter((d) => d !== id).map((other) =>
+    LEGAL_LANGS.map((l) => `<a href="${base}${other}#${l}" lang="${l}" dir="${doc[l].dir}">${escapeHtml(LEGAL_CHROME[l][other])}</a>`).join(" · ")).join("</p>\n<p>");
 
   return `<!doctype html>
 <html lang="en" dir="ltr">

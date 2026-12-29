@@ -12,6 +12,7 @@ import "./art.css";
 import "./polish.css";
 import "./tokens.css";
 import "./visual.css";
+import "./compliance.css"; // launch checklist: contrast, keyboard focus, cookie notice, delete account (last on purpose)
 import App from "./App";
 import { Toasts } from "./components/Celebrate";
 import { UpdatePrompt } from "./components/UpdatePrompt";

@@ -3,6 +3,7 @@ import { useT, Art } from "./ui";
 import { isNative } from "../lib/platform";
 import { useBack } from "../lib/back";
 import { INSTALLED_KEY } from "../lib/installPrompt";
+import { useEscape } from "../lib/escape";
 
 interface BeforeInstallPromptEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 let deferred: BeforeInstallPromptEvent | null = null;
@@ -28,6 +29,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
   const t = useT();
   const { installed, canPrompt } = useInstallState();
   const [help, setHelp] = useState(false);
+  useEscape(help, () => setHelp(false));
   useBack(help, () => setHelp(false));
   // The Android app is already installed: nothing to offer.
   if (isNative()) return null;
@@ -47,9 +49,9 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
         : <button className="btn primary install-btn" onClick={go}><Art name="install" className="art-lead" />{t.install}</button>}
       {help && (
         <div className="modal" onClick={() => setHelp(false)}>
-          <div className="modal-card install-help" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-card install-help" role="dialog" aria-modal="true" aria-labelledby="install-help-title" onClick={(e) => e.stopPropagation()}>
             <span className="install-big"><Art name="install" /></span>
-            <h3>{t.installTitle}</h3><p>{t.installSub}</p>
+            <h3 id="install-help-title">{t.installTitle}</h3><p>{t.installSub}</p>
             <ol>
               {ios ? <li>{t.installIos}</li> : <li>{t.installAndroid}</li>}
               {ios ? <li>{t.installAndroid}</li> : <li>{t.installIos}</li>}

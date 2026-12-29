@@ -15,6 +15,7 @@ import { haptic } from "../lib/haptics";
 import { useBuddies, loadMyCode, loadBuddies, nudgeBuddy, previewInvite, acceptInvite, loadInbox, markInboxSeen, claimReferral, takeReferralRewards, type Buddy, type Inviter } from "../lib/buddies";
 import { inviteLink, parseInviteCode, pendingInvite, clearPendingInvite, invitePopupSeen, markInvitePopupSeen, shouldShowInvitePopup, loadNudgeLog, recordNudge, nudgeState, type NudgeLog } from "../lib/invite";
 import "../buddies.css";
+import { useEscape } from "../lib/escape";
 
 const avatar = (a: unknown) => (a as AvatarConfig | null) ?? null;
 
@@ -135,6 +136,7 @@ export function AcceptSheet({ code, onClose, auto = false }: { code: string; onC
     if (e) setErr(b.acceptErrors[e]); else { setDone(true); haptic.tap(); }
   };
   const close = () => onClose(done);
+  useEscape(true, close);
   const name = who && typeof who === "object" ? who.name : "";
   const problem = who === "invalid" ? b.acceptErrors.invalid : who === "error" ? b.acceptErrors.error : who && typeof who === "object" && who.isMe ? b.acceptErrors.self : null;
   return (
@@ -200,6 +202,7 @@ export function BuddyLayer() {
 /** The invite sheet: once at level 2 (`again` unset), and any time from the profile's Invite friends card (`again`). */
 export function InvitePopup({ code, onClose, again = false }: { code: string; onClose(): void; again?: boolean }) {
   const b = useBT();
+  useEscape(true, onClose);
   return (
     <div className="modal sheet-modal" onClick={onClose}>
       <section className="modal-card buddy-sheet invite-popup" role="dialog" aria-modal="true" aria-labelledby="invite-popup-title" onClick={(e) => e.stopPropagation()}>

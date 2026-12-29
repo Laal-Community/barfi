@@ -11,6 +11,10 @@ import { useBack } from "../lib/back";
 import { startGuest, useGuest } from "../lib/guest";
 import { useStore } from "../store";
 import { useGuestT } from "../i18n/guest";
+import { DeleteAccountButton } from "../compliance/DeleteAccount";
+import { useEscape } from "../lib/escape";
+import { useComplianceT } from "../i18n/compliance";
+import { legalHref, openLegalLink } from "../lib/legalLinks";
 
 // Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate), except
 // offline: then the app opens as a guest (lib/guest) and the sheet is offered once back online (GuestPrompt).
@@ -33,6 +37,7 @@ export function AccountSection() {
             <p className="account-who"><Art name="cloud" className="art-lead" />{t.signedInAs(user.email)}</p>
             {t.syncStatus[status] && <p className={`account-status ${status}`} role="status">{t.syncStatus[status]}</p>}
             <button className="btn ghost small" disabled={busy} onClick={async () => { setBusy(true); try { await (await sync()).signOut(); } finally { setBusy(false); } }}>{t.signOut}</button>
+            <DeleteAccountButton />
             <LegalLinks />
           </>
         ) : (
@@ -61,11 +66,13 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
   /** A title, text and close button of its own (the sheet offered to a guest back online). */
   intro?: { title: string; body: string; later: string };
 }) {
-  const t = useT();
+  const t = useT(), lang = useLang(), c = useComplianceT();
   const [mode, setMode] = useState<Mode>(initial);
+  const [agree, setAgree] = useState(false);
   // The sign-in gate opens on a welcome screen (Google / email pills over the mountains); the email form is one tap in.
   const [welcome, setWelcome] = useState(required && initial === "signIn" && !intro);
   useBack(!required, onClose);
+  useEscape(!required, onClose);
   useBack(required && (mode === "signUp" || mode === "reset"), () => setMode("signIn"));
   useBack(required && !welcome && mode === "signIn", () => { setWelcome(true); setMsg(null); });
   const [email, setEmail] = useState("");
@@ -97,6 +104,7 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (busy) return;
+    if (mode === "signUp" && !agree) return; // the box is required (and unticked by default)
     setBusy(true); setMsg(null);
     try {
       const s = await sync();
@@ -147,8 +155,15 @@ export function AccountSheet({ initial = "signIn", onClose, required = false, in
               autoComplete={mode === "signIn" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
         )}
+        {mode === "signUp" && (
+          <label className="check-line signup-agree">
+            <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <span>{c.agreeBefore} <a href={legalHref("terms", lang)} onClick={openLegalLink}>{t.termsOfService}</a> {c.agreeAnd} <a href={legalHref("privacy", lang)} onClick={openLegalLink}>{t.privacyPolicy}</a>{/^[.،]/.test(c.agreeAfter) ? "" : " "}{c.agreeAfter} {c.agreeAge}</span>
+          </label>
+        )}
+        {mode === "signIn" && <p className="legal-notice">{c.gateNotice}</p>}
         {msg && <p className={`account-msg ${msg.ok ? "ok" : "bad"}`} role={msg.ok ? "status" : "alert"}>{msg.text}</p>}
-        <button className="btn primary" disabled={busy}>{action}</button>
+        <button className="btn primary" disabled={busy || (mode === "signUp" && !agree)}>{action}</button>
         {mode === "signIn" && <>
           <button type="button" className="link-btn" onClick={() => go("reset")}>{t.forgotPassword}</button>
           <button type="button" className="link-btn" onClick={() => go("signUp")}>{t.noAccount}</button>
@@ -206,7 +221,7 @@ function GateBarfi() {
 function WelcomeGate({ busy, msg, onGoogle, onGoogleToken, onEmail }: {
   busy: boolean; msg: { ok: boolean; text: string } | null; onGoogle(): void; onGoogleToken(c: GoogleCredential): void; onEmail(): void;
 }) {
-  const t = useT(), lang = useLang(), g = useGuestT();
+  const t = useT(), lang = useLang(), g = useGuestT(), c = useComplianceT();
   // Its entrance waits for the launch splash to start fading (html.sp-gone, src/splash/splash.ts); never forever.
   useEffect(() => {
     const id = setTimeout(() => document.documentElement.classList.add("sp-gone"), 12_000);
@@ -227,6 +242,7 @@ function WelcomeGate({ busy, msg, onGoogle, onGoogleToken, onEmail }: {
           <button type="button" className="mg-pill mg-pill-dark" disabled={busy} onClick={onEmail}>{t.continueEmail}</button>
           <button type="button" className="btn ghost small mg-guest" disabled={busy} onClick={() => startGuest(useStore.getState())}>{g.continueGuest}</button>
         </div>
+        <p className="legal-notice mg-notice">{c.gateNotice}</p>
         <LegalLinks className="mg-legal" />
       </div>
     </main>

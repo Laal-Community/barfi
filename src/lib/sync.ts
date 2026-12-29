@@ -327,3 +327,44 @@ export async function signOut() {
   if (dirty && userId) await push();
   await (await client()).auth.signOut();
 }
+
+export type DeleteAccountResult = { ok: true } | { ok: false; problem: "missing" | "admin" | "network" | "other" };
+
+/**
+ * Delete the signed-in learner's account and everything saved with it (public.delete_my_account, migration 0022),
+ * then sign out and erase this device's copy too. Nothing is saved to the cloud on the way out.
+ * "missing": the server does not have the function yet (0022 not run) — the app points to the support email instead.
+ */
+export async function deleteMyAccount(): Promise<DeleteAccountResult> {
+  if (!online()) return { ok: false, problem: "network" };
+  let sb;
+  try { sb = await client(); } catch { return { ok: false, problem: "other" }; }
+  // Stop every pending save first: the account is going away.
+  dirty = false; clearTimeout(timer);
+  try {
+    const { error } = await sb.rpc("delete_my_account");
+    if (error) {
+      if (missingFunction(error)) return { ok: false, problem: "missing" };
+      if ((error as { code?: string }).code === "P0001") return { ok: false, problem: "admin" };
+      return { ok: false, problem: online() ? "other" : "network" };
+    }
+  } catch { return { ok: false, problem: online() ? "other" : "network" }; }
+  userId = null; savedSig = null; dirty = false;
+  try { await sb.auth.signOut({ scope: "local" }); } catch { /* the session is gone with the account anyway */ }
+  eraseDeviceData();
+  return { ok: true };
+}
+
+/** Forget this device's copy of Barfi's data: progress, the tutor's saved results, and small markers. */
+export function eraseDeviceData(): void {
+  try { useStore.getState().reset(); useStore.setState({ profile: null, language: null, paid: noPaid(), superUntil: 0 }); } catch { /* ignore */ }
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      // The cookie/analytics choice is about this device, not the account: it stays.
+      if (k && (k.startsWith("barfi-") || k.startsWith("programming-fundamentals") || k === "pf-language") && k !== "barfi-consent") keys.push(k);
+    }
+    for (const k of keys) localStorage.removeItem(k);
+  } catch { /* storage may be unavailable */ }
+}

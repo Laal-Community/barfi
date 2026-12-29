@@ -1,17 +1,21 @@
-// Barfi's Privacy Policy and Terms of Service, in English, Dari and Pashto.
+// Barfi's Privacy Policy, Terms of Service, Refund Policy and Cookie Policy, in English, Dari and Pashto.
 // These texts are rendered to static HTML at build time (src/legal/plugin.ts) and served at /privacy and /terms,
-// so they can be read without signing in and without JavaScript (Google's OAuth verification crawls them).
+// (and /refund, /cookies), so they can be read without signing in and without JavaScript (Google's OAuth verification crawls them).
 // Keep them true to the code: when what Barfi stores or who it shares data with changes, update these texts,
 // bump EFFECTIVE_DATE, and note the change in CHANGELOG.md. The English version is the governing one.
 
-export const EFFECTIVE_DATE = "2026-12-27";
+export const EFFECTIVE_DATE = "2026-12-28";
 export const CONTACT_EMAIL = "barfi.support@gmail.com";
 export const SITE_URL = "https://barfiaf.vercel.app";
+/** Who runs Barfi (launch checklist, business details): the owner and the community, as the owner gave them. No street
+ *  address or company registration is published, because none has been given; add them here if Barfi gets one. */
+export const OPERATOR = "Wali Mohammad Minanak";
 export const GOOGLE_USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
 export const GOOGLE_PERMISSIONS = "https://myaccount.google.com/permissions";
 
 export type LegalLang = "en" | "fa" | "ps";
-export type LegalDocId = "privacy" | "terms";
+export type LegalDocId = "privacy" | "terms" | "refund" | "cookies";
+export const LEGAL_DOC_IDS: LegalDocId[] = ["privacy", "terms", "refund", "cookies"];
 export const LEGAL_LANGS: LegalLang[] = ["en", "fa", "ps"];
 
 export interface LegalSection {
@@ -37,11 +41,11 @@ export interface LegalVersion {
 export type LegalDoc = Record<LegalLang, LegalVersion>;
 
 /** Words the page frame needs (links between the pages and back to the app). */
-export const LEGAL_CHROME: Record<LegalLang, { privacy: string; terms: string; backToApp: string; languages: string; governing: string; contact: string }> = {
-  en: { privacy: "Privacy Policy", terms: "Terms of Service", backToApp: "Open Barfi", languages: "Read in", governing: "", contact: "Contact" },
-  fa: { privacy: "پالیسی حریم خصوصی", terms: "شرایط استفاده", backToApp: "باز کردن برفی", languages: "خواندن به",
+export const LEGAL_CHROME: Record<LegalLang, Record<LegalDocId, string> & { backToApp: string; languages: string; governing: string; contact: string }> = {
+  en: { privacy: "Privacy Policy", terms: "Terms of Service", refund: "Refund Policy", cookies: "Cookie Policy", backToApp: "Open Barfi", languages: "Read in", governing: "", contact: "Contact" },
+  fa: { privacy: "پالیسی حریم خصوصی", terms: "شرایط استفاده", refund: "پالیسی بازپرداخت", cookies: "پالیسی کوکی", backToApp: "باز کردن برفی", languages: "خواندن به",
     governing: "این ترجمهٔ دری است. اگر میان این متن و نسخهٔ انگلیسی تفاوتی باشد، نسخهٔ انگلیسی معتبر است.", contact: "تماس" },
-  ps: { privacy: "د محرمیت تګلاره", terms: "د کارونې شرطونه", backToApp: "برفي پرانیزئ", languages: "په دې ژبه یې ولولئ",
+  ps: { privacy: "د محرمیت تګلاره", terms: "د کارونې شرطونه", refund: "د پیسو د بېرته ورکولو تګلاره", cookies: "د کوکیز تګلاره", backToApp: "برفي پرانیزئ", languages: "په دې ژبه یې ولولئ",
     governing: "دا پښتو ژباړه ده. که د دې متن او انګلیسي نسخې ترمنځ توپیر وي، انګلیسي نسخه معتبره ده.", contact: "اړیکه" },
 };
 
@@ -61,9 +65,9 @@ export const PRIVACY: LegalDoc = {
         heading: "1. The short version",
         list: [
           "We collect only what Barfi needs to work: your account (email, and your basic Google profile if you sign in with Google), the learner profile you create, and your learning progress.",
-          "We do not show ads and we never sell your information. We use Google Analytics only to count which screens of Barfi are opened (no names, emails or anything you type), with IP addresses anonymised.",
+          "We do not show ads and we never sell your information. Only if you allow it, we use Google Analytics to count which screens of Barfi are opened (no names, emails or anything you type), with IP addresses anonymised.",
           "Google user data is used only to sign you in, and is handled in line with the Google API Services User Data Policy, including its Limited Use requirements.",
-          `You can ask us to delete your account and data at any time by writing to ${CONTACT_EMAIL}.`,
+          `You can delete your account and data yourself at any time in the app (Profile → Account → Delete my account and data), or by writing to ${CONTACT_EMAIL}.`,
         ],
       },
       {
@@ -75,12 +79,16 @@ export const PRIVACY: LegalDoc = {
           "Learner profile: the display name you type, the avatar you build, the answers you give during setup (your level, why you are learning and your daily goal), and your chosen language and course.",
           "Learning progress: completed lessons, XP, levels, daily XP, streaks and streak freezes, mistakes saved for review, quests, achievements, gems and shop items, and app settings (such as sound, theme and reminders). This is stored on your device and saved to your account as one record so it follows you across devices.",
           "Leagues and public profile: your display name, avatar, level, total XP, weekly XP and league are shown to other signed-in learners on the leaderboard.",
+          "Age group: during setup Barfi asks which age group you are in (under 13, 13 to 15, or 16 or older) and, for learners under 13, records that a parent or guardian agreed. It never asks for your exact age or birthday. This is saved with your progress.",
+          "Barfi tutor (text chat and voice calls with Barfi) and the AI teacher: what you type or say to them, and your display name, are sent through our server to an AI service to write the reply (see section 6). Barfi does not save the conversation: text chats stay only on your device. After a call Barfi saves a short review (score, feedback and new words) to your account, which you can delete. To apply the free and Super limits we count the calls and messages you use (only the count and the time) and delete those counts after 2 days.",
+          "Invites: to stop invite rewards from being abused, Barfi stores a one-way code made from your device when you use or share an invite, and which learner invited whom.",
+          "Error reports: when Barfi crashes or one of its server functions fails, we record the error message, where in the app it happened, the app version, your browser or device type and, if you are signed in, your account ID, so we can fix it.",
           "Social features (being added in an upcoming version): an optional @username, your current streak and the date you joined on your public profile; the learners you follow; achievement posts created automatically from your progress (for example streak milestones, levels, completed sections and courses, achievements and league results); and the congratulation reactions you give. These are visible to other signed-in learners.",
-          "Purchases (only where buying is available): when you buy gems or Barfi Super we record the product, the amount in afghanis, the payment status, the payment session and transaction IDs from our payment provider HesabPay, and the time. Your email address is sent to HesabPay with the checkout. We never receive or store your card, bank or wallet details.",
+          "Purchases (only where buying is available): when you buy gems or Barfi Super through our payment provider HesabPay, we record the product, the amount in afghanis, the payment status, the payment session and transaction IDs from HesabPay, and the time, and your email address is sent to HesabPay with the checkout. When you buy Barfi Super with mobile credit, you first message us on WhatsApp with your Barfi account email; we then record that email, the amount, the date, how long Super lasts and a short note. We never receive or store your card, bank or wallet details.",
           "Technical information: like any website, our hosting and database providers (Vercel and Supabase) process your IP address, browser and device type, and request logs, so they can deliver the service and keep it secure.",
         ],
         after: [
-          "Usage statistics: Barfi uses Google Analytics to count page views, that is which screen of the app is opened (for example Home or Profile), with the device type and approximate country Google derives from an anonymised IP address. It never receives your name, email, answers, or anything you say or type to Barfi or the tutor, and it is not linked to your account. What we do not collect: Barfi has no advertising tools. We do not record or store your voice. Speaking exercises use your browser's built-in speech recognition only when you start one and allow the microphone; some browsers (such as Chrome) send that audio to their own speech service to turn it into text, under the browser maker's privacy policy, and Barfi receives only the resulting text, which it does not store. Lessons are read aloud with your device's own voices. Daily reminders are created on your device; Barfi has no push-notification server.",
+          "Usage statistics: only if you allow it in the cookie notice (you can change this any time in Profile), Barfi uses Google Analytics to count page views, that is which screen of the app is opened (for example Home or Profile), with the device type and approximate country Google derives from an anonymised IP address. It never receives your name, email, answers, or anything you say or type to Barfi or the tutor, and it is not linked to your account. If you don't allow it, Google Analytics is not loaded at all. What we do not collect: Barfi has no advertising tools, and we do not keep recordings of your voice. Speaking exercises and tutor calls use your browser's or phone's own speech recognition when you start one and allow the microphone; some browsers (such as Chrome) and phones send that audio to their own speech service under the maker's privacy policy, and Barfi receives only the resulting text. Only on a device with no speech recognition of its own, during a tutor call, each short thing you say is sent once through our server to Groq to be turned into text; it is not stored or logged. Lessons are read aloud with your device's own voices; the tutor's replies may be spoken by a cloud voice service, which receives only Barfi's reply text. Daily reminders are created on your device; Barfi does not send push notifications.",
         ],
       },
       {
@@ -107,7 +115,7 @@ export const PRIVACY: LegalDoc = {
       {
         heading: "5. Cookies and storage on your device",
         p: [
-          "Barfi does not use advertising cookies. Google Analytics sets its own cookies to count visits (see section 2). To work quickly and offline, Barfi stores data in your browser:",
+          `Barfi does not use advertising cookies. The only non-essential tool is Google Analytics, which sets its own cookies (_ga) and is loaded only if you allow it in the cookie notice. If you sign in with Google on the website, Google's sign-in script may use Google's own cookies. Everything else Barfi stores on your device is essential for it to work. Our Cookie Policy (${SITE_URL}/cookies) lists it all:`,
         ],
         list: [
           "Local storage: your progress and settings (barfi-progress), your sign-in session (barfi-auth), and small markers such as when a reminder was last shown or your last league rank.",
@@ -121,10 +129,13 @@ export const PRIVACY: LegalDoc = {
         p: ["We share information only with the service providers that run Barfi, and only what each one needs:"],
         list: [
           "Supabase: authentication and database (accounts, profiles, progress, leagues and social data).",
-          "Vercel: website hosting and the server functions for payments.",
+          "Vercel: website hosting and the server functions for payments, the Barfi tutor and the AI teacher.",
           "Google: only if you choose to sign in with Google.",
           "Google Analytics: anonymous page-view counts (which screens are opened), never what you type.",
           "HesabPay: payment processing, only if you make a purchase.",
+          "AI services, for the Barfi tutor and the AI teacher: Groq, Cloudflare Workers AI, Gonka (through Gonka.gg or GonkaBroker) and Google Gemini. One of them receives the conversation text and your display name to write the reply, never your email.",
+          "Voice services, for the tutor's replies: ElevenLabs, Cloudflare Workers AI (Deepgram), Google Cloud Text-to-Speech or Microsoft Azure turn Barfi's reply text into speech. Groq turns your speech into text only on devices without their own speech recognition (see section 2).",
+          "WhatsApp: only if you message us there to buy Barfi Super with mobile credit; WhatsApp's own privacy policy applies to those messages.",
           "Other signed-in Barfi learners: they can see your public profile and leaderboard information (and, when the social features are available, your posts, follows and reactions) as described in section 2.",
         ],
         after: [
@@ -135,7 +146,7 @@ export const PRIVACY: LegalDoc = {
       {
         heading: "7. How long we keep information",
         p: [
-          "We keep your account, profile and progress for as long as your account exists. When you ask us to delete your account, we delete it, together with your progress, public profile, league history, follows, posts, reactions and purchase entitlements, within 30 days. Purchase records may be kept longer where the law or fraud prevention requires it. Our providers keep technical logs for a limited time under their own policies. Data stored on your device stays there until you clear it.",
+          "We keep your account, profile and progress for as long as your account exists. You can delete your account at any time in the app (Profile → Account → Delete my account and data) or ask us to; deleting it erases your account at once, together with your progress, public profile, league history, follows, posts, reactions, tutor reviews and words, gems and purchase entitlements. The one thing we keep is the record that a Barfi Super paid by mobile credit was paid (your email, the amount and the date), because it is our only record of that payment. Error reports lose the link to your account. Tutor usage counts are deleted after 2 days. Our providers keep technical logs for a limited time under their own policies. Data stored on your device stays there until you clear it; deleting your account in the app also clears Barfi's data on that device.",
         ],
       },
       {
@@ -148,9 +159,9 @@ export const PRIVACY: LegalDoc = {
         heading: "9. Your choices and rights",
         list: [
           "See and correct: your profile, name, avatar, goal and settings can be changed in the app at any time.",
-          `Copy or delete: email ${CONTACT_EMAIL} from the address you use with Barfi and ask for a copy of your data or for your account and data to be deleted. We will confirm by email and complete the request within 30 days.`,
+          `Delete: delete your account and data yourself in the app (Profile → Account → Delete my account and data). You can also email ${CONTACT_EMAIL} from the address you use with Barfi to ask for a copy of your data or for deletion; we will confirm by email and complete the request within 30 days.`,
           `Google access: remove Barfi from your Google account at ${GOOGLE_PERMISSIONS}.`,
-          "Notifications and microphone: turn them off at any time in the app or in your browser settings.",
+          "Notifications, microphone and usage statistics: turn them off at any time in the app (Profile) or in your browser settings.",
         ],
         after: ["Depending on where you live, you may have further rights under local law; contact us and we will help."],
       },
@@ -160,6 +171,7 @@ export const PRIVACY: LegalDoc = {
           "Barfi is an educational app for a general audience, and it may be used by young learners and by students under 18. It is not designed to collect more information from children than from anyone else, and it shows no ads.",
           `If you are under 13, or under the age at which you can agree to this policy where you live, please use Barfi only with the permission and help of a parent or guardian, who should create and manage the account. We do not knowingly collect personal information from a child under 13 without a parent's or guardian's consent. Parents and guardians can contact us at ${CONTACT_EMAIL} to review or delete their child's information, and we will delete information we learn was collected without the consent required.`,
           "Because leaderboards (and, when available, the feed) show a learner's display name and avatar to other learners, we recommend that young learners use a nickname rather than their full real name.",
+          "When you start Barfi it asks which age group you are in. A learner under 13 can continue only after a parent or guardian confirms that they have read and agree to the Terms of Service and this policy, and learners under 16 are reminded to use a nickname. A parent or guardian can delete their child's account at any time in the app.",
         ],
       },
       {
@@ -170,7 +182,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "12. Contact us",
-        p: [`Questions, requests or concerns about privacy: ${CONTACT_EMAIL}`],
+        p: [`Barfi is run by ${OPERATOR} for the Laal Community, who decide how Barfi's information is used. Questions, requests or concerns about privacy: ${CONTACT_EMAIL}`],
       },
     ],
   },
@@ -186,9 +198,9 @@ export const PRIVACY: LegalDoc = {
         heading: "۱. به طور خلاصه",
         list: [
           "ما فقط چیزی را جمع می‌کنیم که برفی برای کار کردن لازم دارد: حساب شما (ایمیل، و اگر با Google وارد شوید، پروفایل ابتدایی Google)، پروفایل آموزشی‌ای که می‌سازید و پیشرفت درسی شما.",
-          "ما اعلان تجارتی نشان نمی‌دهیم و هرگز معلومات شما را نمی‌فروشیم. از Google Analytics فقط برای شمردن اینکه کدام صفحه‌های برفی باز می‌شوند استفاده می‌کنیم (بدون نام، ایمیل یا هر چیزی که می‌نویسید) و آدرس IP ناشناس می‌شود.",
+          "ما اعلان تجارتی نشان نمی‌دهیم و هرگز معلومات شما را نمی‌فروشیم. فقط اگر اجازه بدهید، از Google Analytics برای شمردن این‌که کدام صفحه‌های برفی باز می‌شوند استفاده می‌کنیم (بدون نام، ایمیل یا هر چیزی که می‌نویسید) و آدرس IP ناشناس می‌شود.",
           "معلومات کاربر Google فقط برای ورود شما به کار می‌رود و مطابق «پالیسی معلومات کاربر خدمات API گوگل»، به شمول شرایط «استفادهٔ محدود»، با آن رفتار می‌شود.",
-          `هر وقت بخواهید، می‌توانید با نوشتن به ${CONTACT_EMAIL} حذف حساب و معلومات خود را درخواست کنید.`,
+          `هر وقت بخواهید، می‌توانید حساب و معلومات خود را خودتان در اپ حذف کنید (پروفایل ← حساب ← حذف حساب و معلومات من)، یا به ${CONTACT_EMAIL} بنویسید.`,
         ],
       },
       {
@@ -200,12 +212,16 @@ export const PRIVACY: LegalDoc = {
           "پروفایل آموزشی: نامی که می‌نویسید، اواتاری که می‌سازید، پاسخ‌هایتان در شروع کار (سطح، دلیل یادگیری و هدف روزانه) و زبان و کورس انتخابی.",
           "پیشرفت درسی: درس‌های تمام‌شده، XP، سطح، XP روزانه، زنجیره و محافظ زنجیره، اشتباه‌های ذخیره‌شده برای مرور، مأموریت‌ها، دست‌آوردها، الماس و اجناس فروشگاه، و تنظیمات اپ (مانند صدا، رنگ و یادآوری). این معلومات روی دستگاه شما نگه داشته می‌شود و به عنوان یک ریکارد در حساب شما ذخیره می‌شود تا در همهٔ دستگاه‌ها همراهتان باشد.",
           "لیگ‌ها و پروفایل عمومی: نام، اواتار، سطح، مجموع XP، XP هفته‌وار و لیگ شما در جدول رده‌بندی به دیگر یادگیرندگان واردشده نشان داده می‌شود.",
+          "گروه سنی: در شروع کار، برفی می‌پرسد در کدام گروه سنی هستید (کمتر از ۱۳، ۱۳ تا ۱۵، یا ۱۶ سال و بیشتر) و برای یادگیرندگان کمتر از ۱۳ سال ثبت می‌کند که پدر، مادر یا سرپرست موافقت کرده است. سن دقیق یا تاریخ تولد هرگز پرسیده نمی‌شود. این همراه پیشرفت شما ذخیره می‌شود.",
+          "معلم برفی (گپ نوشتاری و تماس صوتی با برفی) و معلم هوش مصنوعی: آنچه به آن‌ها می‌نویسید یا می‌گویید، همراه نام نمایشی شما، از طریق سرور ما به یک خدمت هوش مصنوعی فرستاده می‌شود تا پاسخ نوشته شود (بخش ۶). برفی خود گفتگو را ذخیره نمی‌کند: گپ نوشتاری فقط روی دستگاه شما می‌ماند. بعد از هر تماس، برفی یک مرور کوتاه (نمره، بازخورد و واژه‌های تازه) در حساب شما ذخیره می‌کند که می‌توانید حذفش کنید. برای اجرای حدهای برنامهٔ رایگان و سوپر، تعداد تماس‌ها و پیام‌ها را می‌شماریم (فقط تعداد و زمان) و این شمارش را بعد از ۲ روز پاک می‌کنیم.",
+          "دعوت‌ها: برای جلوگیری از سوءاستفاده از جایزهٔ دعوت، وقتی دعوتی را استفاده یا شریک می‌کنید، برفی یک کد یک‌طرفه که از دستگاه شما ساخته می‌شود و این‌که چه کسی چه کسی را دعوت کرده، نگه می‌دارد.",
+          "گزارش خطا: وقتی برفی از کار می‌افتد یا یکی از توابع سرور آن ناکام می‌شود، پیام خطا، جایی از اپ که رخ داده، نسخهٔ اپ، نوع مرورگر یا دستگاه و، اگر وارد شده باشید، شناسهٔ حساب شما را ثبت می‌کنیم تا مشکل را رفع کنیم.",
           "ویژگی‌های اجتماعی (که در نسخهٔ آینده اضافه می‌شود): نام کاربری اختیاری (@username)، زنجیرهٔ فعلی و تاریخ پیوستن شما در پروفایل عمومی؛ کسانی که دنبال می‌کنید؛ پست‌های دست‌آورد که خودکار از پیشرفت شما ساخته می‌شوند (مانند رسیدن به زنجیرهٔ مهم، سطح جدید، تمام کردن بخش و کورس، دست‌آوردها و نتیجهٔ لیگ)؛ و واکنش‌های تبریکی که می‌دهید. این‌ها برای دیگر یادگیرندگان واردشده قابل دیدن است.",
-          "خریدها (فقط جایی که خرید فعال باشد): وقتی الماس یا «سوپر برفی» می‌خرید، محصول، مبلغ به افغانی، وضعیت پرداخت، شناسه‌های جلسه و تراکنش از فراهم‌کنندهٔ پرداخت ما HesabPay و زمان آن را ثبت می‌کنیم. آدرس ایمیل شما همراه پرداخت به HesabPay فرستاده می‌شود. ما هرگز معلومات کارت، بانک یا کیف پول شما را دریافت یا ذخیره نمی‌کنیم.",
+          "خریدها (فقط جایی که خرید فعال باشد): وقتی الماس یا «سوپر برفی» را از طریق فراهم‌کنندهٔ پرداخت ما HesabPay می‌خرید، محصول، مبلغ به افغانی، وضعیت پرداخت، شناسه‌های جلسه و تراکنش HesabPay و زمان آن را ثبت می‌کنیم و آدرس ایمیل شما همراه پرداخت به HesabPay فرستاده می‌شود. وقتی سوپر برفی را با کریدت موبایل می‌خرید، اول در واتس‌اپ با ایمیل حساب برفی خود به ما پیام می‌دهید؛ بعد ما همان ایمیل، مبلغ، تاریخ، مدت سوپر و یک یادداشت کوتاه را ثبت می‌کنیم. ما هرگز معلومات کارت، بانک یا کیف پول شما را دریافت یا ذخیره نمی‌کنیم.",
           "معلومات تخنیکی: مانند هر ویب‌سایت، فراهم‌کنندگان میزبانی و دیتابیس ما (Vercel و Supabase) آدرس IP، نوع مرورگر و دستگاه و لاگ‌های درخواست را پردازش می‌کنند تا خدمت را برسانند و امن نگه دارند.",
         ],
         after: [
-          "آمار استفاده: برفی با Google Analytics بازدید صفحه‌ها را می‌شمارد، یعنی کدام صفحهٔ اپ باز می‌شود (مثلاً خانه یا پروفایل)، همراه با نوع دستگاه و کشور تقریبی که Google از آدرس IP ناشناس‌شده می‌فهمد. نام، ایمیل، جواب‌ها یا هر چیزی که به برفی یا معلم می‌گویید یا می‌نویسید هرگز به آن فرستاده نمی‌شود و به حساب شما وصل نیست. آنچه جمع نمی‌کنیم: برفی هیچ ابزار اعلان ندارد. ما صدای شما را ثبت یا ذخیره نمی‌کنیم. تمرین‌های گفتاری فقط وقتی شما آن را شروع کنید و اجازهٔ مایکروفون بدهید، از تشخیص گفتار خود مرورگر استفاده می‌کنند؛ بعضی مرورگرها (مانند Chrome) آن صدا را برای تبدیل به متن به خدمت گفتاری خودشان می‌فرستند که تابع پالیسی حریم خصوصی سازندهٔ مرورگر است؛ برفی فقط متن نتیجه را می‌گیرد و آن را ذخیره نمی‌کند. درس‌ها با صداهای خود دستگاه شما خوانده می‌شوند. یادآوری‌های روزانه روی دستگاه شما ساخته می‌شوند و برفی سرور پوش‌نوتیفیکیشن ندارد.",
+          "آمار استفاده: فقط اگر در اطلاعیهٔ کوکی اجازه بدهید (هر وقت بخواهید در پروفایل تغییرش می‌دهید)، برفی با Google Analytics بازدید صفحه‌ها را می‌شمارد، یعنی کدام صفحهٔ اپ باز می‌شود (مثلاً خانه یا پروفایل)، همراه با نوع دستگاه و کشور تقریبی که Google از آدرس IP ناشناس‌شده می‌فهمد. نام، ایمیل، جواب‌ها یا هر چیزی که به برفی یا معلم می‌گویید یا می‌نویسید هرگز به آن فرستاده نمی‌شود و به حساب شما وصل نیست. اگر اجازه ندهید، Google Analytics اصلاً بار نمی‌شود. آنچه جمع نمی‌کنیم: برفی هیچ ابزار اعلان ندارد و ضبط صدای شما را نگه نمی‌دارد. تمرین‌های گفتاری و تماس با معلم، وقتی خودتان شروع کنید و اجازهٔ مایکروفون بدهید، از تشخیص گفتار خود مرورگر یا گوشی استفاده می‌کنند؛ بعضی مرورگرها (مانند Chrome) و گوشی‌ها آن صدا را به خدمت گفتاری خودشان می‌فرستند که تابع پالیسی سازندهٔ آن است، و برفی فقط متن نتیجه را می‌گیرد. فقط روی دستگاهی که خودش تشخیص گفتار ندارد، در جریان تماس با معلم، هر جملهٔ کوتاهی که می‌گویید یک بار از طریق سرور ما به Groq فرستاده می‌شود تا به متن تبدیل شود؛ ذخیره یا ثبت نمی‌شود. درس‌ها با صداهای خود دستگاه شما خوانده می‌شوند؛ پاسخ‌های معلم ممکن است با یک خدمت صوتی ابری خوانده شود که فقط متن پاسخ برفی را می‌گیرد. یادآوری‌های روزانه روی دستگاه شما ساخته می‌شوند؛ برفی پوش‌نوتیفیکیشن نمی‌فرستد.",
         ],
       },
       {
@@ -231,7 +247,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "۵. کوکی‌ها و ذخیره روی دستگاه شما",
-        p: ["برفی از کوکی‌های اعلانی استفاده نمی‌کند. Google Analytics برای شمردن بازدیدها کوکی‌های خودش را می‌گذارد (بخش ۲). برای سرعت و کار بدون انترنت، برفی معلومات را در مرورگر شما نگه می‌دارد:"],
+        p: [`برفی از کوکی‌های اعلانی استفاده نمی‌کند. تنها ابزار غیرضروری Google Analytics است که کوکی‌های خودش (_ga) را می‌گذارد و فقط اگر در اطلاعیهٔ کوکی اجازه بدهید بار می‌شود. اگر در ویب‌سایت با Google وارد شوید، اسکریپت ورود Google ممکن است از کوکی‌های خود Google استفاده کند. هر چیز دیگری که برفی روی دستگاه شما نگه می‌دارد برای کار کردن اپ ضروری است. پالیسی کوکی ما (${SITE_URL}/cookies) همه را فهرست کرده است:`],
         list: [
           "حافظهٔ محلی (local storage): پیشرفت و تنظیمات (barfi-progress)، نشست ورود (barfi-auth)، و نشانه‌های کوچک مانند آخرین زمان یادآوری یا آخرین رتبهٔ لیگ.",
           "حافظهٔ نشست (session storage): شمارهٔ سفارش یک پرداخت در جریان، که با بستن تب پاک می‌شود.",
@@ -244,10 +260,13 @@ export const PRIVACY: LegalDoc = {
         p: ["ما معلومات را فقط با فراهم‌کنندگانی که برفی را اجرا می‌کنند، و فقط به اندازهٔ نیاز هر کدام، شریک می‌سازیم:"],
         list: [
           "Supabase: تأیید هویت و دیتابیس (حساب‌ها، پروفایل‌ها، پیشرفت، لیگ‌ها و معلومات اجتماعی).",
-          "Vercel: میزبانی ویب‌سایت و توابع سرور برای پرداخت.",
+          "Vercel: میزبانی ویب‌سایت و توابع سرور برای پرداخت، معلم برفی و معلم هوش مصنوعی.",
           "Google: فقط اگر ورود با Google را انتخاب کنید.",
           "Google Analytics: شمارش ناشناس بازدید صفحه‌ها (کدام صفحه‌ها باز می‌شوند)، هرگز آنچه می‌نویسید.",
           "HesabPay: پردازش پرداخت، فقط اگر خرید کنید.",
+          "خدمات هوش مصنوعی، برای معلم برفی و معلم هوش مصنوعی: Groq، Cloudflare Workers AI، Gonka (از طریق Gonka.gg یا GonkaBroker) و Google Gemini. یکی از آن‌ها متن گفتگو و نام نمایشی شما را برای نوشتن پاسخ می‌گیرد، هرگز ایمیل شما را.",
+          "خدمات صوتی، برای پاسخ‌های معلم: ElevenLabs، Cloudflare Workers AI (Deepgram)، Google Cloud Text-to-Speech یا Microsoft Azure متن پاسخ برفی را به صدا تبدیل می‌کنند. Groq فقط روی دستگاه‌هایی که خودشان تشخیص گفتار ندارند، گفتار شما را به متن تبدیل می‌کند (بخش ۲).",
+          "واتس‌اپ: فقط اگر برای خرید سوپر برفی با کریدت موبایل در آن‌جا به ما پیام بدهید؛ پالیسی حریم خصوصی خود واتس‌اپ بر آن پیام‌ها اعمال می‌شود.",
           "دیگر یادگیرندگان واردشدهٔ برفی: آن‌ها پروفایل عمومی و معلومات جدول رده‌بندی شما (و، وقتی ویژگی‌های اجتماعی فعال شود، پست‌ها، دنبال‌کردن‌ها و واکنش‌های شما) را مطابق بخش ۲ می‌بینند.",
         ],
         after: [
@@ -258,7 +277,7 @@ export const PRIVACY: LegalDoc = {
       {
         heading: "۷. مدت نگه‌داری معلومات",
         p: [
-          "حساب، پروفایل و پیشرفت شما را تا وقتی حساب شما وجود دارد نگه می‌داریم. وقتی حذف حساب را درخواست کنید، آن را همراه با پیشرفت، پروفایل عمومی، سابقهٔ لیگ، دنبال‌کردن‌ها، پست‌ها، واکنش‌ها و امتیازهای خریداری‌شده در مدت ۳۰ روز حذف می‌کنیم. ریکارد خریدها ممکن است جایی که قانون یا جلوگیری از تقلب لازم بداند، بیشتر نگه داشته شود. فراهم‌کنندگان ما لاگ‌های تخنیکی را برای مدت محدود مطابق پالیسی خودشان نگه می‌دارند. معلومات روی دستگاه شما تا وقتی پاکش نکنید باقی می‌ماند.",
+          "حساب، پروفایل و پیشرفت شما را تا وقتی حساب شما وجود دارد نگه می‌داریم. هر وقت بخواهید می‌توانید حساب خود را در اپ حذف کنید (پروفایل ← حساب ← حذف حساب و معلومات من) یا از ما بخواهید؛ با حذف، حساب شما همان لحظه همراه با پیشرفت، پروفایل عمومی، سابقهٔ لیگ، دنبال‌کردن‌ها، پست‌ها، واکنش‌ها، مرورها و واژه‌های معلم، الماس‌ها و امتیازهای خریداری‌شده پاک می‌شود. تنها چیزی که نگه می‌داریم ریکارد پرداخت سوپر برفی با کریدت موبایل است (ایمیل، مبلغ و تاریخ)، چون تنها ریکارد ما از آن پرداخت است. گزارش‌های خطا دیگر به حساب شما وصل نمی‌مانند. شمارش استفاده از معلم بعد از ۲ روز پاک می‌شود. فراهم‌کنندگان ما لاگ‌های تخنیکی را برای مدت محدود مطابق پالیسی خودشان نگه می‌دارند. معلومات روی دستگاه شما تا وقتی پاکش نکنید باقی می‌ماند؛ حذف حساب در اپ معلومات برفی را از همان دستگاه هم پاک می‌کند.",
         ],
       },
       {
@@ -271,9 +290,9 @@ export const PRIVACY: LegalDoc = {
         heading: "۹. اختیارات و حقوق شما",
         list: [
           "دیدن و اصلاح: پروفایل، نام، اواتار، هدف و تنظیمات را هر وقت بخواهید در اپ تغییر داده می‌توانید.",
-          `گرفتن کاپی یا حذف: از ایمیلی که با برفی استفاده می‌کنید به ${CONTACT_EMAIL} بنویسید و کاپی معلومات یا حذف حساب و معلومات خود را بخواهید. ما با ایمیل تأیید می‌کنیم و درخواست را در مدت ۳۰ روز انجام می‌دهیم.`,
+          `حذف: حساب و معلومات خود را خودتان در اپ حذف کنید (پروفایل ← حساب ← حذف حساب و معلومات من). همچنین می‌توانید از ایمیلی که با برفی استفاده می‌کنید به ${CONTACT_EMAIL} بنویسید و کاپی معلومات یا حذف آن را بخواهید؛ ما با ایمیل تأیید می‌کنیم و درخواست را در مدت ۳۰ روز انجام می‌دهیم.`,
           `دسترسی Google: برفی را از حساب Google خود در ${GOOGLE_PERMISSIONS} بردارید.`,
-          "نوتیفیکیشن و مایکروفون: هر وقت بخواهید آن‌ها را در اپ یا تنظیمات مرورگر خاموش کنید.",
+          "نوتیفیکیشن، مایکروفون و آمار استفاده: هر وقت بخواهید آن‌ها را در اپ (پروفایل) یا تنظیمات مرورگر خاموش کنید.",
         ],
         after: ["بسته به محل زندگی، ممکن است طبق قانون محلی حقوق بیشتری داشته باشید؛ با ما تماس بگیرید تا کمک کنیم."],
       },
@@ -283,6 +302,7 @@ export const PRIVACY: LegalDoc = {
           "برفی یک اپ آموزشی برای عموم است و ممکن است یادگیرندگان کم‌سن و شاگردان زیر ۱۸ سال از آن استفاده کنند. برفی طوری ساخته نشده که از کودکان بیشتر از دیگران معلومات جمع کند و هیچ اعلانی نشان نمی‌دهد.",
           `اگر زیر ۱۳ سال هستید، یا کمتر از سنی که در کشور شما می‌توانید با این پالیسی موافقت کنید، لطفاً فقط با اجازه و کمک پدر، مادر یا سرپرست از برفی استفاده کنید؛ بهتر است حساب را آن‌ها بسازند و مدیریت کنند. ما آگاهانه بدون رضایت والدین یا سرپرست، معلومات شخصی کودک زیر ۱۳ سال را جمع نمی‌کنیم. والدین و سرپرستان می‌توانند برای دیدن یا حذف معلومات کودک خود به ${CONTACT_EMAIL} بنویسند، و اگر بدانیم معلوماتی بدون رضایت لازم جمع شده، آن را حذف می‌کنیم.`,
           "چون جدول رده‌بندی (و، وقتی فعال شود، فید) نام و اواتار یادگیرنده را به دیگران نشان می‌دهد، پیشنهاد می‌کنیم یادگیرندگان کم‌سن به جای نام کامل واقعی از یک لقب استفاده کنند.",
+          "وقتی برفی را شروع می‌کنید، می‌پرسد در کدام گروه سنی هستید. یادگیرندهٔ کمتر از ۱۳ سال فقط وقتی ادامه داده می‌تواند که پدر، مادر یا سرپرست تأیید کند شرایط استفاده و این پالیسی را خوانده و قبول دارد، و به یادگیرندگان کمتر از ۱۶ سال یادآوری می‌شود که لقب بنویسند. پدر، مادر یا سرپرست هر وقت بخواهد می‌تواند حساب کودک را در اپ حذف کند.",
         ],
       },
       {
@@ -293,7 +313,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "۱۲. تماس با ما",
-        p: [`سوال، درخواست یا نگرانی دربارهٔ حریم خصوصی: ${CONTACT_EMAIL}`],
+        p: [`برفی را ${OPERATOR} برای «لعل کمیونیتی» اداره می‌کند و تصمیم دربارهٔ استفاده از معلومات برفی با اوست. سوال، درخواست یا نگرانی دربارهٔ حریم خصوصی: ${CONTACT_EMAIL}`],
       },
     ],
   },
@@ -309,9 +329,9 @@ export const PRIVACY: LegalDoc = {
         heading: "۱. په لنډه توګه",
         list: [
           "موږ یوازې هغه څه راټولوو چې برفي یې د کار لپاره اړتیا لري: ستاسو حساب (برېښنالیک، او که له Google سره ننوځئ، د Google لومړنی پروفایل)، هغه زده‌کړیز پروفایل چې تاسو یې جوړوئ، او ستاسو د زده‌کړې پرمختګ.",
-          "موږ اعلانونه نه ښیو او هېڅکله ستاسو معلومات نه پلورو. Google Analytics یوازې د دې شمېرلو لپاره کاروو چې د برفي کومې پاڼې خلاصېږي (پرته له نوم، بریښنالیک یا هر هغه څه چې لیکئ)، او IP پته ناپېژندل کېږي.",
+          "موږ اعلانونه نه ښیو او هېڅکله ستاسو معلومات نه پلورو. یوازې که اجازه ورکړئ، Google Analytics د دې شمېرلو لپاره کاروو چې د برفي کومې پاڼې خلاصېږي (پرته له نوم، بریښنالیک یا هر هغه څه چې لیکئ)، او IP پته ناپېژندل کېږي.",
           "د Google کارن معلومات یوازې ستاسو د ننوتلو لپاره کارول کېږي او د «د Google API خدمتونو د کارن معلوماتو تګلارې» سره سم، د «محدودې کارونې» شرطونو په ګډون، ورسره چلند کېږي.",
-          `هر وخت چې وغواړئ، کولی شئ ${CONTACT_EMAIL} ته په لیکلو د خپل حساب او معلوماتو د ړنګولو غوښتنه وکړئ.`,
+          `هر وخت چې وغواړئ، کولی شئ خپل حساب او معلومات پخپله په اپ کې ړنګ کړئ (پروفایل ← حساب ← زما حساب او معلومات ړنګ کړه)، یا ${CONTACT_EMAIL} ته ولیکئ.`,
         ],
       },
       {
@@ -323,12 +343,16 @@ export const PRIVACY: LegalDoc = {
           "زده‌کړیز پروفایل: هغه نوم چې لیکئ یې، هغه اواتار چې جوړوئ یې، د پیل پر مهال ستاسو ځوابونه (کچه، د زده‌کړې لامل او ورځنی هدف) او ټاکلې ژبه او کورس.",
           "د زده‌کړې پرمختګ: بشپړ شوي لوستونه، XP، کچې، ورځنی XP، لړۍ او د لړۍ ساتونکي، د بیاکتنې لپاره ساتل شوې تېروتنې، ماموریتونه، لاسته راوړنې، الماسونه او د هټۍ توکي، او د اپ امستنې (لکه غږ، رنګ او یادونې). دا معلومات ستاسو په وسیله کې ساتل کېږي او ستاسو په حساب کې د یوه ریکارډ په توګه خوندي کېږي څو په ټولو وسیلو کې درسره وي.",
           "لیګونه او عامه پروفایل: ستاسو نوم، اواتار، کچه، ټول XP، اونیز XP او لیګ د درجه‌بندۍ په جدول کې نورو ننوتو زده‌کوونکو ته ښودل کېږي.",
+          "د عمر ډله: د پیل پر مهال برفي پوښتي چې په کومه عمري ډله کې یاست (له ۱۳ کم، له ۱۳ تر ۱۵، یا ۱۶ او زیات) او د ۱۳ کلونو کم عمره زده‌کوونکو لپاره ثبتوي چې پلار، مور یا سرپرست موافقه کړې ده. دقیق عمر یا د زیږون نېټه هېڅکله نه پوښتل کېږي. دا له پرمختګ سره ساتل کېږي.",
+          "برفي ښوونکی (له برفي سره لیکلې خبرې او غږیز زنګ) او د مصنوعي ځیرکتیا ښوونکی: هغه څه چې ورته لیکئ یا وایئ یې، او ستاسو ښکاره نوم، زموږ د سرور له لارې یوه د مصنوعي ځیرکتیا خدمت ته لېږل کېږي څو ځواب ولیکي (۶مه برخه). برفي پخپله خبرې نه ساتي: لیکلې خبرې یوازې ستاسو په وسیله کې پاتې کېږي. له هر زنګ وروسته برفي ستاسو په حساب کې یوه لنډه بیاکتنه (نمره، نظر او نوې کلمې) ساتي چې ړنګولی یې شئ. د وړیا او سوپر حدونو د پلي کولو لپاره د زنګونو او پیغامونو شمېر شمېرو (یوازې شمېر او وخت) او دا شمېرنه له ۲ ورځو وروسته پاکوو.",
+          "بلنې: د بلنې د انعامونو د ناوړه ګټې اخیستنې د مخنیوي لپاره، کله چې بلنه کاروئ یا یې شریکوئ، برفي ستاسو له وسیلې جوړ شوی یو یو اړخیز کوډ او دا چې چا څوک رابللی، ساتي.",
+          "د تېروتنو راپور: کله چې برفي له کاره ولوېږي یا د هغې د سرور کوم فنکشن ناکام شي، د تېروتنې پیغام، د اپ هغه ځای چې پېښه پکې شوې، د اپ نسخه، د براوزر یا وسیلې ډول او، که ننوتي یاست، د حساب پېژندنه ثبتوو څو ستونزه حل کړو.",
           "ټولنیز ځانګړتیاوې (چې په راتلونکې نسخه کې ورزیاتېږي): اختیاري کارن‌نوم (@username)، اوسنۍ لړۍ او په عامه پروفایل کې د یوځای کېدو نېټه؛ هغه کسان چې تاسو یې تعقیبوئ؛ د لاسته راوړنو پوسټونه چې ستاسو له پرمختګ څخه په خپله جوړېږي (لکه د لړۍ مهمې پړاوونه، نوې کچې، د برخو او کورسونو بشپړول، لاسته راوړنې او د لیګ پایلې)؛ او هغه مبارکۍ غبرګونونه چې تاسو یې ورکوئ. دا نورو ننوتو زده‌کوونکو ته ښکاري.",
-          "پېرودنې (یوازې چېرې چې پېرل فعال وي): کله چې الماس یا «سوپر برفي» پېرئ، موږ محصول، په افغانیو کې اندازه، د تادیې حالت، زموږ د تادیې چمتو کوونکي HesabPay د غونډې او راکړې ورکړې پېژندنې او وخت ثبتوو. ستاسو برېښنالیک له تادیې سره HesabPay ته لېږل کېږي. موږ هېڅکله ستاسو د کارت، بانک یا بټوې معلومات نه ترلاسه کوو او نه یې ساتو.",
+          "پېرودنې (یوازې چېرې چې پېرل فعال وي): کله چې الماس یا «سوپر برفي» زموږ د تادیې چمتو کوونکي HesabPay له لارې پېرئ، موږ محصول، په افغانیو کې اندازه، د تادیې حالت، د HesabPay د غونډې او راکړې ورکړې پېژندنې او وخت ثبتوو، او ستاسو برېښنالیک له تادیې سره HesabPay ته لېږل کېږي. کله چې سوپر برفي په موبایل کریډیټ پېرئ، لومړی په واټس‌اپ کې د خپل برفي حساب له برېښنالیک سره موږ ته پیغام راکوئ؛ بیا موږ هماغه برېښنالیک، اندازه، نېټه، د سوپر موده او یوه لنډه یادښت ثبتوو. موږ هېڅکله ستاسو د کارت، بانک یا بټوې معلومات نه ترلاسه کوو او نه یې ساتو.",
           "تخنیکي معلومات: د هرې وېبپاڼې په څېر، زموږ د کوربه‌توب او ډیټابېس چمتو کوونکي (Vercel او Supabase) ستاسو IP پته، د براوزر او وسیلې ډول او د غوښتنو لاګونه پروسس کوي، څو خدمت ورسوي او خوندي یې وساتي.",
         ],
         after: [
-          "د کارونې شمېرې: برفي د Google Analytics په مرسته د پاڼو کتنې شمېري، یعنې د اپ کومه پاڼه خلاصېږي (لکه کور یا پروفایل)، د وسیلې ډول او نږدې هېواد سره چې Google یې له ناپېژندل شوې IP پتې څخه اټکلوي. ستاسو نوم، بریښنالیک، ځوابونه یا هر هغه څه چې برفي یا ښوونکي ته وایئ یا لیکئ هېڅکله ورته نه لېږل کېږي او ستاسو له حساب سره نه تړل کېږي. هغه څه چې نه یې راټولوو: برفي د اعلان هېڅ وسیله نه لري. موږ ستاسو غږ نه ثبتوو او نه یې ساتو. د خبرو تمرینونه یوازې هغه وخت چې تاسو یې پیل کړئ او مایکروفون ته اجازه ورکړئ، د براوزر خپل د غږ پېژندنه کاروي؛ ځینې براوزرونه (لکه Chrome) هغه غږ متن ته د اړولو لپاره خپل غږیز خدمت ته لېږي چې د براوزر جوړوونکي د محرمیت تګلارې تابع دی؛ برفي یوازې پایلې متن ترلاسه کوي او نه یې ساتي. لوستونه ستاسو د وسیلې په خپلو غږونو لوستل کېږي. ورځنۍ یادونې ستاسو په وسیله کې جوړېږي؛ برفي د پوش خبرتیاوو سرور نه لري.",
+          "د کارونې شمېرې: یوازې که د کوکیز په خبرتیا کې اجازه ورکړئ (هر وخت یې په پروفایل کې بدلولی شئ)، برفي د Google Analytics په مرسته د پاڼو کتنې شمېري، یعنې د اپ کومه پاڼه خلاصېږي (لکه کور یا پروفایل)، د وسیلې ډول او نږدې هېواد سره چې Google یې له ناپېژندل شوې IP پتې څخه اټکلوي. ستاسو نوم، بریښنالیک، ځوابونه یا هر هغه څه چې برفي یا ښوونکي ته وایئ یا لیکئ هېڅکله ورته نه لېږل کېږي او ستاسو له حساب سره نه تړل کېږي. که اجازه ورنه کړئ، Google Analytics هېڅ نه پورته کېږي. هغه څه چې نه یې راټولوو: برفي د اعلان هېڅ وسیله نه لري او ستاسو د غږ ثبت نه ساتي. د خبرو تمرینونه او له ښوونکي سره زنګ، کله چې تاسو یې پیل کړئ او مایکروفون ته اجازه ورکړئ، د براوزر یا تلیفون خپل د غږ پېژندنه کاروي؛ ځینې براوزرونه (لکه Chrome) او تلیفونونه هغه غږ خپل غږیز خدمت ته لېږي چې د جوړوونکي د تګلارې تابع دی، او برفي یوازې پایلې متن ترلاسه کوي. یوازې په هغه وسیله چې خپله د غږ پېژندنه نه لري، د ښوونکي د زنګ پر مهال، هره لنډه خبره چې وایئ یې یو ځل زموږ د سرور له لارې Groq ته لېږل کېږي څو متن ته واوړي؛ نه ساتل کېږي او نه ثبتېږي. لوستونه ستاسو د وسیلې په خپلو غږونو لوستل کېږي؛ د ښوونکي ځوابونه ښايي د یوه ورېځني غږیز خدمت له خوا وویل شي چې یوازې د برفي د ځواب متن ترلاسه کوي. ورځنۍ یادونې ستاسو په وسیله کې جوړېږي؛ برفي پوش خبرتیاوې نه لېږي.",
         ],
       },
       {
@@ -354,7 +378,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "۵. کوکیز او ستاسو په وسیله کې ساتنه",
-        p: ["برفي د اعلان کوکیز نه کاروي. Google Analytics د کتنو د شمېرلو لپاره خپل کوکیز ږدي (۲ برخه). د چټکتیا او له انټرنټ پرته کار لپاره، برفي معلومات ستاسو په براوزر کې ساتي:"],
+        p: [`برفي د اعلان کوکیز نه کاروي. یوازینۍ غیر اړینه وسیله Google Analytics ده چې خپل کوکیز (_ga) ږدي او یوازې هغه وخت پورته کېږي چې د کوکیز په خبرتیا کې اجازه ورکړئ. که په وېبپاڼه کې له Google سره ننوځئ، د Google د ننوتلو سکریپټ ښايي د Google خپل کوکیز وکاروي. نور هر څه چې برفي ستاسو په وسیله کې ساتي د اپ د کار لپاره اړین دي. زموږ د کوکیز تګلاره (${SITE_URL}/cookies) ټول یې لیست کوي:`],
         list: [
           "ځایي حافظه (local storage): پرمختګ او امستنې (barfi-progress)، د ننوتلو غونډه (barfi-auth)، او کوچنۍ نښې لکه د وروستۍ یادونې وخت یا د لیګ وروستۍ درجه.",
           "د غونډې حافظه (session storage): د روانې تادیې د امر شمېره، چې د ټب په تړلو پاکېږي.",
@@ -367,10 +391,13 @@ export const PRIVACY: LegalDoc = {
         p: ["موږ معلومات یوازې له هغو چمتو کوونکو سره شریکوو چې برفي چلوي، او یوازې هغومره چې هر یو یې اړتیا لري:"],
         list: [
           "Supabase: د هویت تایید او ډیټابېس (حسابونه، پروفایلونه، پرمختګ، لیګونه او ټولنیز معلومات).",
-          "Vercel: د وېبپاڼې کوربه‌توب او د تادیې لپاره د سرور فنکشنونه.",
+          "Vercel: د وېبپاڼې کوربه‌توب او د تادیې، برفي ښوونکي او د مصنوعي ځیرکتیا ښوونکي لپاره د سرور فنکشنونه.",
           "Google: یوازې که له Google سره ننوتل وټاکئ.",
           "Google Analytics: د پاڼو د کتنو ناپېژندل شوې شمېرنه (کومې پاڼې خلاصېږي)، هېڅکله هغه څه نه چې تاسو یې لیکئ.",
           "HesabPay: د تادیې پروسس، یوازې که څه وپېرئ.",
+          "د مصنوعي ځیرکتیا خدمتونه، د برفي ښوونکي او د مصنوعي ځیرکتیا ښوونکي لپاره: Groq، Cloudflare Workers AI، Gonka (د Gonka.gg یا GonkaBroker له لارې) او Google Gemini. په دوی کې یو د ځواب لیکلو لپاره د خبرو متن او ستاسو ښکاره نوم ترلاسه کوي، هېڅکله ستاسو برېښنالیک نه.",
+          "غږیز خدمتونه، د ښوونکي د ځوابونو لپاره: ElevenLabs، Cloudflare Workers AI (Deepgram)، Google Cloud Text-to-Speech یا Microsoft Azure د برفي د ځواب متن په غږ اړوي. Groq یوازې په هغو وسیلو کې چې خپله د غږ پېژندنه نه لري، ستاسو خبرې متن ته اړوي (۲مه برخه).",
+          "واټس‌اپ: یوازې که هلته د موبایل کریډیټ په مرسته د سوپر برفي د پېرلو لپاره موږ ته پیغام راکړئ؛ په هغو پیغامونو د واټس‌اپ خپله د محرمیت تګلاره پلي کېږي.",
           "د برفي نور ننوتي زده‌کوونکي: هغوی ستاسو عامه پروفایل او د درجه‌بندۍ معلومات (او، کله چې ټولنیز ځانګړتیاوې فعالې شي، ستاسو پوسټونه، تعقیبونه او غبرګونونه) د ۲مې برخې سره سم لیدلی شي.",
         ],
         after: [
@@ -381,7 +408,7 @@ export const PRIVACY: LegalDoc = {
       {
         heading: "۷. معلومات څومره موده ساتو",
         p: [
-          "ستاسو حساب، پروفایل او پرمختګ تر هغه ساتو چې ستاسو حساب شتون ولري. کله چې د حساب د ړنګولو غوښتنه وکړئ، موږ یې له پرمختګ، عامه پروفایل، د لیګ تاریخچې، تعقیبونو، پوسټونو، غبرګونونو او پېرل شویو امتیازونو سره په ۳۰ ورځو کې ړنګوو. د پېرودنو ریکارډونه ښايي هلته اوږده موده وساتل شي چې قانون یا د درغلۍ مخنیوی یې غواړي. زموږ چمتو کوونکي تخنیکي لاګونه د خپلو تګلارو سره سم د محدودې مودې لپاره ساتي. ستاسو په وسیله کې معلومات تر هغه پاتې کېږي چې پاک یې نه کړئ.",
+          "ستاسو حساب، پروفایل او پرمختګ تر هغه ساتو چې ستاسو حساب شتون ولري. هر وخت کولی شئ خپل حساب په اپ کې ړنګ کړئ (پروفایل ← حساب ← زما حساب او معلومات ړنګ کړه) یا یې له موږ وغواړئ؛ په ړنګولو سره ستاسو حساب سمدلاسه له پرمختګ، عامه پروفایل، د لیګ تاریخچې، تعقیبونو، پوسټونو، غبرګونونو، د ښوونکي بیاکتنو او کلمو، الماسونو او پېرل شویو امتیازونو سره پاکېږي. یوازینی شی چې ساتو یې، په موبایل کریډیټ د سوپر برفي د تادیې ریکارډ دی (برېښنالیک، اندازه او نېټه)، ځکه چې د هغې تادیې یوازینی ریکارډ زموږ سره همدا دی. د تېروتنو راپورونه نور ستاسو له حساب سره نه تړل کېږي. د ښوونکي د کارونې شمېرنه له ۲ ورځو وروسته پاکېږي. زموږ چمتو کوونکي تخنیکي لاګونه د خپلو تګلارو سره سم د محدودې مودې لپاره ساتي. ستاسو په وسیله کې معلومات تر هغه پاتې کېږي چې پاک یې نه کړئ؛ په اپ کې د حساب ړنګول د همغې وسیلې د برفي معلومات هم پاکوي.",
         ],
       },
       {
@@ -394,9 +421,9 @@ export const PRIVACY: LegalDoc = {
         heading: "۹. ستاسو اختیارونه او حقونه",
         list: [
           "لیدل او سمول: پروفایل، نوم، اواتار، هدف او امستنې هر وخت په اپ کې بدلولی شئ.",
-          `کاپي یا ړنګول: له هغه برېښنالیک څخه چې له برفي سره یې کاروئ ${CONTACT_EMAIL} ته ولیکئ او د خپلو معلوماتو کاپي یا د حساب او معلوماتو ړنګول وغواړئ. موږ به په برېښنالیک تایید کړو او غوښتنه به په ۳۰ ورځو کې بشپړه کړو.`,
+          `ړنګول: خپل حساب او معلومات پخپله په اپ کې ړنګ کړئ (پروفایل ← حساب ← زما حساب او معلومات ړنګ کړه). همدارنګه کولی شئ له هغه برېښنالیک څخه چې له برفي سره یې کاروئ ${CONTACT_EMAIL} ته ولیکئ او د خپلو معلوماتو کاپي یا ړنګول وغواړئ؛ موږ به په برېښنالیک تایید کړو او غوښتنه به په ۳۰ ورځو کې بشپړه کړو.`,
           `د Google لاسرسی: برفي له خپل Google حساب څخه په ${GOOGLE_PERMISSIONS} کې لرې کړئ.`,
-          "خبرتیاوې او مایکروفون: هر وخت یې په اپ یا د براوزر په امستنو کې بند کړئ.",
+          "خبرتیاوې، مایکروفون او د کارونې شمېرنه: هر وخت یې په اپ (پروفایل) یا د براوزر په امستنو کې بند کړئ.",
         ],
         after: ["د اوسېدو د ځای په پام کې نیولو سره، ښايي د ځایي قانون له مخې نور حقونه هم ولرئ؛ موږ سره اړیکه ونیسئ چې مرسته درسره وکړو."],
       },
@@ -406,6 +433,7 @@ export const PRIVACY: LegalDoc = {
           "برفي د ټولو لپاره یو زده‌کړیز اپ دی او ښايي کم عمره زده‌کوونکي او له ۱۸ کلونو کم زده‌کوونکي یې وکاروي. برفي داسې نه دی جوړ شوی چې له ماشومانو د نورو په پرتله ډېر معلومات راټول کړي او هېڅ اعلان نه ښيي.",
           `که له ۱۳ کلونو کم یاست، یا له هغه عمر کم یاست چې ستاسو په هېواد کې له دې تګلارې سره موافقه کولی شئ، مهرباني وکړئ برفي یوازې د مور، پلار یا سرپرست په اجازه او مرسته وکاروئ؛ ښه دا ده چې حساب همدوی جوړ او اداره کړي. موږ په پوهې سره د مور، پلار یا سرپرست له رضایت پرته د ۱۳ کلونو کم عمره ماشوم شخصي معلومات نه راټولوو. میندې، پلرونه او سرپرستان کولی شي د خپل ماشوم د معلوماتو د لیدلو یا ړنګولو لپاره ${CONTACT_EMAIL} ته ولیکي، او که پوه شو چې معلومات له اړین رضایت پرته راټول شوي، ړنګوو یې.`,
           "څرنګه چې د درجه‌بندۍ جدول (او، کله چې فعال شي، فیډ) د زده‌کوونکي نوم او اواتار نورو ته ښيي، سپارښتنه کوو چې کم عمره زده‌کوونکي د خپل بشپړ ریښتیني نوم پر ځای یو مستعار نوم وکاروي.",
+          "کله چې برفي پیل کړئ، پوښتي چې په کومه عمري ډله کې یاست. له ۱۳ کلونو کم زده‌کوونکی یوازې هغه وخت دوام ورکولی شي چې پلار، مور یا سرپرست تایید کړي چې د کارونې شرطونه او دا تګلاره یې لوستې او مني یې، او له ۱۶ کلونو کم زده‌کوونکو ته یادونه کېږي چې لقب ولیکي. پلار، مور یا سرپرست هر وخت کولی شي د خپل ماشوم حساب په اپ کې ړنګ کړي.",
         ],
       },
       {
@@ -416,7 +444,7 @@ export const PRIVACY: LegalDoc = {
       },
       {
         heading: "۱۲. موږ سره اړیکه",
-        p: [`د محرمیت په اړه پوښتنې، غوښتنې یا اندېښنې: ${CONTACT_EMAIL}`],
+        p: [`برفي ${OPERATOR} د «لعل کمیونیټي» لپاره چلوي او د برفي د معلوماتو د کارونې پرېکړه د هغه سره ده. د محرمیت په اړه پوښتنې، غوښتنې یا اندېښنې: ${CONTACT_EMAIL}`],
       },
     ],
   },
@@ -445,7 +473,7 @@ export const TERMS: LegalDoc = {
         list: [
           "You need an account to use Barfi. Give a real email address you can access, and keep your password secret. You are responsible for what happens in your account.",
           "One account is for one person. Do not share your account or use someone else's.",
-          "If you are under 13, or under the age at which you can agree to these terms where you live, a parent or guardian must agree to these terms and should create and manage your account.",
+          "If you are under 13, or under the age at which you can agree to these terms where you live, a parent or guardian must agree to these terms and should create and manage your account. When you start Barfi it asks your age group, and a learner under 13 continues only after a parent or guardian confirms their agreement.",
           "Tell us right away at the contact address below if you think someone else has accessed your account.",
         ],
       },
@@ -476,10 +504,10 @@ export const TERMS: LegalDoc = {
       {
         heading: "6. Purchases",
         list: [
-          "Where buying is available, you can buy gems or Barfi Super with afghanis through our payment provider, HesabPay. Prices are shown before you pay. HesabPay's own terms also apply to the payment.",
+          "Where buying is available, you can buy gems or Barfi Super with afghanis through our payment provider HesabPay, or buy Barfi Super with mobile credit after arranging it with us on WhatsApp. The price is shown in afghanis before you pay and it is the whole price: Barfi adds no hidden fees, taxes or charges. If your mobile operator or HesabPay charges a fee of its own, it is theirs, not Barfi's. HesabPay's own terms also apply to its payments.",
           "Barfi Super gives unlimited energy for 30 days from purchase (added to any time still left) and does not renew automatically.",
           "Gems and other in-app items are a license to use them inside Barfi. They have no cash value, cannot be exchanged for money and cannot be transferred to another account.",
-          `If a payment fails, is charged twice, or you did not receive what you paid for, write to ${CONTACT_EMAIL} and we will fix it or refund you. Other refunds are given where the law requires them.`,
+          `Learning in Barfi never requires a payment. Refunds are explained in our Refund Policy (${SITE_URL}/refund): in short, if a payment fails, is charged twice, or you did not receive what you paid for, write to ${CONTACT_EMAIL} and we will fix it or refund you.`,
         ],
       },
       {
@@ -509,7 +537,7 @@ export const TERMS: LegalDoc = {
       {
         heading: "11. Ending your account",
         p: [
-          `You can stop using Barfi at any time and ask us to delete your account by writing to ${CONTACT_EMAIL}. We may suspend or close accounts that seriously or repeatedly break these terms. Sections 4, 5, 9 and 10 continue after your account ends.`,
+          `You can stop using Barfi at any time and delete your account yourself in the app (Profile → Account → Delete my account and data), or ask us to by writing to ${CONTACT_EMAIL}. We may suspend or close accounts that seriously or repeatedly break these terms. Sections 4, 5, 9 and 10 continue after your account ends.`,
         ],
       },
       {
@@ -524,7 +552,7 @@ export const TERMS: LegalDoc = {
       },
       {
         heading: "14. Contact",
-        p: [`Questions about these terms: ${CONTACT_EMAIL}`],
+        p: [`Barfi is run by ${OPERATOR} for the Laal Community. Questions about these terms: ${CONTACT_EMAIL}`],
       },
     ],
   },
@@ -545,7 +573,7 @@ export const TERMS: LegalDoc = {
         list: [
           "برای استفاده از برفی به حساب نیاز دارید. یک ایمیل واقعی که به آن دسترسی دارید بدهید و رمز خود را مخفی نگه دارید. مسئولیت آنچه در حساب شما رخ می‌دهد با شماست.",
           "هر حساب برای یک نفر است. حساب خود را شریک نسازید و از حساب کس دیگر استفاده نکنید.",
-          "اگر زیر ۱۳ سال هستید، یا کمتر از سنی که در کشورتان می‌توانید این شرایط را بپذیرید، پدر، مادر یا سرپرست باید این شرایط را بپذیرد و بهتر است حساب را او بسازد و مدیریت کند.",
+          "اگر زیر ۱۳ سال هستید، یا کمتر از سنی که در کشورتان می‌توانید این شرایط را بپذیرید، پدر، مادر یا سرپرست باید این شرایط را بپذیرد و بهتر است حساب را او بسازد و مدیریت کند. وقتی برفی را شروع می‌کنید، گروه سنی شما را می‌پرسد، و یادگیرندهٔ زیر ۱۳ سال فقط بعد از تأیید پدر، مادر یا سرپرست ادامه می‌دهد.",
           "اگر فکر می‌کنید کس دیگری به حساب شما دسترسی یافته، فوراً از طریق آدرس تماس پایین به ما خبر دهید.",
         ],
       },
@@ -572,10 +600,10 @@ export const TERMS: LegalDoc = {
       {
         heading: "۶. خریدها",
         list: [
-          "جایی که خرید فعال باشد، می‌توانید الماس یا «سوپر برفی» را با افغانی از طریق فراهم‌کنندهٔ پرداخت ما، HesabPay، بخرید. قیمت‌ها پیش از پرداخت نشان داده می‌شوند. شرایط خود HesabPay نیز بر پرداخت اعمال می‌شود.",
+          "جایی که خرید فعال باشد، می‌توانید الماس یا «سوپر برفی» را با افغانی از طریق فراهم‌کنندهٔ پرداخت ما، HesabPay، بخرید، یا سوپر برفی را بعد از هماهنگی با ما در واتس‌اپ با کریدت موبایل بخرید. قیمت پیش از پرداخت به افغانی نشان داده می‌شود و همان قیمت کامل است: برفی هیچ فیس، مالیه یا هزینهٔ پنهانی اضافه نمی‌کند. اگر شرکت مخابراتی یا HesabPay فیس خودش را بگیرد، آن فیس مربوط به خود آن‌هاست، نه برفی. شرایط خود HesabPay نیز بر پرداخت‌های آن اعمال می‌شود.",
           "«سوپر برفی» از زمان خرید برای ۳۰ روز انرژی نامحدود می‌دهد (به زمان باقی‌مانده اضافه می‌شود) و خودکار تمدید نمی‌شود.",
           "الماس و دیگر اجناس داخل اپ فقط اجازهٔ استفاده در داخل برفی است. ارزش نقدی ندارند، با پول تبادله نمی‌شوند و به حساب دیگر منتقل نمی‌شوند.",
-          `اگر پرداختی ناکام شد، دو بار کسر شد یا آنچه را پرداخته‌اید نگرفتید، به ${CONTACT_EMAIL} بنویسید تا مشکل را حل کنیم یا پول را برگردانیم. دیگر بازپرداخت‌ها جایی انجام می‌شود که قانون بخواهد.`,
+          `یادگیری در برفی هرگز به پرداخت نیاز ندارد. بازپرداخت در پالیسی بازپرداخت ما (${SITE_URL}/refund) توضیح داده شده است: به طور خلاصه، اگر پرداختی ناکام شد، دو بار کسر شد یا آنچه را پرداخته‌اید نگرفتید، به ${CONTACT_EMAIL} بنویسید تا مشکل را حل کنیم یا پول را برگردانیم.`,
         ],
       },
       {
@@ -596,7 +624,7 @@ export const TERMS: LegalDoc = {
       },
       {
         heading: "۱۱. پایان حساب",
-        p: [`هر وقت بخواهید می‌توانید استفاده از برفی را متوقف کنید و با نوشتن به ${CONTACT_EMAIL} حذف حساب خود را بخواهید. ممکن است حساب‌هایی را که به طور جدی یا مکرر این شرایط را می‌شکنند تعلیق یا بسته کنیم. بخش‌های ۴، ۵، ۹ و ۱۰ پس از پایان حساب نیز باقی می‌مانند.`],
+        p: [`هر وقت بخواهید می‌توانید استفاده از برفی را متوقف کنید و حساب خود را خودتان در اپ حذف کنید (پروفایل ← حساب ← حذف حساب و معلومات من)، یا با نوشتن به ${CONTACT_EMAIL} از ما بخواهید. ممکن است حساب‌هایی را که به طور جدی یا مکرر این شرایط را می‌شکنند تعلیق یا بسته کنیم. بخش‌های ۴، ۵، ۹ و ۱۰ بعد از پایان حساب هم باقی می‌مانند.`],
       },
       {
         heading: "۱۲. حریم خصوصی",
@@ -608,7 +636,7 @@ export const TERMS: LegalDoc = {
       },
       {
         heading: "۱۴. تماس",
-        p: [`سوال دربارهٔ این شرایط: ${CONTACT_EMAIL}`],
+        p: [`برفی را ${OPERATOR} برای «لعل کمیونیتی» اداره می‌کند. سوال دربارهٔ این شرایط: ${CONTACT_EMAIL}`],
       },
     ],
   },
@@ -629,7 +657,7 @@ export const TERMS: LegalDoc = {
         list: [
           "د برفي د کارولو لپاره حساب ته اړتیا لرئ. داسې ریښتینی برېښنالیک ورکړئ چې لاسرسی ورته لرئ او پټنوم مو پټ وساتئ. په حساب کې د هر څه مسؤلیت ستاسو دی.",
           "هر حساب د یو کس لپاره دی. خپل حساب مه شریکوئ او د بل چا حساب مه کاروئ.",
-          "که له ۱۳ کلونو کم یاست، یا له هغه عمر کم یاست چې په خپل هېواد کې دا شرطونه منلی شئ، مور، پلار یا سرپرست باید دا شرطونه ومني او ښه دا ده چې حساب همدوی جوړ او اداره کړي.",
+          "که له ۱۳ کلونو کم یاست، یا له هغه عمر کم یاست چې په خپل هېواد کې دا شرطونه منلی شئ، مور، پلار یا سرپرست باید دا شرطونه ومني او ښه دا ده چې حساب همدوی جوړ او اداره کړي. کله چې برفي پیل کړئ، ستاسو عمري ډله پوښتي، او له ۱۳ کلونو کم زده‌کوونکی یوازې د پلار، مور یا سرپرست له تایید وروسته دوام ورکوي.",
           "که فکر کوئ بل چا ستاسو حساب ته لاسرسی موندلی، سمدلاسه د لاندې اړیکې پتې له لارې موږ ته خبر راکړئ.",
         ],
       },
@@ -656,10 +684,10 @@ export const TERMS: LegalDoc = {
       {
         heading: "۶. پېرودنې",
         list: [
-          "چېرې چې پېرل فعال وي، کولی شئ الماس یا «سوپر برفي» په افغانیو زموږ د تادیې چمتو کوونکي HesabPay له لارې وپېرئ. بیې له تادیې مخکې ښودل کېږي. د HesabPay خپل شرطونه هم په تادیه پلي کېږي.",
+          "چېرې چې پېرل فعال وي، کولی شئ الماس یا «سوپر برفي» په افغانیو زموږ د تادیې چمتو کوونکي HesabPay له لارې وپېرئ، یا سوپر برفي په واټس‌اپ کې له موږ سره له همغږۍ وروسته په موبایل کریډیټ وپېرئ. بیه له تادیې مخکې په افغانیو ښودل کېږي او همدا بشپړه بیه ده: برفي هېڅ پټ فیس، مالیه یا لګښت نه ورزیاتوي. که ستاسو مخابراتي شرکت یا HesabPay خپل فیس واخلي، هغه د هغوی دی، نه د برفي. د HesabPay خپل شرطونه هم د هغې په تادیو پلي کېږي.",
           "«سوپر برفي» د پېرلو له وخته ۳۰ ورځې نامحدوده انرژي درکوي (پاتې وخت ته ورزیاتېږي) او په خپله نه نوي کېږي.",
           "الماس او د اپ نور توکي یوازې په برفي کې د کارونې اجازه ده. نغدي ارزښت نه لري، په پیسو نه بدلېږي او بل حساب ته نه لېږدول کېږي.",
-          `که تادیه ناکامه شوه، دوه ځله وکټل شوه یا هغه څه مو ترلاسه نه کړل چې پیسې مو ورکړې، ${CONTACT_EMAIL} ته ولیکئ څو ستونزه حل کړو یا پیسې بېرته درکړو. نور بېرته ورکړې هلته کېږي چې قانون یې وغواړي.`,
+          `په برفي کې زده‌کړه هېڅکله تادیې ته اړتیا نه لري. د پیسو بېرته ورکول زموږ د پیسو د بېرته ورکولو په تګلاره (${SITE_URL}/refund) کې تشریح شوي: په لنډه توګه، که تادیه ناکامه شوه، دوه ځله وکټل شوه یا هغه څه مو ترلاسه نه کړل چې پیسې مو ورکړې، ${CONTACT_EMAIL} ته ولیکئ څو ستونزه حل کړو یا پیسې بېرته درکړو.`,
         ],
       },
       {
@@ -680,7 +708,7 @@ export const TERMS: LegalDoc = {
       },
       {
         heading: "۱۱. د حساب پای",
-        p: [`هر وخت کولی شئ د برفي کارول ودروئ او ${CONTACT_EMAIL} ته په لیکلو د خپل حساب ړنګول وغواړئ. ښايي هغه حسابونه وځنډوو یا وتړو چې په جدي یا تکراري ډول دا شرطونه ماتوي. ۴، ۵، ۹ او ۱۰ برخې د حساب له پای وروسته هم پاتې کېږي.`],
+        p: [`هر وخت کولی شئ د برفي کارول ودروئ او خپل حساب پخپله په اپ کې ړنګ کړئ (پروفایل ← حساب ← زما حساب او معلومات ړنګ کړه)، یا ${CONTACT_EMAIL} ته په لیکلو یې له موږ وغواړئ. ښايي هغه حسابونه وځنډوو یا وتړو چې په جدي یا تکراري ډول دا شرطونه ماتوي. ۴، ۵، ۹ او ۱۰ برخې د حساب له پای وروسته هم پاتې کېږي.`],
       },
       {
         heading: "۱۲. محرمیت",
@@ -692,10 +720,251 @@ export const TERMS: LegalDoc = {
       },
       {
         heading: "۱۴. اړیکه",
-        p: [`د دې شرطونو په اړه پوښتنې: ${CONTACT_EMAIL}`],
+        p: [`برفي ${OPERATOR} د «لعل کمیونیټي» لپاره چلوي. د دې شرطونو په اړه پوښتنې: ${CONTACT_EMAIL}`],
       },
     ],
   },
 };
 
-export const LEGAL_DOCS: Record<LegalDocId, LegalDoc> = { privacy: PRIVACY, terms: TERMS };
+
+// ---------------------------------------------------------------------------------------------------------------
+// Refund Policy (launch checklist, Dec 2026). Keep it true to the code: learning is free, Barfi Super is a one-off
+// 30-day purchase that never renews (src/lib/superPlan.ts SUPER_PRICE_AFN), gems are bought through HesabPay where
+// buying is available (api/pay), and mobile-credit Super is arranged on WhatsApp and added by an admin.
+// ---------------------------------------------------------------------------------------------------------------
+
+export const REFUND: LegalDoc = {
+  en: {
+    lang: "en", dir: "ltr", langName: "English", title: "Barfi Refund Policy",
+    effective: `Effective date: ${EFFECTIVE_DATE}`,
+    intro: [
+      "Learning in Barfi is free: every course and lesson can be used without paying. This policy explains the few optional things you can pay for, and what happens if something goes wrong with a payment.",
+    ],
+    sections: [
+      {
+        heading: "1. What you can pay for",
+        list: [
+          "Barfi Super: more time with Barfi (the tutor) and unlimited energy for 30 days, for the price shown on the Barfi Super page (in afghanis). It is a one-off purchase: it does not renew and nothing is charged again unless you buy it again.",
+          "Gems, where buying them is available, through our payment provider HesabPay.",
+        ],
+        after: ["The price shown before you pay is the whole price. Barfi adds no hidden fees, taxes or charges, and there are no subscriptions that renew by themselves. If your mobile operator or HesabPay charges a fee of its own, that fee is theirs."],
+      },
+      {
+        heading: "2. When we refund",
+        list: [
+          "A payment failed but you were charged, you were charged twice, or you did not receive what you paid for: we will give you what you paid for or refund you.",
+          "Mobile credit sent for Barfi Super that we could not match to your account: we will add Super to your account or agree with you how to return it.",
+          "Any other case where the law where you live gives you a right to a refund.",
+        ],
+        after: ["Gems and Super time you have already used are not refunded. Deleting your account erases any gems and Super time left on it, so if you want a refund for a recent purchase, write to us before you delete your account."],
+      },
+      {
+        heading: "3. How to ask for a refund",
+        p: [`Write to ${CONTACT_EMAIL} from the email address of your Barfi account. Tell us what you bought, the date, the amount and, if you have them, the HesabPay transaction reference or the mobile number you sent credit from. We will reply by email, and when a refund is due we return it the same way you paid wherever that is possible.`],
+      },
+      {
+        heading: "4. Changes",
+        p: ["If we change this policy we will update the effective date at the top. A change never takes away a refund you were already owed."],
+      },
+    ],
+  },
+  fa: {
+    lang: "fa", dir: "rtl", langName: "دری", title: "پالیسی بازپرداخت برفی",
+    effective: `تاریخ اجرا: \u2066${EFFECTIVE_DATE}\u2069`,
+    intro: [
+      "یادگیری در برفی رایگان است: همهٔ کورس‌ها و درس‌ها بدون پرداخت قابل استفاده‌اند. این پالیسی چند چیز اختیاری را که می‌توانید برایش پول بدهید، و این‌که اگر در پرداخت مشکلی پیش آمد چه می‌شود، توضیح می‌دهد.",
+    ],
+    sections: [
+      {
+        heading: "۱. برای چه می‌توانید پول بدهید",
+        list: [
+          "سوپر برفی: وقت بیشتر با برفی (معلم) و انرژی بی‌پایان برای ۳۰ روز، به قیمتی که در صفحهٔ سوپر برفی (به افغانی) نشان داده می‌شود. این یک خرید یک‌باره است: خودبه‌خود تمدید نمی‌شود و تا دوباره نخرید، هیچ پولی دوباره گرفته نمی‌شود.",
+          "الماس، جایی که خریدش فعال باشد، از طریق فراهم‌کنندهٔ پرداخت ما HesabPay.",
+        ],
+        after: ["قیمتی که پیش از پرداخت نشان داده می‌شود، قیمت کامل است. برفی هیچ فیس، مالیه یا هزینهٔ پنهانی اضافه نمی‌کند و هیچ اشتراکی که خودبه‌خود تمدید شود وجود ندارد. اگر شرکت مخابراتی یا HesabPay فیس خودش را بگیرد، آن فیس مربوط به خود آن‌هاست."],
+      },
+      {
+        heading: "۲. چه وقت پول را برمی‌گردانیم",
+        list: [
+          "پرداخت ناکام شد اما پول از شما کسر شد، دو بار کسر شد، یا آنچه را پرداخته‌اید نگرفتید: آنچه را خریده‌اید به شما می‌دهیم یا پول را برمی‌گردانیم.",
+          "کریدت موبایلی که برای سوپر برفی فرستادید و ما نتوانستیم آن را به حساب شما وصل کنیم: سوپر را به حسابتان اضافه می‌کنیم یا با شما دربارهٔ برگرداندنش توافق می‌کنیم.",
+          "هر حالت دیگری که قانون محل زندگی شما حق بازپرداخت داده باشد.",
+        ],
+        after: ["الماس‌ها و وقت سوپری که استفاده کرده‌اید بازپرداخت نمی‌شود. حذف حساب، الماس‌ها و وقت سوپری را که مانده پاک می‌کند؛ پس اگر برای یک خرید تازه بازپرداخت می‌خواهید، پیش از حذف حساب به ما بنویسید."],
+      },
+      {
+        heading: "۳. چطور بازپرداخت بخواهید",
+        p: [`از ایمیل حساب برفی خود به ${CONTACT_EMAIL} بنویسید. بگویید چه خریدید، تاریخ، مبلغ و، اگر دارید، شمارهٔ مرجع تراکنش HesabPay یا شمارهٔ موبایلی که از آن کریدت فرستادید. ما با ایمیل پاسخ می‌دهیم و وقتی بازپرداخت لازم باشد، هر جا ممکن باشد از همان راهی که پرداختید پول را برمی‌گردانیم.`],
+      },
+      {
+        heading: "۴. تغییرات",
+        p: ["اگر این پالیسی را تغییر دهیم، تاریخ اجرا را در بالای صفحه به‌روز می‌کنیم. هیچ تغییری بازپرداختی را که پیش از آن حق شما بوده از بین نمی‌برد."],
+      },
+    ],
+  },
+  ps: {
+    lang: "ps", dir: "rtl", langName: "پښتو", title: "د برفي د پیسو د بېرته ورکولو تګلاره",
+    effective: `د پلي کېدو نېټه: \u2066${EFFECTIVE_DATE}\u2069`,
+    intro: [
+      "په برفي کې زده‌کړه وړیا ده: ټول کورسونه او لوستونه پرته له تادیې کارېدای شي. دا تګلاره هغه څو اختیاري شیان تشریح کوي چې پیسې ورته ورکولی شئ، او دا چې که په تادیه کې ستونزه پېښه شي څه کېږي.",
+    ],
+    sections: [
+      {
+        heading: "۱. د څه لپاره پیسې ورکولی شئ",
+        list: [
+          "سوپر برفي: له برفي (ښوونکي) سره ډېر وخت او د ۳۰ ورځو لپاره نه ختمېدونکې انرژي، په هغه بیه چې د سوپر برفي په پاڼه کې (په افغانیو) ښودل کېږي. دا یو ځلې پېرود دی: پخپله نه نوي کېږي او تر هغه چې بیا یې ونه پېرئ، بیا پیسې نه اخیستل کېږي.",
+          "الماس، چېرې چې یې پېرل فعال وي، زموږ د تادیې چمتو کوونکي HesabPay له لارې.",
+        ],
+        after: ["هغه بیه چې له تادیې مخکې ښودل کېږي، بشپړه بیه ده. برفي هېڅ پټ فیس، مالیه یا لګښت نه ورزیاتوي او هېڅ داسې ګډون نشته چې پخپله نوی شي. که ستاسو مخابراتي شرکت یا HesabPay خپل فیس واخلي، هغه د هغوی دی."],
+      },
+      {
+        heading: "۲. کله پیسې بېرته درکوو",
+        list: [
+          "تادیه ناکامه شوه خو پیسې مو وکټل شوې، دوه ځله وکټل شوې، یا هغه څه مو ترلاسه نه کړل چې پیسې مو ورکړې: هغه څه چې پېرلي مو درکوو یا پیسې بېرته درکوو.",
+          "هغه موبایل کریډیټ چې د سوپر برفي لپاره مو لېږلی او موږ ستاسو له حساب سره ونه شو تړلی: سوپر ستاسو حساب ته ورزیاتوو یا له تاسو سره د بېرته ورکولو په اړه جوړجاړی کوو.",
+          "هر بل حالت چې ستاسو د اوسېدو د ځای قانون د پیسو د بېرته اخیستو حق درکړی وي.",
+        ],
+        after: ["هغه الماسونه او د سوپر وخت چې کارولي مو دي، بېرته نه ورکول کېږي. د حساب ړنګول پاتې الماسونه او د سوپر وخت پاکوي؛ نو که د یوه تازه پېرود لپاره پیسې بېرته غواړئ، د حساب له ړنګولو مخکې موږ ته ولیکئ."],
+      },
+      {
+        heading: "۳. څنګه د پیسو بېرته ورکول وغواړئ",
+        p: [`د خپل برفي حساب له برېښنالیک څخه ${CONTACT_EMAIL} ته ولیکئ. ووایئ چې څه مو پېرلي، نېټه، اندازه او، که لرئ یې، د HesabPay د راکړې ورکړې د حوالې شمېره یا هغه موبایل شمېره چې کریډیټ مو ترې لېږلی. موږ په برېښنالیک ځواب درکوو او کله چې پیسې بېرته ورکول اړین وي، هر چېرې چې شونې وي د هماغې لارې یې بېرته درکوو چې تاسو پرې تادیه کړې.`],
+      },
+      {
+        heading: "۴. بدلونونه",
+        p: ["که دا تګلاره بدله کړو، د پاڼې په سر کې د پلي کېدو نېټه تازه کوو. هېڅ بدلون هغه بېرته ورکړه له منځه نه وړي چې له مخکې ستاسو حق وه."],
+      },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Cookie Policy (launch checklist, Dec 2026). Keep it true to the code: the storage keys below are the ones the app
+// uses (src/store.ts barfi-progress, src/lib/authStorage barfi-auth, src/lib/consent barfi-consent, …), and Google
+// Analytics (src/lib/analytics) loads only after the learner allows it (src/lib/consent, ConsentBanner).
+// ---------------------------------------------------------------------------------------------------------------
+
+export const COOKIES: LegalDoc = {
+  en: {
+    lang: "en", dir: "ltr", langName: "English", title: "Barfi Cookie Policy",
+    effective: `Effective date: ${EFFECTIVE_DATE}`,
+    intro: [
+      "Cookies and similar storage are small pieces of data a website or app keeps on your device. This policy lists everything Barfi keeps, why, and how to change it. Barfi has no advertising cookies, no tracking pixels and no ad networks.",
+    ],
+    sections: [
+      {
+        heading: "1. Essential storage (always on)",
+        p: ["Barfi needs these to work, so they are not part of the choice in the cookie notice. They stay on your device and are not used to track you:"],
+        list: [
+          "barfi-progress: your progress and settings, so lessons, streaks and rewards work, also offline.",
+          "barfi-auth: your sign-in session, so you stay signed in.",
+          "barfi-consent: your answer to the cookie notice, so we don't ask again.",
+          "Small markers starting with barfi- (for example the voice you picked, the last reminder shown, tutor results waiting to be saved).",
+          "Session storage, cleared when you close the tab: the reference of a checkout in progress and similar short-lived markers.",
+          "The service worker cache: the app's files, lessons, pictures and sounds, so Barfi opens without the internet. In the Android app the same data is kept in the app's own storage.",
+        ],
+      },
+      {
+        heading: "2. Usage statistics (only if you allow it)",
+        p: [
+          "Google Analytics counts which screens of Barfi are opened (never your name, email or anything you type) and sets Google's cookies _ga and _ga_<id> on this site, which Google keeps for up to 2 years. It is loaded only if you choose \"Allow\" in the cookie notice. If you choose \"No, essential only\", or don't answer, it is not loaded at all.",
+          "You can change your choice at any time in Profile → Usage statistics. Turning it off stops Google Analytics and removes its cookies from this site.",
+        ],
+      },
+      {
+        heading: "3. Other companies' cookies",
+        p: [
+          "If you choose \"Continue with Google\" on the website, Google's sign-in script (from accounts.google.com) runs and may use Google's own cookies, under Google's privacy policy. Share buttons for WhatsApp, Telegram, Facebook and X are plain links: nothing from those companies loads until you tap one.",
+        ],
+      },
+      {
+        heading: "4. How to remove it",
+        p: [
+          `You can clear all of this in your browser's or phone's settings (site data / storage). Clearing it signs you out; progress saved to your account comes back when you sign in again. For more about how Barfi handles information, see our Privacy Policy (${SITE_URL}/privacy). Questions: ${CONTACT_EMAIL}`,
+        ],
+      },
+    ],
+  },
+  fa: {
+    lang: "fa", dir: "rtl", langName: "دری", title: "پالیسی کوکی برفی",
+    effective: `تاریخ اجرا: \u2066${EFFECTIVE_DATE}\u2069`,
+    intro: [
+      "کوکی‌ها و حافظه‌های مشابه تکه‌های کوچک معلومات‌اند که یک ویب‌سایت یا اپ روی دستگاه شما نگه می‌دارد. این پالیسی هر چیزی را که برفی نگه می‌دارد، دلیلش و راه تغییرش را فهرست می‌کند. برفی هیچ کوکی اعلانی، پیکسل ردیابی یا شبکهٔ اعلانی ندارد.",
+    ],
+    sections: [
+      {
+        heading: "۱. حافظهٔ ضروری (همیشه روشن)",
+        p: ["برفی برای کار کردن به این‌ها نیاز دارد، پس بخشی از انتخاب در اطلاعیهٔ کوکی نیستند. روی دستگاه شما می‌مانند و برای ردیابی شما استفاده نمی‌شوند:"],
+        list: [
+          "barfi-progress: پیشرفت و تنظیمات شما، تا درس‌ها، ردیف روزها و جایزه‌ها، حتی بدون انترنت، کار کنند.",
+          "barfi-auth: نشست ورود شما، تا وارد بمانید.",
+          "barfi-consent: پاسخ شما به اطلاعیهٔ کوکی، تا دوباره نپرسیم.",
+          "نشانه‌های کوچکی که با barfi- شروع می‌شوند (مثلاً صدایی که انتخاب کرده‌اید، آخرین یادآوری، نتیجه‌های معلم که منتظر ذخیره‌اند).",
+          "حافظهٔ نشست که با بستن تب پاک می‌شود: مرجع یک پرداخت در جریان و نشانه‌های کوتاه‌مدت مشابه.",
+          "حافظهٔ service worker: فایل‌های اپ، درس‌ها، تصاویر و صداها تا برفی بدون انترنت باز شود. در اپ اندروید همین معلومات در حافظهٔ خود اپ نگه داشته می‌شود.",
+        ],
+      },
+      {
+        heading: "۲. آمار استفاده (فقط اگر اجازه بدهید)",
+        p: [
+          "Google Analytics می‌شمارد کدام صفحه‌های برفی باز می‌شوند (هرگز نام، ایمیل یا چیزی که می‌نویسید) و کوکی‌های Google یعنی _ga و _ga_<id> را روی این سایت می‌گذارد که Google تا ۲ سال نگه می‌دارد. فقط وقتی بار می‌شود که در اطلاعیهٔ کوکی «اجازه می‌دهم» را انتخاب کنید. اگر «نه، فقط ضروری» را انتخاب کنید یا جواب ندهید، اصلاً بار نمی‌شود.",
+          "هر وقت بخواهید می‌توانید انتخاب خود را در پروفایل ← آمار استفاده تغییر دهید. خاموش کردن آن Google Analytics را متوقف می‌کند و کوکی‌هایش را از این سایت پاک می‌کند.",
+        ],
+      },
+      {
+        heading: "۳. کوکی‌های شرکت‌های دیگر",
+        p: [
+          "اگر در ویب‌سایت «ادامه با Google» را انتخاب کنید، اسکریپت ورود Google (از accounts.google.com) اجرا می‌شود و ممکن است مطابق پالیسی حریم خصوصی Google از کوکی‌های خود Google استفاده کند. دکمه‌های شریک کردن در واتس‌اپ، تلگرام، فیسبوک و X فقط لینک‌اند: تا یکی را نزنید، هیچ چیزی از آن شرکت‌ها بار نمی‌شود.",
+        ],
+      },
+      {
+        heading: "۴. چطور پاکش کنید",
+        p: [
+          `می‌توانید همهٔ این‌ها را از تنظیمات مرورگر یا گوشی (معلومات سایت / حافظه) پاک کنید. با پاک کردن، از حساب خارج می‌شوید؛ پیشرفت ذخیره‌شده در حساب پس از ورود دوباره برمی‌گردد. برای اطلاعات بیشتر دربارهٔ رفتار برفی با معلومات، پالیسی حریم خصوصی ما (${SITE_URL}/privacy) را ببینید. سوال: ${CONTACT_EMAIL}`,
+        ],
+      },
+    ],
+  },
+  ps: {
+    lang: "ps", dir: "rtl", langName: "پښتو", title: "د برفي د کوکیز تګلاره",
+    effective: `د پلي کېدو نېټه: \u2066${EFFECTIVE_DATE}\u2069`,
+    intro: [
+      "کوکیز او ورته حافظې د معلوماتو کوچنۍ ټوټې دي چې یوه وېبپاڼه یا اپ یې ستاسو په وسیله کې ساتي. دا تګلاره هر هغه څه لیست کوي چې برفي یې ساتي، ولې یې ساتي او څنګه یې بدلولی شئ. برفي هېڅ د اعلان کوکیز، د تعقیب پېکسلونه یا د اعلانونو شبکې نه لري.",
+    ],
+    sections: [
+      {
+        heading: "۱. اړینه حافظه (تل روښانه)",
+        p: ["برفي د کار لپاره دې ته اړتیا لري، نو د کوکیز په خبرتیا کې د انتخاب برخه نه ده. ستاسو په وسیله کې پاتې کېږي او ستاسو د تعقیب لپاره نه کارول کېږي:"],
+        list: [
+          "barfi-progress: ستاسو پرمختګ او امستنې، څو لوستونه، د ورځو لړۍ او انعامونه، حتی له انټرنټ پرته، کار وکړي.",
+          "barfi-auth: ستاسو د ننوتلو غونډه، څو ننوتي پاتې شئ.",
+          "barfi-consent: د کوکیز خبرتیا ته ستاسو ځواب، څو بیا یې ونه پوښتو.",
+          "کوچنۍ نښې چې په barfi- پیلېږي (لکه هغه غږ چې ټاکلی مو دی، وروستۍ یادونه، د ښوونکي پایلې چې د ساتلو انتظار باسي).",
+          "د غونډې حافظه چې د ټب په تړلو پاکېږي: د روانې تادیې حواله او ورته لنډمهاله نښې.",
+          "د service worker حافظه: د اپ فایلونه، لوستونه، انځورونه او غږونه څو برفي له انټرنټ پرته پرانیستل شي. په اندروید اپ کې همدا معلومات د اپ په خپله حافظه کې ساتل کېږي.",
+        ],
+      },
+      {
+        heading: "۲. د کارونې شمېرنه (یوازې که اجازه ورکړئ)",
+        p: [
+          "Google Analytics شمېري چې د برفي کومې پاڼې پرانیستل کېږي (هېڅکله ستاسو نوم، برېښنالیک یا هغه څه چې لیکئ یې) او په دې سایټ د Google کوکیز _ga او _ga_<id> ږدي چې Google یې تر ۲ کلونو ساتي. یوازې هغه وخت پورته کېږي چې د کوکیز په خبرتیا کې «اجازه ورکوم» وټاکئ. که «نه، یوازې اړین» وټاکئ یا ځواب ورنه کړئ، هېڅ نه پورته کېږي.",
+          "هر وخت کولی شئ خپل انتخاب په پروفایل ← د کارونې شمېرنه کې بدل کړئ. بندول یې Google Analytics دروي او د هغې کوکیز له دې سایټ پاکوي.",
+        ],
+      },
+      {
+        heading: "۳. د نورو شرکتونو کوکیز",
+        p: [
+          "که په وېبپاڼه کې «له Google سره دوام» وټاکئ، د Google د ننوتلو سکریپټ (له accounts.google.com) چلېږي او ښايي د Google د محرمیت تګلارې سره سم د Google خپل کوکیز وکاروي. په واټس‌اپ، ټلیګرام، فېسبوک او X کې د شریکولو تڼۍ یوازې لینکونه دي: تر هغه چې پر یوې ټک نه کړئ، د هغو شرکتونو هېڅ شی نه پورته کېږي.",
+        ],
+      },
+      {
+        heading: "۴. څنګه یې پاک کړئ",
+        p: [
+          `کولی شئ دا ټول د براوزر یا تلیفون په امستنو (د سایټ معلومات / حافظه) کې پاک کړئ. په پاکولو سره له حساب وځئ؛ په حساب کې ساتل شوی پرمختګ له بیا ننوتلو وروسته بېرته راځي. د دې په اړه د نورو معلوماتو لپاره چې برفي له معلوماتو سره څنګه چلند کوي، زموږ د محرمیت تګلاره (${SITE_URL}/privacy) وګورئ. پوښتنې: ${CONTACT_EMAIL}`,
+        ],
+      },
+    ],
+  },
+};
+
+export const LEGAL_DOCS: Record<LegalDocId, LegalDoc> = { privacy: PRIVACY, terms: TERMS, refund: REFUND, cookies: COOKIES };

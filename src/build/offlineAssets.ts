@@ -55,7 +55,7 @@ export function checkBundle(files: string[], read: (rel: string) => string, opts
     const m = files.includes("asset-manifest.json") ? (JSON.parse(read("asset-manifest.json")) as { files?: Record<string, unknown> }).files ?? {} : {};
     for (const f of Object.keys(m)) if (!has.has(f)) out.push({ file: f, problem: "character 3D missing from the APK" });
   }
-  for (const f of files.filter((x) => /\.(html|js|css|json)$/.test(x) && x !== "asset-manifest.json" && !/^(privacy|terms)\//.test(x))) {
+  for (const f of files.filter((x) => /\.(html|js|css|json)$/.test(x) && x !== "asset-manifest.json" && !/^(privacy|terms|refund|cookies)\//.test(x))) {
     for (const u of remoteAssetUrls(read(f))) out.push({ file: f, problem: `remote asset URL: ${u}` });
   }
   return out;

@@ -31,7 +31,7 @@ img { max-width: 100%; }
 
 /* ---------- buttons ---------- */
 .btn {
-  --c: var(--card); --s: var(--line); --t: var(--blue);
+  --c: var(--card); --s: var(--line); --t: var(--btn-text, var(--blue)); /* --btn-text: compliance.css (contrast) */
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 50px; padding: 0 1.4rem; border: 2px solid var(--s); border-bottom-width: 5px;
   border-radius: var(--radius); background: var(--c); color: var(--t);
@@ -44,7 +44,7 @@ img { max-width: 100%; }
 .btn.primary:disabled { --c: var(--line); --s: var(--line); --t: #a3abba; }
 .btn.danger { --c: var(--red); --s: var(--red-d); --t: #fff; }
 .btn.white { --c: #fff; --s: rgba(0,0,0,.15); --t: var(--unit, var(--green)); width: 100%; }
-.btn.ghost { --t: var(--blue); }
+.btn.ghost { --t: var(--btn-text, var(--blue)); }
 .btn.ghost.danger { --c: var(--card); --s: var(--line); --t: var(--red); }
 .btn.danger-outline { --t: var(--red); margin-top: 2rem; }
 .btn.wide { width: 100%; }

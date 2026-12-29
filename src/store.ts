@@ -35,7 +35,13 @@ export const HISTORY_DAYS = 120;
 /** A new learner starts with one streak shield. */
 export const START_FREEZES = 1;
 
-export interface Profile { name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig }
+export interface Profile {
+  name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig;
+  /** Age group asked in onboarding (launch checklist); never an exact age or birthday. Missing for older profiles. */
+  age?: "u13" | "13-15" | "16+";
+  /** A learner under 13: a parent or guardian confirmed they agree to the Terms and Privacy Policy. */
+  parentConsent?: boolean;
+}
 export interface Daily {
   date: string; quests: string[]; claimed: string[];
   lessons: number; correct: number; words: number; combo: number; code: number; perfect: number;

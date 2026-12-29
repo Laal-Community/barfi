@@ -24,6 +24,8 @@ const ProfileSchema = z.object({
   reason: z.number().int().min(0).max(10).nullable().catch(null),
   goal: z.number().int().min(0).max(GOALS.length - 1).catch(1),
   avatar: AvatarSchema.optional().catch(undefined),
+  age: z.enum(["u13", "13-15", "16+"]).optional().catch(undefined),
+  parentConsent: z.boolean().optional().catch(undefined),
 });
 
 /** A progress object from a file or the cloud. Missing fields get safe defaults; wrong shapes are rejected. */
