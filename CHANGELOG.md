@@ -6,11 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-28
+
+نسخهٔ اصلاحی برای اپ‌خانه: فایل‌های پایتون (Pyodide) دوباره داخل اپ اندروید هستند. نسخهٔ اندروید 2101.
+Hotfix for AppKhana: the Python (Pyodide) files are back inside the Android app. Android versionCode 2101.
+
 ### Added
 - محیط کدنویسی Python حالا تمام صفحه را می‌گیرد و دکمهٔ «بازگشت» همیشه بالای صفحه پیداست؛ ادیتور و خروجی هر کدام دکمهٔ تمام‌صفحه دارند و دکمهٔ بازگشت، حرکت برگشت اندروید یا Escape اول از تمام‌صفحه بیرون می‌آورد. تا وقتی Python بار اول آماده شود، یک اسکلتون (ادیتور، دکمه‌ها و خروجی) نشان داده می‌شود و «اجرا» غیرفعال است؛ اگر Python بار نشود، پیام روشن با «دوباره امتحان کن» می‌آید (#127)
 - The Python IDE now covers the whole screen with a back button always in sight; the editor and the output each have a fullscreen toggle, and the back button, the Android back gesture or Escape leave fullscreen first. Until Python is ready the first time, a skeleton (editor, keys, Run and output) stands in and Run is disabled; a failed load shows a clear error with Retry and the small built-in Python as a way on (`src/ide/PythonIDE.tsx`, #127)
 
 ### Fixed
+- فایل‌های پایتون (Pyodide) در بستهٔ اندروید هستند؛ بستهٔ 0.21.0 در اپ‌خانه آن‌ها را نداشت و درس‌های پایتون اجرا نمی‌شد.
+- The Android package includes the Python (Pyodide) files again; the 0.21.0 build on AppKhana shipped without them, so Python lessons could not run.
 - صفحهٔ `/download` (و حریم خصوصی و شرایط) حالا برای همه باز می‌شود؛ گوشی‌ای که سرویس‌ورکر قدیمی داشت به جای آن صفحهٔ ورود اپ را نشان می‌داد.
 - `/download`, `/privacy` and `/terms` open for everyone: a phone with an older service worker showed the app's sign-in screen instead; the app now drops that worker and loads the page again (`src/lib/staticPageGuard.ts`).
 
