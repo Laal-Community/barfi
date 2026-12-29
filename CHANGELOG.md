@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **سئوی صفحهٔ اول**: نام «Barfi | برفی» در عنوان، مانیفست و داده‌های ساختاریافته؛ توضیح تازه، تگ‌های robots و نصب روی آیفون/اندروید، و تصویر پیش‌نمایش تازه.
+- Home page SEO: the name "Barfi | برفی" in the title, manifest (`id`, `categories`), JSON-LD and Open Graph; new description, robots/application-name/Apple web-app tags, og:image type and alt, and a new 1200×630 share card (`public/img/og-card.png`).
+
 ## [0.21.1] - 2026-12-28
 
 نسخهٔ اصلاحی برای اپ‌خانه: فایل‌های پایتون (Pyodide) دوباره داخل اپ اندروید هستند. نسخهٔ اندروید 2101.

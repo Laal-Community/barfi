@@ -55,9 +55,11 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
-        name: "برفی · Barfi",
+        name: "Barfi | برفی",
         short_name: "برفی",
-        description: "برنامه‌نویسی، زبان انگلیسی، آلمانی و ترکی را به فارسی و پښتو یاد بگیر. Learn programming, English, German and Turkish in Persian and Pashto.",
+        id: base,
+        categories: ["education", "productivity"],
+        description: "انگلیسی، آلمانی، ترکی، برنامه‌نویسی و خط شکستهٔ انگلیسی را به فارسی و پښتو یاد بگیر. Learn English, German, Turkish, programming and cursive in Dari and Pashto.",
         lang: "fa",
         dir: "rtl",
         start_url: base,
