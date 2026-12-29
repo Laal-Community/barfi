@@ -55,13 +55,12 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
-        // A stable id, so a later change to start_url never makes browsers see a different app.
-        id: base,
-        name: "برفی · Barfi",
+        name: "Barfi | برفی",
         short_name: "برفی",
+        id: base,
         categories: ["education", "productivity"],
         prefer_related_applications: false,
-        description: "برنامه‌نویسی، زبان انگلیسی، آلمانی و ترکی را به فارسی و پښتو یاد بگیر. Learn programming, English, German and Turkish in Persian and Pashto.",
+        description: "انگلیسی، آلمانی، ترکی، برنامه‌نویسی و خط شکستهٔ انگلیسی را به فارسی و پښتو یاد بگیر. Learn English, German, Turkish, programming and cursive in Dari and Pashto.",
         lang: "fa",
         dir: "rtl",
         start_url: base,
