@@ -44,6 +44,8 @@ export interface DownloadText {
   faqTitle: string; faq: { q: string; a: string }[];
   /** "Home" in the breadcrumb. */
   home: string;
+  /** Footer link to the /super page. */
+  superLink: string;
 }
 
 const fa: DownloadText = {
@@ -92,10 +94,10 @@ const fa: DownloadText = {
     { q: "برفی چیست؟", a: "برفی اپ یادگیری برنامه‌نویسی، زبان انگلیسی، آلمانی و ترکی به فارسی و پښتو است؛ با درس‌های چنددقیقه‌ای و بازی‌گونه. برفی را لعل کامیونیتی در افغانستان ساخته است." },
     { q: "برفی را چطور روی اندروید نصب کنم؟", a: "دکمهٔ اپ‌خانه را بزن تا برفی از اپ‌خانه نصب شود و خودش به‌روز بماند، یا فایل APK را مستقیم دانلود کن و بازش کن. اگر اندروید اجازهٔ نصب از این منبع را خواست، برای همان مرورگر یا فایل‌منیجر اجازه بده." },
     { q: "برفی برای آیفون هم هست؟", a: "برفی اپ App Store ندارد، اما نسخهٔ وب آن را می‌توانی با Safari روی صفحهٔ اصلی آیفون یا آیپد بگذاری و مثل یک اپ از آن استفاده کنی. مراحلش در همین صفحه است." },
-    { q: "دانلود برفی پول دارد؟", a: "نه. دانلود و درس‌ها رایگان است. سوپر برفی یک اشتراک اختیاری است که امکانات بیشتر می‌دهد." },
+    { q: "دانلود برفی پول دارد؟", a: "نه. دانلود و درس‌ها رایگان است. سوپر برفی یک اشتراک اختیاری ۹۹ افغانی برای ۳۰ روز است که امکانات بیشتر می‌دهد." },
     { q: "کدام نسخه جدیدتر است؟", a: "دکمهٔ «دانلود مستقیم» همیشه آخرین فایل APK منتشرشده را می‌دهد. اپ‌خانه هم بعد از بررسی، نسخهٔ جدید را خودش نصب می‌کند." },
   ],
-  home: "برفی",
+  home: "برفی", superLink: "سوپر برفی",
 };
 
 const ps: DownloadText = {
@@ -144,10 +146,10 @@ const ps: DownloadText = {
     { q: "برفي څه شی دی؟", a: "برفي په پښتو او فارسي کې د پروګرام لیکلو، انګلیسي، الماني او ترکي ژبې د زده کړې اپ دی؛ د څو دقیقو لوبې ته ورته درسونو سره. برفي لعل کمیونټي په افغانستان کې جوړ کړی." },
     { q: "برفي په اندروید کې څنګه نصب کړم؟", a: "د اپ‌خانې تڼۍ ووهه چې برفي له اپ‌خانې نصب شي او پخپله تازه پاتې شي، یا د APK فایل مستقیم ډاونلوډ او پرانیزه. که اندروید د دې سرچینې د نصب اجازه وغوښته، همغه براوزر یا فایل منیجر ته اجازه ورکړه." },
     { q: "برفي د آیفون لپاره هم شته؟", a: "برفي د App Store اپ نه لري، خو د هغه وېب نسخه د Safari له لارې د آیفون یا آیپډ اصلي پاڼې ته اچولی شې او د اپ په څېر یې کارولی شې. ګامونه یې په همدې پاڼه کې دي." },
-    { q: "د برفي ډاونلوډ پیسې لري؟", a: "نه. ډاونلوډ او درسونه وړیا دي. سوپر برفي یو اختیاري ګډون دی چې نورې اسانتیاوې ورکوي." },
+    { q: "د برفي ډاونلوډ پیسې لري؟", a: "نه. ډاونلوډ او درسونه وړیا دي. سوپر برفي د ۳۰ ورځو لپاره ۹۹ افغانۍ اختیاري ګډون دی چې نورې اسانتیاوې ورکوي." },
     { q: "کومه نسخه نوې ده؟", a: "د «مستقیم ډاونلوډ» تڼۍ تل وروستی خپور شوی APK فایل درکوي. اپ‌خانه هم له کتنې وروسته نوې نسخه پخپله نصبوي." },
   ],
-  home: "برفي",
+  home: "برفي", superLink: "سوپر برفي",
 };
 
 const en: DownloadText = {
@@ -196,10 +198,10 @@ const en: DownloadText = {
     { q: "What is Barfi?", a: "Barfi is an app for learning programming, English, German and Turkish in Dari and Pashto, with short, game-like lessons. It is made by Laal Community in Afghanistan." },
     { q: "How do I install Barfi on Android?", a: "Tap AppKhana to install Barfi from AppKhana, where it keeps itself up to date, or download the APK file directly and open it. If Android asks to allow installs from this source, allow it for that browser or file manager." },
     { q: "Is Barfi on iPhone?", a: "Barfi has no App Store app, but you can add its web app to your iPhone or iPad home screen with Safari and use it like an app. The steps are on this page." },
-    { q: "Does downloading Barfi cost money?", a: "No. The download and the lessons are free. Barfi Super is an optional subscription with extra features." },
+    { q: "Does downloading Barfi cost money?", a: "No. The download and the lessons are free. Barfi Super is an optional subscription, 99 AFN for 30 days, with extra features." },
     { q: "Which version is the newest?", a: "The Direct download button always gives the newest published APK. AppKhana installs a new version by itself once it has checked it." },
   ],
-  home: "Barfi",
+  home: "Barfi", superLink: "Barfi Super",
 };
 
 export const DOWNLOAD_TEXT: Record<DownloadLang, DownloadText> = { fa, ps, en };

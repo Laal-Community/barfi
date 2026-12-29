@@ -80,7 +80,7 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
   ${t.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n  ")}
 </section>
 <footer>
-  <p><a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a></p>
+  <p><a href="${base}super#${lang}">${esc(t.superLink)}</a> · <a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a></p>
   <p>${esc(t.support)}: <a href="mailto:${SUPPORT_EMAIL}" dir="ltr">${SUPPORT_EMAIL}</a></p>
 </footer>
 </article>`;

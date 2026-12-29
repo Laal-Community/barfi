@@ -20,6 +20,7 @@ export interface SitemapPage { path: string; changefreq: "daily" | "weekly" | "m
 export const PUBLIC_PAGES: readonly SitemapPage[] = [
   { path: "", changefreq: "weekly", priority: 1 },
   { path: "download", changefreq: "weekly", priority: 0.9 },
+  { path: "super", changefreq: "monthly", priority: 0.7 },
   ...LEGAL_PAGES.map((p) => ({ path: p, changefreq: "monthly" as const, priority: 0.3 })),
 ];
 

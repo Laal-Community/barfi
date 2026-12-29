@@ -18,9 +18,8 @@ export const SUPER_IRAN_PHONE_DISPLAY = "+98 922 4003 487";
 export const SUPER_IRAN_WHATSAPP_URL = `https://wa.me/${SUPER_IRAN_PHONE.replace(/\D/g, "")}`;
 /** Barfi's support email. */
 export const SUPPORT_EMAIL = "barfi.support@gmail.com";
-/** Barfi Super's price in AFN for 30 days, as shown on the Buy Super page (owner, Dec 27 2026: 100 AFN). Display only:
- * HesabPay's own price (lib/pay.ts PAY_PRICES.plus30) is payment code and is left as it is. */
-export const SUPER_PRICE_AFN: number | null = 99;
+/** Barfi Super's price in AFN for 30 days (lib/superPrice.ts, the one place it lives; also HesabPay's price). */
+export { SUPER_PRICE_AFN } from "./superPrice";
 /** HesabPay for Super is shown as "Coming soon" (disabled) until the owner turns it on here. */
 export const SUPER_HESABPAY_READY = false;
 

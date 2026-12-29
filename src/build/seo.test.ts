@@ -39,7 +39,7 @@ describe("sitemap.xml", () => {
   it("is a sitemaps.org urlset with the home page and the legal pages", () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toEqual(["https://barfiaf.vercel.app/", "https://barfiaf.vercel.app/download", "https://barfiaf.vercel.app/privacy", "https://barfiaf.vercel.app/terms"]);
+    expect(locs).toEqual(["https://barfiaf.vercel.app/", "https://barfiaf.vercel.app/download", "https://barfiaf.vercel.app/super", "https://barfiaf.vercel.app/privacy", "https://barfiaf.vercel.app/terms"]);
     expect(xml.match(/<lastmod>2026-12-21<\/lastmod>/g)).toHaveLength(PUBLIC_PAGES.length);
     expect(xml).toContain("<priority>1.0</priority>");
   });
