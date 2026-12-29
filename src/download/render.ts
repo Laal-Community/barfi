@@ -63,6 +63,22 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
   </div>
   <a class="btn ghost wide" href="${base}">${esc(t.openApp)}</a>
 </section>
+<section class="card">
+  <h2>${esc(t.featuresTitle)}</h2>
+  <ul class="feats">${t.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+</section>
+<section class="card">
+  <h2>${esc(t.shotsTitle)}</h2>
+  <div class="shots">
+    <img src="${base}screens/narrow-home.webp" alt="${esc(t.shots[0])}" width="1080" height="2400" loading="lazy" decoding="async">
+    <img src="${base}screens/narrow-profile.webp" alt="${esc(t.shots[1])}" width="1080" height="2400" loading="lazy" decoding="async">
+    <img class="wide" src="${base}screens/wide-home.webp" alt="${esc(t.shots[2])}" width="1920" height="1200" loading="lazy" decoding="async">
+  </div>
+</section>
+<section class="card faq">
+  <h2>${esc(t.faqTitle)}</h2>
+  ${t.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n  ")}
+</section>
 <footer>
   <p><a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a></p>
   <p>${esc(t.support)}: <a href="mailto:${SUPPORT_EMAIL}" dir="ltr">${SUPPORT_EMAIL}</a></p>
@@ -73,28 +89,70 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
 export function renderDownloadPage(opts: DownloadRenderOptions): string {
   const base = opts.base.endsWith("/") ? opts.base : `${opts.base}/`;
   const v = APK_RELEASE;
-  const title = `دانلود برفی · Download Barfi ${v.version}`;
-  const description = `برفی را دانلود کن: اپ اندروید نسخهٔ ${localDigits(v.version, "fa")} از اپ‌خانه، و آموزش نصب نسخهٔ وب (PWA) روی اندروید و آیفون. Download Barfi ${v.version} for Android, or install the web app on Android and iPhone.`;
+  // The words people search for first ("دانلود برفی", "دانلود اپ برفی", "Barfi APK"), then what Barfi is.
+  const title = `دانلود برفی (Barfi) برای اندروید | آموزش برنامه‌نویسی و زبان انگلیسی به فارسی و پښتو`;
+  const description = `دانلود اپ برفی نسخهٔ ${localDigits(v.version, "fa")} برای اندروید از اپ‌خانه یا فایل APK مستقیم، و نصب نسخهٔ وب روی آیفون. برنامه‌نویسی، انگلیسی، آلمانی و ترکی را به فارسی و پښتو با درس‌های کوتاه یاد بگیر. Download Barfi APK.`;
+  const ogImage = `${SITE_URL}/img/og-download.png`;
   const url = `${SITE_URL}/download`;
   const fontFaces = [
     opts.fonts?.arabic && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.arabic}) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}`,
     opts.fonts?.latin && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.latin}) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}`,
   ].filter(Boolean).join("");
+  const fa = DOWNLOAD_TEXT.fa;
+  const org = { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "Laal Community · لعل کامیونیتی", url: `${SITE_URL}/`, logo: `${SITE_URL}/img/icon-512.png`, sameAs: ["https://github.com/Laal-Community"] };
   const ld = {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    name: "Barfi | برفی",
-    operatingSystem: "Android, iOS (web app)",
-    applicationCategory: "EducationalApplication",
-    softwareVersion: v.version,
-    datePublished: v.date,
-    fileSize: `${v.sizeMb}MB`,
-    downloadUrl: v.url,
-    installUrl: `${SITE_URL}/`,
-    url,
-    image: `${SITE_URL}/img/icon-512.png`,
-    inLanguage: ["fa", "ps", "en"],
-    offers: { "@type": "Offer", price: "0", priceCurrency: "AFN" },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: title,
+        description,
+        inLanguage: "fa",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
+        about: { "@id": `${url}#app` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: fa.home, item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: fa.title, item: url },
+        ],
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": `${url}#app`,
+        name: "برفی · Barfi",
+        alternateName: ["Barfi", "برفی", "اپ برفی"],
+        description: "برنامه‌نویسی، زبان انگلیسی، آلمانی و ترکی را به فارسی و پښتو با درس‌های کوتاه و بازی‌گونه یاد بگیر. Learn programming, English, German and Turkish in Dari and Pashto.",
+        operatingSystem: "Android 8.0+, iOS (web app)",
+        applicationCategory: "EducationalApplication",
+        applicationSubCategory: "Language learning, Programming",
+        softwareVersion: v.version,
+        datePublished: v.date,
+        fileSize: `${v.sizeMb}MB`,
+        downloadUrl: [v.url, DIRECT_APK_URL],
+        installUrl: `${SITE_URL}/`,
+        url,
+        image: `${SITE_URL}/img/icon-512.png`,
+        screenshot: ["screens/narrow-home.webp", "screens/narrow-profile.webp", "screens/wide-home.webp"].map((s) => `${SITE_URL}/${s}`),
+        featureList: fa.features,
+        inLanguage: ["fa", "ps", "en"],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "AFN" },
+        author: { "@id": `${SITE_URL}/#org` },
+        publisher: org,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: "fa",
+        mainEntity: fa.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
   };
   const langLinks = DOWNLOAD_LANGS.map((l) => `<a href="#${l}" lang="${l}">${esc(DOWNLOAD_TEXT[l].langName)}</a>`).join("");
 
@@ -106,26 +164,30 @@ export function renderDownloadPage(opts: DownloadRenderOptions): string {
 <meta name="theme-color" content="#3b78c2">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="fa" href="${url}#fa">
-<link rel="alternate" hreflang="ps" href="${url}#ps">
-<link rel="alternate" hreflang="en" href="${url}#en">
-<link rel="alternate" hreflang="x-default" href="${url}">
+<meta name="keywords" content="دانلود برفی, اپ برفی, برفی اپ, Barfi, Barfi APK, دانلود برفی اندروید, آموزش برنامه‌نویسی به فارسی, آموزش انگلیسی به فارسی, آموزش پایتون, اپ‌خانه, برفي ډاونلوډ">
+<meta name="author" content="Laal Community">
+<meta name="application-name" content="برفی · Barfi">
+<meta name="apple-mobile-web-app-title" content="برفی">
+<meta property="og:locale:alternate" content="ps_AF">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="برفی · Barfi">
 <meta property="og:locale" content="fa_AF">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE_URL}/img/og-card.png">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="برفی، پلنگ برفی">
+<meta property="og:image:alt" content="دانلود برفی از اپ‌خانه یا فایل APK: برنامه‌نویسی، انگلیسی و آلمانی به فارسی و پښتو">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE_URL}/img/og-card.png">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="twitter:image:alt" content="دانلود برفی · Download Barfi">
 <link rel="icon" href="${base}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${base}favicon-32.png">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
@@ -219,6 +281,14 @@ code{display:block;word-break:break-all;background:var(--blue-l);border-radius:1
 .steps li{margin:.35rem 0}
 [dir="rtl"] .steps{list-style:persian}
 .note{background:var(--blue-l);border-radius:12px;padding:.5rem .8rem;font-size:.9rem}
+.feats{margin:.3rem 0;padding-inline-start:1.3rem}
+.feats li{margin:.35rem 0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}
+.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
+.shots img.wide{grid-column:1/-1}
+.faq details{max-width:none;margin:.5rem 0;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem}
+.faq summary{font-weight:800}
+.faq details p{color:var(--muted);margin:.4rem 0 .1rem}
 footer{color:var(--muted);font-size:.9rem;text-align:center;padding:.6rem 0 2rem}
 @media (max-width:540px){.dl{width:100%}.say{font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
