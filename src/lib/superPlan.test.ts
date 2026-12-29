@@ -51,7 +51,7 @@ describe("Barfi Super: one status", () => {
     expect(st.useStore.getState().superUntil).toBe(NO_END);
     vi.doUnmock("./supabase");
   });
-  it("the contact number lives in one constant, shown spaced, with its WhatsApp link; the shown price is 100 AFN", () => {
+  it("the contact number lives in one constant, shown spaced, with its WhatsApp link; the shown price is 99 AFN", () => {
     expect(SUPER_CONTACT_PHONE).toBe("+93787356841");
     expect(SUPER_CONTACT_PHONE_DISPLAY).toBe("+93 787 356 841");
     expect(SUPER_WHATSAPP_URL).toBe("https://wa.me/93787356841");

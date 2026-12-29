@@ -158,7 +158,7 @@ Two products, paid through HesabPay's hosted checkout (https://docs.hesab.com):
 | Product | Price | What it gives |
 |---|---|---|
 | 100 gems (`gems100`) | 60 AFN | 100 gems, added on the server (`entitlements.paid_gems`) |
-| Barfi Super (`plus30`) | 50 AFN | Unlimited energy for 30 days from payment (added on top of a running period). No automatic renewal: the learner buys again when they want. |
+| Barfi Super (`plus30`) | 99 AFN | Unlimited energy for 30 days from payment (added on top of a running period). No automatic renewal: the learner buys again when they want. |
 
 Barfi has no ads, so nothing is promised about ads.
 
