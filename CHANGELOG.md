@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed (desktop rail)
+- **ستون کناری دسکتاپ** (روی موبایل تغییری نیست): کارت سطح حذف شد؛ هدف روزانه و درس بعدی در یک کارت؛ دکمهٔ نصب برفی انیمیشن ملایم دارد؛ پایین: «ساخت لعل» و فهرست صفحه‌ها (درباره ما، بلاگ، شرایط استفاده، حریم خصوصی، تبلیغات).
+- Desktop rail only (phones unchanged): level card removed; daily goal and next lesson merged into one card; animated install button (bounce, glow, light sweep; off with reduced motion); footer "ساخت لعل" with page links (Terms and Privacy linked; About, Blog and Ads listed until their pages exist).
+
 ### Changed
 - **سئوی صفحهٔ اول**: نام «Barfi | برفی» در عنوان، مانیفست و داده‌های ساختاریافته؛ توضیح تازه، تگ‌های robots و نصب روی آیفون/اندروید، و تصویر پیش‌نمایش تازه.
 - Home page SEO: the name "Barfi | برفی" in the title, manifest (`id`, `categories`), JSON-LD and Open Graph; new description, robots/application-name/Apple web-app tags, og:image type and alt, and a new 1200×630 share card (`public/img/og-card.png`).

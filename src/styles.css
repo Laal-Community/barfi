@@ -104,16 +104,36 @@ img { max-width: 100%; }
   .shell { grid-template-columns: 240px 1fr 360px; }
   .rail { display: block; position: sticky; top: 0; height: 100vh; padding: 1.25rem 1.5rem; }
   .rail .stats { padding: 0 0 1rem; }
-  .rail-foot { color: #a3abba; font-size: var(--fs-sm); line-height: 1.8; margin-top: 1.5rem; }
 }
 .card { border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 1rem; }
-.rail-card { display: grid; grid-template-columns: 72px 1fr; gap: .25rem 1rem; align-items: center; }
-.rail-card img { width: 72px; height: 72px; object-fit: cover; object-position: top; border-radius: 50%; background: var(--soft); }
-.rail-card small { color: var(--muted); font-weight: 700; display: block; }
-.rail-card strong { font-size: var(--fs-md); }
-.rail-card .btn { grid-column: 1 / -1; margin-top: .75rem; }
-.rail-card.done { grid-template-columns: 1fr; text-align: center; }
-.rail-card.done img { width: 140px; height: auto; border-radius: 0; background: none; margin: auto; }
+/* Desktop rail (the rail is hidden on phones): today's goal and the next lesson in one card. */
+.rail-card { display: grid; gap: .9rem; }
+.rail-goal { display: flex; align-items: center; gap: .9rem; padding-bottom: .9rem; border-bottom: 2px solid var(--line); }
+.rail-goal small, .rail-goal span { display: block; color: var(--muted); font-weight: 700; font-size: var(--fs-sm); }
+.rail-goal strong { display: block; font-size: var(--fs-lg); }
+.rail-next { display: grid; grid-template-columns: 72px 1fr; gap: .25rem 1rem; align-items: center; }
+.rail-next img { width: 72px; height: 72px; object-fit: cover; object-position: top; border-radius: 50%; background: var(--soft); }
+.rail-next small { color: var(--muted); font-weight: 700; display: block; }
+.rail-next strong { font-size: var(--fs-md); }
+.rail-next .btn { grid-column: 1 / -1; margin-top: .75rem; }
+.rail-next.done { grid-template-columns: 1fr; text-align: center; }
+.rail-next.done img { width: 140px; height: auto; border-radius: 0; background: none; margin: auto; }
+/* Desktop rail footer: "made by Laal" and the site's pages. */
+.rail-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-top: 1.5rem; color: #a3abba; font-size: var(--fs-sm); line-height: 1.8; }
+.rail-made { font-weight: 800; color: var(--muted); }
+.rail-pages { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.rail-pages a, .rail-pages span { color: inherit; text-decoration: none; font-weight: 700; }
+.rail-pages a:hover { color: var(--blue-d); text-decoration: underline; }
+/* Desktop rail install button: a gentle bounce, a soft glow and a light sweep, so it invites a click. */
+.rail .install-btn { position: relative; overflow: hidden; isolation: isolate; animation: install-nudge 3.2s ease-in-out infinite, install-glow 3.2s ease-in-out infinite; }
+.rail .install-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); animation: install-shine 3.2s ease-in-out infinite; pointer-events: none; }
+.rail .install-btn .art { animation: install-icon 3.2s ease-in-out infinite; }
+.rail .install-btn:hover { animation-play-state: paused; transform: translateY(-2px) scale(1.02); }
+@keyframes install-nudge { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-4px) scale(1.03); } 82% { transform: translateY(0) scale(.99); } 88% { transform: translateY(-2px) scale(1.01); } 94% { transform: none; } }
+@keyframes install-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(88,204,2,0); } 50% { box-shadow: 0 0 0 7px rgba(88,204,2,.2); } }
+@keyframes install-shine { 0%, 55% { transform: translateX(-120%); } 75%, 100% { transform: translateX(120%); } }
+@keyframes install-icon { 0%, 72%, 100% { transform: none; } 78% { transform: translateY(3px); } 84% { transform: translateY(-1px); } 90% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rail .install-btn, .rail .install-btn::after, .rail .install-btn .art { animation: none; } }
 
 /* ---------- path ---------- */
 .unit { margin-bottom: 2.5rem; }
@@ -352,9 +372,6 @@ img { max-width: 100%; }
 .name-input { min-height: 64px; text-align: center; font-size: var(--fs-xl); }
 .stat.goal { color: var(--gold-d); font-size: var(--fs-sm); }
 .ring { flex: none; }
-.goal-card { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
-.goal-card small, .goal-card span { display: block; color: var(--muted); font-weight: 700; font-size: var(--fs-sm); }
-.goal-card strong { display: block; font-size: var(--fs-lg); }
 .greet { display: flex; align-items: flex-end; gap: .6rem; margin: .25rem 0 1.25rem; }
 .greet img { width: 70px; flex: none; }
 .greet .bubble { padding: .6rem .9rem; font-size: var(--fs-md); line-height: 1.8; }
