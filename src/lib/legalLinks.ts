@@ -4,10 +4,16 @@
 import { isNative, PUBLIC_SITE } from "./platform";
 
 export type LegalPage = "privacy" | "terms";
+export type InfoPage = "about" | "blog" | "ads";
 
 /** Where a legal link points: next to the app on the website, the public site in the native app. */
 export function legalHref(page: LegalPage, lang: string, native = isNative(), base: string = import.meta.env.BASE_URL): string {
   return `${native ? PUBLIC_SITE : base}${page}#${lang}`;
+}
+
+/** The info pages (/about, /blog, /ads): Dari at the bare address, Pashto and English at /about/ps, /about/en. */
+export function infoHref(page: InfoPage, lang: string, native = isNative(), base: string = import.meta.env.BASE_URL): string {
+  return `${native ? PUBLIC_SITE : base}${page}${lang === "ps" || lang === "en" ? `/${lang}` : ""}`;
 }
 
 /** Click handler for a legal link: in the native app, open it in the in-app browser; on the web, let the link work. */

@@ -21,6 +21,11 @@ export const PUBLIC_PAGES: readonly SitemapPage[] = [
   { path: "", changefreq: "weekly", priority: 1 },
   { path: "download", changefreq: "weekly", priority: 0.9 },
   { path: "super", changefreq: "monthly", priority: 0.7 },
+  { path: "about", changefreq: "monthly", priority: 0.6 },
+  { path: "about/ps", changefreq: "monthly", priority: 0.5 },
+  { path: "about/en", changefreq: "monthly", priority: 0.5 },
+  { path: "blog", changefreq: "weekly", priority: 0.4 },
+  { path: "ads", changefreq: "monthly", priority: 0.3 },
   ...LEGAL_PAGES.map((p) => ({ path: p, changefreq: "monthly" as const, priority: 0.3 })),
 ];
 

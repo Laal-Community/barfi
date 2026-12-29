@@ -11,6 +11,7 @@ import { inviteConfig } from "./src/build/inviteConfig.ts";
 import { downloadPage, DOWNLOAD_PAGE } from "./src/download/plugin.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
 import { superPage, SUPER_PAGE } from "./src/super/plugin.ts";
+import { infoPages, INFO_PAGES } from "./src/pages/plugin.ts";
 import { splashPreload } from "./src/build/splashPreload.ts";
 import { assetManifest } from "./src/build/assetManifest.ts";
 import { pyodideAssets } from "./src/build/pyodideAssets.ts";
@@ -47,6 +48,8 @@ export default defineConfig(({ mode }) => ({
     downloadPage(),
     // Public /super page: Barfi Super, its price and how to buy it (src/super).
     superPage(),
+    // Public /about, /blog and /ads pages in Dari, Pashto (/…/ps) and English (/…/en) (src/pages).
+    infoPages(),
     legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
     // /i/config.js: the Supabase address and public key for the invite page's pending claim (src/build/inviteConfig.ts).
     inviteConfig({ ...loadEnv(mode, process.cwd(), ["VITE_"]), ...process.env }),
@@ -131,7 +134,7 @@ export default defineConfig(({ mode }) => ({
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
         // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html) nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
-        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, DOWNLOAD_PAGE, SUPER_PAGE, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
+        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, DOWNLOAD_PAGE, SUPER_PAGE, ...INFO_PAGES, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
       },
     }),
   ],

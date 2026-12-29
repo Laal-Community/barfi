@@ -3,32 +3,176 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/tutor.ts": { "maxDuration": 60 },
-    "api/stt.ts": { "maxDuration": 30 }
+    "api/tutor.ts": {
+      "maxDuration": 60
+    },
+    "api/stt.ts": {
+      "maxDuration": 30
+    }
   },
   "rewrites": [
-    { "source": "/download", "destination": "/download/index.html" },
-    { "source": "/download/", "destination": "/download/index.html" },
-    { "source": "/super", "destination": "/super/index.html" },
-    { "source": "/super/", "destination": "/super/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/auth/app", "destination": "/auth/app/index.html" },
-    { "source": "/auth/app/", "destination": "/auth/app/index.html" },
-    { "source": "/i", "destination": "/i/index.html" },
-    { "source": "/i/:code", "destination": "/i/index.html" },
-    { "source": "/i/:code/", "destination": "/i/index.html" },
-    { "source": "/((?!api/|\\.well-known/|robots\\.txt$|sitemap\\.xml$|google[0-9a-f]+\\.html$).*)", "destination": "/index.html" }
+    {
+      "source": "/download",
+      "destination": "/download/index.html"
+    },
+    {
+      "source": "/download/",
+      "destination": "/download/index.html"
+    },
+    {
+      "source": "/super",
+      "destination": "/super/index.html"
+    },
+    {
+      "source": "/super/",
+      "destination": "/super/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)/",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)/:lang(ps|en)",
+      "destination": "/:page/:lang/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)/:lang(ps|en)/",
+      "destination": "/:page/:lang/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/auth/app",
+      "destination": "/auth/app/index.html"
+    },
+    {
+      "source": "/auth/app/",
+      "destination": "/auth/app/index.html"
+    },
+    {
+      "source": "/i",
+      "destination": "/i/index.html"
+    },
+    {
+      "source": "/i/:code",
+      "destination": "/i/index.html"
+    },
+    {
+      "source": "/i/:code/",
+      "destination": "/i/index.html"
+    },
+    {
+      "source": "/((?!api/|\\.well-known/|robots\\.txt$|sitemap\\.xml$|google[0-9a-f]+\\.html$).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
-    { "source": "/3d/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/asset-manifest.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }, { "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/(download|super|privacy|terms|auth/app|i)(/.*)?", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/robots.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }, { "key": "Cache-Control", "value": "public, max-age=3600" }] },
-    { "source": "/sitemap.xml", "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }, { "key": "Cache-Control", "value": "public, max-age=3600" }] },
-    { "source": "/.well-known/assetlinks.json", "headers": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Cache-Control", "value": "public, max-age=300" }] }
+    {
+      "source": "/3d/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/asset-manifest.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(download|super|about|blog|ads|privacy|terms|auth/app|i)(/.*)?",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
   ]
 }

@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **صفحه‌های درباره ما، بلاگ و تبلیغات** به سه زبان: فارسی (پیش‌فرض، `/about`)، پښتو (`/about/ps`) و انگلیسی (`/about/en`)؛ با سئو کامل (canonical، hreflang، Open Graph، JSON-LD، مانیفست) و دکمهٔ تغییر زبان. بلاگ و تبلیغات فعلاً «به‌زودی».
+- Public info pages /about, /blog, /ads in Dari (default), Pashto (/…/ps) and English (/…/en): static HTML (src/pages), canonical + hreflang + x-default, Open Graph (new `img/og-about.png`), JSON-LD (AboutPage, Organization, breadcrumbs), manifest link, language toggle; Blog and Ads are coming-soon pages. Added to vercel.json, the sitemap, the service-worker denylist and the stale-worker guard.
+
+### Changed (desktop rail, follow-up)
+- Rail footer: all five pages linked; a small centred "ساخت لعل کامیونیتی" linking to Laal on GitHub; install button glow and sweep are gold; the rail scrolls and tightens on short desktop windows so the footer stays reachable.
+
 ### Changed (desktop rail)
 - **ستون کناری دسکتاپ** (روی موبایل تغییری نیست): کارت سطح حذف شد؛ هدف روزانه و درس بعدی در یک کارت؛ دکمهٔ نصب برفی انیمیشن ملایم دارد؛ پایین: «ساخت لعل» و فهرست صفحه‌ها (درباره ما، بلاگ، شرایط استفاده، حریم خصوصی، تبلیغات).
 - Desktop rail only (phones unchanged): level card removed; daily goal and next lesson merged into one card; animated install button (bounce, glow, light sweep; off with reduced motion); footer "ساخت لعل" with page links (Terms and Privacy linked; About, Blog and Ads listed until their pages exist).
