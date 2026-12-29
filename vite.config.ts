@@ -59,6 +59,7 @@ export default defineConfig(({ mode }) => ({
         short_name: "برفی",
         id: base,
         categories: ["education", "productivity"],
+        prefer_related_applications: false,
         description: "انگلیسی، آلمانی، ترکی، برنامه‌نویسی و خط شکستهٔ انگلیسی را به فارسی و پښتو یاد بگیر. Learn English, German, Turkish, programming and cursive in Dari and Pashto.",
         lang: "fa",
         dir: "rtl",
