@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-30
+
+صفحه‌های عمومی تازه با سئو، آدرس جدا برای هر زبان، و قیمت سوپر برفی ۹۹ افغانی در همه‌جا. نسخهٔ اندروید 2200.
+New public pages with SEO, a separate address for each language, and Barfi Super at 99 AFN everywhere. Android versionCode 2200.
+
+### Added
+- **صفحهٔ /super** (سوپر برفی) به سه زبان: قیمت ۹۹ افغانی برای ۳۰ روز، امکانات در برابر برنامهٔ رایگان، روش خرید با کریدت موبایل و واتس‌اپ، سؤال‌های رایج و تصویر اشتراک‌گذاری؛ دکمهٔ آن اپ را روی صفحهٔ خرید سوپر باز می‌کند (`?view=super`).
+- Public `/super` page in fa/ps/en (src/super): price, benefits vs free plan, how to buy, FAQ, share image `img/og-super.png`, JSON-LD Product with a 99 AFN offer and FAQPage; `?view=super` opens Buy Super in the app (#132).
+- **آدرس جدا برای هر زبان**: `/download/ps`، `/download/en`، `/super/ps`، `/super/en`، `/privacy/fa`، `/privacy/ps`، `/terms/fa`، `/terms/ps`؛ با hreflang و sitemap کامل.
+- Separate URL per language for /download, /super, /privacy, /terms (src/lib/pageRoutes.ts), hreflang + x-default on every page and `xhtml:link` alternates in the sitemap; `/download/fa`, `/privacy/en` and the like redirect to the plain address (#133).
+
+### Changed
+- **صفحهٔ دانلود**: عنوان و توضیح برای جستجوی «دانلود برفی»، بخش «چه یاد می‌گیری»، اسکرین‌شات‌ها، سؤال‌های رایج، داده‌های ساختاریافته و تصویر اشتراک‌گذاری تازه؛ نسخهٔ اپ‌خانه ۰.۲۱.۰.
+- `/download`: search title and description, features, screenshots, FAQ, JSON-LD (WebPage, BreadcrumbList, MobileApplication, FAQPage), new `img/og-download.png`; AppKhana release data 0.21.0 (#130).
+- **حریم خصوصی و شرایط استفاده** طراحی تازه گرفتند (فهرست، کارت برای هر بخش) و به‌روز شدند (تاریخ اجرا ۳۰ دسامبر ۲۰۲۶): سوپر برفی ۹۹ افغانی با کریدت موبایل، و معلوماتی که هنگام هماهنگی در واتس‌اپ می‌گیریم.
+- Privacy Policy and Terms redesigned (contents card, section cards) with per-language SEO; updated (effective 2026-12-30): Barfi Super 99 AFN bought with mobile credit after WhatsApp, and what we receive when it is arranged on WhatsApp (#133).
+- **قیمت سوپر برفی در همه‌جا ۹۹ افغانی** (اپ، صفحه‌ها و قیمت حساب‌پی در سرور؛ یک ثابت در `src/lib/superPrice.ts`).
+- Barfi Super is 99 AFN everywhere: app, pages and the server's HesabPay price (was 50), one constant in `src/lib/superPrice.ts` (#132).
+
 ### Added
 - **صفحه‌های درباره ما، بلاگ و تبلیغات** به سه زبان: فارسی (پیش‌فرض، `/about`)، پښتو (`/about/ps`) و انگلیسی (`/about/en`)؛ با سئو کامل (canonical، hreflang، Open Graph، JSON-LD، مانیفست) و دکمهٔ تغییر زبان. بلاگ و تبلیغات فعلاً «به‌زودی».
 - Public info pages /about, /blog, /ads in Dari (default), Pashto (/…/ps) and English (/…/en): static HTML (src/pages), canonical + hreflang + x-default, Open Graph (new `img/og-about.png`), JSON-LD (AboutPage, Organization, breadcrumbs), manifest link, language toggle; Blog and Ads are coming-soon pages. Added to vercel.json, the sitemap, the service-worker denylist and the stale-worker guard.
