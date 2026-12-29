@@ -25,15 +25,15 @@ describe("legal pages", () => {
       const other = id === "privacy" ? "terms" : "privacy";
       for (const lang of LEGAL_LANGS) {
         const html = renderLegalPage(id, { base: "/", lang });
-        const path = lang === "en" ? id : `${lang}/${id}`;
+        const path = lang === "en" ? id : `${id}/${lang}`;
         expect(html.startsWith("<!doctype html>")).toBe(true);
         expect(html).toContain(`<html lang="${lang}"`);
         expect(html).toContain(`<link rel="canonical" href="https://barfiaf.vercel.app/${path}">`);
-        for (const l of LEGAL_LANGS) expect(html).toContain(`hreflang="${l}" href="https://barfiaf.vercel.app/${l === "en" ? id : `${l}/${id}`}"`);
+        for (const l of LEGAL_LANGS) expect(html).toContain(`hreflang="${l}" href="https://barfiaf.vercel.app/${l === "en" ? id : `${id}/${l}`}"`);
         expect(html).toContain(`hreflang="x-default" href="https://barfiaf.vercel.app/${id}"`);
         expect(html).toContain(`mailto:${CONTACT_EMAIL}`);
         expect(html).toContain(EFFECTIVE_DATE);
-        expect(html).toContain(`href="/${lang === "en" ? other : `${lang}/${other}`}"`);
+        expect(html).toContain(`href="/${lang === "en" ? other : `${other}/${lang}`}"`);
         expect(html).not.toContain("#en\"");
         // Only structured data, no running script.
         expect(html.match(/<script/gi)).toHaveLength(1);

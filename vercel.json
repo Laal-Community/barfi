@@ -12,22 +12,22 @@
   },
   "redirects": [
     {
-      "source": "/fa/download",
+      "source": "/download/fa",
       "destination": "/download",
       "permanent": true
     },
     {
-      "source": "/fa/super",
+      "source": "/super/fa",
       "destination": "/super",
       "permanent": true
     },
     {
-      "source": "/en/privacy",
+      "source": "/privacy/en",
       "destination": "/privacy",
       "permanent": true
     },
     {
-      "source": "/en/terms",
+      "source": "/terms/en",
       "destination": "/terms",
       "permanent": true
     }
@@ -42,20 +42,20 @@
       "destination": "/download/index.html"
     },
     {
-      "source": "/ps/download",
-      "destination": "/ps/download/index.html"
+      "source": "/download/ps",
+      "destination": "/download/ps/index.html"
     },
     {
-      "source": "/ps/download/",
-      "destination": "/ps/download/index.html"
+      "source": "/download/ps/",
+      "destination": "/download/ps/index.html"
     },
     {
-      "source": "/en/download",
-      "destination": "/en/download/index.html"
+      "source": "/download/en",
+      "destination": "/download/en/index.html"
     },
     {
-      "source": "/en/download/",
-      "destination": "/en/download/index.html"
+      "source": "/download/en/",
+      "destination": "/download/en/index.html"
     },
     {
       "source": "/super",
@@ -66,36 +66,36 @@
       "destination": "/super/index.html"
     },
     {
-      "source": "/ps/super",
-      "destination": "/ps/super/index.html"
+      "source": "/super/ps",
+      "destination": "/super/ps/index.html"
     },
     {
-      "source": "/ps/super/",
-      "destination": "/ps/super/index.html"
+      "source": "/super/ps/",
+      "destination": "/super/ps/index.html"
     },
     {
-      "source": "/en/super",
-      "destination": "/en/super/index.html"
+      "source": "/super/en",
+      "destination": "/super/en/index.html"
     },
     {
-      "source": "/en/super/",
-      "destination": "/en/super/index.html"
+      "source": "/super/en/",
+      "destination": "/super/en/index.html"
     },
     {
-      "source": "/fa/privacy",
-      "destination": "/fa/privacy/index.html"
+      "source": "/privacy/fa",
+      "destination": "/privacy/fa/index.html"
     },
     {
-      "source": "/fa/privacy/",
-      "destination": "/fa/privacy/index.html"
+      "source": "/privacy/fa/",
+      "destination": "/privacy/fa/index.html"
     },
     {
-      "source": "/ps/privacy",
-      "destination": "/ps/privacy/index.html"
+      "source": "/privacy/ps",
+      "destination": "/privacy/ps/index.html"
     },
     {
-      "source": "/ps/privacy/",
-      "destination": "/ps/privacy/index.html"
+      "source": "/privacy/ps/",
+      "destination": "/privacy/ps/index.html"
     },
     {
       "source": "/privacy",
@@ -106,20 +106,20 @@
       "destination": "/privacy/index.html"
     },
     {
-      "source": "/fa/terms",
-      "destination": "/fa/terms/index.html"
+      "source": "/terms/fa",
+      "destination": "/terms/fa/index.html"
     },
     {
-      "source": "/fa/terms/",
-      "destination": "/fa/terms/index.html"
+      "source": "/terms/fa/",
+      "destination": "/terms/fa/index.html"
     },
     {
-      "source": "/ps/terms",
-      "destination": "/ps/terms/index.html"
+      "source": "/terms/ps",
+      "destination": "/terms/ps/index.html"
     },
     {
-      "source": "/ps/terms/",
-      "destination": "/ps/terms/index.html"
+      "source": "/terms/ps/",
+      "destination": "/terms/ps/index.html"
     },
     {
       "source": "/terms",
@@ -128,6 +128,22 @@
     {
       "source": "/terms/",
       "destination": "/terms/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)/",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)/:lang(ps|en)",
+      "destination": "/:page/:lang/index.html"
+    },
+    {
+      "source": "/:page(about|blog|ads)/:lang(ps|en)/",
+      "destination": "/:page/:lang/index.html"
     },
     {
       "source": "/auth/app",
@@ -205,7 +221,7 @@
       ]
     },
     {
-      "source": "/((?:fa/|ps/|en/)?(?:download|super|privacy|terms)|auth/app|i)(/.*)?",
+      "source": "/(download|super|about|blog|ads|privacy|terms|auth/app|i)(/.*)?",
       "headers": [
         {
           "key": "Cache-Control",

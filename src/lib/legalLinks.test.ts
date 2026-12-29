@@ -14,22 +14,22 @@ afterEach(() => open.mockClear());
 
 describe("legal links", () => {
   it("point next to the app on the web", () => {
-    expect(legalHref("privacy", "fa", false, "/")).toBe("/fa/privacy");
+    expect(legalHref("privacy", "fa", false, "/")).toBe("/privacy/fa");
     expect(legalHref("terms", "en", false, "/barfi/")).toBe("/barfi/terms");
   });
 
   it("point to the public https site in the app", () => {
     expect(PUBLIC_SITE).toBe("https://barfiaf.vercel.app/");
-    expect(legalHref("privacy", "ps", true)).toBe("https://barfiaf.vercel.app/ps/privacy");
-    expect(legalHref("terms", "fa", true)).toBe("https://barfiaf.vercel.app/fa/terms");
+    expect(legalHref("privacy", "ps", true)).toBe("https://barfiaf.vercel.app/privacy/ps");
+    expect(legalHref("terms", "fa", true)).toBe("https://barfiaf.vercel.app/terms/fa");
   });
 
   it("open in the in-app browser in the app", async () => {
-    const e = click("https://barfiaf.vercel.app/fa/terms");
+    const e = click("https://barfiaf.vercel.app/terms/fa");
     openLegalLink(e, true);
     await flush();
     expect(e.preventDefault).toHaveBeenCalled();
-    expect(open).toHaveBeenCalledWith(expect.objectContaining({ url: "https://barfiaf.vercel.app/fa/terms" }));
+    expect(open).toHaveBeenCalledWith(expect.objectContaining({ url: "https://barfiaf.vercel.app/terms/fa" }));
   });
 
   it("are left to the browser on the web", async () => {

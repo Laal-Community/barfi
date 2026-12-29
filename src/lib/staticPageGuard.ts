@@ -4,15 +4,14 @@
 // visitor who is not signed in saw the sign-in screen in place of the download page. When the app finds itself on
 // one of those addresses it is that stale worker: drop it and load the page again from the network (once a session,
 // so it can never loop). In the Android app, which has no website pages, the page opens on the website.
-import { pageOfPath, pagePath } from "./pageRoutes";
-
-export const STATIC_PAGES = ["download", "super", "privacy", "terms"] as const;
+export const STATIC_PAGES = ["download", "super", "privacy", "terms", "about", "blog", "ads"] as const;
 export const SITE = "https://barfiaf.vercel.app";
 
-/** The static page this address is, or null: "/download", "/download/", "/ps/download" all count (as their path). */
+/** The static page this address is, or null: "/download", "/download/", and "/download?x" count. */
 export function staticPageOf(pathname: string, base = "/"): string | null {
-  const hit = pageOfPath(pathname, base);
-  return hit ? pagePath(hit.page, hit.lang) : null;
+  if (!pathname.startsWith(base)) return null;
+  const first = pathname.slice(base.length).split("/")[0];
+  return (STATIC_PAGES as readonly string[]).includes(first) ? first : null;
 }
 
 const FLAG = "barfi-static-page-retry";

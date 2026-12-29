@@ -9,6 +9,7 @@
 // Runs only in Node (vite.config.ts); nothing here ships to the browser.
 import type { Plugin } from "vite";
 import { SITE_URL } from "../legal/content.ts";
+import { INFO_LANGS, INFO_PAGES, infoPath, type InfoPageId } from "../pages/content.ts";
 import { MAIN_LANG, PAGE_LANGS, PUBLIC_PAGE_IDS, LANG_TAG, pagePath, type PublicPage } from "../lib/pageRoutes.ts";
 
 export const ROBOTS_FILE = "robots.txt";
@@ -18,6 +19,8 @@ export interface SitemapPage { path: string; changefreq: "daily" | "weekly" | "m
 
 const PAGE_FREQ: Record<PublicPage, SitemapPage["changefreq"]> = { download: "weekly", super: "monthly", privacy: "monthly", terms: "monthly" };
 const PAGE_PRIORITY: Record<PublicPage, number> = { download: 0.9, super: 0.7, privacy: 0.3, terms: 0.3 };
+const INFO_FREQ: Record<InfoPageId, SitemapPage["changefreq"]> = { about: "monthly", blog: "weekly", ads: "monthly" };
+const INFO_PRIORITY: Record<InfoPageId, number> = { about: 0.6, blog: 0.4, ads: 0.3 };
 
 /** Every public, indexable page, relative to the site root ("" is the home page). */
 export const PUBLIC_PAGES: readonly SitemapPage[] = [
@@ -28,6 +31,13 @@ export const PUBLIC_PAGES: readonly SitemapPage[] = [
     changefreq: PAGE_FREQ[page],
     priority: PAGE_PRIORITY[page] - (lang === MAIN_LANG[page] ? 0 : 0.1),
     alternates: { ...Object.fromEntries(PAGE_LANGS.map((l) => [LANG_TAG[l], pagePath(page, l)])), "x-default": page },
+  }))),
+  // The info pages (src/pages): Dari at /about, Pashto and English at /about/ps, /about/en.
+  ...INFO_PAGES.flatMap((page) => INFO_LANGS.map((lang) => ({
+    path: infoPath(page, lang),
+    changefreq: INFO_FREQ[page],
+    priority: INFO_PRIORITY[page] - (lang === "fa" ? 0 : 0.1),
+    alternates: { ...Object.fromEntries(INFO_LANGS.map((l) => [l, infoPath(page, l)])), "x-default": infoPath(page, "fa") },
   }))),
 ];
 

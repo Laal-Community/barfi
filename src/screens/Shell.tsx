@@ -14,7 +14,7 @@ import { useTrack, setTrack } from "../lib/track";
 import { Avatar } from "../components/Avatar";
 import { Character } from "../components/Character";
 import { InstallButton } from "../components/Install";
-import { legalHref, openLegalLink } from "../lib/legalLinks";
+import { infoHref, legalHref, openLegalLink } from "../lib/legalLinks";
 import { AnimatedBar, CountUp, Flame } from "../components/motion";
 import { QuestList } from "../components/QuestList";
 import { burst } from "../lib/fx";
@@ -264,25 +264,24 @@ function RailCardFor({ course, onStart }: { course: Course; onStart(id: string):
   );
 }
 
-/** Desktop rail footer: "made by Laal" and the site's pages. Pages without an address yet are listed as plain text. */
-const RAIL_PAGES: { key: "about" | "blog" | "terms" | "privacy" | "ads"; href?: (lang: string) => string }[] = [
-  { key: "about" },
-  { key: "blog" },
+/** Desktop rail footer: the site's pages, then a small centred "made by Laal Community" linking to Laal on GitHub. */
+const RAIL_PAGES: { key: "about" | "blog" | "terms" | "privacy" | "ads"; href: (lang: string) => string }[] = [
+  { key: "about", href: (lang) => infoHref("about", lang) },
+  { key: "blog", href: (lang) => infoHref("blog", lang) },
   { key: "terms", href: (lang) => legalHref("terms", lang) },
   { key: "privacy", href: (lang) => legalHref("privacy", lang) },
-  { key: "ads" },
+  { key: "ads", href: (lang) => infoHref("ads", lang) },
 ];
+const LAAL_GITHUB = "https://github.com/Laal-Community";
 
 function RailFooter() {
   const t = useT(), lang = useLang();
   return (
     <footer className="rail-foot">
-      <span className="rail-made">{t.madeByLaal}</span>
-      <nav className="rail-pages" aria-label={t.madeByLaal}>
-        {RAIL_PAGES.map(({ key, href }) => href
-          ? <a key={key} href={href(lang)} onClick={openLegalLink}>{t.railPages[key]}</a>
-          : <span key={key}>{t.railPages[key]}</span>)}
+      <nav className="rail-pages" aria-label={t.laalCommunity}>
+        {RAIL_PAGES.map(({ key, href }) => <a key={key} href={href(lang)} onClick={openLegalLink}>{t.railPages[key]}</a>)}
       </nav>
+      <p className="rail-made">{t.madeBy} <a href={LAAL_GITHUB} target="_blank" rel="noopener" onClick={openLegalLink}>{t.laalCommunity}</a></p>
     </footer>
   );
 }

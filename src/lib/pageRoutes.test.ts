@@ -4,22 +4,22 @@ import { readFileSync } from "node:fs";
 import { allPagePaths, hreflangLinks, pageOfPath, pagePath, prefixedMainPaths } from "./pageRoutes";
 
 describe("page routes", () => {
-  it("main language at the plain address, the others under /ps, /en or /fa", () => {
+  it("main language at the plain address, the others with the language after it", () => {
     expect(pagePath("download", "fa")).toBe("download");
-    expect(pagePath("download", "ps")).toBe("ps/download");
+    expect(pagePath("download", "ps")).toBe("download/ps");
     expect(pagePath("privacy", "en")).toBe("privacy");
-    expect(pagePath("privacy", "fa")).toBe("fa/privacy");
+    expect(pagePath("privacy", "fa")).toBe("privacy/fa");
     expect(allPagePaths()).toHaveLength(12);
   });
   it("reads a pathname back", () => {
-    expect(pageOfPath("/en/download/")).toEqual({ page: "download", lang: "en" });
+    expect(pageOfPath("/download/en/")).toEqual({ page: "download", lang: "en" });
     expect(pageOfPath("/super/index.html")).toEqual({ page: "super", lang: "fa" });
-    expect(pageOfPath("/ps/learn")).toBeNull();
+    expect(pageOfPath("/learn/ps")).toBeNull();
     expect(pageOfPath("/download/x")).toBeNull();
   });
   it("hreflang lists every language and x-default", () => {
     const h = hreflangLinks("super", "https://x.test");
-    expect(h).toContain('hreflang="ps" href="https://x.test/ps/super"');
+    expect(h).toContain('hreflang="ps" href="https://x.test/super/ps"');
     expect(h).toContain('hreflang="x-default" href="https://x.test/super"');
   });
   it("vercel.json serves every language address and redirects the prefixed main language", () => {
