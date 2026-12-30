@@ -7,12 +7,12 @@
  * (read them from the AppKhana page: Version, Updated, Size and SHA-256).
  */
 export const APK_RELEASE = {
-  version: "0.21.0",
+  version: "0.23.0",
   /** ISO date the version went live on AppKhana. */
-  date: "2026-12-28",
-  sizeMb: 26,
+  date: "2026-12-30",
+  sizeMb: 35,
   url: "https://myappkhana.com/en/app/barfi",
-  sha256: "18092185700d394c686de444cdc21a9ca9437655ac3d335469b1d84350d7454c",
+  sha256: "86a69b373a59724da262e3207d5f39fdbc5ddb5bd0bbe3b57d640c5b030c259d",
 } as const;
 
 /** Always the newest GitHub release's APK (every release carries barfi.apk). */
