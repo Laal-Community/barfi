@@ -54,6 +54,11 @@ with their licences (`art3d/splash/make_splash_fonts.py` builds them):
 [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL Open Font License 1.1, also the app's font via
 `@fontsource-variable/vazirmatn`) and [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1).
 
+Typed Dari answers use [Laal](https://github.com/Laal-Community/laal-font) (Laal Community; font under the SIL Open
+Font License 1.1, its letters from Vazirmatn), which underlines spelling mistakes. It is self-hosted in
+`public/fonts/laal/` with its licence and version (`laal-font.json`); `node scripts/update-laal-font.mjs [tag]` brings in
+a newer release, and `--from <laal-font checkout>` a build that has no release yet.
+
 ## Images
 
 Character and mascot artwork in `public/img/` belongs to the Barfi project.

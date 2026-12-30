@@ -12,6 +12,9 @@ import { DeText, useGerman } from "../components/DeText";
 import { UmlautKeys, useLetterKeys } from "../components/UmlautKeys";
 import { hasRtl } from "../lib/bidi";
 import { useDe } from "../i18n/german";
+import { useStore } from "../store";
+import { usesLaal, laalHintSeen, markLaalHintSeen, relayoutLaal } from "../lib/laal";
+import "../laal.css";
 
 /** One letter (English, German Ä Ö Ü ß, or Turkish Ç Ğ I İ Ö Ş Ü ç ğ ı ö ş ü), or one picture (an emoji). */
 export const BIG_CHOICE = /^(?:[A-Za-zÄÖÜäöüßÇĞİŞçğış]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
@@ -25,6 +28,12 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   const [value, setValue] = useState<string | null>(null);
   const [ok, setOk] = useState<boolean | null>(null);
   const [almost, setAlmost] = useState(false);
+  // A typed Dari answer is drawn in Laal, which underlines misspelled words (lib/laal.ts); grading is unchanged.
+  const language = useStore((s) => s.language);
+  const laal = usesLaal(q, language);
+  // The first such field on this device explains the red line once.
+  const [laalHint] = useState(() => laal && !laalHintSeen());
+  useEffect(() => { if (laalHint) markLaalHintSeen(); }, [laalHint]);
   useEffect(() => { if (q.speak) { const id = setTimeout(() => say(q.speak!), 250); return () => clearTimeout(id); } }, [q.speak]);
   const input = useRef<HTMLInputElement>(null);
   // A typed answer is read from the field itself when checking: on iOS the last word can still be composing
@@ -57,7 +66,8 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("true"); }}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => { tier.selection(); setValue("false"); }}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
-  else control = <>{letterKeys && <UmlautKeys input={input} disabled={ok !== null} onInsert={setValue} />}<input ref={input} className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? speechLang().slice(0, 2) : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} onCompositionEnd={(e) => setValue(e.currentTarget.value)} /></>;
+  else control = <>{letterKeys && <UmlautKeys input={input} disabled={ok !== null} onInsert={setValue} />}<input ref={input} className={`answer-input${q.sentence ? " sentence" : ""}${laal ? " laal" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? speechLang().slice(0, 2) : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => { if (laal) relayoutLaal(e.target); setValue(e.target.value); }} onCompositionEnd={(e) => setValue(e.currentTarget.value)} />
+    {laalHint && ok === null && <p className="laal-hint" data-testid="laal-hint"><span className="laal-hint-mark" aria-hidden="true" />{t.laalHint}</p>}</>;
   return frame(
     <><p className="kicker">{heading}</p>
       {q.passage && <div className="passage" data-testid="passage">{q.passage.map((line, i) => <span key={i} dir="auto">{line} </span>)}</div>}
