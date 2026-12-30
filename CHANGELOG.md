@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-30
+
+تأیید گواهی‌نامه با کد QR، نشان آبی سوپر برفی کنار نام، لینک دعوت پرو، گواهی‌نامه‌ها از سطح A2 به بالا، و قلم «لعل» در پاسخ‌های تایپی دری. نسخهٔ اندروید 2300.
+Certificate verification with a QR code, the Barfi Super badge beside names, the pro invite link, certificates from A2 up, and the Laal font in typed Dari answers. Android versionCode 2300.
+
 ### Added
 - تأیید گواهی‌نامه: هر گواهی‌نامه یک شناسهٔ تأیید ۱۶ حرفی از سرور می‌گیرد (بار اولی که آنلاین نشان داده شود) و روی گواهی‌نامه کد QR و لینک barfiaf.vercel.app/verify/… چاپ می‌شود. صفحهٔ عمومی /verify بدون ورود نشان می‌دهد گواهی‌نامه معتبر، باطل‌شده یا ناموجود است، با نام، دوره و تاریخ، به دری، پښتو و English. در صفحهٔ گواهی‌نامه‌ها می‌شود شناسه را نوشت و بررسی کرد.
 - Certificate verification: every certificate gets a 16-character verification ID from the server (the first time it is shown online) and prints a QR code and the link barfiaf.vercel.app/verify/…; the public /verify page (no sign-in) shows valid, revoked or not found with the name, course and date, in Dari, Pashto and English. The certificates page has a "Verify a certificate" box. One switch (`CERT_VERIFY_FOR` in `src/lib/certVerify.ts`) can limit it to Super later. Needs `supabase/migrations/0023_certificate_verification.sql`.
