@@ -28,6 +28,7 @@ import { FriendStreaksLine } from "../components/FriendStreaks";
 import { guideFor } from "../guides";
 import { characters, groupOf, img, getOutline, COURSE_IDS } from "../content";
 import { Avatar } from "../components/Avatar";
+import { SuperBadge } from "../components/SuperBadge";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { BadgeGrid } from "../components/BadgeGrid";
 import { AvatarDecor } from "../components/ShopArt";
@@ -186,7 +187,7 @@ function ProfileMain({ go, onPeople, onBuySuper }: { go: Go; onPeople?(p: People
         </button>
         <div className="profile-info">
           {nameEdit === null
-            ? <h1>{s.profile?.name} <button className="link-btn" onClick={() => setNameEdit(s.profile?.name ?? "")}>{t.editName}</button></h1>
+            ? <h1><span dir="auto">{s.profile?.name}</span><SuperBadge me size={22} /> <button className="link-btn" onClick={() => setNameEdit(s.profile?.name ?? "")}>{t.editName}</button></h1>
             : <form className="name-form" onSubmit={(e) => { e.preventDefault(); if (nameEdit.trim()) s.setName(nameEdit.trim()); setNameEdit(null); }}>
                 <input className="answer-input" aria-label={t.yourName} value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
                 <button className="btn primary small">{t.saveCharacter}</button>

@@ -154,6 +154,22 @@
       "destination": "/auth/app/index.html"
     },
     {
+      "source": "/verify",
+      "destination": "/verify/index.html"
+    },
+    {
+      "source": "/verify/",
+      "destination": "/verify/index.html"
+    },
+    {
+      "source": "/verify/:id",
+      "destination": "/verify/index.html"
+    },
+    {
+      "source": "/verify/:id/",
+      "destination": "/verify/index.html"
+    },
+    {
       "source": "/i",
       "destination": "/i/index.html"
     },
@@ -221,7 +237,7 @@
       ]
     },
     {
-      "source": "/(download|super|about|blog|ads|privacy|terms|auth/app|i)(/.*)?",
+      "source": "/(download|super|about|blog|ads|privacy|terms|auth/app|i|verify)(/.*)?",
       "headers": [
         {
           "key": "Cache-Control",

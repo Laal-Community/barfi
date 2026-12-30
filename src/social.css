@@ -191,3 +191,7 @@ strong.fc-name { cursor: default; }
 @keyframes install-prompt-fade { from { opacity: 0; } }
 @keyframes install-prompt-up { from { transform: translateY(24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .install-prompt, .install-prompt-card { animation: none; } }
+
+/* Barfi Super verified badge beside a learner's name (components/SuperBadge.tsx). */
+.super-badge { display: inline-flex; flex: none; align-items: center; vertical-align: -0.16em; margin-inline-start: 0.28em; line-height: 0; cursor: default; }
+.super-badge svg { display: block; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.12)); }

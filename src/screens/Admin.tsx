@@ -22,6 +22,7 @@ import ContentPanel, { contentTabLabel } from "./admin/ContentPanel";
 import SuperPanel from "./admin/SuperPanel";
 import { superText } from "../i18n/superPlan";
 import { isProtectedAdmin } from "../lib/adminConfig";
+import { SuperBadge } from "../components/SuperBadge";
 import "./admin/admin.css";
 
 type Tab = "overview" | "users" | "super" | "sales" | "errors" | "content" | "admins";
@@ -109,7 +110,7 @@ export default function Admin({ onBack }: { onBack(): void }) {
             {recent.map((r) => (
               <li key={r.key} className="adm-recent">
                 <div className="adm-recent-id">
-                  {r.name && <b dir="auto">{r.name}</b>}
+                  {r.name && <b dir="auto">{r.name}<SuperBadge userId={r.key} /></b>}
                   <span dir="ltr" className="adm-mailrow" title={r.email}><span className="adm-mail">{r.email || "—"}</span>{r.provider && <small>· {r.provider}</small>}</span>
                 </div>
                 <small className="adm-recent-date">{when(r.created_at)}</small>

@@ -14,6 +14,7 @@ import { CohortNote } from "../components/CohortNote";
 import { addDays, daysBetween, fd, today, weekStart } from "../lib/text";
 import type { LeagueResult } from "../lib/leaderboard";
 import { useNet } from "../lib/net";
+import { SuperBadge } from "../components/SuperBadge";
 
 const RANK_KEY = "barfi-last-rank";
 
@@ -90,8 +91,8 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
               <span className={`lt-rank r${r.rank}`}>{r.rank <= 3 ? <Art name={(["medal-gold", "medal-silver", "medal-bronze"] as const)[r.rank - 1]} /> : fd(r.rank)}</span>
               {r.avatar ? <Avatar a={r.avatar} size={40} /> : <span className="lt-avatar-ph" aria-hidden="true"><Art name="paw" /></span>}
               {onLearner && !r.me
-                ? <button type="button" className="lt-name lt-open" dir="auto" onClick={() => onLearner(r.user_id)}>{r.name}<small>{t.levelN(fd(r.level))}</small></button>
-                : <span className="lt-name" dir="auto">{r.me ? `${r.name} (${t.you})` : r.name}<small>{t.levelN(fd(r.level))}</small></span>}
+                ? <button type="button" className="lt-name lt-open" dir="auto" onClick={() => onLearner(r.user_id)}>{r.name}<SuperBadge userId={r.user_id} /><small>{t.levelN(fd(r.level))}</small></button>
+                : <span className="lt-name" dir="auto">{r.name}<SuperBadge userId={r.user_id} me={r.me} />{r.me ? ` (${t.you})` : ""}<small>{t.levelN(fd(r.level))}</small></span>}
               <span className="lt-xp">{fd(r.xp)} XP</span>
               {move !== "stay" && <span className={`lt-move ${move}`} aria-label={move === "up" ? t.promoteZone : t.demoteZone}>{move === "up" ? "▲" : "▼"}</span>}
             </li>

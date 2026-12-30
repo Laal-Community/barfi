@@ -3,6 +3,7 @@
 // Text is drawn with the app's bundled Vazirmatn font; the canvas shapes Dari and Pashto (joined letters, ligatures,
 // right-to-left order) the same way the browser shapes the rest of the app.
 import { cardText, formatDate, formatRange, isRtl, num, type CardLang } from "./text.ts";
+import { qrMatrix } from "./qr.ts";
 
 export const CARD_W = 1080, CARD_H = 1920;
 /** A4 landscape in CSS pixels (96 dpi); draw at a scale for print-quality output. */
@@ -38,6 +39,9 @@ export interface CertData {
   track: string; trackEn: string;
   /** Day earned, YYYY-MM-DD. */
   day: string; id: string;
+  /** The public verify link (https://barfiaf.vercel.app/verify/XXXX-…); with it the certificate shows a QR code and the
+   * link. Without it (offline, signed out) it looks as before. */
+  verifyUrl?: string;
 }
 
 // Barfi's colours (see styles.css: --blue, --green-d, --gold, --orange) and the launch poster's yellow.
@@ -495,6 +499,21 @@ function rosette(ctx: Ctx, cx: number, cy: number, r: number, a: { logo?: Img | 
   ctx.restore();
 }
 
+/** The verify QR code on a white tile with a gold edge, at (x, y), `s` wide (quiet zone included). */
+function qrTile(ctx: Ctx, text: string, x: number, y: number, s: number) {
+  let m: boolean[][];
+  try { m = qrMatrix(text); } catch { return; }
+  const n = m.length, quiet = 2, cell = s / (n + quiet * 2);
+  ctx.save();
+  rrect(ctx, x - 4, y - 4, s + 8, s + 8, 8); ctx.fillStyle = "#ffffff"; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = R.gold; ctx.stroke();
+  ctx.fillStyle = "#1f1f24";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (m[r][c]) ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell, cell + 0.35, cell + 0.35);
+  }
+  ctx.restore();
+}
+
 export function drawCertificate(ctx: Ctx, d: CertData, a: { logo?: Img | null; laal?: Img | null; icon?: Img | null } = {}, scale = 1) {
   const L = d.lang, rtl = isRtl(L), t = cardText(L), en = cardText("en"), bi = L !== "en";
   const W = CERT_W, H = CERT_H, cx = W / 2;
@@ -550,7 +569,9 @@ export function drawCertificate(ctx: Ctx, d: CertData, a: { logo?: Img | null; l
   // bottom: the seal in the middle, the date on the reading side, the id on the other
   rosette(ctx, cx, 640, 78, a);
   const date = formatDate(d.day, L), dateEn = formatDate(d.day, "en");
-  const dateX = rtl ? W - 290 : 290, idX = rtl ? 290 : W - 290, sideY = 628;
+  // With a verify link the id (and its QR code) always sit on the left: the lower right corner is the silk ribbon's.
+  const idLeft = rtl || !!d.verifyUrl;
+  const dateX = idLeft ? W - 290 : 290, idX = idLeft ? 290 : W - 290, sideY = 628;
   const label = (s: string, x: number, yy: number) => line(ctx, s, x, yy, { weight: 700, size: 15, color: R.goldD, rtl: false });
   const rule = (x: number, yy: number) => { const g = ctx.createLinearGradient(x - 125, 0, x + 125, 0); g.addColorStop(0, "rgba(201,150,42,.2)"); g.addColorStop(0.5, R.gold); g.addColorStop(1, "rgba(201,150,42,.2)"); ctx.fillStyle = g; ctx.fillRect(x - 125, yy, 250, 1.5); };
   line(ctx, date.local, dateX, sideY, { weight: 800, size: 22, color: R.redD, rtl, maxWidth: 260 });
@@ -561,5 +582,12 @@ export function drawCertificate(ctx: Ctx, d: CertData, a: { logo?: Img | null; l
   line(ctx, t.certApp, idX, sideY + 26, { weight: 600, size: 15, color: R.grey, rtl });
   rule(idX, sideY + 42);
   label(bi ? `${en.certId} · ${t.certId}` : en.certId, idX, sideY + 66);
+  // verification: the QR code in the lower left corner beside the id, the link under the id
+  if (d.verifyUrl) {
+    const qs = 96, qx = 58, qy = 512;
+    qrTile(ctx, d.verifyUrl, qx, qy, qs);
+    line(ctx, t.certVerify, qx + qs / 2, qy + qs + 20, { weight: 700, size: 11, color: R.goldD, rtl, maxWidth: 150 });
+    line(ctx, d.verifyUrl.replace(/^https:\/\//, ""), idX, sideY + 88, { weight: 600, size: 12.5, color: R.grey, rtl: false, maxWidth: 300 });
+  }
   ctx.restore();
 }

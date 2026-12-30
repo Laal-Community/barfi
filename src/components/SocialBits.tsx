@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useT, Art, Icon, Loading } from "./ui";
 import { Avatar, type AvatarConfig } from "./Avatar";
+import { SuperBadge } from "./SuperBadge";
 import { fd } from "../lib/text";
 import { useBack } from "../lib/back";
 import type { Learner, Reactor, SocialProblem } from "../lib/social";
@@ -47,7 +48,7 @@ export function LearnerItem({ learner, onOpen, onChange, style }: { learner: Lea
     <li className="learner-item" style={style}>
       <button type="button" className="li-main" onClick={() => onOpen(learner.id)}>
         <LearnerAvatar a={learner.avatar} />
-        <span className="li-text"><strong dir="auto">{learner.me ? `${learner.name} (${t.social.you})` : learner.name}{friend && <em className="friend-tag">{t.social.friendTag}</em>}</strong>
+        <span className="li-text"><strong dir="auto">{learner.name}<SuperBadge userId={learner.id} me={learner.me} />{learner.me ? ` (${t.social.you})` : ""}{friend && <em className="friend-tag">{t.social.friendTag}</em>}</strong>
           <small dir="auto">{line}{!learner.reason && learner.followsMe && !friend ? ` · ${t.social.followsYou}` : ""}</small></span>
       </button>
       <FollowButton learner={learner} onChange={onChange} />
@@ -89,7 +90,7 @@ export function ReactorsSheet({ eventId, onClose, onLearner }: { eventId: string
               <li key={r.user_id} className="learner-item">
                 <button type="button" className="li-main" onClick={() => { onClose(); onLearner(r.user_id); }}>
                   <LearnerAvatar a={r.avatar} />
-                  <span className="li-text"><strong dir="auto">{r.me ? `${r.name} (${t.social.you})` : r.name}</strong><small>{t.levelN(fd(r.level))}</small></span>
+                  <span className="li-text"><strong dir="auto">{r.name}<SuperBadge userId={r.user_id} me={r.me} />{r.me ? ` (${t.social.you})` : ""}</strong><small>{t.levelN(fd(r.level))}</small></span>
                 </button>
                 <span className="reactor-emoji" aria-hidden="true">{r.emoji}</span>
               </li>

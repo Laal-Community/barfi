@@ -13,6 +13,10 @@ import { cardText, num, trackNameEn, courseNameEn, type CardLang } from "./text"
 import type { CardData, CertData } from "./render";
 import { renderCard, renderCertificate, toBlob, certificatePdf, shareFile, saveFile, type ShareOutcome } from "./export";
 import { markSeen, momentKey, certFor, setCertName, readShare, tracksOf, doneTracks, reachedStreaks, trackProgress, type ShareMoment } from "./milestones";
+import { ensureCertVerified } from "./verify";
+import { prettyVerifyId, verifyUrl, normVerifyId, VERIFY_SITE } from "../lib/certVerify";
+import { isSuperState } from "../lib/superPlan";
+import { isNative } from "../lib/platform";
 import "./share.css";
 
 const SHARE_URL = "https://barfiaf.vercel.app";
@@ -22,6 +26,13 @@ function trackNames(course: CourseId, key: string, lang: Lang) {
   const fa = tracksOf(getOutline(course, "fa")).find((x) => x.key === key);
   const outline = getOutline(course, lang);
   return { local: t ? `${outline.name} · ${t.level}` : outline.name, en: trackNameEn(course, fa?.level ?? "") };
+}
+
+/** What the server keeps about a track for its verify page: its name in Dari, Pashto and English, and its finals. */
+function trackFacts(course: CourseId, key: string) {
+  const fa = trackNames(course, key, "fa"), ps = trackNames(course, key, "ps");
+  const finals = tracksOf(getOutline(course, "fa")).find((x) => x.key === key)?.finals ?? [];
+  return { names: { fa: fa.local, ps: ps.local, en: fa.en }, finals };
 }
 
 function cardFor(m: Exclude<ShareMoment, { kind: "track" }>, lang: CardLang, appLang: Lang, name: string): CardData {
@@ -39,6 +50,22 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
   const cert = moment.kind === "track";
   const record = useMemo(() => (cert ? certFor(moment.track, today()) : null), [cert, moment]);
   const [name, setName] = useState(() => (record?.name ?? profileName).trim());
+  const isSuper = useStore((s) => isSuperState(s));
+  // The certificate's public verification id (lib/certVerify.ts): remembered on the device, or registered now.
+  const [verifyId, setVerifyId] = useState<string | null>(() => (record?.verify ?? readShare().certs[moment.kind === "track" ? moment.track : ""]?.verify) || null);
+  const verifyFor = async (n: string) => {
+    if (moment.kind !== "track" || !record) return null;
+    return ensureCertVerified({ trackKey: moment.track, record, name: n || profileName, ...trackFacts(moment.course, moment.track) }, { isSuper });
+  };
+  // Register when the sheet opens (and again a little later: right after the final exam the progress may still be on
+  // its way to the server).
+  useEffect(() => {
+    if (!cert) return;
+    let live = true;
+    const tries = [0, 4000, 12000].map((ms) => setTimeout(() => { void verifyFor(name).then((id) => { if (live && id) setVerifyId(id); }); }, ms));
+    return () => { live = false; tries.forEach(clearTimeout); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cert, moment]);
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
@@ -51,7 +78,7 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
   const certData = (): CertData | null => {
     if (moment.kind !== "track" || !record) return null;
     const n = trackNames(moment.course, moment.track, appLang);
-    return { lang, name: name || profileName, track: lang === "en" ? n.en : n.local, trackEn: n.en, day: record.day, id: record.id };
+    return { lang, name: name || profileName, track: lang === "en" ? n.en : n.local, trackEn: n.en, day: record.day, id: record.id, verifyUrl: verifyId ? verifyUrl(verifyId) : undefined };
   };
 
   // Redraw the preview when the language or the name changes (the name only on certificates, after a short pause).
@@ -68,7 +95,7 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
     }, cert ? 250 : 0);
     return () => { live = false; clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, name, moment]);
+  }, [lang, name, moment, verifyId]);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const fileBase = moment.kind === "streak" ? `barfi-${moment.days}-days` : moment.kind === "unit" ? `barfi-unit-${moment.unit + 1}` : `barfi-certificate-${record?.id ?? ""}`;
@@ -79,7 +106,11 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
   async function blob(kind: "png" | "pdf"): Promise<Blob> {
     if (moment.kind === "track") {
       if (record && name) setCertName(moment.track, name);
-      const c = await renderCertificate(certData()!, 3);
+      // The name on the verify page follows the name on the certificate (a short wait at most; offline it is skipped).
+      const id = await Promise.race([verifyFor(name), new Promise<null>((r) => setTimeout(() => r(null), 4000))]).catch(() => null);
+      const data = { ...certData()!, ...(id ? { verifyUrl: verifyUrl(id) } : {}) };
+      if (id && id !== verifyId) setVerifyId(id);
+      const c = await renderCertificate(data, 3);
       return kind === "pdf" ? certificatePdf(c, record!.id) : toBlob(c, "image/png");
     }
     return toBlob(canvasRef.current ?? (await renderCard(cardFor(moment, lang, appLang, profileName.trim()))), "image/png");
@@ -116,6 +147,10 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
         <div className={`ms-preview ${cert ? "landscape" : "story"}`} aria-busy={!preview}>
           {preview ? <img src={preview} alt="" /> : <span className="ms-making">{t.making}</span>}
         </div>
+        {cert && verifyId && (
+          <p className="ms-verify"><span>{t.verifyLink}</span>
+            <a href={verifyUrl(verifyId)} target="_blank" rel="noopener" dir="ltr" onClick={(e) => openVerify(e, verifyId)}>{prettyVerifyId(verifyId)}</a></p>
+        )}
         {note && <p className="ms-note" role="status">{note}</p>}
         <div className="ms-actions">
           <button type="button" className="btn primary big-cta" disabled={busy || !preview} onClick={() => void share()}>{t.share}</button>
@@ -188,8 +223,37 @@ export function ShareGallery() {
           </div>
         </>
       )}
+      <VerifyEntry />
       {open && <ShareMoments moments={[open]} onDone={() => setOpen(null)} />}
     </>
+  );
+}
+
+/** Open a certificate's public page: next to the app on the website, the public site in an in-app browser in the app. */
+function openVerify(e: { preventDefault(): void } | null, id: string) {
+  const url = verifyUrl(id, isNative() || typeof location === "undefined" ? VERIFY_SITE : location.origin);
+  e?.preventDefault();
+  if (isNative()) {
+    void import("@capacitor/browser").then(({ Browser }) => Browser.open({ url, toolbarColor: "#3b78c2" })).catch(() => { window.open(url, "_blank"); });
+  } else window.open(url, "_blank", "noopener");
+}
+
+/** "Verify a certificate": type the id printed on any Barfi certificate and open its public page. */
+function VerifyEntry() {
+  const t = cardText(useLang());
+  const [v, setV] = useState("");
+  const [bad, setBad] = useState(false);
+  return (
+    <form className="card verify-entry" onSubmit={(e) => { e.preventDefault(); const id = normVerifyId(v); setBad(!id); if (id) openVerify(null, id); }}>
+      <h2 className="sub-title">{t.verifyTitle}</h2>
+      <p className="muted">{t.verifySub}</p>
+      <div className="ve-row">
+        <input className="answer-input" value={v} dir="ltr" maxLength={80} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+          placeholder="XXXX-XXXX-XXXX-XXXX" aria-label={t.verifyTitle} aria-invalid={bad} onChange={(e) => { setV(e.target.value); setBad(false); }} />
+        <button className="btn primary" type="submit">{t.verifyGo}</button>
+      </div>
+      {bad && <p className="backup-note bad" role="alert">{t.verifyBad}</p>}
+    </form>
   );
 }
 

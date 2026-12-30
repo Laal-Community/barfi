@@ -8,6 +8,7 @@ import { legalPages } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 import { inviteConfig } from "./src/build/inviteConfig.ts";
+import { verifyFonts } from "./src/build/verifyFonts.ts";
 import { downloadPage } from "./src/download/plugin.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
 import { superPage } from "./src/super/plugin.ts";
@@ -54,6 +55,8 @@ export default defineConfig(({ mode }) => ({
     legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
     // /i/config.js: the Supabase address and public key for the invite page's pending claim (src/build/inviteConfig.ts).
     inviteConfig({ ...loadEnv(mode, process.cwd(), ["VITE_"]), ...process.env }),
+    // /verify/fonts.css: the app's Vazirmatn font for the public certificate check page (src/build/verifyFonts.ts).
+    verifyFonts(),
     // /robots.txt and /sitemap.xml for search engines, listing this build's public pages (src/build/seo.ts).
     seoFiles(process.env),
     VitePWA({
@@ -134,8 +137,8 @@ export default defineConfig(({ mode }) => ({
         ],
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
-        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html) nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
-        navigateFallbackDenylist: swNavigateDenylist(base, [...PUBLIC_PAGE_IDS, ...INFO_PAGES, "auth/app", "i", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
+        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html), nor the public certificate check (public/verify/index.html), nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
+        navigateFallbackDenylist: swNavigateDenylist(base, [...PUBLIC_PAGE_IDS, ...INFO_PAGES, "auth/app", "i", "verify", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
       },
     }),
   ],
