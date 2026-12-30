@@ -20,6 +20,7 @@ import { StreakSheets } from "./components/StreakSheets";
 import { inviteCodeFromLocation, savePendingInvite } from "./lib/invite";
 import { authGate, hasSavedSession, needsGuest, probeCloud, startGuest, useGuest } from "./lib/guest";
 import { GuestPrompt } from "./components/GuestPrompt";
+import { knownLearnerNow } from "./lib/knownLearner";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -28,6 +29,7 @@ import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
 import { initAnalytics, trackScreen } from "./lib/analytics";
 const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
+const ProAnnouncement = lazy(() => import("./components/ProAnnouncement").then((m) => ({ default: m.ProAnnouncement })));
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
 /** Light or dark (from the setting or the device) and the accent theme bought in the shop. */
@@ -93,7 +95,7 @@ export default function App() {
   useState(() => {
     const code = inviteCodeFromLocation(location.pathname, location.search, import.meta.env.BASE_URL);
     if (!code) return;
-    savePendingInvite(code);
+    savePendingInvite(code, knownLearnerNow());
     const url = new URL(location.href); url.pathname = import.meta.env.BASE_URL; url.searchParams.delete("invite"); history.replaceState(history.state, "", url);
   });
   // A home-screen shortcut opens the app on a tab (?view=profile).
@@ -119,6 +121,8 @@ export default function App() {
   useStreakBadge();
   useProgressWatchers();
   useOfflineLessons();
+  // Certificates of tracks that no longer give one (A0, A1) leave this device once; the rest are kept (share/milestones).
+  useEffect(() => { void import("./share/milestones").then((m) => m.cleanupCerts()).catch(() => {}); }, []);
   useStudyClock(!!active); // learning time for the calendar heatmap (lib/studyTime)
   useEffect(() => {
     if (!isNative()) return;
@@ -163,5 +167,7 @@ export default function App() {
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined}
     onBuySuper={() => { setActive(null); go("superPlan"); }} /></Suspense>;
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
-    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} /></>;
+    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} />
+    {/* The pro invite announcement: on the 1st, 4th, 7th, … opening, on the Learn tab only (never in onboarding or a lesson). */}
+    <Suspense fallback={null}><ProAnnouncement home={view === "learn"} /></Suspense></>;
 }

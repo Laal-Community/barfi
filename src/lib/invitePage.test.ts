@@ -48,6 +48,15 @@ describe("invite page (public/i/index.html)", () => {
     expect(p.shown("after")).toBe(true);
   });
 
+  it("says the invite is for new learners only, in Dari, Pashto and English", () => {
+    const p = open("https://barfiaf.vercel.app/i/K7M2QX", ANDROID);
+    const note = p.$("newOnly");
+    expect(p.shown("prize")).toBe(true);
+    expect(note.textContent).toContain("فقط برای یادگیرنده‌های تازه");
+    expect(note.querySelector('[lang="ps"]')!.textContent).toContain("یوازې د نویو زده کوونکو لپاره");
+    expect(note.querySelector('[lang="en"]')!.textContent).toContain("New learners only");
+  });
+
   it("without the app on Android, offers getting it and the website, not opening it again", () => {
     const p = open("https://barfiaf.vercel.app/i/K7M2QX?noapp=1", ANDROID);
     expect(p.shown("open")).toBe(false);

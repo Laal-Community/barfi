@@ -1,9 +1,12 @@
 // When to offer a share card or a certificate, and remembering that each one was offered once.
 // Streak cards: 7, 14, 30, 50, 100 and 365 days in a row. Unit cards: a unit exam passed for the first time.
-// Certificates: a whole track (a course level such as English A1 or Python Basics: all sections with the same level)
-// finished, i.e. every section final in it passed. Everything is read from progress on this device, so it works offline.
-import { isLanguageCourse, partSections, type CourseOutline } from "../content";
+// Certificates: a whole track (a course level such as English B1, or a whole sub-course such as Python) finished, i.e.
+// every section final in it passed, and only for tracks the certificate rule allows (share/certRules.ts: CEFR levels from
+// A2 up and whole sub-courses; never A0, A1, a step or a unit). Everything is read from progress on this device, so it
+// works offline.
+import { COURSE_IDS, getOutline, isLanguageCourse, partSections, type CourseOutline } from "../content";
 import { pathItems, doneChecker, FINAL_PREFIX } from "../lib/path";
+import { certEligible } from "./certRules";
 
 export const SHARE_STREAKS = [7, 14, 30, 50, 100, 365] as const;
 
@@ -51,10 +54,15 @@ export function doneTracks(course: CourseOutline, completed: Iterable<string>): 
     || items.some((it) => it.kind === "lesson" && taken.has(it.id) && t.sections.includes(course.sections[it.section]?.id))));
 }
 
-/** What a finished run newly earned: tracks that were not done before it and are done after it. */
+/** The tracks of a course that give a certificate (share/certRules.ts). */
+export const certTracksOf = (course: CourseOutline): Track[] => tracksOf(course).filter(certEligible);
+/** Certificates earned: finished tracks that give a certificate (whether unlocked yet or not). */
+export const earnedCerts = (course: CourseOutline, completed: Iterable<string>): Track[] => doneTracks(course, completed).filter(certEligible);
+
+/** What a finished run newly earned: certificate tracks that were not done before it and are done after it. */
 export function newTracks(course: CourseOutline, before: Iterable<string>, after: Iterable<string>): Track[] {
   const was = new Set(doneTracks(course, before).map((t) => t.key));
-  return doneTracks(course, after).filter((t) => !was.has(t.key));
+  return earnedCerts(course, after).filter((t) => !was.has(t.key));
 }
 
 // --- Once only -------------------------------------------------------------------------------------------------
@@ -65,10 +73,12 @@ export const trackKey = (key: string): MomentKey => `track:${key}`;
 
 export interface CertRecord {
   id: string; day: string; name?: string;
+  /** Made before certificates needed invites (share/certRules.ts): stays open without them. */
+  kept?: boolean;
   /** The public verification id the server gave it (lib/certVerify.ts), and the name it was registered with. */
   verify?: string; verifyName?: string;
 }
-export interface ShareState { seen: string[]; certs: Record<string, CertRecord> }
+export interface ShareState { seen: string[]; certs: Record<string, CertRecord>; rules?: number }
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void }
 
 export const SHARE_STORAGE_KEY = "barfi-share-moments";
@@ -85,6 +95,7 @@ export function readShare(store: KV = kv()): ShareState {
     return {
       seen: Array.isArray(p?.seen) ? p!.seen.filter((x) => typeof x === "string").map(fromAbc) : [],
       certs: Object.fromEntries(Object.entries(certs).map(([k, v]) => [fromAbc(k), v])),
+      ...(typeof p?.rules === "number" ? { rules: p.rules } : {}),
     };
   } catch { return { seen: [], certs: {} }; }
 }
@@ -167,7 +178,7 @@ export interface TrackProgress { track: Track; done: number; total: number; fina
  * the unit), out of the track's units, and how many section finals are still to pass. */
 export function trackProgress(course: CourseOutline, completed: Iterable<string>): TrackProgress[] {
   const items = pathItems(course), done = doneChecker(items, completed);
-  return tracksOf(course).map((track) => {
+  return certTracksOf(course).map((track) => {
     const secs = course.sections.length ? course.sections.filter((s) => track.sections.includes(s.id)) : [{ units: course.units.map((_, i) => i) }];
     const units = secs.flatMap((s) => s.units);
     const finished = units.filter((u) => items.every((it) => it.unit !== u || ("scope" in it && it.scope) || done(it.id))).length;
@@ -175,3 +186,26 @@ export function trackProgress(course: CourseOutline, completed: Iterable<string>
     return { track, done: finished, total: units.length, finalsLeft, complete: finalsLeft === 0 };
   });
 }
+
+// --- The certificate rule changed (v2: A2 and up, whole sub-courses, 2 invites) --------------------------------------
+export const CERT_RULES_VERSION = 2;
+/** Every track key that gives a certificate today, across all courses. */
+export function eligibleTrackKeys(): Set<string> {
+  return new Set(COURSE_IDS.flatMap((c) => certTracksOf(getOutline(c, "fa")).map((t) => t.key)));
+}
+/**
+ * Once per device, on the first open after the rule changed: certificates of tracks that no longer give one (A0, A1,
+ * keys of tracks that are gone) are deleted from this device, with their "offered" marks; the ones still given are
+ * kept and marked `kept` (they stay open without invites). Returns the keys it deleted.
+ */
+export function cleanupCerts(store: KV = kv(), eligible: Set<string> = eligibleTrackKeys()): string[] {
+  const s = readShare(store);
+  if ((s.rules ?? 1) >= CERT_RULES_VERSION) return [];
+  const gone = Object.keys(s.certs).filter((k) => !eligible.has(k));
+  const certs = Object.fromEntries(Object.entries(s.certs).filter(([k]) => eligible.has(k)).map(([k, v]) => [k, { ...v, kept: true }]));
+  const seen = s.seen.filter((k) => !k.startsWith("track:") || eligible.has(k.slice(6)));
+  write({ seen, certs, rules: CERT_RULES_VERSION }, store);
+  return gone;
+}
+/** Track keys of certificates this device kept from before the invite rule. */
+export const keptCertKeys = (store: KV = kv()): string[] => Object.entries(readShare(store).certs).filter(([, v]) => v.kept).map(([k]) => k);

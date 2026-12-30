@@ -48,3 +48,13 @@
 .invite-entry .ie-text small { color: var(--muted); font-weight: 600; }
 .invite-entry .ie-go { color: var(--muted); font-size: var(--fs-xl); line-height: 1; }
 :root[dir="ltr"] .invite-entry .ie-go, [dir="ltr"] .invite-entry .ie-go { transform: scaleX(-1); }
+
+/* "This invite is for new learners only" (StudyBuddies.tsx NotNewSheet) */
+.not-new-sheet { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+.not-new-sheet h3 { margin: .2rem 0 0; }
+.not-new-sheet p { margin: 0; line-height: 1.65; color: var(--muted, #6a6f88); }
+.not-new-sheet .nn-buddies { font-weight: 800; color: var(--ink, #3b4252); font-size: .9rem; }
+.nn-art { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e9f0ff, #c9d6f7 70%); animation: pi-in .4s ease-out both; }
+.nn-art .art { width: 2.2rem; height: 2.2rem; filter: grayscale(.35); }
+.not-new-sheet .buddy-sheet-actions { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .nn-art { animation: none; } }

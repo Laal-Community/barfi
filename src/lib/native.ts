@@ -25,7 +25,8 @@ async function openUrl(url: string) {
   const invite = await import("./invite");
   const code = (() => { try { const u = new URL(url); return u.host === new URL(PUBLIC_SITE).host ? invite.inviteCodeFromLocation(u.pathname, u.search) : null; } catch { return null; } })();
   if (code) {
-    invite.savePendingInvite(code);
+    const { knownLearnerNow } = await import("./knownLearner");
+    invite.savePendingInvite(code, knownLearnerNow());
     void import("./deferredInvite").then((d) => d.markDeferredChecked()); // the link itself carried the invite
     window.dispatchEvent(new Event("barfi:invite"));
     return;

@@ -1,6 +1,6 @@
 // The share sheet for a milestone: a preview of the Stories card (or the certificate), and Share / Save / Close.
 // Shown once per milestone after a lesson (see LessonComplete) and any time from the badges page (ShareGallery).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "../store";
 import { useLang } from "../components/ui";
 import { getOutline, COURSE_IDS } from "../content";
@@ -12,7 +12,13 @@ import { pathItems, doneChecker } from "../lib/path";
 import { cardText, num, trackNameEn, courseNameEn, type CardLang } from "./text";
 import type { CardData, CertData } from "./render";
 import { renderCard, renderCertificate, toBlob, certificatePdf, shareFile, saveFile, type ShareOutcome } from "./export";
-import { markSeen, momentKey, certFor, setCertName, readShare, tracksOf, doneTracks, reachedStreaks, trackProgress, type ShareMoment } from "./milestones";
+import { markSeen, momentKey, certFor, setCertName, readShare, tracksOf, earnedCerts, reachedStreaks, trackProgress, keptCertKeys, type ShareMoment } from "./milestones";
+import { certUnlocked, certInviteProgress } from "./certRules";
+import { useInviteStatusLive } from "../components/ProInvite";
+import { usePIT } from "../i18n/proInvite";
+import { Art } from "../components/ui";
+import { useBuddies, loadMyCode } from "../lib/buddies";
+import "../proInvite.css";
 import { ensureCertVerified } from "./verify";
 import { prettyVerifyId, verifyUrl, normVerifyId, VERIFY_SITE } from "../lib/certVerify";
 import { isSuperState } from "../lib/superPlan";
@@ -167,13 +173,76 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
   );
 }
 
+const InvitePopup = lazy(() => import("../components/StudyBuddies").then((m) => ({ default: m.InvitePopup })));
+
+/** Is this certificate open (share/certRules.ts)? Invites from the server (or this device's last answer); certificates
+ * kept from before the invite rule, on the server or on this device, stay open. */
+export function useCertLock() {
+  const { signedIn, status, backend } = useInviteStatusLive();
+  const kept = useMemo(() => [...keptCertKeys(), ...(status?.kept ?? [])], [status]);
+  const invites = status?.invites ?? 0;
+  return { signedIn, known: !!status, backend, invites, isOpen: (key: string) => certUnlocked(key, { invites, kept }) };
+}
+
+/** Invite progress and the Invite button (the normal invite sheet, which also shows the pro link). */
+function CertGate({ compact = false }: { compact?: boolean }) {
+  const p = usePIT();
+  const { signedIn, known, backend, invites } = useCertLock();
+  const code = useBuddies((s) => s.code);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (signedIn && !code) void loadMyCode(); }, [signedIn, code]);
+  const c = certInviteProgress(invites);
+  return (
+    <>
+      {!compact && <p>{p.lockedBody}</p>}
+      {signedIn ? (
+        <>
+          <p className="cl-progress"><span className="pi-slots" aria-hidden="true">{Array.from({ length: c.need }, (_, i) => <i key={i} className={i < c.have ? "on" : ""} />)}</span>{p.lockedProgress(c.have, c.need)}</p>
+          {/* "When you're online…" only when the count is really unknown, not when the server can't count yet (no 0024). */}
+          {!known && backend !== "missing" && <p>{p.offline}</p>}
+          {code && <button type="button" className="btn primary" onClick={() => { haptic.tap(); setOpen(true); }}>{p.invite}</button>}
+        </>
+      ) : <p>{p.guest}</p>}
+      {open && code && <Suspense fallback={null}><InvitePopup code={code} again onClose={() => setOpen(false)} /></Suspense>}
+    </>
+  );
+}
+
+/** An earned certificate that is still locked: what it is, how to unlock it, invite. */
+function LockedSheet({ moment, onClose }: { moment: Extract<ShareMoment, { kind: "track" }>; onClose(): void }) {
+  const appLang = useLang();
+  const p = usePIT(), t = cardText(appLang);
+  useBack(true, onClose);
+  useEffect(() => { markSeen([momentKey(moment)]); }, [moment]);
+  useEffect(() => { tier.medium(); }, []);
+  return (
+    <div className="modal sheet-modal milestone-share" onClick={onClose}>
+      <section className="modal-card ms-card cert-locked" role="dialog" aria-modal="true" aria-labelledby="cl-title" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="cs-close" onClick={onClose} aria-label={t.close}>×</button>
+        <span className="cl-seal" aria-hidden="true"><Art name="gradcap" /><span className="cl-lock"><Art name="lock" /></span></span>
+        <h3 id="cl-title">{p.lockedTitle}</h3>
+        <p className="cl-track">{trackNames(moment.course, moment.track, appLang).local}</p>
+        <CertGate />
+        <button type="button" className="btn ghost" onClick={onClose}>{t.close}</button>
+      </section>
+    </div>
+  );
+}
+
+/** A certificate opens as the share sheet when it is unlocked, otherwise as the locked sheet. */
+function MomentSheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
+  const { isOpen } = useCertLock();
+  if (moment.kind === "track" && !isOpen(moment.track)) return <LockedSheet moment={moment} onClose={onClose} />;
+  return <Sheet moment={moment} onClose={onClose} />;
+}
+
 /** Offer each moment in turn (certificates first), then call onDone. */
 export default function ShareMoments({ moments, onDone }: { moments: ShareMoment[]; onDone(): void }) {
   const [i, setI] = useState(0);
   useEffect(() => { if (!moments.length) onDone(); }, [moments, onDone]);
   if (i >= moments.length) return null;
   const next = () => { if (i + 1 < moments.length) setI(i + 1); else onDone(); };
-  return <Sheet key={i} moment={moments[i]} onClose={next} />;
+  return <MomentSheet key={i} moment={moments[i]} onClose={next} />;
 }
 
 /** Badges page: certificates for finished tracks, and cards for streak milestones and finished units. */
@@ -184,7 +253,10 @@ export function ShareGallery() {
   const course = useStore((s) => s.course);
   const t = cardText(appLang);
   const [open, setOpen] = useState<ShareMoment | null>(null);
-  const certs = useMemo(() => COURSE_IDS.flatMap((c) => doneTracks(getOutline(c, appLang), completed).map((tr) => ({ course: c, key: tr.key }))), [completed, appLang]);
+  const certs = useMemo(() => COURSE_IDS.flatMap((c) => earnedCerts(getOutline(c, appLang), completed).map((tr) => ({ course: c, key: tr.key }))), [completed, appLang]);
+  const lock = useCertLock();
+  const p = usePIT();
+  const anyLocked = certs.some((c) => !lock.isOpen(c.key));
   const units = useMemo(() => {
     const o = getOutline(course, appLang), done = doneChecker(pathItems(o), completed);
     return o.units.map((u, i) => ({ u, i })).filter(({ u }) => done(`exam-${u.id}`)).slice(-6).reverse();
@@ -194,13 +266,16 @@ export function ShareGallery() {
   return (
     <>
       <h2 className="section-title certs-title" id="certificates">{t.certsTitle}</h2>
+      {certs.length > 0 && anyLocked && <div className="card cert-gate-card"><strong>{p.lockedTitle}</strong><CertGate /></div>}
       {certs.length ? (
         <div className="ms-gallery">
           {certs.map((c) => {
             const n = trackNames(c.course, c.key, appLang);
+            const locked = !lock.isOpen(c.key);
             return (
-              <button key={c.key} type="button" className="ms-item cert" onClick={() => setOpen({ kind: "track", course: c.course, track: c.key })}>
-                <span className="ms-seal" aria-hidden="true" /><strong>{n.local}</strong><small dir="ltr">{stored[c.key]?.id ?? n.en}</small>
+              <button key={c.key} type="button" className={`ms-item cert ${locked ? "locked" : ""}`} onClick={() => setOpen({ kind: "track", course: c.course, track: c.key })}>
+                {locked && <span className="ms-lock"><Art name="lock" />{p.locked}</span>}
+                <span className="ms-seal" aria-hidden="true" /><strong>{n.local}</strong><small dir="ltr">{locked ? n.en : stored[c.key]?.id ?? n.en}</small>
               </button>
             );
           })}

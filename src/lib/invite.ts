@@ -38,10 +38,36 @@ export function inviteCodeFromLocation(pathname: string, search: string, base = 
 }
 
 // ---------- an invite waiting to be accepted (kept through sign-in) ----------
+// Kept with when it was opened and whether the app already knew the learner then (signed in, or with progress on this
+// device): an invite counts as a referral only for a genuinely new learner, whose account is made after opening it.
+// The server decides (public.buddy_accept, supabase/migrations/0024_certificates_and_pro_invites.sql).
 const PENDING = "barfi-invite-pending";
-export function savePendingInvite(code: string) { try { localStorage.setItem(PENDING, code); } catch { /* private mode */ } }
-export function pendingInvite(): string | null { try { return parseInviteCode(localStorage.getItem(PENDING)); } catch { return null; } }
+export interface PendingInvite { code: string; at: number; existing: boolean }
+/** Read what was saved: the current {code, at, existing} or an older app's bare code. */
+export function parsePending(raw: string | null): PendingInvite | null {
+  if (!raw) return null;
+  const bare = parseInviteCode(raw);
+  if (bare) return { code: bare, at: 0, existing: false };
+  try {
+    const v = JSON.parse(raw) as Partial<PendingInvite>;
+    const code = parseInviteCode(v?.code ?? null);
+    return code ? { code, at: typeof v.at === "number" && Number.isFinite(v.at) ? v.at : 0, existing: v.existing === true } : null;
+  } catch { return null; }
+}
+/** Save an opened invite. Opening the same code again keeps the first open time; "known before" is never cleared. */
+export function savePendingInvite(code: string, existing = false, at = Date.now()) {
+  try {
+    const have = parsePending(localStorage.getItem(PENDING));
+    const same = have && have.code === code;
+    const v: PendingInvite = { code, at: same && have.at ? Math.min(have.at, at) : at, existing: existing || !!(same && have.existing) };
+    localStorage.setItem(PENDING, JSON.stringify(v));
+  } catch { /* private mode */ }
+}
+export function pendingInviteInfo(): PendingInvite | null { try { return parsePending(localStorage.getItem(PENDING)); } catch { return null; } }
+export function pendingInvite(): string | null { return pendingInviteInfo()?.code ?? null; }
 export function clearPendingInvite() { try { localStorage.removeItem(PENDING); } catch { /* ignore */ } }
+/** Seconds since the invite was opened, for the server (null when not known: the server then uses "now"). */
+export const openedAgo = (at: number, now = Date.now()) => (at > 0 ? Math.max(0, Math.round((now - at) / 1000)) : null);
 
 /** A random id for this device, kept on it. Sent to the server only for referral abuse checks (stored hashed). */
 export function deviceId(): string {

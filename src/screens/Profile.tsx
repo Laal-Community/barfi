@@ -20,7 +20,7 @@ import { useSuperText } from "../i18n/superPlan";
 import { isSuperState } from "../lib/superPlan";
 import { useX } from "../i18n/extra";
 import { CARD_TEXT } from "../share/text";
-import { doneTracks } from "../share/milestones";
+import { earnedCerts } from "../share/milestones";
 import { ResetConfirm } from "../components/ResetUndo";
 import { useBack } from "../lib/back";
 import { listVoices, say, canSpeak, speechLangFor, type Voice } from "../lib/speech";
@@ -51,6 +51,7 @@ type Page = "main" | "friends" | "badges" | "certificates" | "settings" | "admin
 type Go = (v: "profile" | "friends" | "badges" | "certificates" | "settings" | "shop" | "admin") => void;
 const Admin = lazy(() => import("./Admin"));
 const InviteEntry = lazy(() => import("../components/StudyBuddies").then((m) => ({ default: m.InviteEntry })));
+const ProInviteBanner = lazy(() => import("../components/ProInvite").then((m) => ({ default: m.ProInviteBanner })));
 const ShareGallery = lazy(() => import("../share/ShareMoments").then((m) => ({ default: m.ShareGallery })));
 
 export default function Profile({ page, go, onPeople, onBuySuper }: { page: Page; go: Go; onPeople?(p: PeoplePage): void; onBuySuper?(): void }) {
@@ -156,7 +157,7 @@ function ProfileMain({ go, onPeople, onBuySuper }: { go: Go; onPeople?(p: People
   const [nameEdit, setNameEdit] = useState<string | null>(null);
   const lvl = levelOf(s.xp);
   const courses = courseStats(s.completed, lang);
-  const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + doneTracks(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
+  const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + earnedCerts(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
   const stats = achievementStats(s);
   // The "why" the learner gave, in the words of their course (the alphabet counts as English's first part).
   const reasonList = s.course === "code" ? (t.onb.reasons as [string, string][]) : t.whyBy[s.course as "en" | "de" | "tr" | "abc"]?.reasons ?? (t.onb.reasons as [string, string][]);
@@ -212,6 +213,8 @@ function ProfileMain({ go, onPeople, onBuySuper }: { go: Go; onPeople?(p: People
 
       {onPeople && <FollowCard onPeople={onPeople} courses={courses.filter((c) => c.done > 0).length} />}
       {onPeople && cloudEnabled && <Suspense fallback={null}><InviteEntry /></Suspense>}
+      {/* The pro invite, right under the normal invite (hidden for guests and until the server has migration 0024). */}
+      {onPeople && cloudEnabled && <Suspense fallback={null}><ProInviteBanner variant="section" /></Suspense>}
       {onPeople && cloudEnabled && <FriendStreaksLine onOpen={() => onPeople({ kind: "find" })} />}
 
       <h2 className="section-title">{t.stats}</h2>

@@ -132,7 +132,7 @@ export interface DeferredDeps {
  * Find the invite this install came from: the clipboard first, then a matching claim. Returns the code (and how it was
  * found) or null. Never throws. A claim is marked used so it cannot be picked up by another phone on the network.
  */
-export async function findDeferredInvite(d: DeferredDeps): Promise<{ code: string; via: "clipboard" | "claim" } | null> {
+export async function findDeferredInvite(d: DeferredDeps): Promise<{ code: string; via: "clipboard" | "claim"; at?: number } | null> {
   try {
     const clip = inviteFromClipboard(await d.readClipboard().catch(() => null));
     if (clip) {
@@ -145,7 +145,9 @@ export async function findDeferredInvite(d: DeferredDeps): Promise<{ code: strin
     if (!pick) return null;
     const code = await d.consume(pick.token).catch(() => null);
     // Used by another phone in the meantime: leave it.
-    return code && isInviteCode(code) ? { code, via: "claim" } : null;
+    // When the invite page was opened (the claim's time on the server): the account must be made after it to count.
+    const at = Date.parse(pick.createdAt);
+    return code && isInviteCode(code) ? { code, via: "claim", ...(Number.isFinite(at) ? { at } : {}) } : null;
   } catch { return null; }
 }
 
@@ -186,7 +188,8 @@ export async function runDeferredInvite(): Promise<string | null> {
   // Could not reach the server (offline first launch): try again on the next launch.
   if (found || !offline) markDeferredChecked();
   if (!found) return null;
-  invite.savePendingInvite(found.code);
+  const { knownLearnerNow } = await import("./knownLearner");
+  invite.savePendingInvite(found.code, knownLearnerNow(), found.at ?? Date.now());
   window.dispatchEvent(new Event("barfi:invite"));
   return found.code;
 }

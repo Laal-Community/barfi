@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getOutline } from "../content";
 import {
-  streakShareMilestone, reachedStreaks, tracksOf, doneTracks, trackProgress, newTracks, runShareMoments, markSeen, unseen, momentKey,
+  streakShareMilestone, reachedStreaks, tracksOf, certTracksOf, doneTracks, trackProgress, newTracks, runShareMoments, markSeen, unseen, momentKey,
   certFor, setCertName, readShare, streakKey, type KV,
 } from "./milestones";
 import { toSolarHijri, formatDate, formatRange, trackNameEn, num } from "./text";
@@ -52,9 +52,11 @@ describe("tracks", () => {
     expect(doneTracks(en, ["final-a0-words"]).map((t) => t.key)).toEqual([]);
     expect(doneTracks(en, [a0Lesson, "final-a0-words"]).map((t) => t.key)).toEqual(["en:abc"]);
   });
-  it("reports only the tracks a run newly finished", () => {
-    const before = ["final-a1-1", "final-a1-2"], after = [...before, "final-a1-3"];
-    expect(newTracks(en, before, after).map((t) => t.key)).toEqual(["en:a1-1"]);
+  it("reports only the certificate tracks a run newly finished (A2 and up; finishing A1 gives none)", () => {
+    const a1 = ["final-a1-1", "final-a1-2"];
+    expect(newTracks(en, a1, [...a1, "final-a1-3"]).map((t) => t.key)).toEqual([]);
+    const before = ["final-a2-1"], after = [...before, "final-a2-2"];
+    expect(newTracks(en, before, after).map((t) => t.key)).toEqual(["en:a2-1"]);
     expect(newTracks(en, after, [...after, "exam-en-01"]).map((t) => t.key)).toEqual([]);
   });
 });
@@ -84,10 +86,15 @@ describe("share moments are offered once", () => {
     expect(runShareMoments(run({ streakBefore: 2, streakAfter: 3, item: { kind: "lesson", unit: 0 }, firstTime: true }), kv)).toEqual([]);
   });
   it("puts a finished track's certificate first", () => {
+    const before = ["final-a2-1"];
+    const got = runShareMoments(run({ completedBefore: before, completedAfter: [...before, "final-a2-2"], item: { kind: "exam", unit: 24, scope: "final" }, firstTime: true }), memKV());
+    expect(got[0]).toEqual({ kind: "track", course: "en", track: "en:a2-1" });
+    expect(got[1]).toEqual({ kind: "streak", days: 7 });
+  });
+  it("offers no certificate for finishing A1", () => {
     const before = ["final-a1-1", "final-a1-2"];
     const got = runShareMoments(run({ completedBefore: before, completedAfter: [...before, "final-a1-3"], item: { kind: "exam", unit: 24, scope: "final" }, firstTime: true }), memKV());
-    expect(got[0]).toEqual({ kind: "track", course: "en", track: "en:a1-1" });
-    expect(got[1]).toEqual({ kind: "streak", days: 7 });
+    expect(got.some((m) => m.kind === "track")).toBe(false);
   });
 });
 
@@ -149,14 +156,15 @@ describe("certificate progress (shown before the first certificate)", () => {
   const en = getOutline("en", "fa");
   it("counts finished units per track and the finals still to pass", () => {
     const none = trackProgress(en, []);
-    expect(none.length).toBe(tracksOf(en).length);
+    expect(none.length).toBe(certTracksOf(en).length);
+    expect(none.map((p) => p.track.level)).toEqual(["A2", "B1", "B2", "C1", en.sections.find((x) => x.id === "cursive")!.level]);
     expect(none.every((p) => p.done === 0 && !p.complete && p.total > 0)).toBe(true);
-    const first = en.sections[0], u0 = en.units[first.units[0]];
+    const first = en.sections.find((x) => x.id === "a2-1")!, u0 = en.units[first.units[0]];
     const p1 = trackProgress(en, [`exam-${u0.id}`])[0];
     expect(p1.done).toBe(1);
-    const allA1 = trackProgress(en, ["final-a1-1", "final-a1-2", "final-a1-3"]).find((p) => p.track.key === "en:a1-1")!;
-    expect(allA1.complete).toBe(true);
-    expect(allA1.done).toBe(allA1.total);
+    const allA2 = trackProgress(en, ["final-a2-1", "final-a2-2"]).find((p) => p.track.key === "en:a2-1")!;
+    expect(allA2.complete).toBe(true);
+    expect(allA2.done).toBe(allA2.total);
   });
 });
 

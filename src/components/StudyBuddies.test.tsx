@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { BuddyRow, InvitePopup, InviteEntry } from "./StudyBuddies";
+import { BuddyRow, InvitePopup, InviteEntry, NotNewSheet } from "./StudyBuddies";
 import { useBuddies } from "../lib/buddies";
 import { CohortNote } from "./CohortNote";
 import { useStore } from "../store";
@@ -60,6 +60,24 @@ describe("invite entry on the profile", () => {
     act(() => el.querySelector<HTMLButtonElement>(".invite-popup .cs-close")!.click());
     expect(el.querySelector(".invite-popup")).toBeNull();
     expect(el.querySelector(".invite-entry")).not.toBeNull();
+  });
+});
+
+describe("invite for new learners only", () => {
+  it("tells an existing learner the promotion doesn't apply, in a closable dialog", () => {
+    const onClose = vi.fn();
+    act(() => root.render(<NotNewSheet name="Bano" onClose={onClose} />));
+    const d = el.querySelector("[role=dialog]")!;
+    expect(d.getAttribute("aria-modal")).toBe("true");
+    expect(el.querySelector("#not-new-title")!.textContent).toBe("این دعوت فقط برای یادگیرنده‌های تازه است");
+    expect(el.textContent).toContain("حساب تو از قبل وجود دارد");
+    expect(el.textContent).toContain("Bano");
+    act(() => el.querySelector<HTMLButtonElement>(".btn.primary")!.click());
+    expect(onClose).toHaveBeenCalledOnce();
+    useStore.setState({ language: "en" as never });
+    act(() => root.render(<NotNewSheet name="" onClose={onClose} />));
+    expect(el.textContent).toContain("This invite is for new learners only");
+    expect(el.textContent).toContain("Your account already exists, so this promotion doesn't apply.");
   });
 });
 
