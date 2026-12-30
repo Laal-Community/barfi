@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { QuestionStep } from "./Question";
 import { alternativeFor } from "./alternatives";
 import type { Step } from "./common";
+import { useStore } from "../store";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -46,5 +47,53 @@ describe("QuestionStep typed answer", () => {
     type("Critics claim that it hurts the poor");
     check();
     expect(answers).toEqual([false]);
+  });
+});
+
+describe("QuestionStep typed Dari answer (Laal font)", () => {
+  let el: HTMLDivElement, root: Root, answers: boolean[];
+  beforeEach(() => { answers = []; localStorage.removeItem("barfi-laal-hint"); el = document.createElement("div"); document.body.append(el); root = createRoot(el); });
+  afterEach(() => { act(() => root.unmount()); el.remove(); useStore.setState({ language: "fa" }); });
+  const step = (answer: string[], sentence?: boolean) => ({ kind: "question", q: { type: "fill", prompt: "حداکثر چند چشمک در یک ثانیه مجاز است؟", answer, sentence } }) as Extract<Step, { kind: "question" }>;
+  const show = (s: Extract<Step, { kind: "question" }>) => act(() => root.render(<QuestionStep key={Math.random()} step={s}
+    frame={(body: ReactNode, footer: ReactNode) => <div>{body}<footer>{footer}</footer></div>}
+    guide={{ image: "x.webp" } as never} speech={false} quitting={false} broke={0} onAnswer={(ok) => answers.push(ok)} onNext={() => {}} />));
+  const input = () => el.querySelector("input.answer-input") as HTMLInputElement;
+  const type = (v: string) => act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input(), v); input().dispatchEvent(new Event("input", { bubbles: true })); });
+  const check = () => act(() => { (el.querySelector("footer button") as HTMLButtonElement).click(); });
+
+  it("draws a Dari lesson's Dari answer in Laal, shows the hint once, and grades as before", () => {
+    useStore.setState({ language: "fa" });
+    show(step(["3", "۳", "سه"]));
+    expect(input().classList.contains("laal")).toBe(true);
+    expect(el.querySelector("[data-testid=laal-hint]")?.textContent).toContain("خط سرخ");
+    type("سه");
+    expect(input().style.fontFeatureSettings).toContain("calt");
+    check();
+    expect(answers).toEqual([true]);
+    expect(el.querySelector("[data-testid=laal-hint]")).toBeNull(); // gone once answered
+    show(step(["3", "۳", "سه"]));
+    expect(input().classList.contains("laal")).toBe(true);
+    expect(el.querySelector("[data-testid=laal-hint]")).toBeNull(); // only the first time
+  });
+
+  it("still marks a wrong Dari answer wrong (grading unchanged)", () => {
+    useStore.setState({ language: "fa" });
+    show(step(["خالی"]));
+    type("پر");
+    check();
+    expect(answers).toEqual([false]);
+  });
+
+  it("leaves Pashto lessons, English answers and typed sentences in the app's font", () => {
+    useStore.setState({ language: "ps" });
+    show(step(["3", "۳", "درې"]));
+    expect(input().classList.contains("laal")).toBe(false);
+    expect(el.querySelector("[data-testid=laal-hint]")).toBeNull();
+    useStore.setState({ language: "fa" });
+    show(step(["cat"]));
+    expect(input().classList.contains("laal")).toBe(false);
+    show(step(["Proponents argue"], true));
+    expect(input().classList.contains("laal")).toBe(false);
   });
 });

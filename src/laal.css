@@ -1,0 +1,27 @@
+/* Laal: the Dari font that underlines spelling mistakes (public/fonts/laal, src/lib/laal.ts). The file is Laal Lite
+   (60,000 mistakes in about 350 KB, the edition Laal recommends), served as the family "Laal". Arabic-script letters
+   only (unicode-range), so Latin letters, digits and code in the same field keep the app's font, and the file is
+   fetched only when Dari is drawn with it. Until it has loaded the field shows Vazirmatn, the font Laal is drawn
+   from: the same letters, without the lines. Update it with `node scripts/update-laal-font.mjs`. */
+@font-face {
+  font-family: "Laal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/laal/LaalLite-Regular.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* A typed Dari answer. The line sits under the deepest descender, so the text needs room below it (Laal asks for a
+   line height of about 2.4); the field is 120px tall, which keeps the line inside it on a 390px phone. Laal has only
+   the Regular weight: the field drops to 500 so Latin letters next to it look the same weight (no faux bold). */
+.answer-input.laal {
+  font-family: "Laal", "Vazirmatn Variable", "Vazirmatn", system-ui, sans-serif;
+  font-weight: 500; font-synthesis: none; font-size: var(--fs-xl); line-height: 2.4;
+  font-feature-settings: "calt" 1;
+}
+.answer-input.laal::placeholder { font-weight: 400; }
+
+/* The one-time hint under the field: a short word with Laal's red line, then what it means. */
+.laal-hint { display: flex; align-items: center; gap: .5rem; margin: .55rem .2rem 0; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); line-height: 1.7; }
+.laal-hint-mark { flex: none; width: 1.6rem; height: 0; border-bottom: 2.5px solid #e5484d; border-radius: 2px; }
