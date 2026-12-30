@@ -21,6 +21,8 @@ const UI_DATA = {
     almostTitle: "نزدیک بود!", almostHint: "به املایش دقت کن؛ درستش این است:",
     true: "درست", false: "نادرست",
     typeAnswer: "پاسخ را این‌جا بنویس…",
+    /** Shown once under the first typed Dari answer (Laal font, lib/laal.ts). */
+    laalHint: "خط سرخ زیر یک کلمه یعنی شاید املایش غلط است.",
     chooseAnswer: "پاسخ درست را انتخاب کن",
     trueOrFalse: "درست یا نادرست؟",
     fillBlank: "پاسخ را بنویس",
@@ -331,6 +333,7 @@ const UI_DATA = {
     almostTitle: "نږدې وې!", almostHint: "لیکنې ته یې پام وکړه؛ سمه بڼه یې دا ده:",
     true: "سم", false: "ناسم",
     typeAnswer: "ځواب دلته ولیکه…",
+    laalHint: "د یوې کلمې لاندې سره کرښه یعنې ښايي املا یې غلطه وي.",
     chooseAnswer: "سم ځواب وټاکه",
     trueOrFalse: "سم که ناسم؟",
     fillBlank: "ځواب ولیکه",
