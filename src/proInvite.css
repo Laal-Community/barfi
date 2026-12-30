@@ -106,3 +106,46 @@
   .pro-invite, .pi-badge, .pi-slots i.on, .pi-shine, .pi-spark, .pi-glow { animation: none !important; }
   .pi-shine, .pi-spark { display: none; }
 }
+
+/* The floating announcement (components/ProAnnouncement.tsx): a sheet over the home screen with a dimmed backdrop,
+   rising from the bottom on phones and centred on wide screens. */
+.pro-announce {
+  position: fixed; inset: 0; z-index: 75; display: flex; align-items: flex-end; justify-content: center;
+  padding: calc(.75rem + var(--safe-top, 0px)) .75rem calc(.75rem + var(--safe-bottom, 0px));
+  background: rgba(12, 14, 34, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  animation: pa-fade .25s ease-out both;
+}
+.pa-sheet { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; border-radius: 26px; outline: none; animation: pa-rise .45s cubic-bezier(.2, .9, .3, 1.1) both; }
+.pa-sheet:focus, .pa-sheet:focus-visible { outline: none; }
+.pro-invite.float { margin: 0; padding: 1.1rem 1.1rem 1rem; border-radius: 26px; box-shadow: 0 24px 60px -18px rgba(20, 10, 60, .8), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.pro-invite.float h2 { margin: .15rem 0 0; font-size: 1.18rem; line-height: 1.45; font-weight: 900; color: #fff; }
+.pro-invite.float .pi-text { margin-top: .6rem; }
+.pa-flag {
+  display: inline-flex !important; align-items: center; gap: .4rem; margin: 0 0 .7rem !important; padding: .22rem .65rem .22rem .5rem;
+  border-radius: 99px; background: #ffd25a; color: #3a2a00 !important; font-size: .78rem !important; font-weight: 900; line-height: 1.4 !important;
+}
+.pa-flag em { font-style: normal; padding: 0 .4rem; border-radius: 99px; background: #3a2a00; color: #ffd25a; font-size: .7rem; }
+.pa-dot { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: #d8331f; }
+.pa-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #d8331f; animation: pa-ping 1.6s ease-out infinite; }
+.pa-badge { width: 3.4rem; height: 3.4rem; }
+.pa-guest { padding: .55rem .65rem; border-radius: 12px; background: rgba(0, 0, 0, .18); }
+.pa-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .85rem; }
+.pa-foot .btn { width: 100%; min-height: 2.75rem; }
+.pa-signin { --c: #ffd25a; --s: #c99a1c; --t: #3a2a00; }
+.pa-later { --c: rgba(255, 255, 255, .16); --s: rgba(0, 0, 0, .25); --t: #fff; }
+@media (min-width: 720px) {
+  .pro-announce { align-items: center; }
+  .pa-sheet { max-width: 460px; }
+}
+@keyframes pa-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pa-rise { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes pa-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pro-announce, .pa-sheet, .pa-dot::after { animation: none !important; }
+  .pa-dot::after { display: none; }
+}
+
+/* The pro invite on the Buy Super page and the Super Barfi tab */
+.bs-pro-invite, .super-pro-invite { max-width: 640px; margin-inline: auto; }
+.bs-pro-invite:empty, .super-pro-invite:empty { display: none; }
+.bs-pro-invite, .super-pro-invite { padding-inline: .75rem; }

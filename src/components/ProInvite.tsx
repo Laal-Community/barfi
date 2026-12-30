@@ -28,7 +28,7 @@ export function useInviteStatusLive(): { signedIn: boolean; backend: string; sta
 }
 
 /** Three friend slots that fill in turn. */
-function Slots({ have, need }: { have: number; need: number }) {
+export function Slots({ have, need }: { have: number; need: number }) {
   return (
     <span className="pi-slots" aria-hidden="true">
       {Array.from({ length: need }, (_, i) => <i key={i} className={i < have ? "on" : ""} style={{ animationDelay: `${0.15 * i}s` }} />)}
@@ -36,7 +36,7 @@ function Slots({ have, need }: { have: number; need: number }) {
   );
 }
 
-function ProLink({ t, code }: { t: ProInviteText; code: string }) {
+export function ProLink({ t, code }: { t: ProInviteText; code: string }) {
   const [copied, setCopied] = useState(false);
   const url = proInviteLink(code);
   const flash = () => { setCopied(true); haptic.tap(); setTimeout(() => setCopied(false), 1800); };

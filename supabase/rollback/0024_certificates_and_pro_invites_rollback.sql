@@ -22,7 +22,9 @@ as $$
    limit 1;
 $$;
 
--- buddy_accept as in 0008_study_buddies.sql
+-- buddy_accept as in 0008_study_buddies.sql (0024's 4-argument version and referral_counted go)
+drop function if exists public.buddy_accept(text, text, integer, boolean);
+drop function if exists public.referral_counted(uuid);
 create or replace function public.buddy_accept(p_code text, p_device text default null)
 returns uuid
 language plpgsql volatile security definer

@@ -9,6 +9,9 @@ const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵
 const T = {
   fa: {
     lang: "fa" as PILang,
+    annKicker: "اعلان مهم", annNew: "تازه", later: "بعداً",
+    signInCta: "وارد حسابت شو تا لینک پرو خودت را بگیری",
+    guestBody: "لینک دعوت پرو برای حساب خودت ساخته می‌شود. اول وارد حسابت شو، بعد لینکت را کپی کن یا بفرست.",
     n: fa,
     kicker: "لینک دعوت پرو",
     title: "۳ دوست را با لینک پرو دعوت کن، خودت یک ماه سوپر برفی رایگان بگیر",
@@ -34,6 +37,9 @@ const T = {
   },
   ps: {
     lang: "ps" as PILang,
+    annKicker: "مهم اعلان", annNew: "نوی", later: "وروسته",
+    signInCta: "خپل حساب ته ننوځه چې د پرو لینک دې واخلې",
+    guestBody: "د پرو بلنې لینک ستا د حساب لپاره جوړېږي. لومړی خپل حساب ته ننوځه، بیا خپل لینک کاپي یا شریک کړه.",
     n: fa,
     kicker: "د پرو بلنې لینک",
     title: "۳ ملګري په پرو لینک راوبله، ته یوه میاشت سوپر برفي وړیا واخله",
@@ -59,6 +65,9 @@ const T = {
   },
   en: {
     lang: "en" as PILang,
+    annKicker: "Important announcement", annNew: "New", later: "Later",
+    signInCta: "Sign in to get your pro link",
+    guestBody: "Your pro invite link is made for your account. Sign in first, then copy or share your link.",
     n: (x: number | string) => String(x),
     kicker: "Pro invite link",
     title: "Invite 3 friends with your pro link and get Super Barfi free for one month",

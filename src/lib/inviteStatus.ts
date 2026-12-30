@@ -22,6 +22,13 @@ interface State { backend: "unknown" | "ready" | "missing"; userId: string | nul
 export const useInviteStatus = create<State>(() => ({ backend: "unknown", userId: null, status: null }));
 
 const KEY = "barfi-invite-status";
+/** What this device last learned about the server: "ready" once invite_status answered, "missing" before 0024. Lets a
+ *  guest (offline, no session) know whether the pro invite exists before showing anything about it. */
+export const BACKEND_KEY = "barfi-pro-backend";
+const rememberBackend = (v: "ready" | "missing") => { try { localStorage.setItem(BACKEND_KEY, v); } catch { /* storage full */ } };
+export function lastKnownBackend(): "ready" | "missing" | "unknown" {
+  try { const v = localStorage.getItem(BACKEND_KEY); return v === "ready" || v === "missing" ? v : "unknown"; } catch { return "unknown"; }
+}
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v) || 0);
 
 /** The server's answer as InviteStatus (anything odd is read as zero / empty). */
@@ -58,13 +65,14 @@ export function loadInviteStatus(): Promise<InviteStatus | null> {
       if (have && useInviteStatus.getState().userId !== user.id) useInviteStatus.setState({ userId: user.id, status: have });
       const { data, error } = await sb.rpc("invite_status", { p_device: deviceId() });
       if (error) {
-        if (isMissing(error)) useInviteStatus.setState({ backend: "missing" });
+        if (isMissing(error)) { useInviteStatus.setState({ backend: "missing" }); rememberBackend("missing"); }
         return have;
       }
       const s = parseInviteStatus(data);
       if (!s) return have;
       const wasClaimed = useInviteStatus.getState().status?.proClaimed;
       useInviteStatus.setState({ backend: "ready", userId: user.id, status: s });
+      rememberBackend("ready");
       try { localStorage.setItem(`${KEY}:${user.id}`, JSON.stringify(s)); } catch { /* storage full */ }
       // The free month just landed: Super status (energy, tutor limits, badge) reads it from the server.
       if (s.proClaimed && wasClaimed === false) void import("./superPlan").then((m) => m.refreshSuper()).catch(() => {});

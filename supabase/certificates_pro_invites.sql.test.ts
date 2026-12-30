@@ -1,7 +1,7 @@
 // supabase/migrations/0024_certificates_and_pro_invites.sql in an in-memory Postgres (PGlite), on top of the migrations
 // it builds on: the certificate rule (and that it matches the app's rule for every track), the cleanup of certificates
 // that are no longer given, the 2-invite unlock, the pro invite link (3 friends = one free month of Super for the
-// inviter only, normal invites never count) and the rollback.
+// inviter only, normal invites never count), that only genuinely new learners count as a referral, and the rollback.
 import { beforeAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -36,6 +36,10 @@ const F = [u(11), u(12), u(13), u(14)];               // Ana's pro-link friends
 const N = [u(21), u(22), u(23)];                       // Ben's normal-link friends
 const P = [u(31), u(32), u(33)];                       // Cal's pro-link friends (Cal already has Super)
 const SELF = u(41);                                    // a friend on Ana's phone
+// Learners who open Ben's or Ana's link: X[0] had an account 3 hours before opening it, X[1] made theirs after opening
+// it, X[2] is new but the app already knew them (signed in / progress), X[3] (1 hour old) and X[4] (2 minutes old) type
+// the code in the app.
+const X = [u(51), u(52), u(53), u(54), u(55)];
 let db: PGlite;
 type Row = Record<string, unknown>;
 
@@ -53,9 +57,10 @@ const issue = (user: string, track: string, finals: string[]) =>
 const status = (user: string) => one<Row>(user, "select public.invite_status('dev-' || $1::text) as r", [user]);
 const gems = async (id: string) => Number((await db.query<{ g: number }>("select bonus_gems as g from public.entitlements where user_id = $1", [id])).rows[0]?.g ?? 0);
 const superUntil = async (id: string) => (await db.query<{ ms: string | null }>("select public.barfi_super_until($1)::text as ms", [id])).rows[0].ms;
-/** A friend accepts `code`, finishes a first lesson and claims the prize (from their own phone unless `device`). */
-async function join(friend: string, code: string, device = `dev-${friend}`) {
-  await as(friend, "select public.buddy_accept($1, $2)", [code, device]);
+/** A friend opens the link 2 hours ago (before their account was made), accepts `code`, finishes a first lesson and
+ *  claims the prize (from their own phone unless `device`). */
+async function join(friend: string, code: string, device = `dev-${friend}`, openedAgo: number | null = 7200, existing = false) {
+  await as(friend, "select public.buddy_accept($1, $2, $3, $4)", [code, device, openedAgo, existing]);
   await db.exec(`insert into public.lesson_days (user_id, day) values ('${friend}', current_date) on conflict do nothing`);
   return one<string>(friend, "select public.referral_claim($1) as r", [device]);
 }
@@ -67,7 +72,9 @@ beforeAll(async () => {
   await db.exec(noCron(read("0020_super_barfi.sql")));
   await db.exec(read("0023_certificate_verification.sql"));
   const users = [ANA, OLD, BEN, CAL].map((id) => `('${id}', '${id}@x.af', now() - interval '60 days', now())`)
-    .concat([...F, ...N, ...P, SELF].map((id) => `('${id}', '${id}@x.af', now() - interval '1 hour', now())`));
+    .concat([...F, ...N, ...P, SELF, X[2], X[3]].map((id) => `('${id}', '${id}@x.af', now() - interval '1 hour', now())`))
+    .concat([`('${X[0]}', 'x0@x.af', now() - interval '3 hours', now())`, `('${X[1]}', 'x1@x.af', now() - interval '30 minutes', now())`,
+      `('${X[4]}', 'x4@x.af', now() - interval '2 minutes', now())`]);
   await db.exec(`insert into auth.users (id, email, created_at, email_confirmed_at) values ${users.join(",")};
     insert into public.progress (user_id, data) values ('${ANA}', '{"completed": ["final-a1-3", "final-a2-1", "final-a2-2", "final-b1-1"]}'),
       ('${OLD}', '{"completed": ["final-a1-3", "final-b1-1"]}');
@@ -178,11 +185,56 @@ describe("pro invites and the certificate unlock", () => {
   });
 });
 
+describe("only genuinely new learners count", () => {
+  const counted = (friend: string, inviter: string) => one<boolean>(friend, "select public.referral_counted($1) as r", [inviter]);
+  it("an account made before the link was opened gets no referral: no gems, no certificate or pro count", async () => {
+    const pro = String((await status(ANA)).pro_code);
+    const before = await status(ANA), anaGems = await gems(ANA);
+    expect(await join(X[0], pro, undefined, 3600)).toBe("none");
+    expect(await counted(X[0], ANA)).toBe(false);
+    expect(await gems(X[0])).toBe(0);
+    expect(await gems(ANA)).toBe(anaGems);
+    expect(await status(ANA)).toMatchObject({ invites: before.invites, pro_count: before.pro_count });
+    // they are still study buddies
+    expect((await db.query("select 1 from public.follows where follower_id = $1 and followee_id = $2", [X[0], ANA])).rows.length).toBe(1);
+  });
+  it("an account made after opening the link counts", async () => {
+    const code = await one<string>(BEN, "select public.buddy_my_code('device-of-ben-0001') as r");
+    const before = (await status(BEN)).invites as number;
+    expect(await join(X[1], code, undefined, 3600)).toBe("rewarded");
+    expect(await counted(X[1], BEN)).toBe(true);
+    expect(await status(BEN)).toMatchObject({ invites: before + 1 });
+  });
+  it("a learner the app already knew when the link was opened (signed in or with progress) doesn't count", async () => {
+    const code = await one<string>(BEN, "select public.buddy_my_code('device-of-ben-0001') as r");
+    expect(await join(X[2], code, undefined, 7200, true)).toBe("none");
+    expect(await counted(X[2], BEN)).toBe(false);
+  });
+  it("a typed code counts only for an account made in the last minutes", async () => {
+    const code = await one<string>(BEN, "select public.buddy_my_code('device-of-ben-0001') as r");
+    expect(await join(X[3], code, undefined, null)).toBe("none");
+    expect(await join(X[4], code, undefined, null)).toBe("rewarded");
+  });
+  it("an open time further back than 7 days or in the future can't make an old account new", async () => {
+    await db.exec(`insert into auth.users (id, email, created_at, email_confirmed_at) values ('${u(56)}', 'x6@x.af', now() - interval '6 days', now())`);
+    const code = await one<string>(CAL, "select public.buddy_my_code('device-of-cal-0001') as r");
+    expect(await join(u(56), code, undefined, 99_999_999)).toBe("rewarded"); // opened ≤ 7 days ago is the most it can claim
+    await db.exec(`insert into auth.users (id, email, created_at, email_confirmed_at) values ('${u(57)}', 'x7@x.af', now() - interval '8 days', now())`);
+    expect(await join(u(57), code, undefined, 99_999_999)).toBe("none");
+    await db.exec(`insert into auth.users (id, email, created_at, email_confirmed_at) values ('${u(58)}', 'x8@x.af', now() - interval '1 hour', now())`);
+    expect(await join(u(58), code, undefined, -99_999)).toBe("none");
+  });
+  it("referral_counted needs a signed-in learner", async () => {
+    await fails(as(null, "select public.referral_counted($1)", [ANA]), /permission denied/);
+  });
+});
+
 describe("rollback", () => {
   it("puts the earlier functions back and removes what 0024 added", async () => {
     await db.exec(readRollback("0024_certificates_and_pro_invites_rollback.sql"));
     const left = (await db.query<{ n: string }>(`select proname as n from pg_proc where proname in
-      ('invite_status', 'pro_invite_grant', 'certificate_track_eligible', 'invite_code_owner', 'pro_invite_my_code')`)).rows;
+      ('invite_status', 'pro_invite_grant', 'certificate_track_eligible', 'invite_code_owner', 'pro_invite_my_code', 'referral_counted')`)).rows;
+    expect((await db.query<{ n: number }>("select pronargs as n from pg_proc where proname = 'buddy_accept'")).rows).toEqual([{ n: 2 }]);
     expect(left).toEqual([]);
     expect(await superUntil(ANA)).toBeNull();
     const code = await one<string>(BEN, "select public.buddy_my_code('device-of-ben-0001') as r");

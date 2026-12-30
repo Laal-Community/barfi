@@ -14,6 +14,7 @@ import { fd, today } from "../lib/text";
 import { copyText, shareLink } from "../lib/shareLink";
 import { ProInviteBanner, NormalInviteNote } from "./ProInvite";
 import { haptic } from "../lib/haptics";
+import { useBack } from "../lib/back";
 import { useBuddies, loadMyCode, loadBuddies, nudgeBuddy, previewInvite, acceptInvite, loadInbox, markInboxSeen, claimReferral, takeReferralRewards, type Buddy, type Inviter } from "../lib/buddies";
 import { inviteLink, parseInviteCode, pendingInvite, clearPendingInvite, invitePopupSeen, markInvitePopupSeen, shouldShowInvitePopup, loadNudgeLog, recordNudge, nudgeState, type NudgeLog } from "../lib/invite";
 import "../buddies.css";
@@ -116,13 +117,16 @@ export function AcceptSheet({ code, onClose, auto = false }: { code: string; onC
     setAutoTried(true);
     void accept();
   }, [auto, autoTried, who]);
+  const [notNew, setNotNew] = useState(false);
   const accept = async () => {
     setBusy(true); setErr(null);
-    const e = await acceptInvite(code);
+    const r = await acceptInvite(code);
     setBusy(false);
-    if (e) setErr(b.acceptErrors[e]); else { setDone(true); haptic.tap(); }
+    if (r === "counted" || r === "not-new") { setDone(true); setNotNew(r === "not-new"); haptic.tap(); } else setErr(b.acceptErrors[r]);
   };
   const close = () => onClose(done);
+  // An existing learner opened an invite: they are study buddies now, but the invite prizes are for new learners only.
+  if (done && notNew) return <NotNewSheet name={who && typeof who === "object" ? who.name : ""} onClose={close} />;
   const name = who && typeof who === "object" ? who.name : "";
   const problem = who === "invalid" ? b.acceptErrors.invalid : who === "error" ? b.acceptErrors.error : who && typeof who === "object" && who.isMe ? b.acceptErrors.self : null;
   return (
@@ -147,6 +151,24 @@ export function AcceptSheet({ code, onClose, auto = false }: { code: string; onC
               </div>
             </>
           )}
+      </section>
+    </div>
+  );
+}
+
+/** "This invite is for new learners only": shown to a learner whose account already existed when they opened an invite. */
+export function NotNewSheet({ name, onClose }: { name: string; onClose(): void }) {
+  const b = useBT();
+  useBack(true, onClose);
+  return (
+    <div className="modal sheet-modal" onClick={onClose}>
+      <section className="modal-card buddy-sheet not-new-sheet" role="dialog" aria-modal="true" aria-labelledby="not-new-title" aria-describedby="not-new-body" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="cs-close" onClick={onClose} aria-label={b.ok}>×</button>
+        <span className="nn-art" aria-hidden="true"><Art name="gem" /></span>
+        <h3 id="not-new-title">{b.notNewTitle}</h3>
+        <p id="not-new-body">{b.notNewBody}</p>
+        {name && <p className="nn-buddies" dir="auto">{b.accepted(name)}</p>}
+        <div className="buddy-sheet-actions"><button type="button" className="btn primary" autoFocus onClick={onClose}>{b.ok}</button></div>
       </section>
     </div>
   );

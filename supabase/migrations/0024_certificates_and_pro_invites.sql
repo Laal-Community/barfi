@@ -22,7 +22,16 @@
 --                               https://barfiaf.vercel.app/i/<PRO CODE> and every app version, the invite page and the
 --                               deferred-install flow already handle it.
 --   * public.buddy_accept / buddy_preview / referral_link_open (replaced): also accept a pro code; buddy_accept records
---     via = 'pro'. Every referral rule of 0008 is unchanged (no self-invite, new accounts only, same-device and caps).
+--     via = 'pro'. The referral rules of 0008 stay (no self-invite, same-device and caps) and "new accounts only" is
+--     stricter: a referral (normal or pro: certificates, the pro 3 and the 200 gems all come from it) is made only for a
+--     learner whose account was created AFTER they opened the invite link or code (10 minutes' grace), within 7 days,
+--     and whose app did not already know them (signed in, or with progress, when the link was opened: p_existing).
+--     The app sends how many seconds ago the link was opened (p_opened_ago; the deferred-install flow sends the age of
+--     its referral_link_claims row); with no value the open time is now. Accepting still makes the two study buddies.
+--     buddy_accept(text, text) is replaced by buddy_accept(text, text, integer, boolean); older apps calling it with
+--     p_code and p_device still reach it (the new arguments have defaults).
+--   * public.referral_counted(inviter)   whether accepting that inviter's code made a referral for the signed-in
+--     learner, so the app can tell an existing learner that the invite is for new learners only.
 --   * public.pro_invite_rewards   one row per learner who got the free month (once per learner, ever).
 --     A trigger on public.referrals grants it when the inviter's 3rd pro referral is rewarded (the friend finished their
 --     first lesson; both still get the normal 200 gems from referral_claim). The month starts now, or at the end of the
@@ -148,7 +157,8 @@ as $$
    limit 1;
 $$;
 
-create or replace function public.buddy_accept(p_code text, p_device text default null)
+drop function if exists public.buddy_accept(text, text);
+create or replace function public.buddy_accept(p_code text, p_device text default null, p_opened_ago integer default null, p_existing boolean default false)
 returns uuid
 language plpgsql volatile security definer
 set search_path = public, pg_temp
@@ -159,6 +169,8 @@ declare
   kind text;
   me_created timestamptz;
   inviter_created timestamptz;
+  -- When the invite was opened: at most 7 days back, never in the future; no value = now (a code typed in the app).
+  opened_at timestamptz := now() - make_interval(secs => least(greatest(coalesce(p_opened_ago, 0), 0), 7 * 24 * 3600));
 begin
   if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
   select o.owner, o.via into inviter, kind from public.invite_code_owner(p_code) o;
@@ -167,15 +179,29 @@ begin
   perform public.buddy_note_device(me, p_device);
   insert into public.follows (follower_id, followee_id) values (me, inviter) on conflict do nothing;
   insert into public.follows (follower_id, followee_id) values (inviter, me) on conflict do nothing;
-  -- A referral: only for a new account, once per invitee ever, and never back to someone the invitee invited.
+  -- A referral: only for a genuinely new account (made after the invite was opened, not known to the app before), once
+  -- per invitee ever, and never back to someone the invitee invited.
   select u.created_at into me_created from auth.users u where u.id = me;
   select u.created_at into inviter_created from auth.users u where u.id = inviter;
-  if me_created > now() - interval '7 days' and me_created > inviter_created
+  if not coalesce(p_existing, false)
+     and me_created >= opened_at - interval '10 minutes'
+     and me_created > now() - interval '7 days' and me_created > inviter_created
      and not exists (select 1 from public.referrals r where r.invitee_id = inviter and r.inviter_id = me) then
     insert into public.referrals (invitee_id, inviter_id, via) values (me, inviter, coalesce(kind, 'normal')) on conflict (invitee_id) do nothing;
   end if;
   return inviter;
 end;
+$$;
+
+-- Did accepting this inviter's code make a referral for me? (False for an existing account: the app then says the
+-- invite is for new learners only.)
+create or replace function public.referral_counted(p_inviter uuid)
+returns boolean
+language sql stable security definer
+set search_path = public, pg_temp
+as $$
+  select auth.uid() is not null and exists (
+    select 1 from public.referrals x where x.invitee_id = auth.uid() and x.inviter_id = p_inviter and x.status <> 'blocked');
 $$;
 
 create or replace function public.referral_link_open(p_code text, p_token text, p_hint jsonb default '{}'::jsonb)
@@ -372,7 +398,9 @@ revoke all on function public.certificate_issue(text, text, date, text, jsonb, t
 grant execute on function public.certificate_issue(text, text, date, text, jsonb, text[]) to authenticated;
 revoke all on function public.buddy_preview(text) from public, anon;
 grant execute on function public.buddy_preview(text) to authenticated;
-revoke all on function public.buddy_accept(text, text) from public, anon;
-grant execute on function public.buddy_accept(text, text) to authenticated;
+revoke all on function public.buddy_accept(text, text, integer, boolean) from public, anon;
+grant execute on function public.buddy_accept(text, text, integer, boolean) to authenticated;
+revoke all on function public.referral_counted(uuid) from public, anon;
+grant execute on function public.referral_counted(uuid) to authenticated;
 revoke all on function public.referral_link_open(text, text, jsonb) from public;
 grant execute on function public.referral_link_open(text, text, jsonb) to anon, authenticated;

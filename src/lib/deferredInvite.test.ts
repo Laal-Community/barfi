@@ -106,7 +106,8 @@ describe("first launch", () => {
 
   it("else takes the matching claim from the same network", async () => {
     const { d, used } = deps({ candidates: async () => [{ token: T3, code: "K7M2QX", hint: PHONE, createdAt: ago(30) }] });
-    expect(await findDeferredInvite(d)).toEqual({ code: "K7M2QX", via: "claim" });
+    // with when the invite page was opened, so the account must be made after it to count as a referral
+    expect(await findDeferredInvite(d)).toEqual({ code: "K7M2QX", via: "claim", at: Date.parse(ago(30)) });
     expect(used).toEqual([T3]);
   });
 

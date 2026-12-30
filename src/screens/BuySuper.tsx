@@ -15,6 +15,7 @@ import {
   SUPER_IRAN_PHONE, SUPER_IRAN_PHONE_DISPLAY, SUPER_IRAN_WHATSAPP_URL, SUPPORT_EMAIL,
   isSuperState, refreshSuper, superUntilOf,
 } from "../lib/superPlan";
+import { ProInviteBanner } from "../components/ProInvite";
 import "./buySuper.css";
 
 const NO_END = 253402300799000;
@@ -58,6 +59,9 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
           ? <p className="bs-active" role="status" data-testid="super-active">{endText} · {st.thanks}</p>
           : <a className="btn bs-cta" href="#bs-how"><span>{st.cta}</span><span className="bs-cta-shine" aria-hidden="true" /></a>}
       </header>
+
+      {/* Another way to Super: a free month for inviting 3 friends with the pro link (hidden until migration 0024). */}
+      <div className="bs-pro-invite"><ProInviteBanner variant="section" /></div>
 
       <section className="bs-plans">
         <div className="card bs-plan bs-super">

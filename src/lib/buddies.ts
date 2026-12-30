@@ -4,7 +4,7 @@
 import { create } from "zustand";
 import { getSupabase, useCloud } from "./supabase";
 import { today } from "./text";
-import { clearPendingInvite, deviceId } from "./invite";
+import { clearPendingInvite, deviceId, openedAgo, pendingInviteInfo } from "./invite";
 
 export interface Buddy { id: string; name: string; username: string | null; avatar: unknown; level: number; streak: number; practicedToday: boolean; nudgedToday: boolean }
 export interface Inviter { id: string; name: string; username: string | null; avatar: unknown; level: number; isMe: boolean; alreadyFriends: boolean }
@@ -53,17 +53,31 @@ export async function previewInvite(code: string): Promise<Inviter | "invalid" |
 }
 
 export type AcceptError = "invalid" | "self" | "error";
-export async function acceptInvite(code: string): Promise<AcceptError | null> {
+/** Accepted, and whether it counted as a referral: "not-new" = the learner already had an account (or the app knew
+ *  them when the link was opened), so the invite prizes don't apply; they are study buddies all the same. */
+export type AcceptResult = "counted" | "not-new";
+export async function acceptInvite(code: string): Promise<AcceptError | AcceptResult> {
   try {
     const c = await client();
     if (!c) return "error";
-    const { error } = await c.sb.rpc("buddy_accept", { p_code: code, p_device: deviceId() });
+    // When the invite was opened and whether the app already knew the learner then (lib/invite); a typed code has neither.
+    const info = pendingInviteInfo();
+    const opened = info && info.code === code ? info : null;
+    const args = { p_code: code, p_device: deviceId(), p_opened_ago: opened ? openedAgo(opened.at) : null, p_existing: !!opened?.existing };
+    let { data, error } = await c.sb.rpc("buddy_accept", args);
+    // A server without 0024 has only buddy_accept(p_code, p_device).
+    const legacy = !!error && isMissing(error);
+    if (legacy) ({ data, error } = await c.sb.rpc("buddy_accept", { p_code: code, p_device: args.p_device }));
     if (error) return error.hint === "invalid" || error.hint === "self" ? error.hint : "error";
     clearPendingInvite();
     try { localStorage.removeItem(CLAIMED); } catch { /* ignore */ }
     void loadBuddies();
     void claimReferral();
-    return null;
+    if (legacy) return "counted"; // the older server still counts it as before
+    if (args.p_existing) return "not-new";
+    if (typeof data !== "string") return "counted";
+    const r = await c.sb.rpc("referral_counted", { p_inviter: data });
+    return !r.error && r.data === false ? "not-new" : "counted";
   } catch { return "error"; }
 }
 
