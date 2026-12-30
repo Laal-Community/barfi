@@ -20,7 +20,7 @@ import { useSuperText } from "../i18n/superPlan";
 import { isSuperState } from "../lib/superPlan";
 import { useX } from "../i18n/extra";
 import { CARD_TEXT } from "../share/text";
-import { doneTracks } from "../share/milestones";
+import { earnedCerts } from "../share/milestones";
 import { ResetConfirm } from "../components/ResetUndo";
 import { useBack } from "../lib/back";
 import { listVoices, say, canSpeak, speechLangFor, type Voice } from "../lib/speech";
@@ -156,7 +156,7 @@ function ProfileMain({ go, onPeople, onBuySuper }: { go: Go; onPeople?(p: People
   const [nameEdit, setNameEdit] = useState<string | null>(null);
   const lvl = levelOf(s.xp);
   const courses = courseStats(s.completed, lang);
-  const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + doneTracks(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
+  const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + earnedCerts(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
   const stats = achievementStats(s);
   // The "why" the learner gave, in the words of their course (the alphabet counts as English's first part).
   const reasonList = s.course === "code" ? (t.onb.reasons as [string, string][]) : t.whyBy[s.course as "en" | "de" | "tr" | "abc"]?.reasons ?? (t.onb.reasons as [string, string][]);

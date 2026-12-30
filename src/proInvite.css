@@ -1,0 +1,108 @@
+/* The pro invite banner (components/ProInvite.tsx) and locked certificates (share/ShareMoments.tsx).
+   Motion: transform and opacity only; prefers-reduced-motion turns every animation off. */
+.pro-invite {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: .6rem 0 .9rem; padding: 1rem 1rem .9rem; border-radius: calc(var(--radius, 14px) + 4px);
+  color: #fff; text-align: start;
+  background: linear-gradient(125deg, #2f5fae 0%, #5a46c8 45%, #b23f8f 100%);
+  background-size: 200% 200%;
+  box-shadow: 0 10px 24px -12px rgba(60, 40, 140, .7), inset 0 0 0 1px rgba(255, 255, 255, .18);
+  animation: pi-bg 9s ease-in-out infinite alternate, pi-in .5s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.pro-invite h3 { margin: .1rem 0 0; font-size: 1.06rem; line-height: 1.45; font-weight: 900; color: #fff; }
+.pro-invite p { margin: .45rem 0 0; font-size: .86rem; line-height: 1.6; color: rgba(255, 255, 255, .92); }
+.pi-head { display: flex; gap: .7rem; align-items: flex-start; padding-inline-end: 1.6rem; }
+.pi-kicker { display: inline-block; padding: .1rem .5rem; border-radius: 99px; background: rgba(255, 255, 255, .2); font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
+.pi-badge {
+  flex: 0 0 auto; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe8a3, #f3b632 60%, #d88a12);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .25), 0 6px 14px -6px rgba(0, 0, 0, .5);
+  animation: pi-bob 3.2s ease-in-out infinite;
+}
+.pi-badge .art, .pi-badge svg, .pi-badge img { width: 1.9rem; height: 1.9rem; }
+.pi-close {
+  position: absolute; inset-inline-end: .45rem; top: .4rem; z-index: 2; width: 2rem; height: 2rem; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+.pi-progress { display: flex; align-items: center; gap: .6rem; margin-top: .75rem; padding: .5rem .65rem; border-radius: 12px; background: rgba(0, 0, 0, .18); }
+.pi-progress strong { font-size: .86rem; }
+.pi-slots { display: inline-flex; gap: .3rem; }
+.pi-slots i {
+  display: block; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, .55); background: transparent;
+}
+.pi-slots i.on {
+  border: 2px solid #fff; background: #ffd25a radial-gradient(circle at 35% 30%, #fff3c4, #ffc93c 60%);
+  animation: pi-pop .55s cubic-bezier(.2, .9, .3, 1.4) both;
+}
+.pi-pending { font-size: .8rem !important; opacity: .9; }
+.pi-link {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+  margin-top: .7rem; padding: .55rem .65rem; border-radius: 12px; background: rgba(255, 255, 255, .95); color: #2b2f45;
+}
+.pi-link-text { display: grid; min-width: 0; }
+.pi-link-text small { color: #6a6f88; font-weight: 700; font-size: .72rem; }
+.pi-link-text strong { font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.pi-actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+.pi-actions .btn { min-height: 2.2rem; }
+.pi-copy { --c: #eef0fb; --s: #cfd3f2; --t: #4a3fb8; }
+.pi-share { --c: #5a46c8; --s: #3b2d93; --t: #fff; }
+.pi-foryou { display: flex; align-items: flex-start; gap: .35rem; }
+.pi-note { padding: .45rem .6rem; border-radius: 10px; background: rgba(255, 255, 255, .16); border-inline-start: 3px solid #ffd25a; }
+.pi-note strong { color: #fff; }
+.pi-certs { font-size: .8rem !important; opacity: .9; }
+.pro-invite .art-lead { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
+
+/* light sweep, sparkles */
+.pi-shine {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%);
+  transform: translateX(-120%); animation: pi-shine 4.5s ease-in-out 1s infinite;
+}
+.pi-spark { position: absolute; z-index: -1; width: .45rem; height: .45rem; border-radius: 50%; background: #fff; opacity: 0; pointer-events: none; }
+.pi-spark.s1 { top: 18%; inset-inline-end: 18%; animation: pi-twinkle 2.8s ease-in-out .2s infinite; }
+.pi-spark.s2 { top: 62%; inset-inline-end: 8%; width: .3rem; height: .3rem; animation: pi-twinkle 3.4s ease-in-out 1.1s infinite; }
+.pi-spark.s3 { top: 40%; inset-inline-start: 46%; width: .28rem; height: .28rem; animation: pi-twinkle 3s ease-in-out 1.9s infinite; }
+
+/* Super unlocked */
+.pro-invite.unlocked { display: flex; gap: .75rem; align-items: center; background: linear-gradient(125deg, #1f8a5b 0%, #2f9f8f 50%, #3d6fc2 100%); background-size: 200% 200%; }
+.pro-invite.unlocked .pi-body { padding-inline-end: 1.4rem; }
+.pi-glow { position: absolute; inset: -40%; z-index: -1; background: radial-gradient(circle, rgba(255, 240, 170, .35), transparent 55%); animation: pi-glow 3s ease-in-out infinite; pointer-events: none; }
+
+/* under the normal invite card */
+.pi-normal-note { margin: .5rem 0 0; padding: .6rem .75rem; border-radius: var(--radius, 14px); background: var(--card, #fff); border: 1px dashed var(--line-d, #c9d0db); }
+.pi-normal-note p { margin: 0; font-size: .84rem; line-height: 1.6; color: var(--muted, #6a6f88); }
+.pi-gate { display: flex; align-items: center; gap: .35rem; margin-top: .4rem !important; font-weight: 800; color: var(--ink, #3b4252) !important; }
+
+/* locked certificates */
+.cert-locked { display: grid; gap: .55rem; justify-items: center; text-align: center; padding: 1rem .9rem; }
+.cert-locked .cl-seal { position: relative; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1c9, #e9b949 65%, #c58b1d); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .5); }
+.cert-locked .cl-seal .art { width: 2.2rem; height: 2.2rem; opacity: .85; }
+.cert-locked .cl-seal .cl-lock { position: absolute; inset-inline-end: -.2rem; bottom: -.2rem; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #5a46c8; color: #fff; box-shadow: 0 0 0 3px var(--card, #fff); }
+.cert-locked .cl-seal .cl-lock .art { width: 1rem; height: 1rem; opacity: 1; }
+.cert-locked h3 { margin: 0; }
+.cert-locked p { margin: 0; color: var(--muted, #6a6f88); line-height: 1.65; }
+.cl-track { font-weight: 900; color: var(--ink, #3b4252) !important; }
+.cl-progress { display: flex; align-items: center; gap: .5rem; font-weight: 800; }
+.cl-progress .pi-slots i { border-color: #b7b0ea; }
+.cl-progress .pi-slots i.on { border-color: #5a46c8; }
+.ms-item.cert.locked { position: relative; opacity: .92; }
+.ms-item.cert.locked .ms-seal { filter: grayscale(.6); }
+.ms-item.cert.locked .ms-lock { position: absolute; top: .4rem; inset-inline-end: .4rem; display: inline-flex; align-items: center; gap: .2rem; padding: .05rem .4rem; border-radius: 99px; background: #5a46c8; color: #fff; font-size: .68rem; font-weight: 800; }
+.ms-item.cert.locked .ms-lock .art { width: .8rem; height: .8rem; }
+.cert-gate-card { display: grid; gap: .45rem; margin: .4rem 0 .8rem; padding: .75rem .85rem; }
+.cert-gate-card p { margin: 0; color: var(--muted, #6a6f88); line-height: 1.6; font-size: .88rem; }
+
+@keyframes pi-bg { from { background-position: 0% 40%; } to { background-position: 100% 60%; } }
+@keyframes pi-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pi-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+@keyframes pi-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes pi-shine { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@keyframes pi-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
+@keyframes pi-glow { 0%, 100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-invite, .pi-badge, .pi-slots i.on, .pi-shine, .pi-spark, .pi-glow { animation: none !important; }
+  .pi-shine, .pi-spark { display: none; }
+}

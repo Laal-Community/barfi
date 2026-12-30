@@ -11,7 +11,8 @@ import { useStore } from "../store";
 import { useCloud, cloudEnabled } from "../lib/supabase";
 import { levelOf } from "../lib/levels";
 import { fd, today } from "../lib/text";
-import { isNative } from "../lib/platform";
+import { copyText, shareLink } from "../lib/shareLink";
+import { ProInviteBanner, NormalInviteNote } from "./ProInvite";
 import { haptic } from "../lib/haptics";
 import { useBuddies, loadMyCode, loadBuddies, nudgeBuddy, previewInvite, acceptInvite, loadInbox, markInboxSeen, claimReferral, takeReferralRewards, type Buddy, type Inviter } from "../lib/buddies";
 import { inviteLink, parseInviteCode, pendingInvite, clearPendingInvite, invitePopupSeen, markInvitePopupSeen, shouldShowInvitePopup, loadNudgeLog, recordNudge, nudgeState, type NudgeLog } from "../lib/invite";
@@ -20,23 +21,7 @@ import "../buddies.css";
 const avatar = (a: unknown) => (a as AvatarConfig | null) ?? null;
 
 /** The phone's share sheet, the browser's, or copy the link. Returns "copied" when it fell back to copying. */
-async function shareInvite(b: BuddyText, code: string): Promise<"shared" | "copied" | "cancel"> {
-  const url = inviteLink(code), text = inviteShareText(b, code);
-  if (isNative()) {
-    try { const { Share } = await import("@capacitor/share"); await Share.share({ title: "Barfi", text, url, dialogTitle: b.share }); return "shared"; }
-    catch (e) { if (String((e as Error)?.message ?? e).toLowerCase().includes("cancel")) return "cancel"; }
-  } else if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-    try { await navigator.share({ title: "Barfi", text, url }); return "shared"; }
-    catch (e) { if ((e as Error)?.name === "AbortError") return "cancel"; }
-  }
-  await copyText(url);
-  return "copied";
-}
-async function copyText(s: string) {
-  try { await navigator.clipboard.writeText(s); } catch {
-    const el = document.createElement("textarea"); el.value = s; document.body.appendChild(el); el.select(); document.execCommand("copy"); el.remove();
-  }
-}
+const shareInvite = (b: BuddyText, code: string) => shareLink(inviteShareText(b, code), inviteLink(code), b.share);
 
 /** The learner's code, link, copy and share buttons, and the prize line. */
 export function InviteCard({ code }: { code: string }) {
@@ -84,6 +69,8 @@ export function StudyBuddiesSection({ onOpen }: { onOpen(id: string): void }) {
       <h2 className="section-title"><Art name="party" className="art-lead" />{b.title}</h2>
       <p className="hint-line">{b.hint}</p>
       <InviteCard code={code} />
+      <NormalInviteNote />
+      <ProInviteBanner variant="section" />
       <form className="people-search buddy-code-form" onSubmit={add}>
         <input className="answer-input" dir="ltr" value={typed} maxLength={80} autoCapitalize="characters" autoComplete="off" spellCheck={false}
           placeholder={b.enterPh} aria-label={b.enterCode} onChange={(e) => setTyped(e.target.value)} />
@@ -209,6 +196,8 @@ export function InvitePopup({ code, onClose, again = false }: { code: string; on
         <h3 id="invite-popup-title">{again ? b.inviteTitle : b.popupTitle}</h3>
         <p>{again ? b.inviteBody : b.popupBody}</p>
         <InviteCard code={code} />
+        <NormalInviteNote />
+        <ProInviteBanner variant="section" />
         <button type="button" className="btn ghost" onClick={onClose}>{b.popupClose}</button>
       </section>
     </div>

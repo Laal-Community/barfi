@@ -119,6 +119,8 @@ export default function App() {
   useStreakBadge();
   useProgressWatchers();
   useOfflineLessons();
+  // Certificates of tracks that no longer give one (A0, A1) leave this device once; the rest are kept (share/milestones).
+  useEffect(() => { void import("./share/milestones").then((m) => m.cleanupCerts()).catch(() => {}); }, []);
   useStudyClock(!!active); // learning time for the calendar heatmap (lib/studyTime)
   useEffect(() => {
     if (!isNative()) return;

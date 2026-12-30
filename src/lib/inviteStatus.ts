@@ -1,0 +1,75 @@
+// The learner's invites as the server counts them (public.invite_status, supabase/migrations/0024_certificates_and_pro_invites.sql):
+// friends who joined with their links and finished a first lesson (unlocks certificates at 2), their pro invite code and
+// how many friends joined with it (3 = one free month of Super Barfi for the learner), and whether that month was given.
+// Kept on the device per account, so the locked/unlocked certificates and the banner show offline too. Until the
+// backend has 0024, `backend` is "missing" and the app hides the pro link and banner (certificates stay locked).
+import { create } from "zustand";
+import { getSupabase, useCloud } from "./supabase";
+import { deviceId, inviteLink } from "./invite";
+import { isMissing } from "./buddies";
+
+export interface InviteStatus {
+  invites: number;
+  kept: string[];
+  proCode: string | null;
+  proCount: number;
+  proPending: number;
+  proClaimed: boolean;
+  /** When the free month ends (ms), once given. */
+  proUntil: number | null;
+}
+interface State { backend: "unknown" | "ready" | "missing"; userId: string | null; status: InviteStatus | null }
+export const useInviteStatus = create<State>(() => ({ backend: "unknown", userId: null, status: null }));
+
+const KEY = "barfi-invite-status";
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v) || 0);
+
+/** The server's answer as InviteStatus (anything odd is read as zero / empty). */
+export function parseInviteStatus(d: unknown): InviteStatus | null {
+  if (!d || typeof d !== "object") return null;
+  const r = d as Record<string, unknown>;
+  const code = typeof r.pro_code === "string" && /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(r.pro_code) ? r.pro_code : null;
+  return {
+    invites: num(r.invites), proCount: num(r.pro_count), proPending: num(r.pro_pending),
+    kept: Array.isArray(r.kept) ? r.kept.filter((k): k is string => typeof k === "string") : [],
+    proCode: code, proClaimed: r.pro_claimed === true,
+    proUntil: r.pro_until == null ? null : num(r.pro_until) || null,
+  };
+}
+
+/** The pro invite link (the same /i/CODE address as a normal link: the server knows the code is a pro code). */
+export const proInviteLink = (code: string) => inviteLink(code);
+
+function cached(userId: string): InviteStatus | null {
+  try { const v = JSON.parse(localStorage.getItem(`${KEY}:${userId}`) ?? "null"); return v ? parseInviteStatus(toServer(v)) : null; } catch { return null; }
+}
+const toServer = (s: InviteStatus) => ({ invites: s.invites, kept: s.kept, pro_code: s.proCode, pro_count: s.proCount, pro_pending: s.proPending, pro_claimed: s.proClaimed, pro_until: s.proUntil });
+
+let inflight: Promise<InviteStatus | null> | null = null;
+/** Ask the server (signed in and online), else answer what this device last saw. */
+export function loadInviteStatus(): Promise<InviteStatus | null> {
+  if (inflight) return inflight;
+  inflight = (async () => {
+    try {
+      const sb = await getSupabase();
+      const user = useCloud.getState().user;
+      if (!sb || !user) { useInviteStatus.setState({ userId: null, status: null }); return null; }
+      const have = cached(user.id);
+      if (have && useInviteStatus.getState().userId !== user.id) useInviteStatus.setState({ userId: user.id, status: have });
+      const { data, error } = await sb.rpc("invite_status", { p_device: deviceId() });
+      if (error) {
+        if (isMissing(error)) useInviteStatus.setState({ backend: "missing" });
+        return have;
+      }
+      const s = parseInviteStatus(data);
+      if (!s) return have;
+      const wasClaimed = useInviteStatus.getState().status?.proClaimed;
+      useInviteStatus.setState({ backend: "ready", userId: user.id, status: s });
+      try { localStorage.setItem(`${KEY}:${user.id}`, JSON.stringify(s)); } catch { /* storage full */ }
+      // The free month just landed: Super status (energy, tutor limits, badge) reads it from the server.
+      if (s.proClaimed && wasClaimed === false) void import("./superPlan").then((m) => m.refreshSuper()).catch(() => {});
+      return s;
+    } catch { return useInviteStatus.getState().status; } finally { inflight = null; }
+  })();
+  return inflight;
+}

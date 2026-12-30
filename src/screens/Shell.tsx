@@ -1,3 +1,4 @@
+import { ProInviteBanner } from "../components/ProInvite";
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Live3D, StillArt } from "../three/Live3D";
 import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf, energyOf, plusOf } from "../store";
@@ -363,6 +364,7 @@ function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Cour
         <MissionPill onAll={onQuests} className="mobile-quests-pill" />
       </div>
       <WeeklyRecapSlot course={course} />
+      <ProInviteBanner />
       {tracks && course.sections[active]?.id === "python" && onIde && (
         <button type="button" className="ide-card" onClick={onIde}>
           <span className="ide-card-ic">&gt;_</span>
