@@ -178,16 +178,16 @@ const InvitePopup = lazy(() => import("../components/StudyBuddies").then((m) => 
 /** Is this certificate open (share/certRules.ts)? Invites from the server (or this device's last answer); certificates
  * kept from before the invite rule, on the server or on this device, stay open. */
 export function useCertLock() {
-  const { signedIn, status } = useInviteStatusLive();
+  const { signedIn, status, backend } = useInviteStatusLive();
   const kept = useMemo(() => [...keptCertKeys(), ...(status?.kept ?? [])], [status]);
   const invites = status?.invites ?? 0;
-  return { signedIn, known: !!status, invites, isOpen: (key: string) => certUnlocked(key, { invites, kept }) };
+  return { signedIn, known: !!status, backend, invites, isOpen: (key: string) => certUnlocked(key, { invites, kept }) };
 }
 
 /** Invite progress and the Invite button (the normal invite sheet, which also shows the pro link). */
 function CertGate({ compact = false }: { compact?: boolean }) {
   const p = usePIT();
-  const { signedIn, known, invites } = useCertLock();
+  const { signedIn, known, backend, invites } = useCertLock();
   const code = useBuddies((s) => s.code);
   const [open, setOpen] = useState(false);
   useEffect(() => { if (signedIn && !code) void loadMyCode(); }, [signedIn, code]);
@@ -198,7 +198,8 @@ function CertGate({ compact = false }: { compact?: boolean }) {
       {signedIn ? (
         <>
           <p className="cl-progress"><span className="pi-slots" aria-hidden="true">{Array.from({ length: c.need }, (_, i) => <i key={i} className={i < c.have ? "on" : ""} />)}</span>{p.lockedProgress(c.have, c.need)}</p>
-          {!known && <p>{p.offline}</p>}
+          {/* "When you're online…" only when the count is really unknown, not when the server can't count yet (no 0024). */}
+          {!known && backend !== "missing" && <p>{p.offline}</p>}
           {code && <button type="button" className="btn primary" onClick={() => { haptic.tap(); setOpen(true); }}>{p.invite}</button>}
         </>
       ) : <p>{p.guest}</p>}
