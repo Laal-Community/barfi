@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach } from "vitest";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { isDari, usesLaal, laalHintSeen, markLaalHintSeen, relayoutLaal } from "./laal";
 
@@ -50,14 +50,21 @@ describe("Laal: which typed answers use it", () => {
 describe("Laal: the font file", () => {
   it("is a woff2 that matches laal-font.json, with its licence", () => {
     const dir = join(root, "public/fonts/laal");
-    const font = readFileSync(join(dir, "Laal-Regular.woff2"));
+    const font = readFileSync(join(dir, "LaalLite-Regular.woff2"));
     const meta = JSON.parse(readFileSync(join(dir, "laal-font.json"), "utf8"));
     expect(font.subarray(0, 4).toString("latin1")).toBe("wOF2");
     expect(font.length).toBe(meta.bytes);
     expect(createHash("sha256").update(font).digest("hex")).toBe(meta.sha256);
     expect(readFileSync(join(dir, "OFL-Laal.txt"), "utf8")).toContain("SIL OPEN FONT LICENSE");
     // The stylesheet points at this file.
-    expect(readFileSync(join(root, "src/laal.css"), "utf8")).toContain('url("/fonts/laal/Laal-Regular.woff2")');
+    // Laal Lite, the small edition, served as the family "Laal"; the full edition is not shipped.
+    expect(meta.edition).toBe("lite");
+    expect(meta.source).toMatch(/\/LaalLite-Regular\.woff2$/);
+    expect(font.length).toBeLessThan(500 * 1024);
+    expect(existsSync(join(dir, "Laal-Regular.woff2"))).toBe(false);
+    const css = readFileSync(join(root, "src/laal.css"), "utf8");
+    expect(css).toContain('url("/fonts/laal/LaalLite-Regular.woff2")');
+    expect(css).toMatch(/font-family:\s*"Laal";/);
   });
 });
 

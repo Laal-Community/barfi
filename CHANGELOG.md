@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - نشان آبی سوپر برفی کنار نام کسانی که سوپر برفی‌شان فعال است، در همه جا: تازه‌ها، لیگ، پروفایل، دوستان، هم‌درس‌ها، روزهای پیاپی با دوست، تبریک‌گویان، دعوت، صفحهٔ تأیید گواهی‌نامه و فهرست‌های ادمین. با تمام شدن سوپر، نشان هم می‌رود.
 - A blue Barfi Super badge beside the name of learners whose Super is active, everywhere a name is shown (feed, league, profiles, friends, study buddies, friend streaks, who congratulated, invites, the certificate page and admin lists); it goes away when Super ends (`src/components/SuperBadge.tsx`).
 - پاسخ‌هایی که در درس‌های دری به دری تایپ می‌شوند، با قلم «لعل» نوشته می‌شوند: زیر کلمه‌ای که املایش شاید غلط باشد خط سرخ می‌آید. بار اول یک راهنمای کوتاه زیر خانه نشان داده می‌شود. بررسی پاسخ تغییری نکرده است.
-- Typed answers in Dari lessons that accept a Dari answer use the Laal font (Laal Community), which draws a red line under a word that may be misspelled; a short hint explains it the first time. Self-hosted and precached, so it works offline and in the Android app; grading is unchanged (`src/lib/laal.ts`, `src/laal.css`, `scripts/update-laal-font.mjs`).
+- Typed answers in Dari lessons that accept a Dari answer use Laal Lite (Laal Community, about 350 KB), the small edition of the Laal font, which draws a red line under a word that may be misspelled; a short hint explains it the first time. Self-hosted and precached, so it works offline and in the Android app; grading is unchanged (`src/lib/laal.ts`, `src/laal.css`, `scripts/update-laal-font.mjs`).
 
 ## [0.22.0] - 2026-12-30
 

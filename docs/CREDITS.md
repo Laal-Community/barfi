@@ -55,8 +55,8 @@ with their licences (`art3d/splash/make_splash_fonts.py` builds them):
 `@fontsource-variable/vazirmatn`) and [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1).
 
 Typed Dari answers use [Laal](https://github.com/Laal-Community/laal-font) (Laal Community; font under the SIL Open
-Font License 1.1, its letters from Vazirmatn), which underlines spelling mistakes. It is self-hosted in
-`public/fonts/laal/` with its licence and version (`laal-font.json`); `node scripts/update-laal-font.mjs [tag]` brings in
+Font License 1.1, its letters from Vazirmatn), which underlines spelling mistakes. It is self-hosted as Laal Lite, the small edition Laal recommends
+(`LaalLite-Regular.woff2`, served as the family "Laal"), in `public/fonts/laal/` with its licence and version (`laal-font.json`); `node scripts/update-laal-font.mjs [tag]` brings in
 a newer release, and `--from <laal-font checkout>` a build that has no release yet.
 
 ## Images
