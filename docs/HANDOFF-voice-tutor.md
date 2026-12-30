@@ -257,7 +257,7 @@ Groq, Cloudflare Workers AI, Gonka (broker), Google Gemini (AI Studio), ElevenLa
 - **Energy**: full refill 6 h → **18 h** (+1 every 12 min → every 36 min), `src/lib/energy.ts`; server check
   `0021_energy_18h.sql`. Out-of-energy screen offers "Get Barfi Super" → Buy Super page.
 - **Buy Super page** (`src/screens/BuySuper.tsx`, view `superPlan`; from the tutor upsell, out-of-energy, Profile and
-  Settings): benefits vs free plan, price 50 AFN / 30 days (existing `PAY_PRICES.plus30`), HesabPay disabled with
+  Settings): benefits vs free plan, price 99 AFN / 30 days (existing `PAY_PRICES.plus30`), HesabPay disabled with
   "Coming soon!" (`SUPER_HESABPAY_READY = false`), mobile credit to `SUPER_CONTACT_PHONE` (+93 787 356 841, ONE constant in
   `src/lib/superPlan.ts`) with the WhatsApp-first warning and a wa.me button.
 - **Admin › Super Barfi tab** (`src/screens/admin/SuperPanel.tsx`): analytics (active/expired × free/paid, added per month),

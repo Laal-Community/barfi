@@ -8,7 +8,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { Plugin, Connect } from "vite";
 import { renderLegalPage } from "./render.ts";
-import type { LegalDocId } from "./content.ts";
+import type { LegalDocId, LegalLang } from "./content.ts";
+import { PAGE_LANGS, pageOfPath, pagePath } from "../lib/pageRoutes.ts";
 
 export const LEGAL_PAGES: LegalDocId[] = ["privacy", "terms"];
 export const SITE_VERIFICATION_ENV = ["VITE_GOOGLE_SITE_VERIFICATION", "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"] as const;
@@ -41,19 +42,19 @@ export function legalPages(env: Record<string, string | undefined>): Plugin {
   let base = "/";
   const token = siteVerificationToken(env);
   const pageOf = (url = "") => {
-    const path = url.split(/[?#]/)[0];
-    return LEGAL_PAGES.find((p) => path === `${base}${p}` || path === `${base}${p}/` || path === `${base}${p}/index.html`);
+    const hit = pageOfPath(url.split(/[?#]/)[0], base);
+    return hit && (LEGAL_PAGES as string[]).includes(hit.page) ? { id: hit.page as LegalDocId, lang: hit.lang as LegalLang } : null;
   };
   // Dev: render on the fly. Preview: serve the built file (as vercel.json's rewrites do in production).
   const dev = (): Connect.NextHandleFunction => (req, res, next) => {
     const page = pageOf(req.url);
     if (!page) return next();
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end(renderLegalPage(page, { base }));
+    res.end(renderLegalPage(page.id, { base, lang: page.lang }));
   };
   const preview = (): Connect.NextHandleFunction => (req, _res, next) => {
     const page = pageOf(req.url);
-    if (page) req.url = `${base}${page}/index.html`;
+    if (page) req.url = `${base}${pagePath(page.id, page.lang)}/index.html`;
     next();
   };
   return {
@@ -68,8 +69,8 @@ export function legalPages(env: Record<string, string | undefined>): Plugin {
         const source = fontFile(file);
         if (source) fonts[key] = base + this.getFileName(this.emitFile({ type: "asset", name: file, source }));
       }
-      for (const page of LEGAL_PAGES) {
-        this.emitFile({ type: "asset", fileName: `${page}/index.html`, source: renderLegalPage(page, { base, fonts }) });
+      for (const page of LEGAL_PAGES) for (const lang of PAGE_LANGS as LegalLang[]) {
+        this.emitFile({ type: "asset", fileName: `${pagePath(page, lang)}/index.html`, source: renderLegalPage(page, { base, fonts, lang }) });
       }
     },
   };

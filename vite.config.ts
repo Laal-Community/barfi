@@ -4,12 +4,15 @@ import { VitePWA } from "vite-plugin-pwa";
 import { loadEnv } from "vite";
 import legacy from "@vitejs/plugin-legacy";
 import { readFileSync } from "node:fs";
-import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
+import { legalPages } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 import { inviteConfig } from "./src/build/inviteConfig.ts";
-import { downloadPage, DOWNLOAD_PAGE } from "./src/download/plugin.ts";
+import { downloadPage } from "./src/download/plugin.ts";
 import { seoFiles, ROBOTS_FILE, SITEMAP_FILE } from "./src/build/seo.ts";
+import { superPage } from "./src/super/plugin.ts";
+import { infoPages, INFO_PAGES } from "./src/pages/plugin.ts";
+import { PUBLIC_PAGE_IDS } from "./src/lib/pageRoutes.ts";
 import { splashPreload } from "./src/build/splashPreload.ts";
 import { assetManifest } from "./src/build/assetManifest.ts";
 import { pyodideAssets } from "./src/build/pyodideAssets.ts";
@@ -44,6 +47,10 @@ export default defineConfig(({ mode }) => ({
     android && legacy({ targets: ANDROID_TARGETS, modernTargets: ["chrome >= 64"], modernPolyfills: true }),
     // Public /privacy and /terms pages (static HTML) and the Google Search Console verification tag (src/legal/plugin.ts).
     downloadPage(),
+    // Public /super page: Barfi Super, its price and how to buy it (src/super).
+    superPage(),
+    // Public /about, /blog and /ads pages in Dari, Pashto (/…/ps) and English (/…/en) (src/pages).
+    infoPages(),
     legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
     // /i/config.js: the Supabase address and public key for the invite page's pending claim (src/build/inviteConfig.ts).
     inviteConfig({ ...loadEnv(mode, process.cwd(), ["VITE_"]), ...process.env }),
@@ -59,6 +66,7 @@ export default defineConfig(({ mode }) => ({
         short_name: "برفی",
         id: base,
         categories: ["education", "productivity"],
+        prefer_related_applications: false,
         description: "انگلیسی، آلمانی، ترکی، برنامه‌نویسی و خط شکستهٔ انگلیسی را به فارسی و پښتو یاد بگیر. Learn English, German, Turkish, programming and cursive in Dari and Pashto.",
         lang: "fa",
         dir: "rtl",
@@ -127,7 +135,7 @@ export default defineConfig(({ mode }) => ({
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
         // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor the study buddy invite page (public/i/index.html), nor the public certificate check (public/verify/index.html), nor /.well-known, robots.txt and sitemap.xml (src/build/swDenylist.ts).
-        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, DOWNLOAD_PAGE, "auth/app", "i", "verify", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
+        navigateFallbackDenylist: swNavigateDenylist(base, [...PUBLIC_PAGE_IDS, ...INFO_PAGES, "auth/app", "i", "verify", ".well-known", ROBOTS_FILE, SITEMAP_FILE]),
       },
     }),
   ],

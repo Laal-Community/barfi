@@ -1,6 +1,7 @@
 // Renders the public /download page (./content.ts) to one static HTML file, in the look of the legal pages
 // (src/legal/render.ts): Dari first, with Pashto and English one tap away. Built by ./plugin.ts; runs only in Node.
 import { CONTACT_EMAIL as SUPPORT_EMAIL, SITE_URL } from "../legal/content.ts";
+import { LANG_DIR, OG_LOCALE, PAGE_LANGS, hreflangLinks, pagePath } from "../lib/pageRoutes.ts";
 import { APK_RELEASE, DIRECT_APK_URL, LATEST_RELEASE_API, DOWNLOAD_LANGS, DOWNLOAD_TEXT, type DownloadLang, type DownloadText } from "./content.ts";
 
 export interface DownloadRenderOptions {
@@ -8,7 +9,25 @@ export interface DownloadRenderOptions {
   fonts?: { arabic?: string; latin?: string };
   /** The page's script (./hero.ts) as built or served; without it the page is fully static. */
   script?: string;
+  /** The page's language (its own address: /download, /ps/download, /en/download); Dari when left out. */
+  lang?: DownloadLang;
 }
+
+/** Search titles and descriptions per language (the words people search for first). */
+const SEO: Record<DownloadLang, { title: string; description(v: string): string }> = {
+  fa: {
+    title: "دانلود برفی (Barfi) برای اندروید | آموزش برنامه‌نویسی و زبان انگلیسی به فارسی و پښتو",
+    description: (v) => `دانلود اپ برفی نسخهٔ ${v} برای اندروید از اپ‌خانه یا فایل APK مستقیم، و نصب نسخهٔ وب روی آیفون. برنامه‌نویسی، انگلیسی، آلمانی و ترکی را به فارسی و پښتو با درس‌های کوتاه یاد بگیر.`,
+  },
+  ps: {
+    title: "برفي (Barfi) ډاونلوډ د اندروید لپاره | په پښتو کې پروګرام لیکل او انګلیسي ژبه زده کړه",
+    description: (v) => `د برفي اپ ${v} نسخه د اندروید لپاره له اپ‌خانې یا مستقیم APK فایل څخه ډاونلوډ کړه، او په آیفون کې وېب نسخه نصب کړه. پروګرام لیکل، انګلیسي، الماني او ترکي په پښتو او فارسي کې د لنډو درسونو سره زده کړه.`,
+  },
+  en: {
+    title: "Download Barfi for Android (APK) | Learn coding and English in Dari and Pashto",
+    description: (v) => `Download the Barfi app ${v} for Android from AppKhana or as a direct APK, or install the web app on iPhone. Learn programming, English, German and Turkish in Dari and Pashto with short lessons.`,
+  },
+};
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const LOCALE: Record<DownloadLang, string> = { fa: "fa-AF", ps: "ps-AF", en: "en-GB" };
@@ -63,8 +82,24 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
   </div>
   <a class="btn ghost wide" href="${base}">${esc(t.openApp)}</a>
 </section>
+<section class="card">
+  <h2>${esc(t.featuresTitle)}</h2>
+  <ul class="feats">${t.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+</section>
+<section class="card">
+  <h2>${esc(t.shotsTitle)}</h2>
+  <div class="shots">
+    <img src="${base}screens/narrow-home.webp" alt="${esc(t.shots[0])}" width="1080" height="2400" loading="lazy" decoding="async">
+    <img src="${base}screens/narrow-profile.webp" alt="${esc(t.shots[1])}" width="1080" height="2400" loading="lazy" decoding="async">
+    <img class="wide" src="${base}screens/wide-home.webp" alt="${esc(t.shots[2])}" width="1920" height="1200" loading="lazy" decoding="async">
+  </div>
+</section>
+<section class="card faq">
+  <h2>${esc(t.faqTitle)}</h2>
+  ${t.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n  ")}
+</section>
 <footer>
-  <p><a href="${base}privacy#${lang}">${esc(t.privacy)}</a> · <a href="${base}terms#${lang}">${esc(t.terms)}</a></p>
+  <p><a href="${base}${pagePath("super", lang)}">${esc(t.superLink)}</a> · <a href="${base}${pagePath("privacy", lang)}">${esc(t.privacy)}</a> · <a href="${base}${pagePath("terms", lang)}">${esc(t.terms)}</a></p>
   <p>${esc(t.support)}: <a href="mailto:${SUPPORT_EMAIL}" dir="ltr">${SUPPORT_EMAIL}</a></p>
 </footer>
 </article>`;
@@ -73,59 +108,107 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
 export function renderDownloadPage(opts: DownloadRenderOptions): string {
   const base = opts.base.endsWith("/") ? opts.base : `${opts.base}/`;
   const v = APK_RELEASE;
-  const title = `دانلود برفی · Download Barfi ${v.version}`;
-  const description = `برفی را دانلود کن: اپ اندروید نسخهٔ ${localDigits(v.version, "fa")} از اپ‌خانه، و آموزش نصب نسخهٔ وب (PWA) روی اندروید و آیفون. Download Barfi ${v.version} for Android, or install the web app on Android and iPhone.`;
-  const url = `${SITE_URL}/download`;
+  // The words people search for first ("دانلود برفی", "دانلود اپ برفی", "Barfi APK"), then what Barfi is.
+  const lang: DownloadLang = opts.lang ?? "fa";
+  const t = DOWNLOAD_TEXT[lang];
+  const title = SEO[lang].title;
+  const description = SEO[lang].description(localDigits(v.version, lang));
+  const ogImage = `${SITE_URL}/img/og-download.png`;
+  const url = `${SITE_URL}/${pagePath("download", lang)}`;
   const fontFaces = [
     opts.fonts?.arabic && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.arabic}) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}`,
     opts.fonts?.latin && `@font-face{font-family:"Vazirmatn Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${opts.fonts.latin}) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}`,
   ].filter(Boolean).join("");
+  const fa = t;
+  const org = { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "Laal Community · لعل کامیونیتی", url: `${SITE_URL}/`, logo: `${SITE_URL}/img/icon-512.png`, sameAs: ["https://github.com/Laal-Community"] };
   const ld = {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    name: "Barfi | برفی",
-    operatingSystem: "Android, iOS (web app)",
-    applicationCategory: "EducationalApplication",
-    softwareVersion: v.version,
-    datePublished: v.date,
-    fileSize: `${v.sizeMb}MB`,
-    downloadUrl: v.url,
-    installUrl: `${SITE_URL}/`,
-    url,
-    image: `${SITE_URL}/img/icon-512.png`,
-    inLanguage: ["fa", "ps", "en"],
-    offers: { "@type": "Offer", price: "0", priceCurrency: "AFN" },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
+        about: { "@id": `${url}#app` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: fa.home, item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: fa.title, item: url },
+        ],
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": `${url}#app`,
+        name: "برفی · Barfi",
+        alternateName: ["Barfi", "برفی", "اپ برفی"],
+        description: "برنامه‌نویسی، زبان انگلیسی، آلمانی و ترکی را به فارسی و پښتو با درس‌های کوتاه و بازی‌گونه یاد بگیر. Learn programming, English, German and Turkish in Dari and Pashto.",
+        operatingSystem: "Android 8.0+, iOS (web app)",
+        applicationCategory: "EducationalApplication",
+        applicationSubCategory: "Language learning, Programming",
+        softwareVersion: v.version,
+        datePublished: v.date,
+        fileSize: `${v.sizeMb}MB`,
+        downloadUrl: [v.url, DIRECT_APK_URL],
+        installUrl: `${SITE_URL}/`,
+        url,
+        image: `${SITE_URL}/img/icon-512.png`,
+        screenshot: ["screens/narrow-home.webp", "screens/narrow-profile.webp", "screens/wide-home.webp"].map((s) => `${SITE_URL}/${s}`),
+        featureList: fa.features,
+        inLanguage: ["fa", "ps", "en"],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "AFN" },
+        author: { "@id": `${SITE_URL}/#org` },
+        publisher: org,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: fa.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
   };
-  const langLinks = DOWNLOAD_LANGS.map((l) => `<a href="#${l}" lang="${l}">${esc(DOWNLOAD_TEXT[l].langName)}</a>`).join("");
+  const langLinks = DOWNLOAD_LANGS.map((l) => `<a href="${base}${pagePath("download", l)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="page"' : ""}>${esc(DOWNLOAD_TEXT[l].langName)}</a>`).join("");
 
   return `<!doctype html>
-<html lang="fa" dir="rtl" data-base="${base}" data-release-api="${LATEST_RELEASE_API}">
+<html lang="${lang}" dir="${LANG_DIR[lang]}" data-lang="${lang}" data-base="${base}" data-release-api="${LATEST_RELEASE_API}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3b78c2">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="fa" href="${url}#fa">
-<link rel="alternate" hreflang="ps" href="${url}#ps">
-<link rel="alternate" hreflang="en" href="${url}#en">
-<link rel="alternate" hreflang="x-default" href="${url}">
+${hreflangLinks("download", SITE_URL)}
+<meta name="keywords" content="دانلود برفی, اپ برفی, برفی اپ, Barfi, Barfi APK, دانلود برفی اندروید, آموزش برنامه‌نویسی به فارسی, آموزش انگلیسی به فارسی, آموزش پایتون, اپ‌خانه, برفي ډاونلوډ">
+<meta name="author" content="Laal Community">
+<meta name="application-name" content="برفی · Barfi">
+<meta name="apple-mobile-web-app-title" content="برفی">
+${PAGE_LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("\n")}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="برفی · Barfi">
-<meta property="og:locale" content="fa_AF">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE_URL}/img/og-card.png">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="برفی، پلنگ برفی">
+<meta property="og:image:alt" content="دانلود برفی از اپ‌خانه یا فایل APK: برنامه‌نویسی، انگلیسی و آلمانی به فارسی و پښتو">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE_URL}/img/og-card.png">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="twitter:image:alt" content="دانلود برفی · Download Barfi">
 <link rel="icon" href="${base}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${base}favicon-32.png">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
@@ -149,10 +232,8 @@ nav.langs{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--
 nav.langs a{position:relative;color:var(--muted);border-radius:999px;padding:.2rem .9rem;text-decoration:none;font-weight:700;transition:background .2s,color .2s}
 nav.langs a:hover{color:var(--ink);background:var(--blue-l)}
 /* Active language: solid brand pill with a dot; the rest stay quiet. Dari is active when no language is picked. */
-body:has(#fa:target) nav.langs a[href="#fa"],body:has(#ps:target) nav.langs a[href="#ps"],body:has(#en:target) nav.langs a[href="#en"],
-body:not(:has(.v:target)) nav.langs a[href="#fa"]{background:var(--blue);color:#fff;font-weight:900;box-shadow:0 3px 10px rgba(59,120,194,.35)}
-body:has(#fa:target) nav.langs a[href="#fa"]::before,body:has(#ps:target) nav.langs a[href="#ps"]::before,body:has(#en:target) nav.langs a[href="#en"]::before,
-body:not(:has(.v:target)) nav.langs a[href="#fa"]::before{content:"";display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:#fff;margin-inline-end:.4rem;vertical-align:middle}
+nav.langs a[aria-current]{background:var(--blue);color:#fff;font-weight:900;box-shadow:0 3px 10px rgba(59,120,194,.35)}
+nav.langs a[aria-current]::before{content:"";display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:#fff;margin-inline-end:.4rem;vertical-align:middle}
 main{padding:0 1rem}
 .stage-wrap{position:relative;margin:1.2rem auto 0;width:calc(100% - 2rem);max-width:880px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#cfe6ff 0,#eaf4ff 45%,#f7fbff 100%);border:1px solid #d8e7f8}
 .stage-wrap::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(255,255,255,.75));pointer-events:none}
@@ -163,11 +244,7 @@ main{padding:0 1rem}
 .say{position:absolute;top:1rem;inset-inline-start:50%;translate:-50% 0;z-index:2;background:#fff;color:var(--ink);font-weight:800;border-radius:18px;padding:.5rem 1rem;box-shadow:0 8px 22px rgba(31,41,55,.12);white-space:nowrap;font-size:.98rem;animation:pop .5s .6s both}
 [dir="rtl"] .say{translate:50% 0}
 .say::after{content:"";position:absolute;bottom:-8px;left:50%;translate:-50% 0;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
-.say span{display:none}
-body:has(#fa:target) .say [lang="fa"],body:has(#ps:target) .say [lang="ps"],body:has(#en:target) .say [lang="en"],body:not(:has(.v:target)) .say [lang="fa"]{display:inline}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
-.v{display:none}
-.v:target,main:not(:has(.v:target)) #fa{display:block}
 .hero{text-align:center;padding:1.4rem 0 .4rem}
 h1{margin:.2rem 0;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.25;font-weight:900;letter-spacing:-.01em;background:linear-gradient(90deg,var(--blue-d),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{max-width:560px;margin:.4rem auto 1rem;color:var(--muted);font-size:1.05rem}
@@ -219,6 +296,14 @@ code{display:block;word-break:break-all;background:var(--blue-l);border-radius:1
 .steps li{margin:.35rem 0}
 [dir="rtl"] .steps{list-style:persian}
 .note{background:var(--blue-l);border-radius:12px;padding:.5rem .8rem;font-size:.9rem}
+.feats{margin:.3rem 0;padding-inline-start:1.3rem}
+.feats li{margin:.35rem 0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}
+.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
+.shots img.wide{grid-column:1/-1}
+.faq details{max-width:none;margin:.5rem 0;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem}
+.faq summary{font-weight:800}
+.faq details p{color:var(--muted);margin:.4rem 0 .1rem}
 footer{color:var(--muted);font-size:.9rem;text-align:center;padding:.6rem 0 2rem}
 @media (max-width:540px){.dl{width:100%}.say{font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
@@ -233,11 +318,11 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;padding:.6rem 0 2rem
 <nav class="langs" aria-label="Language">${langLinks}</nav>
 </div></header>
 <div class="stage-wrap">
-<p class="say" aria-hidden="true">${DOWNLOAD_LANGS.map((l) => `<span lang="${l}">${esc(DOWNLOAD_TEXT[l].say)}</span>`).join("")}</p>
+<p class="say" aria-hidden="true">${esc(t.say)}</p>
 <div id="barfi3d"><img class="still" src="${base}img/barfi-wave.webp" alt="برفی · Barfi" width="240" height="240"></div>
 </div>
 <main>
-${DOWNLOAD_LANGS.map((l) => version(l, DOWNLOAD_TEXT[l], base)).join("\n")}
+${version(lang, t, base)}
 </main>
 </body>
 </html>

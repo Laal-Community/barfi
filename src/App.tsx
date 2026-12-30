@@ -107,7 +107,8 @@ export default function App() {
     }
     const v = new URLSearchParams(location.search).get("view");
     // League and feed are the two halves of the community tab; ?view=community opens the half chosen last.
-    return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : v === "community" ? lastSegment() : "learn";
+    // ?view=super (the /super page's button) opens Buy Super.
+    return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : v === "community" ? lastSegment() : v === "super" || v === "superPlan" ? "superPlan" : "learn";
   });
   const [active, setActive] = useState<Run | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");

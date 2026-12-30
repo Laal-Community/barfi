@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { PRODUCTS, appUrlFrom, bearer, extendPlus, handleWebhook, parseWebhook, payConfig, serviceHeaders, sessionBody, type FulfillResult, type WebhookDeps } from "./pay";
+import { SUPER_PRICE_AFN } from "../../src/lib/superPrice";
 
 const ORDER = "00000000-0000-4000-8000-000000000001";
 const success = (over: Record<string, unknown> = {}) => ({
@@ -42,7 +43,7 @@ describe("HesabPay configuration", () => {
   });
   it("builds the session body from our own prices, with the order id as user_id", () => {
     const b = sessionBody(PRODUCTS.plus30, ORDER, "a@b.c", "https://barfiaf.vercel.app");
-    expect(b.items).toEqual([{ id: "plus30", name: PRODUCTS.plus30.name, price: 50 }]);
+    expect(b.items).toEqual([{ id: "plus30", name: PRODUCTS.plus30.name, price: 99 }]);
     expect(b.user_id).toBe(ORDER);
     expect(b.redirect_success_url).toBe(`https://barfiaf.vercel.app/?pay=success&order=${ORDER}`);
     expect(PRODUCTS.gems100.price).toBe(60);
@@ -124,5 +125,11 @@ describe("HesabPay webhooks", () => {
     expect(extendPlus(null, 0, 30)).toBe(30 * day);
     expect(extendPlus(5 * day, 10 * day, 30)).toBe(40 * day); // expired: from now
     expect(extendPlus(20 * day, 10 * day, 30)).toBe(50 * day); // running: added on top
+  });
+});
+
+describe("Barfi Super price", () => {
+  it("HesabPay's server price matches the price the app and the /super page show", () => {
+    expect(PRODUCTS.plus30.price).toBe(SUPER_PRICE_AFN);
   });
 });

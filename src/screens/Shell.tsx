@@ -14,6 +14,7 @@ import { useTrack, setTrack } from "../lib/track";
 import { Avatar } from "../components/Avatar";
 import { Character } from "../components/Character";
 import { InstallButton } from "../components/Install";
+import { infoHref, legalHref, openLegalLink } from "../lib/legalLinks";
 import { AnimatedBar, CountUp, Flame } from "../components/motion";
 import { QuestList } from "../components/QuestList";
 import { burst } from "../lib/fx";
@@ -180,15 +181,13 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
       </main>
       <aside className="rail">
         <Stats go={go} />
-        <LevelCard />
         <RailCard onStart={onStart} />
         <div className="card rail-quests">
           <div className="card-head"><strong>{t.dailyQuests}</strong><button className="link-btn" onClick={() => go("quests")}>{t.allQuests}</button></div>
           <QuestList compact />
         </div>
-        <GoalCard />
         <InstallButton />
-        <p className="rail-foot">{t.footer}</p>
+        <RailFooter />
       </aside>
       <BottomNav tab={tab} tabs={TAB_IDS} winter={winter} label={t.learn}
         bubbles={Object.fromEntries(TABS.map(({ id, icon }) => [id, id === "profile" ? <Avatar a={avatar} size={34} className="nav-avatar" /> : <Icon name={icon} />]))}>{nav}</BottomNav>
@@ -235,41 +234,56 @@ function EnergyStat({ go }: { go(v: View): void }) {
   );
 }
 
-function LevelCard() {
-  const t = useT(), s = useStore();
-  const l = levelOf(s.xp);
-  return (
-    <div className="card level-card">
-      <span className="lvl-badge big">{fd(l.level)}</span>
-      <div><strong>{t.levelN(fd(l.level))}</strong><AnimatedBar pct={l.pct} className="level-bar" label={t.xpToNext(fd(l.into), fd(l.need))} /><small>{t.xpToNext(fd(l.into), fd(l.need))}</small></div>
-    </div>
-  );
-}
-
-function GoalCard() {
+/** Desktop rail: today's goal and the next lesson in one card (the level card is gone; the level stays in the stats). */
+function RailGoal() {
   const t = useT(), s = useStore(), g = goalOf(s);
-  return <div className="card goal-card"><GoalRing size={56} /><div><small>{t.dailyGoal}</small><strong>{fd(xpToday(s))} / {fd(g.xp)} XP</strong><span>{t.onb.minutes(fd(g.min))}</span></div></div>;
+  return <div className="rail-goal"><GoalRing size={52} /><div><small>{t.dailyGoal}</small><strong>{fd(xpToday(s))} / {fd(g.xp)} XP</strong><span>{t.onb.minutes(fd(g.min))}</span></div></div>;
 }
 
 function RailCard({ onStart }: { onStart(id: string): void }) {
   const { course } = useCourse();
-  return course ? <RailCardFor course={course} onStart={onStart} /> : null;
+  return course ? <RailCardFor course={course} onStart={onStart} /> : <div className="card rail-card"><RailGoal /></div>;
 }
 
 function RailCardFor({ course, onStart }: { course: Course; onStart(id: string): void }) {
   const t = useT(), lang = useLang();
   const { items, current } = usePath(course);
   const cur = items.find((it) => it.id === current);
-  if (!cur) return <div className="card rail-card done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>;
+  if (!cur) return <div className="card rail-card"><RailGoal /><div className="rail-next done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div></div>;
   const unit = course.units[cur.unit];
   const g = cur.kind === "review" ? reviewGuide(lang) : guideFor(course, unit.id, lang);
   const groupNo = groupOf(course, cur.unit) + 1;
   return (
     <div className="card rail-card">
-      <img src={g.image} alt={g.name} loading="lazy" />
-      <div><small>{t.unit} {fd(groupNo)} · {g.name}، {g.home}</small><strong>{unit.title}</strong></div>
-      <button className="btn primary" onClick={() => onStart(cur.id)}>{t.start}</button>
+      <RailGoal />
+      <div className="rail-next">
+        <img src={g.image} alt={g.name} loading="lazy" />
+        <div><small>{t.unit} {fd(groupNo)} · {g.name}، {g.home}</small><strong>{unit.title}</strong></div>
+        <button className="btn primary" onClick={() => onStart(cur.id)}>{t.start}</button>
+      </div>
     </div>
+  );
+}
+
+/** Desktop rail footer: the site's pages, then a small centred "made by Laal Community" linking to Laal on GitHub. */
+const RAIL_PAGES: { key: "about" | "blog" | "terms" | "privacy" | "ads"; href: (lang: string) => string }[] = [
+  { key: "about", href: (lang) => infoHref("about", lang) },
+  { key: "blog", href: (lang) => infoHref("blog", lang) },
+  { key: "terms", href: (lang) => legalHref("terms", lang) },
+  { key: "privacy", href: (lang) => legalHref("privacy", lang) },
+  { key: "ads", href: (lang) => infoHref("ads", lang) },
+];
+const LAAL_GITHUB = "https://github.com/Laal-Community";
+
+function RailFooter() {
+  const t = useT(), lang = useLang();
+  return (
+    <footer className="rail-foot">
+      <nav className="rail-pages" aria-label={t.laalCommunity}>
+        {RAIL_PAGES.map(({ key, href }) => <a key={key} href={href(lang)} onClick={openLegalLink}>{t.railPages[key]}</a>)}
+      </nav>
+      <p className="rail-made">{t.madeBy} <a href={LAAL_GITHUB} target="_blank" rel="noopener" onClick={openLegalLink}>{t.laalCommunity}</a></p>
+    </footer>
   );
 }
 
