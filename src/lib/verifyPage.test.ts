@@ -8,6 +8,7 @@ import { resolve } from "node:path";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { swNavigateDenylist } from "../build/swDenylist";
 import { staticPageOf } from "./staticPageGuard";
+import { fontNames, rewriteFontUrls, VERIFY_FONTS_FILE } from "../build/verifyFonts";
 
 const PAGE = readFileSync(resolve(process.cwd(), "public/verify/index.html"), "utf8");
 const VERCEL = JSON.parse(readFileSync(resolve(process.cwd(), "vercel.json"), "utf8")) as { rewrites: { source: string; destination: string }[] };
@@ -143,5 +144,16 @@ describe("certificate verify page (public/verify/index.html)", () => {
     expect(staticPageOf("/verify/K7QM-3XRT-9PWD-HB2F")).toBe("verify");
     const viteConfig = readFileSync(resolve(process.cwd(), "vite.config.ts"), "utf8");
     expect(viteConfig).toMatch(/"i", "verify", "\.well-known"/);
+  });
+  it("uses the app's own font: links the build's Vazirmatn CSS and sets no system font first", () => {
+    expect(PAGE).toContain(`<link rel="stylesheet" href="/${VERIFY_FONTS_FILE}">`);
+    expect(PAGE).toMatch(/body \{\s*font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, sans-serif;/);
+    expect(PAGE).not.toMatch(/monospace|Tahoma/);
+    const css = readFileSync(resolve(process.cwd(), "node_modules/@fontsource-variable/vazirmatn/wght.css"), "utf8");
+    expect(fontNames(css)).toEqual(expect.arrayContaining(["vazirmatn-arabic-wght-normal.woff2", "vazirmatn-latin-wght-normal.woff2"]));
+    const out = rewriteFontUrls(css, (n) => `/assets/${n.replace(".woff2", "-abc.woff2")}`);
+    expect(out).toContain("url(/assets/vazirmatn-arabic-wght-normal-abc.woff2)");
+    expect(out).not.toContain("./files/");
+    expect(out).toContain("font-family: 'Vazirmatn Variable'");
   });
 });

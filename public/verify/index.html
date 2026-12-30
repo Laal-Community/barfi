@@ -12,6 +12,8 @@
   <meta property="og:title" content="تأیید گواهی‌نامهٔ برفی · Verify a Barfi certificate">
   <meta property="og:image" content="https://barfiaf.vercel.app/img/og-card.png">
   <link rel="icon" href="/favicon.ico">
+  <!-- The app's own font (Vazirmatn Variable, the same files the app loads), written at build time (src/build/verifyFonts.ts). -->
+  <link rel="stylesheet" href="/verify/fonts.css">
   <!-- Supabase address and public key (written at build time, src/build/inviteConfig.ts; shared with the invite page). -->
   <script src="/i/config.js"></script>
   <style>
@@ -19,7 +21,7 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
-      font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, "Segoe UI", Roboto, system-ui, sans-serif;
+      font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, sans-serif;
       background: #f7f9fc; color: #1d2433; padding: 20px 16px 32px; line-height: 1.6;
     }
     main { width: 100%; max-width: 440px; margin: 0 auto; }
@@ -48,11 +50,11 @@
     dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
     dd.name { font-size: 19px; font-weight: 900; color: #9b1c22; }
     dd.name .super-badge { vertical-align: -3px; margin-inline-start: 6px; }
-    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1px; direction: ltr; unicode-bidi: isolate; }
+    .mono { font-variant-numeric: tabular-nums; letter-spacing: 1px; direction: ltr; unicode-bidi: isolate; }
     .super-badge { display: inline-flex; line-height: 0; }
     form { display: flex; gap: 8px; flex-wrap: wrap; }
     label { display: block; width: 100%; font-weight: 700; margin-bottom: 4px; }
-    input { flex: 1 1 200px; min-width: 0; font: inherit; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 15px; padding: 11px 10px; border-radius: 12px; border: 2px solid #c9d6ea; background: #fff; color: inherit; direction: ltr; text-align: left; text-transform: uppercase; letter-spacing: 0; }
+    input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 11px 10px; border-radius: 12px; border: 2px solid #c9d6ea; background: #fff; color: inherit; direction: ltr; text-align: left; text-transform: uppercase; letter-spacing: 0; }
     input:focus { outline: 3px solid rgba(59,120,194,.35); border-color: #3b78c2; }
     .btn { font: inherit; font-size: 16px; font-weight: 800; color: #fff; background: #3b78c2; border: 0; border-radius: 12px; padding: 11px 18px; box-shadow: 0 4px 0 #2c5b94; cursor: pointer; min-height: 44px; }
     .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #2c5b94; }
