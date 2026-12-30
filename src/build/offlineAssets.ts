@@ -35,6 +35,10 @@ export const CHARACTER_3D_REQUIRED = CHARACTERS_3D.flatMap((c) => [`3d/${c}.glb`
 /** Chunk name prefixes (assets/<name>-<hash>.js) the splash's 3D needs. */
 export const SPLASH_CHUNKS = ["splashScene", "three.module", "faceController"];
 
+/** JSON files that only record where a shipped file came from (never read by the app): the asset manifest and the
+ *  Laal font's metadata, whose `source` names the release the self-hosted woff2 was copied from. */
+export const PROVENANCE_ONLY = ["asset-manifest.json", "fonts/laal/laal-font.json"];
+
 export interface BundleProblem { file: string; problem: string }
 
 /**
@@ -55,7 +59,7 @@ export function checkBundle(files: string[], read: (rel: string) => string, opts
     const m = files.includes("asset-manifest.json") ? (JSON.parse(read("asset-manifest.json")) as { files?: Record<string, unknown> }).files ?? {} : {};
     for (const f of Object.keys(m)) if (!has.has(f)) out.push({ file: f, problem: "character 3D missing from the APK" });
   }
-  for (const f of files.filter((x) => /\.(html|js|css|json)$/.test(x) && x !== "asset-manifest.json" && !/^(privacy|terms)\//.test(x))) {
+  for (const f of files.filter((x) => /\.(html|js|css|json)$/.test(x) && !PROVENANCE_ONLY.includes(x) && !/^(privacy|terms)\//.test(x))) {
     for (const u of remoteAssetUrls(read(f))) out.push({ file: f, problem: `remote asset URL: ${u}` });
   }
   return out;
