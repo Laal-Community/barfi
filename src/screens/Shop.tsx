@@ -16,6 +16,8 @@ import { checkPayConfigured, refreshEntitlements, startCheckout, usePay, PAY_PRI
 import { useShopText } from "../i18n/shop";
 import { BarfiPreview } from "../components/BarfiPreview";
 import { AvatarDecor, ShopThumb } from "../components/ShopArt";
+import { SuperChip } from "../components/SuperLock";
+import { useSuperText } from "../i18n/superPlan";
 import "../shop.css";
 
 type GroupKey = "power" | "outfits" | "decor" | "accessories";
@@ -35,7 +37,7 @@ export default function Shop({ onBack }: { onBack(): void }) {
   const [note, setNote] = useState<Note | null>(null);
   const [trying, setTrying] = useState<string | null>(null);
   const [tryingDecor, setTryingDecor] = useState<string | null>(null);
-  const wallet = { gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [] };
+  const wallet = { gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [], super: plusOf(s) };
   const avatar = avatarOf(s);
   const itemText = useItemText();
   // The outfit shown in the preview: what Barfi wears, with the item being tried on in its slot.
@@ -87,8 +89,9 @@ export default function Shop({ onBack }: { onBack(): void }) {
 }
 
 function ShopCard({ it, problem, onNote, onTry, tried }: { it: ShopItem; problem: ReturnType<typeof buyProblem>; onNote(n: Note): void; onTry?(): void; tried?: boolean }) {
-  const t = useT(), x = useShopText(), s = useStore();
+  const t = useT(), x = useShopText(), s = useStore(), st = useSuperText();
   const ref = useRef<HTMLDivElement>(null);
+  const superOnly = !!it.superOnly, superLocked = problem === "super";
   // One purchase id per intended purchase: a double tap sends the same id, and the store charges it once.
   const pid = useRef(newPurchaseId());
   const [name, desc] = useItemText()(it.id);
@@ -106,6 +109,8 @@ function ShopCard({ it, problem, onNote, onTry, tried }: { it: ShopItem; problem
     sfx.claim(); tier.medium(); burst(ref.current, 1.2);
     onNote({ ok: true, text: `${name} · ${t.bought}` });
   };
+  // Super-only looks (lib/superPerks.ts) can be worn only while Super is active.
+  const wearBlocked = superOnly && !plusOf(s) && !equipped;
   const toggle = () => {
     if (it.kind === "theme") s.equip({ theme: (equipped ? "barfi" : it.value) as Theme });
     if (it.kind === "frame") s.equip({ frame: (equipped ? "none" : it.value) as Frame });
@@ -121,9 +126,12 @@ function ShopCard({ it, problem, onNote, onTry, tried }: { it: ShopItem; problem
         ? <button type="button" className="shop-ic shop-try" onClick={onTry} aria-pressed={!!tried} aria-label={`${x.tryOn}: ${name}`}>{custom ? <ShopThumb id={it.id} size={42} /> : <Art name={it.icon} />}</button>
         : <span className={`shop-ic ${it.kind === "theme" ? `th-${it.value}` : ""}`} aria-hidden="true"><Art name={it.icon} />{(it.qty ?? 1) > 1 && <b className="qty">×{fd(it.qty!)}</b>}</span>}
       <div className="shop-text"><strong>{name}{saving > 0 && <span className="save-chip">{x.save(fd(saving))}</span>}</strong><small>{desc}</small>
-        {stock && <small className="stock">{t.inStock(stock)}</small>}</div>
+        {stock && <small className="stock">{t.inStock(stock)}</small>}
+        {superOnly && <SuperChip />}</div>
       {owned
-        ? <button className={`btn small ${equipped ? "ghost" : "primary"}`} onClick={toggle} aria-pressed={equipped}>{equipped ? (wearable ? t.takeOff : t.equipped) : wearable ? t.wear : t.equip}</button>
+        ? <button className={`btn small ${equipped ? "ghost" : "primary"}`} onClick={wearBlocked ? () => onNote({ ok: false, text: t.buyProblems.super }) : toggle} aria-pressed={equipped}>{equipped ? (wearable ? t.takeOff : t.equipped) : wearable ? t.wear : t.equip}</button>
+        : superOnly
+        ? <button className="btn small primary buy-btn" onClick={superLocked ? () => onNote({ ok: false, text: t.buyProblems.super }) : buy} aria-label={`${st.claim}: ${name}`} data-testid={`claim-${it.id}`}>{superLocked ? <Icon name="lock" /> : null}{st.claim}</button>
         : <button className="btn small primary buy-btn" disabled={problem === "full"} onClick={buy} aria-label={`${t.buy} ${name}, ${fd(it.price)} ${t.gems}`}>
             <Icon name="gem" />{fd(it.price)}
           </button>}

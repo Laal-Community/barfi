@@ -53,6 +53,7 @@ export function applyTutorPlan(q: { plan?: string; superUntil?: number | null } 
   if (!q || (q.plan !== "super" && q.plan !== "free")) return;
   if (q.plan === "super") applySuperUntil(q.superUntil ?? 253402300799000);
   else if (useStore.getState().superUntil > clockNow()) applySuperUntil(0); // the server says free now (expired or removed)
+  if (q.plan === "free") useStore.getState().stripSuper();
 }
 
 /** Read the signed-in learner's Super from the server. Before migration 0020 (or offline) keeps what we had. */
@@ -63,5 +64,7 @@ export async function refreshSuper(): Promise<void> {
     const { data, error } = await sb.rpc("my_super");
     if (error || !data) return;
     applySuperUntil((data as { until?: number | null }).until ?? 0);
+    // A definite answer: Super-only looks come off when Super has ended (lib/superPerks.ts).
+    useStore.getState().stripSuper();
   } catch { /* offline: keep what we had */ }
 }

@@ -5,11 +5,11 @@ import type { Theme } from "./shop";
 import { levelOf } from "./levels";
 
 /** The level each accent theme unlocks at ("barfi" is always open). */
-export const THEME_LEVELS: Readonly<Record<Theme, number>> = { barfi: 1, sunset: 3, night: 6, garden: 10 };
+export const THEME_LEVELS: Readonly<Record<Theme, number>> = { barfi: 1, sunset: 3, night: 6, garden: 10, super: Infinity };
 
 /** True when the learner may use `theme`: reached its level, or bought it earlier ("theme-<name>" in owned). */
-export const themeUnlocked = (theme: Theme, level: number, owned: readonly string[] = []) =>
-  theme === "barfi" || level >= THEME_LEVELS[theme] || owned.includes(`theme-${theme}`);
+export const themeUnlocked = (theme: Theme, level: number, owned: readonly string[] = [], superActive = false) =>
+  theme === "super" ? superActive : theme === "barfi" || level >= THEME_LEVELS[theme] || owned.includes(`theme-${theme}`);
 
 /** Themes a level-up from `levelBefore` to `levelAfter` opens, leaving out ones already bought. */
 export function themesUnlockedBetween(levelBefore: number, levelAfter: number, owned: readonly string[] = []): Theme[] {

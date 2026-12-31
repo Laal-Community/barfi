@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## Unreleased
 
+- **ویژهٔ سوپر برفی:** مرور اشتباه‌ها در تمرین فقط برای سوپر است (رایگان آن را با نشان «سوپر» و صفحهٔ توضیح می‌بیند). امتحان پرش برای سوپر بی‌نهایت و برای رایگان هفته‌ای ۱ بار است (هفته از شنبه، شمرده روی همین دستگاه). شال سوپر برای برفی (دوبعدی و سه‌بعدی)، قاب سوپر و رنگ «سوپر برفی» بدون الماس و فقط تا وقتی سوپر فعال است؛ بعد از تمام شدن سوپر خودشان برداشته می‌شوند و در فروشگاه می‌مانند. فهرست مزایای سوپر و برنامهٔ رایگان در اپ و صفحهٔ /super به‌روز شد.
+- Barfi Super only: mistakes practice (free learners see it with a Super chip and an explanation sheet); unlimited jump exams (free plan: 1 a week, weeks start on Saturday, counted on this device); the Super scarf for Barfi (2D and 3D), the Super frame and the "Barfi Super" colour theme, free of gems and worn only while Super is active (they come off by themselves when it ends and stay owned). Super and free plan lists updated in the app and on /super.
+
 - **یک نام همه‌جا: سوپر برفی.** «لینک پرو» حالا «لینک سوپر» است و در هیچ متن برنامه نام «پرو» نیست (دری، پشتو، انگلیسی). نام فایل‌ها و بخش‌های کد هم به Super عوض شد (`SuperInvite`، `SuperAnnouncement`، `i18n/superInvite.ts`). نام جدول‌ها و ستون‌های سرور (`pro_*` در مهاجرت 0024) دست نخورد تا سرور زنده نشکند.
 - One name everywhere: Barfi Super. The "pro link" is now the "Super link"; no app text says "Pro" (Dari, Pashto, English). Code files and names renamed to Super (`SuperInvite`, `SuperAnnouncement`, `i18n/superInvite.ts`). Server table and column names (`pro_*`, migration 0024) are unchanged so the live server keeps working.
 - Buy Super page: Iran / Afghanistan switch; Iran shows 441,144 toman struck through and the special price 399,000 toman, a 3D bank card for card to card, and the note to send the receipt and account email on WhatsApp.

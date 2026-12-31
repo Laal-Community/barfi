@@ -28,6 +28,12 @@ import { ResetUndoBar } from "./components/ResetUndo";
 import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
 import { initAnalytics, trackScreen } from "./lib/analytics";
+import { SuperLockSheet, type SuperLockKind } from "./components/SuperLock";
+import { canJump, logJump, readJumpLog } from "./lib/superPerks";
+import { isSuper } from "./lib/superPlan";
+import { JUMP_PREFIX } from "./lib/path";
+import { today } from "./lib/text";
+import type { PracticeMode } from "./lib/practice";
 const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
 const SuperAnnouncement = lazy(() => import("./components/SuperAnnouncement").then((m) => ({ default: m.SuperAnnouncement })));
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
@@ -113,6 +119,7 @@ export default function App() {
     return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : v === "community" ? lastSegment() : v === "super" || v === "superPlan" ? "superPlan" : "learn";
   });
   const [active, setActive] = useState<Run | null>(null);
+  const [lock, setLock] = useState<SuperLockKind | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");
   // Screens visited, for the Android back button (the website keeps its own browser history).
   const [trail, setTrail] = useState<View[]>([]);
@@ -166,8 +173,22 @@ export default function App() {
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined}
     onBuySuper={() => { setActive(null); go("superPlan"); }} /></Suspense>;
-  return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
+  // Super-only perks (lib/superPerks.ts): a second jump exam in one week, and mistakes practice, show the lock sheet.
+  const startItem = (id: string) => {
+    if (id.startsWith(JUMP_PREFIX)) {
+      const d = today();
+      if (!canJump(readJumpLog(), d, isSuper())) { setLock("jump"); return; }
+      if (!isSuper()) logJump(d);
+    }
+    setActive({ type: "path", itemId: id });
+  };
+  const startPractice = (mode: PracticeMode) => {
+    if (mode === "mistakes" && !isSuper()) { setLock("mistakes"); return; }
+    setActive({ type: "practice", mode });
+  };
+  return <><ResetUndoBar /><Shell view={view} setView={go} onStart={startItem} onPractice={startPractice}
     teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} />
     {/* The Super invite announcement: on the 1st, 4th, 7th, … opening, on the Learn tab only (never in onboarding or a lesson). */}
-    <Suspense fallback={null}><SuperAnnouncement home={view === "learn"} /></Suspense></>;
+    <Suspense fallback={null}><SuperAnnouncement home={view === "learn"} /></Suspense>
+    {lock && <SuperLockSheet kind={lock} onClose={() => setLock(null)} onBuy={() => { setLock(null); go("superPlan"); }} />}</>;
 }

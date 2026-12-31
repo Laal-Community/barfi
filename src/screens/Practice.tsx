@@ -13,6 +13,8 @@ import { Barfi } from "../mascot";
 import { PRON_TEXT } from "../lib/pronunciation";
 import { GoetheList } from "../components/Goethe";
 import { goetheExam, goetheItems, goetheLevels, hasPracticeExams } from "../lib/goethe";
+import { useIsSuper } from "../lib/superPlan";
+import { SuperChip } from "../components/SuperLock";
 import "./pronunciation.css";
 
 const Pronunciation = lazy(() => import("./Pronunciation"));
@@ -25,6 +27,7 @@ export default function Practice({ onPractice, onStart }: { onPractice(m: Practi
 
 function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: PracticeMode): void; onStart(id: string): void }) {
   const t = useT(), s = useStore();
+  const sup = useIsSuper();
   const [pron, setPron] = useState(false);
   const opts = { speech: canSpeak(), speaking: canRecognize() };
   const counts = useMemo(() => practiceCounts(course, s, today(), opts), [course, s.completed, s.srs, s.mistakes]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -55,11 +58,14 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
       <div className="practice-grid">
         {PRACTICE_MODES.map((m, i) => {
           const n = counts[m], [emoji, name, sub] = t.modes[m];
+          // Mistakes practice is Barfi Super only (lib/superPerks.ts): the free plan sees it with a Super chip, and a
+          // tap opens the lock sheet (App's startPractice).
+          const locked = m === "mistakes" && !sup;
           return (
-            <button key={m} className={`card practice-card mode-${m}`} disabled={n === 0} onClick={() => onPractice(m)} style={{ "--d": `${i * 50}ms` } as React.CSSProperties}>
+            <button key={m} className={`card practice-card mode-${m} ${locked ? "super-locked" : ""}`} disabled={n === 0 && !locked} onClick={() => onPractice(m)} style={{ "--d": `${i * 50}ms` } as React.CSSProperties} data-testid={`practice-${m}`}>
               <span className="pc-emoji" aria-hidden="true"><Art name={emoji} /></span>
               <span className="pc-text"><strong>{name}</strong><small>{n ? sub : why(m)}</small></span>
-              {n > 0 && (m === "mistakes" || m === "hard") && <span className="pc-count"><CountUp value={n} /></span>}
+              {locked ? <SuperChip /> : n > 0 && (m === "mistakes" || m === "hard") && <span className="pc-count"><CountUp value={n} /></span>}
             </button>
           );
         })}

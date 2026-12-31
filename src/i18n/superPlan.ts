@@ -22,6 +22,9 @@ export interface SuperText {
   /** Iran / Afghanistan switch at the top of the Buy Super page, and the Iran (card to card, toman) block. */
   region: string; regionAf: string; regionIr: string; irCurrency: string; irOld: string; irSpecial: string;
   cardTitle: string; cardBody: string; cardBank: string; cardHolder: string; copyCard: string; receipt: string;
+  /** Super-only perks (lib/superPerks.ts): the lock sheet, the Super chip, taking a Super look, the jump quota. */
+  lockMistakesTitle: string; lockMistakesBody: string; lockJumpTitle: string; lockJumpBody: string; lockCta: string; lockLater: string;
+  superOnly: string; claim: string; jumpWeekly: string;
   back: string; open: string; openSub: string;
   // tutor
   getSuper: string; callLimitTitle: string; callLimitBody: string; chatLimitTitle: string; chatLimitBody: string;
@@ -43,8 +46,8 @@ export interface SuperText {
 
 const fa: SuperText = {
   name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
-  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام"],
-  freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود"],
+  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام", "مرور اشتباه‌هایت در تمرین", "امتحان پرش بی‌نهایت", "شال، قاب و رنگ ویژهٔ سوپر"],
+  freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود", "امتحان پرش: هفته‌ای ۱ بار"],
   price: (n) => `۳۰ روزه ${n} افغانی`, priceTodo: "",
   currency: "افغانی", period: "برای ۳۰ روز", cta: "همین حالا سوپر برفی بگیر", ribbon: "پیشنهاد ویژه", perDay: (n) => `روزی کمتر از ${n} افغانی`,
   missionTitle: "خرید تو فقط یک اشتراک نیست",
@@ -57,6 +60,9 @@ const fa: SuperText = {
   creditBody: "برای خرید سوپر برفی می‌توانی کریدت موبایل به این شماره بفرستی. بعد از رسیدن کریدت، سوپر برفی را برای حسابت فعال می‌کنیم.",
   warning: "مهم: پیش از فرستادن هر چیزی، اول در واتس‌اپ پیام بده. ایمیل حساب برفی‌ات را بگو تا دقیق بگوییم چقدر بفرستی.",
   whatsapp: "پیام در واتس‌اپ", copy: "کاپی شماره", copied: "کاپی شد", yourAccount: (e) => `حساب تو: ${e}`,
+  lockMistakesTitle: "مرور اشتباه‌ها ویژهٔ سوپر است", lockMistakesBody: "با سوپر برفی سوال‌هایی را که اشتباه جواب دادی دوباره تمرین می‌کنی تا دیگر اشتباه نکنی.",
+  lockJumpTitle: "امتحان پرش این هفته را دادی", lockJumpBody: "در برنامهٔ رایگان هفته‌ای ۱ امتحان پرش داری و هفتهٔ بعد (از شنبه) دوباره باز می‌شود. با سوپر برفی هر وقت بخواهی.",
+  lockCta: "سوپر برفی بگیر", lockLater: "بعداً", superOnly: "سوپر", claim: "بگیر", jumpWeekly: "رایگان: هفته‌ای ۱ امتحان پرش · سوپر: بی‌نهایت",
   region: "کشورت را انتخاب کن", regionAf: "افغانستان", regionIr: "ایران", irCurrency: "تومان", irOld: "قیمت قبلی", irSpecial: "تخفیف ویژه",
   cardTitle: "کارت به کارت", cardBody: "مبلغ را به این کارت واریز کنید:", cardBank: "پست بانک ایران", cardHolder: "به نام", copyCard: "کپی شماره کارت",
   receipt: "حتماً رسید واریز و ایمیل حساب برفی‌تان را به شمارهٔ واتس‌اپ زیر بفرستید تا سوپر برفی برای شما فعال شود.",
@@ -87,8 +93,8 @@ const fa: SuperText = {
 // ps: needs native review (all strings below)
 const ps: SuperText = {
   name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
-  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه"],
-  freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي"],
+  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه", "په تمرین کې د خپلو تېروتنو بیاکتنه", "بې‌حده د ټوپ ازموینې", "د سوپر ځانګړی شال، چوکاټ او رنګ"],
+  freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي", "د ټوپ ازموینه: اونۍ کې ۱ ځل"],
   price: (n) => `۳۰ ورځې ${n} افغانۍ`, priceTodo: "",
   currency: "افغانۍ", period: "د ۳۰ ورځو لپاره", cta: "همدا اوس سوپر برفي واخله", ribbon: "ځانګړې وړاندیز", perDay: (n) => `ورځې له ${n} افغانیو کم`,
   missionTitle: "ستا پېرود یوازې ګډون نه دی",
@@ -101,6 +107,9 @@ const ps: SuperText = {
   creditBody: "د سوپر برفي د پېرلو لپاره دې شمېرې ته د موبایل کرېډټ ولېږه. کله چې کرېډټ ورسېد، ستا په حساب کې سوپر برفي فعالوو.",
   warning: "مهم: د هر څه له لېږلو مخکې لومړی په واټس‌اپ کې پیغام راکړه. د برفي د حساب برېښنالیک راته ووایه چې دقیق درته ووایو څومره ولېږې.",
   whatsapp: "په واټس‌اپ پیغام", copy: "شمېره کاپي کړه", copied: "کاپي شوه", yourAccount: (e) => `ستا حساب: ${e}`,
+  lockMistakesTitle: "د تېروتنو بیاکتنه د سوپر لپاره ده", lockMistakesBody: "له سوپر برفي سره هغه پوښتنې بیا تمرینوې چې غلط دې ځواب کړې وې، چې بیا یې غلطې نه کړې.",
+  lockJumpTitle: "د دې اونۍ د ټوپ ازموینه دې ورکړه", lockJumpBody: "په وړیا پلان کې اونۍ کې ۱ د ټوپ ازموینه لرې او راتلونکې اونۍ (له شنبې) بیا خلاصېږي. له سوپر برفي سره هر وخت.",
+  lockCta: "سوپر برفي واخله", lockLater: "وروسته", superOnly: "سوپر", claim: "واخله", jumpWeekly: "وړیا: اونۍ کې ۱ د ټوپ ازموینه · سوپر: بې‌حده",
   region: "خپل هېواد وټاکه", regionAf: "افغانستان", regionIr: "ایران", irCurrency: "تومان", irOld: "پخوانۍ بیه", irSpecial: "ځانګړې تخفیف",
   cardTitle: "کارت ته کارت", cardBody: "پیسې دې کارت ته ولېږئ:", cardBank: "د ایران پست بانک", cardHolder: "په نوم", copyCard: "د کارت شمېره کاپي کړه",
   receipt: "حتماً د ورکړې رسید او د برفي د حساب برېښنالیک لاندې واټس‌اپ شمېرې ته ولېږئ چې سوپر برفي درته فعال شي.",
@@ -130,8 +139,8 @@ const ps: SuperText = {
 
 const en: SuperText = {
   name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
-  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages"],
-  freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours"],
+  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages", "Practise your mistakes", "Unlimited jump exams", "The Super scarf, frame and colour"],
+  freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours", "Jump exams: 1 a week"],
   price: (n) => `30 days, ${n} AFN`, priceTodo: "",
   currency: "AFN", period: "for 30 days", cta: "Get Barfi Super now", ribbon: "Special offer", perDay: (n) => `Less than ${n} AFN a day`,
   missionTitle: "More than a subscription",
@@ -144,6 +153,9 @@ const en: SuperText = {
   creditBody: "You can send mobile credit to this number to buy Barfi Super. When it arrives, we turn on Barfi Super for your account.",
   warning: "Important: message us on WhatsApp first, before sending anything. Tell us your Barfi account email and we'll tell you exactly how much to send.",
   whatsapp: "Message on WhatsApp", copy: "Copy number", copied: "Copied", yourAccount: (e) => `Your account: ${e}`,
+  lockMistakesTitle: "Mistakes practice is for Super", lockMistakesBody: "With Barfi Super you practise the questions you got wrong until you get them right.",
+  lockJumpTitle: "You've taken this week's jump exam", lockJumpBody: "The free plan has 1 jump exam a week; it opens again next week (from Saturday). With Barfi Super, whenever you like.",
+  lockCta: "Get Barfi Super", lockLater: "Later", superOnly: "Super", claim: "Take it", jumpWeekly: "Free: 1 jump exam a week · Super: unlimited",
   region: "Choose your country", regionAf: "Afghanistan", regionIr: "Iran", irCurrency: "toman", irOld: "Regular price", irSpecial: "Special discount",
   cardTitle: "Card to card", cardBody: "Transfer the amount to this card:", cardBank: "Post Bank of Iran", cardHolder: "Card holder", copyCard: "Copy card number",
   receipt: "Be sure to send the payment receipt and your Barfi account email to the WhatsApp number below, and we'll turn on Barfi Super for you.",

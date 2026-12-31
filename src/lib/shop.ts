@@ -13,6 +13,8 @@ export interface ShopItem {
   value?: string | number;
   /** Units one purchase gives (streak shields: 1 or 3). */
   qty?: number;
+  /** Only Barfi Super can take it (free of gems) and wear it while Super lasts (lib/superPerks.ts). */
+  superOnly?: boolean;
 }
 
 import { MAX_FREEZES } from "./streak";
@@ -45,12 +47,15 @@ export const SHOP: readonly ShopItem[] = [
   { id: "outfit-waistcoat", kind: "outfit", price: 150, icon: "star", value: "body" },
   { id: "outfit-chapan", kind: "outfit", price: 250, icon: "crown", value: "body" },
   { id: "outfit-kite", kind: "outfit", price: 200, icon: "flag", value: "held" },
+  // Barfi Super only: no gems, worn while Super lasts.
+  { id: "outfit-scarf-super", kind: "outfit", price: 0, icon: "sparkles", value: "neck", superOnly: true },
+  { id: "frame-super", kind: "frame", price: 0, icon: "sparkles", value: "super", superOnly: true },
 ];
 export const itemById = (id: string) => SHOP.find((x) => x.id === id);
 /** Accent themes: "barfi" is the default; the others unlock by level (lib/themes.ts), no longer sold here. */
-export const THEMES = ["barfi", "sunset", "night", "garden"] as const;
+export const THEMES = ["barfi", "sunset", "night", "garden", "super"] as const;
 export type Theme = (typeof THEMES)[number];
-export const FRAMES = ["none", "snow", "gold", "kabul", "rug"] as const;
+export const FRAMES = ["none", "snow", "gold", "kabul", "rug", "super"] as const;
 export type Frame = (typeof FRAMES)[number];
 export const BADGES = ["none", "buzkashi", "tulip", "lapis"] as const;
 export type Badge = (typeof BADGES)[number];
@@ -65,13 +70,14 @@ export const isShieldItem = (id: string) => itemById(id)?.kind === "freeze";
 /** Shields one purchase of `id` gives. */
 export const unitsOf = (id: string) => itemById(id)?.qty ?? 1;
 
-export interface Wallet { gems: number; freezes: number; energyRefills: number; owned: readonly string[] }
-export type BuyProblem = "unknown" | "gems" | "full" | "owned";
+export interface Wallet { gems: number; freezes: number; energyRefills: number; owned: readonly string[]; super?: boolean }
+export type BuyProblem = "unknown" | "gems" | "full" | "owned" | "super";
 
 export function buyProblem(w: Wallet, id: string): BuyProblem | null {
   const it = itemById(id);
   if (!it) return "unknown";
   if (isUniqueItem(id) && w.owned.includes(id)) return "owned";
+  if (it.superOnly && !w.super) return "super";
   if (it.kind === "freeze" && w.freezes + (it.qty ?? 1) > MAX_FREEZES) return "full";
   if (it.kind === "energy" && w.energyRefills >= MAX_ENERGY_REFILLS) return "full";
   if (w.gems < it.price) return "gems";

@@ -25,6 +25,7 @@
 :root[data-accent="sunset"] { --green: #e0663d; --green-d: #b84a25; --gold: #d6457a; --gold-d: #a8325e; --blue: #ef8a3c; --blue-d: #c0631c; }
 :root[data-accent="night"] { --green: #6b4fc2; --green-d: #4f379a; --gold: #3d6fd8; --gold-d: #2c52a8; --blue: #8a6fe0; --blue-d: #6a50c0; }
 :root[data-accent="garden"] { --green: #3e9a4a; --green-d: #2c7536; --gold: #b38a14; --gold-d: #8c6c0c; --blue: #3c9a55; --blue-d: #2a7a40; }
+:root[data-accent="super"] { --green: #2c4f86; --green-d: #172a4d; --gold: #e0a526; --gold-d: #b07d0c; --blue: #3b6fb6; --blue-d: #1d3a6b; }
 :root[data-accent]:not([data-accent="barfi"]) { --green-l: color-mix(in srgb, var(--green) 14%, var(--card)); --blue-l: color-mix(in srgb, var(--blue) 14%, var(--card)); }
 .profile-hero { background: linear-gradient(135deg, var(--green), var(--gold)); }
 
@@ -345,6 +346,7 @@ button.stat:hover { background: var(--soft); }
 .th-garden span { background: linear-gradient(135deg, #3e9a4a, #b38a14); }
 .reminder-card p { margin: 0 0 .75rem; color: var(--muted); line-height: 1.8; font-size: var(--fs-sm); }
 .avatar-edit.frame-snow { box-shadow: 0 0 0 4px #bfe6ff, 0 0 0 8px #6fb6e6, 0 0 18px rgba(111,182,230,.8); }
+.avatar-edit.frame-super { box-shadow: 0 0 0 3px #ffd56b, 0 0 0 7px #1d3a6b, 0 0 0 9px #ffc44d, 0 0 24px rgba(79, 147, 219, .8); animation: glow-pulse 2.4s ease-in-out infinite; }
 .avatar-edit.frame-gold { box-shadow: 0 0 0 4px #ffe58a, 0 0 0 8px #e0a526, 0 0 22px rgba(255,211,77,.9); animation: glow-pulse 2.4s ease-in-out infinite; }
 
 /* calendar & weekly chart */
@@ -381,6 +383,7 @@ button.stat:hover { background: var(--soft); }
 .shop-item.equipped { border-color: var(--green); }
 .shop-ic { width: 54px; height: 54px; flex: none; display: grid; place-items: center; font-size: var(--fs-2xl); border-radius: 16px; background: var(--soft); }
 .shop-ic.th-sunset { background: linear-gradient(135deg, #e0663d, #d6457a); }
+.th-super span, .shop-ic.th-super { background: linear-gradient(135deg, #172a4d, #3b6fb6 55%, #ffc44d); }
 .shop-ic.th-night { background: linear-gradient(135deg, #6b4fc2, #3d6fd8); }
 .shop-ic.th-garden { background: linear-gradient(135deg, #3e9a4a, #b38a14); }
 .shop-text { flex: 1; min-width: 0; display: grid; gap: .1rem; }
@@ -961,3 +964,16 @@ circle.trace-ink { fill: var(--orange); stroke: none; }
 /* Cursive handwriting (English sub-course): a joined word is traced in a wide box on the four lines of a cursive page. */
 .trace-box.word { width: min(100%, 34rem); }
 .trace-case.word { font-family: ui-serif, Georgia, serif; font-style: italic; text-transform: none; }
+
+/* Super-only perks (components/SuperLock.tsx): the chip on a locked perk and the lock sheet's badge. */
+.super-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 900;
+  color: #4a2c00; background: linear-gradient(90deg, #ffb31a, #ffd56b); white-space: nowrap; }
+.super-chip .art-lead { width: 14px; height: 14px; }
+.practice-card.super-locked { opacity: .85; }
+.practice-card.super-locked .super-chip { margin-inline-start: auto; align-self: center; }
+.super-lock-ic { position: relative; display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto; border-radius: 26px;
+  background: radial-gradient(120% 120% at 30% 20%, #3b6fb6, #172a4d); box-shadow: 0 10px 24px rgba(23, 42, 77, .35); }
+.super-lock-ic > :first-child { width: 46px; height: 46px; }
+.super-lock-ic svg:last-child { position: absolute; bottom: -6px; inset-inline-end: -6px; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: #ffc44d; color: #4a2c00; }
+.jump-quota { display: block; margin-top: 4px; font-size: .78rem; font-weight: 700; color: var(--gold-d, #b07d0c); }
+.shop-item .super-chip { margin-top: 4px; }

@@ -17,7 +17,7 @@ import {
 export type OutfitSlot = "head" | "eyes" | "neck" | "body" | "held";
 /** The accessory ids the 3D Barfi can wear, by slot (unknown ids are ignored). */
 export const OUTFIT_3D: Record<string, OutfitSlot> = {
-  pakol: "head", karakul: "head", "glasses-round": "eyes", "scarf-red": "neck", "scarf-atlas": "neck",
+  pakol: "head", karakul: "head", "glasses-round": "eyes", "scarf-red": "neck", "scarf-atlas": "neck", "scarf-super": "neck",
   waistcoat: "body", chapan: "body", kite: "held",
 };
 
@@ -229,7 +229,9 @@ function painter(body: SkinnedMesh, neck: string | undefined, garment: Garment |
       if (isTeal(r, g, b)) {
         if (!neck) continue;
         const px = p % c.width, py = (p / c.width) | 0;
-        const [tr, tg, tb] = neck === "scarf-red" ? [205, 38, 48] : atlas[Math.floor((px + py * 0.6) / 9) % atlas.length];
+        const [tr, tg, tb] = neck === "scarf-red" ? [205, 38, 48]
+          : neck === "scarf-super" ? (Math.floor((py + px * 0.25) / 7) % 4 === 0 ? [255, 196, 77] : [29, 58, 107])
+          : atlas[Math.floor((px + py * 0.6) / 9) % atlas.length];
         const k = Math.min(1.3, Math.max(r, g, b) / 255 / 0.5);
         d[i] = Math.min(255, tr * k); d[i + 1] = Math.min(255, tg * k); d[i + 2] = Math.min(255, tb * k);
         continue;

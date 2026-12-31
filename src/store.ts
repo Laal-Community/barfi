@@ -190,6 +190,8 @@ interface Actions {
   buy(id: string, purchaseId?: string): BuyProblem | null;
   /** Put an owned outfit item on Barfi (replacing the item in its slot) or take it off. */
   wear(id: string, on: boolean): void;
+  /** Takes off the Super-only looks (scarf, frame, colour) when Super is not active; they stay owned. */
+  stripSuper(): void;
   /** Give back the streak that just broke (after the two repair questions). False when no repair is possible. */
   repairStreak(): boolean;
   /** The shield sheet for `day` was shown. */
@@ -516,7 +518,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const pid = purchaseId ?? newPurchaseId();
       // The same purchase again (a double tap, a retried call): it already happened, charge nothing.
       if ((s.purchases ?? []).some((p) => p.id === pid)) return null;
-      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [] }, id);
+      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [], super: plusOf(s) }, id);
       if (problem) return problem;
       const it = itemById(id)!;
       const qty = it.qty ?? 1;
@@ -538,6 +540,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     wear(id, on) {
       const s = get();
+      if (on && itemById(id)?.superOnly && !plusOf(s)) return;
       const outfit = wearOutfit(s.outfit ?? [], id, s.owned ?? [], on);
       if (outfit.join() !== (s.outfit ?? []).join()) set({ outfit, ...touch() });
     },
@@ -587,10 +590,19 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       // Themes open by level since v0.10.0 (lib/themes.ts), not only by purchase.
       const themeOpen = (v: string) => owns("theme", v) || (v in THEME_LEVELS && themeUnlocked(v as Theme, levelOf(s.xp ?? 0).level, s.owned ?? []));
       const next = { ...s.equipped };
-      if (p.theme && themeOpen(p.theme)) next.theme = p.theme;
-      if (p.frame && owns("frame", p.frame)) next.frame = p.frame;
+      const sup = plusOf(s);
+      if (p.theme && (p.theme === "super" ? sup : themeOpen(p.theme))) next.theme = p.theme;
+      if (p.frame && owns("frame", p.frame) && (p.frame !== "super" || sup)) next.frame = p.frame;
       if (p.badge && owns("badge", p.badge)) next.badge = p.badge;
       set({ equipped: next, ...touch() });
+    },
+    stripSuper() {
+      const s = get();
+      if (plusOf(s)) return;
+      const outfit = (s.outfit ?? []).filter((id) => !itemById(id)?.superOnly);
+      const eq = s.equipped;
+      const equipped = { ...eq, theme: eq.theme === "super" ? "barfi" as Theme : eq.theme, frame: eq.frame === "super" ? "none" as Frame : eq.frame };
+      if (outfit.length !== (s.outfit ?? []).length || equipped.theme !== eq.theme || equipped.frame !== eq.frame) set({ outfit, equipped, ...touch() });
     },
     checkAchievements: (silent = false) => unlock(silent),
     applyProgress: (p) => set(syncedOf(p)),

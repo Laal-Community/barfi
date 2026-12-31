@@ -13,7 +13,7 @@ beforeEach(() => { st().reset(); useStore.setState({ gems: { earned: 0, spent: 0
 describe("catalog", () => {
   it("has unique ids, positive prices, and a cheaper shield bundle", () => {
     expect(new Set(SHOP.map((x) => x.id)).size).toBe(SHOP.length);
-    for (const it of SHOP) expect(it.price).toBeGreaterThan(0);
+    for (const it of SHOP) expect(it.price).toBeGreaterThan(it.superOnly ? -1 : 0); // Super looks cost no gems
     const one = itemById("freeze")!, three = itemById("freeze-3")!;
     expect(three.qty).toBe(3);
     expect(three.price).toBeLessThan(one.price * 3);

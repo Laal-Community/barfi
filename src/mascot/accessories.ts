@@ -51,6 +51,11 @@ export const ACCESSORIES: Accessory[] = [
     svg: scarf("#d6407e", "#a92f62", `<path d="M76 136 l5 -7 l5 7 M96 141 l5 -7 l5 7 M116 138 l5 -7 l5 7" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 140 v-5 M106 143 v-5 M126 138 v-5" stroke="#3b7fc4" stroke-width="3" stroke-linecap="round"/>`),
   },
   {
+    // Barfi Super only: night blue with gold bands and a gold star on the knot.
+    id: "scarf-super", slot: "neck", name: { fa: "شال سوپر", ps: "د سوپر شال" },
+    svg: scarf("#1d3a6b", "#14294d", `<path d="M70 134 C86 145 114 145 130 134" fill="none" stroke="#ffc44d" stroke-width="3" stroke-linecap="round"/><path d="M106 152 L118 153 M104 162 L117 163" stroke="#ffc44d" stroke-width="2.6" stroke-linecap="round"/><path d="M119 133 l2.4 5 5.4 .6 -4 3.7 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.7 5.4 -.6 Z" fill="#ffd56b" stroke="#c98400" stroke-width="1.2" stroke-linejoin="round"/>`),
+  },
+  {
     // The rolled wool cap of the mountains, sitting between the ears.
     id: "pakol", slot: "head", name: { fa: "پکول", ps: "پکول" },
     svg: `<path d="M66 44 C64 26 80 18 100 18 C120 18 136 26 134 44 C120 40 80 40 66 44 Z" fill="#b89a74" ${line}/>

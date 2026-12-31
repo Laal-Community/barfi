@@ -1,3 +1,4 @@
+import { JumpQuota } from "../components/SuperLock";
 import { SuperInviteBanner } from "../components/SuperInvite";
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Live3D, StillArt } from "../three/Live3D";
@@ -399,7 +400,7 @@ function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Cour
                 <button key={r} className="btn" onClick={() => setTrack(course.id, course.sections[r].id)}>{course.sections[r].title}</button>
               ))}
               <div><button className="btn primary jump-btn" onClick={() => onStart(`${JUMP_PREFIX}${sec.id}`)}>{t.jumpHere}</button></div>
-              <small className="jump-hint">{t.jumpHint}</small>
+              <small className="jump-hint">{t.jumpHint}</small><JumpQuota />
             </div>
           </section>
         );
@@ -410,7 +411,7 @@ function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Cour
               {firstLocked && <p><strong>{t.jumpQ}</strong> {t.sectionLocked}</p>}
               <small>{t.chaptersN(fd(sec.units.length))} · {t.lessonsN(fd(sec.units.reduce((n, u) => n + course.units[u].lessons.length, 0)))}</small>
               <button className={`btn ${firstLocked ? "primary" : ""} jump-btn`} onClick={() => onStart(`${JUMP_PREFIX}${sec.id}`)}>{t.jumpHere}</button>
-              {firstLocked && <small className="jump-hint">{t.jumpHint}</small>}
+              {firstLocked && <><small className="jump-hint">{t.jumpHint}</small><JumpQuota /></>}
             </div>
           </section>
         );
@@ -473,7 +474,7 @@ function PathView({ course, onStart, onQuests, onStreak, onIde }: { course: Cour
               <div className="jump-card end">
                 <p><strong>{t.jumpQ}</strong> {t.jumpEnd}</p>
                 <button className="btn jump-btn" onClick={() => onStart(`${JUMP_PREFIX}${next.id}`)}>{t.jumpHere}</button>
-                <small className="jump-hint">{t.jumpHint}</small>
+                <small className="jump-hint">{t.jumpHint}</small><JumpQuota />
               </div>
             )}
           </section>
