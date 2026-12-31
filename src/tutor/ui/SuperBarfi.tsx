@@ -16,7 +16,7 @@ import { LEVELS } from "../../../api/_lib/tutor/contract";
 import type { Level } from "../types";
 import { useSuperText, type SuperText } from "../../i18n/superPlan";
 import { useCloud } from "../../lib/supabase";
-import { fetchTutorPlan, callMinutes, useTutorPlan } from "../plan";
+import { fetchTutorPlan, callMinutes, useTutorPlan, counted } from "../plan";
 import { fd } from "../../lib/text";
 import { SuperInviteBanner } from "../../components/SuperInvite";
 import "./tutor.css";
@@ -88,7 +88,9 @@ function TutorHome({ tutor, tt, st, premium, signedIn, onBuySuper }: { tutor: Re
   const superBusy = isErr && view.notice === "busy" && quota?.plan === "super";
   const problem = limit ? null : superBusy ? st.superBusy : isErr && view.notice === "sign-in" ? st.signIn
     : isErr && view.notice! in tt.problems ? tt.problems[view.notice as keyof typeof tt.problems] : null;
-  const freeLeft = quota?.plan === "free" ? quota.remaining : null;
+  const freeLeft = counted(quota) ? quota.remaining : null;
+  const plusPlan = quota?.plan === "plus";
+  const limitTitle = plusPlan ? st.plusCallLimitTitle : st.callLimitTitle, limitBody = plusPlan ? st.plusCallLimitBody : st.callLimitBody;
   const unconfigured = view.caps.configured === false;
   return (
     <div className="tutor-home" data-testid="tutor-screen" data-phase={view.phase}>
@@ -115,7 +117,7 @@ function TutorHome({ tutor, tt, st, premium, signedIn, onBuySuper }: { tutor: Re
             <button key={l} type="button" data-testid={`tutor-level-${l}`} className={`th-level ${level === l ? "on" : ""}`} aria-pressed={level === l} onClick={() => setLevel(l)}>{tt.levels[l]}</button>
           ))}
         </fieldset>
-        {limit && <SuperUpsell title={st.callLimitTitle} body={st.callLimitBody} st={st} onBuySuper={onBuySuper} testId="tutor-limit" />}
+        {limit && <SuperUpsell title={limitTitle} body={limitBody} st={st} onBuySuper={onBuySuper} testId="tutor-limit" />}
         {!signedIn && !problem && <p className="tutor-notice" role="status" data-testid="tutor-sign-in">{st.signIn}</p>}
         {problem && <p className="tutor-notice" role="alert" data-testid={view.notice === "offline" ? "tutor-offline" : view.notice === "unconfigured" ? "tutor-unconfigured" : "tutor-error"}>{problem}</p>}
         {unconfigured && !problem && <p className="tutor-notice" role="status" data-testid="tutor-unconfigured">{tt.problems.unconfigured}</p>}
@@ -125,8 +127,8 @@ function TutorHome({ tutor, tt, st, premium, signedIn, onBuySuper }: { tutor: Re
           </button>
         )}
         {freeLeft !== null && !limit && (freeLeft > 0
-          ? <p className="th-free muted" data-testid="tutor-free-left">{st.callsLeft(fd(freeLeft))}</p>
-          : <SuperUpsell title={st.callLimitTitle} body={st.callLimitBody} st={st} onBuySuper={onBuySuper} testId="tutor-limit" />)}
+          ? <p className="th-free muted" data-testid="tutor-free-left">{(plusPlan ? st.plusCallsLeft : st.callsLeft)(fd(freeLeft))}</p>
+          : <SuperUpsell title={limitTitle} body={limitBody} st={st} onBuySuper={onBuySuper} testId="tutor-limit" />)}
         <p className="th-privacy"><TIcon name="lock" />{tt.privacy} {native ? tt.privacyAndroid : tt.privacyWeb}</p>
         {view.caps.stt === false && <p className="th-privacy">{tt.noStt}</p>}
       </section>

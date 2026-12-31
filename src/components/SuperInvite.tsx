@@ -2,6 +2,8 @@
 // only; friends get the normal 200 gems), with progress, the Super link, copy and share, and the note that normal invite
 // links don't count. On the home screen (variant "home", can be put away for a week) and in the invite section and
 // invite sheet (variant "section"). After the 3rd friend it shows the "Super unlocked" state instead.
+// Never shown to a learner who has Barfi Super right now (owner, Dec 31 2026): no banner, no unlocked card, no note
+// about the Super link. Barfi Plus and free learners still see it.
 // Rules: share/certRules.ts. Server: public.invite_status (supabase/migrations/0024_certificates_and_pro_invites.sql).
 import { useEffect, useState } from "react";
 import { Art } from "./ui";
@@ -11,6 +13,7 @@ import { copyText, shareLink } from "../lib/shareLink";
 import { useInviteStatus, loadInviteStatus, superInviteLink, type InviteStatus } from "../lib/inviteStatus";
 import { superProgress, certInviteProgress } from "../share/certRules";
 import { usePIT, longDay, type SuperInviteText } from "../i18n/superInvite";
+import { useIsSuper } from "../lib/superPlan";
 import "../superInvite.css";
 
 const SNOOZE = "barfi-super-invite-banner-snooze";
@@ -96,7 +99,8 @@ export function SuperInviteBanner({ variant = "home" }: { variant?: "home" | "se
   const t = usePIT();
   const { signedIn, backend, status } = useInviteStatusLive();
   const [, setTick] = useState(0);
-  if (!signedIn || backend === "missing" || !status) return null;
+  const isSuper = useIsSuper();
+  if (isSuper || !signedIn || backend === "missing" || !status) return null;
   if (variant === "home") {
     if (status.superClaimed) {
       if (readNum(UNLOCKED_SEEN)) return null;
@@ -112,10 +116,11 @@ export function SuperInviteBanner({ variant = "home" }: { variant?: "home" | "se
 export function NormalInviteNote() {
   const t = usePIT();
   const { status } = useInviteStatusLive();
+  const isSuper = useIsSuper();
   const c = certInviteProgress(status?.invites ?? 0);
   return (
     <div className="pi-normal-note">
-      <p>{t.normalNote}</p>
+      {!isSuper && <p data-testid="normal-invite-note">{t.normalNote}</p>}
       {status && <p className="pi-gate"><Art name="lock" className="art-lead" />{t.certGate(c.have, c.need)}</p>}
     </div>
   );

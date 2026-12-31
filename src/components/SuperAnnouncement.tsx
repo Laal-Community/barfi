@@ -1,6 +1,7 @@
 // The Super invite as a floating "important announcement": the same message as the Super invite banner (3 friends with
 // your Super link = one free month of Super Barfi for you, the inviter; normal invite links don't count; progress; copy
 // and share the Super link), in a sheet over the home screen with a backdrop.
+// Never for a learner who has Barfi Super right now (owner, Dec 31 2026); Barfi Plus and free learners see it.
 // When: on the 1st app opening counted for this account on this device (new learners after onboarding, and learners
 // who already had the app the first time they open this version), then on every 3rd opening after it (1, 4, 7, …).
 // × and "Later" close it for this opening only. Never once the free Super month was given, never while the server
@@ -17,6 +18,7 @@ import { useInviteStatusLive, Slots, SuperCodeLink } from "./SuperInvite";
 import { lastKnownBackend, type InviteStatus } from "../lib/inviteStatus";
 import { superProgress } from "../share/certRules";
 import { usePIT, type SuperInviteText } from "../i18n/superInvite";
+import { useIsSuper } from "../lib/superPlan";
 import "../superInvite.css";
 
 export const OPENS_KEY = "barfi-app-opens";
@@ -58,6 +60,7 @@ export function SuperAnnouncement({ home }: { home: boolean }) {
   const user = useCloud((c) => c.user);
   const guest = useGuest((g) => g.guest);
   const live = useInviteStatusLive();
+  const isSuper = useIsSuper();
   const who = user?.id ?? (guest ? "guest" : null);
   const [due, setDue] = useState<Record<string, boolean>>({});
   const [closed, setClosed] = useState<Record<string, boolean>>({});
@@ -67,7 +70,7 @@ export function SuperAnnouncement({ home }: { home: boolean }) {
   // Count this opening for whoever is using the app (a guest who signs in is counted again as that account).
   useEffect(() => { if (who && !(who in due)) setDue((d) => ({ ...d, [who]: dueOnOpen(countOpen(who)) })); }, [who]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const allowed = cloudEnabled && !!who && !!due[who] && !closed[who] && home
+  const allowed = cloudEnabled && !isSuper && !!who && !!due[who] && !closed[who] && home
     && announcementAllowed({ signedIn: !!user, backend: live.backend, status: live.status, guestBackend: lastKnownBackend() });
 
   // A moment after the home screen settles, and only when no other dialog (install, reminders, streak) is open.
