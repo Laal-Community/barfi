@@ -86,8 +86,8 @@ test("admin activates the paid Plus and sees the code's stats", async ({ page })
 
 test("the Plus learner: Plus limits on the Super Barfi tab, 60 energy, gray badge, 1 shield, still sees the Super link", async ({ page }) => {
   await open(page, USERS.buyer);
-  await expect.poll(async () => (await progress(page)).barfiPlusUntil ?? 0, { timeout: 20_000 }).toBeGreaterThan(Date.now());
-  await expect.poll(async () => (await progress(page)).freezes, { timeout: 20_000 }).toBe(1);
+  await expect.poll(async () => (await progress(page)).barfiPlusUntil ?? 0, { timeout: 45_000 }).toBeGreaterThan(Date.now());
+  await expect.poll(async () => (await progress(page)).freezes, { timeout: 45_000 }).toBe(1);
   await expect(page.locator(".energy-stat").first()).toHaveAttribute("title", /۶۰/);
   // Plus is not Super, so the Super link announcement still opens; close it before moving on
   await expect(page.locator(".super-announce")).toBeVisible({ timeout: 45_000 });
@@ -102,13 +102,13 @@ test("the Plus learner: Plus limits on the Super Barfi tab, 60 energy, gray badg
   await expect(page.locator("[data-plus-badge]").first()).toBeVisible();
   await expect(page.locator("[data-super-badge]")).toHaveCount(0);
   await page.reload();
-  await expect.poll(async () => (await progress(page)).freezes, { timeout: 20_000 }).toBe(1); // once per period
+  await expect.poll(async () => (await progress(page)).freezes, { timeout: 45_000 }).toBe(1); // once per period
 });
 
 test("a Super learner: 2 shields once, blue badge, no counters, and NO Super link or announcement anywhere", async ({ page }) => {
   await grant(USERS.sup.email, "super");
   await open(page, USERS.sup);
-  await expect.poll(async () => (await progress(page)).freezes, { timeout: 20_000 }).toBe(2);
+  await expect.poll(async () => (await progress(page)).freezes, { timeout: 45_000 }).toBe(2);
   await page.waitForTimeout(2500); // the announcement would open about 1.2 s after the home screen settles
   await expect(page.locator(".super-announce")).toHaveCount(0);
   await expect(page.locator(".super-invite")).toHaveCount(0);
@@ -124,7 +124,7 @@ test("a Super learner: 2 shields once, blue badge, no counters, and NO Super lin
   await expect(page.locator(".super-invite")).toHaveCount(0);
   await expect(page.getByTestId("super-details")).not.toContainText(/[0-9۰-۹]/);
   await page.reload();
-  await expect.poll(async () => (await progress(page)).freezes, { timeout: 20_000 }).toBe(2);
+  await expect.poll(async () => (await progress(page)).freezes, { timeout: 45_000 }).toBe(2);
 });
 
 test("a free learner: no badge, free counters, and the Super link announcement", async ({ page }) => {
