@@ -30,7 +30,7 @@ import { useStudyClock } from "./lib/studyTracker";
 import { initAnalytics, trackScreen } from "./lib/analytics";
 import { SuperLockSheet, type SuperLockKind } from "./components/SuperLock";
 import { canJump, logJump, readJumpLog } from "./lib/superPerks";
-import { isSuper } from "./lib/superPlan";
+import { hasPerks } from "./lib/superPlan";
 import { JUMP_PREFIX } from "./lib/path";
 import { today } from "./lib/text";
 import type { PracticeMode } from "./lib/practice";
@@ -177,13 +177,13 @@ export default function App() {
   const startItem = (id: string) => {
     if (id.startsWith(JUMP_PREFIX)) {
       const d = today();
-      if (!canJump(readJumpLog(), d, isSuper())) { setLock("jump"); return; }
-      if (!isSuper()) logJump(d);
+      if (!canJump(readJumpLog(), d, hasPerks())) { setLock("jump"); return; }
+      if (!hasPerks()) logJump(d);
     }
     setActive({ type: "path", itemId: id });
   };
   const startPractice = (mode: PracticeMode) => {
-    if (mode === "mistakes" && !isSuper()) { setLock("mistakes"); return; }
+    if (mode === "mistakes" && !hasPerks()) { setLock("mistakes"); return; }
     setActive({ type: "practice", mode });
   };
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={startItem} onPractice={startPractice}

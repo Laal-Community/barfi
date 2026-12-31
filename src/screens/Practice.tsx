@@ -13,7 +13,7 @@ import { Barfi } from "../mascot";
 import { PRON_TEXT } from "../lib/pronunciation";
 import { GoetheList } from "../components/Goethe";
 import { goetheExam, goetheItems, goetheLevels, hasPracticeExams } from "../lib/goethe";
-import { useIsSuper } from "../lib/superPlan";
+import { useHasPerks } from "../lib/superPlan";
 import { SuperChip } from "../components/SuperLock";
 import "./pronunciation.css";
 
@@ -27,7 +27,7 @@ export default function Practice({ onPractice, onStart }: { onPractice(m: Practi
 
 function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: PracticeMode): void; onStart(id: string): void }) {
   const t = useT(), s = useStore();
-  const sup = useIsSuper();
+  const sup = useHasPerks(); // Super and Barfi Plus
   const [pron, setPron] = useState(false);
   const opts = { speech: canSpeak(), speaking: canRecognize() };
   const counts = useMemo(() => practiceCounts(course, s, today(), opts), [course, s.completed, s.srs, s.mistakes]); // eslint-disable-line react-hooks/exhaustive-deps

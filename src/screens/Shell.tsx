@@ -3,7 +3,7 @@ import { SuperInviteBanner } from "../components/SuperInvite";
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Live3D, StillArt } from "../three/Live3D";
 import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf, energyOf, plusOf } from "../store";
-import { MAX_ENERGY, msToNext, formatCountdown } from "../lib/energy";
+import { maxEnergy, msToNext, formatCountdown } from "../lib/energy";
 import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName, Art } from "../components/ui";
 import { fd, today } from "../lib/text";
 import { freezeCovering } from "../lib/streak";
@@ -222,12 +222,12 @@ function EnergyStat({ go }: { go(v: View): void }) {
   const [now, setNow] = useState(() => clockNow());
   const value = energyOf({ energy: stored }, now);
   useEffect(() => {
-    if (plus || value >= MAX_ENERGY) return;
+    if (plus || value >= maxEnergy()) return;
     const id = setInterval(() => setNow(clockNow()), 1000);
     return () => clearInterval(id);
   }, [plus, value]);
-  const next = !plus && value < MAX_ENERGY ? formatCountdown(msToNext(stored, now)) : "";
-  const title = plus ? `${t.plusName} · ${t.plusUnlimited}` : next ? `${t.energyLabel} ${fd(value)}/${fd(MAX_ENERGY)} · ${t.nextEnergyIn(fd(next))}` : t.energyFull;
+  const next = !plus && value < maxEnergy() ? formatCountdown(msToNext(stored, now)) : "";
+  const title = plus ? `${t.plusName} · ${t.plusUnlimited}` : next ? `${t.energyLabel} ${fd(value)}/${fd(maxEnergy())} · ${t.nextEnergyIn(fd(next))}` : t.energyFull;
   return (
     <button className={`stat energy-stat ${plus ? "plus" : value === 0 ? "empty" : ""}`} onClick={() => go("shop")} title={title}>
       <Icon name="bolt" /><span className="sr-only">{t.energyLabel}: </span>

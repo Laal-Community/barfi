@@ -6,15 +6,18 @@
 //   verify webhook  POST {base}/api/v1/hesab/webhooks/verify-signature { signature, timestamp }
 // The browser return is never proof of payment; only a webhook verified by HesabPay credits anything.
 
-export type ProductId = "gems100" | "plus30";
+export type ProductId = "gems100" | "plus30" | "bplus30";
 export interface Product { id: ProductId; name: string; price: number; gems: number; plusDays: number }
 
 /** Prices in AFN. Change here and in supabase/migrations (fulfill_purchase) together. */
 export const PRODUCTS: Record<ProductId, Product> = {
   gems100: { id: "gems100", name: "Barfi: 100 gems", price: 60, gems: 100, plusDays: 0 },
   plus30: { id: "plus30", name: "Barfi Super: unlimited energy for 30 days", price: 99, gems: 0, plusDays: 30 },
+  bplus30: { id: "bplus30", name: "Barfi Plus for 30 days", price: 49, gems: 0, plusDays: 30 },
 };
-export const isProduct = (x: unknown): x is ProductId => x === "gems100" || x === "plus30";
+/** The plan a product buys (for discount codes), or null. */
+export const planOfProduct = (p: ProductId): "super" | "plus" | null => (p === "plus30" ? "super" : p === "bplus30" ? "plus" : null);
+export const isProduct = (x: unknown): x is ProductId => x === "gems100" || x === "plus30" || x === "bplus30";
 
 /** Barfi's Supabase project (public, the same URL as .env.production); SUPABASE_URL overrides it. */
 const DEFAULT_SUPABASE_URL = "https://nrtferunhimpklnshqtk.supabase.co";

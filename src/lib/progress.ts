@@ -2,7 +2,7 @@
 // Loaded on demand: it pulls in Zod, which the rest of the app does not need at start-up.
 import { z } from "zod";
 import { GOALS, syncedOf, migrateHearts, type SyncedProgress } from "../store";
-import { ENERGY_BONUS_CAP, MAX_ENERGY } from "./energy";
+import { MAX_STORED_ENERGY, MAX_ENERGY } from "./energy";
 import { MAX_MISTAKES } from "./mistakes";
 import { MAX_FREEZES } from "./streak";
 import { THEMES, FRAMES, BADGES, isShieldItem, isUniqueItem, wearOutfit } from "./shop";
@@ -61,7 +61,7 @@ export const ProgressSchema = z.object({
   owned: ids.catch([]).default([]),
   energyRefills: z.object({ bought: count, used: count }).catch({ bought: 0, used: 0 }).default({ bought: 0, used: 0 }),
   // A copy with no energy (written before energy existed) gets full energy at time 0, so any copy that has real energy wins a merge.
-  energy: z.object({ value: z.number().finite().min(0).max(ENERGY_BONUS_CAP).transform(Math.floor), at: count })
+  energy: z.object({ value: z.number().finite().min(0).max(MAX_STORED_ENERGY).transform(Math.floor), at: count })
     .catch({ value: MAX_ENERGY, at: 0 }).default({ value: MAX_ENERGY, at: 0 }),
   equipped: z.object({ theme: z.enum(THEMES).catch("barfi"), frame: z.enum(FRAMES).catch("none"), badge: z.enum(BADGES).catch("none").default("none") })
     .catch({ theme: "barfi", frame: "none", badge: "none" }).default({ theme: "barfi", frame: "none", badge: "none" }),

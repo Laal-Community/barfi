@@ -1,7 +1,7 @@
 // The share sheet for a milestone: a preview of the Stories card (or the certificate), and Share / Save / Close.
 // Shown once per milestone after a lesson (see LessonComplete) and any time from the badges page (ShareGallery).
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { useStore } from "../store";
+import { useStore, perksOf } from "../store";
 import { useLang } from "../components/ui";
 import { getOutline, COURSE_IDS } from "../content";
 import type { CourseId, Lang } from "../content/schema";
@@ -21,7 +21,6 @@ import { useBuddies, loadMyCode } from "../lib/buddies";
 import "../superInvite.css";
 import { ensureCertVerified } from "./verify";
 import { prettyVerifyId, verifyUrl, normVerifyId, VERIFY_SITE } from "../lib/certVerify";
-import { isSuperState } from "../lib/superPlan";
 import { isNative } from "../lib/platform";
 import "./share.css";
 
@@ -56,7 +55,7 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
   const cert = moment.kind === "track";
   const record = useMemo(() => (cert ? certFor(moment.track, today()) : null), [cert, moment]);
   const [name, setName] = useState(() => (record?.name ?? profileName).trim());
-  const isSuper = useStore((s) => isSuperState(s));
+  const isSuper = useStore((s) => perksOf(s)); // Super and Barfi Plus share certificate perks
   // The certificate's public verification id (lib/certVerify.ts): remembered on the device, or registered now.
   const [verifyId, setVerifyId] = useState<string | null>(() => (record?.verify ?? readShare().certs[moment.kind === "track" ? moment.track : ""]?.verify) || null);
   const verifyFor = async (n: string) => {

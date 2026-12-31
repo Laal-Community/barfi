@@ -6,7 +6,7 @@ import { CHAT_PLACEHOLDER, type TutorText } from "../../i18n/tutor";
 import { askBarfi, clearChat, formatReply, loadChat, saveChat, MAX_CHAT_INPUT, type ChatLang, type ChatMsg, type ChatResult } from "../chat";
 import { TIcon } from "./icons";
 import { superText, type SuperText } from "../../i18n/superPlan";
-import { useTutorPlan } from "../plan";
+import { useTutorPlan, counted } from "../plan";
 import { Art } from "../../components/ui";
 
 const CHAT_LANGS: ChatLang[] = ["fa", "ps", "en"];
@@ -29,7 +29,8 @@ export interface TextBarfiProps {
 
 export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiLang), onBuySuper = () => {}, ask = askBarfi }: TextBarfiProps) {
   const quota = useTutorPlan((p) => p.chat);
-  const freeLeft = quota?.plan === "free" ? quota.remaining : null;
+  const freeLeft = counted(quota) ? quota.remaining : null;
+  const plusPlan = quota?.plan === "plus";
   const [limited, setLimited] = useState(false);
   const [msgs, setMsgs] = useState<ChatMsg[]>(loadChat);
   const [draft, setDraft] = useState("");
@@ -100,8 +101,8 @@ export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiL
         )}
         {(limited || freeLeft === 0) && (
           <div className="super-upsell card" role="alert" data-testid="chat-limit">
-            <strong><Art name="sparkles" className="art-lead" />{st.chatLimitTitle}</strong>
-            <p>{st.chatLimitBody}</p>
+            <strong><Art name="sparkles" className="art-lead" />{plusPlan ? st.plusChatLimitTitle : st.chatLimitTitle}</strong>
+            <p>{plusPlan ? st.plusChatLimitBody : st.chatLimitBody}</p>
             <button type="button" className="btn primary wide" data-testid="get-super" onClick={onBuySuper}>{st.getSuper}</button>
           </div>
         )}
@@ -113,7 +114,7 @@ export function TextBarfi({ tt, uiLang, chatLang, onChatLang, st = superText(uiL
           onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} aria-invalid={tooLong} />
         <button type="button" className="tb-send" data-testid="chat-send" disabled={!draft.trim() || pending || tooLong || freeLeft === 0} onClick={send} aria-label={tt.chatSend} title={tt.chatSend}><TIcon name="send" /></button>
       </div>
-      {freeLeft !== null && freeLeft > 0 && <p className="tb-hint th-free" data-testid="chat-free-left">{st.msgsLeft(toLocalDigits(freeLeft, uiLang))}</p>}
+      {freeLeft !== null && freeLeft > 0 && <p className="tb-hint th-free" data-testid="chat-free-left">{(plusPlan ? st.plusMsgsLeft : st.msgsLeft)(toLocalDigits(freeLeft, uiLang))}</p>}
       {tooLong && <p className="tb-hint" role="status">{tt.chatTooLong(toLocalDigits(MAX_CHAT_INPUT, uiLang))}</p>}
       <p className="th-privacy"><TIcon name="lock" />{tt.chatSaved}</p>
     </section>

@@ -4,7 +4,7 @@
 import { useEffect } from "react";
 import { Art, Icon } from "./ui";
 import { useSuperText } from "../i18n/superPlan";
-import { useIsSuper } from "../lib/superPlan";
+import { useHasPerks } from "../lib/superPlan";
 
 export type SuperLockKind = "mistakes" | "jump";
 
@@ -39,6 +39,6 @@ export function SuperChip() {
 
 /** Under the jump button: how many jump exams the free plan has (nothing for Super). */
 export function JumpQuota() {
-  const st = useSuperText(), sup = useIsSuper();
+  const st = useSuperText(), sup = useHasPerks();
   return sup ? null : <small className="jump-quota" data-testid="jump-quota">{st.jumpWeekly}</small>;
 }

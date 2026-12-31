@@ -2,7 +2,7 @@
 // Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, plusOf, type ThemeMode } from "../store";
+import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, perksOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
 import { fd, today, weave } from "../lib/text";
 import { PALETTE, confetti } from "../lib/fx";
@@ -404,7 +404,7 @@ function Settings({ onBack, onBuySuper }: { onBack(): void; onBuySuper?(): void 
       <h3 className="sub-title">{t.accentTheme}</h3>
       <p className="hint-line">{x.themeByLevelHint}</p>
       <div className="theme-swatches">{THEMES.map((th) => {
-        const open = themeUnlocked(th, myLevel, s.owned ?? [], plusOf(s));
+        const open = themeUnlocked(th, myLevel, s.owned ?? [], perksOf(s));
         // The Super colour is for Barfi Super only (lib/superPerks.ts).
         const lockText = th === "super" ? t.buyProblems.super : x.themeUnlocksAt(fd(THEME_LEVELS[th]));
         return <button key={th} className={`theme-swatch th-${th} ${s.equipped?.theme === th ? "active" : ""} ${open ? "" : "locked"}`} aria-pressed={s.equipped?.theme === th} disabled={!open}

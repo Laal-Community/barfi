@@ -4,7 +4,8 @@
 // Prices are set against what a learner earns: daily quests pay about 15–25 gems a day,
 // the two weekly challenges about 60 a week, plus one-off badges and streak milestones. A learner who shows up most
 // days earns roughly 100–200 gems a week, so a scarf is a few days away, a hat about a week, and the chapan a goal
-// for a month. A single shield stays at 50; three together cost 120 (20% off).
+// for a month. Streak shields cost twice as much since Dec 31 2026 (owner): one is 100 (was 50), three together 240
+// (was 120; still 20% off three singles). Super and Plus also bring free shields with each period (lib/superPlan.ts).
 import type { ArtName } from "../components/art";
 export type ItemKind = "freeze" | "energy" | "theme" | "accessory" | "frame" | "outfit" | "badge";
 export interface ShopItem {
@@ -23,8 +24,8 @@ export { MAX_FREEZES };
 export const MAX_ENERGY_REFILLS = 3;
 
 export const SHOP: readonly ShopItem[] = [
-  { id: "freeze", kind: "freeze", price: 50, icon: "shield" },
-  { id: "freeze-3", kind: "freeze", price: 120, icon: "shield", qty: 3 },
+  { id: "freeze", kind: "freeze", price: 100, icon: "shield" },
+  { id: "freeze-3", kind: "freeze", price: 240, icon: "shield", qty: 3 },
   { id: "energy-refill", kind: "energy", price: 40, icon: "bolt" },
   { id: "acc-flower", kind: "accessory", price: 40, icon: "flower", value: 2 },
   { id: "acc-bowtie", kind: "accessory", price: 40, icon: "bow", value: 3 },

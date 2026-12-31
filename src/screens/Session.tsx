@@ -10,7 +10,7 @@ import { recordAnswer, sessionOutcome, startStats } from "../lib/session";
 import { reviewQuestions } from "../lib/mistakes";
 import { lessonExercises } from "../lib/curve";
 import { comboHit, comboMiss, startCombo, celebrates, noticesBreak, type Combo } from "../lib/combo";
-import { answerCost, canAnswer, LESSON_START_COST, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
+import { answerCost, canAnswer, LESSON_START_COST, msToFull, msToNext, winsEnergy, formatCountdown, maxEnergy } from "../lib/energy";
 import { itemById } from "../lib/shop";
 import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
 import { arrangementCorrect, phrasesOf, wordsOf, type Phrase } from "../lib/exercises";
@@ -380,7 +380,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
 function useEnergyTick() {
   const stored = useStore((s) => s.energy);
   const [now, setNow] = useState(() => clockNow());
-  const full = energyOf({ energy: stored }, now) >= MAX_ENERGY;
+  const full = energyOf({ energy: stored }, now) >= maxEnergy();
   useEffect(() => {
     if (full) return;
     const id = setInterval(() => setNow(clockNow()), 1000);
@@ -424,7 +424,7 @@ export function OutOfEnergy({ onResume, onExit, preview, onBuySuper }: { onResum
   return (
     <section className="end-screen energy-empty">
       <Barfi className="end-mascot" state="sleepy" />
-      <div className="energy-meter" aria-hidden="true"><Icon name="bolt" /><span>{fd(energy)}/{fd(MAX_ENERGY)}</span></div>
+      <div className="energy-meter" aria-hidden="true"><Icon name="bolt" /><span>{fd(energy)}/{fd(maxEnergy())}</span></div>
       <h1>{t.outOfEnergy}</h1><p>{t.outOfEnergySub}</p>
       <p className="energy-countdown" role="timer" aria-live="off">
         <span>{t.nextEnergyIn(fd(formatCountdown(msToNext(store.energy, now))))}</span>

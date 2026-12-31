@@ -4,19 +4,30 @@
 import { callAdmin, type AdminResult } from "./admin";
 
 export type SuperKind = "gift" | "paid";
+export type GrantPlan = "super" | "plus";
 export interface SuperRow {
+  /** Barfi Super or Barfi Plus (before migration 0025 every row is Super). */
+  plan?: GrantPlan;
   email: string; source: "admin" | "app"; kind: SuperKind; amount_afn: number | null; note: string | null;
   until: string | null; added_by: string | null; created_at: string; updated_at: string; has_account: boolean;
 }
 
 export const adminSuperList = (): Promise<AdminResult<SuperRow[]>> => callAdmin<SuperRow[]>("admin_super_list").then((r) => (r.ok ? { ok: true, data: (r.data ?? []).map(normRow) } : r));
-export const adminSuperAdd = (a: { email: string; kind: SuperKind; until: string | null; amount: number | null; note: string }) =>
-  callAdmin<null>("admin_super_add", { p_email: a.email.trim().toLowerCase(), p_kind: a.kind, p_until: a.until, p_amount: a.kind === "paid" ? a.amount : null, p_note: a.note.trim() || null });
+/**
+ * Add or update a Super or Plus grant. A paid grant marks the learner's applied discount code as paid: the answer is then
+ * {code, final} (0025). Before 0025 the plan is not sent (Super only), so the 5-argument function still answers.
+ */
+export const adminSuperAdd = (a: { email: string; kind: SuperKind; until: string | null; amount: number | null; note: string; plan?: GrantPlan }) =>
+  callAdmin<{ code?: string; final?: number } | null>("admin_super_add", {
+    p_email: a.email.trim().toLowerCase(), p_kind: a.kind, p_until: a.until, p_amount: a.kind === "paid" ? a.amount : null, p_note: a.note.trim() || null,
+    // Super is the server's default: not sending it keeps Super grants working on a server without 0025.
+    ...(a.plan === "plus" ? { p_plan: "plus" } : {}),
+  });
 export const adminSuperExpire = (email: string) => callAdmin<null>("admin_super_expire", { p_email: email });
 export const adminSuperRemove = (email: string) => callAdmin<null>("admin_super_remove", { p_email: email });
 
 function normRow(r: SuperRow): SuperRow {
-  return { ...r, kind: r.kind === "gift" ? "gift" : "paid", source: r.source === "app" ? "app" : "admin", amount_afn: r.amount_afn == null ? null : Number(r.amount_afn), has_account: !!r.has_account };
+  return { ...r, plan: r.plan === "plus" ? "plus" : "super", kind: r.kind === "gift" ? "gift" : "paid", source: r.source === "app" ? "app" : "admin", amount_afn: r.amount_afn == null ? null : Number(r.amount_afn), has_account: !!r.has_account };
 }
 
 /** A date input's value (yyyy-mm-dd, the admin's day) → the end of that day in Asia/Kabul, as ISO; "" → null (no end). */

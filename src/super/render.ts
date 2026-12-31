@@ -3,7 +3,7 @@
 // the product, its price and the common questions). Built by ./plugin.ts; runs only in Node.
 import { SITE_URL } from "../legal/content.ts";
 import { LANG_DIR, OG_LOCALE, PAGE_LANGS, hreflangLinks, pagePath } from "../lib/pageRoutes.ts";
-import { CONTACT, SUPER_APP_PATH, SUPER_DAYS, SUPER_LANGS, SUPER_PAGE, SUPER_PAGE_TEXT, SUPER_PRICE_AFN, type SuperLang, type SuperPageText } from "./content.ts";
+import { CONTACT, PLUS_PRICE_AFN, SUPER_APP_PATH, SUPER_DAYS, SUPER_LANGS, SUPER_PAGE, SUPER_PAGE_TEXT, SUPER_PRICE_AFN, type SuperLang, type SuperPageText } from "./content.ts";
 
 export interface SuperRenderOptions { base: string; fonts?: { arabic?: string; latin?: string }; lang?: SuperLang }
 
@@ -47,6 +47,7 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
 </section>
 <section class="plans">
   <div class="card plan super"><h2>${esc(t.benefitsTitle)}</h2><ul>${t.benefits.map((b) => `<li>${CHECK}${esc(b)}</li>`).join("")}</ul></div>
+  <div class="card plan plus"><h2>${esc(t.plusTitle)}</h2><p class="plus-price">${esc(t.plusPrice(digits(String(PLUS_PRICE_AFN), lang)))}</p><ul>${t.plusBenefits.map((b) => `<li>${CHECK}${esc(b)}</li>`).join("")}</ul><p class="plus-ads">${esc(t.plusAds)}</p></div>
   <div class="card plan free"><h2>${esc(t.freeTitle)}</h2><ul>${t.free.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>
 </section>
 <section class="card mission"><h2>💙 ${esc(t.missionTitle)}</h2><p>${esc(t.missionBody)}</p><ul>${t.mission.map((m) => `<li>${CHECK}${esc(m)}</li>`).join("")}</ul></section>
@@ -195,6 +196,7 @@ h1{margin:.4rem 0 .2rem;font-size:clamp(2rem,6vw,2.8rem);line-height:1.2;font-we
 h2{margin:.1rem 0 .5rem;font-size:1.25rem;font-weight:900;color:var(--blue-d)}h3{margin:1rem 0 .2rem;font-size:1.05rem}
 ul{list-style:none;margin:0;padding:0}li{display:flex;gap:.5rem;align-items:flex-start;margin:.4rem 0}li svg{flex:none;margin-top:.35rem;color:#23894f}
 .plan.free li::before{content:"•";color:var(--muted)}
+.plan.plus{border:2px solid #8a94a3}.plus-price{font-weight:800;margin:.2rem 0 .5rem}.plus-ads{font-size:.9rem;opacity:.8;margin:.6rem 0 0}
 .steps{margin:.2rem 0;padding-inline-start:1.3rem}.steps li{display:list-item}[dir="rtl"] .steps{list-style:persian}
 .warn{background:#fff6dd;border-radius:12px;padding:.5rem .8rem;color:#6b4e00;font-weight:700}
 .phone{font-size:1.2rem;margin:.4rem 0}

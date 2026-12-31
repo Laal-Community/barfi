@@ -127,3 +127,27 @@
 .bs-bank-holder b { font-size: 1.05rem; }
 @keyframes bs-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .bs-bank { transform: none; transition: none; } .bs-region-pill { transition: none; } }
+
+/* ---- Plans (Super / Plus), the discount code box and the comparison table (Dec 31 2026). ---- */
+.bs-plan-pick { margin-top: 10px; }
+.bs-hero-plus { background: linear-gradient(160deg, #2f3a4c, #4b5668 60%, #6b7686); }
+.bs-plus { position: relative; border: 2px solid #8a94a3; }
+.bs-plus h2 { display: flex; align-items: center; gap: 6px; }
+.bs-ads { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(138, 148, 163, .14); font-size: .9rem; }
+.bs-code { padding: 14px 16px; display: grid; gap: 8px; }
+.bs-code h2 { margin: 0; font-size: 1rem; }
+.bs-code-form { display: flex; gap: 8px; min-width: 0; }
+.bs-code-input { flex: 1; min-width: 0; font: inherit; font-weight: 700; letter-spacing: .06em; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid rgba(79, 147, 219, .35); background: var(--card, #fff); color: inherit; text-transform: uppercase; }
+.bs-code-input:focus-visible { outline: 2px solid var(--blue, #4f93db); outline-offset: 1px; }
+.bs-code-ok { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--ok, #1f8f5f); font-weight: 700; }
+.bs-code-ok p, .bs-code-bad, .bs-code-hint { margin: 0; }
+.bs-code-bad { color: #c0392b; font-weight: 700; }
+.bs-compare { padding: 14px 12px; }
+.bs-compare h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.bs-cmp-scroll { overflow-x: auto; }
+.bs-compare table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.bs-compare th, .bs-compare td { padding: 7px 6px; text-align: center; border-bottom: 1px solid rgba(0, 0, 0, .07); }
+.bs-compare th[scope="row"] { text-align: start; font-weight: 700; }
+.bs-compare thead th { font-weight: 800; }
+.bs-compare thead th:last-child, .bs-compare td:last-child { color: var(--blue-d, #2f6fb4); font-weight: 700; }
