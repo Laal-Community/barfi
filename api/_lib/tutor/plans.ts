@@ -7,18 +7,19 @@
 // Privacy: only counters (learner, kind, time) are ever written; never a word of a call or a chat.
 import { DEFAULT_SUPABASE_ANON, DEFAULT_SUPABASE_URL } from "./auth.js";
 
-export type Plan = "free" | "super";
+export type Plan = "free" | "plus" | "super";
 export type QuotaKind = "call" | "chat";
 
 const HOUR = 3600_000;
 export const PLAN_LIMITS = {
   free: { callsPerDay: 1, callSeconds: 120, chatPerWindow: 5, chatWindow: "kabul-day" as const },
+  plus: { callsPerDay: 2, callSeconds: 300, chatPerWindow: 15, chatWindow: "kabul-day" as const },
   super: { callsPerDay: 2, callSeconds: 300, chatPerWindow: 30, chatWindow: "rolling-12h" as const },
 } satisfies Record<Plan, { callsPerDay: number; callSeconds: number; chatPerWindow: number; chatWindow: string }>;
 /** Seconds a call may run past its limit before the server refuses its turns and voice (the client ends it at the limit). */
 export const CALL_GRACE_S = 15;
 
-export interface Quota { ok: boolean; plan: Plan; kind: QuotaKind; used: number; limit: number; remaining: number; resetAt: number; callSeconds: number; superUntil: number | null; source: "db" | "memory" }
+export interface Quota { ok: boolean; plan: Plan; kind: QuotaKind; used: number; limit: number; remaining: number; resetAt: number; callSeconds: number; superUntil: number | null; plusUntil?: number | null; source: "db" | "memory" }
 
 type Env = Record<string, string | undefined>;
 type Fetch = typeof fetch;
@@ -69,9 +70,9 @@ export async function askQuota(accessToken: string, kind: QuotaKind, take: boole
     return {
       kind: "ok",
       quota: {
-        ok: j.ok, plan: j.plan === "super" ? "super" : "free", kind, used: n(j.used), limit: n(j.limit), remaining: n(j.remaining),
+        ok: j.ok, plan: j.plan === "super" ? "super" : j.plan === "plus" ? "plus" : "free", kind, used: n(j.used), limit: n(j.limit), remaining: n(j.remaining),
         resetAt: n(j.reset_at), callSeconds: n(j.call_seconds) || PLAN_LIMITS.free.callSeconds,
-        superUntil: j.super_until == null ? null : n(j.super_until), source: "db",
+        superUntil: j.super_until == null ? null : n(j.super_until), plusUntil: j.plus_until == null ? null : n(j.plus_until), source: "db",
       },
     };
   } catch (e) {
@@ -94,11 +95,19 @@ export class Quotas {
   }
 }
 
-/** What the app may see. Super gets its plan and end only: no counts, no limits (owner rule: no counter for Super). */
-export function publicQuota(q: Quota): { plan: Plan; superUntil: number | null } | { plan: "free"; kind: QuotaKind; remaining: number; limit: number; resetAt: number; callSeconds: number } {
+/**
+ * What the app may see. Super gets its plan and end only: no counts, no limits (owner rule: no counter for Super).
+ * Plus and free get their counts (Plus's limits are shown, owner Dec 31 2026); Plus also carries its end date.
+ */
+export type PublicQuota =
+  | { plan: "super"; superUntil: number | null }
+  | { plan: "free"; kind: QuotaKind; remaining: number; limit: number; resetAt: number; callSeconds: number }
+  | { plan: "plus"; kind: QuotaKind; remaining: number; limit: number; resetAt: number; callSeconds: number; plusUntil: number | null };
+export function publicQuota(q: Quota): PublicQuota {
   if (q.plan === "super") return { plan: "super", superUntil: q.superUntil };
-  return { plan: "free", kind: q.kind, remaining: q.remaining, limit: q.limit, resetAt: q.resetAt, callSeconds: q.callSeconds };
+  const base = { kind: q.kind, remaining: q.remaining, limit: q.limit, resetAt: q.resetAt, callSeconds: q.callSeconds };
+  return q.plan === "plus" ? { plan: "plus", ...base, plusUntil: q.plusUntil ?? null } : { plan: "free", ...base };
 }
 
-/** Ads: none exist. If ads are ever added, every ad slot must check this (Super users never see ads). */
+/** Ads: none exist yet. If ads are ever added, every ad slot must check this: Super users never see ads; Plus and free do. */
 export const adsEnabledFor = (plan: Plan) => plan !== "super";

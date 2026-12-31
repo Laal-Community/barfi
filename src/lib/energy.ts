@@ -10,6 +10,10 @@
 // - Combos (every 5 right in a row) give +1, even above full, up to ENERGY_BONUS_CAP (35).
 // - Finishing a lesson, review or exam gives a small bonus (never above full).
 // - Barfi Super: energy is unlimited while it lasts; nothing is spent (one Super status: store.plusOf / lib/superPlan.ts).
+// - Barfi Plus: twice the energy. Full is 60 (2 × MAX_ENERGY), combos up to 65, and it still refills from 0 in the same
+//   18 hours (a point every 18 minutes). The store tells this file the boost (setEnergyBoostSource); the server mirrors
+//   it (public.barfi_energy_at_boost, 0025_barfi_plus_and_discount_codes.sql). When Plus ends, energy above 35 comes
+//   down to the free bonus cap.
 
 import { now as clockNow } from "./clock";
 
@@ -36,13 +40,29 @@ export const PERFECT_BONUS = 2;
 /** Every this many right answers in a row gives +1 energy. */
 export const ENERGY_COMBO_EVERY = 5;
 
+/** Barfi Plus's energy multiplier. */
+export const PLUS_ENERGY_BOOST = 2;
+/** The highest energy any plan can hold (Plus with combo bonuses): what a saved copy may contain. */
+export const MAX_STORED_ENERGY = ENERGY_BONUS_CAP + MAX_ENERGY * (PLUS_ENERGY_BOOST - 1);
+let boostSource: () => number = () => 1;
+/** The store registers who decides the boost (Barfi Plus right now → 2, otherwise 1). Tests may set a stub. */
+export function setEnergyBoostSource(f: (() => number) | null) { boostSource = f ?? (() => 1); }
+/** 1, or 2 while Barfi Plus is active. */
+export const energyBoost = () => (boostSource() >= PLUS_ENERGY_BOOST ? PLUS_ENERGY_BOOST : 1);
+/** Full energy for the learner's plan right now: 30, or 60 with Barfi Plus. */
+export const maxEnergy = () => MAX_ENERGY * energyBoost();
+/** Combo bonuses may lift energy up to this: 35, or 65 with Barfi Plus. */
+export const bonusCap = () => ENERGY_BONUS_CAP + MAX_ENERGY * (energyBoost() - 1);
+/** One point comes back every this many ms: 36 minutes, or 18 with Barfi Plus (full in 18 hours either way). */
+export const regenMs = () => FULL_REFILL_MS / maxEnergy();
+
 /** Saved energy: `value` as it was at time `at` (ms since 1970). */
 export interface EnergyState { value: number; at: number }
 
-export const fullEnergy = (now = clockNow()): EnergyState => ({ value: MAX_ENERGY, at: now });
+export const fullEnergy = (now = clockNow()): EnergyState => ({ value: maxEnergy(), at: now });
 
 const clean = (e: Partial<EnergyState> | null | undefined, now: number): EnergyState => {
-  const value = Number.isFinite(e?.value) ? Math.max(0, Math.min(ENERGY_BONUS_CAP, Math.floor(e!.value!))) : MAX_ENERGY;
+  const value = Number.isFinite(e?.value) ? Math.max(0, Math.min(bonusCap(), Math.floor(e!.value!))) : maxEnergy();
   // A clock that went backwards (or a time from the future) must never mint energy: treat it as "now".
   const at = Number.isFinite(e?.at) && e!.at! <= now ? e!.at! : now;
   return { value, at };
@@ -53,12 +73,12 @@ const clean = (e: Partial<EnergyState> | null | undefined, now: number): EnergyS
  * toward the next point, so spending never throws away minutes already waited.
  */
 export function energyAt(e: Partial<EnergyState> | null | undefined, now = clockNow()): EnergyState {
-  const s = clean(e, now);
-  if (s.value >= MAX_ENERGY) return { value: s.value, at: now };
-  const gained = Math.floor((now - s.at) / REGEN_MS);
+  const s = clean(e, now), max = maxEnergy(), regen = regenMs();
+  if (s.value >= max) return { value: s.value, at: now };
+  const gained = Math.floor((now - s.at) / regen);
   if (gained <= 0) return s;
-  const value = Math.min(MAX_ENERGY, s.value + gained);
-  return value >= MAX_ENERGY ? { value, at: now } : { value, at: s.at + gained * REGEN_MS };
+  const value = Math.min(max, s.value + gained);
+  return value >= max ? { value, at: now } : { value, at: s.at + gained * regen };
 }
 
 /** The current number (convenience). */
@@ -67,14 +87,14 @@ export const energyNow = (e: Partial<EnergyState> | null | undefined, now = cloc
 /** Milliseconds until the next point comes back (0 when full or above). */
 export function msToNext(e: Partial<EnergyState> | null | undefined, now = clockNow()): number {
   const s = energyAt(e, now);
-  return s.value >= MAX_ENERGY ? 0 : REGEN_MS - (now - s.at);
+  return s.value >= maxEnergy() ? 0 : regenMs() - (now - s.at);
 }
 
 /** Milliseconds until energy is full again (0 when full or above). */
 export function msToFull(e: Partial<EnergyState> | null | undefined, now = clockNow()): number {
   const s = energyAt(e, now);
-  if (s.value >= MAX_ENERGY) return 0;
-  return msToNext(s, now) + (MAX_ENERGY - s.value - 1) * REGEN_MS;
+  if (s.value >= maxEnergy()) return 0;
+  return msToNext(s, now) + (maxEnergy() - s.value - 1) * regenMs();
 }
 
 /** What an answer costs: 1, or 2 when wrong. Pair matching charges only mistakes (a right match is free). */
@@ -88,22 +108,22 @@ export function spendEnergy(e: Partial<EnergyState> | null | undefined, cost: nu
   if (plus || cost <= 0) return s;
   const value = Math.max(0, s.value - cost);
   // Dropping from full (or above) starts the regeneration clock now; below full the clock keeps running.
-  return { value, at: s.value >= MAX_ENERGY ? now : s.at };
+  return { value, at: s.value >= maxEnergy() ? now : s.at };
 }
 
 /** Add energy, never above `cap` (full for refills and finish bonuses, ENERGY_BONUS_CAP for combos). */
-export function gainEnergy(e: Partial<EnergyState> | null | undefined, n: number, now = clockNow(), cap = MAX_ENERGY): EnergyState {
+export function gainEnergy(e: Partial<EnergyState> | null | undefined, n: number, now = clockNow(), cap = maxEnergy()): EnergyState {
   const s = energyAt(e, now);
   if (n <= 0 || s.value >= cap) return s;
   const value = Math.min(cap, s.value + n);
-  return { value, at: value >= MAX_ENERGY ? now : s.at };
+  return { value, at: value >= maxEnergy() ? now : s.at };
 }
 
 /** Refill to full (keeps any combo bonus above full). */
-export const refillEnergy = (e: Partial<EnergyState> | null | undefined, now = clockNow()) => gainEnergy(e, MAX_ENERGY, now, MAX_ENERGY);
+export const refillEnergy = (e: Partial<EnergyState> | null | undefined, now = clockNow()) => gainEnergy(e, maxEnergy(), now, maxEnergy());
 
 /** True when this right answer earns +1 energy: every multiple of 5 in a row, until the bonus cap. */
-export const winsEnergy = (count: number, energy: number) => energy < ENERGY_BONUS_CAP && count > 0 && count % ENERGY_COMBO_EVERY === 0;
+export const winsEnergy = (count: number, energy: number) => energy < bonusCap() && count > 0 && count % ENERGY_COMBO_EVERY === 0;
 
 /** Energy for finishing a run: a passed lesson / review / exam gives 1, a perfect one 2 more. Practice gives none. */
 export const finishBonus = (r: { passed: boolean; practice: boolean; perfect: boolean }) =>

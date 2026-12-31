@@ -11,7 +11,7 @@ import { setSoundEnabled } from "./lib/sound";
 import { setHapticsEnabled } from "./lib/haptics";
 import { setPreferredVoice, setSpeechLang, speechLangFor } from "./lib/speech";
 import { XP } from "./lib/config";
-import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, MAX_ENERGY, ENERGY_BONUS_CAP, type EnergyState } from "./lib/energy";
+import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, maxEnergy, bonusCap, setEnergyBoostSource, PLUS_ENERGY_BOOST, MAX_ENERGY, type EnergyState } from "./lib/energy";
 import { levelOf } from "./lib/levels";
 import { THEME_LEVELS, themeUnlocked } from "./lib/themes";
 import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
@@ -115,6 +115,8 @@ interface Device {
   /** End of Barfi Super from the server's one Super status (public.my_super / the tutor's answers; ms, 0 = none).
    *  Covers Super an admin added and Super bought in the app (lib/superPlan.ts). */
   superUntil: number;
+  /** End of Barfi Plus (برفی پلاس) from the server (public.my_super plus_until; ms, 0 = none). Plus is never Super. */
+  barfiPlusUntil: number;
   /** Finished runs not yet in a cloud save (see lib/offlineQueue). */
   pendingRuns: QueuedRun[];
   /** The last day the streak moment was shown on this device (once per day). */
@@ -202,7 +204,7 @@ interface Actions {
   markRepairOffered(key: string): void;
   /** Spend energy for an answer (nothing with Barfi Super); returns the energy left. */
   spendEnergy(cost: number): number;
-  /** Add energy (combo reward up to ENERGY_BONUS_CAP by default). */
+  /** Add energy (combo reward up to the bonus cap by default: 35, or 65 with Barfi Plus). */
   gainEnergy(n: number, cap?: number): number;
   /** Use one stored energy refill: energy goes back to full. */
   useEnergyRefill(): boolean;
@@ -211,6 +213,9 @@ interface Actions {
   /** Store what the server says the learner bought (paid gems, Plus). */
   setPaid(p: Paid): void;
   setSuperUntil(ms: number): void;
+  setPlusUntil(ms: number): void;
+  /** Add the streak shields a Super or Plus period gave (lib/planShields.ts): once per grant id, through the ledger. */
+  addPlanShields(grants: readonly { id: string; freezes: number; at: number }[]): number;
   /** A cloud save made at `savedAt` went through: forget the runs it contains. */
   markSynced(savedAt: number): void;
   equip(p: Partial<SyncedProgress["equipped"]>): void;
@@ -230,7 +235,7 @@ export const freshProgress = (): SyncedProgress => ({
   purchases: [], shieldsApplied: [], outfit: [], shieldSeen: "", lastBreak: null, repairs: [], repairOffered: "",
   energyRefills: { bought: 0, used: 0 }, energy: fullEnergy(0), equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
 });
-const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), superUntil: 0, pendingRuns: [], streakShown: "" });
+const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), superUntil: 0, barfiPlusUntil: 0, pendingRuns: [], streakShown: "" });
 const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
 
 export const SYNCED_KEYS = ["language", "studyLog", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
@@ -283,6 +288,10 @@ export const energyRefillsOf = (s: Pick<SyncedProgress, "energyRefills">) => Mat
 /** True while Barfi Super (unlimited energy) is active for this learner. */
 /** Barfi Super right now: unlimited energy. One status: the server's (superUntil) or Super bought in the app (lib/superPlan.ts). */
 export const plusOf = (s: { paid?: Paid; superUntil?: number }, now = clockNow()) => plusActive(Math.max(s.paid?.plusUntil ?? 0, s.superUntil ?? 0), now);
+/** Barfi Plus (برفی پلاس) right now, and not Super (Super wins). Twice the energy, Plus tutor limits, ads stay. */
+export const barfiPlusOf = (s: { paid?: Paid; superUntil?: number; barfiPlusUntil?: number }, now = clockNow()) => !plusOf(s, now) && plusActive(s.barfiPlusUntil ?? 0, now);
+/** The paid perks Super and Plus share (mistakes practice, unlimited jump exams, the Super looks, certificates). */
+export const perksOf = (s: { paid?: Paid; superUntil?: number; barfiPlusUntil?: number }, now = clockNow()) => plusOf(s, now) || barfiPlusOf(s, now);
 /** Energy right now (after regeneration). */
 export const energyOf = (s: Pick<SyncedProgress, "energy">, now = clockNow()) => energyAt(s.energy, now).value;
 
@@ -415,7 +424,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const perfect = r.passed && rewards.perfectRun && r.kind !== "practice" ? 1 : 0;
       const milestone = r.passed ? crossedMilestone(st0, st1) : null;
       const energyBefore = energyAt(s1.energy);
-      const energyAfter = gainEnergy(energyBefore, finishBonus({ passed: r.passed, practice: r.kind === "practice", perfect: r.passed && rewards.perfectRun }), clockNow(), MAX_ENERGY);
+      const energyAfter = gainEnergy(energyBefore, finishBonus({ passed: r.passed, practice: r.kind === "practice", perfect: r.passed && rewards.perfectRun }), clockNow(), maxEnergy());
       const energyBonus = energyAfter.value - energyBefore.value;
       const milestoneGems = milestone ? streakMilestoneGems(milestone) : 0;
       const nextDaily: Daily = {
@@ -518,7 +527,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const pid = purchaseId ?? newPurchaseId();
       // The same purchase again (a double tap, a retried call): it already happened, charge nothing.
       if ((s.purchases ?? []).some((p) => p.id === pid)) return null;
-      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [], super: plusOf(s) }, id);
+      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [], super: perksOf(s) }, id);
       if (problem) return problem;
       const it = itemById(id)!;
       const qty = it.qty ?? 1;
@@ -540,7 +549,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     wear(id, on) {
       const s = get();
-      if (on && itemById(id)?.superOnly && !plusOf(s)) return;
+      if (on && itemById(id)?.superOnly && !perksOf(s)) return;
       const outfit = wearOutfit(s.outfit ?? [], id, s.owned ?? [], on);
       if (outfit.join() !== (s.outfit ?? []).join()) set({ outfit, ...touch() });
     },
@@ -561,7 +570,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       if (energy.value !== energyOf(s) || energy.at !== s.energy?.at) set({ energy, ...touch() });
       return energy.value;
     },
-    gainEnergy(n, cap = ENERGY_BONUS_CAP) {
+    gainEnergy(n, cap = bonusCap()) {
       const s = get();
       const energy = gainEnergy(s.energy, n, clockNow(), cap);
       set({ energy, ...touch() });
@@ -569,13 +578,13 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     useEnergyRefill() {
       const s = get();
-      if (energyRefillsOf(s) <= 0 || energyOf(s) >= MAX_ENERGY) return false;
+      if (energyRefillsOf(s) <= 0 || energyOf(s) >= maxEnergy()) return false;
       set({ energyRefills: { ...s.energyRefills, used: s.energyRefills.used + 1 }, energy: refillEnergy(s.energy), ...touch() });
       return true;
     },
     buyEnergyRefill() {
       const s = get();
-      if (energyOf(s) >= MAX_ENERGY) return "full";
+      if (energyOf(s) >= maxEnergy()) return "full";
       const it = itemById("energy-refill")!;
       if (gemsOf(s) < it.price) return "gems";
       set({ purchases: [...(s.purchases ?? []), { id: newPurchaseId(), item: it.id, qty: 0, price: it.price, at: clockNow() }], energy: refillEnergy(s.energy), ...touch() });
@@ -583,6 +592,23 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     setPaid: (paid) => set({ paid }),
     setSuperUntil: (ms) => set({ superUntil: Number.isFinite(ms) && ms > 0 ? ms : 0 }),
+    setPlusUntil: (ms) => set({ barfiPlusUntil: Number.isFinite(ms) && ms > 0 ? ms : 0 }),
+    addPlanShields(grants) {
+      const s = get();
+      const known = new Set((s.purchases ?? []).map((p) => p.id));
+      const fresh = grants.filter((g) => /^plan-(super|plus)-\d+$/.test(g.id) && !known.has(g.id) && g.freezes > 0);
+      if (!fresh.length) return 0;
+      // Free shields go into the gem ledger at price 0 (item "freeze"), so they merge across devices exactly like
+      // bought shields (each id once) and cost no gems.
+      const add = fresh.reduce((n, g) => n + Math.min(5, Math.floor(g.freezes)), 0);
+      const freezes = Math.min(MAX_FREEZES, s.freezes + add);
+      set({
+        purchases: [...(s.purchases ?? []), ...fresh.map((g) => ({ id: g.id, item: "freeze", qty: Math.min(5, Math.floor(g.freezes)), price: 0, at: Number.isFinite(g.at) ? g.at : clockNow() }))],
+        shieldsApplied: [...(s.shieldsApplied ?? []), ...fresh.map((g) => g.id)],
+        freezes, ...touch(),
+      });
+      return freezes - s.freezes;
+    },
     markSynced: (savedAt) => { const q = get().pendingRuns ?? []; if (q.length) set({ pendingRuns: clearSynced(q, savedAt) }); },
     equip(p) {
       const s = get();
@@ -590,7 +616,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       // Themes open by level since v0.10.0 (lib/themes.ts), not only by purchase.
       const themeOpen = (v: string) => owns("theme", v) || (v in THEME_LEVELS && themeUnlocked(v as Theme, levelOf(s.xp ?? 0).level, s.owned ?? []));
       const next = { ...s.equipped };
-      const sup = plusOf(s);
+      const sup = perksOf(s);
       if (p.theme && (p.theme === "super" ? sup : themeOpen(p.theme))) next.theme = p.theme;
       if (p.frame && owns("frame", p.frame) && (p.frame !== "super" || sup)) next.frame = p.frame;
       if (p.badge && owns("badge", p.badge)) next.badge = p.badge;
@@ -598,7 +624,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     stripSuper() {
       const s = get();
-      if (plusOf(s)) return;
+      if (perksOf(s)) return;
       const outfit = (s.outfit ?? []).filter((id) => !itemById(id)?.superOnly);
       const eq = s.equipped;
       const equipped = { ...eq, theme: eq.theme === "super" ? "barfi" as Theme : eq.theme, frame: eq.frame === "super" ? "none" as Frame : eq.frame };
@@ -606,7 +632,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     checkAchievements: (silent = false) => unlock(silent),
     applyProgress: (p) => set(syncedOf(p)),
-    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, voice: s.voice, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, superUntil: s.superUntil, streakShown: s.streakShown, ...touch() }); },
+    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, voice: s.voice, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, superUntil: s.superUntil, barfiPlusUntil: s.barfiPlusUntil, streakShown: s.streakShown, ...touch() }); },
   };
 }, {
   name: "barfi-progress", version: 3, storage: createJSONStorage(() => progressStorage),
@@ -628,3 +654,6 @@ export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;
 export const streakNow = (s: Pick<SyncedProgress, "streak" | "freezes">) => streakOn(s.streak, s.freezes ?? 0, today());
 export const xpToday = (s: Pick<SyncedProgress, "today">) => (s.today.date === today() ? s.today.xp : 0);
 export const goalOf = (s: Pick<SyncedProgress, "profile">) => GOALS[s.profile?.goal ?? 1];
+
+// Barfi Plus has twice the energy (lib/energy.ts): the energy rules ask the store, on the server-trusted clock.
+setEnergyBoostSource(() => (barfiPlusOf(useStore.getState()) ? PLUS_ENERGY_BOOST : 1));

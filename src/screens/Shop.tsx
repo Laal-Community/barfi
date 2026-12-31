@@ -2,7 +2,7 @@
 // badges (themes unlock by level). Outfits can be tried on Barfi before buying.
 // "Buy" (100 gems, Barfi Super) uses real money through HesabPay and only appears when the server has checkout set up.
 import { useEffect, useRef, useState } from "react";
-import { useStore, gemsOf, gemBalance, energyRefillsOf, avatarOf, plusOf, type Paid } from "../store";
+import { useStore, gemsOf, gemBalance, energyRefillsOf, avatarOf, plusOf, perksOf, type Paid } from "../store";
 import { Icon, useT, Art } from "../components/ui";
 import { CountUp } from "../components/motion";
 import { Avatar, DEFAULT_AVATAR } from "../components/Avatar";
@@ -37,7 +37,7 @@ export default function Shop({ onBack }: { onBack(): void }) {
   const [note, setNote] = useState<Note | null>(null);
   const [trying, setTrying] = useState<string | null>(null);
   const [tryingDecor, setTryingDecor] = useState<string | null>(null);
-  const wallet = { gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [], super: plusOf(s) };
+  const wallet = { gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [], super: perksOf(s) };
   const avatar = avatarOf(s);
   const itemText = useItemText();
   // The outfit shown in the preview: what Barfi wears, with the item being tried on in its slot.
@@ -110,7 +110,7 @@ function ShopCard({ it, problem, onNote, onTry, tried }: { it: ShopItem; problem
     onNote({ ok: true, text: `${name} · ${t.bought}` });
   };
   // Super-only looks (lib/superPerks.ts) can be worn only while Super is active.
-  const wearBlocked = superOnly && !plusOf(s) && !equipped;
+  const wearBlocked = superOnly && !perksOf(s) && !equipped; // Super and Barfi Plus
   const toggle = () => {
     if (it.kind === "theme") s.equip({ theme: (equipped ? "barfi" : it.value) as Theme });
     if (it.kind === "frame") s.equip({ frame: (equipped ? "none" : it.value) as Frame });

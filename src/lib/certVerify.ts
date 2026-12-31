@@ -11,7 +11,7 @@
  */
 export const CERT_VERIFY_FOR: "everyone" | "super" = "everyone";
 
-/** Does this learner's certificate get a verify link and QR code? */
+/** Does this learner's certificate get a verify link and QR code? `isSuper` = Super OR Barfi Plus (paid perks). */
 export const certVerifyOn = (isSuper: boolean, mode: "everyone" | "super" = CERT_VERIFY_FOR) => mode === "everyone" || isSuper;
 
 export const VERIFY_SITE = "https://barfiaf.vercel.app";
