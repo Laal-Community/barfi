@@ -71,7 +71,7 @@ function version(lang: DownloadLang, t: DownloadText, base: string): string {
   <p class="meta">${esc(t.version(ver(lang)))} · ${esc(t.updated(releaseDate(lang)))} · ${esc(t.size(localDigits(String(v.sizeMb), lang)))}</p>
   <p class="muted">${esc(t.apkBody)} ${esc(t.apkNote)}</p>
   <p class="muted small">${esc(t.directNote)}</p>
-  <details><summary>${esc(t.sha)} (${esc(t.version(ver(lang)))})</summary><code dir="ltr">${v.sha256}</code></details>
+  ${v.sha256 ? `<details><summary>${esc(t.sha)} (${esc(t.version(ver(lang)))})</summary><code dir="ltr">${v.sha256}</code></details>` : ""}
 </section>
 <section class="card">
   <h2>${esc(t.pwaTitle)}</h2>

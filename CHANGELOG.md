@@ -5,8 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## Unreleased
+## [Unreleased]
 
+## [0.24.0] - 2027-01-01
+
+برفی پلاس (۴۹ افغانی برای ۳۰ روز)، کد تخفیف، مزایای تازهٔ سوپر برفی، قیمت ویژهٔ ایران، و برفی سه‌بعدی روی کامپیوترهایی که حرکت کم را می‌خواهند. نسخهٔ اندروید 2400.
+Barfi Plus (49 AFN for 30 days), discount codes, new Barfi Super perks, the Iran price switch, and 3D Barfi on computers that ask for reduced motion. Android versionCode 2400.
+
+### Added
 - **برفی پلاس:** پلن تازه ۴۹ افغانی برای ۳۰ روز، با همهٔ امکانات سوپر برفی به جز برداشتن تبلیغات: ۲ برابر انرژی (۶۰)، روزی ۲ تماس ۵ دقیقه‌ای و روزی ۱۵ پیام به برفی (این محدودیت‌ها در جزئیات پلاس نشان داده می‌شوند؛ محدودیت‌های سوپر هنوز نه). نشان تأیید خاکستری برای پلاس، آبی برای سوپر و هیچ نشانی برای رایگان. با هر بار فعال شدن سوپر ۲ سپر روز پیاپی و با پلاس ۱ سپر هدیه داده می‌شود. قیمت سپر در فروشگاه دو برابر شد: ۱۰۰ الماس (قبلاً ۵۰) و سه سپر ۲۴۰ الماس (قبلاً ۱۲۰).
 - **کد تخفیف:** در صفحهٔ خرید سوپر و پلاس، کد تخفیف (درصدی یا مبلغ ثابت افغانی، برای یک یا هر دو پلن) روی سرور بررسی می‌شود و قیمت تازه و پیام آمادهٔ واتس‌اپ نشان داده می‌شود؛ هر کاربر هر کد را یک بار استفاده می‌کند و قیمت هیچ‌وقت کمتر از صفر نمی‌شود. بخش «کدهای تخفیف» در صفحهٔ مدیریت با آمار هر کد. لینک دعوت سوپر برای کاربران فعال سوپر دیگر نشان داده نمی‌شود.
 - Barfi Plus: a new 49 AFN / 30-day plan with everything in Barfi Super except ad removal: 2x energy (60), 2 calls a day of 5 minutes, 15 messages a day (shown on its details; Super's limits are still not shown). Gray verified badge for Plus, blue for Super, none for free. Each Super period gives 2 streak shields, each Plus period 1. Shield prices doubled: one 100 gems (was 50), three 240 (was 120).
@@ -19,7 +25,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - One name everywhere: Barfi Super. The "pro link" is now the "Super link"; no app text says "Pro" (Dari, Pashto, English). Code files and names renamed to Super (`SuperInvite`, `SuperAnnouncement`, `i18n/superInvite.ts`). Server table and column names (`pro_*`, migration 0024) are unchanged so the live server keeps working.
 - Buy Super page: Iran / Afghanistan switch; Iran shows 441,144 toman struck through and the special price 399,000 toman, a 3D bank card for card to card, and the note to send the receipt and account email on WhatsApp.
 
-## [Unreleased]
+### Fixed
+- **سه‌بعدی با حرکت کم:** روی کامپیوترهایی که تنظیم «حرکت کم» دارند (مثلاً ویندوز با جلوه‌های انیمیشن خاموش)، شخصیت‌ها دیگر به عکس ساکن تبدیل نمی‌شوند و سه‌بعدی با حالت آرام (حرکت آهسته‌تر، بدون کاغذ رنگی) می‌مانند (#139).
+- 3D characters stay in 3D when the system asks to reduce motion (e.g. Windows with animation effects off), using the stage's calm mode (slower clips, no confetti); the still picture is kept only for no WebGL, a missing model or a lost context (#139).
 
 ## [0.23.0] - 2026-12-30
 
