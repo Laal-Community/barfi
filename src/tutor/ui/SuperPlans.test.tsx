@@ -89,6 +89,7 @@ describe("tutor plans on screen", () => {
 
 describe("Buy Super page", () => {
   it("HesabPay coming soon (disabled), the number, WhatsApp-first warning and link, the price", async () => {
+    localStorage.setItem("barfi.superRegion", "af");
     await act(async () => root.render(<BuySuper onBack={() => {}} />));
     expect($("hesabpay-soon")!.getAttribute("aria-disabled")).toBe("true");
     expect($("hesabpay-soon")!.textContent).toContain(st.comingSoon);
@@ -97,6 +98,22 @@ describe("Buy Super page", () => {
     expect(($("super-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/93787356841");
     expect($("super-price")!.textContent).toBe(st.price("۹۹"));
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
+  });
+  it("the Iran switch: special toman price, the bank card, receipt note and the Iran WhatsApp", async () => {
+    localStorage.setItem("barfi.superRegion", "af");
+    await act(async () => root.render(<BuySuper onBack={() => {}} />));
+    expect($("super-iran")).toBeNull();
+    await act(async () => $("region-ir")!.click());
+    expect(localStorage.getItem("barfi.superRegion")).toBe("ir");
+    expect($("hesabpay-soon")).toBeNull();
+    expect($("super-iran-price")!.textContent).toContain("۳۹۹٬۰۰۰");
+    expect($("super-iran-price")!.textContent).toContain("۴۴۱٬۱۴۴");
+    expect($("super-iran-card")!.textContent).toContain("6277601132256486".match(/\d{4}/g)!.join(""));
+    expect($("super-iran-card")!.textContent).toContain("همایون محمدی");
+    expect($("super-receipt")!.textContent).toBe(st.receipt);
+    expect(($("super-iran-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/989224003487");
+    await act(async () => $("region-af")!.click());
+    expect($("super-credit")).not.toBeNull();
   });
   it("RTL strings exist in fa, ps and en; Barfi is never بارفی", () => {
     const all = JSON.stringify(SUPER_TEXT, (_k, v) => (typeof v === "function" ? v("X") : v));

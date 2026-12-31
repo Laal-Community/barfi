@@ -16,6 +16,12 @@ export const SUPER_WHATSAPP_URL = `https://wa.me/${SUPER_CONTACT_PHONE.replace(/
 export const SUPER_IRAN_PHONE = "+989224003487";
 export const SUPER_IRAN_PHONE_DISPLAY = "+98 922 4003 487";
 export const SUPER_IRAN_WHATSAPP_URL = `https://wa.me/${SUPER_IRAN_PHONE.replace(/\D/g, "")}`;
+/** Learners in Iran pay card to card (کارت به کارت) to this bank card, then send the receipt on WhatsApp. */
+export const SUPER_IRAN_CARD = "6277601132256486";
+export const SUPER_IRAN_CARD_HOLDER = "همایون محمدی";
+/** Iran price in toman: the regular price (shown struck through) and the special-offer price. */
+export const SUPER_IRAN_PRICE_OLD_TOMAN = 441144;
+export const SUPER_IRAN_PRICE_TOMAN = 399000;
 /** Barfi's support email. */
 export const SUPPORT_EMAIL = "barfi.support@gmail.com";
 /** Barfi Super's price in AFN for 30 days (lib/superPrice.ts, the one place it lives; also HesabPay's price). */
