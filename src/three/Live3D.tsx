@@ -1,11 +1,12 @@
 // <Live3D who="barfi" moment="lessonComplete" still={...} />: a character moment drawn in real 3D. The `still` picture
-// stands in where 3D truly can't run (reduced motion, no WebGL, no model, or the browser keeps taking WebGL away);
+// stands in only where 3D truly can't run (no WebGL, no model, or the browser keeps taking WebGL away). The system's
+// "reduce motion" setting does not turn the 3D off (Windows often has "animation effects" off): the
+// stage plays calmly instead (slower, no confetti; see CharacterStage's `calm`);
 // a slow or failed download, a busy moment (too many stages) or a lost context waits and tries again. While it waits,
 // the character's picture shows (at once on a weak network, else after WAIT_STILL_MS), so nothing on screen is ever
 // held up by a download; the 3D takes over when it is ready. Never a picture moved
 // with CSS. three.js loads only when the 3D path is taken (CharacterStage's own chunk).
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { reducedMotion } from "../lib/fx";
 import { CharacterStage, characterState, type CharacterId, type StageFail } from "./CharacterStage";
 import { MOMENT_MOOD, loops, type Moment } from "./moments";
 import type { Mood } from "./moods";
@@ -93,7 +94,6 @@ export function Live3D({ who, moment, mood, play, loop, frame, confetti, classNa
 
   useEffect(() => {
     let gone = false;
-    if (reducedMotion()) { setPhase("still"); return; }
     void characterState(who).then((s) => {
       if (gone) return;
       if (s === "retry") retryLater();

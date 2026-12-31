@@ -26,6 +26,16 @@ describe("Live3D", () => {
     expect(el.querySelector("[data-testid=stage]")?.getAttribute("data-mood")).toBe("celebrate");
     expect(el.querySelector("img")).toBeNull();
   });
+  it("keeps real 3D when the system asks to reduce motion (the stage plays calmly; only no WebGL means a picture)", async () => {
+    h.ready = true;
+    const mm = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: /reduce/.test(q), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+    try {
+      await act(async () => { root.render(<Live3D who="gulnaz" moment="friendsIdle" still={<StillArt src="/img/char-gulnaz.webp" />} />); });
+      expect(el.querySelector("[data-testid=stage]")).not.toBeNull();
+      expect(el.querySelector("img.char-still")).toBeNull();
+    } finally { window.matchMedia = mm; }
+  });
   it("shows the still picture, with no motion classes, when 3D can't run", async () => {
     await act(async () => { root.render(<Live3D who="ali" moment="hint" still={<StillArt src="/img/char-saad.webp" />} />); });
     const img = el.querySelector("img")!;
