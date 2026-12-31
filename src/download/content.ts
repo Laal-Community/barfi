@@ -7,13 +7,15 @@
  * (read them from the AppKhana page: Version, Updated, Size and SHA-256).
  */
 export const APK_RELEASE = {
-  version: "0.23.0",
+  version: "0.24.0",
   /** ISO date the version went live on AppKhana. */
-  date: "2026-12-30",
+  date: "2027-01-01",
   sizeMb: 35,
   url: "https://myappkhana.com/en/app/barfi",
-  sha256: "86a69b373a59724da262e3207d5f39fdbc5ddb5bd0bbe3b57d640c5b030c259d",
-} as const;
+  /** SHA-256 of the signed APK. An APK can't carry its own hash, so the release commit leaves this empty (the page
+   *  hides the line) and a commit after the release fills it in for the web. */
+  sha256: "",
+} as { version: string; date: string; sizeMb: number; url: string; sha256: string };
 
 /** Always the newest GitHub release's APK (every release carries barfi.apk). */
 export const DIRECT_APK_URL = "https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk";
