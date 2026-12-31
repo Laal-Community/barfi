@@ -662,9 +662,13 @@ do $$ begin
   end if;
 end $$;
 
+-- Only where the HesabPay purchases table exists (0003). Some databases never ran 0003.
+do $outer$ begin
+  if to_regclass('public.purchases') is not null then
+    execute $sql$
 create or replace function public.fulfill_purchase(p_purchase uuid, p_transaction text, p_amount numeric)
 returns text
-language plpgsql security definer set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $fn$
 declare
   p public.purchases%rowtype;
 begin
@@ -703,7 +707,12 @@ begin
      where id = p.discount_redemption and user_id = p.user_id and status <> 'paid';
   end if;
   return 'fulfilled';
-end $$;
+end $fn$
+    $sql$;
+    revoke all on function public.fulfill_purchase(uuid, text, numeric) from public, anon, authenticated;
+    grant execute on function public.fulfill_purchase(uuid, text, numeric) to service_role;
+  end if;
+end $outer$;
 
 -- ---------- grants ----------
 revoke all on function public.barfi_plan_price(text) from public, anon;
@@ -743,5 +752,3 @@ revoke all on function public.admin_super_list() from public, anon;
 grant execute on function public.admin_super_list() to authenticated;
 revoke all on function public.admin_super_add(text, text, timestamptz, numeric, text, text) from public, anon;
 grant execute on function public.admin_super_add(text, text, timestamptz, numeric, text, text) to authenticated;
-revoke all on function public.fulfill_purchase(uuid, text, numeric) from public, anon, authenticated;
-grant execute on function public.fulfill_purchase(uuid, text, numeric) to service_role;
