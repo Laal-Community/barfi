@@ -14,7 +14,7 @@ export const APK_RELEASE = {
   url: "https://myappkhana.com/en/app/barfi",
   /** SHA-256 of the signed APK. An APK can't carry its own hash, so the release commit leaves this empty (the page
    *  hides the line) and a commit after the release fills it in for the web. */
-  sha256: "",
+  sha256: "d69952253e1382f5c9b1eafe10b4c8835e7f4c202f220d0fe8a973bd53b4ffaf",
 } as { version: string; date: string; sizeMb: number; url: string; sha256: string };
 
 /** Always the newest GitHub release's APK (every release carries barfi.apk). */
