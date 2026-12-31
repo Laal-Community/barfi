@@ -8,7 +8,7 @@ describe("accent themes unlock by level", () => {
     expect(SHOP.some((x) => x.kind === "theme")).toBe(false);
   });
   it("open at levels 3, 6 and 10", () => {
-    expect(THEME_LEVELS).toEqual({ barfi: 1, sunset: 3, night: 6, garden: 10 });
+    expect(THEME_LEVELS).toEqual({ barfi: 1, sunset: 3, night: 6, garden: 10, super: Infinity }); // "super" is the Barfi Super colour, never by level
     expect(themeUnlocked("barfi", 1)).toBe(true);
     expect(themeUnlocked("sunset", 2)).toBe(false);
     expect(themeUnlocked("sunset", 3)).toBe(true);
