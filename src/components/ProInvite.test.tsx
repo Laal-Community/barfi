@@ -19,8 +19,8 @@ describe("pro invite banner", () => {
   it("says 3 friends with the pro link give YOU a free month, that normal invites don't count, and shows the pro link", () => {
     act(() => root.render(<ProInviteCard status={status} variant="section" t={PRO_INVITE_TEXT.en} />));
     const text = el.textContent!;
-    expect(text).toContain("Invite 3 friends with your pro link and get Super Barfi free for one month");
-    expect(text).toContain("1 of 3 friends joined with your pro link");
+    expect(text).toContain("Invite 3 friends with your Super link and get Super Barfi free for one month");
+    expect(text).toContain("1 of 3 friends joined with your Super link");
     expect(text).toContain("The Super month is for you, the inviter");
     expect(text).toContain("Normal invites don't count");
     expect(text).toContain("barfiaf.vercel.app/i/K7M2QX");

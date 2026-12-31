@@ -83,9 +83,9 @@ describe("floating announcement", () => {
     const d = document.querySelector(".pro-announce")!;
     expect(d.getAttribute("role")).toBe("dialog");
     expect(d.getAttribute("aria-modal")).toBe("true");
-    expect(document.getElementById("pa-title")!.textContent).toContain("Invite 3 friends with your pro link");
+    expect(document.getElementById("pa-title")!.textContent).toContain("Invite 3 friends with your Super link");
     expect(d.textContent).toContain("Important announcement");
-    expect(d.textContent).toContain("0 of 3 friends joined with your pro link");
+    expect(d.textContent).toContain("0 of 3 friends joined with your Super link");
     expect(d.textContent).toContain("Normal invites don't count");
     expect(d.textContent).toContain("/i/K7M2QX");
     expect(d.querySelector("[aria-label=Close]")).not.toBeNull();
