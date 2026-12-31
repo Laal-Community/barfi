@@ -228,3 +228,17 @@ describe("discount codes", () => {
     expect((await db.query<{ ok: boolean }>(`select barfi_plus_until > now() + interval '29 days' as ok from public.entitlements where user_id = '${B3}'`)).rows[0].ok).toBe(true);
   });
 });
+
+describe("rollback", () => {
+  it("undoes 0025 cleanly (Super stays, Plus and codes go) and 0025 runs again after it", async () => {
+    await db.exec(readFileSync(new URL("../rollback/0025_barfi_plus_and_discount_codes_rollback.sql", DIR), "utf8"));
+    expect(await one(SUP, "select public.my_super() as r")).toMatchObject({ active: true });
+    expect(await one(PLUS, "select public.my_super() as r")).toMatchObject({ active: false });
+    expect((await db.query("select to_regclass('public.discount_codes') as t")).rows[0]).toEqual({ t: null });
+    await fails(as(FREE, "select public.claim_plan_freezes()"), /does not exist/);
+    expect(await quota(SUP, "chat")).toMatchObject({ plan: "super", limit: 30 });
+    await db.exec(readFileSync(new URL("0025_barfi_plus_and_discount_codes.sql", DIR), "utf8"));
+    expect(await one(SUP, "select public.my_super() as r")).toMatchObject({ plan: "super" });
+    expect(await one(PLUS, "select public.my_super() as r")).toMatchObject({ plan: "free" }); // the Plus grant was removed
+  });
+});

@@ -221,3 +221,19 @@
 .adm-tag.paid { color: var(--green, #1f8f5f); }
 .adm-expired { opacity: .6; }
 .adm-super-duration { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+.adm-tag.plan-super { color: #1d8cf0; }
+.adm-tag.plan-plus { color: #6b7686; }
+/* Admin › Discount codes */
+.adm-codes-form { display: grid; gap: 8px; padding: 12px; }
+.adm-codes-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.adm-codes-row > * { min-width: 0; }
+.adm-code-card { display: grid; gap: 6px; padding: 12px; }
+.adm-code-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.adm-code-head strong { font-size: 1.05rem; letter-spacing: .05em; }
+.adm-code-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+.adm-code-stats div { display: grid; gap: 2px; padding: 6px 8px; border-radius: 10px; background: rgba(79, 147, 219, .08); }
+.adm-code-stats b { font-size: 1rem; }
+.adm-code-stats span { font-size: .78rem; opacity: .8; }
+.adm-code-card.off { opacity: .6; }
+.adm-pill.on { color: var(--green, #1f8f5f); }
+.adm-pill.off { color: #c0392b; }

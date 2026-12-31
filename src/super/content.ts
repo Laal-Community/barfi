@@ -2,9 +2,9 @@
 // and English (en), for search engines and for links shared outside the app. Rendered to static HTML by ./render.ts.
 // The app's own Buy Super screen (src/screens/BuySuper.tsx, strings in src/i18n/superPlan.ts) says the same things;
 // keep the two in step. ps: needs a native-speaker review (all Pashto strings, Dec 2026).
-import { SUPER_PRICE_AFN, SUPER_DAYS } from "../lib/superPrice";
+import { SUPER_PRICE_AFN, SUPER_DAYS, PLUS_PRICE_AFN } from "../lib/superPrice";
 
-export { SUPER_PRICE_AFN, SUPER_DAYS };
+export { SUPER_PRICE_AFN, SUPER_DAYS, PLUS_PRICE_AFN };
 export const SUPER_PAGE = "super" as const;
 /** The app opens straight on Buy Super with this (src/App.tsx). */
 export const SUPER_APP_PATH = "?view=super";
@@ -25,6 +25,8 @@ export interface SuperPageText {
   currency: string; period: string; perDay(n: string): string;
   cta: string; ctaNote: string;
   benefitsTitle: string; benefits: string[]; freeTitle: string; free: string[];
+  /** Barfi Plus (Dec 31 2026): its price and limits are shown; it keeps ads. Same words as src/i18n/plans.ts. */
+  plusTitle: string; plusPrice(n: string): string; plusBenefits: string[]; plusAds: string;
   missionTitle: string; missionBody: string; mission: string[];
   howTitle: string; howSteps: string[]; hesabpay: string; comingSoon: string;
   whatsapp: string; iranTitle: string; iranWhatsapp: string; warning: string;
@@ -39,6 +41,9 @@ const fa: SuperPageText = {
   cta: "سوپر برفی را در اپ بگیر", ctaNote: "برفی باز می‌شود و صفحهٔ خرید سوپر برفی را می‌بینی.",
   benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام", "مرور اشتباه‌هایت در تمرین", "امتحان پرش بی‌نهایت", "شال، قاب و رنگ ویژهٔ سوپر"],
   freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود", "امتحان پرش: هفته‌ای ۱ بار"],
+  plusTitle: "برفی پلاس", plusPrice: (n) => `${n} افغانی برای ۳۰ روز`,
+  plusBenefits: ["۲ برابر انرژی (۶۰ به جای ۳۰)", "روزی ۲ تماس ۵ دقیقه‌ای با برفی", "پیام به برفی: روزی ۱۵ پیام", "مرور اشتباه‌هایت در تمرین", "امتحان پرش بی‌نهایت", "نشان تأیید خاکستری کنار نامت"],
+  plusAds: "برفی پلاس تبلیغات را برنمی‌دارد.",
   missionTitle: "خرید تو فقط یک اشتراک نیست",
   missionBody: "با هر خرید سوپر برفی به افغانستان کمک می‌کنی که ابزارهای آموزشی باکیفیت‌تر و بهتری داشته باشد. پول تو صرف ساختن برفی و ابزارهای تازه برای مردم ما می‌شود.",
   mission: ["درس‌های تازه و باکیفیت‌تر", "برفی هوشمندتر و صدای بهتر", "ابزارهای آموزشی بیشتر برای افغانستان"],
@@ -65,6 +70,9 @@ const ps: SuperPageText = {
   cta: "سوپر برفي په اپ کې واخله", ctaNote: "برفي پرانیستل کېږي او د سوپر برفي د پېرلو پاڼه وینې.",
   benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه", "په تمرین کې د خپلو تېروتنو بیاکتنه", "بې‌حده د ټوپ ازموینې", "د سوپر ځانګړی شال، چوکاټ او رنګ"],
   freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي", "د ټوپ ازموینه: اونۍ کې ۱ ځل"],
+  plusTitle: "برفي پلس", plusPrice: (n) => `د ۳۰ ورځو لپاره ${n} افغانۍ`,
+  plusBenefits: ["دوه چنده انرژي (۶۰ د ۳۰ پر ځای)", "ورځې ۲ زنګونه له برفي سره، هر یو ۵ دقیقې", "برفي ته پیغام: ورځې ۱۵ پیغامونه", "په تمرین کې د خپلو تېروتنو بیاکتنه", "بې‌حده د ټوپ ازموینې", "ستا د نوم تر څنګ خړ تایید نښان"],
+  plusAds: "برفي پلس اعلانونه نه لرې کوي.",
   missionTitle: "ستا پېرود یوازې ګډون نه دی",
   missionBody: "د سوپر برفي په هر پېرود سره له افغانستان سره مرسته کوې چې ښه او باکیفیته زده‌کړیز اوزار ولري. ستا پیسې د برفي او زموږ د خلکو لپاره د نویو اوزارونو په جوړولو لګېږي.",
   mission: ["نوي او ښه درسونه", "هوښیار برفي او ښه غږ", "د افغانستان لپاره ډېر زده‌کړیز اوزار"],
@@ -91,6 +99,9 @@ const en: SuperPageText = {
   cta: "Get Barfi Super in the app", ctaNote: "Barfi opens on the Barfi Super page.",
   benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages", "Practise your mistakes", "Unlimited jump exams", "The Super scarf, frame and colour"],
   freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours", "Jump exams: 1 a week"],
+  plusTitle: "Barfi Plus", plusPrice: (n) => `${n} AFN for 30 days`,
+  plusBenefits: ["2x energy (60 instead of 30)", "2 calls a day with Barfi, 5 minutes each", "Text Barfi: 15 messages a day", "Practise your mistakes", "Unlimited jump exams", "A gray verified badge by your name"],
+  plusAds: "Barfi Plus doesn't remove ads.",
   missionTitle: "More than a subscription",
   missionBody: "Every Barfi Super purchase helps Afghanistan get better, higher-quality learning tools. Your money goes into building Barfi and new tools for our people.",
   mission: ["New, better lessons", "A smarter Barfi with a better voice", "More learning tools for Afghanistan"],

@@ -37,6 +37,24 @@ const st = SUPER_TEXT.fa;
 const freeQ = (remaining: number, limit: number) => ({ plan: "free" as const, remaining, limit, resetAt: Date.now() + 3600_000, callSeconds: 120 });
 
 describe("tutor plans on screen", () => {
+  const plusQ = (remaining: number, limit: number) => ({ plan: "plus" as const, remaining, limit, resetAt: Date.now() + 3600_000, callSeconds: 300, plusUntil: null });
+  it("Barfi Plus: 5-minute calls with its own counter, and its own limit message", async () => {
+    useTutorPlan.setState({ plan: "plus", call: plusQ(2, 2) });
+    await act(async () => root.render(<SuperBarfi />));
+    expect($("tutor-free-left")!.textContent).toBe(st.plusCallsLeft("۲"));
+    expect(el.textContent).toContain(st.minutes("۵"));
+    useTutorPlan.setState({ plan: "plus", call: plusQ(0, 2) });
+    await act(async () => root.render(<SuperBarfi />));
+    expect($("tutor-limit")!.textContent).toContain(st.plusCallLimitTitle);
+  });
+  it("Barfi Plus text chat: 15 a day with a counter, then the Plus limit", async () => {
+    useTutorPlan.setState({ plan: "plus", chat: { ...plusQ(14, 15), kind: "chat" } });
+    await act(async () => root.render(<TextBarfi tt={TUTOR.fa} uiLang="fa" chatLang="fa" onChatLang={() => {}} />));
+    expect($("chat-free-left")!.textContent).toBe(st.plusMsgsLeft("۱۴"));
+    useTutorPlan.setState({ plan: "plus", chat: { ...plusQ(0, 15), kind: "chat" } });
+    await act(async () => root.render(<TextBarfi tt={TUTOR.fa} uiLang="fa" chatLang="fa" onChatLang={() => {}} />));
+    expect($("chat-limit")!.textContent).toContain(st.plusChatLimitTitle);
+  });
   it("free call used: upsell with Get Barfi Super → Buy Super", async () => {
     const onBuy = vi.fn();
     useTutorPlan.setState({ plan: "free", call: freeQ(0, 1) });
@@ -95,7 +113,10 @@ describe("Buy Super page", () => {
     expect($("hesabpay-soon")!.textContent).toContain(st.comingSoon);
     expect($("super-credit")!.textContent).toContain("+93 787 356 841");
     expect($("super-warning")!.textContent).toBe(st.warning);
-    expect(($("super-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/93787356841");
+    // the WhatsApp chat opens with the purchase message filled in (plan, account email, price)
+    const wa = ($("super-whatsapp") as HTMLAnchorElement).href;
+    expect(wa.startsWith("https://wa.me/93787356841?text=")).toBe(true);
+    expect(decodeURIComponent(wa.split("?text=")[1])).toContain("سوپر برفی");
     expect($("super-price")!.textContent).toBe(st.price("۹۹"));
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
   });

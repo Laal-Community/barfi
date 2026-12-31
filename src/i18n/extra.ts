@@ -53,7 +53,7 @@ const EXTRA = {
       // Learners and growth (v0.16.0).
       users: "کاربران", usersShown: (n: string, all: string) => `${n} از ${all} کاربر`,
       search: "جستجوی نام، نام کاربری یا ایمیل", clear: "پاک کردن فیلترها", exportCsv: "دریافت CSV",
-      plan: "پلن", planAll: "همهٔ پلن‌ها", planFree: "رایگان", planPlus: "برفی پلاس",
+      plan: "پلن", planAll: "همهٔ پلن‌ها", planFree: "رایگان", planPlus: "سوپر برفی",
       joined: "ثبت‌نام", joinedAll: "از همیشه", joined1d: "۲۴ ساعت گذشته", joined7d: "۷ روز گذشته", joined30d: "۳۰ روز گذشته", joined90d: "۹۰ روز گذشته",
       activity: "فعالیت", activityAll: "همه", active7: "درس در ۷ روز", active30: "درس در ۳۰ روز", idle30: "بیش از ۳۰ روز بی‌درس", never: "هنوز درسی نخوانده",
       provider: "روش ورود", providerAll: "همهٔ روش‌ها", sortBy: "مرتب‌سازی",
@@ -152,7 +152,7 @@ const EXTRA = {
       // Learners and growth (v0.16.0).
       users: "کارنان", usersShown: (n: string, all: string) => `${n} له ${all} کارنانو`,
       search: "نوم، کارن نوم یا برېښنالیک ولټوه", clear: "چاڼګرونه پاک کړه", exportCsv: "CSV ښکته کړه",
-      plan: "پلان", planAll: "ټول پلانونه", planFree: "وړیا", planPlus: "برفي پلس",
+      plan: "پلان", planAll: "ټول پلانونه", planFree: "وړیا", planPlus: "سوپر برفي",
       joined: "نوم‌لیکنه", joinedAll: "له پیله", joined1d: "تېر ۲۴ ساعته", joined7d: "تېرې ۷ ورځې", joined30d: "تېرې ۳۰ ورځې", joined90d: "تېرې ۹۰ ورځې",
       activity: "فعالیت", activityAll: "ټول", active7: "په ۷ ورځو کې لوست", active30: "په ۳۰ ورځو کې لوست", idle30: "له ۳۰ ورځو زیات بې لوسته", never: "تر اوسه یې لوست نه دی لوستی",
       provider: "د ننوتو لاره", providerAll: "ټولې لارې", sortBy: "ترتیب",
@@ -250,7 +250,7 @@ const EXTRA = {
       // Learners and growth (v0.16.0).
       users: "Learners", usersShown: (n: string, all: string) => `${n} of ${all} learners`,
       search: "Search name, username or email", clear: "Clear filters", exportCsv: "Download CSV",
-      plan: "Plan", planAll: "All plans", planFree: "Free", planPlus: "Barfi Plus",
+      plan: "Plan", planAll: "All plans", planFree: "Free", planPlus: "Barfi Super",
       joined: "Joined", joinedAll: "Any time", joined1d: "Last 24 hours", joined7d: "Last 7 days", joined30d: "Last 30 days", joined90d: "Last 90 days",
       activity: "Activity", activityAll: "All", active7: "Lesson in 7 days", active30: "Lesson in 30 days", idle30: "No lesson for 30+ days", never: "No lesson yet",
       provider: "Sign-in method", providerAll: "All methods", sortBy: "Sort by",

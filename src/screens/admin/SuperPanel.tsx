@@ -4,23 +4,25 @@
 // admin_super_* (supabase/migrations/0020_super_barfi.sql); before that migration it says which one to run.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { superText } from "../../i18n/superPlan";
+import { planText } from "../../i18n/plans";
 import { fd } from "../../lib/text";
 import { looksLikeEmail, type AdminError } from "../../lib/admin";
 import {
   addedPerMonth, adminSuperAdd, adminSuperExpire, adminSuperList, adminSuperRemove, endAfter, filterSuper, isActive, parseCount, superCounts,
-  type DurationUnit, type SuperFilter, type SuperKind, type SuperRow,
+  type DurationUnit, type GrantPlan, type SuperFilter, type SuperKind, type SuperRow,
 } from "../../lib/adminSuper";
 import Chart, { type Series } from "./Chart";
 import { Pick, Seg } from "./controls";
 
 export default function SuperPanel({ lang, locale, reload, retryText, loadingText }: { lang: string; locale: string; reload: number; retryText: string; loadingText: string }) {
   const st = superText(lang).admin;
+  const pa = planText(lang).admin;
   const [rows, setRows] = useState<SuperRow[] | null>(null);
   const [error, setError] = useState<AdminError | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [f, setF] = useState<SuperFilter>({ kind: "all", status: "all", q: "" });
-  const [form, setForm] = useState<{ email: string; kind: SuperKind | null; count: string; unit: DurationUnit; amount: string; note: string }>({ email: "", kind: null, count: "", unit: "months", amount: "", note: "" });
+  const [form, setForm] = useState<{ email: string; plan: GrantPlan; kind: SuperKind | null; count: string; unit: DurationUnit; amount: string; note: string }>({ email: "", plan: "super", kind: null, count: "", unit: "months", amount: "", note: "" });
 
   const load = useCallback(async () => {
     setError(null);
@@ -53,9 +55,14 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
     if (!until) return setNote({ ok: false, text: st.durationNeeded });
     const amount = form.kind === "paid" && form.amount.trim() ? Number(form.amount.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))) : null;
     setBusy(true);
-    const r = await adminSuperAdd({ email: form.email, kind: form.kind, until, amount: amount !== null && Number.isFinite(amount) && amount >= 0 ? amount : null, note: form.note });
+    const r = await adminSuperAdd({ email: form.email, plan: form.plan, kind: form.kind, until, amount: amount !== null && Number.isFinite(amount) && amount >= 0 ? amount : null, note: form.note });
     setBusy(false);
-    if (r.ok) { setForm({ email: "", kind: null, count: "", unit: "months", amount: "", note: "" }); setNote({ ok: true, text: st.added }); void load(); }
+    if (r.ok) {
+      setForm({ email: "", plan: "super", kind: null, count: "", unit: "months", amount: "", note: "" });
+      const used = r.data && typeof r.data === "object" && r.data.code ? r.data : null;
+      setNote({ ok: true, text: used ? `${st.added} ${pa.codeApplied(String(used.code), fd(Number(used.final ?? 0)))}` : st.added });
+      void load();
+    }
     else setNote({ ok: false, text: r.error === "missing" ? st.missing : r.error === "invalid" ? st.invalidEmail : st.failed });
   };
   const act = async (fn: (e: string) => ReturnType<typeof adminSuperExpire>, email: string, ask: string) => {
@@ -86,6 +93,14 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
       <form className="adm-card adm-super-form" onSubmit={add} data-testid="super-add">
         <input className="adm-input" size={1} type="email" dir="ltr" inputMode="email" autoComplete="off" placeholder={st.email} aria-label={st.email}
           value={form.email} maxLength={254} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <div className="adm-super-kind" role="radiogroup" aria-label={pa.plan} data-testid="super-plan">
+          <span>{pa.plan}</span>
+          {(["super", "plus"] as const).map((k) => (
+            <label key={k} className={`adm-radio ${form.plan === k ? "on" : ""}`}>
+              <input type="radio" name="super-plan" value={k} checked={form.plan === k} onChange={() => setForm({ ...form, plan: k })} />{k === "plus" ? pa.plus : pa.super}
+            </label>
+          ))}
+        </div>
         <div className="adm-super-kind" role="radiogroup" aria-label={st.kind} aria-required="true">
           <span>{st.kind}</span>
           {(["gift", "paid"] as const).map((k) => (
@@ -119,10 +134,11 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
           {shown.map((r) => {
             const live = isActive(r);
             return (
-              <li key={`${r.source}:${r.email}`} className={live ? "" : "adm-expired"}>
+              <li key={`${r.source}:${r.plan ?? "super"}:${r.email}`} className={live ? "" : "adm-expired"}>
                 <div className="adm-super-main">
                   <span dir="ltr" className="adm-mail">{r.email}</span>
                   <small>
+                    <b className={`adm-tag plan-${r.plan ?? "super"}`} data-testid="super-row-plan">{r.plan === "plus" ? pa.plus : pa.super}</b>{" · "}
                     <b className={`adm-tag ${r.kind}`}>{r.kind === "gift" ? st.gift : st.paid}</b>
                     {" · "}{live ? (r.until ? st.endsOn(day(r.until)) : st.noEnd) : st.expired}
                     {r.amount_afn !== null && <> · {st.amountAfn(fd(r.amount_afn))}</>}

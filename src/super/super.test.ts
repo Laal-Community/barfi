@@ -45,4 +45,14 @@ describe("/super page", () => {
     expect(v.rewrites).toContainEqual({ source: "/super/ps", destination: "/super/ps/index.html" });
     expect(readFileSync(new URL("../../index.html", import.meta.url), "utf8")).toContain('href="%BASE_URL%super"');
   });
+  it("shows Barfi Plus beside Super: 49 AFN, its limits, and that it keeps ads (Super's limits still not shown)", () => {
+    expect(html).toContain("برفی پلاس");
+    expect(html).toContain("۴۹ افغانی برای ۳۰ روز");
+    expect(html).toContain("روزی ۱۵ پیام");
+    expect(html).toContain("برفی پلاس تبلیغات را برنمی‌دارد.");
+    const en = renderSuperPage({ base: "/", lang: "en" });
+    expect(en).toContain("49 AFN for 30 days"); expect(en).toContain("2x energy (60 instead of 30)");
+    const superCard = html.match(/<div class="card plan super">(.*?)<\/div>/s)![1];
+    expect(superCard.replace(/<[^>]+>/g, " ")).not.toMatch(/[0-9۰-۹]/);
+  });
 });

@@ -49,7 +49,7 @@ export interface SuperText {
 
 const fa: SuperText = {
   name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
-  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام", "مرور اشتباه‌هایت در تمرین", "امتحان پرش بی‌نهایت", "شال، قاب و رنگ ویژهٔ سوپر", "نشان تأیید آبی کنار نامت", "۲ سپر روز پیاپی با هر بار فعال شدن", "بدون تبلیغات"],
+  benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام", "مرور اشتباه‌هایت در تمرین", "امتحان پرش بی‌نهایت", "شال، قاب و رنگ ویژهٔ سوپر", "نشان تأیید آبی کنار نامت", "دو سپر روز پیاپی با هر بار فعال شدن", "بدون تبلیغات"],
   freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود", "امتحان پرش: هفته‌ای ۱ بار"],
   price: (n) => `۳۰ روزه ${n} افغانی`, priceTodo: "",
   currency: "افغانی", period: "برای ۳۰ روز", cta: "همین حالا سوپر برفی بگیر", ribbon: "پیشنهاد ویژه", perDay: (n) => `روزی کمتر از ${n} افغانی`,
@@ -99,7 +99,7 @@ const fa: SuperText = {
 // ps: needs native review (all strings below)
 const ps: SuperText = {
   name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
-  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه", "په تمرین کې د خپلو تېروتنو بیاکتنه", "بې‌حده د ټوپ ازموینې", "د سوپر ځانګړی شال، چوکاټ او رنګ", "ستا د نوم تر څنګ شین تایید نښان", "په هر فعالېدو ۲ د پرله‌پسې ورځو ډالونه", "اعلانونه نشته"],
+  benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه", "په تمرین کې د خپلو تېروتنو بیاکتنه", "بې‌حده د ټوپ ازموینې", "د سوپر ځانګړی شال، چوکاټ او رنګ", "ستا د نوم تر څنګ شین تایید نښان", "په هر فعالېدو دوه د پرله‌پسې ورځو ډالونه", "اعلانونه نشته"],
   freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي", "د ټوپ ازموینه: اونۍ کې ۱ ځل"],
   price: (n) => `۳۰ ورځې ${n} افغانۍ`, priceTodo: "",
   currency: "افغانۍ", period: "د ۳۰ ورځو لپاره", cta: "همدا اوس سوپر برفي واخله", ribbon: "ځانګړې وړاندیز", perDay: (n) => `ورځې له ${n} افغانیو کم`,
@@ -148,7 +148,7 @@ const ps: SuperText = {
 
 const en: SuperText = {
   name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
-  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages", "Practise your mistakes", "Unlimited jump exams", "The Super scarf, frame and colour", "A blue verified badge by your name", "2 streak shields each time it starts", "No ads"],
+  benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages", "Practise your mistakes", "Unlimited jump exams", "The Super scarf, frame and colour", "A blue verified badge by your name", "Two streak shields each time it starts", "No ads"],
   freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours", "Jump exams: 1 a week"],
   price: (n) => `30 days, ${n} AFN`, priceTodo: "",
   currency: "AFN", period: "for 30 days", cta: "Get Barfi Super now", ribbon: "Special offer", perDay: (n) => `Less than ${n} AFN a day`,

@@ -1,10 +1,13 @@
 // Barfi checkout: start a HesabPay payment for a signed-in learner.
 // GET  /api/pay/create → { configured: boolean, sandbox: boolean }   (the app shows "Buy" only when configured)
-// POST /api/pay/create { product: "gems100" | "plus30" }, Authorization: Bearer <Supabase access token>
+// POST /api/pay/create { product: "gems100" | "plus30" | "bplus30", code?: discount code }, Authorization: Bearer <Supabase access token>
+//      A code (Super/Plus only) is checked and recorded by public.discount_apply_for (0025); the purchase is then made
+//      for its final price and marks the code paid when HesabPay confirms. A code that makes it free is refused here
+//      (HesabPay can't take 0): the learner arranges it on WhatsApp.
 //      → { url, order }   (the app sends the browser to url, HesabPay's hosted checkout)
 // Server env: HESABPAY_API_KEY, HESABPAY_ENV (sandbox | production, default sandbox), SUPABASE_SERVICE_ROLE_KEY,
 // optional SUPABASE_URL and APP_URL. Nothing here credits gems or Plus: only the verified webhook does.
-import { PRODUCTS, appUrlFrom, bearer, isProduct, payConfig, serviceHeaders, sessionBody } from "../_lib/pay.js";
+import { PRODUCTS, appUrlFrom, bearer, isProduct, payConfig, planOfProduct, serviceHeaders, sessionBody } from "../_lib/pay.js";
 
 interface Req { method?: string; body?: unknown; headers: Record<string, string | string[] | undefined> }
 interface Res { status(code: number): Res; setHeader(name: string, value: string): void; json(body: unknown): void; end(): void }
@@ -43,7 +46,25 @@ export default async function handler(req: Req, res: Res) {
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json({ error: "bad-json" }); } }
   const productId = (body as { product?: unknown } | null)?.product;
   if (!isProduct(productId)) return res.status(400).json({ error: "product" });
-  const product = PRODUCTS[productId];
+  let product = PRODUCTS[productId];
+  const rawCode = (body as { code?: unknown } | null)?.code;
+  const plan = planOfProduct(productId);
+  let redemption: number | null = null;
+  if (typeof rawCode === "string" && rawCode.trim() && plan) {
+    try {
+      const r = await fetch(`${cfg.supabaseUrl}/rest/v1/rpc/discount_apply_for`, {
+        method: "POST", headers: serviceHeaders(cfg.serviceKey), body: JSON.stringify({ p_user: user.id, p_code: rawCode.slice(0, 40), p_plan: plan }),
+      });
+      const q = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; final?: number; redemption?: number } | null;
+      if (!r.ok || !q) return res.status(502).json({ error: "db" });
+      if (!q.ok) return res.status(400).json({ error: "code", reason: q.reason ?? "not_found" });
+      const final = Number(q.final);
+      if (!Number.isFinite(final) || final < 0 || final > product.price) return res.status(400).json({ error: "code", reason: "not_found" });
+      if (final === 0) return res.status(400).json({ error: "code-free" });
+      product = { ...product, price: final };
+      redemption = Number.isFinite(Number(q.redemption)) ? Number(q.redemption) : null;
+    } catch { return res.status(502).json({ error: "db" }); }
+  }
   const appUrl = appUrlFrom(cfg, req.headers);
   if (!appUrl) return res.status(500).json({ error: "app-url" });
 
@@ -52,7 +73,7 @@ export default async function handler(req: Req, res: Res) {
   try {
     const r = await fetch(`${cfg.supabaseUrl}/rest/v1/purchases`, {
       method: "POST", headers: { ...serviceHeaders(cfg.serviceKey), prefer: "return=representation" },
-      body: JSON.stringify({ user_id: user.id, product: product.id, amount_afn: product.price }),
+      body: JSON.stringify({ user_id: user.id, product: product.id, amount_afn: product.price, ...(redemption !== null ? { discount_redemption: redemption } : {}) }),
     });
     if (!r.ok) { console.error("purchase insert failed", r.status, (await r.text()).slice(0, 200)); return res.status(502).json({ error: "db" }); }
     orderId = ((await r.json()) as { id: string }[])[0]?.id;
