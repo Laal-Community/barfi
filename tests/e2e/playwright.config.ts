@@ -22,7 +22,7 @@ export const chromeArgs = [
 export default defineConfig({
   testDir: ".",
   testMatch: /.*\.e2e\.ts$/,
-  testIgnore: process.env.PW_LIVE ? [] : ["live/**"],
+  testIgnore: process.env.PW_LIVE ? ["plans/**"] : ["live/**", "plans/**"], // plans/ has its own config (playwright.plans.config.ts)
   timeout: 90_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,
