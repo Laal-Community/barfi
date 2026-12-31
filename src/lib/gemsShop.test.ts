@@ -47,7 +47,7 @@ describe("buying", () => {
     expect(st().buy("freeze", "tap-1")).toBeNull();
     expect(st().purchases.length).toBe(1);
     expect(st().freezes).toBe(2);
-    expect(gemsOf(st())).toBe(500 - 75); // one shield: 75 gems (was 50)
+    expect(gemsOf(st())).toBe(500 - 100); // one shield: 100 gems (was 50)
   });
   it("cannot buy a one-off item twice", () => {
     useStore.setState({ gems: { earned: 500, spent: 0 } });
@@ -63,7 +63,7 @@ describe("buying", () => {
     expect(st().buy("freeze")).toBeNull();
     expect(st().freezes).toBe(MAX_FREEZES);
     expect(st().buy("freeze")).toBe("full");
-    expect(gemsOf(st())).toBe(1000 - 180 - 75); // three shields 180, one 75 (were 120 and 50)
+    expect(gemsOf(st())).toBe(1000 - 240 - 100); // three shields 240, one 100 (were 120 and 50)
   });
   it("keeps the old spent total and adds the ledger on top", () => {
     useStore.setState({ gems: { earned: 300, spent: 100 } });
@@ -167,7 +167,7 @@ describe("offline purchases and sync", () => {
 
 describe("shield consumption", () => {
   it("a bought shield covers a missed day exactly like the free one", () => {
-    useStore.setState({ gems: { earned: 75, spent: 0 }, freezes: 0 });
+    useStore.setState({ gems: { earned: 100, spent: 0 }, freezes: 0 });
     st().buy("freeze");
     const r = advanceStreak({ count: 6, last: "2026-12-10" }, st().freezes, "2026-12-12");
     expect(r).toMatchObject({ streak: { count: 7, last: "2026-12-12" }, usedFreeze: true, covered: ["2026-12-11"] });

@@ -335,7 +335,7 @@ describe("finishing a run in the store (anti-exploit)", () => {
     expect(useStore.getState().claimQuest(id)).toBeNull();
   });
   it("spends gems in the shop and never goes below zero", () => {
-    useStore.setState({ gems: { earned: 85, spent: 0 } });
+    useStore.setState({ gems: { earned: 110, spent: 0 } });
     expect(useStore.getState().buy("freeze")).toBeNull();
     expect(useStore.getState().freezes).toBe(2);
     expect(gemsOf(useStore.getState())).toBe(10);

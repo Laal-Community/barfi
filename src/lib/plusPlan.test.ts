@@ -122,9 +122,9 @@ describe("streak shields with a plan", () => {
 });
 
 describe("shield prices (+50%)", () => {
-  it("one shield 75 gems (was 50), three 180 (was 120)", () => {
-    expect(itemById("freeze")?.price).toBe(75);
-    expect(itemById("freeze-3")?.price).toBe(180);
-    expect(SHOP.filter((x) => x.kind === "freeze").map((x) => x.price)).toEqual([75, 180]);
+  it("one shield 100 gems (was 50), three 240 (was 120)", () => {
+    expect(itemById("freeze")?.price).toBe(100);
+    expect(itemById("freeze-3")?.price).toBe(240);
+    expect(SHOP.filter((x) => x.kind === "freeze").map((x) => x.price)).toEqual([100, 240]);
   });
 });
