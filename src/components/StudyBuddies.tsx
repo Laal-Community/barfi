@@ -12,7 +12,7 @@ import { useCloud, cloudEnabled } from "../lib/supabase";
 import { levelOf } from "../lib/levels";
 import { fd, today } from "../lib/text";
 import { copyText, shareLink } from "../lib/shareLink";
-import { ProInviteBanner, NormalInviteNote } from "./ProInvite";
+import { SuperInviteBanner, NormalInviteNote } from "./SuperInvite";
 import { haptic } from "../lib/haptics";
 import { useBack } from "../lib/back";
 import { useBuddies, loadMyCode, loadBuddies, nudgeBuddy, previewInvite, acceptInvite, loadInbox, markInboxSeen, claimReferral, takeReferralRewards, type Buddy, type Inviter } from "../lib/buddies";
@@ -71,7 +71,7 @@ export function StudyBuddiesSection({ onOpen }: { onOpen(id: string): void }) {
       <p className="hint-line">{b.hint}</p>
       <InviteCard code={code} />
       <NormalInviteNote />
-      <ProInviteBanner variant="section" />
+      <SuperInviteBanner variant="section" />
       <form className="people-search buddy-code-form" onSubmit={add}>
         <input className="answer-input" dir="ltr" value={typed} maxLength={80} autoCapitalize="characters" autoComplete="off" spellCheck={false}
           placeholder={b.enterPh} aria-label={b.enterCode} onChange={(e) => setTyped(e.target.value)} />
@@ -219,7 +219,7 @@ export function InvitePopup({ code, onClose, again = false }: { code: string; on
         <p>{again ? b.inviteBody : b.popupBody}</p>
         <InviteCard code={code} />
         <NormalInviteNote />
-        <ProInviteBanner variant="section" />
+        <SuperInviteBanner variant="section" />
         <button type="button" className="btn ghost" onClick={onClose}>{b.popupClose}</button>
       </section>
     </div>

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// The floating pro invite announcement: due on the 1st, 4th, 7th, … opening (counted per account per device, once per
+// The floating Super invite announcement: due on the 1st, 4th, 7th, … opening (counted per account per device, once per
 // launch), × / Later / Escape close it for this opening only, never after the free Super month was given, never
 // without migration 0024, and a guest's button opens sign-in.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -10,15 +10,15 @@ vi.mock("../lib/supabase", async (orig) => ({ ...(await orig<typeof import("../l
 vi.mock("../lib/inviteStatus", async (orig) => ({ ...(await orig<typeof import("../lib/inviteStatus")>()), loadInviteStatus: vi.fn(async () => null) }));
 vi.mock("./Account", () => ({ AccountSheet: () => <div data-testid="account-sheet" /> }));
 
-import { ProAnnouncement, ProAnnouncementSheet, dueOnOpen, countOpen, resetOpenCount, announcementAllowed, OPENS_KEY } from "./ProAnnouncement";
+import { SuperAnnouncement, SuperAnnouncementSheet, dueOnOpen, countOpen, resetOpenCount, announcementAllowed, OPENS_KEY } from "./SuperAnnouncement";
 import { useInviteStatus, BACKEND_KEY, type InviteStatus } from "../lib/inviteStatus";
 import { useCloud } from "../lib/supabase";
 import { useGuest } from "../lib/guest";
 import { useStore } from "../store";
-import { PRO_INVITE_TEXT } from "../i18n/proInvite";
+import { PRO_INVITE_TEXT } from "../i18n/superInvite";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-const status: InviteStatus = { invites: 0, kept: [], proCode: "K7M2QX", proCount: 0, proPending: 0, proClaimed: false, proUntil: null };
+const status: InviteStatus = { invites: 0, kept: [], superCode: "K7M2QX", superCount: 0, superPending: 0, superClaimed: false, superFreeUntil: null };
 let root: Root, el: HTMLDivElement;
 
 function signIn(s: InviteStatus | null = status, backend: "ready" | "missing" | "unknown" = "ready") {
@@ -34,9 +34,9 @@ function launch() {
   el?.remove();
   resetOpenCount();
   el = document.createElement("div"); document.body.appendChild(el); root = createRoot(el);
-  act(() => root.render(<ProAnnouncement home />));
+  act(() => root.render(<SuperAnnouncement home />));
   act(() => { vi.advanceTimersByTime(3000); });
-  return !!document.querySelector(".pro-announce");
+  return !!document.querySelector(".super-announce");
 }
 
 beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); useStore.setState({ language: "en" as never }); });
@@ -60,7 +60,7 @@ describe("when the announcement is due", () => {
     const base = { signedIn: true, backend: "ready", status, guestBackend: "unknown" };
     expect(announcementAllowed(base)).toBe(true);
     expect(announcementAllowed({ ...base, backend: "missing" })).toBe(false);
-    expect(announcementAllowed({ ...base, status: { ...status, proClaimed: true } })).toBe(false);
+    expect(announcementAllowed({ ...base, status: { ...status, superClaimed: true } })).toBe(false);
     expect(announcementAllowed({ ...base, signedIn: false, status: null })).toBe(false);
     expect(announcementAllowed({ ...base, signedIn: false, status: null, guestBackend: "ready" })).toBe(true);
   });
@@ -72,15 +72,15 @@ describe("floating announcement", () => {
     const seen = [1, 2, 3, 4, 5, 6, 7].map(() => {
       const shown = launch();
       if (shown) act(() => (document.querySelector(".pa-later") as HTMLButtonElement).click());
-      expect(document.querySelector(".pro-announce")).toBeNull(); // Later closed it for this opening
+      expect(document.querySelector(".super-announce")).toBeNull(); // Later closed it for this opening
       return shown;
     });
     expect(seen).toEqual([true, false, false, true, false, false, true]);
   });
-  it("has the full message, the pro link and a labelled modal dialog", () => {
+  it("has the full message, the Super link and a labelled modal dialog", () => {
     signIn();
     launch();
-    const d = document.querySelector(".pro-announce")!;
+    const d = document.querySelector(".super-announce")!;
     expect(d.getAttribute("role")).toBe("dialog");
     expect(d.getAttribute("aria-modal")).toBe("true");
     expect(document.getElementById("pa-title")!.textContent).toContain("Invite 3 friends with your Super link");
@@ -94,11 +94,11 @@ describe("floating announcement", () => {
     signIn();
     launch();
     act(() => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); });
-    expect(document.querySelector(".pro-announce")).toBeNull();
+    expect(document.querySelector(".super-announce")).toBeNull();
     [2, 3].forEach(() => launch());
     expect(launch()).toBe(true); // 4th opening
     act(() => (document.querySelector(".pi-close") as HTMLButtonElement).click());
-    expect(document.querySelector(".pro-announce")).toBeNull();
+    expect(document.querySelector(".super-announce")).toBeNull();
   });
   it("keeps focus inside: Tab from the last control goes back to the first", () => {
     signIn();
@@ -109,7 +109,7 @@ describe("floating announcement", () => {
     expect(document.activeElement).toBe(buttons[0]);
   });
   it("never shows once the free Super month was given", () => {
-    signIn({ ...status, proCount: 3, proClaimed: true, proUntil: Date.UTC(2027, 1, 1) });
+    signIn({ ...status, superCount: 3, superClaimed: true, superFreeUntil: Date.UTC(2027, 1, 1) });
     expect([1, 2, 3, 4].map(() => launch())).toEqual([false, false, false, false]);
   });
   it("never shows without migration 0024 (backend missing or not known yet)", () => {
@@ -123,12 +123,12 @@ describe("floating announcement", () => {
     signIn();
     resetOpenCount();
     el = document.createElement("div"); document.body.appendChild(el); root = createRoot(el);
-    act(() => root.render(<ProAnnouncement home={false} />));
+    act(() => root.render(<SuperAnnouncement home={false} />));
     act(() => { vi.advanceTimersByTime(3000); });
-    expect(document.querySelector(".pro-announce")).toBeNull();
-    act(() => root.render(<ProAnnouncement home />));
+    expect(document.querySelector(".super-announce")).toBeNull();
+    act(() => root.render(<SuperAnnouncement home />));
     act(() => { vi.advanceTimersByTime(3000); });
-    expect(document.querySelector(".pro-announce")).not.toBeNull();
+    expect(document.querySelector(".super-announce")).not.toBeNull();
   });
   it("a guest sees it (when the device saw 0024) and its button opens sign-in", () => {
     act(() => {
@@ -143,14 +143,14 @@ describe("floating announcement", () => {
     expect(document.querySelector(".pi-link")).toBeNull();
     act(() => (document.querySelector(".pa-signin") as HTMLButtonElement).click());
     expect(document.querySelector("[data-testid=account-sheet]")).not.toBeNull();
-    expect(document.querySelector(".pro-announce")).toBeNull();
+    expect(document.querySelector(".super-announce")).toBeNull();
   });
   it("reads the same in Dari and Pashto", () => {
     el = document.createElement("div"); document.body.appendChild(el); root = createRoot(el);
-    act(() => root.render(<ProAnnouncementSheet status={status} t={PRO_INVITE_TEXT.fa} onClose={() => {}} />));
+    act(() => root.render(<SuperAnnouncementSheet status={status} t={PRO_INVITE_TEXT.fa} onClose={() => {}} />));
     expect(el.textContent).toContain("اعلان مهم");
     expect(el.textContent).toContain("دعوت‌های عادی حساب نمی‌شوند");
-    act(() => root.render(<ProAnnouncementSheet status={status} t={PRO_INVITE_TEXT.ps} onClose={() => {}} />));
+    act(() => root.render(<SuperAnnouncementSheet status={status} t={PRO_INVITE_TEXT.ps} onClose={() => {}} />));
     expect(el.textContent).toContain("مهم اعلان");
     expect(el.textContent).toContain("عادي بلنې نه حسابېږي");
   });

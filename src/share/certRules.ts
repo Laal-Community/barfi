@@ -10,7 +10,7 @@
 // 2. Unlocking (certUnlocked): an earned certificate opens once at least CERT_INVITES_NEEDED friends joined with the
 //    learner's invite links (normal or pro) and finished their first lesson. Certificates the learner already had
 //    before this rule ("kept") stay open.
-// 3. The pro invite link: PRO_INVITES_NEEDED friends who join with the PRO link (normal links don't count) and finish a
+// 3. The Super invite link: PRO_INVITES_NEEDED friends who join with the PRO link (normal links don't count) and finish a
 //    first lesson give the INVITER one free month of Super Barfi, once.
 
 export const CERT_INVITES_NEEDED = 2;
@@ -48,4 +48,4 @@ export function certUnlocked(trackKey: string, c: InviteCounts | null | undefine
 /** "1/2": invites toward the certificate unlock, capped at the goal. */
 export const certInviteProgress = (invites: number) => ({ have: Math.min(Math.max(0, invites | 0), CERT_INVITES_NEEDED), need: CERT_INVITES_NEEDED });
 /** Pro-link friends toward the free month, capped at the goal. */
-export const proProgress = (count: number) => ({ have: Math.min(Math.max(0, count | 0), PRO_INVITES_NEEDED), need: PRO_INVITES_NEEDED });
+export const superProgress = (count: number) => ({ have: Math.min(Math.max(0, count | 0), PRO_INVITES_NEEDED), need: PRO_INVITES_NEEDED });

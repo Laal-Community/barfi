@@ -1,6 +1,6 @@
-/* The pro invite banner (components/ProInvite.tsx) and locked certificates (share/ShareMoments.tsx).
+/* The Super invite banner (components/SuperInvite.tsx) and locked certificates (share/ShareMoments.tsx).
    Motion: transform and opacity only; prefers-reduced-motion turns every animation off. */
-.pro-invite {
+.super-invite {
   position: relative; overflow: hidden; isolation: isolate;
   margin: .6rem 0 .9rem; padding: 1rem 1rem .9rem; border-radius: calc(var(--radius, 14px) + 4px);
   color: #fff; text-align: start;
@@ -9,8 +9,8 @@
   box-shadow: 0 10px 24px -12px rgba(60, 40, 140, .7), inset 0 0 0 1px rgba(255, 255, 255, .18);
   animation: pi-bg 9s ease-in-out infinite alternate, pi-in .5s cubic-bezier(.2, .9, .3, 1.2) both;
 }
-.pro-invite h3 { margin: .1rem 0 0; font-size: 1.06rem; line-height: 1.45; font-weight: 900; color: #fff; }
-.pro-invite p { margin: .45rem 0 0; font-size: .86rem; line-height: 1.6; color: rgba(255, 255, 255, .92); }
+.super-invite h3 { margin: .1rem 0 0; font-size: 1.06rem; line-height: 1.45; font-weight: 900; color: #fff; }
+.super-invite p { margin: .45rem 0 0; font-size: .86rem; line-height: 1.6; color: rgba(255, 255, 255, .92); }
 .pi-head { display: flex; gap: .7rem; align-items: flex-start; padding-inline-end: 1.6rem; }
 .pi-kicker { display: inline-block; padding: .1rem .5rem; border-radius: 99px; background: rgba(255, 255, 255, .2); font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
 .pi-badge {
@@ -51,7 +51,7 @@
 .pi-note { padding: .45rem .6rem; border-radius: 10px; background: rgba(255, 255, 255, .16); border-inline-start: 3px solid #ffd25a; }
 .pi-note strong { color: #fff; }
 .pi-certs { font-size: .8rem !important; opacity: .9; }
-.pro-invite .art-lead { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
+.super-invite .art-lead { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
 
 /* light sweep, sparkles */
 .pi-shine {
@@ -65,8 +65,8 @@
 .pi-spark.s3 { top: 40%; inset-inline-start: 46%; width: .28rem; height: .28rem; animation: pi-twinkle 3s ease-in-out 1.9s infinite; }
 
 /* Super unlocked */
-.pro-invite.unlocked { display: flex; gap: .75rem; align-items: center; background: linear-gradient(125deg, #1f8a5b 0%, #2f9f8f 50%, #3d6fc2 100%); background-size: 200% 200%; }
-.pro-invite.unlocked .pi-body { padding-inline-end: 1.4rem; }
+.super-invite.unlocked { display: flex; gap: .75rem; align-items: center; background: linear-gradient(125deg, #1f8a5b 0%, #2f9f8f 50%, #3d6fc2 100%); background-size: 200% 200%; }
+.super-invite.unlocked .pi-body { padding-inline-end: 1.4rem; }
 .pi-glow { position: absolute; inset: -40%; z-index: -1; background: radial-gradient(circle, rgba(255, 240, 170, .35), transparent 55%); animation: pi-glow 3s ease-in-out infinite; pointer-events: none; }
 
 /* under the normal invite card */
@@ -103,13 +103,13 @@
 @keyframes pi-glow { 0%, 100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pro-invite, .pi-badge, .pi-slots i.on, .pi-shine, .pi-spark, .pi-glow { animation: none !important; }
+  .super-invite, .pi-badge, .pi-slots i.on, .pi-shine, .pi-spark, .pi-glow { animation: none !important; }
   .pi-shine, .pi-spark { display: none; }
 }
 
-/* The floating announcement (components/ProAnnouncement.tsx): a sheet over the home screen with a dimmed backdrop,
+/* The floating announcement (components/SuperAnnouncement.tsx): a sheet over the home screen with a dimmed backdrop,
    rising from the bottom on phones and centred on wide screens. */
-.pro-announce {
+.super-announce {
   position: fixed; inset: 0; z-index: 75; display: flex; align-items: flex-end; justify-content: center;
   padding: calc(.75rem + var(--safe-top, 0px)) .75rem calc(.75rem + var(--safe-bottom, 0px));
   background: rgba(12, 14, 34, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
@@ -117,9 +117,9 @@
 }
 .pa-sheet { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; border-radius: 26px; outline: none; animation: pa-rise .45s cubic-bezier(.2, .9, .3, 1.1) both; }
 .pa-sheet:focus, .pa-sheet:focus-visible { outline: none; }
-.pro-invite.float { margin: 0; padding: 1.1rem 1.1rem 1rem; border-radius: 26px; box-shadow: 0 24px 60px -18px rgba(20, 10, 60, .8), inset 0 0 0 1px rgba(255, 255, 255, .2); }
-.pro-invite.float h2 { margin: .15rem 0 0; font-size: 1.18rem; line-height: 1.45; font-weight: 900; color: #fff; }
-.pro-invite.float .pi-text { margin-top: .6rem; }
+.super-invite.float { margin: 0; padding: 1.1rem 1.1rem 1rem; border-radius: 26px; box-shadow: 0 24px 60px -18px rgba(20, 10, 60, .8), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.super-invite.float h2 { margin: .15rem 0 0; font-size: 1.18rem; line-height: 1.45; font-weight: 900; color: #fff; }
+.super-invite.float .pi-text { margin-top: .6rem; }
 .pa-flag {
   display: inline-flex !important; align-items: center; gap: .4rem; margin: 0 0 .7rem !important; padding: .22rem .65rem .22rem .5rem;
   border-radius: 99px; background: #ffd25a; color: #3a2a00 !important; font-size: .78rem !important; font-weight: 900; line-height: 1.4 !important;
@@ -134,18 +134,18 @@
 .pa-signin { --c: #ffd25a; --s: #c99a1c; --t: #3a2a00; }
 .pa-later { --c: rgba(255, 255, 255, .16); --s: rgba(0, 0, 0, .25); --t: #fff; }
 @media (min-width: 720px) {
-  .pro-announce { align-items: center; }
+  .super-announce { align-items: center; }
   .pa-sheet { max-width: 460px; }
 }
 @keyframes pa-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pa-rise { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes pa-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .pro-announce, .pa-sheet, .pa-dot::after { animation: none !important; }
+  .super-announce, .pa-sheet, .pa-dot::after { animation: none !important; }
   .pa-dot::after { display: none; }
 }
 
-/* The pro invite on the Buy Super page and the Super Barfi tab */
-.bs-pro-invite, .super-pro-invite { max-width: 640px; margin-inline: auto; }
-.bs-pro-invite:empty, .super-pro-invite:empty { display: none; }
-.bs-pro-invite, .super-pro-invite { padding-inline: .75rem; }
+/* The Super invite on the Buy Super page and the Super Barfi tab */
+.bs-super-invite, .super-invite-box { max-width: 640px; margin-inline: auto; }
+.bs-super-invite:empty, .super-invite-box:empty { display: none; }
+.bs-super-invite, .super-invite-box { padding-inline: .75rem; }

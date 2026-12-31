@@ -51,7 +51,7 @@ type Page = "main" | "friends" | "badges" | "certificates" | "settings" | "admin
 type Go = (v: "profile" | "friends" | "badges" | "certificates" | "settings" | "shop" | "admin") => void;
 const Admin = lazy(() => import("./Admin"));
 const InviteEntry = lazy(() => import("../components/StudyBuddies").then((m) => ({ default: m.InviteEntry })));
-const ProInviteBanner = lazy(() => import("../components/ProInvite").then((m) => ({ default: m.ProInviteBanner })));
+const SuperInviteBanner = lazy(() => import("../components/SuperInvite").then((m) => ({ default: m.SuperInviteBanner })));
 const ShareGallery = lazy(() => import("../share/ShareMoments").then((m) => ({ default: m.ShareGallery })));
 
 export default function Profile({ page, go, onPeople, onBuySuper }: { page: Page; go: Go; onPeople?(p: PeoplePage): void; onBuySuper?(): void }) {
@@ -213,8 +213,8 @@ function ProfileMain({ go, onPeople, onBuySuper }: { go: Go; onPeople?(p: People
 
       {onPeople && <FollowCard onPeople={onPeople} courses={courses.filter((c) => c.done > 0).length} />}
       {onPeople && cloudEnabled && <Suspense fallback={null}><InviteEntry /></Suspense>}
-      {/* The pro invite, right under the normal invite (hidden for guests and until the server has migration 0024). */}
-      {onPeople && cloudEnabled && <Suspense fallback={null}><ProInviteBanner variant="section" /></Suspense>}
+      {/* The Super invite, right under the normal invite (hidden for guests and until the server has migration 0024). */}
+      {onPeople && cloudEnabled && <Suspense fallback={null}><SuperInviteBanner variant="section" /></Suspense>}
       {onPeople && cloudEnabled && <FriendStreaksLine onOpen={() => onPeople({ kind: "find" })} />}
 
       <h2 className="section-title">{t.stats}</h2>

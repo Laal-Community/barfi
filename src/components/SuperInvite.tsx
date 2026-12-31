@@ -1,5 +1,5 @@
-// The pro invite banner: "invite 3 friends with your pro link and get Super Barfi free for one month" (for the inviter
-// only; friends get the normal 200 gems), with progress, the pro link, copy and share, and the note that normal invite
+// The Super invite banner: "invite 3 friends with your Super link and get Super Barfi free for one month" (for the inviter
+// only; friends get the normal 200 gems), with progress, the Super link, copy and share, and the note that normal invite
 // links don't count. On the home screen (variant "home", can be put away for a week) and in the invite section and
 // invite sheet (variant "section"). After the 3rd friend it shows the "Super unlocked" state instead.
 // Rules: share/certRules.ts. Server: public.invite_status (supabase/migrations/0024_certificates_and_pro_invites.sql).
@@ -8,13 +8,13 @@ import { Art } from "./ui";
 import { useCloud, cloudEnabled } from "../lib/supabase";
 import { haptic } from "../lib/haptics";
 import { copyText, shareLink } from "../lib/shareLink";
-import { useInviteStatus, loadInviteStatus, proInviteLink, type InviteStatus } from "../lib/inviteStatus";
-import { proProgress, certInviteProgress } from "../share/certRules";
-import { usePIT, longDay, type ProInviteText } from "../i18n/proInvite";
-import "../proInvite.css";
+import { useInviteStatus, loadInviteStatus, superInviteLink, type InviteStatus } from "../lib/inviteStatus";
+import { superProgress, certInviteProgress } from "../share/certRules";
+import { usePIT, longDay, type SuperInviteText } from "../i18n/superInvite";
+import "../superInvite.css";
 
-const SNOOZE = "barfi-pro-banner-snooze";
-const UNLOCKED_SEEN = "barfi-pro-banner-unlocked-seen";
+const SNOOZE = "barfi-super-invite-banner-snooze";
+const UNLOCKED_SEEN = "barfi-super-invite-banner-unlocked-seen";
 const WEEK = 7 * 24 * 3600 * 1000;
 const readNum = (k: string) => { try { return Number(localStorage.getItem(k) ?? 0) || 0; } catch { return 0; } };
 const writeNum = (k: string, v: number) => { try { localStorage.setItem(k, String(v)); } catch { /* ignore */ } };
@@ -36,9 +36,9 @@ export function Slots({ have, need }: { have: number; need: number }) {
   );
 }
 
-export function ProLink({ t, code }: { t: ProInviteText; code: string }) {
+export function SuperCodeLink({ t, code }: { t: SuperInviteText; code: string }) {
   const [copied, setCopied] = useState(false);
-  const url = proInviteLink(code);
+  const url = superInviteLink(code);
   const flash = () => { setCopied(true); haptic.tap(); setTimeout(() => setCopied(false), 1800); };
   return (
     <div className="pi-link">
@@ -52,24 +52,24 @@ export function ProLink({ t, code }: { t: ProInviteText; code: string }) {
 }
 
 /** The banner itself, from a status (also used by the screenshot harness and tests). */
-export function ProInviteCard({ status, variant, t, onClose }: { status: InviteStatus; variant: "home" | "section"; t: ProInviteText; onClose?(): void }) {
-  if (status.proClaimed) {
+export function SuperInviteCard({ status, variant, t, onClose }: { status: InviteStatus; variant: "home" | "section"; t: SuperInviteText; onClose?(): void }) {
+  if (status.superClaimed) {
     return (
-      <section className={`pro-invite unlocked ${variant}`} aria-labelledby={`pi-u-${variant}`}>
+      <section className={`super-invite unlocked ${variant}`} aria-labelledby={`pi-u-${variant}`}>
         <span className="pi-glow" aria-hidden="true" />
         {onClose && <button type="button" className="pi-close" onClick={onClose} aria-label={t.close}>×</button>}
         <span className="pi-badge" aria-hidden="true"><Art name="crown" /></span>
         <div className="pi-body">
           <small className="pi-kicker">{t.kicker}</small>
           <h3 id={`pi-u-${variant}`}>{t.unlockedTitle}</h3>
-          <p>{t.unlockedBody(status.proUntil ? longDay(status.proUntil, t.lang) : "")}</p>
+          <p>{t.unlockedBody(status.superFreeUntil ? longDay(status.superFreeUntil, t.lang) : "")}</p>
         </div>
       </section>
     );
   }
-  const p = proProgress(status.proCount);
+  const p = superProgress(status.superCount);
   return (
-    <section className={`pro-invite ${variant}`} aria-labelledby={`pi-t-${variant}`}>
+    <section className={`super-invite ${variant}`} aria-labelledby={`pi-t-${variant}`}>
       <span className="pi-shine" aria-hidden="true" />
       <span className="pi-spark s1" aria-hidden="true" /><span className="pi-spark s2" aria-hidden="true" /><span className="pi-spark s3" aria-hidden="true" />
       {onClose && <button type="button" className="pi-close" onClick={onClose} aria-label={t.close}>×</button>}
@@ -82,8 +82,8 @@ export function ProInviteCard({ status, variant, t, onClose }: { status: InviteS
         <Slots have={p.have} need={p.need} />
         <strong>{t.progress(p.have, p.need)}</strong>
       </div>
-      {status.proPending > 0 && <p className="pi-pending">{t.pending(status.proPending)}</p>}
-      {status.proCode && <ProLink t={t} code={status.proCode} />}
+      {status.superPending > 0 && <p className="pi-pending">{t.pending(status.superPending)}</p>}
+      {status.superCode && <SuperCodeLink t={t} code={status.superCode} />}
       <p className="pi-foryou"><Art name="gem" className="art-lead" />{t.forYou}</p>
       <p className="pi-note"><strong>{t.note}</strong></p>
       {variant === "section" && <p className="pi-certs">{t.certCount}</p>}
@@ -92,20 +92,20 @@ export function ProInviteCard({ status, variant, t, onClose }: { status: InviteS
 }
 
 /** Home screen: signed in, backend ready. Put away for a week with ×; the unlocked state is shown until closed. */
-export function ProInviteBanner({ variant = "home" }: { variant?: "home" | "section" }) {
+export function SuperInviteBanner({ variant = "home" }: { variant?: "home" | "section" }) {
   const t = usePIT();
   const { signedIn, backend, status } = useInviteStatusLive();
   const [, setTick] = useState(0);
   if (!signedIn || backend === "missing" || !status) return null;
   if (variant === "home") {
-    if (status.proClaimed) {
+    if (status.superClaimed) {
       if (readNum(UNLOCKED_SEEN)) return null;
-      return <ProInviteCard status={status} variant="home" t={t} onClose={() => { writeNum(UNLOCKED_SEEN, Date.now()); setTick((n) => n + 1); }} />;
+      return <SuperInviteCard status={status} variant="home" t={t} onClose={() => { writeNum(UNLOCKED_SEEN, Date.now()); setTick((n) => n + 1); }} />;
     }
     if (Date.now() - readNum(SNOOZE) < WEEK) return null;
-    return <ProInviteCard status={status} variant="home" t={t} onClose={() => { writeNum(SNOOZE, Date.now()); setTick((n) => n + 1); }} />;
+    return <SuperInviteCard status={status} variant="home" t={t} onClose={() => { writeNum(SNOOZE, Date.now()); setTick((n) => n + 1); }} />;
   }
-  return <ProInviteCard status={status} variant="section" t={t} />;
+  return <SuperInviteCard status={status} variant="section" t={t} />;
 }
 
 /** Under the normal invite card: what the normal link counts for, and the certificate unlock progress. */

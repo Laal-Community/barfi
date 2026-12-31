@@ -29,7 +29,7 @@ import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
 import { initAnalytics, trackScreen } from "./lib/analytics";
 const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
-const ProAnnouncement = lazy(() => import("./components/ProAnnouncement").then((m) => ({ default: m.ProAnnouncement })));
+const SuperAnnouncement = lazy(() => import("./components/SuperAnnouncement").then((m) => ({ default: m.SuperAnnouncement })));
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
 /** Light or dark (from the setting or the device) and the accent theme bought in the shop. */
@@ -168,6 +168,6 @@ export default function App() {
     onBuySuper={() => { setActive(null); go("superPlan"); }} /></Suspense>;
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
     teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /><GuestPrompt nudge={lessonsDone} />
-    {/* The pro invite announcement: on the 1st, 4th, 7th, … opening, on the Learn tab only (never in onboarding or a lesson). */}
-    <Suspense fallback={null}><ProAnnouncement home={view === "learn"} /></Suspense></>;
+    {/* The Super invite announcement: on the 1st, 4th, 7th, … opening, on the Learn tab only (never in onboarding or a lesson). */}
+    <Suspense fallback={null}><SuperAnnouncement home={view === "learn"} /></Suspense></>;
 }

@@ -9,7 +9,7 @@ vi.mock("./supabase", async (orig) => ({ ...(await orig<typeof import("./supabas
 import { savePendingInvite, pendingInvite, pendingInviteInfo, parsePending, openedAgo } from "./invite";
 import { acceptInvite } from "./buddies";
 import { useCloud } from "./supabase";
-import { PRO_INVITE_TEXT } from "../i18n/proInvite";
+import { PRO_INVITE_TEXT } from "../i18n/superInvite";
 import { BUDDY_TEXT } from "../i18n/buddies";
 
 const INVITER = "00000000-0000-4000-8000-000000000001";

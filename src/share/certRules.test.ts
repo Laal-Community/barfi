@@ -1,9 +1,9 @@
 // The certificate rules (share/certRules.ts): which tracks give a certificate in every course, the 2-invite unlock, the
-// one-time cleanup of certificates that are no longer given, and the pro invite progress.
+// one-time cleanup of certificates that are no longer given, and the Super invite progress.
 import { describe, expect, it } from "vitest";
 import { getOutline, COURSE_IDS } from "../content";
 import { tracksOf, certTracksOf, earnedCerts, cleanupCerts, keptCertKeys, readShare, certFor, markSeen, unseen, eligibleTrackKeys, type KV } from "./milestones";
-import { certEligible, certLevelEligible, certUnlocked, certInviteProgress, proProgress, CERT_INVITES_NEEDED, PRO_INVITES_NEEDED } from "./certRules";
+import { certEligible, certLevelEligible, certUnlocked, certInviteProgress, superProgress, CERT_INVITES_NEEDED, PRO_INVITES_NEEDED } from "./certRules";
 import { parseInviteStatus } from "../lib/inviteStatus";
 
 const memKV = (init: Record<string, string> = {}): KV & { m: Map<string, string> } => {
@@ -87,16 +87,16 @@ describe("cleanup on the first open after the rule changed", () => {
   });
 });
 
-describe("the pro invite link", () => {
-  it("needs 3 pro-link friends", () => {
+describe("the Super invite link", () => {
+  it("needs 3 Super-link friends", () => {
     expect(PRO_INVITES_NEEDED).toBe(3);
-    expect(proProgress(2)).toEqual({ have: 2, need: 3 });
-    expect(proProgress(7)).toEqual({ have: 3, need: 3 });
+    expect(superProgress(2)).toEqual({ have: 2, need: 3 });
+    expect(superProgress(7)).toEqual({ have: 3, need: 3 });
   });
   it("reads the server's status, anything odd as zero", () => {
     expect(parseInviteStatus({ invites: 2, kept: ["en:b1-1", 3], pro_code: "K7M2QX", pro_count: 3, pro_pending: 1, pro_claimed: true, pro_until: 1800000000000 }))
-      .toEqual({ invites: 2, kept: ["en:b1-1"], proCode: "K7M2QX", proCount: 3, proPending: 1, proClaimed: true, proUntil: 1800000000000 });
-    expect(parseInviteStatus({ invites: "x", pro_code: "nope" })).toEqual({ invites: 0, kept: [], proCode: null, proCount: 0, proPending: 0, proClaimed: false, proUntil: null });
+      .toEqual({ invites: 2, kept: ["en:b1-1"], superCode: "K7M2QX", superCount: 3, superPending: 1, superClaimed: true, superFreeUntil: 1800000000000 });
+    expect(parseInviteStatus({ invites: "x", pro_code: "nope" })).toEqual({ invites: 0, kept: [], superCode: null, superCount: 0, superPending: 0, superClaimed: false, superFreeUntil: null });
     expect(parseInviteStatus(null)).toBeNull();
   });
 });

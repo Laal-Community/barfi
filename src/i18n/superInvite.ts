@@ -1,4 +1,4 @@
-// The pro invite banner (3 friends with the Super link = one free month of Super Barfi for the INVITER; invited friends
+// The Super invite banner (3 friends with the Super link = one free month of Super Barfi for the INVITER; invited friends
 // get the normal 200 gems, no Super) and locked certificates (2 invited friends unlock them), in Dari, Pashto and
 // English. Pashto: to be checked by a native speaker.
 import { useStore } from "../store";
@@ -92,10 +92,10 @@ const T = {
     offline: "We'll check your invites when you're online.",
   },
 };
-export type ProInviteText = (typeof T)["en"];
-export const PRO_INVITE_TEXT: Record<PILang, ProInviteText> = T;
-export const proInviteTextFor = (lang: string | null | undefined): ProInviteText => T[(lang as PILang) in T ? (lang as PILang) : "fa"];
-export function usePIT(): ProInviteText { return proInviteTextFor(useStore((s) => s.language)); }
+export type SuperInviteText = (typeof T)["en"];
+export const PRO_INVITE_TEXT: Record<PILang, SuperInviteText> = T;
+export const superInviteTextFor = (lang: string | null | undefined): SuperInviteText => T[(lang as PILang) in T ? (lang as PILang) : "fa"];
+export function usePIT(): SuperInviteText { return superInviteTextFor(useStore((s) => s.language)); }
 
 /** A day as the learner reads it: the Afghan solar calendar in Dari and Pashto. */
 export function longDay(ms: number, lang: string | null | undefined): string {

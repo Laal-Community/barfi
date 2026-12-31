@@ -1,8 +1,8 @@
 // The learner's invites as the server counts them (public.invite_status, supabase/migrations/0024_certificates_and_pro_invites.sql):
-// friends who joined with their links and finished a first lesson (unlocks certificates at 2), their pro invite code and
+// friends who joined with their links and finished a first lesson (unlocks certificates at 2), their Super invite code and
 // how many friends joined with it (3 = one free month of Super Barfi for the learner), and whether that month was given.
 // Kept on the device per account, so the locked/unlocked certificates and the banner show offline too. Until the
-// backend has 0024, `backend` is "missing" and the app hides the pro link and banner (certificates stay locked).
+// backend has 0024, `backend` is "missing" and the app hides the Super link and banner (certificates stay locked).
 import { create } from "zustand";
 import { getSupabase, useCloud } from "./supabase";
 import { deviceId, inviteLink } from "./invite";
@@ -11,20 +11,20 @@ import { isMissing } from "./buddies";
 export interface InviteStatus {
   invites: number;
   kept: string[];
-  proCode: string | null;
-  proCount: number;
-  proPending: number;
-  proClaimed: boolean;
+  superCode: string | null;
+  superCount: number;
+  superPending: number;
+  superClaimed: boolean;
   /** When the free month ends (ms), once given. */
-  proUntil: number | null;
+  superFreeUntil: number | null;
 }
 interface State { backend: "unknown" | "ready" | "missing"; userId: string | null; status: InviteStatus | null }
 export const useInviteStatus = create<State>(() => ({ backend: "unknown", userId: null, status: null }));
 
 const KEY = "barfi-invite-status";
 /** What this device last learned about the server: "ready" once invite_status answered, "missing" before 0024. Lets a
- *  guest (offline, no session) know whether the pro invite exists before showing anything about it. */
-export const BACKEND_KEY = "barfi-pro-backend";
+ *  guest (offline, no session) know whether the Super invite exists before showing anything about it. */
+export const BACKEND_KEY = "barfi-super-invite-backend";
 const rememberBackend = (v: "ready" | "missing") => { try { localStorage.setItem(BACKEND_KEY, v); } catch { /* storage full */ } };
 export function lastKnownBackend(): "ready" | "missing" | "unknown" {
   try { const v = localStorage.getItem(BACKEND_KEY); return v === "ready" || v === "missing" ? v : "unknown"; } catch { return "unknown"; }
@@ -37,20 +37,20 @@ export function parseInviteStatus(d: unknown): InviteStatus | null {
   const r = d as Record<string, unknown>;
   const code = typeof r.pro_code === "string" && /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(r.pro_code) ? r.pro_code : null;
   return {
-    invites: num(r.invites), proCount: num(r.pro_count), proPending: num(r.pro_pending),
+    invites: num(r.invites), superCount: num(r.pro_count), superPending: num(r.pro_pending),
     kept: Array.isArray(r.kept) ? r.kept.filter((k): k is string => typeof k === "string") : [],
-    proCode: code, proClaimed: r.pro_claimed === true,
-    proUntil: r.pro_until == null ? null : num(r.pro_until) || null,
+    superCode: code, superClaimed: r.pro_claimed === true,
+    superFreeUntil: r.pro_until == null ? null : num(r.pro_until) || null,
   };
 }
 
-/** The pro invite link (the same /i/CODE address as a normal link: the server knows the code is a pro code). */
-export const proInviteLink = (code: string) => inviteLink(code);
+/** The Super invite link (the same /i/CODE address as a normal link: the server knows it is a Super invite code). */
+export const superInviteLink = (code: string) => inviteLink(code);
 
 function cached(userId: string): InviteStatus | null {
   try { const v = JSON.parse(localStorage.getItem(`${KEY}:${userId}`) ?? "null"); return v ? parseInviteStatus(toServer(v)) : null; } catch { return null; }
 }
-const toServer = (s: InviteStatus) => ({ invites: s.invites, kept: s.kept, pro_code: s.proCode, pro_count: s.proCount, pro_pending: s.proPending, pro_claimed: s.proClaimed, pro_until: s.proUntil });
+const toServer = (s: InviteStatus) => ({ invites: s.invites, kept: s.kept, pro_code: s.superCode, pro_count: s.superCount, pro_pending: s.superPending, pro_claimed: s.superClaimed, pro_until: s.superFreeUntil });
 
 let inflight: Promise<InviteStatus | null> | null = null;
 /** Ask the server (signed in and online), else answer what this device last saw. */
@@ -70,12 +70,12 @@ export function loadInviteStatus(): Promise<InviteStatus | null> {
       }
       const s = parseInviteStatus(data);
       if (!s) return have;
-      const wasClaimed = useInviteStatus.getState().status?.proClaimed;
+      const wasClaimed = useInviteStatus.getState().status?.superClaimed;
       useInviteStatus.setState({ backend: "ready", userId: user.id, status: s });
       rememberBackend("ready");
       try { localStorage.setItem(`${KEY}:${user.id}`, JSON.stringify(s)); } catch { /* storage full */ }
       // The free month just landed: Super status (energy, tutor limits, badge) reads it from the server.
-      if (s.proClaimed && wasClaimed === false) void import("./superPlan").then((m) => m.refreshSuper()).catch(() => {});
+      if (s.superClaimed && wasClaimed === false) void import("./superPlan").then((m) => m.refreshSuper()).catch(() => {});
       return s;
     } catch { return useInviteStatus.getState().status; } finally { inflight = null; }
   })();

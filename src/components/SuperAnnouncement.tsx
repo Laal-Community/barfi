@@ -1,6 +1,6 @@
-// The pro invite as a floating "important announcement": the same message as the pro invite banner (3 friends with
-// your pro link = one free month of Super Barfi for you, the inviter; normal invite links don't count; progress; copy
-// and share the pro link), in a sheet over the home screen with a backdrop.
+// The Super invite as a floating "important announcement": the same message as the Super invite banner (3 friends with
+// your Super link = one free month of Super Barfi for you, the inviter; normal invite links don't count; progress; copy
+// and share the Super link), in a sheet over the home screen with a backdrop.
 // When: on the 1st app opening counted for this account on this device (new learners after onboarding, and learners
 // who already had the app the first time they open this version), then on every 3rd opening after it (1, 4, 7, …).
 // × and "Later" close it for this opening only. Never once the free Super month was given, never while the server
@@ -13,11 +13,11 @@ import { useCloud, cloudEnabled } from "../lib/supabase";
 import { useGuest } from "../lib/guest";
 import { useBack } from "../lib/back";
 import { haptic } from "../lib/haptics";
-import { useInviteStatusLive, Slots, ProLink } from "./ProInvite";
+import { useInviteStatusLive, Slots, SuperCodeLink } from "./SuperInvite";
 import { lastKnownBackend, type InviteStatus } from "../lib/inviteStatus";
-import { proProgress } from "../share/certRules";
-import { usePIT, type ProInviteText } from "../i18n/proInvite";
-import "../proInvite.css";
+import { superProgress } from "../share/certRules";
+import { usePIT, type SuperInviteText } from "../i18n/superInvite";
+import "../superInvite.css";
 
 export const OPENS_KEY = "barfi-app-opens";
 /** Shown on every EVERY-th opening, starting with the first. */
@@ -47,14 +47,14 @@ function safeStorage(): Storage | null { try { return localStorage; } catch { re
  * last saw a server with 0024 (a guest has no account to ask).
  */
 export function announcementAllowed(x: { signedIn: boolean; backend: string; status: InviteStatus | null; guestBackend: string }): boolean {
-  if (x.signedIn) return x.backend === "ready" && !!x.status && !x.status.proClaimed;
+  if (x.signedIn) return x.backend === "ready" && !!x.status && !x.status.superClaimed;
   return x.guestBackend === "ready";
 }
 
-const openDialogs = () => document.querySelectorAll('[aria-modal="true"]:not(.pro-announce)').length > 0;
+const openDialogs = () => document.querySelectorAll('[aria-modal="true"]:not(.super-announce)').length > 0;
 
 /** App mounts this next to the home screen (never in onboarding or a lesson); `home` is true on the Learn tab. */
-export function ProAnnouncement({ home }: { home: boolean }) {
+export function SuperAnnouncement({ home }: { home: boolean }) {
   const user = useCloud((c) => c.user);
   const guest = useGuest((g) => g.guest);
   const live = useInviteStatusLive();
@@ -84,11 +84,11 @@ export function ProAnnouncement({ home }: { home: boolean }) {
   if (signIn && !user) return <AccountSheet onClose={() => setSignIn(false)} />;
   if (!allowed || !ready || !who) return null;
   const close = () => setClosed((c) => ({ ...c, [who]: true }));
-  return <ProAnnouncementSheet status={user ? live.status : null} t={null} onClose={close} onSignIn={() => { haptic.tap(); setSignIn(true); }} />;
+  return <SuperAnnouncementSheet status={user ? live.status : null} t={null} onClose={close} onSignIn={() => { haptic.tap(); setSignIn(true); }} />;
 }
 
 /** The sheet itself (also used by the screenshot harness and tests). `status` null = a guest. */
-export function ProAnnouncementSheet({ status, t: given, onClose, onSignIn }: { status: InviteStatus | null; t: ProInviteText | null; onClose(): void; onSignIn?(): void }) {
+export function SuperAnnouncementSheet({ status, t: given, onClose, onSignIn }: { status: InviteStatus | null; t: SuperInviteText | null; onClose(): void; onSignIn?(): void }) {
   const fromStore = usePIT();
   const t = given ?? fromStore;
   const box = useRef<HTMLDivElement>(null);
@@ -113,11 +113,11 @@ export function ProAnnouncementSheet({ status, t: given, onClose, onSignIn }: { 
     return () => { document.removeEventListener("keydown", onKey); before?.focus?.(); };
   }, []);
 
-  const p = proProgress(status?.proCount ?? 0);
+  const p = superProgress(status?.superCount ?? 0);
   return (
-    <div className="pro-announce" role="dialog" aria-modal="true" aria-labelledby="pa-title" aria-describedby="pa-body" onClick={onClose}>
+    <div className="super-announce" role="dialog" aria-modal="true" aria-labelledby="pa-title" aria-describedby="pa-body" onClick={onClose}>
       <div ref={box} tabIndex={-1} className="pa-sheet" onClick={(e) => e.stopPropagation()}>
-        <section className="pro-invite float">
+        <section className="super-invite float">
           <span className="pi-shine" aria-hidden="true" />
           <span className="pi-spark s1" aria-hidden="true" /><span className="pi-spark s2" aria-hidden="true" /><span className="pi-spark s3" aria-hidden="true" />
           <button type="button" className="pi-close" onClick={onClose} aria-label={t.close}>×</button>
@@ -131,8 +131,8 @@ export function ProAnnouncementSheet({ status, t: given, onClose, onSignIn }: { 
             <Slots have={p.have} need={p.need} />
             <strong>{t.progress(p.have, p.need)}</strong>
           </div>
-          {status && status.proPending > 0 && <p className="pi-pending">{t.pending(status.proPending)}</p>}
-          {status?.proCode && <ProLink t={t} code={status.proCode} />}
+          {status && status.superPending > 0 && <p className="pi-pending">{t.pending(status.superPending)}</p>}
+          {status?.superCode && <SuperCodeLink t={t} code={status.superCode} />}
           {!status && <p className="pa-guest">{t.guestBody}</p>}
           <p className="pi-foryou"><Art name="gem" className="art-lead" />{t.forYou}</p>
           <p className="pi-note"><strong>{t.note}</strong></p>

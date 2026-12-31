@@ -14,11 +14,11 @@ import type { CardData, CertData } from "./render";
 import { renderCard, renderCertificate, toBlob, certificatePdf, shareFile, saveFile, type ShareOutcome } from "./export";
 import { markSeen, momentKey, certFor, setCertName, readShare, tracksOf, earnedCerts, reachedStreaks, trackProgress, keptCertKeys, type ShareMoment } from "./milestones";
 import { certUnlocked, certInviteProgress } from "./certRules";
-import { useInviteStatusLive } from "../components/ProInvite";
-import { usePIT } from "../i18n/proInvite";
+import { useInviteStatusLive } from "../components/SuperInvite";
+import { usePIT } from "../i18n/superInvite";
 import { Art } from "../components/ui";
 import { useBuddies, loadMyCode } from "../lib/buddies";
-import "../proInvite.css";
+import "../superInvite.css";
 import { ensureCertVerified } from "./verify";
 import { prettyVerifyId, verifyUrl, normVerifyId, VERIFY_SITE } from "../lib/certVerify";
 import { isSuperState } from "../lib/superPlan";
@@ -184,7 +184,7 @@ export function useCertLock() {
   return { signedIn, known: !!status, backend, invites, isOpen: (key: string) => certUnlocked(key, { invites, kept }) };
 }
 
-/** Invite progress and the Invite button (the normal invite sheet, which also shows the pro link). */
+/** Invite progress and the Invite button (the normal invite sheet, which also shows the Super link). */
 function CertGate({ compact = false }: { compact?: boolean }) {
   const p = usePIT();
   const { signedIn, known, backend, invites } = useCertLock();

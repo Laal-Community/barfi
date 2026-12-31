@@ -19,7 +19,7 @@ import {
   SUPER_IRAN_CARD, SUPER_IRAN_CARD_HOLDER, SUPER_IRAN_PRICE_OLD_TOMAN, SUPER_IRAN_PRICE_TOMAN,
   isSuperState, refreshSuper, superUntilOf,
 } from "../lib/superPlan";
-import { ProInviteBanner } from "../components/ProInvite";
+import { SuperInviteBanner } from "../components/SuperInvite";
 import "./buySuper.css";
 
 const NO_END = 253402300799000;
@@ -117,8 +117,8 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
           : <a className="btn bs-cta" href="#bs-how"><span>{st.cta}</span><span className="bs-cta-shine" aria-hidden="true" /></a>}
       </header>
 
-      {/* Another way to Super: a free month for inviting 3 friends with the pro link (hidden until migration 0024). */}
-      <div className="bs-pro-invite"><ProInviteBanner variant="section" /></div>
+      {/* Another way to Super: a free month for inviting 3 friends with the Super link (hidden until migration 0024). */}
+      <div className="bs-super-invite"><SuperInviteBanner variant="section" /></div>
 
       <section className="bs-plans">
         <div className="card bs-plan bs-super">

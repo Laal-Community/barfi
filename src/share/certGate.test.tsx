@@ -7,7 +7,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { useStore } from "../store";
 import { useCloud } from "../lib/supabase";
 import { useInviteStatus } from "../lib/inviteStatus";
-import { PRO_INVITE_TEXT } from "../i18n/proInvite";
+import { PRO_INVITE_TEXT } from "../i18n/superInvite";
 
 vi.mock("../lib/supabase", async (orig) => ({ ...(await orig<typeof import("../lib/supabase")>()), getSupabase: async () => null }));
 const { ShareGallery } = await import("./ShareMoments");

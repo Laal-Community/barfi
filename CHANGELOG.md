@@ -4,6 +4,13 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## Unreleased
+
+- **یک نام همه‌جا: سوپر برفی.** «لینک پرو» حالا «لینک سوپر» است و در هیچ متن برنامه نام «پرو» نیست (دری، پشتو، انگلیسی). نام فایل‌ها و بخش‌های کد هم به Super عوض شد (`SuperInvite`، `SuperAnnouncement`، `i18n/superInvite.ts`). نام جدول‌ها و ستون‌های سرور (`pro_*` در مهاجرت 0024) دست نخورد تا سرور زنده نشکند.
+- One name everywhere: Barfi Super. The "pro link" is now the "Super link"; no app text says "Pro" (Dari, Pashto, English). Code files and names renamed to Super (`SuperInvite`, `SuperAnnouncement`, `i18n/superInvite.ts`). Server table and column names (`pro_*`, migration 0024) are unchanged so the live server keeps working.
+- Buy Super page: Iran / Afghanistan switch; Iran shows 441,144 toman struck through and the special price 399,000 toman, a 3D bank card for card to card, and the note to send the receipt and account email on WhatsApp.
+
 ## [Unreleased]
 
 ## [0.23.0] - 2026-12-30

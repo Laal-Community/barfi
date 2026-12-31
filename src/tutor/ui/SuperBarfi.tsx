@@ -18,7 +18,7 @@ import { useSuperText, type SuperText } from "../../i18n/superPlan";
 import { useCloud } from "../../lib/supabase";
 import { fetchTutorPlan, callMinutes, useTutorPlan } from "../plan";
 import { fd } from "../../lib/text";
-import { ProInviteBanner } from "../../components/ProInvite";
+import { SuperInviteBanner } from "../../components/SuperInvite";
 import "./tutor.css";
 
 export default function SuperBarfi({ onBuySuper = () => {} }: { onBuySuper?(): void }) {
@@ -44,8 +44,8 @@ export default function SuperBarfi({ onBuySuper = () => {} }: { onBuySuper?(): v
           ? <TutorHome tutor={tutor} tt={tt} st={st} premium={t.premiumBadge} signedIn={signedIn} onBuySuper={onBuySuper} />
           : <div className="tutor-home tb-home">{!signedIn && <p className="tutor-notice" role="status" data-testid="tutor-sign-in">{st.signIn}</p>}<TextBarfi tt={tt} st={st} uiLang={lang} chatLang={ui.chatLang ?? lang} onChatLang={(chatLang) => setUi({ chatLang })} onBuySuper={onBuySuper} /></div>}
       </div>
-      {/* A free month of Super for inviting 3 friends with the pro link (hidden for guests and until migration 0024). */}
-      <div className="super-pro-invite"><ProInviteBanner variant="section" /></div>
+      {/* A free month of Super for inviting 3 friends with the Super link (hidden for guests and until migration 0024). */}
+      <div className="super-invite-box"><SuperInviteBanner variant="section" /></div>
     </div>
   );
 }
