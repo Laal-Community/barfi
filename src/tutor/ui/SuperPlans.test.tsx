@@ -122,13 +122,14 @@ describe("Buy Super page", () => {
     expect($("hesabpay-soon")!.textContent).toBe(st.hesabpaySoon);
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
   });
-  it("the Iran switch: special toman price, the bank card, receipt note and the Iran WhatsApp; no Plus in Iran", async () => {
+  it("the Iran switch: special toman price, the bank card, receipt note and the Iran WhatsApp; Plus in Iran too", async () => {
     localStorage.setItem("barfi.superRegion", "af");
     await act(async () => root.render(<BuySuper onBack={() => {}} />));
     expect($("super-iran")).toBeNull();
     await act(async () => $("region-ir")!.click());
     expect(localStorage.getItem("barfi.superRegion")).toBe("ir");
-    expect($("plan-pick")).toBeNull();
+    expect($("plan-pick")).not.toBeNull();
+    expect($("discount-input")).toBeNull();
     expect($("hesabpay-soon")).toBeNull();
     expect($("super-iran-price")!.textContent).toContain("۳۹۹٬۰۰۰");
     expect($("super-iran-price")!.textContent).toContain("۴۴۱٬۱۴۴");
@@ -136,6 +137,12 @@ describe("Buy Super page", () => {
     expect($("super-iran-card")!.textContent).toContain("همایون محمدی");
     expect($("super-receipt")!.textContent).toBe(st.receipt);
     expect(($("super-iran-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/989224003487");
+    // Barfi Plus in Iran: 199,000 toman, regular 218,344 struck through
+    await act(async () => $("plan-plus")!.click());
+    expect($("super-iran-price")!.textContent).toContain("۱۹۹٬۰۰۰");
+    expect($("super-iran-price")!.textContent).toContain("۲۱۸٬۳۴۴");
+    expect($("plus-details")).not.toBeNull();
+    await act(async () => $("plan-super")!.click());
     await act(async () => $("region-af")!.click());
     expect($("super-credit")).not.toBeNull();
   });

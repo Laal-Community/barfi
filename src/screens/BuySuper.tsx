@@ -7,7 +7,8 @@
 // starts on Iran when the device's time zone is Tehran.
 // Plans (Afghanistan): Barfi Super (99 AFN) or Barfi Plus (49 AFN, everything but ad removal, its limits shown;
 // Super's limits are never shown). A discount code is checked and recorded by the server (lib/discount.ts) and the
-// WhatsApp message is filled in with the plan, the account email, the code and the price. Iran sells Super only.
+// WhatsApp message is filled in with the plan, the account email, the code and the price. Iran sells both plans in
+// toman (Super 399,000, Plus 199,000 with struck-through regular prices); discount codes are Afghanistan only.
 // Jan 2027 (owner): the page was too busy. It is now: country switch, plan pick (Afghanistan only), price, what you get
 // (comparison and code folded away), 3 numbered buying steps (Iran: card to card), then one-line mission, invite, support.
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
@@ -21,7 +22,7 @@ import { useBack } from "../lib/back";
 import {
   SUPER_CONTACT_PHONE, SUPER_CONTACT_PHONE_DISPLAY, SUPER_HESABPAY_READY, SUPER_PRICE_AFN, SUPER_WHATSAPP_URL,
   SUPER_IRAN_PHONE, SUPER_IRAN_PHONE_DISPLAY, SUPER_IRAN_WHATSAPP_URL, SUPPORT_EMAIL,
-  SUPER_IRAN_CARD, SUPER_IRAN_CARD_HOLDER, SUPER_IRAN_PRICE_OLD_TOMAN, SUPER_IRAN_PRICE_TOMAN,
+  SUPER_IRAN_CARD, SUPER_IRAN_CARD_HOLDER, SUPER_IRAN_PRICE_OLD_TOMAN, SUPER_IRAN_PRICE_TOMAN, PLUS_IRAN_PRICE_OLD_TOMAN, PLUS_IRAN_PRICE_TOMAN,
   SUPER_IRAN_OPEN, isSuperState, refreshSuper, superUntilOf,
 } from "../lib/superPlan";
 import { SuperInviteBanner } from "../components/SuperInvite";
@@ -136,9 +137,10 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
   const [region, setRegionState] = useState<Region>(startRegion);
   const setRegion = (r: Region) => { setRegionState(r); try { localStorage.setItem(REGION_KEY, r); } catch { /* no storage */ } };
   const ir = region === "ir", en = (lang as string) === "en";
-  const isPlus = !ir && plan === "plus";
+  const isPlus = plan === "plus";
+  const irOld = isPlus ? PLUS_IRAN_PRICE_OLD_TOMAN : SUPER_IRAN_PRICE_OLD_TOMAN, irNow = isPlus ? PLUS_IRAN_PRICE_TOMAN : SUPER_IRAN_PRICE_TOMAN;
   const list = isPlus ? PLUS_PRICE_AFN : SUPER_PRICE_AFN;
-  const okQuote = quote?.ok && quote.plan === (isPlus ? "plus" : "super") ? quote : null;
+  const okQuote = !ir && quote?.ok && quote.plan === (isPlus ? "plus" : "super") ? quote : null;
   const price = okQuote ? okQuote.final : list;
   const waText = pt.waMessage(isPlus ? pt.plusName : st.name, email, okQuote?.code ?? null, en ? String(price) : fd(price));
   useBack(true, onBack);
@@ -159,13 +161,11 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
         <button type="button" role="radio" aria-checked={ir} className={ir ? "on" : ""} onClick={() => setRegion("ir")} data-testid="region-ir">🇮🇷 {st.regionIr}</button>
       </div>
       </>)}
-      {!ir && (
-        <div className="bs-region bs-plan-pick" role="radiogroup" aria-label={pt.pick} data-testid="plan-pick">
+      <div className="bs-region bs-plan-pick" role="radiogroup" aria-label={pt.pick} data-testid="plan-pick">
           <span className="bs-region-pill" data-r={plan === "plus" ? "ir" : "af"} aria-hidden="true" />
           <button type="button" role="radio" aria-checked={plan === "super"} className={plan === "super" ? "on" : ""} onClick={() => setPlan("super")} data-testid="plan-super">{pt.superTab}</button>
           <button type="button" role="radio" aria-checked={plan === "plus"} className={plan === "plus" ? "on" : ""} onClick={() => setPlan("plus")} data-testid="plan-plus">{pt.plusTab}</button>
-        </div>
-      )}
+      </div>
       <header className={`bs-hero ${isPlus ? "bs-hero-plus" : ""}`} data-plan={isPlus ? "plus" : "super"}>
         <span className="bs-aurora" aria-hidden="true" />
         <span className="bs-stars" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ ["--i" as string]: i }} />)}</span>
@@ -177,9 +177,9 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
         {ir ? (
           <div className="bs-price-card bs-price-ir" data-testid="super-iran-price">
             <span className="bs-special">{st.irSpecial}</span>
-            <p className="bs-old"><span className="sr-only">{st.irOld}: </span><s>{money(SUPER_IRAN_PRICE_OLD_TOMAN, en)}</s> {st.irCurrency}</p>
+            <p className="bs-old"><span className="sr-only">{st.irOld}: </span><s>{money(irOld, en)}</s> {st.irCurrency}</p>
             <div className="bs-price">
-              <b className="bs-amount">{money(SUPER_IRAN_PRICE_TOMAN, en)}</b>
+              <b className="bs-amount">{money(irNow, en)}</b>
               <span className="bs-unit"><span>{st.irCurrency}</span><small>{st.period}</small></span>
             </div>
           </div>

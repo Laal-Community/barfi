@@ -12,7 +12,7 @@ import { now as clockNow } from "./clock";
 export const SUPER_CONTACT_PHONE = "+93787356841";
 export const SUPER_CONTACT_PHONE_DISPLAY = "+93 787 356 841";
 export const SUPER_WHATSAPP_URL = `https://wa.me/${SUPER_CONTACT_PHONE.replace(/\D/g, "")}`;
-/** The Iran option on the buy page (toman price, card to card; Super only, no Plus). Owner: Iran stays open. */
+/** The Iran option on the buy page (toman prices for Super and Plus, card to card). Owner: Iran stays open. */
 export const SUPER_IRAN_OPEN = true;
 /** Learners in Iran arrange Super on WhatsApp with this number instead. */
 export const SUPER_IRAN_PHONE = "+989224003487";
@@ -24,6 +24,9 @@ export const SUPER_IRAN_CARD_HOLDER = "همایون محمدی";
 /** Iran price in toman: the regular price (shown struck through) and the special-offer price. */
 export const SUPER_IRAN_PRICE_OLD_TOMAN = 441144;
 export const SUPER_IRAN_PRICE_TOMAN = 399000;
+/** Barfi Plus in Iran (owner, Jan 1 2027): regular 218,344 toman (struck through), special offer 199,000 toman. */
+export const PLUS_IRAN_PRICE_OLD_TOMAN = 218344;
+export const PLUS_IRAN_PRICE_TOMAN = 199000;
 /** Barfi's support email. */
 export const SUPPORT_EMAIL = "barfi.support@gmail.com";
 /** Barfi Super's price in AFN for 30 days (lib/superPrice.ts, the one place it lives; also HesabPay's price). */
