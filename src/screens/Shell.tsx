@@ -119,10 +119,20 @@ interface ShellProps {
   teacherDraft: string; clearDraft(): void;
 }
 
+/** Where each screen was scrolled to when it was left (kept while the app runs, also through a lesson). */
+const scrollPlaces: Partial<Record<View, number>> = {};
+
 export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearDraft }: ShellProps) {
   const t = useT(), lang = useLang(), p = useP();
   const avatar = useStore(avatarOf);
-  const go = (x: View) => { setView(x); window.scrollTo({ top: 0 }); };
+  // Each screen keeps its scroll place: coming back to a tab puts you where you were, a new screen starts at the top.
+  const go = (x: View) => { scrollPlaces[view] = window.scrollY; if (x !== view) setView(x); else window.scrollTo({ top: 0 }); };
+  useLayoutEffect(() => {
+    const y = scrollPlaces[view] ?? 0;
+    window.scrollTo({ top: y });
+    // A lazily loaded screen may not be tall enough yet on the first frame: try once more when it has drawn.
+    if (y > 0) { const id = requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(window.scrollY - y) > 4) window.scrollTo({ top: y }); })); return () => cancelAnimationFrame(id); }
+  }, [view]);
   // the Buy Super page goes back to where it was opened from (the tutor, Profile, …)
   const [superFrom, setSuperFrom] = useState<View>("profile");
   const goSuper = () => { if (view !== "superPlan") setSuperFrom(view); go("superPlan"); };

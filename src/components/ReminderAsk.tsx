@@ -5,12 +5,16 @@ import { useStore } from "../store";
 import { useX } from "../i18n/extra";
 import { isNative } from "../lib/platform";
 import { Barfi } from "../mascot";
+import { useGuest } from "../lib/guest";
 
 const ASKED = "barfi-reminders-asked";
 
 export function ReminderAsk() {
   const x = useX();
-  const done = useStore((s) => (s.completed?.length ?? 0) > 0 && !!s.streak?.last);
+  // A guest is first offered to save the first lesson (GuestPrompt), so the reminder question waits one more lesson
+  // and the two sheets never open on top of each other.
+  const guest = useGuest((g) => g.guest);
+  const done = useStore((s) => (s.completed?.length ?? 0) > (guest ? 1 : 0) && !!s.streak?.last);
   const on = useStore((s) => s.reminders);
   const [asked, setAsked] = useState(() => { try { return localStorage.getItem(ASKED) === "1"; } catch { return true; } });
   if (!isNative() || asked || on || !done) return null;

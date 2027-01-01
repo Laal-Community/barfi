@@ -13,7 +13,7 @@ export function LearnerAvatar({ a, size = 40 }: { a: AvatarConfig | null; size?:
   return a ? <Avatar a={a} size={size} /> : <span className="lt-avatar-ph" style={{ width: size, height: size }} aria-hidden="true"><Art name="paw" /></span>;
 }
 
-/** Follow / following toggle. Changes at once and goes back if the server says no. */
+/** Follow / following toggle. Changes at once and goes back if the server says no (it never greys out while it waits). */
 export function FollowButton({ learner, onChange, small = true }: { learner: Learner; onChange?(following: boolean): void; small?: boolean }) {
   const t = useT();
   const [on, setOn] = useState(learner.iFollow);
@@ -32,7 +32,7 @@ export function FollowButton({ learner, onChange, small = true }: { learner: Lea
   };
   const label = on ? t.social.followingBtn : learner.followsMe ? t.social.followBack : t.social.follow;
   return (
-    <button type="button" className={`btn ${small ? "small" : ""} follow-btn ${on ? "on" : "primary"}`} aria-pressed={on} disabled={busy} onClick={toggle}
+    <button type="button" className={`btn ${small ? "small" : ""} follow-btn ${on ? "on" : "primary"}`} aria-pressed={on} aria-busy={busy} onClick={toggle}
       title={on ? t.social.unfollow : undefined}>
       {on ? <Icon name="check" /> : <Icon name="users" />}{label}
     </button>

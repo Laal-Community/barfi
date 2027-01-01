@@ -13,6 +13,8 @@ export interface GuestText {
   guestNote: string;
   /** Button on the sign-in welcome screen: use Barfi without an account. */
   continueGuest: string;
+  /** After the first lesson tried without an account (lib/guest trial): the required sign-up sheet. */
+  trialTitle: string; trialBody: string;
 }
 
 const GUEST: Record<ExtraLang, GuestText> = {
@@ -22,6 +24,7 @@ const GUEST: Record<ExtraLang, GuestText> = {
     later: "بعداً",
     guestNote: "بدون حساب (مهمان): پیشرفتت فعلاً فقط روی همین دستگاه است.",
     continueGuest: "ادامه به عنوان مهمان",
+    trialTitle: "آفرین! اولین درست تمام شد 🎉", trialBody: "یک حساب بساز یا وارد شو تا پیشرفتت، امتیازها و روزهای پیاپی‌ات ذخیره شود و ادامه بدهی.",
   },
   ps: {
     onlineTitle: "اوس انټرنېټ ته وصل یې",
@@ -30,6 +33,7 @@ const GUEST: Record<ExtraLang, GuestText> = {
     guestNote: "له حساب پرته (مېلمه): پرمختګ دې اوس یوازې په همدې وسیله دی.",
     // TODO native review (Pashto)
     continueGuest: "د مېلمه په توګه دوام ورکړه",
+    trialTitle: "آفرین! لومړی درس دې پای ته ورساوه 🎉", trialBody: "حساب جوړ کړه یا ننوځه، څو پرمختګ، امتیازونه او پرله‌پسې ورځې دې خوندي شي او دوام ورکړې.",
   },
   en: {
     onlineTitle: "You're online now",
@@ -37,6 +41,7 @@ const GUEST: Record<ExtraLang, GuestText> = {
     later: "Later",
     guestNote: "Guest (no account): your progress is only on this device for now.",
     continueGuest: "Continue as guest",
+    trialTitle: "Well done! Your first lesson is finished 🎉", trialBody: "Create an account or sign in to keep your progress, XP and streak, and carry on.",
   },
 };
 

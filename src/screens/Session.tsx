@@ -44,6 +44,7 @@ import { conceptGender, isGermanCourse } from "../lib/german";
 import { CodeBlock } from "../components/CodeBlock";
 import { hasRtl, isCodeExample } from "../lib/bidi";
 import { useWarmNext } from "../lib/preload";
+import { clearResume, loadResume, saveResume, RESUMED_TEXT } from "../lib/resume";
 import { Barfi } from "../mascot";
 import { orderQuestions, seededRandom } from "../lib/questionOrder";
 import { now as clockNow } from "../lib/clock";
@@ -115,8 +116,12 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   const de = useDe();
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
   const altText = { writeIntro: t.altWrite, chooseIntro: t.altChoose };
-  const sessionId = useRef(newSessionId());
+  // A lesson left half way continues from the same card (lib/resume); not practice, not the timed practice exams.
+  const canResume = run.type === "path" && !!it && !goethe;
+  const [saved] = useState(() => (canResume ? loadResume<ReturnType<typeof startStats>>(it!.id, course.id, lang) : null));
+  const sessionId = useRef(saved?.sessionId ?? newSessionId());
   const [steps, setSteps] = useState<Step[]>(() => {
+    if (saved) return saved.steps;
     const s = useStore.getState();
     const authored = run.type === "practice" ? buildPractice(run.mode, course, s, today())
       : goethe ? goetheExam(course, goethe, { speech: canSpeak(), rand: seededRandom(sessionId.current) })
@@ -132,8 +137,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
     setSteps((all) => all.map((st, i) => (i >= pos && st.kind === "listen" ? alternativeFor(st, phrasePool(course, st.id), altText) : st)));
     toast({ kind: "text", icon: "speaker-off", text: t.listenOffFor });
   };
-  const [pos, setPos] = useState(0);
-  const stats = useRef(startStats(Date.now()));
+  const [pos, setPos] = useState(saved?.pos ?? 0);
+  const stats = useRef(saved?.stats ?? startStats(Date.now()));
   const combo = useRef<Combo>(startCombo());
   const [comboCount, setComboCount] = useState(0);
   const [broke, setBroke] = useState(0);
@@ -168,6 +173,12 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   const german = isGermanCourse(course);
   // The next card's pictures and text are prepared in the background (one card ahead).
   useWarmNext(steps[pos + 1], [guide.image]);
+  // Keep the place (and the cards, with any retries added) so a closed app continues here next time.
+  useEffect(() => {
+    if (!canResume || finished.current || pos === 0) return;
+    saveResume({ itemId: it!.id, course: course.id, lang, pos, steps, stats: stats.current, sessionId: sessionId.current });
+  }, [pos, steps]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (saved) toast({ kind: "text", icon: "bolt", text: RESUMED_TEXT[lang] ?? RESUMED_TEXT.fa }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Combo bonus XP counts only on a first completion of a path item (see lib/rewards.ts).
   const bonusActive = !!it && !alreadyDone;
 
@@ -232,7 +243,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   const outOfEnergy = useCallback(() => { sfx.lose(); tier.error(); setEmptyMid(true); setPhase("empty"); }, []);
   // Starting a lesson, review or exam costs LESSON_START_COST (practice and Barfi Super are free). Paid once, when the
   // session opens; with no energy the out-of-energy screen comes first and the start is paid when energy is back.
-  const startPaid = useRef(false);
+  const startPaid = useRef(!!saved); // a resumed lesson already paid its start
   const payStart = () => {
     if (startPaid.current || run.type !== "path" || goethe || !steps.length) return true;
     const st = useStore.getState();
@@ -255,6 +266,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   function finish() {
     if (finished.current) return; // a double tap on Continue must never finish twice
     finished.current = true;
+    clearResume();
     const s = stats.current;
     const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
     const outcome = it ? sessionOutcome(it, s, { alreadyDone, unitLessons: course.units[it.unit].lessons }) : { passed: true, accuracy, earned: 0, extra: [] as string[] };
@@ -310,7 +322,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
           <div className="modal-card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <Barfi className="quit-barfi" state="wrong" /><h3>{t.quitTitle}</h3><p>{t.quitSub}</p>
             <button className="btn primary" autoFocus onClick={() => setQuitting(false)}>{t.keepLearning}</button>
-            <button className="btn ghost danger" onClick={onExit}>{t.quit}</button>
+            <button className="btn ghost danger" onClick={() => { clearResume(); onExit(); }}>{t.quit}</button>
           </div>
         </div>
       )}
