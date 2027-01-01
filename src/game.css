@@ -969,7 +969,8 @@ circle.trace-ink { fill: var(--orange); stroke: none; }
 .super-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 900;
   color: #4a2c00; background: linear-gradient(90deg, #ffb31a, #ffd56b); white-space: nowrap; }
 .super-chip .art-lead { width: 14px; height: 14px; }
-.practice-card.super-locked { opacity: .85; }
+.practice-card.super-locked { opacity: .6; filter: grayscale(1); background: var(--line, #e5e9f0); }
+.practice-card.super-locked .pc-text small { color: var(--muted, #6b7280); font-weight: 700; }
 .practice-card.super-locked .super-chip { margin-inline-start: auto; align-self: center; }
 .super-lock-ic { position: relative; display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto; border-radius: 26px;
   background: radial-gradient(120% 120% at 30% 20%, #3b6fb6, #172a4d); box-shadow: 0 10px 24px rgba(23, 42, 77, .35); }

@@ -109,14 +109,16 @@ function CodeBox({ pt, plan, signedIn, quote, onQuote }: { pt: PlanText; plan: P
 }
 
 /** Free, Plus and Super side by side. Super's row says "more" with no numbers (owner rule). */
-function Compare({ pt }: { pt: PlanText }) {
+function Compare({ pt, prices }: { pt: PlanText; prices?: { plus: string; super: string } }) {
+  // In Iran the first row (the 30-day price) shows toman instead of AFN.
+  const rows = prices ? pt.compareRows.map((r, i) => (i === 0 ? { ...r, ...prices } : r)) : pt.compareRows;
   return (
     <section className="card bs-compare" data-testid="plan-compare" aria-labelledby="bs-cmp-t">
       <h2 id="bs-cmp-t">{pt.compareTitle}</h2>
       <div className="bs-cmp-scroll">
         <table>
           <thead><tr><th scope="col"><span className="sr-only">{pt.compareTitle}</span></th><th scope="col">{pt.code.free}</th><th scope="col">{pt.plusTab}</th><th scope="col">{pt.superTab}</th></tr></thead>
-          <tbody>{pt.compareRows.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.free}</td><td>{r.plus}</td><td>{r.super}</td></tr>)}</tbody>
+          <tbody>{rows.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.free}</td><td>{r.plus}</td><td>{r.super}</td></tr>)}</tbody>
         </table>
       </div>
     </section>
@@ -217,7 +219,8 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
         )}
       </section>
 
-      {!ir && <details className="bs-fold"><summary>{st.compareOpen}</summary><Compare pt={pt} /></details>}
+      <details className="bs-fold"><summary>{st.compareOpen}</summary>
+        <Compare pt={pt} prices={ir ? { plus: `${money(PLUS_IRAN_PRICE_TOMAN, en)} ${st.irCurrency}`, super: `${money(SUPER_IRAN_PRICE_TOMAN, en)} ${st.irCurrency}` } : undefined} /></details>
 
       {!ir && <details className="bs-fold" open={quote ? true : undefined}><summary>{st.codeAsk}</summary>
         <CodeBox key={plan} pt={pt} plan={isPlus ? "plus" : "super"} signedIn={!!email} quote={quote} onQuote={setQuote} /></details>}

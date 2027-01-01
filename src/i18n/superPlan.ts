@@ -25,6 +25,8 @@ export interface SuperText {
   region: string; regionAf: string; regionIr: string; irCurrency: string; irOld: string; irSpecial: string;
   cardTitle: string; cardBody: string; cardBank: string; cardHolder: string; copyCard: string; receipt: string;
   /** Super-only perks (lib/superPerks.ts): the lock sheet, the Super chip, taking a Super look, the jump quota. */
+  /** Practice: the mistakes card for the free plan (grey, Super and Plus only). */
+  perksOnly: string;
   lockMistakesTitle: string; lockMistakesBody: string; lockJumpTitle: string; lockJumpBody: string; lockCta: string; lockLater: string;
   superOnly: string; claim: string; jumpWeekly: string;
   back: string; open: string; openSub: string;
@@ -69,7 +71,8 @@ const fa: SuperText = {
   creditBody: "برای خرید سوپر برفی می‌توانی کریدت موبایل به این شماره بفرستی. بعد از رسیدن کریدت، سوپر برفی را برای حسابت فعال می‌کنیم.",
   warning: "مهم: پیش از فرستادن هر چیزی، اول در واتس‌اپ پیام بده. ایمیل حساب برفی‌ات را بگو تا دقیق بگوییم چقدر بفرستی.",
   whatsapp: "پیام در واتس‌اپ", copy: "کاپی شماره", copied: "کاپی شد", yourAccount: (e) => `حساب تو: ${e}`,
-  lockMistakesTitle: "مرور اشتباه‌ها ویژهٔ سوپر است", lockMistakesBody: "با سوپر برفی سوال‌هایی را که اشتباه جواب دادی دوباره تمرین می‌کنی تا دیگر اشتباه نکنی.",
+  perksOnly: "فقط برای سوپر برفی و برفی پلاس",
+  lockMistakesTitle: "مرور اشتباه‌ها ویژهٔ سوپر و پلاس است", lockMistakesBody: "با سوپر برفی یا برفی پلاس سوال‌هایی را که اشتباه جواب دادی دوباره تمرین می‌کنی تا دیگر اشتباه نکنی.",
   lockJumpTitle: "امتحان پرش این هفته را دادی", lockJumpBody: "در برنامهٔ رایگان هفته‌ای ۱ امتحان پرش داری و هفتهٔ بعد (از شنبه) دوباره باز می‌شود. با سوپر برفی هر وقت بخواهی.",
   lockCta: "سوپر برفی بگیر", lockLater: "بعداً", superOnly: "سوپر", claim: "بگیر", jumpWeekly: "رایگان: هفته‌ای ۱ امتحان پرش · سوپر: بی‌نهایت",
   region: "کشورت را انتخاب کن", regionAf: "افغانستان", regionIr: "ایران", irCurrency: "تومان", irOld: "قیمت قبلی", irSpecial: "تخفیف ویژه",
@@ -123,7 +126,8 @@ const ps: SuperText = {
   creditBody: "د سوپر برفي د پېرلو لپاره دې شمېرې ته د موبایل کرېډټ ولېږه. کله چې کرېډټ ورسېد، ستا په حساب کې سوپر برفي فعالوو.",
   warning: "مهم: د هر څه له لېږلو مخکې لومړی په واټس‌اپ کې پیغام راکړه. د برفي د حساب برېښنالیک راته ووایه چې دقیق درته ووایو څومره ولېږې.",
   whatsapp: "په واټس‌اپ پیغام", copy: "شمېره کاپي کړه", copied: "کاپي شوه", yourAccount: (e) => `ستا حساب: ${e}`,
-  lockMistakesTitle: "د تېروتنو بیاکتنه د سوپر لپاره ده", lockMistakesBody: "له سوپر برفي سره هغه پوښتنې بیا تمرینوې چې غلط دې ځواب کړې وې، چې بیا یې غلطې نه کړې.",
+  perksOnly: "یوازې د سوپر برفي او برفي پلس لپاره",
+  lockMistakesTitle: "د تېروتنو بیاکتنه د سوپر او پلس لپاره ده", lockMistakesBody: "له سوپر برفي یا برفي پلس سره هغه پوښتنې بیا تمرینوې چې غلط دې ځواب کړې وې، چې بیا یې غلطې نه کړې.",
   lockJumpTitle: "د دې اونۍ د ټوپ ازموینه دې ورکړه", lockJumpBody: "په وړیا پلان کې اونۍ کې ۱ د ټوپ ازموینه لرې او راتلونکې اونۍ (له شنبې) بیا خلاصېږي. له سوپر برفي سره هر وخت.",
   lockCta: "سوپر برفي واخله", lockLater: "وروسته", superOnly: "سوپر", claim: "واخله", jumpWeekly: "وړیا: اونۍ کې ۱ د ټوپ ازموینه · سوپر: بې‌حده",
   region: "خپل هېواد وټاکه", regionAf: "افغانستان", regionIr: "ایران", irCurrency: "تومان", irOld: "پخوانۍ بیه", irSpecial: "ځانګړې تخفیف",
@@ -176,7 +180,8 @@ const en: SuperText = {
   creditBody: "You can send mobile credit to this number to buy Barfi Super. When it arrives, we turn on Barfi Super for your account.",
   warning: "Important: message us on WhatsApp first, before sending anything. Tell us your Barfi account email and we'll tell you exactly how much to send.",
   whatsapp: "Message on WhatsApp", copy: "Copy number", copied: "Copied", yourAccount: (e) => `Your account: ${e}`,
-  lockMistakesTitle: "Mistakes practice is for Super", lockMistakesBody: "With Barfi Super you practise the questions you got wrong until you get them right.",
+  perksOnly: "Barfi Super and Barfi Plus only",
+  lockMistakesTitle: "Mistakes practice is for Super and Plus", lockMistakesBody: "With Barfi Super or Barfi Plus you practise the questions you got wrong until you get them right.",
   lockJumpTitle: "You've taken this week's jump exam", lockJumpBody: "The free plan has 1 jump exam a week; it opens again next week (from Saturday). With Barfi Super, whenever you like.",
   lockCta: "Get Barfi Super", lockLater: "Later", superOnly: "Super", claim: "Take it", jumpWeekly: "Free: 1 jump exam a week · Super: unlimited",
   region: "Choose your country", regionAf: "Afghanistan", regionIr: "Iran", irCurrency: "toman", irOld: "Regular price", irSpecial: "Special discount",

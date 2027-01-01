@@ -130,6 +130,10 @@ describe("Buy Super page", () => {
     expect(localStorage.getItem("barfi.superRegion")).toBe("ir");
     expect($("plan-pick")).not.toBeNull();
     expect($("discount-input")).toBeNull();
+    // the comparison is shown in Iran too, with toman prices
+    expect($("plan-compare")!.textContent).toContain("۳۹۹٬۰۰۰");
+    expect($("plan-compare")!.textContent).toContain("۱۹۹٬۰۰۰");
+    expect($("plan-compare")!.textContent).not.toContain("افغانی");
     expect($("hesabpay-soon")).toBeNull();
     expect($("super-iran-price")!.textContent).toContain("۳۹۹٬۰۰۰");
     expect($("super-iran-price")!.textContent).toContain("۴۴۱٬۱۴۴");
