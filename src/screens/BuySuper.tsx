@@ -8,9 +8,8 @@
 // Plans (Afghanistan): Barfi Super (99 AFN) or Barfi Plus (49 AFN, everything but ad removal, its limits shown;
 // Super's limits are never shown). A discount code is checked and recorded by the server (lib/discount.ts) and the
 // WhatsApp message is filled in with the plan, the account email, the code and the price. Iran sells Super only.
-// Jan 2027 (owner): the page was too busy and Super/Plus are sold only in Afghanistan. While SUPER_IRAN_OPEN is false
-// the Iran switch and block are hidden; the page is: plan pick, price, what you get (comparison and code folded away),
-// 3 numbered buying steps, then one-line mission, invite and support.
+// Jan 2027 (owner): the page was too busy. It is now: country switch, plan pick (Afghanistan only), price, what you get
+// (comparison and code folded away), 3 numbered buying steps (Iran: card to card), then one-line mission, invite, support.
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Art, Icon, useLang } from "../components/ui";
 import { Live3D, StillArt } from "../three/Live3D";
@@ -36,7 +35,7 @@ const NO_END = 253402300799000;
 type Region = "af" | "ir";
 const REGION_KEY = "barfi.superRegion";
 function startRegion(): Region {
-  if (!SUPER_IRAN_OPEN) return "af"; // Super and Plus are sold only in Afghanistan for now
+  if (!SUPER_IRAN_OPEN) return "af";
   try { const r = localStorage.getItem(REGION_KEY); if (r === "af" || r === "ir") return r; } catch { /* no storage */ }
   try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tehran") return "ir"; } catch { /* no Intl */ }
   return "af";

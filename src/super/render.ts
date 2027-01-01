@@ -41,7 +41,6 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
   <p class="sub">${esc(t.sub)}</p>
   <div class="price" aria-label="${esc(`${price} ${t.currency} ${t.period}`)}"><b>${price}</b><span><span>${esc(t.currency)}</span><small>${esc(t.period)}</small></span></div>
   <p class="perday">${esc(t.perDay(perDay))}</p>
-  <p class="afonly">${esc(t.afOnly)}</p>
   <a class="cta" href="${app}">${esc(t.cta)}</a>
   <p class="muted small">${esc(t.ctaNote)}</p>
 </section>
@@ -56,6 +55,9 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
   <p class="phone" dir="ltr"><a href="tel:${CONTACT.phone}">${CONTACT.phoneDisplay}</a></p>
   <a class="btn wa" href="${CONTACT.whatsapp}" rel="noopener" target="_blank">${esc(t.whatsapp)}</a>
   <p class="soon">${esc(t.hesabpay)} · <span>${esc(t.comingSoon)}</span></p>
+  <h3>${esc(t.iranTitle)}</h3>
+  <p class="phone" dir="ltr"><a href="tel:${CONTACT.iranPhone}">${CONTACT.iranPhoneDisplay}</a></p>
+  <a class="btn wa ghost" href="${CONTACT.iranWhatsapp}" rel="noopener" target="_blank">${esc(t.iranWhatsapp)}</a>
 </section>
 <section class="card faq"><h2>${esc(t.faqTitle)}</h2>
   ${t.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n  ")}

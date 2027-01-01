@@ -12,9 +12,8 @@ import { now as clockNow } from "./clock";
 export const SUPER_CONTACT_PHONE = "+93787356841";
 export const SUPER_CONTACT_PHONE_DISPLAY = "+93 787 356 841";
 export const SUPER_WHATSAPP_URL = `https://wa.me/${SUPER_CONTACT_PHONE.replace(/\D/g, "")}`;
-/** Barfi Super and Barfi Plus are sold ONLY in Afghanistan for now (owner, Jan 1 2027). The Iran option (toman price,
- *  card to card) stays in the code but is hidden while this is false; set it to true to show the switch again. */
-export const SUPER_IRAN_OPEN = false;
+/** The Iran option on the buy page (toman price, card to card; Super only, no Plus). Owner: Iran stays open. */
+export const SUPER_IRAN_OPEN = true;
 /** Learners in Iran arrange Super on WhatsApp with this number instead. */
 export const SUPER_IRAN_PHONE = "+989224003487";
 export const SUPER_IRAN_PHONE_DISPLAY = "+98 922 4003 487";

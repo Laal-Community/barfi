@@ -109,7 +109,7 @@ describe("Buy Super page", () => {
   it("one clear path: price, Afghanistan only, 3 steps (WhatsApp first with the message filled in, the number), HesabPay soon", async () => {
     await act(async () => root.render(<BuySuper onBack={() => {}} />));
     expect($("super-price")!.textContent).toBe(st.price("۹۹"));
-    expect($("super-af-only")!.textContent).toBe(st.afOnly);
+    expect($("super-af-only")).toBeNull();
     const steps = el.querySelectorAll(".bs-steps > li");
     expect(steps.length).toBe(3);
     expect($("super-warning")!.textContent).toBe(st.steps[0]);
@@ -122,15 +122,21 @@ describe("Buy Super page", () => {
     expect($("hesabpay-soon")!.textContent).toBe(st.hesabpaySoon);
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
   });
-  it("Afghanistan only: no Iran switch, toman price or bank card, even after an old Iran choice", async () => {
-    localStorage.setItem("barfi.superRegion", "ir");
+  it("the Iran switch: special toman price, the bank card, receipt note and the Iran WhatsApp; no Plus in Iran", async () => {
+    localStorage.setItem("barfi.superRegion", "af");
     await act(async () => root.render(<BuySuper onBack={() => {}} />));
-    expect($("super-region")).toBeNull();
     expect($("super-iran")).toBeNull();
-    expect($("super-iran-price")).toBeNull();
-    expect(el.textContent).not.toContain("تومان");
-    expect(el.textContent).not.toContain("6277");
-    expect($("plan-pick")).not.toBeNull();
+    await act(async () => $("region-ir")!.click());
+    expect(localStorage.getItem("barfi.superRegion")).toBe("ir");
+    expect($("plan-pick")).toBeNull();
+    expect($("hesabpay-soon")).toBeNull();
+    expect($("super-iran-price")!.textContent).toContain("۳۹۹٬۰۰۰");
+    expect($("super-iran-price")!.textContent).toContain("۴۴۱٬۱۴۴");
+    expect($("super-iran-card")!.textContent).toContain("6277601132256486".match(/\d{4}/g)!.join(""));
+    expect($("super-iran-card")!.textContent).toContain("همایون محمدی");
+    expect($("super-receipt")!.textContent).toBe(st.receipt);
+    expect(($("super-iran-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/989224003487");
+    await act(async () => $("region-af")!.click());
     expect($("super-credit")).not.toBeNull();
   });
   it("RTL strings exist in fa, ps and en; Barfi is never بارفی", () => {
