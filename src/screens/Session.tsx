@@ -45,6 +45,8 @@ import { CodeBlock } from "../components/CodeBlock";
 import { hasRtl, isCodeExample } from "../lib/bidi";
 import { useWarmNext } from "../lib/preload";
 import { clearResume, loadResume, saveResume, RESUMED_TEXT } from "../lib/resume";
+import { ReviewFlag } from "../components/ReviewFlag";
+import { reviewText } from "../lib/review";
 import { Barfi } from "../mascot";
 import { orderQuestions, seededRandom } from "../lib/questionOrder";
 import { now as clockNow } from "../lib/clock";
@@ -55,7 +57,8 @@ import { GoethePartCard, GoetheTimer } from "../components/Goethe";
 import { useDe } from "../i18n/german";
 import { useSuperText } from "../i18n/superPlan";
 
-export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
+/** `review`: the admin review mode (lib/review): no energy, no progress, a "⚠ problem" button and a skip on every card. */
+export type Run = { type: "path"; itemId: string; review?: boolean } | { type: "practice"; mode: PracticeMode };
 
 function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly string[]): Step[] {
   if (it.kind === "review") {
@@ -117,7 +120,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
   const altText = { writeIntro: t.altWrite, chooseIntro: t.altChoose };
   // A lesson left half way continues from the same card (lib/resume); not practice, not the timed practice exams.
-  const canResume = run.type === "path" && !!it && !goethe;
+  const review = run.type === "path" && !!run.review;
+  const canResume = run.type === "path" && !!it && !goethe && !review;
   const [saved] = useState(() => (canResume ? loadResume<ReturnType<typeof startStats>>(it!.id, course.id, lang) : null));
   const sessionId = useRef(saved?.sessionId ?? newSessionId());
   const [steps, setSteps] = useState<Step[]>(() => {
@@ -148,7 +152,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   // Read energy without a clock: the header counter ticks on its own (LiveEnergyCount), so the session and the
   // exercise on screen are not re-rendered every second.
   const storedEnergy = useStore((s) => s.energy);
-  const free = practice || plus || !!goethe;
+  const free = practice || plus || !!goethe || review;
   const energy = free ? Infinity : energyOf({ energy: storedEnergy });
   const [lostEnergy, setLostEnergy] = useState(0);
   const [phase, setPhase] = useState<"play" | "empty" | "end">("play");
@@ -183,6 +187,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   const bonusActive = !!it && !alreadyDone;
 
   const answer = (ok: boolean, step?: Step) => {
+    // Review mode: only the sound; nothing is recorded (no mistakes list, no reviews, no retries added).
+    if (review) { if (ok) sfx.correct(); else sfx.wrong(); return; }
     if (step?.kind === "flash") { store.reviewed(step.id, ok); return; }
     const isQuestion = step?.kind === "question";
     const r = recordAnswer(stats.current, ok, { question: isQuestion && !practice, exam: (isQuestion && step.exam) || practice });
@@ -243,7 +249,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
   const outOfEnergy = useCallback(() => { sfx.lose(); tier.error(); setEmptyMid(true); setPhase("empty"); }, []);
   // Starting a lesson, review or exam costs LESSON_START_COST (practice and Barfi Super are free). Paid once, when the
   // session opens; with no energy the out-of-energy screen comes first and the start is paid when energy is back.
-  const startPaid = useRef(!!saved); // a resumed lesson already paid its start
+  const startPaid = useRef(!!saved || review); // a resumed lesson already paid its start; review mode never pays
   const payStart = () => {
     if (startPaid.current || run.type !== "path" || goethe || !steps.length) return true;
     const st = useStore.getState();
@@ -267,6 +273,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
     if (finished.current) return; // a double tap on Continue must never finish twice
     finished.current = true;
     clearResume();
+    if (review) { toast({ kind: "text", icon: "sparkles", text: reviewText(lang).done }); onExit(); return; }
     const s = stats.current;
     const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
     const outcome = it ? sessionOutcome(it, s, { alreadyDone, unitLessons: course.units[it.unit].lessons }) : { passed: true, accuracy, earned: 0, extra: [] as string[] };
@@ -310,10 +317,10 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, onBuySuper, course }
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={pos}>
           <span style={{ transform: `scaleX(${Math.max(0.02, pos / steps.length)})` }} className={comboCount >= 5 ? "hot" : ""} />
         </div>
-        <ComboMeter count={comboCount} broke={broke} />
+        {review ? <ReviewFlag course={course} it={it} steps={steps} pos={pos} onSkip={advance} /> : <ComboMeter count={comboCount} broke={broke} />}
         {goethe && <GoetheTimer deadline={deadline} onExpire={timeUp} />}
         {exam ? <span className="exam-count">{fd(pos + 1)}/{fd(steps.length)}</span>
-          : practice ? null : <LiveEnergyCount plus={plus} label={t.energyLabel} />}
+          : practice || review ? null : <LiveEnergyCount plus={plus} label={t.energyLabel} />}
       </header>
       <div key={`${pos}-${round}`} className="session-body step-in"><LessonMood.Provider value={opts?.mood}>{body}</LessonMood.Provider></div>
       <footer className={`session-foot ${opts?.mood ?? ""}`}><EnergyLost.Provider value={lostEnergy}>{footer}</EnergyLost.Provider></footer>

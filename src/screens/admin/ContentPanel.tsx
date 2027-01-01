@@ -8,6 +8,7 @@ import { COURSE_IDS, getOutline, loadCourse, type Course } from "../../content";
 import type { CourseId, Lang, Lesson, Question, UnitFile, UnitMoreText } from "../../content/schema";
 import { fd } from "../../lib/text";
 import { Pick, Seg } from "./controls";
+import { clearNotes, exportNotes, readNotes, useNotesCount, useReview } from "../../lib/review";
 
 type UiLang = "fa" | "ps" | "en";
 const TEXT = {
@@ -18,6 +19,9 @@ const TEXT = {
     sentences: "جمله‌ها (درست و غلط)", reading: "متن خواندنی", back: "‹ فهرست", prev: "‹ قبلی", next: "بعدی ›",
     right: "درست", wrong: "نادرست", accepted: "جواب‌های پذیرفته:", letter: "حرف", noMatch: "درسی پیدا نشد.", extras: "مرور، امتحان و تمرین‌های فصل",
     hint: "فقط برای خواندن است؛ پیشرفت تو تغییر نمی‌کند.",
+    reviewStart: "▶ بازبینی در درس (بدون انرژی)", reviewLang: "برای بازبینی، زبان اپ باید همین زبان محتوا باشد.",
+    reviewCourse: "دورهٔ فعلی‌ات به این دوره عوض می‌شود.", notes: (n: string) => `فهرست مشکل‌ها: ${n} مورد`,
+    share: "فرستادن فایل", clear: "پاک کردن فهرست", confirmClear: "همهٔ یادداشت‌های بازبینی پاک شود؟", shared: "فایل آماده شد.", noNotes: "هنوز مشکلی ثبت نشده. یک درس را باز کن و «▶ بازبینی» را بزن.",
   },
   ps: {
     tab: "منځپانګه", course: "کورس", lang: "د منځپانګې ژبه", search: "د درس لټون…", loading: "پورته کېږي…", failed: "پورته نه شو.",
@@ -26,6 +30,9 @@ const TEXT = {
     sentences: "جملې (سمې او غلطې)", reading: "د لوستلو متن", back: "‹ لړلیک", prev: "‹ مخکینی", next: "بل ›",
     right: "سم", wrong: "ناسم", accepted: "منل شوي ځوابونه:", letter: "توری", noMatch: "درس ونه موندل شو.", extras: "د څپرکي بیاکتنه، ازموینه او تمرینونه",
     hint: "یوازې د لوستلو لپاره دی؛ ستا پرمختګ نه بدلېږي.",
+    reviewStart: "▶ په درس کې بیاکتنه (له انرژۍ پرته)", reviewLang: "د بیاکتنې لپاره باید د اپ ژبه همدا د منځپانګې ژبه وي.",
+    reviewCourse: "اوسنی کورس دې په دې کورس بدلېږي.", notes: (n: string) => `د ستونزو لړلیک: ${n}`,
+    share: "فایل ولېږه", clear: "لړلیک پاک کړه", confirmClear: "د بیاکتنې ټول یادښتونه پاک شي؟", shared: "فایل چمتو شو.", noNotes: "تر اوسه ستونزه نه ده ثبت شوې. یو درس پرانیزه او «▶ بیاکتنه» ووهه.",
   },
   en: {
     tab: "Content", course: "Course", lang: "Content language", search: "Search lessons…", loading: "Loading…", failed: "Could not load.",
@@ -34,6 +41,9 @@ const TEXT = {
     sentences: "Sentences (right and wrong)", reading: "Reading", back: "‹ List", prev: "‹ Previous", next: "Next ›",
     right: "True", wrong: "False", accepted: "Accepted answers:", letter: "Letter", noMatch: "No lesson found.", extras: "Chapter review, exam and extras",
     hint: "Read only: your own progress does not change.",
+    reviewStart: "▶ Review in the lesson (no energy)", reviewLang: "To review, the app language must match the content language.",
+    reviewCourse: "Your current course switches to this one.", notes: (n: string) => `Problem list: ${n}`,
+    share: "Send the file", clear: "Clear the list", confirmClear: "Clear every review note?", shared: "The file is ready.", noNotes: "No problems noted yet. Open a lesson and tap “▶ Review”.",
   },
 };
 export const contentTabLabel = (lang: string) => TEXT[(lang in TEXT ? lang : "fa") as UiLang].tab;
@@ -108,6 +118,30 @@ function ChapterExtras({ file, more, tx }: { file?: UnitFile; more?: UnitMoreTex
   );
 }
 
+/** The review notes on this device: how many, share them as one file, clear them. */
+function ReviewNotes({ tx }: { tx: (typeof TEXT)["fa"] }) {
+  const n = useNotesCount((c) => c.n);
+  const [msg, setMsg] = useState("");
+  const share = async () => {
+    const { blob, filename } = exportNotes(readNotes());
+    const { shareFile } = await import("../../share/export");
+    const r = await shareFile(blob, filename, filename);
+    if (r !== "failed" && r !== "cancelled") setMsg(tx.shared);
+  };
+  return (
+    <div className="adm-card adm-review" data-testid="review-notes">
+      <b>{tx.notes(fd(n))}</b>
+      {n === 0 ? <small className="adm-muted">{tx.noNotes}</small> : (
+        <div className="adm-review-row">
+          <button className="adm-btn" onClick={() => void share()} data-testid="review-share">{tx.share}</button>
+          <button className="adm-btn" onClick={() => { if (confirm(tx.confirmClear)) { clearNotes(); setMsg(""); } }}>{tx.clear}</button>
+        </div>
+      )}
+      {msg && <small className="adm-muted" role="status">{msg}</small>}
+    </div>
+  );
+}
+
 export default function ContentPanel() {
   const ui = useStore((s) => s.language) ?? "fa";
   const tx = TEXT[(ui in TEXT ? ui : "fa") as UiLang];
@@ -136,6 +170,7 @@ export default function ContentPanel() {
       <Seg label={tx.lang} value={lang} options={[["fa", "دری"], ["ps", "پښتو"]]} onChange={(v) => setLang(v as Lang)} />
       <input className="adm-input" type="search" value={query} placeholder={tx.search} aria-label={tx.search} onChange={(e) => { setQuery(e.target.value); setOpen(null); }} />
       <small className="adm-muted">{tx.hint}</small>
+      <ReviewNotes tx={tx} />
     </div>
   );
 
@@ -152,7 +187,16 @@ export default function ContentPanel() {
         <button className="adm-btn" disabled={i >= order.length - 1} onClick={() => { setOpen(order[i + 1]); window.scrollTo(0, 0); }}>{tx.next}</button>
       </div>
     );
-    return <>{controls}{nav}<LessonView lesson={course.lessons[open]} id={open} tx={tx} />{nav}</>;
+    // Review mode (lib/review): the lesson opens as a real lesson with no energy, no progress and a "⚠ problem" button.
+    const sameLang = lang === (ui === "ps" ? "ps" : ui === "fa" ? "fa" : null);
+    const review = (
+      <div className="adm-review-row">
+        <button className="adm-btn primary" disabled={!sameLang} data-testid="review-start"
+          onClick={() => { if (useStore.getState().course !== courseId) useStore.getState().setCourse(courseId); useReview.getState().start(open); }}>{tx.reviewStart}</button>
+        <small className="adm-muted">{!sameLang ? tx.reviewLang : useStore.getState().course !== courseId ? tx.reviewCourse : ""}</small>
+      </div>
+    );
+    return <>{controls}{nav}{review}<LessonView lesson={course.lessons[open]} id={open} tx={tx} />{nav}</>;
   }
 
   const lessonButton = (id: string) => (

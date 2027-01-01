@@ -32,3 +32,13 @@ button, a, summary, [role="button"], [role="radio"], label { touch-action: manip
 .sk-post .sk-line.w3 { height: 60px; border-radius: 12px; }
 @keyframes sk-shine { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .sk-circle::after, .sk-line::after { animation: none; display: none; } }
+
+/* Admin review mode bar in the lesson header (components/ReviewFlag). */
+.review-bar { display: flex; align-items: center; gap: 6px; flex: none; }
+.review-badge { font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #fff1d6; color: #8a5a00; white-space: nowrap; }
+.review-flag { background: #fff4e5; color: #7a4100; border-color: #f0c27a; }
+.review-sheet { display: grid; gap: 10px; }
+.review-shows { margin: 0; font-size: .85rem; max-height: 6.5em; overflow: auto; }
+.review-note { width: 100%; min-height: 84px; resize: vertical; }
+.adm-review { display: grid; gap: 8px; }
+.adm-review-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }

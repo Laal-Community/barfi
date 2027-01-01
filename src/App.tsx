@@ -42,6 +42,7 @@ import { SuperLockSheet, type SuperLockKind } from "./components/SuperLock";
 import { canJump, logJump, readJumpLog } from "./lib/superPerks";
 import { hasPerks } from "./lib/superPlan";
 import { JUMP_PREFIX } from "./lib/path";
+import { useReview } from "./lib/review";
 import { today } from "./lib/text";
 import type { PracticeMode } from "./lib/practice";
 const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
@@ -129,6 +130,9 @@ export default function App() {
     return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : v === "community" ? lastSegment() : v === "super" || v === "superPlan" ? "superPlan" : "learn";
   });
   const [active, setActive] = useState<Run | null>(null);
+  // Admin review mode (lib/review): the Content tab asks for a lesson; it opens here with no energy and no progress.
+  const reviewPending = useReview((r) => r.pending);
+  useEffect(() => { if (reviewPending) { const id = useReview.getState().take(); if (id) setActive({ type: "path", itemId: id, review: true }); } }, [reviewPending]);
   const [lock, setLock] = useState<SuperLockKind | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");
   // Screens visited, for the Android back button (the website keeps its own browser history).
@@ -182,7 +186,7 @@ export default function App() {
   if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading screen />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
   const Session = SessionReady ?? SessionLazy;
   if (active) return <Suspense fallback={<Loading screen />}><Session key={JSON.stringify(active)} run={active}
-    onExit={() => { setActive(null); setLessonsDone((n) => n + 1); if (active.type === "path") { setView("learn"); setTrail([]); } }}
+    onExit={() => { setActive(null); setLessonsDone((n) => n + 1); if (active.type === "path" && !active.review) { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined}
     onBuySuper={() => { setActive(null); go("superPlan"); }} /></Suspense>;
