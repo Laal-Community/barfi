@@ -106,39 +106,36 @@ describe("tutor plans on screen", () => {
 });
 
 describe("Buy Super page", () => {
-  it("HesabPay coming soon (disabled), the number, WhatsApp-first warning and link, the price", async () => {
-    localStorage.setItem("barfi.superRegion", "af");
+  it("one clear path: price, Afghanistan only, 3 steps (WhatsApp first with the message filled in, the number), HesabPay soon", async () => {
     await act(async () => root.render(<BuySuper onBack={() => {}} />));
-    expect($("hesabpay-soon")!.getAttribute("aria-disabled")).toBe("true");
-    expect($("hesabpay-soon")!.textContent).toContain(st.comingSoon);
-    expect($("super-credit")!.textContent).toContain("+93 787 356 841");
-    expect($("super-warning")!.textContent).toBe(st.warning);
+    expect($("super-price")!.textContent).toBe(st.price("۹۹"));
+    expect($("super-af-only")!.textContent).toBe(st.afOnly);
+    const steps = el.querySelectorAll(".bs-steps > li");
+    expect(steps.length).toBe(3);
+    expect($("super-warning")!.textContent).toBe(st.steps[0]);
     // the WhatsApp chat opens with the purchase message filled in (plan, account email, price)
-    const wa = ($("super-whatsapp") as HTMLAnchorElement).href;
+    const wa = (steps[0].querySelector('[data-testid="super-whatsapp"]') as HTMLAnchorElement).href;
     expect(wa.startsWith("https://wa.me/93787356841?text=")).toBe(true);
     expect(decodeURIComponent(wa.split("?text=")[1])).toContain("سوپر برفی");
-    expect($("super-price")!.textContent).toBe(st.price("۹۹"));
+    expect(steps[1].textContent).toContain("+93 787 356 841");
+    expect($("hesabpay-soon")!.getAttribute("aria-disabled")).toBe("true");
+    expect($("hesabpay-soon")!.textContent).toBe(st.hesabpaySoon);
     expect(el.textContent).not.toMatch(/ads|اعلان/i);
   });
-  it("the Iran switch: special toman price, the bank card, receipt note and the Iran WhatsApp", async () => {
-    localStorage.setItem("barfi.superRegion", "af");
+  it("Afghanistan only: no Iran switch, toman price or bank card, even after an old Iran choice", async () => {
+    localStorage.setItem("barfi.superRegion", "ir");
     await act(async () => root.render(<BuySuper onBack={() => {}} />));
+    expect($("super-region")).toBeNull();
     expect($("super-iran")).toBeNull();
-    await act(async () => $("region-ir")!.click());
-    expect(localStorage.getItem("barfi.superRegion")).toBe("ir");
-    expect($("hesabpay-soon")).toBeNull();
-    expect($("super-iran-price")!.textContent).toContain("۳۹۹٬۰۰۰");
-    expect($("super-iran-price")!.textContent).toContain("۴۴۱٬۱۴۴");
-    expect($("super-iran-card")!.textContent).toContain("6277601132256486".match(/\d{4}/g)!.join(""));
-    expect($("super-iran-card")!.textContent).toContain("همایون محمدی");
-    expect($("super-receipt")!.textContent).toBe(st.receipt);
-    expect(($("super-iran-whatsapp") as HTMLAnchorElement).href).toBe("https://wa.me/989224003487");
-    await act(async () => $("region-af")!.click());
+    expect($("super-iran-price")).toBeNull();
+    expect(el.textContent).not.toContain("تومان");
+    expect(el.textContent).not.toContain("6277");
+    expect($("plan-pick")).not.toBeNull();
     expect($("super-credit")).not.toBeNull();
   });
   it("RTL strings exist in fa, ps and en; Barfi is never بارفی", () => {
     const all = JSON.stringify(SUPER_TEXT, (_k, v) => (typeof v === "function" ? v("X") : v));
     expect(all).not.toContain("بارفی");
-    for (const l of ["fa", "ps", "en"] as const) expect(SUPER_TEXT[l].warning.length).toBeGreaterThan(20);
+    for (const l of ["fa", "ps", "en"] as const) { expect(SUPER_TEXT[l].warning.length).toBeGreaterThan(20); expect(SUPER_TEXT[l].steps.length).toBe(3); }
   });
 });

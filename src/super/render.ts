@@ -37,20 +37,18 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
   return `<article id="${lang}" lang="${lang}" dir="${t.dir}" class="v">
 <section class="hero">
   <img class="mascot" src="${base}img/barfi-celebrate.webp" alt="${esc(t.title)}" width="210" height="210">
-  <span class="ribbon">${esc(t.ribbon)}</span>
   <h1>${esc(t.title)}</h1>
   <p class="sub">${esc(t.sub)}</p>
   <div class="price" aria-label="${esc(`${price} ${t.currency} ${t.period}`)}"><b>${price}</b><span><span>${esc(t.currency)}</span><small>${esc(t.period)}</small></span></div>
   <p class="perday">${esc(t.perDay(perDay))}</p>
+  <p class="afonly">${esc(t.afOnly)}</p>
   <a class="cta" href="${app}">${esc(t.cta)}</a>
   <p class="muted small">${esc(t.ctaNote)}</p>
 </section>
 <section class="plans">
   <div class="card plan super"><h2>${esc(t.benefitsTitle)}</h2><ul>${t.benefits.map((b) => `<li>${CHECK}${esc(b)}</li>`).join("")}</ul></div>
   <div class="card plan plus"><h2>${esc(t.plusTitle)}</h2><p class="plus-price">${esc(t.plusPrice(digits(String(PLUS_PRICE_AFN), lang)))}</p><ul>${t.plusBenefits.map((b) => `<li>${CHECK}${esc(b)}</li>`).join("")}</ul><p class="plus-ads">${esc(t.plusAds)}</p></div>
-  <div class="card plan free"><h2>${esc(t.freeTitle)}</h2><ul>${t.free.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>
 </section>
-<section class="card mission"><h2>💙 ${esc(t.missionTitle)}</h2><p>${esc(t.missionBody)}</p><ul>${t.mission.map((m) => `<li>${CHECK}${esc(m)}</li>`).join("")}</ul></section>
 <section class="card how">
   <h2>${esc(t.howTitle)}</h2>
   <ol class="steps">${t.howSteps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -58,9 +56,6 @@ function version(lang: SuperLang, t: SuperPageText, base: string): string {
   <p class="phone" dir="ltr"><a href="tel:${CONTACT.phone}">${CONTACT.phoneDisplay}</a></p>
   <a class="btn wa" href="${CONTACT.whatsapp}" rel="noopener" target="_blank">${esc(t.whatsapp)}</a>
   <p class="soon">${esc(t.hesabpay)} · <span>${esc(t.comingSoon)}</span></p>
-  <h3>${esc(t.iranTitle)}</h3>
-  <p class="phone" dir="ltr"><a href="tel:${CONTACT.iranPhone}">${CONTACT.iranPhoneDisplay}</a></p>
-  <a class="btn wa ghost" href="${CONTACT.iranWhatsapp}" rel="noopener" target="_blank">${esc(t.iranWhatsapp)}</a>
 </section>
 <section class="card faq"><h2>${esc(t.faqTitle)}</h2>
   ${t.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n  ")}
@@ -196,6 +191,7 @@ h1{margin:.4rem 0 .2rem;font-size:clamp(2rem,6vw,2.8rem);line-height:1.2;font-we
 h2{margin:.1rem 0 .5rem;font-size:1.25rem;font-weight:900;color:var(--blue-d)}h3{margin:1rem 0 .2rem;font-size:1.05rem}
 ul{list-style:none;margin:0;padding:0}li{display:flex;gap:.5rem;align-items:flex-start;margin:.4rem 0}li svg{flex:none;margin-top:.35rem;color:#23894f}
 .plan.free li::before{content:"•";color:var(--muted)}
+.afonly{display:inline-block;margin:.4rem 0 0;padding:.2rem .8rem;border-radius:999px;font-size:.85rem;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
 .plan.plus{border:2px solid #8a94a3}.plus-price{font-weight:800;margin:.2rem 0 .5rem}.plus-ads{font-size:.9rem;opacity:.8;margin:.6rem 0 0}
 .steps{margin:.2rem 0;padding-inline-start:1.3rem}.steps li{display:list-item}[dir="rtl"] .steps{list-style:persian}
 .warn{background:#fff6dd;border-radius:12px;padding:.5rem .8rem;color:#6b4e00;font-weight:700}

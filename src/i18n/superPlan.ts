@@ -18,6 +18,8 @@ export interface SuperText {
   active(d: string): string; activeNoEnd: string;
   howTitle: string; hesabpay: string; comingSoon: string;
   creditTitle: string; creditBody: string; warning: string; whatsapp: string; copy: string; copied: string; yourAccount(e: string): string;
+  /** Decluttered buy page (Jan 2027): Afghanistan-only note, 3 buying steps, folded comparison and code, one-line mission. */
+  afOnly: string; steps: string[]; missionShort: string; hesabpaySoon: string; codeAsk: string; compareOpen: string;
   iranTitle: string; iranBody: string; iranWhatsapp: string; supportTitle: string; supportBody: string;
   /** Iran / Afghanistan switch at the top of the Buy Super page, and the Iran (card to card, toman) block. */
   region: string; regionAf: string; regionIr: string; irCurrency: string; irOld: string; irSpecial: string;
@@ -48,6 +50,10 @@ export interface SuperText {
 }
 
 const fa: SuperText = {
+  afOnly: "🇦🇫 فعلاً فقط برای افغانستان",
+  steps: ["اول در واتس‌اپ پیام بده. پیام آماده است: پلن، ایمیل حسابت و قیمت.", "کریدت موبایل را به این شماره بفرست (همان مقداری که در واتس‌اپ می‌گوییم):", "بعد از رسیدن کریدت، پلنت برای حسابت فعال می‌شود."],
+  missionShort: "پول تو صرف درس‌های تازه و ابزارهای آموزشی بهتر برای افغانستان می‌شود. 💙", hesabpaySoon: "پرداخت با حساب‌پی (HesabPay) به‌زودی.",
+  codeAsk: "کد تخفیف داری؟", compareOpen: "مقایسهٔ رایگان، پلاس و سوپر",
   name: "سوپر برفی", title: "سوپر برفی", sub: "وقت بیشتر با برفی و انرژی بی‌پایان.",
   benefitsTitle: "با سوپر برفی", benefits: ["انرژی بی‌پایان برای درس‌ها", "وقت بیشتر برای تماس با برفی", "پیام به برفی: بی‌نهایت پیام", "مرور اشتباه‌هایت در تمرین", "امتحان پرش بی‌نهایت", "شال، قاب و رنگ ویژهٔ سوپر", "نشان تأیید آبی کنار نامت", "دو سپر روز پیاپی با هر بار فعال شدن", "بدون تبلیغات"],
   freeTitle: "برنامهٔ رایگان", free: ["روزی ۱ تماس ۲ دقیقه‌ای", "روزی ۵ پیام", "انرژی در ۱۸ ساعت دوباره پر می‌شود", "امتحان پرش: هفته‌ای ۱ بار"],
@@ -98,6 +104,10 @@ const fa: SuperText = {
 
 // ps: needs native review (all strings below)
 const ps: SuperText = {
+  afOnly: "🇦🇫 اوس مهال یوازې د افغانستان لپاره",
+  steps: ["لومړی په واټس‌اپ کې پیغام راکړه. پیغام چمتو دی: پلان، ستا د حساب برېښنالیک او بیه.", "د موبایل کرېډټ دې شمېرې ته ولېږه (هماغه اندازه چې په واټس‌اپ کې یې درته وایو):", "کله چې کرېډټ ورسېد، ستا پلان ستا په حساب کې فعالېږي."],
+  missionShort: "ستا پیسې د افغانستان لپاره په نویو درسونو او ښو زده‌کړیزو اوزارونو لګېږي. 💙", hesabpaySoon: "د حساب‌پې (HesabPay) ورکړه ژر.",
+  codeAsk: "د تخفیف کوډ لرې؟", compareOpen: "د وړیا، پلس او سوپر پرتله",
   name: "سوپر برفي", title: "سوپر برفي", sub: "له برفي سره ډېر وخت او نه ختمېدونکې انرژي.",
   benefitsTitle: "له سوپر برفي سره", benefits: ["د درسونو لپاره نه ختمېدونکې انرژي", "له برفي سره د زنګ لپاره ډېر وخت", "برفي ته پیغام: بې‌حده پیغامونه", "په تمرین کې د خپلو تېروتنو بیاکتنه", "بې‌حده د ټوپ ازموینې", "د سوپر ځانګړی شال، چوکاټ او رنګ", "ستا د نوم تر څنګ شین تایید نښان", "په هر فعالېدو دوه د پرله‌پسې ورځو ډالونه", "اعلانونه نشته"],
   freeTitle: "وړیا پلان", free: ["ورځې ۱ زنګ، ۲ دقیقې", "ورځې ۵ پیغامونه", "انرژي په ۱۸ ساعتونو کې بېرته ډکېږي", "د ټوپ ازموینه: اونۍ کې ۱ ځل"],
@@ -147,6 +157,10 @@ const ps: SuperText = {
 };
 
 const en: SuperText = {
+  afOnly: "🇦🇫 Afghanistan only, for now",
+  steps: ["First message us on WhatsApp. The message is ready: your plan, account email and price.", "Send mobile credit to this number (the amount we confirm on WhatsApp):", "When it arrives, your plan turns on for your account."],
+  missionShort: "Your money goes into new lessons and better learning tools for Afghanistan. 💙", hesabpaySoon: "Paying with HesabPay is coming soon.",
+  codeAsk: "Have a discount code?", compareOpen: "Compare Free, Plus and Super",
   name: "Barfi Super", title: "Barfi Super", sub: "More time with Barfi and unlimited energy.",
   benefitsTitle: "With Barfi Super", benefits: ["Unlimited energy for lessons", "More call time with Barfi", "Text Barfi: unlimited messages", "Practise your mistakes", "Unlimited jump exams", "The Super scarf, frame and colour", "A blue verified badge by your name", "Two streak shields each time it starts", "No ads"],
   freeTitle: "Free plan", free: ["1 call a day, 2 minutes", "5 messages a day", "Energy refills in 18 hours", "Jump exams: 1 a week"],

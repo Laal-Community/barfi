@@ -29,7 +29,7 @@ export interface SuperPageText {
   plusTitle: string; plusPrice(n: string): string; plusBenefits: string[]; plusAds: string;
   missionTitle: string; missionBody: string; mission: string[];
   howTitle: string; howSteps: string[]; hesabpay: string; comingSoon: string;
-  whatsapp: string; iranTitle: string; iranWhatsapp: string; warning: string;
+  whatsapp: string; iranTitle: string; iranWhatsapp: string; warning: string; afOnly: string;
   faqTitle: string; faq: { q: string; a: string }[];
   download: string; support: string; privacy: string; terms: string; home: string;
 }
@@ -51,13 +51,14 @@ const fa: SuperPageText = {
   howSteps: ["برفی را باز کن و وارد حسابت شو.", "اول در واتس‌اپ پیام بده و ایمیل حساب برفی‌ات را بگو.", "کریدت موبایل را به شماره‌ای که گفته می‌شود بفرست.", "بعد از رسیدن کریدت، سوپر برفی برای حسابت فعال می‌شود."],
   hesabpay: "حساب‌پی (HesabPay)", comingSoon: "به‌زودی",
   whatsapp: "پیام در واتس‌اپ", iranTitle: "اگر در ایران هستید", iranWhatsapp: "هماهنگی در واتس‌اپ (ایران)",
-  warning: "مهم: پیش از فرستادن هر چیزی، اول در واتس‌اپ پیام بده.",
+  warning: "مهم: پیش از فرستادن هر چیزی، اول در واتس‌اپ پیام بده.", afOnly: "🇦🇫 فعلاً فقط برای افغانستان",
   faqTitle: "سؤال‌های رایج",
   faq: [
     { q: "سوپر برفی چند است؟", a: "سوپر برفی ۹۹ افغانی برای ۳۰ روز است؛ یعنی روزی کمتر از ۴ افغانی." },
     { q: "سوپر برفی چه چیزی اضافه می‌کند؟", a: "انرژی بی‌پایان برای درس‌ها، پیام بی‌نهایت به برفی و وقت بیشتر برای تماس صوتی با برفی." },
     { q: "آیا خودکار تمدید می‌شود؟", a: "نه. سوپر برفی ۳۰ روز فعال است و هر وقت خواستی دوباره می‌خری." },
     { q: "بدون سوپر برفی هم می‌شود درس خواند؟", a: "بله. درس‌ها رایگان است؛ در برنامهٔ رایگان انرژی بعد از ۱۸ ساعت دوباره پر می‌شود و روزی ۱ تماس و ۵ پیام با برفی داری." },
+    { q: "از کشورهای دیگر هم می‌شود سوپر یا پلاس خرید؟", a: "فعلاً نه. سوپر برفی و برفی پلاس فعلاً فقط برای افغانستان است. درس‌های برفی برای همه رایگان است." },
     { q: "چطور پول بدهم؟", a: "فعلاً با کریدت موبایل. اول در واتس‌اپ پیام بده تا مقدار دقیق را بگوییم. پرداخت با حساب‌پی به‌زودی اضافه می‌شود." },
   ],
   download: "دانلود برفی", support: "پشتیبانی", privacy: "پالیسی حریم خصوصی", terms: "شرایط استفاده", home: "برفی",
@@ -80,13 +81,14 @@ const ps: SuperPageText = {
   howSteps: ["برفي پرانیزه او خپل حساب ته ننوځه.", "لومړی په واټس‌اپ کې پیغام راکړه او د برفي د حساب برېښنالیک ووایه.", "د موبایل کرېډټ هغې شمېرې ته ولېږه چې درته ویل کېږي.", "کله چې کرېډټ ورسېد، ستا په حساب کې سوپر برفي فعالېږي."],
   hesabpay: "حساب‌پې (HesabPay)", comingSoon: "ژر راځي",
   whatsapp: "په واټس‌اپ پیغام", iranTitle: "که په ایران کې یاست", iranWhatsapp: "په واټس‌اپ کې همغږي (ایران)",
-  warning: "مهم: د هر څه له لېږلو مخکې لومړی په واټس‌اپ کې پیغام راکړه.",
+  warning: "مهم: د هر څه له لېږلو مخکې لومړی په واټس‌اپ کې پیغام راکړه.", afOnly: "🇦🇫 اوس مهال یوازې د افغانستان لپاره",
   faqTitle: "عامې پوښتنې",
   faq: [
     { q: "سوپر برفي څو دی؟", a: "سوپر برفي د ۳۰ ورځو لپاره ۹۹ افغانۍ دی؛ یعنې ورځې له ۴ افغانیو کم." },
     { q: "سوپر برفي څه ورزیاتوي؟", a: "د درسونو لپاره نه ختمېدونکې انرژي، برفي ته بې‌حده پیغامونه او له برفي سره د غږیز زنګ لپاره ډېر وخت." },
     { q: "ایا پخپله نوی کېږي؟", a: "نه. سوپر برفي ۳۰ ورځې فعال وي او هر وخت چې دې زړه وي بیا یې اخلې." },
     { q: "له سوپر برفي پرته هم درس ویلی شم؟", a: "هو. درسونه وړیا دي؛ په وړیا پلان کې انرژي له ۱۸ ساعتونو وروسته بېرته ډکېږي او ورځې ۱ زنګ او ۵ پیغامونه لرې." },
+    { q: "له نورو هېوادونو هم سوپر یا پلس اخیستلی شم؟", a: "اوس نه. سوپر برفي او برفي پلس اوس مهال یوازې د افغانستان لپاره دي. د برفي درسونه د ټولو لپاره وړیا دي." },
     { q: "پیسې څنګه ورکړم؟", a: "اوس مهال د موبایل کرېډټ په واسطه. لومړی په واټس‌اپ کې پیغام راکړه چې دقیقه اندازه درته ووایو. د حساب‌پې ورکړه ژر ورزیاتېږي." },
   ],
   download: "برفي ډاونلوډ", support: "ملاتړ", privacy: "د محرمیت تګلاره", terms: "د کارونې شرطونه", home: "برفي",
@@ -109,13 +111,14 @@ const en: SuperPageText = {
   howSteps: ["Open Barfi and sign in.", "Message us on WhatsApp first and tell us your Barfi account email.", "Send mobile credit to the number we give you.", "When it arrives, Barfi Super turns on for your account."],
   hesabpay: "HesabPay", comingSoon: "Coming soon",
   whatsapp: "Message on WhatsApp", iranTitle: "If you're in Iran", iranWhatsapp: "Arrange on WhatsApp (Iran)",
-  warning: "Important: message us on WhatsApp first, before sending anything.",
+  warning: "Important: message us on WhatsApp first, before sending anything.", afOnly: "🇦🇫 Afghanistan only, for now",
   faqTitle: "Common questions",
   faq: [
     { q: "How much is Barfi Super?", a: "Barfi Super is 99 AFN for 30 days: less than 4 AFN a day." },
     { q: "What does Barfi Super add?", a: "Unlimited energy for lessons, unlimited messages to Barfi and more voice-call time with Barfi." },
     { q: "Does it renew automatically?", a: "No. Barfi Super lasts 30 days and you buy it again whenever you want." },
     { q: "Can I learn without Barfi Super?", a: "Yes. The lessons are free; on the free plan energy refills after 18 hours and you get 1 call and 5 messages with Barfi a day." },
+    { q: "Can I buy Super or Plus outside Afghanistan?", a: "Not yet. Barfi Super and Barfi Plus are for Afghanistan only for now. Barfi's lessons are free for everyone." },
     { q: "How do I pay?", a: "For now with mobile credit. Message us on WhatsApp first so we can tell you the exact amount. HesabPay is coming soon." },
   ],
   download: "Download Barfi", support: "Support", privacy: "Privacy Policy", terms: "Terms of Service", home: "Barfi",

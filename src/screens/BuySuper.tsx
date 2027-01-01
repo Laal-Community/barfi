@@ -8,6 +8,9 @@
 // Plans (Afghanistan): Barfi Super (99 AFN) or Barfi Plus (49 AFN, everything but ad removal, its limits shown;
 // Super's limits are never shown). A discount code is checked and recorded by the server (lib/discount.ts) and the
 // WhatsApp message is filled in with the plan, the account email, the code and the price. Iran sells Super only.
+// Jan 2027 (owner): the page was too busy and Super/Plus are sold only in Afghanistan. While SUPER_IRAN_OPEN is false
+// the Iran switch and block are hidden; the page is: plan pick, price, what you get (comparison and code folded away),
+// 3 numbered buying steps, then one-line mission, invite and support.
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Art, Icon, useLang } from "../components/ui";
 import { Live3D, StillArt } from "../three/Live3D";
@@ -20,7 +23,7 @@ import {
   SUPER_CONTACT_PHONE, SUPER_CONTACT_PHONE_DISPLAY, SUPER_HESABPAY_READY, SUPER_PRICE_AFN, SUPER_WHATSAPP_URL,
   SUPER_IRAN_PHONE, SUPER_IRAN_PHONE_DISPLAY, SUPER_IRAN_WHATSAPP_URL, SUPPORT_EMAIL,
   SUPER_IRAN_CARD, SUPER_IRAN_CARD_HOLDER, SUPER_IRAN_PRICE_OLD_TOMAN, SUPER_IRAN_PRICE_TOMAN,
-  isSuperState, refreshSuper, superUntilOf,
+  SUPER_IRAN_OPEN, isSuperState, refreshSuper, superUntilOf,
 } from "../lib/superPlan";
 import { SuperInviteBanner } from "../components/SuperInvite";
 import { usePlanText, type PlanText } from "../i18n/plans";
@@ -33,6 +36,7 @@ const NO_END = 253402300799000;
 type Region = "af" | "ir";
 const REGION_KEY = "barfi.superRegion";
 function startRegion(): Region {
+  if (!SUPER_IRAN_OPEN) return "af"; // Super and Plus are sold only in Afghanistan for now
   try { const r = localStorage.getItem(REGION_KEY); if (r === "af" || r === "ir") return r; } catch { /* no storage */ }
   try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tehran") return "ir"; } catch { /* no Intl */ }
   return "af";
@@ -149,11 +153,13 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
   return (
     <div className="buy-super" data-testid="buy-super">
       <button className="link-btn back-link" onClick={onBack}>‹ {st.back}</button>
+      {SUPER_IRAN_OPEN && (<>
       <div className="bs-region" role="radiogroup" aria-label={st.region} data-testid="super-region">
         <span className="bs-region-pill" data-r={region} aria-hidden="true" />
         <button type="button" role="radio" aria-checked={!ir} className={!ir ? "on" : ""} onClick={() => setRegion("af")} data-testid="region-af">🇦🇫 {st.regionAf}</button>
         <button type="button" role="radio" aria-checked={ir} className={ir ? "on" : ""} onClick={() => setRegion("ir")} data-testid="region-ir">🇮🇷 {st.regionIr}</button>
       </div>
+      </>)}
       {!ir && (
         <div className="bs-region bs-plan-pick" role="radiogroup" aria-label={pt.pick} data-testid="plan-pick">
           <span className="bs-region-pill" data-r={plan === "plus" ? "ir" : "af"} aria-hidden="true" />
@@ -164,11 +170,9 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
       <header className={`bs-hero ${isPlus ? "bs-hero-plus" : ""}`} data-plan={isPlus ? "plus" : "super"}>
         <span className="bs-aurora" aria-hidden="true" />
         <span className="bs-stars" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ ["--i" as string]: i }} />)}</span>
-        <span className="bs-ribbon">{st.ribbon}</span>
         <div className="bs-mascot">
           <Live3D who="barfi" mood="celebrate" frame="body" confetti={false} still={<StillArt src="/img/barfi-celebrate.webp" />} label={st.name} />
         </div>
-        <span className="bs-badge"><Art name="sparkles" className="art-lead" />{isPlus ? pt.plusName : st.name}</span>
         <h1>{isPlus ? pt.plusTitle : st.title}</h1>
         <p className="bs-sub">{isPlus ? pt.plusSub : st.sub}</p>
         {ir ? (
@@ -191,17 +195,13 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
             {price > 0 && <p className="bs-perday">{st.perDay(fd(Math.ceil(price / 30)))}</p>}
           </div>
         )}
+        {!SUPER_IRAN_OPEN && <span className="bs-afonly" data-testid="super-af-only">{st.afOnly}</span>}
         {active
           ? <p className="bs-active" role="status" data-testid="super-active">{endText} · {st.thanks}</p>
           : plusActiveNow && isPlus
             ? <p className="bs-active" role="status" data-testid="plus-active">{plusEndText} · {st.thanks}</p>
             : <a className="btn bs-cta" href="#bs-how"><span>{isPlus ? pt.plusCta : st.cta}</span><span className="bs-cta-shine" aria-hidden="true" /></a>}
       </header>
-
-      {/* Another way to Super: a free month for inviting 3 friends with the Super link (hidden until migration 0024). */}
-      <div className="bs-super-invite"><SuperInviteBanner variant="section" /></div>
-
-      {!ir && <CodeBox key={plan} pt={pt} plan={isPlus ? "plus" : "super"} signedIn={!!email} quote={quote} onQuote={setQuote} />}
 
       <section className="bs-plans">
         {isPlus ? (
@@ -216,42 +216,36 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
             <ul>{st.benefits.map((b, i) => <li key={b} style={{ ["--d" as string]: i }}><Icon name="check" />{b}</li>)}</ul>
           </div>
         )}
-        <div className="card bs-plan bs-free">
-          <h2>{st.freeTitle}</h2>
-          <ul>{st.free.map((b) => <li key={b}>{b}</li>)}</ul>
-        </div>
       </section>
 
-      {!ir && <Compare pt={pt} />}
+      {!ir && <details className="bs-fold"><summary>{st.compareOpen}</summary><Compare pt={pt} /></details>}
 
-      <section className="card bs-mission" data-testid="super-mission">
-        <span className="bs-heart" aria-hidden="true">💙</span>
-        <h2>{st.missionTitle}</h2>
-        <p>{st.missionBody}</p>
-        <ul>{st.mission.map((m, i) => <li key={m} style={{ ["--d" as string]: i }}><Icon name="check" />{m}</li>)}</ul>
-      </section>
+      {!ir && <details className="bs-fold" open={quote ? true : undefined}><summary>{st.codeAsk}</summary>
+        <CodeBox key={plan} pt={pt} plan={isPlus ? "plus" : "super"} signedIn={!!email} quote={quote} onQuote={setQuote} /></details>}
 
-      <h2 className="section-title" id="bs-how">{st.howTitle}</h2>
-      {!ir && <>
-      <div className="card bs-method bs-soon" aria-disabled="true" data-testid="hesabpay-soon">
-        <strong>{st.hesabpay}</strong>
-        {!SUPER_HESABPAY_READY && <span className="bs-soon-badge">{st.comingSoon}</span>}
-      </div>
+      {!ir && (
+        <section className="card bs-method bs-credit" id="bs-how" data-testid="super-credit">
+          <h2>{st.howTitle}</h2>
+          <ol className="bs-steps">
+            <li>
+              <p data-testid="super-warning">{st.steps[0]}</p>
+              {okQuote && <p className="bs-warning" role="note" data-testid="discount-tell">{pt.code.tellUs}</p>}
+              <a className="btn primary wide bs-wa" href={whatsappWithText(SUPER_WHATSAPP_URL, waText)} target="_blank" rel="noopener noreferrer" data-testid="super-whatsapp">{st.whatsapp}</a>
+              {email && <p className="muted bs-account" dir="auto">{st.yourAccount(email)}</p>}
+            </li>
+            <li>
+              <p>{st.steps[1]}</p>
+              <p className="bs-phone" dir="ltr"><a href={`tel:${SUPER_CONTACT_PHONE}`}>{SUPER_CONTACT_PHONE_DISPLAY}</a>
+                <button type="button" className="btn small ghost" onClick={() => void copy()}>{copied ? st.copied : st.copy}</button></p>
+            </li>
+            <li><p>{st.steps[2]}</p></li>
+          </ol>
+          {!SUPER_HESABPAY_READY && <p className="muted bs-soon-line" aria-disabled="true" data-testid="hesabpay-soon">{st.hesabpaySoon}</p>}
+        </section>
+      )}
 
-      <div className="card bs-method bs-credit" data-testid="super-credit">
-        <strong>{st.creditTitle}</strong>
-        <p>{st.creditBody}</p>
-        <p className="bs-phone" dir="ltr"><a href={`tel:${SUPER_CONTACT_PHONE}`}>{SUPER_CONTACT_PHONE_DISPLAY}</a>
-          <button type="button" className="btn small ghost" onClick={() => void copy()}>{copied ? st.copied : st.copy}</button></p>
-        <p className="bs-warning" role="note" data-testid="super-warning"><Icon name="shield" />{st.warning}</p>
-        {okQuote && <p className="bs-warning" role="note" data-testid="discount-tell">{pt.code.tellUs}</p>}
-        <a className="btn primary wide bs-wa" href={whatsappWithText(SUPER_WHATSAPP_URL, waText)} target="_blank" rel="noopener noreferrer" data-testid="super-whatsapp">{st.whatsapp}</a>
-        {email && <p className="muted bs-account" dir="auto">{st.yourAccount(email)}</p>}
-      </div>
-
-      </>}
-
-      {ir && (
+      {ir && (<>
+        <h2 className="section-title" id="bs-how">{st.howTitle}</h2>
         <div className="card bs-method bs-iran" data-testid="super-iran">
           <strong>{st.cardTitle}</strong>
           <p>{st.cardBody}</p>
@@ -261,13 +255,14 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
           <a className="btn primary wide bs-wa" href={SUPER_IRAN_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="super-iran-whatsapp">{st.iranWhatsapp}</a>
           {email && <p className="muted bs-account" dir="auto">{st.yourAccount(email)}</p>}
         </div>
-      )}
+      </>)}
 
-      <div className="card bs-method bs-support" data-testid="super-support">
-        <strong>{st.supportTitle}</strong>
-        <p>{st.supportBody}</p>
-        <p className="bs-mail" dir="ltr"><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
-      </div>
+      <p className="bs-mission-line" data-testid="super-mission">{st.missionShort}</p>
+
+      {/* Another way to Super: a free month for inviting 3 friends with the Super link (hidden until migration 0024). */}
+      <div className="bs-super-invite"><SuperInviteBanner variant="section" /></div>
+
+      <p className="muted bs-support" data-testid="super-support">{st.supportBody} <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">{SUPPORT_EMAIL}</a></p>
     </div>
   );
 }
