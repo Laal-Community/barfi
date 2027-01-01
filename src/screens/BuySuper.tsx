@@ -75,7 +75,13 @@ const PLAN_KEY = "barfi.buyPlan";
 function startPlan(): PlanId { try { return localStorage.getItem(PLAN_KEY) === "plus" ? "plus" : "super"; } catch { return "super"; } }
 
 /** The discount code box: apply (server-checked), show the new price, remove. */
-function CodeBox({ pt, plan, signedIn, quote, onQuote }: { pt: PlanText; plan: PlanId; signedIn: boolean; quote: DiscountQuote | null; onQuote(q: DiscountQuote | null): void }) {
+/** "30 days", "3 months" or "no end", in the app's language (Admin › Discount codes words). */
+function grantText(pt: PlanText, g: { unit: "days" | "months" | "forever"; count: number | null }): string {
+  const x = pt.admin.codes;
+  return g.unit === "forever" ? x.forever : g.unit === "months" ? x.nMonths(fd(g.count ?? 0), g.count ?? 0) : x.nDays(fd(g.count ?? 0), g.count ?? 0);
+}
+
+function CodeBox({ pt, plan, signedIn, quote, onQuote, planName, longDate }: { pt: PlanText; plan: PlanId; signedIn: boolean; quote: DiscountQuote | null; onQuote(q: DiscountQuote | null): void; planName: string; longDate(ms: number): string }) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const ok = quote?.ok ? quote : null;
@@ -86,6 +92,7 @@ function CodeBox({ pt, plan, signedIn, quote, onQuote }: { pt: PlanText; plan: P
     const q = await applyDiscount(code, plan);
     setBusy(false);
     onQuote(q);
+    if (q.ok && q.granted) void refreshSuper(); // a free code with a length switched the plan on: show it now
   };
   return (
     <section className="card bs-code" data-testid="discount-box" aria-labelledby="bs-code-t">
@@ -93,7 +100,12 @@ function CodeBox({ pt, plan, signedIn, quote, onQuote }: { pt: PlanText; plan: P
       {ok ? (
         <div className="bs-code-ok" role="status" data-testid="discount-applied">
           <p>{pt.code.applied(ok.code, fd(ok.discount))}</p>
-          <button type="button" className="btn small ghost" onClick={() => { onQuote(null); setCode(""); }} data-testid="discount-remove">{pt.code.remove}</button>
+          {ok.granted ? (
+            <p className="bs-code-granted" data-testid="discount-granted">
+              {ok.granted.until >= NO_END ? pt.code.grantedForever(planName) : pt.code.granted(planName, longDate(ok.granted.until))}
+            </p>
+          ) : ok.grant && <p className="muted" data-testid="discount-length">{pt.code.forLength(grantText(pt, ok.grant))}</p>}
+          {!ok.granted && <button type="button" className="btn small ghost" onClick={() => { onQuote(null); setCode(""); }} data-testid="discount-remove">{pt.code.remove}</button>}
         </div>
       ) : (
         <form className="bs-code-form" onSubmit={apply}>
@@ -223,7 +235,7 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
         <Compare pt={pt} prices={ir ? { plus: `${money(PLUS_IRAN_PRICE_TOMAN, en)} ${st.irCurrency}`, super: `${money(SUPER_IRAN_PRICE_TOMAN, en)} ${st.irCurrency}` } : undefined} /></details>
 
       {!ir && <details className="bs-fold" open={quote ? true : undefined}><summary>{st.codeAsk}</summary>
-        <CodeBox key={plan} pt={pt} plan={isPlus ? "plus" : "super"} signedIn={!!email} quote={quote} onQuote={setQuote} /></details>}
+        <CodeBox key={plan} pt={pt} plan={isPlus ? "plus" : "super"} signedIn={!!email} quote={quote} onQuote={setQuote} planName={isPlus ? pt.plusName : st.name} longDate={longDate} /></details>}
 
       {!ir && (
         <section className="card bs-method bs-credit" id="bs-how" data-testid="super-credit">
@@ -231,7 +243,7 @@ export default function BuySuper({ onBack }: { onBack(): void }) {
           <ol className="bs-steps">
             <li>
               <p data-testid="super-warning">{st.steps[0]}</p>
-              {okQuote && <p className="bs-warning" role="note" data-testid="discount-tell">{pt.code.tellUs}</p>}
+              {okQuote && !okQuote.granted && <p className="bs-warning" role="note" data-testid="discount-tell">{pt.code.tellUs}</p>}
               <a className="btn primary wide bs-wa" href={whatsappWithText(SUPER_WHATSAPP_URL, waText)} target="_blank" rel="noopener noreferrer" data-testid="super-whatsapp">{st.whatsapp}</a>
               {email && <p className="muted bs-account" dir="auto">{st.yourAccount(email)}</p>}
             </li>

@@ -5,8 +5,15 @@ import { getSupabase, useCloud } from "./supabase";
 import type { DiscountReason } from "../i18n/plans";
 
 export type PlanId = "super" | "plus";
+export type GrantUnit = "days" | "months" | "forever";
 export type DiscountQuote =
-  | { ok: true; code: string; plan: PlanId; kind: "percent" | "amount"; value: number; list: number; discount: number; final: number }
+  | {
+      ok: true; code: string; plan: PlanId; kind: "percent" | "amount"; value: number; list: number; discount: number; final: number;
+      /** 0026: how long the plan lasts with this code (null: the plan's usual length). */
+      grant?: { unit: GrantUnit; count: number | null } | null;
+      /** 0026: a free code with a length switched the plan on at once, until this time (ms; 253402300799000 = no end). */
+      granted?: { until: number } | null;
+    }
   | { ok: false; reason: DiscountReason };
 
 /** A code as the server stores it: upper case, no spaces. "" when it can't be one. */
@@ -26,7 +33,12 @@ export function readQuote(data: unknown, plan: PlanId): DiscountQuote {
   const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : NaN);
   const list = n(d.list), discount = n(d.discount), final = n(d.final);
   if (![list, discount, final].every(Number.isFinite) || final < 0 || final > list) return { ok: false, reason: "not_found" };
-  return { ok: true, code: String(d.code ?? ""), plan, kind: d.kind === "amount" ? "amount" : "percent", value: n(d.value), list, discount, final: Math.max(0, final) };
+  const gc = n(d.grant_count);
+  const grant: { unit: GrantUnit; count: number | null } | null = d.grant_unit === "forever" ? { unit: "forever", count: null }
+    : (d.grant_unit === "days" || d.grant_unit === "months") && Number.isInteger(gc) && gc > 0 ? { unit: d.grant_unit, count: gc } : null;
+  const until = n(d.until);
+  const granted = d.granted === true && final === 0 && Number.isFinite(until) && until > 0 ? { until } : null;
+  return { ok: true, code: String(d.code ?? ""), plan, kind: d.kind === "amount" ? "amount" : "percent", value: n(d.value), list, discount, final: Math.max(0, final), grant, granted };
 }
 
 type Rpc = (fn: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { code?: string; message?: string } | null }>;

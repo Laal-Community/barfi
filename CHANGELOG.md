@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **مدت پلن برای کد تخفیف:** در «کدهای تخفیف» برای هر کد می‌شود مدت پلن را گذاشت (چند روز، چند ماه یا دائمی). کد رایگان با مدت (مثلاً ۱۰۰٪ برفی پلاس با ۳۰ روز) همان لحظه پلن را برای آن مدت فعال می‌کند؛ کد پولی با مدت، هنگام فعال کردن پرداخت، همان مدت را می‌دهد. خط هر کد مدت را هم می‌گوید: «۱۰۰٪ تخفیف · برفی پلاس · ۳۰ روز رایگان». کدهای قبلی مثل قبل کار می‌کنند (مدت عادی). نیاز به migration 0026.
+- Plan length on discount codes (days, months or no end). A free code with a length (e.g. 100% Barfi Plus with 30 days) switches the plan on at once for that length; a paid code with a length sets the plan's end when the admin activates it (and for a HesabPay purchase). Each code's line shows it: «۱۰۰٪ تخفیف · برفی پلاس · ۳۰ روز رایگان». Older codes keep today's behaviour. Needs `supabase/migrations/0026_discount_code_durations.sql` (Pashto strings need a native review).
+
+### Fixed
+- **کدهای تخفیف روی موبایل:** کارت هر کد دیگر از صفحه بیرون نمی‌زند؛ آمار در دو ستون، نام کد کوتاه می‌شود و با یک لمس کامل و کپی می‌شود، دکمه‌های ویرایش و غیرفعال همیشه دیده می‌شوند.
+- Admin › Discount codes on phones (360–430 px, RTL): each code's card no longer overflows; stats in a 2-column grid, long code names are cut and a tap copies and shows them in full, Edit and Turn off are always visible.
+
 ## [0.24.0] - 2027-01-01
 
 برفی پلاس (۴۹ افغانی برای ۳۰ روز)، کد تخفیف، مزایای تازهٔ سوپر برفی، قیمت ویژهٔ ایران، و برفی سه‌بعدی روی کامپیوترهایی که حرکت کم را می‌خواهند. نسخهٔ اندروید 2400.

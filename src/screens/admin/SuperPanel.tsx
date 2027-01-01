@@ -60,7 +60,11 @@ export default function SuperPanel({ lang, locale, reload, retryText, loadingTex
     if (r.ok) {
       setForm({ email: "", plan: "super", kind: null, count: "", unit: "months", amount: "", note: "" });
       const used = r.data && typeof r.data === "object" && r.data.code ? r.data : null;
-      setNote({ ok: true, text: used ? `${st.added} ${pa.codeApplied(String(used.code), fd(Number(used.final ?? 0)))}` : st.added });
+      // 0026: a code with a length decides the end; say it (the list below shows the date).
+      const length = used?.grant_unit === "forever" ? pa.codes.forever
+        : used?.grant_unit === "months" && used.grant_count ? pa.codes.nMonths(fd(used.grant_count), used.grant_count)
+        : used?.grant_unit === "days" && used.grant_count ? pa.codes.nDays(fd(used.grant_count), used.grant_count) : "";
+      setNote({ ok: true, text: used ? `${st.added} ${pa.codeApplied(String(used.code), fd(Number(used.final ?? 0)))}${length ? ` ${planText(lang).code.forLength(length)}` : ""}` : st.added });
       void load();
     }
     else setNote({ ok: false, text: r.error === "missing" ? st.missing : r.error === "invalid" ? st.invalidEmail : st.failed });

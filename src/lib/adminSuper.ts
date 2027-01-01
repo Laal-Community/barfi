@@ -18,7 +18,7 @@ export const adminSuperList = (): Promise<AdminResult<SuperRow[]>> => callAdmin<
  * {code, final} (0025). Before 0025 the plan is not sent (Super only), so the 5-argument function still answers.
  */
 export const adminSuperAdd = (a: { email: string; kind: SuperKind; until: string | null; amount: number | null; note: string; plan?: GrantPlan }) =>
-  callAdmin<{ code?: string; final?: number } | null>("admin_super_add", {
+  callAdmin<{ code?: string; final?: number; grant_unit?: "days" | "months" | "forever" | null; grant_count?: number | null; until?: number | null } | null>("admin_super_add", {
     p_email: a.email.trim().toLowerCase(), p_kind: a.kind, p_until: a.until, p_amount: a.kind === "paid" ? a.amount : null, p_note: a.note.trim() || null,
     // Super is the server's default: not sending it keeps Super grants working on a server without 0025.
     ...(a.plan === "plus" ? { p_plan: "plus" } : {}),

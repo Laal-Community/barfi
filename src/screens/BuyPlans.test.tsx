@@ -82,6 +82,21 @@ for (const lang of ["fa", "ps", "en"] as const) {
       type("discount-input", "GIFT"); await submit();
       expect($("super-price")!.textContent).toBe(st.price(fd(0)));
     });
+    it("a free code with a length switches the plan on at once and says until when (0026)", async () => {
+      click("plan-plus");
+      h.answer = { ok: true, code: "PLUS30FREE", plan: "plus", kind: "percent", value: 100, list: 49, discount: 49, final: 0, grant: { unit: "days", count: 30 }, granted: { until: Date.UTC(2027, 1, 1, 12) } };
+      type("discount-input", "PLUS30FREE"); await submit();
+      expect($("discount-granted")!.textContent).toContain(pt.plusName);
+      expect($("discount-granted")!.textContent).not.toBe(pt.code.grantedForever(pt.plusName));
+      expect($("discount-tell")).toBeNull(); // nothing to say on WhatsApp
+      expect($("discount-remove")).toBeNull();
+    });
+    it("a code with a length that still costs something shows the length", async () => {
+      h.answer = { ok: true, code: "SUPER3M", plan: "super", kind: "percent", value: 20, list: 99, discount: 20, final: 79, grant: { unit: "months", count: 3 }, granted: null };
+      type("discount-input", "SUPER3M"); await submit();
+      expect($("discount-length")!.textContent).toBe(pt.code.forLength(pt.admin.codes.nMonths(fd(3), 3)));
+      expect($("discount-granted")).toBeNull();
+    });
     it("a refused code says why and keeps the price", async () => {
       for (const reason of ["not_found", "expired", "used_up", "wrong_plan", "already_used", "inactive"] as const) {
         h.answer = { ok: false, reason };

@@ -8,6 +8,8 @@ drop function if exists public.plan_badges(uuid[]);
 drop function if exists public.claim_plan_freezes();
 drop function if exists public.admin_discount_list();
 drop function if exists public.admin_discount_save(text, text, numeric, text[], int, timestamptz, boolean, text);
+drop function if exists public.admin_discount_save(text, text, numeric, text[], int, timestamptz, boolean, text, text, int); -- 0026
+drop function if exists public.discount_grant_end(timestamptz, text, int); -- 0026
 drop function if exists public.admin_discount_set_active(text, boolean);
 drop function if exists public.discount_apply(text, text);
 drop function if exists public.discount_apply_for(uuid, text, text);
