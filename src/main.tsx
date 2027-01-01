@@ -12,6 +12,7 @@ import "./art.css";
 import "./polish.css";
 import "./tokens.css";
 import "./visual.css";
+import "./press.css";
 import App from "./App";
 import { Toasts } from "./components/Celebrate";
 import { UpdatePrompt } from "./components/UpdatePrompt";
@@ -26,6 +27,9 @@ import { leaveIfStaticPage } from "./lib/staticPageGuard";
 // /download and the other website pages are never the app: an old service worker that answered one with the app is
 // dropped and the page fetched again (src/lib/staticPageGuard.ts).
 const leaving = leaveIfStaticPage(isNative(), import.meta.env.BASE_URL);
+
+// iOS WebKit only applies :active (the pressed look) on touch when some touchstart listener exists (src/press.css).
+if (typeof document !== "undefined") document.addEventListener("touchstart", () => {}, { passive: true });
 
 // Cache the app for offline use; new versions install themselves on the next visit.
 // The Android app ships every file inside the APK, so it needs no service worker.

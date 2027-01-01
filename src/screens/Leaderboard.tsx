@@ -2,7 +2,7 @@
 import { CastMoment } from "../components/CastMoment";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { useStore, weekXp } from "../store";
-import { useT, Loading, Art } from "../components/ui";
+import { useT, Skeleton, Art } from "../components/ui";
 import { PullToRefresh } from "../components/PullToRefresh";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { Avatar } from "../components/Avatar";
@@ -57,7 +57,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
       <div className="card empty-state" role="status"><CastMoment kind="offline" /><p>{t.leagueOffline}</p></div>
     </>
   );
-  if (!res) return <>{header()}<Loading /></>;
+  if (!res) return <>{header()}<Skeleton rows={8} /></>;
   if (res.status !== "ok") {
     const msg = res.status === "nocloud" ? t.leagueNoCloud : res.status === "signedout" ? t.leagueSignIn : res.status === "notready" ? t.leagueNotReady : t.leagueFailed;
     return (

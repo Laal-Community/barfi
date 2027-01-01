@@ -1,6 +1,6 @@
 // Small pieces shared by the feed and the people pages: a learner row, the follow button, who congratulated.
 import { useEffect, useState } from "react";
-import { useT, Art, Icon, Loading } from "./ui";
+import { useT, Art, Icon, Skeleton } from "./ui";
 import { Avatar, type AvatarConfig } from "./Avatar";
 import { SuperBadge } from "./SuperBadge";
 import { fd } from "../lib/text";
@@ -84,7 +84,7 @@ export function ReactorsSheet({ eventId, onClose, onLearner }: { eventId: string
       <div className="modal-card reactors-sheet" role="dialog" aria-modal="true" aria-labelledby="reactors-title" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}><Icon name="close" /></button>
         <h3 id="reactors-title"><Art name="party" className="art-lead" />{t.social.whoReacted}</h3>
-        {failed ? <p className="muted">{problemText(t, failed)}</p> : !rows ? <Loading /> : (
+        {failed ? <p className="muted">{problemText(t, failed)}</p> : !rows ? <Skeleton rows={3} /> : (
           <ul className="learner-list">
             {rows.map((r) => (
               <li key={r.user_id} className="learner-item">

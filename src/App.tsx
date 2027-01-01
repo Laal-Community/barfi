@@ -23,7 +23,17 @@ import { GuestPrompt } from "./components/GuestPrompt";
 import { knownLearnerNow } from "./lib/knownLearner";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
-const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
+// The lesson screen is fetched in idle time once home shows (warmSession), so the first lesson opens with no wait;
+// once fetched it renders directly, with no Suspense fallback.
+const loadSession = () => import("./screens/Session");
+let SessionReady: (typeof import("./screens/Session"))["Session"] | null = null;
+const SessionLazy = lazy(() => loadSession().then((m) => { SessionReady = m.Session; return { default: m.Session }; }));
+function warmSession() {
+  if (SessionReady) return;
+  const go = () => { void loadSession().then((m) => { SessionReady = m.Session; }).catch(() => { /* offline: it loads on open */ }); };
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
+}
 import { ResetUndoBar } from "./components/ResetUndo";
 import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
@@ -163,11 +173,14 @@ export default function App() {
   useEffect(() => { initAnalytics(); }, []);
   const screen = gate === "loading" ? "" : gate === "signin" ? "signin" : !hasLanguage || !hasProfile ? "onboarding" : active ? "lesson" : view;
   useEffect(() => { if (screen) trackScreen(screen); }, [screen]);
+  // Home is showing: get the lesson screen ready so a lesson opens at once.
+  useEffect(() => { if (gate !== "loading" && gate !== "signin" && hasLanguage && hasProfile) warmSession(); }, [gate, hasLanguage, hasProfile]);
 
   // Sign-in is required online: nothing else opens until the learner is signed in. Offline the app opens as a guest.
   if (gate === "loading") return <Loading screen />;
   if (gate === "signin") return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
   if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading screen />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
+  const Session = SessionReady ?? SessionLazy;
   if (active) return <Suspense fallback={<Loading screen />}><Session key={JSON.stringify(active)} run={active}
     onExit={() => { setActive(null); setLessonsDone((n) => n + 1); if (active.type === "path") { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}

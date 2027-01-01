@@ -2,7 +2,7 @@
 // Pages are kept in the social store (lib/socialStore) so Back walks the trail. Loaded on demand.
 import { CastMoment } from "../components/CastMoment";
 import { useEffect, useState, type FormEvent } from "react";
-import { useT, Loading, Art } from "../components/ui";
+import { useT, Loading, Skeleton, Art } from "../components/ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { useSocial } from "../lib/socialStore";
 import { toggleReaction, normUsername, USERNAME_RE, type Reaction } from "../lib/feed";
@@ -84,13 +84,13 @@ function Find({ onOpen }: { onOpen(id: string): void }) {
         <button className="btn primary small" disabled={busy}>{t.social.search}</button>
       </form>
       {results === "short" ? <p className="hint-line">{t.social.searchShort}</p>
-        : busy ? <Loading />
+        : busy ? <Skeleton rows={4} />
         : results && results.status !== "ok" ? <Problem p={results.status} />
         : results && results.data.length === 0 ? <p className="hint-line">{t.social.noResults}</p>
         : results ? <ul className="card learner-list">{results.data.map((l, i) => <LearnerItem key={l.id} learner={l} onOpen={onOpen} style={{ "--d": `${i * 35}ms` } as React.CSSProperties} />)}</ul>
         : null}
       <h2 className="section-title">{t.social.suggestions}</h2>
-      {!suggested ? <Loading /> : suggested.status !== "ok" ? <Problem p={suggested.status} onRetry={retry} />
+      {!suggested ? <Skeleton rows={4} /> : suggested.status !== "ok" ? <Problem p={suggested.status} onRetry={retry} />
         : suggested.data.length === 0 ? <p className="hint-line">{t.social.noSuggestions}</p>
         : <ul className="card learner-list">{suggested.data.map((l, i) => <LearnerItem key={l.id} learner={l} onOpen={onOpen} style={{ "--d": `${i * 35}ms` } as React.CSSProperties} />)}</ul>}
     </>
@@ -176,7 +176,7 @@ function LearnerPage({ id, onOpen }: { id: string; onOpen(id: string): void }) {
         {p.league && isLeague(p.league) && <div className="card stat-box trophy"><Art name={LEAGUE_ICONS[p.league]} /><strong>{t.leagueNames[p.league]}</strong><span>{t.league}</span></div>}
       </div>
       <h2 className="section-title">{t.social.recent}</h2>
-      {!posts ? <Loading /> : posts.status !== "ok" ? <Problem p={posts.status} />
+      {!posts ? <Skeleton rows={2} kind="post" /> : posts.status !== "ok" ? <Problem p={posts.status} />
         : posts.data.length === 0 ? <p className="hint-line">{t.social.noPosts}</p>
         : <div className="feed-list">{posts.data.map((x: FeedPost) => <FeedCard key={x.id} post={x} onReact={onReact} onReactors={(y) => setReactors(y.id)} />)}</div>}
       {reactors && <ReactorsSheet eventId={reactors} onClose={() => setReactors(null)} onLearner={onOpen} />}
@@ -190,7 +190,7 @@ function FollowList({ id, which, onOpen }: { id: string; which: "followers" | "f
   return (
     <>
       <h1 className="page-title">{which === "followers" ? t.social.followers : t.social.following}</h1>
-      {!res ? <Loading /> : res.status !== "ok" ? <Problem p={res.status} onRetry={retry} />
+      {!res ? <Skeleton rows={6} /> : res.status !== "ok" ? <Problem p={res.status} onRetry={retry} />
         : res.data.length === 0 ? <p className="hint-line">{t.social.emptyList}</p>
         : <ul className="card learner-list">{res.data.map((l, i) => <LearnerItem key={l.id} learner={l} onOpen={onOpen} style={{ "--d": `${Math.min(i, 10) * 35}ms` } as React.CSSProperties} />)}</ul>}
     </>

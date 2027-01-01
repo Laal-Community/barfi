@@ -4,7 +4,7 @@
 import { CastMoment } from "../components/CastMoment";
 import { useCallback, useEffect, useState } from "react";
 import { useStore, avatarOf } from "../store";
-import { useT, Loading, Art } from "../components/ui";
+import { useT, Skeleton, Art } from "../components/ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { useSocial, type PeoplePage } from "../lib/socialStore";
 import { rankHighlights, toggleReaction, type Reaction } from "../lib/feed";
@@ -91,7 +91,7 @@ export default function Feed({ onPeople }: { onPeople(p: PeoplePage): void }) {
       )}
       {tabs}
       <div role="tabpanel" className="feed-list">
-        {state.status === "loading" ? <Loading /> : state.status !== "ok" ? (
+        {state.status === "loading" ? <Skeleton rows={3} kind="post" /> : state.status !== "ok" ? (
           <>
             <div className="card empty-state">
               <CastMoment kind={state.status === "signedout" ? "signedout" : state.status === "offline" ? "offline" : state.status === "nocloud" || state.status === "notready" ? "soon" : "error"} />

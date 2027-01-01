@@ -1,0 +1,34 @@
+/* Press feedback (Jan 2027): every tappable reacts the moment the finger lands, not when it lifts.
+   - touch-action: manipulation drops the browser's double-tap-zoom wait on taps.
+   - Hover lifts only on devices that really hover (a phone keeps a "sticky hover" after a tap otherwise).
+   - Rows, links and fold-outs that had no pressed look get a small, quick squeeze.
+   main.tsx adds one passive touchstart listener so iOS WebKit applies :active on touch at all. */
+button, a, summary, [role="button"], [role="radio"], label { touch-action: manipulation; }
+@media (hover: none) {
+  .btn:hover:not(:disabled), .node:hover:not(:active) { transform: none; }
+  .cp-row:hover { background: none; }
+}
+.cp-row, .link-btn, .bs-fold > summary, .practice-card, .bs-region button { transition: transform .08s ease-out, background-color .12s; }
+.cp-row:active { transform: scale(.98); background: var(--soft); }
+.link-btn:active, .bs-region button:active { transform: scale(.95); }
+.bs-fold > summary:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) {
+  .cp-row:active, .link-btn:active, .bs-region button:active, .bs-fold > summary:active { transform: none; }
+}
+
+/* Skeletons (components/ui.tsx Skeleton): grey placeholder rows in the shape of the list that is loading, instead of
+   a spinner, for online lists (league, feed, people, friends). A soft shimmer; still with reduced motion. */
+.skeleton { display: grid; gap: 10px; padding: 4px 0; }
+.sk-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius, 16px); background: var(--card, #fff); }
+.sk-circle, .sk-line { background: var(--line, #e5e9f0); position: relative; overflow: hidden; }
+.sk-circle { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.sk-lines { flex: 1; display: grid; gap: 8px; }
+.sk-line { height: 12px; border-radius: 6px; }
+.sk-line.w1 { width: 62%; } .sk-line.w2 { width: 38%; } .sk-line.w3 { width: 84%; }
+.sk-circle::after, .sk-line::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: sk-shine 1.3s ease-in-out infinite; }
+:root[data-theme="dark"] .sk-circle::after, :root[data-theme="dark"] .sk-line::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent); }
+[dir="rtl"] .sk-circle::after, [dir="rtl"] .sk-line::after { animation-direction: reverse; }
+.sk-post .sk-line.w3 { height: 60px; border-radius: 12px; }
+@keyframes sk-shine { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .sk-circle::after, .sk-line::after { animation: none; display: none; } }

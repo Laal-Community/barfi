@@ -86,6 +86,23 @@ export function useOutline() {
 const LOADING_CAST: readonly CharacterId[] = ["barfi", "ali", "gulnaz", "aryan", "aida"];
 const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
 
+/** A skeleton of a list that is loading online (league, feed, people): grey rows in its shape instead of a spinner.
+ *  `post` rows have a text block (the feed). Screen readers hear the usual loading line. */
+export function Skeleton({ rows = 5, kind = "row" }: { rows?: number; kind?: "row" | "post" }) {
+  const t = useT();
+  return (
+    <div className={`skeleton sk-${kind}`} role="status" aria-live="polite" data-testid="skeleton">
+      <span className="sr-only">{t.loadingLines[0]}</span>
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="sk-row" aria-hidden="true">
+          <span className="sk-circle" />
+          <span className="sk-lines"><span className={`sk-line ${i % 2 ? "w2" : "w1"}`} />{kind === "post" ? <span className="sk-line w3" /> : <span className={`sk-line ${i % 2 ? "w1" : "w2"}`} />}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** The loader. `screen`: the whole-screen loader (app start, a lesson opening): the character about half the screen tall. */
 export function Loading({ failed = false, onRetry, screen = false }: { failed?: boolean; onRetry?(): void; screen?: boolean }) {
   const t = useT();
