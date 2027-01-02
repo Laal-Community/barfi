@@ -542,7 +542,8 @@ end $$;
 
 -- ---------- admin: discount codes ----------
 -- Every code with its stats: uses (paid), learners (distinct paid), applied (waiting for payment), total discount,
--- revenue after discount, last used.
+-- revenue after discount, last used. (Dropped first so this file runs again after 0026 changed its columns.)
+drop function if exists public.admin_discount_list();
 create or replace function public.admin_discount_list()
 returns table (code text, kind text, value numeric, plans text[], max_uses int, expires_at timestamptz, active boolean,
                note text, created_by text, created_at timestamptz, updated_at timestamptz,

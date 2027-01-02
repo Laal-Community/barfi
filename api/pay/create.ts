@@ -3,7 +3,8 @@
 // POST /api/pay/create { product: "gems100" | "plus30" | "bplus30", code?: discount code }, Authorization: Bearer <Supabase access token>
 //      A code (Super/Plus only) is checked and recorded by public.discount_apply_for (0025); the purchase is then made
 //      for its final price and marks the code paid when HesabPay confirms. A code that makes it free is refused here
-//      (HesabPay can't take 0): the learner arranges it on WhatsApp.
+//      (HesabPay can't take 0): the learner arranges it on WhatsApp, unless the code has a length (0026): then
+//      discount_apply_for has already switched the plan on and the answer is { granted: true, until } (no checkout).
 //      → { url, order }   (the app sends the browser to url, HesabPay's hosted checkout)
 // Server env: HESABPAY_API_KEY, HESABPAY_ENV (sandbox | production, default sandbox), SUPABASE_SERVICE_ROLE_KEY,
 // optional SUPABASE_URL and APP_URL. Nothing here credits gems or Plus: only the verified webhook does.
@@ -55,11 +56,12 @@ export default async function handler(req: Req, res: Res) {
       const r = await fetch(`${cfg.supabaseUrl}/rest/v1/rpc/discount_apply_for`, {
         method: "POST", headers: serviceHeaders(cfg.serviceKey), body: JSON.stringify({ p_user: user.id, p_code: rawCode.slice(0, 40), p_plan: plan }),
       });
-      const q = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; final?: number; redemption?: number } | null;
+      const q = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; final?: number; redemption?: number; granted?: boolean; until?: number } | null;
       if (!r.ok || !q) return res.status(502).json({ error: "db" });
       if (!q.ok) return res.status(400).json({ error: "code", reason: q.reason ?? "not_found" });
       const final = Number(q.final);
       if (!Number.isFinite(final) || final < 0 || final > product.price) return res.status(400).json({ error: "code", reason: "not_found" });
+      if (final === 0 && q.granted === true) return res.status(200).json({ granted: true, until: Number(q.until) || null });
       if (final === 0) return res.status(400).json({ error: "code-free" });
       product = { ...product, price: final };
       redemption = Number.isFinite(Number(q.redemption)) ? Number(q.redemption) : null;

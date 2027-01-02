@@ -17,6 +17,8 @@ export interface PlanText {
     title: string; label: string; placeholder: string; apply: string; remove: string; checking: string;
     applied(code: string, off: string): string; oldPrice: string; newPrice: string; free: string;
     tellUs: string; reasons: Record<DiscountReason, string>;
+    /** 0026: a free code with a duration switches the plan on at once. */
+    granted(plan: string, end: string): string; grantedForever(plan: string): string; forLength(d: string): string;
   };
   waMessage(plan: string, email: string, code: string | null, price: string): string;
   admin: {
@@ -28,6 +30,10 @@ export interface PlanText {
       uses: string; users: string; applied: string; discountTotal: string; revenue: string; lastUsed: string; never: string;
       noLimit: string; noExpiry: string; badCode: string; badValue: string; choosePlan: string;
       missing: string; percentOff(n: string): string; afnOff(n: string): string; usesOf(n: string, m: string): string;
+      /** 0026: how long the plan a code gives lasts. */
+      length: string; lengthHint: string; days: string; months: string; forever: string; count: string; badLength: string;
+      nDays(n: string, count: number): string; nMonths(n: string, count: number): string; lengthUsual: string; freeFor(d: string): string;
+      copy: string; copied: string; lengthMissing: string;
     };
   };
 }
@@ -54,6 +60,7 @@ const fa: PlanText = {
     title: "کد تخفیف", label: "کد تخفیف داری؟", placeholder: "کد را بنویس", apply: "اعمال", remove: "برداشتن", checking: "در حال بررسی…",
     applied: (c, off) => `کد ${c} اعمال شد: ${off} افغانی تخفیف`, oldPrice: "قیمت قبلی", newPrice: "قیمت با تخفیف", free: "رایگان",
     tellUs: "در واتس‌اپ کد تخفیفت را هم بگو؛ پیام آماده شده است.",
+    granted: (p, d) => `${p} تا ${d} برایت فعال شد!`, grantedForever: (p) => `${p} برای همیشه برایت فعال شد!`, forLength: (d) => `مدت: ${d}`,
     reasons: {
       bad_plan: "این پلن پیدا نشد.", not_found: "این کد وجود ندارد.", inactive: "این کد دیگر فعال نیست.", expired: "تاریخ این کد گذشته است.",
       wrong_plan: "این کد برای این پلن نیست.", used_up: "ظرفیت این کد پر شده است.", already_used: "این کد را قبلاً استفاده کرده‌ای.",
@@ -71,6 +78,10 @@ const fa: PlanText = {
       noLimit: "بدون محدودیت", noExpiry: "بدون تاریخ پایان", badCode: "کد باید ۳ تا ۳۲ حرف لاتین، عدد، - یا _ باشد.", badValue: "مقدار درست نیست (درصد: ۱ تا ۱۰۰).", choosePlan: "دست‌کم یک پلن را انتخاب کن.",
       missing: "کدهای تخفیف هنوز روی سرور نصب نشده. فایل supabase/migrations/0025_barfi_plus_and_discount_codes.sql را در SQL Editor اجرا کن (run migration 0025).",
       percentOff: (n) => `${n}٪ تخفیف`, afnOff: (n) => `${n} افغانی تخفیف`, usesOf: (n, m) => `${n} از ${m}`,
+      length: "مدت پلن", lengthHint: "خالی = مدت عادی پلن (۳۰ روز)", days: "روز", months: "ماه", forever: "دائمی", count: "تعداد",
+      badLength: "مدت درست نیست (روز: ۱ تا ۳۶۵۰، ماه: ۱ تا ۱۲۰).", nDays: (n) => `${n} روز`, nMonths: (n) => `${n} ماه`,
+      lengthUsual: "مدت عادی (۳۰ روز)", freeFor: (d) => `${d} رایگان`, copy: "کپی کد", copied: "کپی شد",
+      lengthMissing: "برای مدت پلن، فایل supabase/migrations/0026_discount_code_durations.sql را در SQL Editor اجرا کن (run migration 0026).",
     },
   },
 };
@@ -98,6 +109,7 @@ const ps: PlanText = {
     title: "د تخفیف کوډ", label: "د تخفیف کوډ لرې؟", placeholder: "کوډ ولیکه", apply: "پلی کړه", remove: "لرې کړه", checking: "کتل کېږي…",
     applied: (c, off) => `کوډ ${c} پلی شو: ${off} افغانۍ تخفیف`, oldPrice: "پخوانۍ بیه", newPrice: "له تخفیف سره بیه", free: "وړیا",
     tellUs: "په واټس‌اپ کې خپل د تخفیف کوډ هم ووایه؛ پیغام چمتو شوی دی.",
+    granted: (p, d) => `${p} تر ${d} پورې درته فعال شو!`, grantedForever: (p) => `${p} د تل لپاره درته فعال شو!`, forLength: (d) => `موده: ${d}`,
     reasons: {
       bad_plan: "دا پلان ونه موندل شو.", not_found: "دا کوډ نشته.", inactive: "دا کوډ نور فعال نه دی.", expired: "د دې کوډ نېټه تېره شوې ده.",
       wrong_plan: "دا کوډ د دې پلان لپاره نه دی.", used_up: "د دې کوډ ظرفیت ډک شوی دی.", already_used: "دا کوډ دې مخکې کارولی دی.",
@@ -115,6 +127,11 @@ const ps: PlanText = {
       noLimit: "بې له حده", noExpiry: "د پای نېټه نه لري", badCode: "کوډ باید له ۳ تر ۳۲ لاتین توري، شمېرې، - یا _ وي.", badValue: "اندازه سمه نه ده (سلنه: له ۱ تر ۱۰۰).", choosePlan: "لږ تر لږه یو پلان وټاکه.",
       missing: "د تخفیف کوډونه تر اوسه په سرور کې نه دي نصب شوي. supabase/migrations/0025_barfi_plus_and_discount_codes.sql په SQL Editor کې وچلوه (run migration 0025).",
       percentOff: (n) => `${n}٪ تخفیف`, afnOff: (n) => `${n} افغانۍ تخفیف`, usesOf: (n, m) => `${n} له ${m}`,
+      // ps: 0026 strings below need a native-speaker review.
+      length: "د پلان موده", lengthHint: "تش = د پلان عادي موده (۳۰ ورځې)", days: "ورځې", months: "میاشتې", forever: "تل لپاره", count: "شمېر",
+      badLength: "موده سمه نه ده (ورځې: له ۱ تر ۳۶۵۰، میاشتې: له ۱ تر ۱۲۰).", nDays: (n) => `${n} ورځې`, nMonths: (n) => `${n} میاشتې`,
+      lengthUsual: "عادي موده (۳۰ ورځې)", freeFor: (d) => `${d} وړیا`, copy: "کوډ کاپي کړه", copied: "کاپي شو",
+      lengthMissing: "د پلان مودې لپاره، supabase/migrations/0026_discount_code_durations.sql په SQL Editor کې وچلوه (run migration 0026).",
     },
   },
 };
@@ -141,6 +158,7 @@ const en: PlanText = {
     title: "Discount code", label: "Have a discount code?", placeholder: "Enter code", apply: "Apply", remove: "Remove", checking: "Checking…",
     applied: (c, off) => `Code ${c} applied: ${off} AFN off`, oldPrice: "Regular price", newPrice: "Price with discount", free: "Free",
     tellUs: "Mention your discount code on WhatsApp too; the message is ready.",
+    granted: (p, d) => `${p} is on for you until ${d}!`, grantedForever: (p) => `${p} is on for you, with no end!`, forLength: (d) => `Length: ${d}`,
     reasons: {
       bad_plan: "That plan wasn't found.", not_found: "That code doesn't exist.", inactive: "That code isn't active any more.", expired: "That code has expired.",
       wrong_plan: "That code isn't for this plan.", used_up: "That code has been used up.", already_used: "You've already used this code.",
@@ -158,6 +176,10 @@ const en: PlanText = {
       noLimit: "No limit", noExpiry: "No expiry", badCode: "A code is 3 to 32 Latin letters, digits, - or _.", badValue: "That value isn't right (percent: 1 to 100).", choosePlan: "Choose at least one plan.",
       missing: "Discount codes aren't installed on the server yet. Run supabase/migrations/0025_barfi_plus_and_discount_codes.sql in the Supabase SQL Editor (run migration 0025).",
       percentOff: (n) => `${n}% off`, afnOff: (n) => `${n} AFN off`, usesOf: (n, m) => `${n} of ${m}`,
+      length: "Plan length", lengthHint: "Empty = the plan's usual length (30 days)", days: "Days", months: "Months", forever: "No end", count: "How many",
+      badLength: "That length isn't right (days: 1 to 3650, months: 1 to 120).", nDays: (n, c) => `${n} day${c === 1 ? "" : "s"}`, nMonths: (n, c) => `${n} month${c === 1 ? "" : "s"}`,
+      lengthUsual: "Usual length (30 days)", freeFor: (d) => `${d} free`, copy: "Copy code", copied: "Copied",
+      lengthMissing: "For plan lengths, run supabase/migrations/0026_discount_code_durations.sql in the Supabase SQL Editor (run migration 0026).",
     },
   },
 };

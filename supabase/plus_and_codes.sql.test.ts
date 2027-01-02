@@ -59,8 +59,8 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("the whole migration chain", () => {
-  it("0025 runs again on top of itself (idempotent)", async () => {
-    await db.exec(readFileSync(new URL("0025_barfi_plus_and_discount_codes.sql", DIR), "utf8"));
+  it("0025 (and every migration after it) runs again on top of itself (idempotent)", async () => {
+    for (const f of migrationFiles().filter((f) => f >= "0025_")) await db.exec(readFileSync(new URL(f, DIR), "utf8"));
     expect((await db.query("select count(*)::int as n from public.super_members")).rows[0]).toEqual({ n: 2 });
   });
   it("prices match the app and HesabPay", async () => {

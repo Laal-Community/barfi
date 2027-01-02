@@ -143,6 +143,8 @@
 .bs-code-ok { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--ok, #1f8f5f); font-weight: 700; }
 .bs-code-ok p, .bs-code-bad, .bs-code-hint { margin: 0; }
 .bs-code-bad { color: #c0392b; font-weight: 700; }
+.bs-code-ok > p { flex: 1 1 100%; }
+.bs-code-granted { font-size: 1.05rem; }
 .bs-compare { padding: 14px 12px; }
 .bs-compare h2 { margin: 0 0 8px; font-size: 1.05rem; }
 .bs-cmp-scroll { overflow-x: auto; }
